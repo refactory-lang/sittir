@@ -3265,7 +3265,7 @@ function _resolve39(v: unknown, where: string): any {
 			}
 			break;
 	}
-	return _refuse(v, where, 'generic_type, expression');
+	return _refuse(v, where, 'generic_type, primary_expression, instantiation_expression, new_expression');
 }
 
 function _resolve40(v: unknown, where: string): Admit<NonNullable<T.AmbientDeclaration['_content']>>;
@@ -6817,7 +6817,7 @@ function _tagged29(
 			return coerceToSubscriptExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 552:
+		case 553:
 			return coerceToLhsExpression(v as never);
 		case TSKindId.RestPattern:
 			return coerceToRestPattern(v as never);
@@ -7503,7 +7503,7 @@ function _tagged62(
 		case TSKindId.GenericType:
 			return coerceToGenericType(v as never);
 		default:
-			return _tagged30(v, where);
+			return _tagged60(v, where);
 	}
 }
 
@@ -8874,8 +8874,6 @@ function _tagged116(
 			return _constant(v, 'undefined', TSKindId.Undefined, where);
 		case TSKindId.ParenthesizedExpression:
 			return coerceToParenthesizedExpression(v as never);
-		case TSKindId.YieldExpression:
-			return coerceToYieldExpression(v as never);
 		case TSKindId.Object:
 			return coerceToObject(v as never);
 		case TSKindId.Array:
@@ -8886,24 +8884,12 @@ function _tagged116(
 			return coerceToFunctionExpression(v as never);
 		case TSKindId.GeneratorFunction:
 			return coerceToGeneratorFunction(v as never);
-		case TSKindId.ArrowFunction:
-			return coerceToArrowFunction(v as never);
 		case TSKindId.NewExpression:
 			return coerceToNewExpression(v as never);
-		case TSKindId.AwaitExpression:
-			return coerceToAwaitExpression(v as never);
 		case TSKindId.MemberExpression:
 			return coerceToMemberExpression(v as never);
 		case TSKindId.SubscriptExpression:
 			return coerceToSubscriptExpression(v as never);
-		case TSKindId.AssignmentExpression:
-			return coerceToAssignmentExpression(v as never);
-		case TSKindId.AugmentedAssignmentExpression:
-			return coerceToAugmentedAssignmentExpression(v as never);
-		case TSKindId.TernaryExpression:
-			return coerceToTernaryExpression(v as never);
-		case TSKindId.UnaryExpression:
-			return coerceToUnaryExpression(v as never);
 		case TSKindId.TemplateString:
 			return coerceToTemplateString(v as never);
 		case TSKindId.Regex:
@@ -8920,22 +8906,12 @@ function _tagged116(
 			return _constant(v, 'null', TSKindId.Null, where);
 		case TSKindId.NonNullExpression:
 			return coerceToNonNullExpression(v as never);
-		case TSKindId.TypeAssertion:
-			return coerceToTypeAssertion(v as never);
-		case TSKindId.AsExpression:
-			return coerceToAsExpression(v as never);
-		case TSKindId.SatisfiesExpression:
-			return coerceToSatisfiesExpression(v as never);
 		case TSKindId.InstantiationExpression:
 			return coerceToInstantiationExpression(v as never);
 		case TSKindId.ExtendsClause:
 			return coerceToExtendsClause(v as never);
 		case TSKindId.GenericType:
 			return coerceToGenericType(v as never);
-		case TSKindId.BinaryExpressionIn:
-			return coerceToBinaryExpressionIn(v as never);
-		case TSKindId.BinaryExpressionDefault:
-			return coerceToBinaryExpressionDefault(v as never);
 		case TSKindId.CallExpressionCall:
 			return coerceToCallExpressionCall(v as never);
 		case TSKindId.CallExpressionTemplateCall:
@@ -8946,10 +8922,6 @@ function _tagged116(
 			return coerceToStringDouble(v as never);
 		case TSKindId.StringSingle:
 			return coerceToStringSingle(v as never);
-		case TSKindId.UpdateExpressionPostfix:
-			return coerceToUpdateExpressionPostfix(v as never);
-		case TSKindId.UpdateExpressionPrefix:
-			return coerceToUpdateExpressionPrefix(v as never);
 		case TSKindId.MetaPropertyNewTarget:
 			return _constant(v, 'new.target', TSKindId.MetaPropertyNewTarget, where);
 		case TSKindId.MetaPropertyImportMeta:

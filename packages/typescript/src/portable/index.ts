@@ -6906,7 +6906,7 @@ declare module '../types.js' {
 		};
 	}
 	interface ExtendsClause {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface ImplementsClause {
 		readonly __slotModifiers__?: { readonly types: 'abstract' };
@@ -7152,7 +7152,7 @@ declare module '../types.js' {
 	}
 	interface ClassHeritageExtendsClause {
 		readonly __slotModifiers__?: {
-			readonly extendsClause: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+			readonly extendsClause: 'async' | 'generator' | 'optionalChain' | 'privateName';
 			readonly implementsClause: 'abstract';
 		};
 	}

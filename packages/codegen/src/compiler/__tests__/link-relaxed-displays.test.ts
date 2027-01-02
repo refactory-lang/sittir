@@ -87,6 +87,36 @@ describe('link word arms', () => {
 		expect(contents(apart)[1]).toMatchObject({ type: 'CHOICE' });
 	});
 
+	it('leaves a token shown as the word alone where the word itself is not taken, so the site keeps the token\u2019s own texts', () => {
+		const upper = alias('identifier', sym('_upper'));
+		const linked = link(
+			makeRaw(
+				{
+					root: {
+						type: 'SEQ',
+						members: [
+							{ type: 'FIELD', name: 'whole', content: upper },
+							{ type: 'FIELD', name: 'other', content: { type: 'CHOICE', members: [upper, str('(')] } },
+							{ type: 'FIELD', name: 'named', content: sym('_only_upper') },
+							{ type: 'FIELD', name: 'either', content: { type: 'CHOICE', members: [sym('_only_upper'), sym('identifier')] } },
+							{ type: 'FIELD', name: 'word', content: { type: 'CHOICE', members: [upper, sym('identifier')] } }
+						]
+					} as Rule<'evaluate'>,
+					_only_upper: upper,
+					_upper: { type: 'TOKEN', content: { type: 'PATTERN', value: '[A-Z]+' } } as Rule<'evaluate'>,
+					identifier: { type: 'PATTERN', value: '[A-Za-z]+' } as Rule<'evaluate'>
+				},
+				{ word: 'identifier', wordMatcher: /^[A-Za-z]+$/ }
+			),
+			{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '('), identifier: aliasEntry(10, 'identifier'), root: aliasEntry(11, 'root'), _upper: { ...aliasEntry(12, '_upper'), parser: { ...aliasEntry(12, '_upper').parser, hidden: true } } } } as GeneratedIdTables }
+		);
+		const fields = Object.fromEntries((linked.rules.root as unknown as { members: { name: string; content: unknown }[] }).members.map(({ name, content }) => [name, content]));
+		const word = { type: 'SYMBOL', name: 'identifier', relaxedTokens: ['_upper'] };
+		for (const site of ['word', 'either']) expect(fields[site], site).toMatchObject(word);
+		for (const site of ['whole', 'other', 'named']) expect(JSON.stringify(fields[site]), site).not.toContain('relaxedTokens');
+		expect(fields.whole).toMatchObject({ type: 'ALIAS', value: 'identifier', content: { type: 'SYMBOL', name: '_upper' } });
+	});
+
 	it('collapses the word and its relaxed keywords into one reference that holds them and the site\'s reserved wordset', () => {
 		const arms = { type: 'CHOICE', members: [sym('identifier'), alias('identifier', str('for')), alias('identifier', str('while'))] };
 		const site = canonicalRuleTree({ type: 'RESERVED', context_name: 'properties', content: arms } as never);

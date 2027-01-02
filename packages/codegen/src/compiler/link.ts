@@ -1048,6 +1048,16 @@ function stampWordRefs(rules: Record<string, Rule<'evaluate'>>, word: string | n
 		Object.entries(rules).map(([name, rule]) => [name, within(enclosing(visibilityWalker.map(rule, enclosing)), [GLOBAL_WORDSET])])
 	);
 }
+type ShownToken = SymbolRule<'evaluate'> & { readonly shownToken?: string };
+
+const shownTokenOf = (rule: Rule<'evaluate'>): string | undefined => (rule.type === SYMBOL ? (rule as ShownToken).shownToken : undefined);
+
+function withoutShownToken(rule: Rule<'evaluate'>): Rule<'evaluate'> {
+	if (shownTokenOf(rule) === undefined) return rule;
+	const { shownToken: _, ...word } = rule as ShownToken;
+	return word;
+}
+
 function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher: RegExp | undefined): RawGrammar {
 	const inlineCtx: InlineAtReferenceCtx = {
 		symbols: catalogSymbolSource({ ...symbolFactsOf(raw), kindEntries: ctx.kindEntries }),
@@ -1070,7 +1080,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		if (rule.content.type === SYMBOL && isWordToken(rule.content.name)) {
 			relaxes = true;
 			const { content: _, named: __, value: ___, ...facts } = rule;
-			return { ...facts, type: SYMBOL, name: raw.word, inline: false, relaxedTokens: [rule.content.name] } as SymbolRule<'evaluate'>;
+			return { ...facts, type: SYMBOL, name: raw.word, inline: false, relaxedTokens: [rule.content.name], shownToken: rule.content.name } as ShownToken;
 		}
 		if (rule.content.type !== STRING) return undefined;
 		const literal = rule.content.value;
@@ -1096,13 +1106,14 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		}
 		const kept = new Map<string, Rule<'evaluate'>>();
 		for (const [key, arms] of armsByKey) {
+			if (arms.every((arm) => shownTokenOf(arm) !== undefined)) continue;
 			kept.set(key, arms.find((arm) => !(arm.type === SYMBOL && (arm.relaxedKeywords ?? arm.relaxedTokens) !== undefined)) ?? arms[0]!);
 		}
 		const members = rule.members.flatMap((member) => {
 			const key = wordArmKey(member);
-			if (key === undefined) return [member];
+			if (key === undefined || !kept.has(key)) return [member];
 			const arms = armsByKey.get(key)!;
-			return kept.get(key) === member ? [withRelaxedKeywords(withLastDeclaredWordsets(wordLabelled(member, arms, raw.word!), arms, Object.keys(raw.reserved ?? {})), arms)] : [];
+			return kept.get(key) === member ? [withRelaxedKeywords(withLastDeclaredWordsets(wordLabelled(withoutShownToken(member), arms, raw.word!), arms, Object.keys(raw.reserved ?? {})), arms)] : [];
 		});
 		if (members.length === rule.members.length) return rule;
 		return members.length === 1 ? peelWrapper({ ...rule, members }) : { ...rule, members };
@@ -1148,14 +1159,22 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			if (rule.type !== SYMBOL || !going.has(rule.name)) return rule;
 			const body = among[rule.name]!;
 			const reservedWordsets = rule.reservedWordsets ?? body.reservedWordsets;
-			return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false, ...(reservedWordsets === undefined ? {} : { reservedWordsets }) }, [rule, body]);
+			const shownToken = shownTokenOf(body);
+			return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false, ...(reservedWordsets === undefined ? {} : { reservedWordsets }), ...(shownToken === undefined ? {} : { shownToken }) }, [rule, body]);
 		};
 		const kept = Object.entries(among).flatMap(([name, rule]) => (going.has(name) ? [] : [[name, dedupeWordArms(visibilityWalker.map(visibilityWalker.map(rule, toWord), dedupeWordArms))] as const]));
 		return withoutWordOnly(Object.fromEntries(kept));
 	};
+	const asAlias = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
+		const token = shownTokenOf(rule);
+		if (token === undefined) return rule;
+		const { name, inline: _, relaxedTokens: __, ...facts } = withoutShownToken(rule) as SymbolRule<'evaluate'>;
+		return { ...facts, type: ALIAS, named: true, value: name, content: { type: SYMBOL, name: token, inline: false } } as Rule<'evaluate'>;
+	};
+	const merged = Object.fromEntries(Object.entries(withoutWordOnly(rules)).map(([name, rule]) => [name, asAlias(visibilityWalker.map(rule, asAlias))]));
 	return {
 		...raw,
-		rules: stampWordRefs(withoutWordOnly(rules), raw.word),
+		rules: stampWordRefs(merged, raw.word),
 		inline: raw.inline.filter((name) => !dissolved.has(name)),
 		...fixed
 	};

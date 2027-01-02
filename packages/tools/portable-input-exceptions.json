@@ -1619,6 +1619,17 @@
 					"integer_literal_hex.content: text does not match pattern: 1.5"
 				]
 			},
+			"a record's empty arguments need the class it extends, and a callee with type arguments is a name (issue 1999)": {
+				"declaration.type.class.record.extends, left out": [
+					"portable build: no csharp form of declaration.type.class.record builds this structure (slots attributes, name, typeParameters, bounds, members, parameters, arguments, implements)"
+				],
+				"expression.call.callee, a boolean": [
+					"portable build: expression.call.callee builds no boolean"
+				],
+				"expression.call.callee, a number": [
+					"expression.call.callee builds no integer number"
+				]
+			},
 			"what one slot holds decides what another takes": {
 				"declaration.constant.declarators, an empty list": [
 					"portable build: declaration.constant: type builds only beside declarators"
@@ -1641,17 +1652,8 @@
 				"declaration.member.field.public.declarators, an empty list": [
 					"portable build: declaration.member.field.public: type builds only beside declarators"
 				],
-				"declaration.type.class.record.extends, left out": [
-					"portable build: no csharp form of declaration.type.class.record builds this structure (slots attributes, name, typeParameters, bounds, members, parameters, arguments, implements)"
-				],
 				"declaration.variable.constant.declarators, an empty list": [
 					"portable build: declaration.variable.constant: type builds only beside declarators"
-				],
-				"expression.call.callee, a boolean": [
-					"portable build: expression.call.callee builds no boolean"
-				],
-				"expression.call.callee, a number": [
-					"expression.call.callee builds no integer number"
 				],
 				"pattern.expression.call.construct.arguments, a list of two": [
 					"pattern.expression.call.construct.arguments holds one value, not 2"

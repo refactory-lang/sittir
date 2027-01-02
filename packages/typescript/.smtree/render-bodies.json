@@ -2979,12 +2979,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "+-"
-			}
+			"name": "value"
 		},
 		{
 			"kind": "seam",

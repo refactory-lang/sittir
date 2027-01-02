@@ -4132,7 +4132,7 @@ function viewInstantiationExpression(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewExtendsClause$value(this: RecordHandle) {
-	return viewSlot<T.GenericType | T.Expression>(this, 2);
+	return viewSlot<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>(this, 2);
 }
 function viewExtendsClause(data: RecordPosition, tree: TreeHandle): T.ExtendsClause.Parsed {
 	const node = {
@@ -9641,7 +9641,7 @@ function viewClassHeritageExtendsClause$extendsClause(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExtendsClause>(this, 2),
 		function (this: RecordHandle): unknown {
-			return viewSlot<T.GenericType | T.Expression>(this, 2);
+			return viewSlot<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>(this, 2);
 		},
 		false
 	);
@@ -12720,47 +12720,47 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewMethodSignatureGetter(data, tree);
 		case 491 /* MethodSignatureSetter */:
 			return viewMethodSignatureSetter(data, tree);
-		case 493 /* ImportAliasEntityName */:
+		case 494 /* ImportAliasEntityName */:
 			return viewImportAliasEntityName(data, tree);
-		case 494 /* ImportAliasExternalModuleReference */:
+		case 495 /* ImportAliasExternalModuleReference */:
 			return viewImportAliasExternalModuleReference(data, tree);
-		case 495 /* AbstractMethodSignaturePlain */:
+		case 496 /* AbstractMethodSignaturePlain */:
 			return viewAbstractMethodSignaturePlain(data, tree);
-		case 496 /* AbstractMethodSignatureGetter */:
+		case 497 /* AbstractMethodSignatureGetter */:
 			return viewAbstractMethodSignatureGetter(data, tree);
-		case 497 /* AbstractMethodSignatureSetter */:
+		case 498 /* AbstractMethodSignatureSetter */:
 			return viewAbstractMethodSignatureSetter(data, tree);
-		case 498 /* PublicFieldDefinitionPlain */:
+		case 499 /* PublicFieldDefinitionPlain */:
 			return viewPublicFieldDefinitionPlain(data, tree);
-		case 499 /* PublicFieldDefinitionAccessor */:
+		case 500 /* PublicFieldDefinitionAccessor */:
 			return viewPublicFieldDefinitionAccessor(data, tree);
-		case 500 /* PublicFieldDefinitionAccessorDefinite */:
+		case 501 /* PublicFieldDefinitionAccessorDefinite */:
 			return viewPublicFieldDefinitionAccessorDefinite(data, tree);
-		case 501 /* ObjectProperties */:
+		case 502 /* ObjectProperties */:
 			return viewObjectProperties(data, tree);
-		case 502 /* ObjectPatternProperties */:
+		case 503 /* ObjectPatternProperties */:
 			return viewObjectPatternProperties(data, tree);
-		case 503 /* ExportDeclarationNamed */:
+		case 504 /* ExportDeclarationNamed */:
 			return viewExportDeclarationNamed(data, tree);
-		case 504 /* ExportDeclarationFrom */:
+		case 505 /* ExportDeclarationFrom */:
 			return viewExportDeclarationFrom(data, tree);
-		case 505 /* ExportDeclarationNamespace */:
+		case 506 /* ExportDeclarationNamespace */:
 			return viewExportDeclarationNamespace(data, tree);
-		case 506 /* ExportDeclarationAll */:
+		case 507 /* ExportDeclarationAll */:
 			return viewExportDeclarationAll(data, tree);
-		case 507 /* ExportAssignmentDefault */:
+		case 508 /* ExportAssignmentDefault */:
 			return viewExportAssignmentDefault(data, tree);
-		case 508 /* ExportAssignmentEquals */:
+		case 509 /* ExportAssignmentEquals */:
 			return viewExportAssignmentEquals(data, tree);
-		case 509 /* ExportedDeclarationPlain */:
+		case 510 /* ExportedDeclarationPlain */:
 			return viewExportedDeclarationPlain(data, tree);
-		case 510 /* ExportedDeclarationDefault */:
+		case 511 /* ExportedDeclarationDefault */:
 			return viewExportedDeclarationDefault(data, tree);
-		case 516 /* ReceiverParameterDeclaration */:
+		case 517 /* ReceiverParameterDeclaration */:
 			return viewReceiverParameterDeclaration(data, tree);
-		case 517 /* FormalParametersElementsReceiver */:
+		case 518 /* FormalParametersElementsReceiver */:
 			return viewFormalParametersElementsReceiver(data, tree);
-		case 518 /* FormalParametersElementsReceiverGroup */:
+		case 519 /* FormalParametersElementsReceiverGroup */:
 			return viewFormalParametersElementsReceiverGroup(data, tree);
 		case 249 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
@@ -12772,7 +12772,7 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewQualifiedIdentifier(data, tree);
 		case 485 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 551 /* InterfaceBody */:
+		case 552 /* InterfaceBody */:
 			return viewInterfaceBody(data, tree);
 		case 455 /* OrTypeExpression */:
 			return viewOrTypeExpression(data, tree);

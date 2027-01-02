@@ -7346,18 +7346,69 @@ type _I26 =
 	| CsharpMap['nodes']['declaration.member.enum_member']
 	| Unmapped<'csharp:preproc_if_in_enum_member_declaration'>;
 type _I27 =
+	| 'bool'
+	| 'byte'
+	| 'char'
+	| 'decimal'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'nint'
+	| 'nuint'
+	| 'object'
+	| 'sbyte'
+	| 'short'
+	| 'string'
+	| 'uint'
+	| 'ulong'
+	| 'ushort'
+	| 'void'
+	| Text<CsharpMap, 'identifier.simple'>
+	| Text<CsharpMap, 'type.primitive.boolean'>
+	| Text<CsharpMap, 'type.primitive.character'>
+	| Text<CsharpMap, 'type.primitive.decimal'>
+	| Text<CsharpMap, 'type.primitive.floating.float32'>
+	| Text<CsharpMap, 'type.primitive.floating.float64'>
+	| Text<CsharpMap, 'type.primitive.integral.int16'>
+	| Text<CsharpMap, 'type.primitive.integral.int32'>
+	| Text<CsharpMap, 'type.primitive.integral.int64'>
+	| Text<CsharpMap, 'type.primitive.integral.int8'>
+	| Text<CsharpMap, 'type.primitive.integral.size'>
+	| Text<CsharpMap, 'type.primitive.object'>
+	| Text<CsharpMap, 'type.primitive.string'>
+	| Text<CsharpMap, 'type.primitive.void'>
+	| ArmInput<BuildInput<CsharpMap, 'identifier.qualified'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<CsharpMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
+	| CsharpMap['nodes']['identifier.qualified']
+	| ArmInput<BuildInput<CsharpMap, 'identifier.qualified.alias'>, identifier_qualified_alias$Slots>
+	| ArmInput<TailInput<CsharpMap, 'identifier.qualified.alias', 'alias'>, identifier_qualified_alias$Slots>
+	| CsharpMap['nodes']['identifier.qualified.alias']
+	| BuildInput<CsharpMap, 'identifier.simple'>
+	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
+	| CsharpMap['nodes']['identifier.simple']
+	| ArmInput<
+			BuildInput<CsharpMap, 'type.expression.instantiation', 'generic_name'>,
+			type_expression_instantiation$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation', 'generic_name'>,
+			type_expression_instantiation$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation'];
+type _I28 =
 	| ArmInput<
 			PathInput<CsharpMap, 'declaration.variable', never, 'using_variable_declarator' | 'variable_declarator'>,
 			declaration_variable$322$Slots
 	  >
 	| CsharpMap['nodes']['declaration.variable'];
-type _I28 =
+type _I29 =
 	| ArmInput<
 			PathInput<CsharpMap, 'declaration.variable', never, 'using_variable_declarator' | 'variable_declarator'>,
 			declaration_variable$323$Slots
 	  >
 	| CsharpMap['nodes']['declaration.variable'];
-type _I29 =
+type _I30 =
 	| Text<CsharpMap, 'identifier.simple'>
 	| BuildInput<CsharpMap, 'identifier.simple'>
 	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -7365,12 +7416,12 @@ type _I29 =
 	| PathInput<CsharpMap, 'pattern.expression.collection.tuple', never, 'tuple_pattern'>
 	| TailInput<CsharpMap, 'pattern.expression.collection.tuple', 'tuple', 'tuple_pattern'>
 	| CsharpMap['nodes']['pattern.expression.collection.tuple'];
-type _I30 =
+type _I31 =
 	| Text<CsharpMap, 'identifier.simple'>
 	| BuildInput<CsharpMap, 'identifier.simple'>
 	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
 	| CsharpMap['nodes']['identifier.simple'];
-type _I31 =
+type _I32 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -7464,7 +7515,7 @@ type _I31 =
 	| ArmInput<BuildInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
 	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
 	| CsharpMap['nodes']['type.scoped'];
-type _I32 =
+type _I33 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -7921,7 +7972,7 @@ type _I32 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I33 =
+type _I34 =
 	| '_'
 	| 'base'
 	| 'bool'
@@ -8465,7 +8516,7 @@ type _I33 =
 	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
 	| CsharpMap['nodes']['type.scoped']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I34 =
+type _I35 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -8638,14 +8689,94 @@ type _I34 =
 	| BuildInput<CsharpMap, 'literal.string.verbatim'>
 	| TailInput<CsharpMap, 'literal.string.verbatim', 'string.verbatim'>
 	| CsharpMap['nodes']['literal.string.verbatim'];
-type _I35 =
+type _I36 =
+	| 'bool'
+	| 'byte'
+	| 'char'
+	| 'decimal'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'nint'
+	| 'nuint'
+	| 'object'
+	| 'sbyte'
+	| 'short'
+	| 'string'
+	| 'uint'
+	| 'ulong'
+	| 'ushort'
+	| 'var'
+	| 'void'
+	| Text<CsharpMap, 'identifier.simple'>
+	| Text<CsharpMap, 'type.inferred'>
+	| Text<CsharpMap, 'type.primitive.boolean'>
+	| Text<CsharpMap, 'type.primitive.character'>
+	| Text<CsharpMap, 'type.primitive.decimal'>
+	| Text<CsharpMap, 'type.primitive.floating.float32'>
+	| Text<CsharpMap, 'type.primitive.floating.float64'>
+	| Text<CsharpMap, 'type.primitive.integral.int16'>
+	| Text<CsharpMap, 'type.primitive.integral.int32'>
+	| Text<CsharpMap, 'type.primitive.integral.int64'>
+	| Text<CsharpMap, 'type.primitive.integral.int8'>
+	| Text<CsharpMap, 'type.primitive.integral.size'>
+	| Text<CsharpMap, 'type.primitive.object'>
+	| Text<CsharpMap, 'type.primitive.string'>
+	| Text<CsharpMap, 'type.primitive.void'>
+	| ArmInput<BuildInput<CsharpMap, 'identifier.qualified'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<CsharpMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
+	| CsharpMap['nodes']['identifier.qualified']
+	| ArmInput<BuildInput<CsharpMap, 'identifier.qualified.alias'>, identifier_qualified_alias$Slots>
+	| ArmInput<TailInput<CsharpMap, 'identifier.qualified.alias', 'alias'>, identifier_qualified_alias$Slots>
+	| CsharpMap['nodes']['identifier.qualified.alias']
+	| BuildInput<CsharpMap, 'identifier.simple'>
+	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
+	| CsharpMap['nodes']['identifier.simple']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
+	| CsharpMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.function.pointer'>, type_expression_function_pointer$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.function.pointer', 'pointer'>,
+			type_expression_function_pointer$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.function.pointer']
+	| ArmInput<
+			BuildInput<CsharpMap, 'type.expression.instantiation', 'generic_name'>,
+			type_expression_instantiation$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation', 'generic_name'>,
+			type_expression_instantiation$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation']
+	| ArmInput<
+			BuildInput<CsharpMap, 'type.expression.instantiation.nullable'>,
+			type_expression_instantiation_nullable$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation.nullable', 'nullable'>,
+			type_expression_instantiation_nullable$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation.nullable']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.reference'>, type_expression_reference$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
+	| CsharpMap['nodes']['type.expression.reference']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
+	| CsharpMap['nodes']['type.expression.reference.raw']
+	| ArmInput<BuildInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
+	| CsharpMap['nodes']['type.scoped'];
+type _I37 =
 	| ArmInput<BuildInput<CsharpMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<CsharpMap, 'expression.member', 'member'>, expression_member$Slots>
 	| CsharpMap['nodes']['expression.member']
 	| ArmInput<BuildInput<CsharpMap, 'expression.member.pointer'>, expression_member_pointer$Slots>
 	| ArmInput<TailInput<CsharpMap, 'expression.member.pointer', 'pointer'>, expression_member_pointer$Slots>
 	| CsharpMap['nodes']['expression.member.pointer'];
-type _I36 =
+type _I38 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -8827,10 +8958,10 @@ type _I36 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I37 =
+type _I39 =
 	| ArmInput<PathInput<CsharpMap, 'type.element.dimension'>, type_element_dimension$Slots>
 	| CsharpMap['nodes']['type.element.dimension'];
-type _I38 =
+type _I40 =
 	| null
 	| 'base'
 	| 'false'
@@ -9285,7 +9416,7 @@ type _I38 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I39 =
+type _I41 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -9357,7 +9488,7 @@ type _I39 =
 	| ArmInput<BuildInput<CsharpMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<CsharpMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| CsharpMap['nodes']['type.expression.reference.raw'];
-type _I40 =
+type _I42 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -9814,7 +9945,7 @@ type _I40 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I41 =
+type _I43 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -10271,13 +10402,13 @@ type _I41 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I42 =
+type _I44 =
 	| ArmInput<PathInput<CsharpMap, 'clause.comprehension.into'>, clause_comprehension_into$Slots>
 	| CsharpMap['nodes']['clause.comprehension.into'];
-type _I43 =
+type _I45 =
 	| PathInput<CsharpMap, 'expression.interpolation.format'>
 	| CsharpMap['nodes']['expression.interpolation.format'];
-type _I44 =
+type _I46 =
 	| Text<CsharpMap, 'identifier.simple'>
 	| ArmInput<BuildInput<CsharpMap, 'declaration.parameter', 'parameter'>, declaration_parameter$311$Slots>
 	| ArmInput<TailInput<CsharpMap, 'declaration.parameter', 'parameter', 'parameter'>, declaration_parameter$311$Slots>
@@ -10315,7 +10446,7 @@ type _I44 =
 	| BuildInput<CsharpMap, 'identifier.simple'>
 	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
 	| CsharpMap['nodes']['identifier.simple'];
-type _I45 =
+type _I47 =
 	| 'base'
 	| 'bool'
 	| 'byte'
@@ -10531,7 +10662,7 @@ type _I45 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I46 =
+type _I48 =
 	| Text<CsharpMap, 'identifier.simple'>
 	| BuildInput<CsharpMap, 'identifier.simple'>
 	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -10545,7 +10676,7 @@ type _I46 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I47 =
+type _I49 =
 	| 'base'
 	| 'bool'
 	| 'byte'
@@ -10758,7 +10889,7 @@ type _I47 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I48 =
+type _I50 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -11191,7 +11322,7 @@ type _I48 =
 	| TailInput<CsharpMap, 'literal.string.verbatim', 'string.verbatim'>
 	| CsharpMap['nodes']['literal.string.verbatim']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I49 =
+type _I51 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -11266,7 +11397,7 @@ type _I49 =
 			readonly $value: number;
 	  }
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I50 =
+type _I52 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -11463,10 +11594,10 @@ type _I50 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I51 =
+type _I53 =
 	| ArmInput<PathInput<CsharpMap, 'clause.case.match'>, clause_case_match$Slots>
 	| CsharpMap['nodes']['clause.case.match'];
-type _I52 =
+type _I54 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -11639,10 +11770,10 @@ type _I52 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I53 =
+type _I55 =
 	| ArmInput<PathInput<CsharpMap, 'element.struct.field'>, element_struct_field$Slots>
 	| CsharpMap['nodes']['element.struct.field'];
-type _I54 =
+type _I56 =
 	| ';'
 	| 'break;'
 	| 'continue;'
@@ -12283,44 +12414,44 @@ type _I54 =
 	| ArmInput<TailInput<CsharpMap, 'statement.try', 'try'>, statement_try$Slots>
 	| CsharpMap['nodes']['statement.try']
 	| Unmapped<'csharp:preproc_if_in_top_level'>;
-type _I55 =
-	| Text<CsharpMap, 'identifier.simple'>
-	| BuildInput<CsharpMap, 'identifier.simple'>
-	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
-	| CsharpMap['nodes']['identifier.simple']
-	| ArmInput<
-			PathInput<CsharpMap, 'type.expression.instantiation', never, 'generic_name$593' | 'generic_name'>,
-			type_expression_instantiation$Slots
-	  >
-	| ArmInput<
-			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation', 'generic_name$593' | 'generic_name'>,
-			type_expression_instantiation$Slots
-	  >
-	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I56 =
-	| Text<CsharpMap, 'identifier.simple'>
-	| BuildInput<CsharpMap, 'identifier.simple'>
-	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
-	| CsharpMap['nodes']['identifier.simple']
-	| ArmInput<
-			PathInput<CsharpMap, 'type.expression.instantiation', never, 'generic_name$593' | 'generic_name'>,
-			type_expression_instantiation$593$Slots
-	  >
-	| ArmInput<
-			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation', 'generic_name$593' | 'generic_name'>,
-			type_expression_instantiation$593$Slots
-	  >
-	| CsharpMap['nodes']['type.expression.instantiation'];
 type _I57 =
+	| Text<CsharpMap, 'identifier.simple'>
+	| BuildInput<CsharpMap, 'identifier.simple'>
+	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
+	| CsharpMap['nodes']['identifier.simple']
+	| ArmInput<
+			PathInput<CsharpMap, 'type.expression.instantiation', never, 'generic_name$593' | 'generic_name'>,
+			type_expression_instantiation$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation', 'generic_name$593' | 'generic_name'>,
+			type_expression_instantiation$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation'];
+type _I58 =
+	| Text<CsharpMap, 'identifier.simple'>
+	| BuildInput<CsharpMap, 'identifier.simple'>
+	| TailInput<CsharpMap, 'identifier.simple', 'simple' | 'identifier'>
+	| CsharpMap['nodes']['identifier.simple']
+	| ArmInput<
+			PathInput<CsharpMap, 'type.expression.instantiation', never, 'generic_name$593' | 'generic_name'>,
+			type_expression_instantiation$593$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation', 'generic_name$593' | 'generic_name'>,
+			type_expression_instantiation$593$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation'];
+type _I59 =
 	| string
 	| {
 			readonly $path: 'literal.string.escape';
 			readonly $value: string;
 	  }
 	| CsharpMap['nodes']['literal.string.escape'];
-type _I58 = 'D' | 'F' | 'M' | 'd' | 'f' | 'm';
-type _I59 = 'L' | 'LU' | 'Lu' | 'U' | 'UL' | 'Ul' | 'l' | 'lU' | 'lu' | 'u' | 'uL' | 'ul';
-type _I60 =
+type _I60 = 'D' | 'F' | 'M' | 'd' | 'f' | 'm';
+type _I61 = 'L' | 'LU' | 'Lu' | 'U' | 'UL' | 'Ul' | 'l' | 'lU' | 'lu' | 'u' | 'uL' | 'ul';
+type _I62 =
 	| Text<CsharpMap, 'literal.string.text'>
 	| BuildInput<CsharpMap, 'literal.string.escape'>
 	| TailInput<CsharpMap, 'literal.string.escape', 'escape'>
@@ -12328,7 +12459,7 @@ type _I60 =
 	| BuildInput<CsharpMap, 'literal.string.text', 'string_literal_content'>
 	| TailInput<CsharpMap, 'literal.string.text', 'text', 'string_literal_content'>
 	| CsharpMap['nodes']['literal.string.text'];
-type _I61 =
+type _I63 =
 	| Text<CsharpMap, 'literal.string.text'>
 	| ArmInput<PathInput<CsharpMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<CsharpMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
@@ -12339,7 +12470,7 @@ type _I61 =
 	| BuildInput<CsharpMap, 'literal.string.text', 'string_content'>
 	| TailInput<CsharpMap, 'literal.string.text', 'text', 'string_content'>
 	| CsharpMap['nodes']['literal.string.text'];
-type _I62 =
+type _I64 =
 	| Text<CsharpMap, 'literal.string.text'>
 	| ArmInput<PathInput<CsharpMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<CsharpMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
@@ -12347,7 +12478,7 @@ type _I62 =
 	| BuildInput<CsharpMap, 'literal.string.text', 'string_content'>
 	| TailInput<CsharpMap, 'literal.string.text', 'text', 'string_content'>
 	| CsharpMap['nodes']['literal.string.text'];
-type _I63 =
+type _I65 =
 	| '_'
 	| Text<CsharpMap, 'identifier.simple'>
 	| Text<CsharpMap, 'pattern.wildcard'>
@@ -12357,7 +12488,7 @@ type _I63 =
 	| BuildInput<CsharpMap, 'pattern.expression.collection.tuple'>
 	| TailInput<CsharpMap, 'pattern.expression.collection.tuple', 'tuple'>
 	| CsharpMap['nodes']['pattern.expression.collection.tuple'];
-type _I64 =
+type _I66 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -12425,7 +12556,7 @@ type _I64 =
 			type_expression_instantiation_nullable$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation.nullable'];
-type _I65 =
+type _I67 =
 	| 'false'
 	| 'true'
 	| Text<CsharpMap, 'identifier.simple'>
@@ -12875,7 +13006,7 @@ type _I65 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I66 =
+type _I68 =
 	| '_'
 	| 'base'
 	| 'false'
@@ -13355,7 +13486,7 @@ type _I66 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I67 =
+type _I69 =
 	| '..'
 	| '_'
 	| 'base'
@@ -13836,20 +13967,20 @@ type _I67 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I68 =
+type _I70 =
 	| ArmInput<
 			PathInput<CsharpMap, 'declaration.variable', never, 'variable_declaration'>,
 			declaration_variable$320$Slots
 	  >
 	| CsharpMap['nodes']['declaration.variable'];
-type _I69 =
+type _I71 =
 	| ArmInput<BuildInput<CsharpMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<CsharpMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| CsharpMap['nodes']['declaration.import.specifier']
 	| ArmInput<BuildInput<CsharpMap, 'declaration.import.wildcard'>, declaration_import_wildcard$Slots>
 	| ArmInput<TailInput<CsharpMap, 'declaration.import.wildcard', 'wildcard'>, declaration_import_wildcard$Slots>
 	| CsharpMap['nodes']['declaration.import.wildcard'];
-type _I70 =
+type _I72 =
 	| ArmInput<BuildInput<CsharpMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<CsharpMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 	| CsharpMap['nodes']['expression.assignment']
@@ -13976,7 +14107,7 @@ type _I70 =
 	| ArmInput<BuildInput<CsharpMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<CsharpMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 	| CsharpMap['nodes']['expression.update.increment'];
-type _I71 =
+type _I73 =
 	| ArmInput<BuildInput<CsharpMap, 'declaration.variable', 'variable_declaration'>, declaration_variable$320$Slots>
 	| ArmInput<
 			TailInput<CsharpMap, 'declaration.variable', 'variable', 'variable_declaration'>,
@@ -14109,7 +14240,7 @@ type _I71 =
 	| ArmInput<BuildInput<CsharpMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<CsharpMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 	| CsharpMap['nodes']['expression.update.increment'];
-type _I72 =
+type _I74 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -14572,7 +14703,7 @@ type _I72 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I73 =
+type _I75 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -15035,10 +15166,10 @@ type _I73 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I74 =
+type _I76 =
 	| ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| CsharpMap['nodes']['clause.case.switch'];
-type _I75 =
+type _I77 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -15087,8 +15218,8 @@ type _I75 =
 			readonly $value: number;
 	  }
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I76 = ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots> | CsharpMap['nodes']['clause.catch'];
-type _I77 =
+type _I78 = ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots> | CsharpMap['nodes']['clause.catch'];
+type _I79 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -15174,7 +15305,7 @@ type _I77 =
 	| ArmInput<BuildInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
 	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
 	| CsharpMap['nodes']['type.scoped'];
-type _I78 =
+type _I80 =
 	| 'Cdecl'
 	| 'Fastcall'
 	| 'Stdcall'
@@ -15184,7 +15315,7 @@ type _I78 =
 	| BuildInput<CsharpMap, 'identifier.simple'>
 	| TailInput<CsharpMap, 'identifier.simple', 'identifier'>
 	| CsharpMap['nodes']['identifier.simple'];
-type _I79 =
+type _I81 =
 	| ArmInput<
 			BuildInput<CsharpMap, 'declaration.parameter', 'function_pointer_parameter'>,
 			declaration_parameter$341$Slots
@@ -15221,7 +15352,7 @@ type _I79 =
 			declaration_parameter_output$341$Slots
 	  >
 	| CsharpMap['nodes']['declaration.parameter.output'];
-type _I80 =
+type _I82 =
 	| null
 	| 'bool'
 	| 'byte'
@@ -15305,7 +15436,7 @@ type _I80 =
 	| ArmInput<BuildInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
 	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
 	| CsharpMap['nodes']['type.scoped'];
-type _I81 =
+type _I83 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -15362,7 +15493,7 @@ type _I81 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I82 =
+type _I84 =
 	| Text<CsharpMap, 'identifier.simple'>
 	| ArmInput<BuildInput<CsharpMap, 'identifier.qualified'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<CsharpMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
@@ -196473,7 +196604,7 @@ const declaration_parameter$341_type = (value: declaration_parameter$341$Slots['
 					if (value === 'var') return 332;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -196494,7 +196625,7 @@ const declaration_parameter$341_type = (value: declaration_parameter$341$Slots['
 				if (value === 'var') return 332;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -196563,7 +196694,7 @@ const declaration_parameter$341_type = (value: declaration_parameter$341$Slots['
 																					: statesOnly(value, 'nuint')
 																						? 67
 																						: identifier_simple$1(
-																								admittedStructure(value, refusedWords4, 'FunctionPointerParameter.type')
+																								admittedStructure(value, refusedWords2, 'FunctionPointerParameter.type')
 																							);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -197214,7 +197345,7 @@ const declaration_parameter_input$341_type = (value: declaration_parameter_input
 					if (value === 'var') return 332;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -197235,7 +197366,7 @@ const declaration_parameter_input$341_type = (value: declaration_parameter_input
 				if (value === 'var') return 332;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -197304,7 +197435,7 @@ const declaration_parameter_input$341_type = (value: declaration_parameter_input
 																					: statesOnly(value, 'nuint')
 																						? 67
 																						: identifier_simple$1(
-																								admittedStructure(value, refusedWords4, 'FunctionPointerParameter.type')
+																								admittedStructure(value, refusedWords2, 'FunctionPointerParameter.type')
 																							);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -197963,7 +198094,7 @@ const declaration_parameter_input_output$341_type = (value: declaration_paramete
 					if (value === 'var') return 332;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -197984,7 +198115,7 @@ const declaration_parameter_input_output$341_type = (value: declaration_paramete
 				if (value === 'var') return 332;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -198053,7 +198184,7 @@ const declaration_parameter_input_output$341_type = (value: declaration_paramete
 																					: statesOnly(value, 'nuint')
 																						? 67
 																						: identifier_simple$1(
-																								admittedStructure(value, refusedWords4, 'FunctionPointerParameter.type')
+																								admittedStructure(value, refusedWords2, 'FunctionPointerParameter.type')
 																							);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -199273,7 +199404,7 @@ const declaration_parameter_output$341_type = (value: declaration_parameter_outp
 					if (value === 'var') return 332;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -199294,7 +199425,7 @@ const declaration_parameter_output$341_type = (value: declaration_parameter_outp
 				if (value === 'var') return 332;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'FunctionPointerParameter.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'FunctionPointerParameter.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -199363,7 +199494,7 @@ const declaration_parameter_output$341_type = (value: declaration_parameter_outp
 																					: statesOnly(value, 'nuint')
 																						? 67
 																						: identifier_simple$1(
-																								admittedStructure(value, refusedWords4, 'FunctionPointerParameter.type')
+																								admittedStructure(value, refusedWords2, 'FunctionPointerParameter.type')
 																							);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -229749,7 +229880,7 @@ const declaration_type_enum$580_name = (value: declaration_type_enum$580_name$It
 			return unbuilt('declaration.type.enum.name', value);
 	}
 };
-type declaration_type_enum$580_underlyingType$Item = _I11;
+type declaration_type_enum$580_underlyingType$Item = _I27;
 const declaration_type_enum$580_underlyingType = (value: declaration_type_enum$Slots['underlyingType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -229787,8 +229918,6 @@ const declaration_type_enum$580_underlyingType = (value: declaration_type_enum$S
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -229796,24 +229925,53 @@ const declaration_type_enum$580_underlyingType = (value: declaration_type_enum$S
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.underlyingType', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.underlyingType', value);
 	}
@@ -229828,31 +229986,48 @@ const declaration_type_enum$580_underlyingType = (value: declaration_type_enum$S
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.underlyingType', value);
 	}
@@ -229910,7 +230085,7 @@ const declaration_type_enum$581_name = (value: declaration_type_enum$581_name$It
 			return unbuilt('declaration.type.enum.name', value);
 	}
 };
-type declaration_type_enum$581_underlyingType$Item = _I11;
+type declaration_type_enum$581_underlyingType$Item = _I27;
 const declaration_type_enum$581_underlyingType = (value: declaration_type_enum$Slots['underlyingType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -229948,8 +230123,6 @@ const declaration_type_enum$581_underlyingType = (value: declaration_type_enum$S
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -229957,24 +230130,53 @@ const declaration_type_enum$581_underlyingType = (value: declaration_type_enum$S
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.underlyingType', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.underlyingType', value);
 	}
@@ -229989,31 +230191,48 @@ const declaration_type_enum$581_underlyingType = (value: declaration_type_enum$S
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.underlyingType', value);
 	}
@@ -230093,7 +230312,7 @@ const declaration_type_enum_private$580_name = (value: declaration_type_enum_pri
 			return unbuilt('declaration.type.enum.private.name', value);
 	}
 };
-type declaration_type_enum_private$580_underlyingType$Item = _I11;
+type declaration_type_enum_private$580_underlyingType$Item = _I27;
 const declaration_type_enum_private$580_underlyingType = (
 	value: declaration_type_enum_private$Slots['underlyingType']
 ) => {
@@ -230133,8 +230352,6 @@ const declaration_type_enum_private$580_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -230142,9 +230359,46 @@ const declaration_type_enum_private$580_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -230154,15 +230408,7 @@ const declaration_type_enum_private$580_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.private.underlyingType', value);
 	}
@@ -230178,31 +230424,48 @@ const declaration_type_enum_private$580_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.private.underlyingType', value);
 	}
@@ -230260,7 +230523,7 @@ const declaration_type_enum_private$581_name = (value: declaration_type_enum_pri
 			return unbuilt('declaration.type.enum.private.name', value);
 	}
 };
-type declaration_type_enum_private$581_underlyingType$Item = _I11;
+type declaration_type_enum_private$581_underlyingType$Item = _I27;
 const declaration_type_enum_private$581_underlyingType = (
 	value: declaration_type_enum_private$Slots['underlyingType']
 ) => {
@@ -230300,8 +230563,6 @@ const declaration_type_enum_private$581_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -230309,9 +230570,46 @@ const declaration_type_enum_private$581_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -230321,15 +230619,7 @@ const declaration_type_enum_private$581_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.private.underlyingType', value);
 	}
@@ -230345,31 +230635,48 @@ const declaration_type_enum_private$581_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.private.underlyingType', value);
 	}
@@ -230455,7 +230762,7 @@ const declaration_type_enum_private_file$580_name = (value: declaration_type_enu
 			return unbuilt('declaration.type.enum.private.file.name', value);
 	}
 };
-type declaration_type_enum_private_file$580_underlyingType$Item = _I11;
+type declaration_type_enum_private_file$580_underlyingType$Item = _I27;
 const declaration_type_enum_private_file$580_underlyingType = (
 	value: declaration_type_enum_private_file$Slots['underlyingType']
 ) => {
@@ -230495,8 +230802,6 @@ const declaration_type_enum_private_file$580_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -230504,9 +230809,46 @@ const declaration_type_enum_private_file$580_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -230516,15 +230858,7 @@ const declaration_type_enum_private_file$580_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.private.file.underlyingType', value);
 	}
@@ -230540,31 +230874,48 @@ const declaration_type_enum_private_file$580_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.private.file.underlyingType', value);
 	}
@@ -230628,7 +230979,7 @@ const declaration_type_enum_private_file$581_name = (value: declaration_type_enu
 			return unbuilt('declaration.type.enum.private.file.name', value);
 	}
 };
-type declaration_type_enum_private_file$581_underlyingType$Item = _I11;
+type declaration_type_enum_private_file$581_underlyingType$Item = _I27;
 const declaration_type_enum_private_file$581_underlyingType = (
 	value: declaration_type_enum_private_file$Slots['underlyingType']
 ) => {
@@ -230668,8 +231019,6 @@ const declaration_type_enum_private_file$581_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -230677,9 +231026,46 @@ const declaration_type_enum_private_file$581_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -230689,15 +231075,7 @@ const declaration_type_enum_private_file$581_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.private.file.underlyingType', value);
 	}
@@ -230713,31 +231091,48 @@ const declaration_type_enum_private_file$581_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.private.file.underlyingType', value);
 	}
@@ -230835,7 +231230,7 @@ const declaration_type_enum_private_protected$580_name = (
 			return unbuilt('declaration.type.enum.private.protected.name', value);
 	}
 };
-type declaration_type_enum_private_protected$580_underlyingType$Item = _I11;
+type declaration_type_enum_private_protected$580_underlyingType$Item = _I27;
 const declaration_type_enum_private_protected$580_underlyingType = (
 	value: declaration_type_enum_private_protected$Slots['underlyingType']
 ) => {
@@ -230875,8 +231270,6 @@ const declaration_type_enum_private_protected$580_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -230884,9 +231277,46 @@ const declaration_type_enum_private_protected$580_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -230896,15 +231326,7 @@ const declaration_type_enum_private_protected$580_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.private.protected.underlyingType', value);
 	}
@@ -230920,31 +231342,48 @@ const declaration_type_enum_private_protected$580_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.private.protected.underlyingType', value);
 	}
@@ -231014,7 +231453,7 @@ const declaration_type_enum_private_protected$581_name = (
 			return unbuilt('declaration.type.enum.private.protected.name', value);
 	}
 };
-type declaration_type_enum_private_protected$581_underlyingType$Item = _I11;
+type declaration_type_enum_private_protected$581_underlyingType$Item = _I27;
 const declaration_type_enum_private_protected$581_underlyingType = (
 	value: declaration_type_enum_private_protected$Slots['underlyingType']
 ) => {
@@ -231054,8 +231493,6 @@ const declaration_type_enum_private_protected$581_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -231063,9 +231500,46 @@ const declaration_type_enum_private_protected$581_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -231075,15 +231549,7 @@ const declaration_type_enum_private_protected$581_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.private.protected.underlyingType', value);
 	}
@@ -231099,31 +231565,48 @@ const declaration_type_enum_private_protected$581_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.private.protected.underlyingType', value);
 	}
@@ -231203,7 +231686,7 @@ const declaration_type_enum_protected$580_name = (value: declaration_type_enum_p
 			return unbuilt('declaration.type.enum.protected.name', value);
 	}
 };
-type declaration_type_enum_protected$580_underlyingType$Item = _I11;
+type declaration_type_enum_protected$580_underlyingType$Item = _I27;
 const declaration_type_enum_protected$580_underlyingType = (
 	value: declaration_type_enum_protected$Slots['underlyingType']
 ) => {
@@ -231243,8 +231726,6 @@ const declaration_type_enum_protected$580_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -231252,9 +231733,46 @@ const declaration_type_enum_protected$580_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -231264,15 +231782,7 @@ const declaration_type_enum_protected$580_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.protected.underlyingType', value);
 	}
@@ -231288,31 +231798,48 @@ const declaration_type_enum_protected$580_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.protected.underlyingType', value);
 	}
@@ -231370,7 +231897,7 @@ const declaration_type_enum_protected$581_name = (value: declaration_type_enum_p
 			return unbuilt('declaration.type.enum.protected.name', value);
 	}
 };
-type declaration_type_enum_protected$581_underlyingType$Item = _I11;
+type declaration_type_enum_protected$581_underlyingType$Item = _I27;
 const declaration_type_enum_protected$581_underlyingType = (
 	value: declaration_type_enum_protected$Slots['underlyingType']
 ) => {
@@ -231410,8 +231937,6 @@ const declaration_type_enum_protected$581_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -231419,9 +231944,46 @@ const declaration_type_enum_protected$581_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -231431,15 +231993,7 @@ const declaration_type_enum_protected$581_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.protected.underlyingType', value);
 	}
@@ -231455,31 +232009,48 @@ const declaration_type_enum_protected$581_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.protected.underlyingType', value);
 	}
@@ -231577,7 +232148,7 @@ const declaration_type_enum_protected_internal$580_name = (
 			return unbuilt('declaration.type.enum.protected.internal.name', value);
 	}
 };
-type declaration_type_enum_protected_internal$580_underlyingType$Item = _I11;
+type declaration_type_enum_protected_internal$580_underlyingType$Item = _I27;
 const declaration_type_enum_protected_internal$580_underlyingType = (
 	value: declaration_type_enum_protected_internal$Slots['underlyingType']
 ) => {
@@ -231617,8 +232188,6 @@ const declaration_type_enum_protected_internal$580_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -231626,9 +232195,46 @@ const declaration_type_enum_protected_internal$580_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -231638,15 +232244,7 @@ const declaration_type_enum_protected_internal$580_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.protected.internal.underlyingType', value);
 	}
@@ -231662,31 +232260,48 @@ const declaration_type_enum_protected_internal$580_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.protected.internal.underlyingType', value);
 	}
@@ -231756,7 +232371,7 @@ const declaration_type_enum_protected_internal$581_name = (
 			return unbuilt('declaration.type.enum.protected.internal.name', value);
 	}
 };
-type declaration_type_enum_protected_internal$581_underlyingType$Item = _I11;
+type declaration_type_enum_protected_internal$581_underlyingType$Item = _I27;
 const declaration_type_enum_protected_internal$581_underlyingType = (
 	value: declaration_type_enum_protected_internal$Slots['underlyingType']
 ) => {
@@ -231796,8 +232411,6 @@ const declaration_type_enum_protected_internal$581_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -231805,9 +232418,46 @@ const declaration_type_enum_protected_internal$581_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -231817,15 +232467,7 @@ const declaration_type_enum_protected_internal$581_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.protected.internal.underlyingType', value);
 	}
@@ -231841,31 +232483,48 @@ const declaration_type_enum_protected_internal$581_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.protected.internal.underlyingType', value);
 	}
@@ -231945,7 +232604,7 @@ const declaration_type_enum_public$580_name = (value: declaration_type_enum_publ
 			return unbuilt('declaration.type.enum.public.name', value);
 	}
 };
-type declaration_type_enum_public$580_underlyingType$Item = _I11;
+type declaration_type_enum_public$580_underlyingType$Item = _I27;
 const declaration_type_enum_public$580_underlyingType = (
 	value: declaration_type_enum_public$Slots['underlyingType']
 ) => {
@@ -231985,8 +232644,6 @@ const declaration_type_enum_public$580_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -231994,24 +232651,53 @@ const declaration_type_enum_public$580_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.public.underlyingType', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.public.underlyingType', value);
 	}
@@ -232026,31 +232712,48 @@ const declaration_type_enum_public$580_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.public.underlyingType', value);
 	}
@@ -232108,7 +232811,7 @@ const declaration_type_enum_public$581_name = (value: declaration_type_enum_publ
 			return unbuilt('declaration.type.enum.public.name', value);
 	}
 };
-type declaration_type_enum_public$581_underlyingType$Item = _I11;
+type declaration_type_enum_public$581_underlyingType$Item = _I27;
 const declaration_type_enum_public$581_underlyingType = (
 	value: declaration_type_enum_public$Slots['underlyingType']
 ) => {
@@ -232148,8 +232851,6 @@ const declaration_type_enum_public$581_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -232157,24 +232858,53 @@ const declaration_type_enum_public$581_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered('declaration.type.enum.public.underlyingType', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.public.underlyingType', value);
 	}
@@ -232189,31 +232919,48 @@ const declaration_type_enum_public$581_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.public.underlyingType', value);
 	}
@@ -232305,7 +233052,7 @@ const declaration_type_enum_public_internal$580_name = (value: declaration_type_
 			return unbuilt('declaration.type.enum.public.internal.name', value);
 	}
 };
-type declaration_type_enum_public_internal$580_underlyingType$Item = _I11;
+type declaration_type_enum_public_internal$580_underlyingType$Item = _I27;
 const declaration_type_enum_public_internal$580_underlyingType = (
 	value: declaration_type_enum_public_internal$Slots['underlyingType']
 ) => {
@@ -232345,8 +233092,6 @@ const declaration_type_enum_public_internal$580_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -232354,9 +233099,46 @@ const declaration_type_enum_public_internal$580_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -232366,15 +233148,7 @@ const declaration_type_enum_public_internal$580_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.public.internal.underlyingType', value);
 	}
@@ -232390,31 +233164,48 @@ const declaration_type_enum_public_internal$580_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.public.internal.underlyingType', value);
 	}
@@ -232478,7 +233269,7 @@ const declaration_type_enum_public_internal$581_name = (value: declaration_type_
 			return unbuilt('declaration.type.enum.public.internal.name', value);
 	}
 };
-type declaration_type_enum_public_internal$581_underlyingType$Item = _I11;
+type declaration_type_enum_public_internal$581_underlyingType$Item = _I27;
 const declaration_type_enum_public_internal$581_underlyingType = (
 	value: declaration_type_enum_public_internal$Slots['underlyingType']
 ) => {
@@ -232518,8 +233309,6 @@ const declaration_type_enum_public_internal$581_underlyingType = (
 				return 64;
 			case 'ushort':
 				return 65;
-			case 'var':
-				return 332;
 			case 'void':
 				return 68;
 			default:
@@ -232527,9 +233316,46 @@ const declaration_type_enum_public_internal$581_underlyingType = (
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
-				return b.identifier(admittedWord(value, refusedWords0, 'EnumBase.type'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'EnumBase.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -232539,15 +233365,7 @@ const declaration_type_enum_public_internal$581_underlyingType = (
 		);
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
-				]
-			)
-		)
+		if (seated(value, [1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 342]))
 			return value;
 		return unseated('declaration.type.enum.public.internal.underlyingType', value);
 	}
@@ -232563,31 +233381,48 @@ const declaration_type_enum_public_internal$581_underlyingType = (
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumBase.type'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$347(value);
-		case 'pointer':
-		case 'type.expression.function.pointer':
-			return type_expression_function_pointer$339(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'nint')
+																				? 66
+																				: statesOnly(value, 'nuint')
+																					? 67
+																					: identifier_simple$1(
+																							admittedStructure(value, refusedWords2, 'EnumBase.type')
+																						);
 		case 'instantiation':
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$329(value);
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return type_expression_instantiation_nullable$336(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$343(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return type_expression_reference_raw$337(value);
-		case 'scoped':
-		case 'type.scoped':
-			return type_scoped$345(value);
 		default:
 			return unbuilt('declaration.type.enum.public.internal.underlyingType', value);
 	}
@@ -258543,7 +259378,7 @@ const declaration_type_struct_record_public_internal$585_typeParameters$item = (
 			return unbuilt('declaration.type.struct.record.public.internal.typeParameters', value);
 	}
 };
-type declaration_variable$320_declarators$Item = _I27;
+type declaration_variable$320_declarators$Item = _I28;
 const declaration_variable$320_declarators = (value: declaration_variable$320$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -258565,7 +259400,7 @@ const declaration_variable$320_declarators = (value: declaration_variable$320$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$320_declarators$kind$Item = _I27;
+type declaration_variable$320_declarators$kind$Item = _I28;
 const declaration_variable$320_declarators$kind = (
 	value: declaration_variable$320$Slots['declarators']
 ): number | undefined => {
@@ -258691,7 +259526,7 @@ const declaration_variable$320_type = (value: declaration_variable$320$Slots['ty
 			return unbuilt('declaration.variable.type', value);
 	}
 };
-type declaration_variable$321_declarators$Item = _I28;
+type declaration_variable$321_declarators$Item = _I29;
 const declaration_variable$321_declarators = (value: declaration_variable$321$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -258713,7 +259548,7 @@ const declaration_variable$321_declarators = (value: declaration_variable$321$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$321_declarators$kind$Item = _I28;
+type declaration_variable$321_declarators$kind$Item = _I29;
 const declaration_variable$321_declarators$kind = (
 	value: declaration_variable$321$Slots['declarators']
 ): number | undefined => {
@@ -259254,7 +260089,7 @@ const declaration_variable$322_length = (value: declaration_variable$322$Slots['
 			return unbuilt('declaration.variable.length', value);
 	}
 };
-type declaration_variable$322_name$Item = _I29;
+type declaration_variable$322_name$Item = _I30;
 const declaration_variable$322_name = (value: declaration_variable$322_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -259686,7 +260521,7 @@ const declaration_variable$322_value = (value: declaration_variable$322$Slots['v
 			return unbuilt('declaration.variable.value', value);
 	}
 };
-type declaration_variable$323_name$Item = _I30;
+type declaration_variable$323_name$Item = _I31;
 const declaration_variable$323_name = (value: declaration_variable$323$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -260113,7 +260948,7 @@ const declaration_variable$323_value = (value: declaration_variable$323$Slots['v
 			return unbuilt('declaration.variable.value', value);
 	}
 };
-type declaration_variable$379_declarators$Item = _I27;
+type declaration_variable$379_declarators$Item = _I28;
 const declaration_variable$379_declarators = (value: declaration_variable$379$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -260135,7 +260970,7 @@ const declaration_variable$379_declarators = (value: declaration_variable$379$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$379_declarators$kind$Item = _I27;
+type declaration_variable$379_declarators$kind$Item = _I28;
 const declaration_variable$379_declarators$kind = (
 	value: declaration_variable$379$Slots['declarators']
 ): number | undefined => {
@@ -260261,7 +261096,7 @@ const declaration_variable$379_type = (value: declaration_variable$379$Slots['ty
 			return unbuilt('declaration.variable.type', value);
 	}
 };
-type declaration_variable$553_name$Item = _I29;
+type declaration_variable$553_name$Item = _I30;
 const declaration_variable$553_name = (value: declaration_variable$553_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -262182,7 +263017,7 @@ const element_predicate$290_bounded = (value: element_predicate$290_bounded$Item
 			return unbuilt('element.predicate.bounded', value);
 	}
 };
-type element_predicate$290_bounds$Item = _I31;
+type element_predicate$290_bounds$Item = _I32;
 const element_predicate$290_bounds = (value: element_predicate$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -263133,7 +263968,7 @@ const element_struct_field$467_value = (value: element_struct_field$Slots['value
 			return unbuilt('element.struct.field.value', value);
 	}
 };
-type expression_assignment$404_left$Item = _I32;
+type expression_assignment$404_left$Item = _I33;
 const expression_assignment$404_left = (value: expression_assignment$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -263934,7 +264769,7 @@ const expression_assignment$404_right = (value: expression_assignment$Slots['rig
 			return unbuilt('expression.assignment.right', value);
 	}
 };
-type expression_assignment_compound_add$404_left$Item = _I32;
+type expression_assignment_compound_add$404_left$Item = _I33;
 const expression_assignment_compound_add$404_left = (value: expression_assignment_compound_add$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -264735,7 +265570,7 @@ const expression_assignment_compound_add$404_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.add.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_and$404_left$Item = _I32;
+type expression_assignment_compound_bitwise_and$404_left$Item = _I33;
 const expression_assignment_compound_bitwise_and$404_left = (
 	value: expression_assignment_compound_bitwise_and$Slots['left']
 ) => {
@@ -265542,7 +266377,7 @@ const expression_assignment_compound_bitwise_and$404_right = (
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_or$404_left$Item = _I32;
+type expression_assignment_compound_bitwise_or$404_left$Item = _I33;
 const expression_assignment_compound_bitwise_or$404_left = (
 	value: expression_assignment_compound_bitwise_or$Slots['left']
 ) => {
@@ -266349,7 +267184,7 @@ const expression_assignment_compound_bitwise_or$404_right = (
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_xor$404_left$Item = _I32;
+type expression_assignment_compound_bitwise_xor$404_left$Item = _I33;
 const expression_assignment_compound_bitwise_xor$404_left = (
 	value: expression_assignment_compound_bitwise_xor$Slots['left']
 ) => {
@@ -267156,7 +267991,7 @@ const expression_assignment_compound_bitwise_xor$404_right = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 	}
 };
-type expression_assignment_compound_coalesce$404_left$Item = _I32;
+type expression_assignment_compound_coalesce$404_left$Item = _I33;
 const expression_assignment_compound_coalesce$404_left = (
 	value: expression_assignment_compound_coalesce$Slots['left']
 ) => {
@@ -267963,7 +268798,7 @@ const expression_assignment_compound_coalesce$404_right = (
 			return unbuilt('expression.assignment.compound.coalesce.right', value);
 	}
 };
-type expression_assignment_compound_divide$404_left$Item = _I32;
+type expression_assignment_compound_divide$404_left$Item = _I33;
 const expression_assignment_compound_divide$404_left = (value: expression_assignment_compound_divide$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -268766,7 +269601,7 @@ const expression_assignment_compound_divide$404_right = (
 			return unbuilt('expression.assignment.compound.divide.right', value);
 	}
 };
-type expression_assignment_compound_modulo$404_left$Item = _I32;
+type expression_assignment_compound_modulo$404_left$Item = _I33;
 const expression_assignment_compound_modulo$404_left = (value: expression_assignment_compound_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -269569,7 +270404,7 @@ const expression_assignment_compound_modulo$404_right = (
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 	}
 };
-type expression_assignment_compound_multiply$404_left$Item = _I32;
+type expression_assignment_compound_multiply$404_left$Item = _I33;
 const expression_assignment_compound_multiply$404_left = (
 	value: expression_assignment_compound_multiply$Slots['left']
 ) => {
@@ -270376,7 +271211,7 @@ const expression_assignment_compound_multiply$404_right = (
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 	}
 };
-type expression_assignment_compound_shift_left$404_left$Item = _I32;
+type expression_assignment_compound_shift_left$404_left$Item = _I33;
 const expression_assignment_compound_shift_left$404_left = (
 	value: expression_assignment_compound_shift_left$Slots['left']
 ) => {
@@ -271183,7 +272018,7 @@ const expression_assignment_compound_shift_left$404_right = (
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 	}
 };
-type expression_assignment_compound_shift_right$404_left$Item = _I32;
+type expression_assignment_compound_shift_right$404_left$Item = _I33;
 const expression_assignment_compound_shift_right$404_left = (
 	value: expression_assignment_compound_shift_right$Slots['left']
 ) => {
@@ -271990,7 +272825,7 @@ const expression_assignment_compound_shift_right$404_right = (
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 	}
 };
-type expression_assignment_compound_shift_right_unsigned$404_left$Item = _I32;
+type expression_assignment_compound_shift_right_unsigned$404_left$Item = _I33;
 const expression_assignment_compound_shift_right_unsigned$404_left = (
 	value: expression_assignment_compound_shift_right_unsigned$Slots['left']
 ) => {
@@ -272797,7 +273632,7 @@ const expression_assignment_compound_shift_right_unsigned$404_right = (
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 	}
 };
-type expression_assignment_compound_subtract$404_left$Item = _I32;
+type expression_assignment_compound_subtract$404_left$Item = _I33;
 const expression_assignment_compound_subtract$404_left = (
 	value: expression_assignment_compound_subtract$Slots['left']
 ) => {
@@ -287992,7 +288827,7 @@ const expression_binary_membership_instanceof$425_left = (
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 	}
 };
-type expression_binary_membership_instanceof$425_right$Item = _I33;
+type expression_binary_membership_instanceof$425_right$Item = _I34;
 const expression_binary_membership_instanceof$425_right = (
 	value: expression_binary_membership_instanceof$Slots['right']
 ) => {
@@ -291756,7 +292591,7 @@ const expression_call$428_arguments$item = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$428_callee$Item = _I34;
+type expression_call$428_callee$Item = _I35;
 const expression_call$428_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -291772,11 +292607,11 @@ const expression_call$428_callee = (value: expression_call$Slots['callee']) => {
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'InvocationExpression.function'));
+					return b.identifier(admittedWord(value, refusedWords3, 'InvocationExpression.function'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'InvocationExpression.function'));
+				return b.identifier(admittedWord(value, refusedWords3, 'InvocationExpression.function'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -291895,7 +292730,7 @@ const expression_call$428_callee = (value: expression_call$Slots['callee']) => {
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'InvocationExpression.function'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'InvocationExpression.function'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -291989,7 +292824,7 @@ const expression_call$428_callee = (value: expression_call$Slots['callee']) => {
 			return unbuilt('expression.call.callee', value);
 	}
 };
-type expression_call$428_callee$1$Item = _I34;
+type expression_call$428_callee$1$Item = _I35;
 const expression_call$428_callee$1 = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		if (
@@ -292671,7 +293506,7 @@ const expression_call_construct$445_arguments = (value: expression_call_construc
 			return unbuilt('expression.call.construct.arguments', value);
 	}
 };
-type expression_call_construct$445_callee$Item = _I11;
+type expression_call_construct$445_callee$Item = _I36;
 const expression_call_construct$445_callee = (value: expression_call_construct$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -292718,9 +293553,48 @@ const expression_call_construct$445_callee = (value: expression_call_construct$S
 					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
 						value
 					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'ObjectCreationExpression.callee'));
-				return b.identifier(admittedWord(value, refusedWords0, 'ObjectCreationExpression.callee'));
+				) {
+					if (value === 'bool') return 51;
+					if (value === 'byte') return 52;
+					if (value === 'char') return 53;
+					if (value === 'decimal') return 54;
+					if (value === 'double') return 55;
+					if (value === 'float') return 56;
+					if (value === 'int') return 57;
+					if (value === 'long') return 58;
+					if (value === 'object') return 59;
+					if (value === 'sbyte') return 60;
+					if (value === 'short') return 61;
+					if (value === 'string') return 62;
+					if (value === 'uint') return 63;
+					if (value === 'ulong') return 64;
+					if (value === 'ushort') return 65;
+					if (value === 'void') return 68;
+					if (value === 'var') return 332;
+					if (value === 'nint') return 66;
+					if (value === 'nuint') return 67;
+					return b.identifier(admittedWord(value, refusedWords2, 'ObjectCreationExpression.callee'));
+				}
+				if (value === 'bool') return 51;
+				if (value === 'byte') return 52;
+				if (value === 'char') return 53;
+				if (value === 'decimal') return 54;
+				if (value === 'double') return 55;
+				if (value === 'float') return 56;
+				if (value === 'int') return 57;
+				if (value === 'long') return 58;
+				if (value === 'object') return 59;
+				if (value === 'sbyte') return 60;
+				if (value === 'short') return 61;
+				if (value === 'string') return 62;
+				if (value === 'uint') return 63;
+				if (value === 'ulong') return 64;
+				if (value === 'ushort') return 65;
+				if (value === 'void') return 68;
+				if (value === 'var') return 332;
+				if (value === 'nint') return 66;
+				if (value === 'nuint') return 67;
+				return b.identifier(admittedWord(value, refusedWords2, 'ObjectCreationExpression.callee'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -292731,8 +293605,8 @@ const expression_call_construct$445_callee = (value: expression_call_construct$S
 			seated(
 				value,
 				[
-					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 331, 332, 333, 336,
-					337, 339, 342, 343, 345, 347
+					1, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 326, 328, 329, 332, 336, 337, 339,
+					342, 343, 345, 347
 				]
 			)
 		)
@@ -292750,10 +293624,51 @@ const expression_call_construct$445_callee = (value: expression_call_construct$S
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ObjectCreationExpression.callee'));
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$333(value);
+			return statesOnly(value, 'bool')
+				? 51
+				: statesOnly(value, 'byte')
+					? 52
+					: statesOnly(value, 'char')
+						? 53
+						: statesOnly(value, 'decimal')
+							? 54
+							: statesOnly(value, 'double')
+								? 55
+								: statesOnly(value, 'float')
+									? 56
+									: statesOnly(value, 'int')
+										? 57
+										: statesOnly(value, 'long')
+											? 58
+											: statesOnly(value, 'object')
+												? 59
+												: statesOnly(value, 'sbyte')
+													? 60
+													: statesOnly(value, 'short')
+														? 61
+														: statesOnly(value, 'string')
+															? 62
+															: statesOnly(value, 'uint')
+																? 63
+																: statesOnly(value, 'ulong')
+																	? 64
+																	: statesOnly(value, 'ushort')
+																		? 65
+																		: statesOnly(value, 'void')
+																			? 68
+																			: statesOnly(value, 'var')
+																				? 332
+																				: statesOnly(value, 'nint')
+																					? 66
+																					: statesOnly(value, 'nuint')
+																						? 67
+																						: identifier_simple$1(
+																								admittedStructure(
+																									value,
+																									refusedWords2,
+																									'ObjectCreationExpression.callee'
+																								)
+																							);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
 			return type_expression_collection_tuple$347(value);
@@ -294831,7 +295746,7 @@ const expression_call_member$428_arguments$item = (value: expression_call_member
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
-type expression_call_member$428_callee$Item = _I35;
+type expression_call_member$428_callee$Item = _I37;
 const expression_call_member$428_callee = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
@@ -295869,7 +296784,7 @@ const expression_cast_conditional$424_type = (value: expression_cast_conditional
 			return unbuilt('expression.cast.conditional.type', value);
 	}
 };
-type expression_cast_non_null$571_expression$Item = _I36;
+type expression_cast_non_null$571_expression$Item = _I38;
 const expression_cast_non_null$571_expression = (value: expression_cast_non_null$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -295885,11 +296800,11 @@ const expression_cast_non_null$571_expression = (value: expression_cast_non_null
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'PostfixUnaryExpressionNonNull.expression'));
+					return b.identifier(admittedWord(value, refusedWords3, 'PostfixUnaryExpressionNonNull.expression'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'PostfixUnaryExpressionNonNull.expression'));
+				return b.identifier(admittedWord(value, refusedWords3, 'PostfixUnaryExpressionNonNull.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -296017,7 +296932,7 @@ const expression_cast_non_null$571_expression = (value: expression_cast_non_null
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'PostfixUnaryExpressionNonNull.expression'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'PostfixUnaryExpressionNonNull.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -296513,7 +297428,7 @@ const expression_checked$427_expression = (value: expression_checked$Slots['expr
 			return unbuilt('expression.checked.expression', value);
 	}
 };
-type expression_collection_list$451_dimensions$Item = _I37;
+type expression_collection_list$451_dimensions$Item = _I39;
 const expression_collection_list$451_dimensions = (value: expression_collection_list$Slots['dimensions']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.collection.list.dimensions', value);
@@ -296934,7 +297849,7 @@ const expression_collection_list$451_elements = (value: expression_collection_li
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_list$451_lengths$Item = _I38;
+type expression_collection_list$451_lengths$Item = _I40;
 const expression_collection_list$451_lengths = (value: expression_collection_list$Slots['lengths']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -297334,7 +298249,7 @@ const expression_collection_list$451_lengths = (value: expression_collection_lis
 			return unbuilt('expression.collection.list.lengths', value);
 	}
 };
-type expression_collection_list$451_type$Item = _I39;
+type expression_collection_list$451_type$Item = _I41;
 const expression_collection_list$451_type = (value: expression_collection_list$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -297398,7 +298313,7 @@ const expression_collection_list$451_type = (value: expression_collection_list$S
 					if (value === 'void') return 68;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'ArrayType.element'));
+					return b.identifier(admittedWord(value, refusedWords2, 'ArrayType.element'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -297418,7 +298333,7 @@ const expression_collection_list$451_type = (value: expression_collection_list$S
 				if (value === 'void') return 68;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'ArrayType.element'));
+				return b.identifier(admittedWord(value, refusedWords2, 'ArrayType.element'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -297485,7 +298400,7 @@ const expression_collection_list$451_type = (value: expression_collection_list$S
 																				: statesOnly(value, 'nuint')
 																					? 67
 																					: identifier_simple$1(
-																							admittedStructure(value, refusedWords4, 'ArrayType.element')
+																							admittedStructure(value, refusedWords2, 'ArrayType.element')
 																						);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
@@ -297506,7 +298421,7 @@ const expression_collection_list$451_type = (value: expression_collection_list$S
 			return unbuilt('expression.collection.list.type', value);
 	}
 };
-type expression_collection_list$458_elements$Item = _I40;
+type expression_collection_list$458_elements$Item = _I42;
 const expression_collection_list$458_elements = (value: expression_collection_list$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -298729,7 +299644,7 @@ const expression_collection_list_inferred$455_elements = (
 			return unbuilt('expression.collection.list.inferred.elements', value);
 	}
 };
-type expression_collection_list_inferred$455_lengths$Item = _I38;
+type expression_collection_list_inferred$455_lengths$Item = _I40;
 const expression_collection_list_inferred$455_lengths = (
 	value: expression_collection_list_inferred$Slots['lengths']
 ) => {
@@ -299533,7 +300448,7 @@ const expression_collection_list_stack_allocated$457_elements = (
 			return unbuilt('expression.collection.list.stack_allocated.elements', value);
 	}
 };
-type expression_collection_list_stack_allocated$474_dimensions$Item = _I37;
+type expression_collection_list_stack_allocated$474_dimensions$Item = _I39;
 const expression_collection_list_stack_allocated$474_dimensions = (
 	value: expression_collection_list_stack_allocated$Slots['dimensions']
 ) => {
@@ -299963,7 +300878,7 @@ const expression_collection_list_stack_allocated$474_elements = (
 			return unbuilt('expression.collection.list.stack_allocated.elements', value);
 	}
 };
-type expression_collection_list_stack_allocated$474_lengths$Item = _I38;
+type expression_collection_list_stack_allocated$474_lengths$Item = _I40;
 const expression_collection_list_stack_allocated$474_lengths = (
 	value: expression_collection_list_stack_allocated$Slots['lengths']
 ) => {
@@ -300366,7 +301281,7 @@ const expression_collection_list_stack_allocated$474_lengths = (
 			return unbuilt('expression.collection.list.stack_allocated.lengths', value);
 	}
 };
-type expression_collection_list_stack_allocated$474_type$Item = _I39;
+type expression_collection_list_stack_allocated$474_type$Item = _I41;
 const expression_collection_list_stack_allocated$474_type = (
 	value: expression_collection_list_stack_allocated$Slots['type']
 ) => {
@@ -300432,7 +301347,7 @@ const expression_collection_list_stack_allocated$474_type = (
 					if (value === 'void') return 68;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'ArrayType.element'));
+					return b.identifier(admittedWord(value, refusedWords2, 'ArrayType.element'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -300452,7 +301367,7 @@ const expression_collection_list_stack_allocated$474_type = (
 				if (value === 'void') return 68;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'ArrayType.element'));
+				return b.identifier(admittedWord(value, refusedWords2, 'ArrayType.element'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -300523,7 +301438,7 @@ const expression_collection_list_stack_allocated$474_type = (
 																				: statesOnly(value, 'nuint')
 																					? 67
 																					: identifier_simple$1(
-																							admittedStructure(value, refusedWords4, 'ArrayType.element')
+																							admittedStructure(value, refusedWords2, 'ArrayType.element')
 																						);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
@@ -300544,7 +301459,7 @@ const expression_collection_list_stack_allocated$474_type = (
 			return unbuilt('expression.collection.list.stack_allocated.type', value);
 	}
 };
-type expression_collection_object$453_properties$Item = _I41;
+type expression_collection_object$453_properties$Item = _I43;
 const expression_collection_object$453_properties = (value: expression_collection_object$Slots['properties']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -301800,7 +302715,7 @@ const expression_comprehension_query$409_clauses = (value: expression_comprehens
 			return unbuilt('expression.comprehension.query.clauses', value);
 	}
 };
-type expression_comprehension_query$409_continuations$Item = _I42;
+type expression_comprehension_query$409_continuations$Item = _I44;
 const expression_comprehension_query$409_continuations = (
 	value: expression_comprehension_query$Slots['continuations']
 ) => {
@@ -304187,7 +305102,7 @@ const expression_interpolation$440_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 	}
 };
-type expression_interpolation$440_formatSpec$Item = _I43;
+type expression_interpolation$440_formatSpec$Item = _I45;
 const expression_interpolation$440_formatSpec = (value: expression_interpolation$440_formatSpec$Item) => {
 	if (typeof value === 'string') {
 		return untexted('expression.interpolation.formatSpec', value);
@@ -304658,7 +305573,7 @@ const expression_lambda$448_body = (value: expression_lambda$Slots['body']) => {
 			return unbuilt('expression.lambda.body', value);
 	}
 };
-type expression_lambda$448_parameters$Item = _I44;
+type expression_lambda$448_parameters$Item = _I46;
 const expression_lambda$448_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (
@@ -304704,7 +305619,7 @@ const expression_lambda$448_parameters = (value: expression_lambda$Slots['parame
 			return unbuilt('expression.lambda.parameters', value);
 	}
 };
-type expression_lambda$448_parameters$1$Item = _I44;
+type expression_lambda$448_parameters$1$Item = _I46;
 const expression_lambda$448_parameters$1 = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.lambda.parameters', value);
@@ -305444,7 +306359,7 @@ const expression_makeref$470_expression = (value: expression_makeref$Slots['expr
 			return unbuilt('expression.makeref.expression', value);
 	}
 };
-type expression_member$443_object$Item = _I45;
+type expression_member$443_object$Item = _I47;
 const expression_member$443_object = (value: expression_member$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -305514,7 +306429,7 @@ const expression_member$443_object = (value: expression_member$Slots['object']) 
 					if (value === 'void') return 68;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords3, 'MemberAccessExpression.object'));
+					return b.identifier(admittedWord(value, refusedWords4, 'MemberAccessExpression.object'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'bool') return 51;
@@ -305536,7 +306451,7 @@ const expression_member$443_object = (value: expression_member$Slots['object']) 
 				if (value === 'void') return 68;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords3, 'MemberAccessExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords4, 'MemberAccessExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -305707,7 +306622,7 @@ const expression_member$443_object = (value: expression_member$Slots['object']) 
 																							: identifier_simple$1(
 																									admittedStructure(
 																										value,
-																										refusedWords3,
+																										refusedWords4,
 																										'MemberAccessExpression.object'
 																									)
 																								);
@@ -305807,7 +306722,7 @@ const expression_member$443_object = (value: expression_member$Slots['object']) 
 			return unbuilt('expression.member.object', value);
 	}
 };
-type expression_member$443_property$Item = _I46;
+type expression_member$443_property$Item = _I48;
 const expression_member$443_property = (value: expression_member$Slots['property']) => {
 	if (typeof value === 'string') {
 		if (
@@ -305840,7 +306755,7 @@ const expression_member$443_property = (value: expression_member$Slots['property
 			return unbuilt('expression.member.property', value);
 	}
 };
-type expression_member$586_object$Item = _I47;
+type expression_member$586_object$Item = _I49;
 const expression_member$586_object = (value: expression_member$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -305856,11 +306771,11 @@ const expression_member$586_object = (value: expression_member$Slots['object']) 
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'ConditionalAccessExpressionMember.object'));
+					return b.identifier(admittedWord(value, refusedWords3, 'ConditionalAccessExpressionMember.object'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'ConditionalAccessExpressionMember.object'));
+				return b.identifier(admittedWord(value, refusedWords3, 'ConditionalAccessExpressionMember.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -305988,7 +306903,7 @@ const expression_member$586_object = (value: expression_member$Slots['object']) 
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'ConditionalAccessExpressionMember.object'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'ConditionalAccessExpressionMember.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -306085,7 +307000,7 @@ const expression_member$586_object = (value: expression_member$Slots['object']) 
 			return unbuilt('expression.member.object', value);
 	}
 };
-type expression_member$586_property$Item = _I46;
+type expression_member$586_property$Item = _I48;
 const expression_member$586_property = (value: expression_member$Slots['property']) => {
 	if (typeof value === 'string') {
 		if (
@@ -306118,7 +307033,7 @@ const expression_member$586_property = (value: expression_member$Slots['property
 			return unbuilt('expression.member.property', value);
 	}
 };
-type expression_member_pointer$443_object$Item = _I45;
+type expression_member_pointer$443_object$Item = _I47;
 const expression_member_pointer$443_object = (value: expression_member_pointer$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -306188,7 +307103,7 @@ const expression_member_pointer$443_object = (value: expression_member_pointer$S
 					if (value === 'void') return 68;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords3, 'MemberAccessExpression.object'));
+					return b.identifier(admittedWord(value, refusedWords4, 'MemberAccessExpression.object'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'bool') return 51;
@@ -306210,7 +307125,7 @@ const expression_member_pointer$443_object = (value: expression_member_pointer$S
 				if (value === 'void') return 68;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords3, 'MemberAccessExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords4, 'MemberAccessExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -306381,7 +307296,7 @@ const expression_member_pointer$443_object = (value: expression_member_pointer$S
 																							: identifier_simple$1(
 																									admittedStructure(
 																										value,
-																										refusedWords3,
+																										refusedWords4,
 																										'MemberAccessExpression.object'
 																									)
 																								);
@@ -306481,7 +307396,7 @@ const expression_member_pointer$443_object = (value: expression_member_pointer$S
 			return unbuilt('expression.member.pointer.object', value);
 	}
 };
-type expression_member_pointer$443_property$Item = _I46;
+type expression_member_pointer$443_property$Item = _I48;
 const expression_member_pointer$443_property = (value: expression_member_pointer$Slots['property']) => {
 	if (typeof value === 'string') {
 		if (
@@ -306514,7 +307429,7 @@ const expression_member_pointer$443_property = (value: expression_member_pointer
 			return unbuilt('expression.member.pointer.property', value);
 	}
 };
-type expression_parenthesized$446_expression$Item = _I48;
+type expression_parenthesized$446_expression$Item = _I50;
 const expression_parenthesized$446_expression = (value: expression_parenthesized$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -306873,7 +307788,7 @@ const expression_parenthesized$446_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 	}
 };
-type expression_parenthesized$447_expression$Item = _I49;
+type expression_parenthesized$447_expression$Item = _I51;
 const expression_parenthesized$447_expression = (value: expression_parenthesized$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -306931,7 +307846,7 @@ const expression_parenthesized$447_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 	}
 };
-type expression_parenthesized$447_expression$kind$Item = _I49;
+type expression_parenthesized$447_expression$kind$Item = _I51;
 const expression_parenthesized$447_expression$kind = (
 	value: expression_parenthesized$Slots['expression']
 ): number | undefined => {
@@ -306994,7 +307909,7 @@ const expression_parenthesized$447_expression$kind = (
 			return undefined;
 	}
 };
-type expression_range_exclusive$475_end$Item = _I50;
+type expression_range_exclusive$475_end$Item = _I52;
 const expression_range_exclusive$475_end = (value: expression_range_exclusive$Slots['end']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -307010,11 +307925,11 @@ const expression_range_exclusive$475_end = (value: expression_range_exclusive$Sl
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'RangeExpression.end'));
+					return b.identifier(admittedWord(value, refusedWords3, 'RangeExpression.end'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'RangeExpression.end'));
+				return b.identifier(admittedWord(value, refusedWords3, 'RangeExpression.end'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -307174,7 +308089,7 @@ const expression_range_exclusive$475_end = (value: expression_range_exclusive$Sl
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'RangeExpression.end'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'RangeExpression.end'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -309789,7 +310704,7 @@ const expression_subscript$435_index = (value: expression_subscript$Slots['index
 			return unbuilt('expression.subscript.index', value);
 	}
 };
-type expression_subscript$435_object$Item = _I36;
+type expression_subscript$435_object$Item = _I38;
 const expression_subscript$435_object = (value: expression_subscript$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -309805,11 +310720,11 @@ const expression_subscript$435_object = (value: expression_subscript$Slots['obje
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'ElementAccessExpression.object'));
+					return b.identifier(admittedWord(value, refusedWords3, 'ElementAccessExpression.object'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'ElementAccessExpression.object'));
+				return b.identifier(admittedWord(value, refusedWords3, 'ElementAccessExpression.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -309937,7 +310852,7 @@ const expression_subscript$435_object = (value: expression_subscript$Slots['obje
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'ElementAccessExpression.object'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'ElementAccessExpression.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -310449,7 +311364,7 @@ const expression_subscript$587_index = (value: expression_subscript$Slots['index
 			return unbuilt('expression.subscript.index', value);
 	}
 };
-type expression_subscript$587_object$Item = _I36;
+type expression_subscript$587_object$Item = _I38;
 const expression_subscript$587_object = (value: expression_subscript$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -310465,11 +311380,11 @@ const expression_subscript$587_object = (value: expression_subscript$Slots['obje
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'ConditionalAccessExpressionSubscript.object'));
+					return b.identifier(admittedWord(value, refusedWords3, 'ConditionalAccessExpressionSubscript.object'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'ConditionalAccessExpressionSubscript.object'));
+				return b.identifier(admittedWord(value, refusedWords3, 'ConditionalAccessExpressionSubscript.object'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -310597,7 +311512,7 @@ const expression_subscript$587_object = (value: expression_subscript$Slots['obje
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'ConditionalAccessExpressionSubscript.object'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'ConditionalAccessExpressionSubscript.object'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -311109,7 +312024,7 @@ const expression_subscript_implicit$649_index = (value: expression_subscript_imp
 			return unbuilt('expression.subscript.implicit.index', value);
 	}
 };
-type expression_switch$429_cases$Item = _I51;
+type expression_switch$429_cases$Item = _I53;
 const expression_switch$429_cases = (value: expression_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.switch.cases', value);
@@ -312328,7 +313243,7 @@ const expression_unary_bitwise_not$572_argument = (value: expression_unary_bitwi
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 	}
 };
-type expression_unary_deref$408_argument$Item = _I50;
+type expression_unary_deref$408_argument$Item = _I52;
 const expression_unary_deref$408_argument = (value: expression_unary_deref$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -312344,11 +313259,11 @@ const expression_unary_deref$408_argument = (value: expression_unary_deref$Slots
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'PointerIndirectionExpression.expression'));
+					return b.identifier(admittedWord(value, refusedWords3, 'PointerIndirectionExpression.expression'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'PointerIndirectionExpression.expression'));
+				return b.identifier(admittedWord(value, refusedWords3, 'PointerIndirectionExpression.expression'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -312508,7 +313423,7 @@ const expression_unary_deref$408_argument = (value: expression_unary_deref$Slots
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'PointerIndirectionExpression.expression'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'PointerIndirectionExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -314708,7 +315623,7 @@ const expression_unchecked$427_expression = (value: expression_unchecked$Slots['
 			return unbuilt('expression.unchecked.expression', value);
 	}
 };
-type expression_update_decrement$570_argument$Item = _I52;
+type expression_update_decrement$570_argument$Item = _I54;
 const expression_update_decrement$570_argument = (value: expression_update_decrement$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -314724,11 +315639,11 @@ const expression_update_decrement$570_argument = (value: expression_update_decre
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'PostfixUnaryExpressionUpdate.argument'));
+					return b.identifier(admittedWord(value, refusedWords3, 'PostfixUnaryExpressionUpdate.argument'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'PostfixUnaryExpressionUpdate.argument'));
+				return b.identifier(admittedWord(value, refusedWords3, 'PostfixUnaryExpressionUpdate.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -314856,7 +315771,7 @@ const expression_update_decrement$570_argument = (value: expression_update_decre
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'PostfixUnaryExpressionUpdate.argument'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'PostfixUnaryExpressionUpdate.argument'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -315352,7 +316267,7 @@ const expression_update_decrement$573_argument = (value: expression_update_decre
 			return unbuilt('expression.update.decrement.argument', value);
 	}
 };
-type expression_update_increment$570_argument$Item = _I52;
+type expression_update_increment$570_argument$Item = _I54;
 const expression_update_increment$570_argument = (value: expression_update_increment$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -315368,11 +316283,11 @@ const expression_update_increment$570_argument = (value: expression_update_incre
 				) {
 					if (value === 'base') return 44;
 					if (value === 'this') return 37;
-					return b.identifier(admittedWord(value, refusedWords2, 'PostfixUnaryExpressionUpdate.argument'));
+					return b.identifier(admittedWord(value, refusedWords3, 'PostfixUnaryExpressionUpdate.argument'));
 				}
 				if (value === 'base') return 44;
 				if (value === 'this') return 37;
-				return b.identifier(admittedWord(value, refusedWords2, 'PostfixUnaryExpressionUpdate.argument'));
+				return b.identifier(admittedWord(value, refusedWords3, 'PostfixUnaryExpressionUpdate.argument'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -315500,7 +316415,7 @@ const expression_update_increment$570_argument = (value: expression_update_incre
 				? 44
 				: statesOnly(value, 'this')
 					? 37
-					: identifier_simple$1(admittedStructure(value, refusedWords2, 'PostfixUnaryExpressionUpdate.argument'));
+					: identifier_simple$1(admittedStructure(value, refusedWords3, 'PostfixUnaryExpressionUpdate.argument'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -315996,7 +316911,7 @@ const expression_update_increment$573_argument = (value: expression_update_incre
 			return unbuilt('expression.update.increment.argument', value);
 	}
 };
-type expression_with$465_fields$Item = _I53;
+type expression_with$465_fields$Item = _I55;
 const expression_with$465_fields = (value: expression_with$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.with.fields', value);
@@ -316830,7 +317745,7 @@ const file$257_shebang = (value: file$257_shebang$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('file.shebang', value);
 	throw new Error('file.shebang takes no structure');
 };
-type file$257_statements$Item = _I54 | CsharpMap['narrowings']['file']['statements']['attribute.list'];
+type file$257_statements$Item = _I56 | CsharpMap['narrowings']['file']['statements']['attribute.list'];
 const file$257_statements = (value: file$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -317223,7 +318138,7 @@ const file$257_statements = (value: file$Slots['statements']) => {
 			return unbuilt('file.statements', value);
 	}
 };
-type identifier_qualified$328_name$Item = _I55;
+type identifier_qualified$328_name$Item = _I57;
 const identifier_qualified$328_name = (value: identifier_qualified$328_594$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -317293,7 +318208,7 @@ const identifier_qualified$328_qualifier = (value: identifier_qualified$328_594$
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$594_name$Item = _I56;
+type identifier_qualified$594_name$Item = _I58;
 const identifier_qualified$594_name = (value: identifier_qualified$328_594$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -317363,7 +318278,7 @@ const identifier_qualified$594_qualifier = (value: identifier_qualified$328_594$
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified_alias$326_name$Item = _I55;
+type identifier_qualified_alias$326_name$Item = _I57;
 const identifier_qualified_alias$326_name = (value: identifier_qualified_alias$326_595$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -317423,7 +318338,7 @@ const identifier_qualified_alias$326_qualifier = (value: identifier_qualified_al
 			return unbuilt('identifier.qualified.alias.qualifier', value);
 	}
 };
-type identifier_qualified_alias$595_name$Item = _I56;
+type identifier_qualified_alias$595_name$Item = _I58;
 const identifier_qualified_alias$595_name = (value: identifier_qualified_alias$326_595$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -317483,7 +318398,7 @@ const identifier_qualified_alias$595_qualifier = (value: identifier_qualified_al
 			return unbuilt('identifier.qualified.alias.qualifier', value);
 	}
 };
-type literal_character$224_content$Item = _I57;
+type literal_character$224_content$Item = _I59;
 const literal_character$224_content = (value: literal_character$224_content$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317498,7 +318413,7 @@ const literal_character$224_content = (value: literal_character$224_content$Item
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$225_content$Item = _I57;
+type literal_character$225_content$Item = _I59;
 const literal_character$225_content = (value: literal_character$225_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -317513,7 +318428,7 @@ const literal_character$225_content = (value: literal_character$225_content$Item
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$226_content$Item = _I57;
+type literal_character$226_content$Item = _I59;
 const literal_character$226_content = (value: literal_character$226_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -317528,7 +318443,7 @@ const literal_character$226_content = (value: literal_character$226_content$Item
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$227_content$Item = _I57;
+type literal_character$227_content$Item = _I59;
 const literal_character$227_content = (value: literal_character$227_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -317543,7 +318458,7 @@ const literal_character$227_content = (value: literal_character$227_content$Item
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$228_content$Item = _I57;
+type literal_character$228_content$Item = _I59;
 const literal_character$228_content = (value: literal_character$228_content$Item) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -317774,7 +318689,7 @@ const literal_default$464_type = (value: literal_default$Slots['type']) => {
 			return unbuilt('literal.default.type', value);
 	}
 };
-type literal_number_float$214_suffix$Item = _I58;
+type literal_number_float$214_suffix$Item = _I60;
 const literal_number_float$214_suffix = (value: literal_number_float$214_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317788,7 +318703,7 @@ const literal_number_float$214_suffix = (value: literal_number_float$214_suffix$
 	if (value === null || typeof value !== 'object') return unbuilt('literal.number.float.suffix', value);
 	throw new Error('literal.number.float.suffix takes no structure');
 };
-type literal_number_float$217_suffix$Item = _I58;
+type literal_number_float$217_suffix$Item = _I60;
 const literal_number_float$217_suffix = (value: literal_number_float$217_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317802,7 +318717,7 @@ const literal_number_float$217_suffix = (value: literal_number_float$217_suffix$
 	if (value === null || typeof value !== 'object') return unbuilt('literal.number.float.suffix', value);
 	throw new Error('literal.number.float.suffix takes no structure');
 };
-type literal_number_float_leading_point$215_suffix$Item = _I58;
+type literal_number_float_leading_point$215_suffix$Item = _I60;
 const literal_number_float_leading_point$215_suffix = (value: literal_number_float_leading_point$215_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317816,7 +318731,7 @@ const literal_number_float_leading_point$215_suffix = (value: literal_number_flo
 	if (value === null || typeof value !== 'object') return unbuilt('literal.number.float.leading_point.suffix', value);
 	throw new Error('literal.number.float.leading_point.suffix takes no structure');
 };
-type literal_number_float_scientific$216_suffix$Item = _I58;
+type literal_number_float_scientific$216_suffix$Item = _I60;
 const literal_number_float_scientific$216_suffix = (value: literal_number_float_scientific$216_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317830,7 +318745,7 @@ const literal_number_float_scientific$216_suffix = (value: literal_number_float_
 	if (value === null || typeof value !== 'object') return unbuilt('literal.number.float.scientific.suffix', value);
 	throw new Error('literal.number.float.scientific.suffix takes no structure');
 };
-type literal_number_integer$211_suffix$Item = _I59;
+type literal_number_integer$211_suffix$Item = _I61;
 const literal_number_integer$211_suffix = (value: literal_number_integer$211_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317844,7 +318759,7 @@ const literal_number_integer$211_suffix = (value: literal_number_integer$211_suf
 	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.suffix', value);
 	throw new Error('literal.number.integer.suffix takes no structure');
 };
-type literal_number_integer_binary$213_suffix$Item = _I59;
+type literal_number_integer_binary$213_suffix$Item = _I61;
 const literal_number_integer_binary$213_suffix = (value: literal_number_integer_binary$213_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317858,7 +318773,7 @@ const literal_number_integer_binary$213_suffix = (value: literal_number_integer_
 	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.binary.suffix', value);
 	throw new Error('literal.number.integer.binary.suffix takes no structure');
 };
-type literal_number_integer_hex$212_suffix$Item = _I59;
+type literal_number_integer_hex$212_suffix$Item = _I61;
 const literal_number_integer_hex$212_suffix = (value: literal_number_integer_hex$212_suffix$Item) => {
 	if (typeof value === 'string') {
 		return value;
@@ -317872,7 +318787,7 @@ const literal_number_integer_hex$212_suffix = (value: literal_number_integer_hex
 	if (value === null || typeof value !== 'object') return unbuilt('literal.number.integer.hex.suffix', value);
 	throw new Error('literal.number.integer.hex.suffix takes no structure');
 };
-type literal_string$481_elements$Item = _I60;
+type literal_string$481_elements$Item = _I62;
 const literal_string$481_elements = (value: literal_string$481_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\\n]+))$/u.test(value)) return b.stringLiteralContent(value);
@@ -317912,7 +318827,7 @@ const literal_string$481_elements = (value: literal_string$481_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_bytes$481_elements$Item = _I60;
+type literal_string_bytes$481_elements$Item = _I62;
 const literal_string_bytes$481_elements = (value: literal_string_bytes$481_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\\n]+))$/u.test(value)) return b.stringLiteralContent(value);
@@ -317952,7 +318867,7 @@ const literal_string_bytes$481_elements = (value: literal_string_bytes$481_eleme
 			return unbuilt('literal.string.bytes.elements', value);
 	}
 };
-type literal_string_interpolated$565_elements$Item = _I61;
+type literal_string_interpolated$565_elements$Item = _I63;
 const literal_string_interpolated$565_elements = (value: literal_string_interpolated$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]+))$/u.test(value)) return b.stringContent(value);
@@ -317997,7 +318912,7 @@ const literal_string_interpolated$565_elements = (value: literal_string_interpol
 			return unbuilt('literal.string.interpolated.elements', value);
 	}
 };
-type literal_string_interpolated_raw$567_elements$Item = _I62;
+type literal_string_interpolated_raw$567_elements$Item = _I64;
 const literal_string_interpolated_raw$567_elements = (value: literal_string_interpolated_raw$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]+))$/u.test(value)) return b.stringContent(value);
@@ -318024,7 +318939,7 @@ const literal_string_interpolated_raw$567_elements = (value: literal_string_inte
 			return unbuilt('literal.string.interpolated.raw.elements', value);
 	}
 };
-type literal_string_interpolated_verbatim$566_elements$Item = _I62;
+type literal_string_interpolated_verbatim$566_elements$Item = _I64;
 const literal_string_interpolated_verbatim$566_elements = (
 	value: literal_string_interpolated_verbatim$Slots['elements']
 ) => {
@@ -318057,7 +318972,7 @@ const literal_string_interpolated_verbatim$566_elements = (
 			return unbuilt('literal.string.interpolated.verbatim.elements', value);
 	}
 };
-type pattern_declaration_variable$386_name$Item = _I63;
+type pattern_declaration_variable$386_name$Item = _I65;
 const pattern_declaration_variable$386_name = (value: pattern_declaration_variable$386_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -318098,7 +319013,7 @@ const pattern_declaration_variable$386_name = (value: pattern_declaration_variab
 			return unbuilt('pattern.declaration.variable.name', value);
 	}
 };
-type pattern_declaration_variable$397_name$Item = _I63;
+type pattern_declaration_variable$397_name$Item = _I65;
 const pattern_declaration_variable$397_name = (value: pattern_declaration_variable$397_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -318139,7 +319054,7 @@ const pattern_declaration_variable$397_name = (value: pattern_declaration_variab
 			return unbuilt('pattern.declaration.variable.name', value);
 	}
 };
-type pattern_declaration_variable$397_type$Item = _I64;
+type pattern_declaration_variable$397_type$Item = _I66;
 const pattern_declaration_variable$397_type = (value: pattern_declaration_variable$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -318206,7 +319121,7 @@ const pattern_declaration_variable$397_type = (value: pattern_declaration_variab
 					if (value === 'var') return 332;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'DeclarationPattern.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'DeclarationPattern.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -318227,7 +319142,7 @@ const pattern_declaration_variable$397_type = (value: pattern_declaration_variab
 				if (value === 'var') return 332;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'DeclarationPattern.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'DeclarationPattern.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -318296,7 +319211,7 @@ const pattern_declaration_variable$397_type = (value: pattern_declaration_variab
 																					: statesOnly(value, 'nuint')
 																						? 67
 																						: identifier_simple$1(
-																								admittedStructure(value, refusedWords4, 'DeclarationPattern.type')
+																								admittedStructure(value, refusedWords2, 'DeclarationPattern.type')
 																							);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -318769,7 +319684,7 @@ const pattern_element_spread$542_pattern = (value: pattern_element_spread$Slots[
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
 };
-type pattern_element_struct_field$392_member$Item = _I65;
+type pattern_element_struct_field$392_member$Item = _I67;
 const pattern_element_struct_field$392_member = (value: pattern_element_struct_field$Slots['member']) => {
 	if (typeof value === 'string') {
 		if (
@@ -323037,7 +323952,7 @@ const pattern_expression_call_construct$383_arguments$only = (
 	if (item === undefined) return undefined;
 	return pattern_expression_call_construct$383_arguments(item);
 };
-type pattern_expression_call_construct$383_name$Item = _I63;
+type pattern_expression_call_construct$383_name$Item = _I65;
 const pattern_expression_call_construct$383_name = (value: pattern_expression_call_construct$383_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -323084,7 +323999,7 @@ const pattern_expression_call_construct$383_name = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.name', value);
 	}
 };
-type pattern_expression_call_construct$389$1_arguments$Item = _I66;
+type pattern_expression_call_construct$389$1_arguments$Item = _I68;
 const pattern_expression_call_construct$389$1_arguments = (
 	value: pattern_expression_call_construct$Slots['arguments']
 ) => {
@@ -323564,7 +324479,7 @@ const pattern_expression_call_construct$389$1_arguments = (
 			return unbuilt('pattern.expression.call.construct.arguments', value);
 	}
 };
-type pattern_expression_call_construct$389$1_arguments$kind$Item = _I66;
+type pattern_expression_call_construct$389$1_arguments$kind$Item = _I68;
 const pattern_expression_call_construct$389$1_arguments$kind = (
 	value: pattern_expression_call_construct$Slots['arguments']
 ): number | undefined => {
@@ -323996,7 +324911,7 @@ const pattern_expression_call_construct$389$1_arguments$kind = (
 			return undefined;
 	}
 };
-type pattern_expression_call_construct$389$1_fields$Item = _I66;
+type pattern_expression_call_construct$389$1_fields$Item = _I68;
 const pattern_expression_call_construct$389$1_fields = (value: pattern_expression_call_construct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -324474,7 +325389,7 @@ const pattern_expression_call_construct$389$1_fields = (value: pattern_expressio
 			return unbuilt('pattern.expression.call.construct.fields', value);
 	}
 };
-type pattern_expression_call_construct$389$1_name$Item = _I63;
+type pattern_expression_call_construct$389$1_name$Item = _I65;
 const pattern_expression_call_construct$389$1_name = (value: pattern_expression_call_construct$389$1_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -324515,7 +325430,7 @@ const pattern_expression_call_construct$389$1_name = (value: pattern_expression_
 			return unbuilt('pattern.expression.call.construct.name', value);
 	}
 };
-type pattern_expression_call_construct$389$1_type$Item = _I64;
+type pattern_expression_call_construct$389$1_type$Item = _I66;
 const pattern_expression_call_construct$389$1_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -324582,7 +325497,7 @@ const pattern_expression_call_construct$389$1_type = (value: pattern_expression_
 					if (value === 'var') return 332;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'RecursivePattern.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'RecursivePattern.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -324603,7 +325518,7 @@ const pattern_expression_call_construct$389$1_type = (value: pattern_expression_
 				if (value === 'var') return 332;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'RecursivePattern.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'RecursivePattern.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -324672,7 +325587,7 @@ const pattern_expression_call_construct$389$1_type = (value: pattern_expression_
 																					: statesOnly(value, 'nuint')
 																						? 67
 																						: identifier_simple$1(
-																								admittedStructure(value, refusedWords4, 'RecursivePattern.type')
+																								admittedStructure(value, refusedWords2, 'RecursivePattern.type')
 																							);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -324690,7 +325605,7 @@ const pattern_expression_call_construct$389$1_type = (value: pattern_expression_
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
 };
-type pattern_expression_call_construct$389_fields$Item = _I66;
+type pattern_expression_call_construct$389_fields$Item = _I68;
 const pattern_expression_call_construct$389_fields = (value: pattern_expression_call_construct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -325168,7 +326083,7 @@ const pattern_expression_call_construct$389_fields = (value: pattern_expression_
 			return unbuilt('pattern.expression.call.construct.fields', value);
 	}
 };
-type pattern_expression_call_construct$389_name$Item = _I63;
+type pattern_expression_call_construct$389_name$Item = _I65;
 const pattern_expression_call_construct$389_name = (value: pattern_expression_call_construct$389_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -325209,7 +326124,7 @@ const pattern_expression_call_construct$389_name = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.name', value);
 	}
 };
-type pattern_expression_call_construct$389_type$Item = _I64;
+type pattern_expression_call_construct$389_type$Item = _I66;
 const pattern_expression_call_construct$389_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -325276,7 +326191,7 @@ const pattern_expression_call_construct$389_type = (value: pattern_expression_ca
 					if (value === 'var') return 332;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'RecursivePattern.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'RecursivePattern.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -325297,7 +326212,7 @@ const pattern_expression_call_construct$389_type = (value: pattern_expression_ca
 				if (value === 'var') return 332;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'RecursivePattern.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'RecursivePattern.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -325366,7 +326281,7 @@ const pattern_expression_call_construct$389_type = (value: pattern_expression_ca
 																					: statesOnly(value, 'nuint')
 																						? 67
 																						: identifier_simple$1(
-																								admittedStructure(value, refusedWords4, 'RecursivePattern.type')
+																								admittedStructure(value, refusedWords2, 'RecursivePattern.type')
 																							);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -325384,7 +326299,7 @@ const pattern_expression_call_construct$389_type = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
 };
-type pattern_expression_collection_list$388_elements$Item = _I67;
+type pattern_expression_collection_list$388_elements$Item = _I69;
 const pattern_expression_collection_list$388_elements = (
 	value: pattern_expression_collection_list$Slots['elements']
 ) => {
@@ -325846,7 +326761,7 @@ const pattern_expression_collection_list$388_elements = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
-type pattern_expression_collection_list$388_name$Item = _I63;
+type pattern_expression_collection_list$388_name$Item = _I65;
 const pattern_expression_collection_list$388_name = (value: pattern_expression_collection_list$388_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -325889,7 +326804,7 @@ const pattern_expression_collection_list$388_name = (value: pattern_expression_c
 			return unbuilt('pattern.expression.collection.list.name', value);
 	}
 };
-type pattern_expression_collection_tuple$315_elements$Item = _I63;
+type pattern_expression_collection_tuple$315_elements$Item = _I65;
 const pattern_expression_collection_tuple$315_elements = (
 	value: pattern_expression_collection_tuple$315_elements$Item
 ) => {
@@ -325931,7 +326846,7 @@ const pattern_expression_collection_tuple$315_elements = (
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
 	}
 };
-type pattern_expression_collection_tuple$399_elements$Item = _I63;
+type pattern_expression_collection_tuple$399_elements$Item = _I65;
 const pattern_expression_collection_tuple$399_elements = (
 	value: pattern_expression_collection_tuple$399_elements$Item
 ) => {
@@ -327768,7 +328683,7 @@ const statement_block_unsafe$371_statements = (value: statement_block_unsafe$Slo
 			return unbuilt('statement.block.unsafe.statements', value);
 	}
 };
-type statement_fixed$356_declaration$Item = _I68;
+type statement_fixed$356_declaration$Item = _I70;
 const statement_fixed$356_declaration = (value: statement_fixed$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.fixed.declaration', value);
@@ -329223,7 +330138,7 @@ const statement_if$377_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$261_argument$Item = _I69;
+type statement_import$261_argument$Item = _I71;
 const statement_import$261_argument = (value: statement_import$Slots['argument']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.argument', value);
@@ -330458,7 +331373,7 @@ const statement_loop_counted$357_condition = (value: statement_loop_counted$Slot
 			return unbuilt('statement.loop.counted.condition', value);
 	}
 };
-type statement_loop_counted$357_increments$item$Item = _I70;
+type statement_loop_counted$357_increments$item$Item = _I72;
 const statement_loop_counted$357_increments$item = (value: statement_loop_counted$Slots['increments']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.counted.increments', value);
@@ -330537,7 +331452,7 @@ const statement_loop_counted$357_increments$item = (value: statement_loop_counte
 			return unbuilt('statement.loop.counted.increments', value);
 	}
 };
-type statement_loop_counted$357_initializers$1$Item = _I71;
+type statement_loop_counted$357_initializers$1$Item = _I73;
 const statement_loop_counted$357_initializers$1 = (value: statement_loop_counted$Slots['initializers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.counted.initializers', value);
@@ -332028,7 +332943,7 @@ const statement_loop_for_each$373_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
-type statement_loop_for_each$373_target$Item = _I72;
+type statement_loop_for_each$373_target$Item = _I74;
 const statement_loop_for_each$373_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -333022,7 +333937,7 @@ const statement_loop_while$378_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
-type statement_resource$372_resources$Item = _I73;
+type statement_resource$372_resources$Item = _I75;
 const statement_resource$372_resources = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -334035,7 +334950,7 @@ const statement_return$359_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type statement_switch$558_cases$item$Item = _I74;
+type statement_switch$558_cases$item$Item = _I76;
 const statement_switch$558_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -334458,7 +335373,7 @@ const statement_switch$558_value = (value: statement_switch$Slots['value']) => {
 			return unbuilt('statement.switch.value', value);
 	}
 };
-type statement_switch$559_cases$item$Item = _I74;
+type statement_switch$559_cases$item$Item = _I76;
 const statement_switch$559_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -334482,7 +335397,7 @@ const statement_switch$559_cases$item = (value: statement_switch$Slots['cases'])
 			return unbuilt('statement.switch.cases', value);
 	}
 };
-type statement_switch$559_value$Item = _I75;
+type statement_switch$559_value$Item = _I77;
 const statement_switch$559_value = (value: statement_switch$Slots['value']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.value', value);
@@ -334506,7 +335421,7 @@ const statement_switch$559_value = (value: statement_switch$Slots['value']) => {
 			return unbuilt('statement.switch.value', value);
 	}
 };
-type statement_switch$559_value$kind$Item = _I75;
+type statement_switch$559_value$kind$Item = _I77;
 const statement_switch$559_value$kind = (value: statement_switch$Slots['value']): number | undefined => {
 	if (typeof value === 'string') {
 		return undefined;
@@ -335119,7 +336034,7 @@ const statement_try$366_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$366_handlers$Item = _I76;
+type statement_try$366_handlers$Item = _I78;
 const statement_try$366_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -335334,7 +336249,7 @@ const statement_try$366_statements = (value: statement_try$Slots['statements']) 
 			return unbuilt('statement.try.statements', value);
 	}
 };
-type type_element_dimension$335_lengths$Item = _I38;
+type type_element_dimension$335_lengths$Item = _I40;
 const type_element_dimension$335_lengths = (value: type_element_dimension$Slots['lengths']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -335869,7 +336784,7 @@ const type_element_tuple_member$348_type = (value: type_element_tuple_member$Slo
 			return unbuilt('type.element.tuple.member.type', value);
 	}
 };
-type type_expression_collection_list$333_dimensions$Item = _I37;
+type type_expression_collection_list$333_dimensions$Item = _I39;
 const type_expression_collection_list$333_dimensions = (value: type_expression_collection_list$Slots['dimensions']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.collection.list.dimensions', value);
@@ -335891,7 +336806,7 @@ const type_expression_collection_list$333_dimensions = (value: type_expression_c
 			return unbuilt('type.expression.collection.list.dimensions', value);
 	}
 };
-type type_expression_collection_list$333_element$Item = _I39;
+type type_expression_collection_list$333_element$Item = _I41;
 const type_expression_collection_list$333_element = (value: type_expression_collection_list$Slots['element']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -335955,7 +336870,7 @@ const type_expression_collection_list$333_element = (value: type_expression_coll
 					if (value === 'void') return 68;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'ArrayType.element'));
+					return b.identifier(admittedWord(value, refusedWords2, 'ArrayType.element'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -335975,7 +336890,7 @@ const type_expression_collection_list$333_element = (value: type_expression_coll
 				if (value === 'void') return 68;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'ArrayType.element'));
+				return b.identifier(admittedWord(value, refusedWords2, 'ArrayType.element'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -336042,7 +336957,7 @@ const type_expression_collection_list$333_element = (value: type_expression_coll
 																				: statesOnly(value, 'nuint')
 																					? 67
 																					: identifier_simple$1(
-																							admittedStructure(value, refusedWords4, 'ArrayType.element')
+																							admittedStructure(value, refusedWords2, 'ArrayType.element')
 																						);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
@@ -336063,7 +336978,7 @@ const type_expression_collection_list$333_element = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_expression_collection_list$333_lengths$Item = _I38;
+type type_expression_collection_list$333_lengths$Item = _I40;
 const type_expression_collection_list$333_lengths = (value: type_expression_collection_list$Slots['lengths']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -336463,7 +337378,7 @@ const type_expression_collection_list$333_lengths = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.lengths', value);
 	}
 };
-type type_expression_collection_tuple$347_elements$Item = _I77;
+type type_expression_collection_tuple$347_elements$Item = _I79;
 const type_expression_collection_tuple$347_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -336577,7 +337492,7 @@ const type_expression_collection_tuple$347_elements = (value: type_expression_co
 			return unbuilt('type.expression.collection.tuple.elements', value);
 	}
 };
-type type_expression_function_pointer$339_callingConvention$Item = _I78;
+type type_expression_function_pointer$339_callingConvention$Item = _I80;
 const type_expression_function_pointer$339_callingConvention = (
 	value: type_expression_function_pointer$339_callingConvention$Item
 ) => {
@@ -336647,7 +337562,7 @@ const type_expression_function_pointer$339_callingConvention = (
 			return unbuilt('type.expression.function.pointer.callingConvention', value);
 	}
 };
-type type_expression_function_pointer$339_callingConvention$item$Item = _I78;
+type type_expression_function_pointer$339_callingConvention$item$Item = _I80;
 const type_expression_function_pointer$339_callingConvention$item = (
 	value: type_expression_function_pointer$339_callingConvention$item$Item
 ) => {
@@ -336708,7 +337623,7 @@ const type_expression_function_pointer$339_callingConvention$item = (
 			return unbuilt('type.expression.function.pointer.callingConvention', value);
 	}
 };
-type type_expression_function_pointer$339_parameters$Item = _I79;
+type type_expression_function_pointer$339_parameters$Item = _I81;
 const type_expression_function_pointer$339_parameters = (
 	value: type_expression_function_pointer$Slots['parameters']
 ) => {
@@ -336877,7 +337792,7 @@ const type_expression_instantiation$329_type = (value: type_expression_instantia
 			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_expression_instantiation$329_typeArguments$item$Item = _I80;
+type type_expression_instantiation$329_typeArguments$item$Item = _I82;
 const type_expression_instantiation$329_typeArguments$item = (
 	value: type_expression_instantiation$329_593$Slots['typeArguments']
 ) => {
@@ -337015,7 +337930,7 @@ const type_expression_instantiation$593_type = (value: type_expression_instantia
 			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_expression_instantiation$593_typeArguments$item$Item = _I80;
+type type_expression_instantiation$593_typeArguments$item$Item = _I82;
 const type_expression_instantiation$593_typeArguments$item = (
 	value: type_expression_instantiation$329_593$Slots['typeArguments']
 ) => {
@@ -337126,7 +338041,7 @@ const type_expression_instantiation$593_typeArguments$item = (
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
-type type_expression_instantiation_nullable$336_type$Item = _I81;
+type type_expression_instantiation_nullable$336_type$Item = _I83;
 const type_expression_instantiation_nullable$336_type = (
 	value: type_expression_instantiation_nullable$Slots['type']
 ) => {
@@ -337192,7 +338107,7 @@ const type_expression_instantiation_nullable$336_type = (
 					if (value === 'void') return 68;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'NullableType.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'NullableType.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -337212,7 +338127,7 @@ const type_expression_instantiation_nullable$336_type = (
 				if (value === 'void') return 68;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'NullableType.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'NullableType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -337276,7 +338191,7 @@ const type_expression_instantiation_nullable$336_type = (
 																				: statesOnly(value, 'nuint')
 																					? 67
 																					: identifier_simple$1(
-																							admittedStructure(value, refusedWords4, 'NullableType.type')
+																							admittedStructure(value, refusedWords2, 'NullableType.type')
 																						);
 		case 'list':
 		case 'type.expression.collection.list':
@@ -337399,7 +338314,7 @@ const type_expression_reference$343_type = (value: type_expression_reference$Slo
 			return unbuilt('type.expression.reference.type', value);
 	}
 };
-type type_expression_reference_raw$337_type$Item = _I39;
+type type_expression_reference_raw$337_type$Item = _I41;
 const type_expression_reference_raw$337_type = (value: type_expression_reference_raw$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -337463,7 +338378,7 @@ const type_expression_reference_raw$337_type = (value: type_expression_reference
 					if (value === 'void') return 68;
 					if (value === 'nint') return 66;
 					if (value === 'nuint') return 67;
-					return b.identifier(admittedWord(value, refusedWords4, 'PointerType.type'));
+					return b.identifier(admittedWord(value, refusedWords2, 'PointerType.type'));
 				}
 				if (value === 'bool') return 51;
 				if (value === 'byte') return 52;
@@ -337483,7 +338398,7 @@ const type_expression_reference_raw$337_type = (value: type_expression_reference
 				if (value === 'void') return 68;
 				if (value === 'nint') return 66;
 				if (value === 'nuint') return 67;
-				return b.identifier(admittedWord(value, refusedWords4, 'PointerType.type'));
+				return b.identifier(admittedWord(value, refusedWords2, 'PointerType.type'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -337550,7 +338465,7 @@ const type_expression_reference_raw$337_type = (value: type_expression_reference
 																				: statesOnly(value, 'nuint')
 																					? 67
 																					: identifier_simple$1(
-																							admittedStructure(value, refusedWords4, 'PointerType.type')
+																							admittedStructure(value, refusedWords2, 'PointerType.type')
 																						);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
@@ -337571,7 +338486,7 @@ const type_expression_reference_raw$337_type = (value: type_expression_reference
 			return unbuilt('type.expression.reference.raw.type', value);
 	}
 };
-type type_scoped$345_type$Item = _I82;
+type type_scoped$345_type$Item = _I84;
 const type_scoped$345_type = (value: type_scoped$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (

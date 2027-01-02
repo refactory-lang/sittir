@@ -4311,15 +4311,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('enum_base', () => {
 		it('factory produces correct type', () => {
-			const node = ir.enumBase(TSKindId.ImplicitType as never);
+			const node = ir.enumBase({ $type: TSKindId.Identifier, text: 'test' } as never);
 			expect(node.$type).toBe(TSKindId.EnumBase);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.enumBase(TSKindId.ImplicitType as never);
+			const node = ir.enumBase({ $type: TSKindId.Identifier, text: 'test' } as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('var');
+			expect(rendered).toContain('test');
 		});
 	});
 

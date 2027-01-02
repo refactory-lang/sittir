@@ -19,6 +19,7 @@ describe('a class extends one class and implements interfaces', () => {
 	it.each([
 		['class A : B, I { }', { extends: 'B', implements: ['I'] }],
 		['class A : IFoo { }', { implements: ['IFoo'] }],
+		['class A : @IFoo { }', { extends: '@IFoo' }],
 		['class A : System.IDisposable { }', { implements: ['System.IDisposable'] }],
 		['class A : IList<int> { }', { implements: [{ type: 'IList', typeArguments: ['int'] }] }],
 		['class A : IOException { }', { extends: 'IOException' }],

@@ -4312,14 +4312,6 @@ export function place68<T>(value: T): T {
 		case TSKindId.AliasQualifiedName:
 		case TSKindId.QualifiedName:
 		case TSKindId.GenericName:
-		case TSKindId.ImplicitType:
-		case TSKindId.ArrayType:
-		case TSKindId.NullableType:
-		case TSKindId.PointerType:
-		case TSKindId.FunctionPointerType:
-		case TSKindId.RefType:
-		case TSKindId.ScopedType:
-		case TSKindId.TupleType:
 			return buildEnumBase(value as never) as T;
 		default:
 			return value;

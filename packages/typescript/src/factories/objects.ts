@@ -6407,10 +6407,12 @@ function objectInstantiationExpression$view(
 	return node;
 }
 
-export function buildExtendsClause<V extends Admit<T.GenericType | T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExtendsClause, 'value'>>
-): T.ExtendsClause.Bound;
-export function buildExtendsClause(value: Admit<T.GenericType | T.Expression>): T.ExtendsClause.Bound {
+export function buildExtendsClause<
+	V extends Admit<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExtendsClause, 'value'>>): T.ExtendsClause.Bound;
+export function buildExtendsClause(
+	value: Admit<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>
+): T.ExtendsClause.Bound {
 	const { _value } = D.buildExtendsClause$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -20466,47 +20468,47 @@ export function viewNode(
 			return objectMethodSignatureGetter$view(data, handle, route);
 		case 491 /* MethodSignatureSetter */:
 			return objectMethodSignatureSetter$view(data, handle, route);
-		case 493 /* ImportAliasEntityName */:
+		case 494 /* ImportAliasEntityName */:
 			return objectImportAliasEntityName$view(data, handle, route);
-		case 494 /* ImportAliasExternalModuleReference */:
+		case 495 /* ImportAliasExternalModuleReference */:
 			return objectImportAliasExternalModuleReference$view(data, handle, route);
-		case 495 /* AbstractMethodSignaturePlain */:
+		case 496 /* AbstractMethodSignaturePlain */:
 			return objectAbstractMethodSignaturePlain$view(data, handle, route);
-		case 496 /* AbstractMethodSignatureGetter */:
+		case 497 /* AbstractMethodSignatureGetter */:
 			return objectAbstractMethodSignatureGetter$view(data, handle, route);
-		case 497 /* AbstractMethodSignatureSetter */:
+		case 498 /* AbstractMethodSignatureSetter */:
 			return objectAbstractMethodSignatureSetter$view(data, handle, route);
-		case 498 /* PublicFieldDefinitionPlain */:
+		case 499 /* PublicFieldDefinitionPlain */:
 			return objectPublicFieldDefinitionPlain$view(data, handle, route);
-		case 499 /* PublicFieldDefinitionAccessor */:
+		case 500 /* PublicFieldDefinitionAccessor */:
 			return objectPublicFieldDefinitionAccessor$view(data, handle, route);
-		case 500 /* PublicFieldDefinitionAccessorDefinite */:
+		case 501 /* PublicFieldDefinitionAccessorDefinite */:
 			return objectPublicFieldDefinitionAccessorDefinite$view(data, handle, route);
-		case 501 /* ObjectProperties */:
+		case 502 /* ObjectProperties */:
 			return objectObjectProperties$view(data, handle, route, given);
-		case 502 /* ObjectPatternProperties */:
+		case 503 /* ObjectPatternProperties */:
 			return objectObjectPatternProperties$view(data, handle, route, given);
-		case 503 /* ExportDeclarationNamed */:
+		case 504 /* ExportDeclarationNamed */:
 			return objectExportDeclarationNamed$view(data, handle, route);
-		case 504 /* ExportDeclarationFrom */:
+		case 505 /* ExportDeclarationFrom */:
 			return objectExportDeclarationFrom$view(data, handle, route);
-		case 505 /* ExportDeclarationNamespace */:
+		case 506 /* ExportDeclarationNamespace */:
 			return objectExportDeclarationNamespace$view(data, handle, route);
-		case 506 /* ExportDeclarationAll */:
+		case 507 /* ExportDeclarationAll */:
 			return objectExportDeclarationAll$view(data, handle, route);
-		case 507 /* ExportAssignmentDefault */:
+		case 508 /* ExportAssignmentDefault */:
 			return objectExportAssignmentDefault$view(data, handle, route);
-		case 508 /* ExportAssignmentEquals */:
+		case 509 /* ExportAssignmentEquals */:
 			return objectExportAssignmentEquals$view(data, handle, route);
-		case 509 /* ExportedDeclarationPlain */:
+		case 510 /* ExportedDeclarationPlain */:
 			return objectExportedDeclarationPlain$view(data, handle, route);
-		case 510 /* ExportedDeclarationDefault */:
+		case 511 /* ExportedDeclarationDefault */:
 			return objectExportedDeclarationDefault$view(data, handle, route);
-		case 516 /* ReceiverParameterDeclaration */:
+		case 517 /* ReceiverParameterDeclaration */:
 			return objectReceiverParameterDeclaration$view(data, handle, route);
-		case 517 /* FormalParametersElementsReceiver */:
+		case 518 /* FormalParametersElementsReceiver */:
 			return objectFormalParametersElementsReceiver$view(data, handle, route);
-		case 518 /* FormalParametersElementsReceiverGroup */:
+		case 519 /* FormalParametersElementsReceiverGroup */:
 			return objectFormalParametersElementsReceiverGroup$view(data, handle, route, given);
 		case 249 /* QualifiedIdentifier */:
 		case 320 /* QualifiedIdentifier */:
@@ -20514,7 +20516,7 @@ export function viewNode(
 		case 477 /* QualifiedIdentifier */:
 		case 485 /* QualifiedIdentifier */:
 			return objectQualifiedIdentifier$view(data, handle, route);
-		case 551 /* InterfaceBody */:
+		case 552 /* InterfaceBody */:
 			return objectInterfaceBody$view(data, handle, route);
 		case 455 /* OrTypeExpression */:
 		case 456 /* OrTypeExpression */:

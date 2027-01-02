@@ -6309,7 +6309,37 @@ function viewMemberBindingExpression(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewObjectCreationExpression$callee(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+	return viewSlot<
+		| TSKindId.ImplicitType
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+		| T.NullableType
+		| T.PointerType
+		| T.FunctionPointerType
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.TupleType
+		| T.RefType
+		| T.ScopedType
+	>(this, 2);
 }
 function viewObjectCreationExpression$arguments(this: RecordHandle) {
 	return viewSlot<T.ArgumentList | undefined>(this, 3);
@@ -10174,7 +10204,30 @@ function viewInterfaceBase(data: RecordPosition, tree: TreeHandle): T.InterfaceB
 }
 
 function viewEnumBase$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+	return viewSlot<
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+	>(this, 2);
 }
 function viewEnumBase(data: RecordPosition, tree: TreeHandle): T.EnumBase.Parsed {
 	const node = {
@@ -12093,7 +12146,30 @@ function viewEnumDeclarationWithBody$enumBase(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.EnumBase | undefined>(this, 5),
 		function (this: RecordHandle): unknown {
-			return viewSlot<T.Type>(this, 2);
+			return viewSlot<
+				| TSKindId.BoolKeyword
+				| TSKindId.ByteKeyword
+				| TSKindId.CharKeyword
+				| TSKindId.DecimalKeyword
+				| TSKindId.DoubleKeyword
+				| TSKindId.FloatKeyword
+				| TSKindId.IntKeyword
+				| TSKindId.LongKeyword
+				| TSKindId.ObjectKeyword
+				| TSKindId.SbyteKeyword
+				| TSKindId.ShortKeyword
+				| TSKindId.StringKeyword
+				| TSKindId.UintKeyword
+				| TSKindId.UlongKeyword
+				| TSKindId.UshortKeyword
+				| TSKindId.NintKeyword
+				| TSKindId.NuintKeyword
+				| TSKindId.VoidKeyword
+				| T.AliasQualifiedName
+				| T.QualifiedName
+				| T.Identifier
+				| T.GenericName
+			>(this, 2);
 		},
 		false
 	);
@@ -12172,7 +12248,30 @@ function viewEnumDeclarationWithoutBody$enumBase(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.EnumBase | undefined>(this, 5),
 		function (this: RecordHandle): unknown {
-			return viewSlot<T.Type>(this, 2);
+			return viewSlot<
+				| TSKindId.BoolKeyword
+				| TSKindId.ByteKeyword
+				| TSKindId.CharKeyword
+				| TSKindId.DecimalKeyword
+				| TSKindId.DoubleKeyword
+				| TSKindId.FloatKeyword
+				| TSKindId.IntKeyword
+				| TSKindId.LongKeyword
+				| TSKindId.ObjectKeyword
+				| TSKindId.SbyteKeyword
+				| TSKindId.ShortKeyword
+				| TSKindId.StringKeyword
+				| TSKindId.UintKeyword
+				| TSKindId.UlongKeyword
+				| TSKindId.UshortKeyword
+				| TSKindId.NintKeyword
+				| TSKindId.NuintKeyword
+				| TSKindId.VoidKeyword
+				| T.AliasQualifiedName
+				| T.QualifiedName
+				| T.Identifier
+				| T.GenericName
+			>(this, 2);
 		},
 		false
 	);

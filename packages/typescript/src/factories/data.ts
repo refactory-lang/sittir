@@ -1247,7 +1247,9 @@ export function buildInstantiationExpression$data(
 	return { _function, _type_arguments } as unknown as Pick<T.InstantiationExpression, '_function' | '_type_arguments'>;
 }
 
-export function buildExtendsClause$data(value: Admit<T.GenericType | T.Expression>): Pick<T.ExtendsClause, '_value'> {
+export function buildExtendsClause$data(
+	value: Admit<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>
+): Pick<T.ExtendsClause, '_value'> {
 	const _value = kindIdStorage<NonNullable<T.ExtendsClause['_value']>>(value);
 	return { _value } as unknown as Pick<T.ExtendsClause, '_value'>;
 }

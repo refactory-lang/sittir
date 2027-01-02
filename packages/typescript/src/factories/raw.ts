@@ -3786,21 +3786,14 @@ export function place75<T>(value: T): T {
 		case TSKindId.NumberBigintOctal:
 		case TSKindId.NumberBigintDecimal:
 		case TSKindId.ParenthesizedExpression:
-		case TSKindId.YieldExpression:
 		case TSKindId.Object:
 		case TSKindId.Array:
 		case TSKindId.Class:
 		case TSKindId.FunctionExpression:
 		case TSKindId.GeneratorFunction:
-		case TSKindId.ArrowFunction:
 		case TSKindId.NewExpression:
-		case TSKindId.AwaitExpression:
 		case TSKindId.MemberExpression:
 		case TSKindId.SubscriptExpression:
-		case TSKindId.AssignmentExpression:
-		case TSKindId.AugmentedAssignmentExpression:
-		case TSKindId.TernaryExpression:
-		case TSKindId.UnaryExpression:
 		case TSKindId.TemplateString:
 		case TSKindId.Regex:
 		case TSKindId.This:
@@ -3809,20 +3802,13 @@ export function place75<T>(value: T): T {
 		case TSKindId.False:
 		case TSKindId.Null:
 		case TSKindId.NonNullExpression:
-		case TSKindId.TypeAssertion:
-		case TSKindId.AsExpression:
-		case TSKindId.SatisfiesExpression:
 		case TSKindId.InstantiationExpression:
 		case TSKindId.GenericType:
-		case TSKindId.BinaryExpressionIn:
-		case TSKindId.BinaryExpressionDefault:
 		case TSKindId.CallExpressionCall:
 		case TSKindId.CallExpressionTemplateCall:
 		case TSKindId.CallExpressionMember:
 		case TSKindId.StringDouble:
 		case TSKindId.StringSingle:
-		case TSKindId.UpdateExpressionPostfix:
-		case TSKindId.UpdateExpressionPrefix:
 		case TSKindId.MetaPropertyNewTarget:
 		case TSKindId.MetaPropertyImportMeta:
 			return buildExtendsClause(value as never) as T;

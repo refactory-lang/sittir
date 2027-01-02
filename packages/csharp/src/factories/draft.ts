@@ -2471,7 +2471,32 @@ export function buildInterfaceBase(...args: unknown[]): T.InterfaceBase.Bound {
 	return stageNode(TSKindId.InterfaceBase as const, { _types }) as unknown as T.InterfaceBase.Bound;
 }
 
-export function buildEnumBase(value: Admit<T.Type>): T.EnumBase.Bound {
+export function buildEnumBase(
+	value: Admit<
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+	>
+): T.EnumBase.Bound {
 	const { _type } = D.buildEnumBase$data(value);
 	return stageNode(TSKindId.EnumBase as const, { _type }) as unknown as T.EnumBase.Bound;
 }

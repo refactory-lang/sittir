@@ -343,7 +343,7 @@ export const fixedText = (kind: number): any => {
 			return 'import.meta';
 		case 461:
 			return '()';
-		case 553:
+		case 554:
 			return 'this';
 		default:
 			return undefined;
@@ -910,7 +910,7 @@ export const pathOf491 = (node: any): any => {
 	return 'declaration.member.accessor.setter.signature';
 };
 
-export const pathOf495 = (node: any): any => {
+export const pathOf496 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -922,7 +922,7 @@ export const pathOf495 = (node: any): any => {
 	return 'declaration.member.method.signature.abstract';
 };
 
-export const pathOf496 = (node: any): any => {
+export const pathOf497 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -934,7 +934,7 @@ export const pathOf496 = (node: any): any => {
 	return 'declaration.member.accessor.getter.signature.abstract';
 };
 
-export const pathOf497 = (node: any): any => {
+export const pathOf498 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -946,7 +946,7 @@ export const pathOf497 = (node: any): any => {
 	return 'declaration.member.accessor.setter.signature.abstract';
 };
 
-export const pathOf498 = (node: any): any => {
+export const pathOf499 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const node_accessibilityModifier = node.accessibilityModifier();
@@ -984,7 +984,7 @@ export const pathOf498 = (node: any): any => {
 	return 'declaration.member.field';
 };
 
-export const pathOf499 = (node: any): any => {
+export const pathOf500 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const node_abstract = node.abstract();
@@ -1017,7 +1017,7 @@ export const pathOf499 = (node: any): any => {
 	return 'declaration.member.property';
 };
 
-export const pathOf500 = (node: any): any => {
+export const pathOf501 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);

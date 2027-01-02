@@ -46642,16 +46642,6 @@
 				}
 			}
 		},
-		"534": {
-			"type": {
-				"readonly": {
-					"types": [],
-					"kinds": [
-						343
-					]
-				}
-			}
-		},
 		"545": {
 			"value": {
 				"async": {
@@ -47131,26 +47121,6 @@
 					"kinds": [
 						448,
 						452
-					]
-				}
-			}
-		},
-		"580": {
-			"enumBase": {
-				"readonly": {
-					"types": [],
-					"kinds": [
-						343
-					]
-				}
-			}
-		},
-		"581": {
-			"enumBase": {
-				"readonly": {
-					"types": [],
-					"kinds": [
-						343
 					]
 				}
 			}

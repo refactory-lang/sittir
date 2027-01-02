@@ -11854,9 +11854,6 @@ declare module '../types.js' {
 	interface StatementExpressionList {
 		readonly __slotModifiers__?: { readonly items: 'prefix' };
 	}
-	interface EnumBase {
-		readonly __slotModifiers__?: { readonly type: 'readonly' };
-	}
 	interface NamedArgument {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
@@ -11904,12 +11901,6 @@ declare module '../types.js' {
 	}
 	interface YieldStatementReturn {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
-	}
-	interface EnumDeclarationWithBody {
-		readonly __slotModifiers__?: { readonly enumBase: 'readonly' };
-	}
-	interface EnumDeclarationWithoutBody {
-		readonly __slotModifiers__?: { readonly enumBase: 'readonly' };
 	}
 	interface DeclarationListBodyWithBody {
 		readonly __slotModifiers__?: {

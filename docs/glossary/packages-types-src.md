@@ -5292,7 +5292,7 @@ The `Type` namespace of primary constructors: `declaration.type.class` gains the
 
 ### `packages/types/src/vocabulary/features/methods/classes/primary-constructors/index.ts::PrimaryConstructors`
 
-The primary-constructors feature: a class or a struct takes its constructor's parameters in its head. C# and Java compose it.
+The primary-constructors feature: a class or a struct takes its constructor's parameters in its head, and a class what it hands the class it extends. C# composes it. Java doesn't: only its records take parameters in the head, and the records feature owns those.
 
 ### `packages/types/src/vocabulary/features/nullish-coalescing/index.ts::NullishCoalescing`
 

@@ -18818,7 +18818,33 @@ function withInterfaceBase(node: object, setter: string, args: readonly unknown[
 	throw new Error(`interface_base has no $with.${setter}`);
 }
 
-function buildEnumBase$patch(source: object, value: Admit<T.Type>): T.EnumBase.Bound {
+function buildEnumBase$patch(
+	source: object,
+	value: Admit<
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+	>
+): T.EnumBase.Bound {
 	const { _type } = D.buildEnumBase$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_base', { type: _type });
@@ -18830,8 +18856,36 @@ function withEnumBase(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
-				rebuilt(node, handle, () => buildEnumBase$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| TSKindId.BoolKeyword
+							| TSKindId.ByteKeyword
+							| TSKindId.CharKeyword
+							| TSKindId.DecimalKeyword
+							| TSKindId.DoubleKeyword
+							| TSKindId.FloatKeyword
+							| TSKindId.IntKeyword
+							| TSKindId.LongKeyword
+							| TSKindId.ObjectKeyword
+							| TSKindId.SbyteKeyword
+							| TSKindId.ShortKeyword
+							| TSKindId.StringKeyword
+							| TSKindId.UintKeyword
+							| TSKindId.UlongKeyword
+							| TSKindId.UshortKeyword
+							| TSKindId.NintKeyword
+							| TSKindId.NuintKeyword
+							| TSKindId.VoidKeyword
+							| T.AliasQualifiedName
+							| T.QualifiedName
+							| T.Identifier
+							| T.GenericName
+						>
+					>
+				) => rebuilt(node, handle, () => buildEnumBase$patch(node, value))
 			);
 	}
 	throw new Error(`enum_base has no $with.${setter}`);

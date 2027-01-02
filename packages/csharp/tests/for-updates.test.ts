@@ -26,7 +26,13 @@ describe.each(Object.entries(engines))("C#'s for statement keeps every update in
 	it('takes statement expressions alone, and no comma after the last', () => {
 		const errorsOf = (head: string): number => engine.parse(`class C { void M() { for (${head}) ; } }`).$errors.length;
 		for (const head of ['a = 1, b(); a < b; a++', 'var a = 1; ; ', '; ; await a', 'new A(); ; --a']) expect(errorsOf(head), head).toBe(0);
-		for (const head of ['a; ; ', '; ; a', '; ; a + 1', 'a = 1,; ; ', '; ; a++,']) expect(errorsOf(head), head).toBeGreaterThan(0);
+		for (const head of ['a; ; ', '; ; a', '; ; a + 1', 'a = 1,; ; ', '; ; a++,', 'new int[1]; ; ', '; ; new int[1]']) expect(errorsOf(head), head).toBeGreaterThan(0);
+	});
+
+	it('takes the same as a statement', () => {
+		const errorsOf = (statement: string): number => engine.parse(`class C { void M() { ${statement} } }`).$errors.length;
+		for (const statement of ['a = 1;', 'b();', 'await a;', 'new A();', 'new A { X = 1 };', 'new A<B[]>();', 'var x = new int[1];', 'f(new A[2] { a, b });']) expect(errorsOf(statement), statement).toBe(0);
+		for (const statement of ['-a;', 'a!;', '(f());', 'new int[1];', 'new A[1];', 'new int[] { 1 };']) expect(errorsOf(statement), statement).toBeGreaterThan(0);
 	});
 
 	it('reads no update where there is none', () => {

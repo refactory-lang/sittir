@@ -12972,7 +12972,36 @@ export interface MemberBindingExpression {
 
 export interface ObjectCreationExpression {
 	readonly $type: TSKindId.ObjectCreationExpression;
-	readonly _callee: Type;
+	readonly _callee:
+		| TSKindId.ImplicitType
+		| AliasQualifiedName
+		| QualifiedName
+		| Identifier
+		| GenericName
+		| NullableType
+		| PointerType
+		| FunctionPointerType
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| TupleType
+		| RefType
+		| ScopedType;
 	readonly _arguments?: ArgumentList;
 	readonly _initializer?: InitializerExpression;
 	readonly __slotNames__?: {
@@ -13002,6 +13031,7 @@ export interface ObjectCreationExpression {
 					| 'nint'
 					| 'nuint'
 					| 'void',
+					| TSKindId.ImplicitType
 					| TSKindId.BoolKeyword
 					| TSKindId.ByteKeyword
 					| TSKindId.CharKeyword
@@ -13020,9 +13050,17 @@ export interface ObjectCreationExpression {
 					| TSKindId.NintKeyword
 					| TSKindId.NuintKeyword
 					| TSKindId.VoidKeyword
-					| TSKindId.ImplicitType
 			  >
-			| Type;
+			| AliasQualifiedName
+			| QualifiedName
+			| Identifier
+			| GenericName
+			| NullableType
+			| PointerType
+			| FunctionPointerType
+			| TupleType
+			| RefType
+			| ScopedType;
 	};
 	readonly __looseHints__?: {
 		readonly arguments?: readonly (
@@ -13058,10 +13096,10 @@ export interface ObjectCreationExpression {
 		readonly initializer: _N5;
 	};
 	readonly __refusedWords__?: {
-		readonly callee: _W0;
+		readonly callee: _W6;
 	};
 	readonly __shadowedTexts__?: {
-		readonly callee: _W2;
+		readonly callee: _W5;
 		readonly arguments: _W1;
 		readonly initializer: _W1;
 	};
@@ -13079,7 +13117,36 @@ export interface ObjectCreationExpression {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ObjectCreationExpression>;
-	readonly callee: () => Type;
+	readonly callee: () =>
+		| TSKindId.ImplicitType
+		| AliasQualifiedName
+		| QualifiedName
+		| Identifier
+		| GenericName
+		| NullableType
+		| PointerType
+		| FunctionPointerType
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| TupleType
+		| RefType
+		| ScopedType;
 	readonly arguments: () => ArgumentList | undefined;
 	readonly initializer: () => InitializerExpression | undefined;
 }
@@ -16653,14 +16720,35 @@ export interface InterfaceBase {
 
 export interface EnumBase {
 	readonly $type: TSKindId.EnumBase;
-	readonly _type: Type;
+	readonly _type:
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| AliasQualifiedName
+		| QualifiedName
+		| Identifier
+		| GenericName;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
 	};
 	readonly __inputHints__?: {
 		readonly type:
 			| KindEnum<
-					| 'var'
 					| 'bool'
 					| 'byte'
 					| 'char'
@@ -16697,24 +16785,73 @@ export interface EnumBase {
 					| TSKindId.NintKeyword
 					| TSKindId.NuintKeyword
 					| TSKindId.VoidKeyword
-					| TSKindId.ImplicitType
 			  >
-			| Type;
+			| AliasQualifiedName
+			| QualifiedName
+			| Identifier
+			| GenericName;
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
 	readonly __refusedWords__?: {
-		readonly type: _W0;
+		readonly type: _W4;
 	};
 	readonly __shadowedTexts__?: {
-		readonly type: _W2;
+		readonly type: _W5;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly type: SlotHint<
+			NonNullable<
+				| TSKindId.BoolKeyword
+				| TSKindId.ByteKeyword
+				| TSKindId.CharKeyword
+				| TSKindId.DecimalKeyword
+				| TSKindId.DoubleKeyword
+				| TSKindId.FloatKeyword
+				| TSKindId.IntKeyword
+				| TSKindId.LongKeyword
+				| TSKindId.ObjectKeyword
+				| TSKindId.SbyteKeyword
+				| TSKindId.ShortKeyword
+				| TSKindId.StringKeyword
+				| TSKindId.UintKeyword
+				| TSKindId.UlongKeyword
+				| TSKindId.UshortKeyword
+				| TSKindId.NintKeyword
+				| TSKindId.NuintKeyword
+				| TSKindId.VoidKeyword
+				| T.AliasQualifiedName
+				| T.QualifiedName
+				| T.Identifier
+				| T.GenericName
+			>
+		>;
 	};
 	readonly __draftSlots__?: DraftSlots<EnumBase>;
-	readonly type: () => Type;
+	readonly type: () =>
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| AliasQualifiedName
+		| QualifiedName
+		| Identifier
+		| GenericName;
 }
 
 export interface SlicePattern {
@@ -18531,7 +18668,30 @@ export interface EnumDeclarationWithBody {
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
-		readonly enum_base?: Type | undefined;
+		readonly enum_base?:
+			| TSKindId.BoolKeyword
+			| TSKindId.ByteKeyword
+			| TSKindId.CharKeyword
+			| TSKindId.DecimalKeyword
+			| TSKindId.DoubleKeyword
+			| TSKindId.FloatKeyword
+			| TSKindId.IntKeyword
+			| TSKindId.LongKeyword
+			| TSKindId.ObjectKeyword
+			| TSKindId.SbyteKeyword
+			| TSKindId.ShortKeyword
+			| TSKindId.StringKeyword
+			| TSKindId.UintKeyword
+			| TSKindId.UlongKeyword
+			| TSKindId.UshortKeyword
+			| TSKindId.NintKeyword
+			| TSKindId.NuintKeyword
+			| TSKindId.VoidKeyword
+			| AliasQualifiedName
+			| QualifiedName
+			| Identifier
+			| GenericName
+			| undefined;
 		readonly body: readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 		readonly terminator?: KindEnum<';', TSKindId.Semi>;
 	};
@@ -18596,12 +18756,12 @@ export interface EnumDeclarationWithBody {
 	};
 	readonly __bareNodes__?: {
 		readonly attributes: _N7;
-		readonly enum_base: _N21;
+		readonly enum_base: _N48;
 		readonly body: _N11;
 	};
 	readonly __placedIds__?: {
 		readonly modifiers: _N10;
-		readonly enum_base: _N22;
+		readonly enum_base: _N49;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -18609,7 +18769,7 @@ export interface EnumDeclarationWithBody {
 	readonly __shadowedTexts__?: {
 		readonly attributes: _W0;
 		readonly name: _W0;
-		readonly enumBase: _W2;
+		readonly enumBase: _W5;
 		readonly body: _W0;
 	};
 	readonly __slotHints__?: {
@@ -18622,7 +18782,7 @@ export interface EnumDeclarationWithBody {
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.EnumDeclarationWithBody.LooseConfig['attributes'], never, never>;
 			readonly modifiers: PlacedHint<T.EnumDeclarationWithBody.LooseConfig['modifiers'], _N10, never>;
-			readonly enumBase: PlacedHint<T.EnumDeclarationWithBody.LooseConfig['enumBase'], _N22, never>;
+			readonly enumBase: PlacedHint<T.EnumDeclarationWithBody.LooseConfig['enumBase'], _N49, never>;
 			readonly body: PlacedHint<T.EnumDeclarationWithBody.LooseConfig['body'], never, never>;
 		};
 		readonly $listSlots: {
@@ -18634,7 +18794,30 @@ export interface EnumDeclarationWithBody {
 	readonly attributes: () => readonly (AttributeList | PreprocIfInAttributeList)[];
 	readonly modifiers: () => Modifiers | undefined;
 	readonly name: () => Identifier;
-	readonly enumBase: () => Type | undefined;
+	readonly enumBase: () =>
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| AliasQualifiedName
+		| QualifiedName
+		| Identifier
+		| GenericName
+		| undefined;
 	readonly body: () => readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 	readonly terminator: () => NonNullable<T.EnumDeclarationWithBody.Options>['terminator'] | undefined;
 }
@@ -18652,7 +18835,30 @@ export interface EnumDeclarationWithoutBody {
 		readonly _enum_base: 'enumBase';
 	};
 	readonly __inputHints__?: {
-		readonly enum_base?: Type | undefined;
+		readonly enum_base?:
+			| TSKindId.BoolKeyword
+			| TSKindId.ByteKeyword
+			| TSKindId.CharKeyword
+			| TSKindId.DecimalKeyword
+			| TSKindId.DoubleKeyword
+			| TSKindId.FloatKeyword
+			| TSKindId.IntKeyword
+			| TSKindId.LongKeyword
+			| TSKindId.ObjectKeyword
+			| TSKindId.SbyteKeyword
+			| TSKindId.ShortKeyword
+			| TSKindId.StringKeyword
+			| TSKindId.UintKeyword
+			| TSKindId.UlongKeyword
+			| TSKindId.UshortKeyword
+			| TSKindId.NintKeyword
+			| TSKindId.NuintKeyword
+			| TSKindId.VoidKeyword
+			| AliasQualifiedName
+			| QualifiedName
+			| Identifier
+			| GenericName
+			| undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly enum_base: EnumBase;
@@ -18710,11 +18916,11 @@ export interface EnumDeclarationWithoutBody {
 	};
 	readonly __bareNodes__?: {
 		readonly attributes: _N7;
-		readonly enum_base: _N21;
+		readonly enum_base: _N48;
 	};
 	readonly __placedIds__?: {
 		readonly modifiers: _N10;
-		readonly enum_base: _N22;
+		readonly enum_base: _N49;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -18722,7 +18928,7 @@ export interface EnumDeclarationWithoutBody {
 	readonly __shadowedTexts__?: {
 		readonly attributes: _W0;
 		readonly name: _W0;
-		readonly enumBase: _W2;
+		readonly enumBase: _W5;
 	};
 	readonly __slotHints__?: {
 		readonly attributes: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -18732,7 +18938,7 @@ export interface EnumDeclarationWithoutBody {
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.EnumDeclarationWithoutBody.LooseConfig['attributes'], never, never>;
 			readonly modifiers: PlacedHint<T.EnumDeclarationWithoutBody.LooseConfig['modifiers'], _N10, never>;
-			readonly enumBase: PlacedHint<T.EnumDeclarationWithoutBody.LooseConfig['enumBase'], _N22, never>;
+			readonly enumBase: PlacedHint<T.EnumDeclarationWithoutBody.LooseConfig['enumBase'], _N49, never>;
 		};
 		readonly $listSlots: {
 			readonly modifiers: ListSlotHint<T.Modifiers.BuildArgs, true>;
@@ -18742,7 +18948,30 @@ export interface EnumDeclarationWithoutBody {
 	readonly attributes: () => readonly (AttributeList | PreprocIfInAttributeList)[];
 	readonly modifiers: () => Modifiers | undefined;
 	readonly name: () => Identifier;
-	readonly enumBase: () => Type | undefined;
+	readonly enumBase: () =>
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| AliasQualifiedName
+		| QualifiedName
+		| Identifier
+		| GenericName
+		| undefined;
 }
 
 export interface DeclarationListBodyWithBody {
@@ -19143,7 +19372,7 @@ export interface ConditionalAccessExpressionMember {
 	};
 	readonly __bareNodes__?: {
 		readonly object: _N40;
-		readonly member_binding_expression: _N48;
+		readonly member_binding_expression: _N50;
 	};
 	readonly __refusedWords__?: {
 		readonly object: _W0;
@@ -22179,7 +22408,49 @@ type _N45 =
 	| TSKindId.ConditionalAccessExpressionSubscript;
 type _N46 = TSKindId.IntegerLiteralDecimal | TSKindId.IntegerLiteralHex | TSKindId.IntegerLiteralBinary;
 type _N47 = TSKindId.SwitchSectionCase | TSKindId.SwitchSectionDefault;
-type _N48 = TSKindId.Identifier | TSKindId.GenericName;
+type _N48 =
+	| TSKindId.Identifier
+	| TSKindId.BoolKeyword
+	| TSKindId.ByteKeyword
+	| TSKindId.CharKeyword
+	| TSKindId.DecimalKeyword
+	| TSKindId.DoubleKeyword
+	| TSKindId.FloatKeyword
+	| TSKindId.IntKeyword
+	| TSKindId.LongKeyword
+	| TSKindId.ObjectKeyword
+	| TSKindId.SbyteKeyword
+	| TSKindId.ShortKeyword
+	| TSKindId.StringKeyword
+	| TSKindId.UintKeyword
+	| TSKindId.UlongKeyword
+	| TSKindId.UshortKeyword
+	| TSKindId.NintKeyword
+	| TSKindId.NuintKeyword
+	| TSKindId.VoidKeyword
+	| TSKindId.AliasQualifiedName
+	| TSKindId.QualifiedName
+	| TSKindId.GenericName;
+type _N49 =
+	| TSKindId.BoolKeyword
+	| TSKindId.ByteKeyword
+	| TSKindId.CharKeyword
+	| TSKindId.DecimalKeyword
+	| TSKindId.DoubleKeyword
+	| TSKindId.FloatKeyword
+	| TSKindId.IntKeyword
+	| TSKindId.LongKeyword
+	| TSKindId.ObjectKeyword
+	| TSKindId.SbyteKeyword
+	| TSKindId.ShortKeyword
+	| TSKindId.StringKeyword
+	| TSKindId.UintKeyword
+	| TSKindId.UlongKeyword
+	| TSKindId.UshortKeyword
+	| TSKindId.NintKeyword
+	| TSKindId.NuintKeyword
+	| TSKindId.VoidKeyword;
+type _N50 = TSKindId.Identifier | TSKindId.GenericName;
 // Leaf node types
 export type ConstructorConstraint = TSKindId.ConstructorConstraint;
 
@@ -41528,7 +41799,32 @@ export namespace EnumBase {
 	}
 	export type Loose = LooseFor<TSKindId.EnumBase>;
 	export type LooseConfig = LooseConfigFor<TSKindId.EnumBase>;
-	export type BuildArgs = [value: Admit<T.Type>];
+	export type BuildArgs = [
+		value: Admit<
+			| TSKindId.BoolKeyword
+			| TSKindId.ByteKeyword
+			| TSKindId.CharKeyword
+			| TSKindId.DecimalKeyword
+			| TSKindId.DoubleKeyword
+			| TSKindId.FloatKeyword
+			| TSKindId.IntKeyword
+			| TSKindId.LongKeyword
+			| TSKindId.ObjectKeyword
+			| TSKindId.SbyteKeyword
+			| TSKindId.ShortKeyword
+			| TSKindId.StringKeyword
+			| TSKindId.UintKeyword
+			| TSKindId.UlongKeyword
+			| TSKindId.UshortKeyword
+			| TSKindId.NintKeyword
+			| TSKindId.NuintKeyword
+			| TSKindId.VoidKeyword
+			| T.AliasQualifiedName
+			| T.QualifiedName
+			| T.Identifier
+			| T.GenericName
+		>
+	];
 	export type LooseArgs = [value: T.EnumBase.Loose];
 	export type Kind = TSKindId.EnumBase;
 }

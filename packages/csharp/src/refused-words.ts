@@ -163,6 +163,75 @@ export const refusedWords2 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
+		case 'base':
+		case 'break':
+		case 'case':
+		case 'catch':
+		case 'checked':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'default':
+		case 'delegate':
+		case 'do':
+		case 'else':
+		case 'enum':
+		case 'event':
+		case 'explicit':
+		case 'extern':
+		case 'false':
+		case 'finally':
+		case 'fixed':
+		case 'for':
+		case 'foreach':
+		case 'goto':
+		case 'if':
+		case 'implicit':
+		case 'in':
+		case 'interface':
+		case 'internal':
+		case 'is':
+		case 'lock':
+		case 'namespace':
+		case 'new':
+		case 'null':
+		case 'operator':
+		case 'out':
+		case 'override':
+		case 'params':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'readonly':
+		case 'ref':
+		case 'return':
+		case 'sealed':
+		case 'sizeof':
+		case 'stackalloc':
+		case 'static':
+		case 'struct':
+		case 'switch':
+		case 'this':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'unchecked':
+		case 'unsafe':
+		case 'using':
+		case 'virtual':
+		case 'volatile':
+		case 'while':
+			return 'is a reserved word';
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords3 = (text: string): string | undefined => {
+	switch (text) {
+		case 'abstract':
+		case 'as':
 		case 'bool':
 		case 'break':
 		case 'byte':
@@ -242,78 +311,10 @@ export const refusedWords2 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords3 = (text: string): string | undefined => {
-	switch (text) {
-		case 'abstract':
-		case 'as':
-		case 'break':
-		case 'case':
-		case 'catch':
-		case 'checked':
-		case 'class':
-		case 'const':
-		case 'continue':
-		case 'default':
-		case 'delegate':
-		case 'do':
-		case 'else':
-		case 'enum':
-		case 'event':
-		case 'explicit':
-		case 'extern':
-		case 'false':
-		case 'finally':
-		case 'fixed':
-		case 'for':
-		case 'foreach':
-		case 'goto':
-		case 'if':
-		case 'implicit':
-		case 'in':
-		case 'interface':
-		case 'internal':
-		case 'is':
-		case 'lock':
-		case 'namespace':
-		case 'new':
-		case 'null':
-		case 'operator':
-		case 'out':
-		case 'override':
-		case 'params':
-		case 'private':
-		case 'protected':
-		case 'public':
-		case 'readonly':
-		case 'ref':
-		case 'return':
-		case 'sealed':
-		case 'sizeof':
-		case 'stackalloc':
-		case 'static':
-		case 'struct':
-		case 'switch':
-		case 'throw':
-		case 'true':
-		case 'try':
-		case 'typeof':
-		case 'unchecked':
-		case 'unsafe':
-		case 'using':
-		case 'virtual':
-		case 'volatile':
-		case 'while':
-			return 'is a reserved word';
-		default:
-			return undefined;
-	}
-};
-
 export const refusedWords4 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
-		case 'base':
 		case 'break':
 		case 'case':
 		case 'catch':
@@ -361,7 +362,6 @@ export const refusedWords4 = (text: string): string | undefined => {
 		case 'static':
 		case 'struct':
 		case 'switch':
-		case 'this':
 		case 'throw':
 		case 'true':
 		case 'try':

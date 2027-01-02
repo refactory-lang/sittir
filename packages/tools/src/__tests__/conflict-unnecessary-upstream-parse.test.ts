@@ -531,6 +531,18 @@ const DIFFERENTIALS: readonly Differential[] = [
 		],
 		reshapes: [{ kind: 'argument', in: 'argument_list', by: 'argument' }]
 	},
+	...[
+		['type', 'array_creation_expression'],
+		['type', 'nullable_type', 'array_creation_expression']
+	].map((conflict): Differential => ({
+		grammar: 'csharp',
+		conflict,
+		reads: ['var x = new int[3];', 'var x = new A?[2];', 'var x = new A[2] { a, b };', 'var x = new int[3, 4][];', 'var x = new A();', 'var x = new int?(3);', 'var x = new A { X = 1 };', 'new A();', 'var x = new A[3].Length;', 'f(new int*[1]);'].map(inMethod),
+		reshapes: [
+			{ kind: 'argument', in: 'argument_list', by: 'argument' },
+			{ kind: 'array_type', in: 'array_type' }
+		]
+	})),
 	{
 		grammar: 'csharp',
 		conflict: ['_simple_name', 'type_parameter'],

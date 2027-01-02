@@ -533,7 +533,8 @@ const NON_NULL_MISREAD = [{ text: 'x = a - b!;\n', form: [operand, '!'], kind: '
 const GENERIC_CALL_MISREAD = [{ text: 'x = !f<T>();\n', form: [operand, typeArguments, { symbol: 'arguments' }], kind: 'unary_expression', nodeText: '!f<T>()' }] as const;
 const extended = { symbol: '_extends_clause_single' } as const;
 const EXTENDS_WITNESSES = [
-	{ text: 'class C extends A, B {}\n', form: ['extends', extended, ',', extended], kind: 'extends_clause', production: 'TypeScript ClassHeritage: `extends` takes one class (tsc: TS1174, classes can only extend a single class)' }
+	{ text: 'class C extends A, B {}\n', form: ['extends', extended, ',', extended], kind: 'extends_clause', production: 'TypeScript ClassHeritage: `extends` takes one class (tsc: TS1174, classes can only extend a single class)' },
+	{ text: 'class C extends A + B {}\n', form: ['extends', extended], kind: 'extends_clause', production: 'TypeScript ExpressionWithTypeArguments: what a class extends is a LeftHandSideExpression (tsc: TS1005, \',\' expected)' }
 ] as const;
 
 const INSTANTIATION_MISREAD = [{ text: 'x = !f<T>;\n', form: [operand, typeArguments], kind: 'instantiation_expression', nodeText: 'f<T>' }] as const;
@@ -1257,7 +1258,7 @@ export default grammar(enrich(base), wire({
 		non_null_expression: reauthored('misreads-valid-syntax', NON_NULL_MISREAD, ($, original) =>
 			prec.left('member', edit(original.content, { 'expression:': leftHandSide($, $.instantiation_expression) }))
 		),
-		extends_clause: reauthored('accepts-invalid-syntax', EXTENDS_WITNESSES, ($) => seq('extends', field('value', choice($.generic_type, prec('extends', $.expression))))),
+		extends_clause: reauthored('accepts-invalid-syntax', EXTENDS_WITNESSES, ($) => seq('extends', field('value', choice($.generic_type, prec('extends', choice(edit(copy('primary_expression'), { '.': narrow.except(match('arrow_function')) }), $.instantiation_expression, $.new_expression)))))),
 		instantiation_expression: reauthored(
 			[
 				['misreads-valid-syntax', INSTANTIATION_MISREAD],

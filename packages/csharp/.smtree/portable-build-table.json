@@ -173842,16 +173842,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -173876,7 +173867,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -174074,16 +174064,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -174108,7 +174089,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -174349,16 +174329,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -174383,7 +174354,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -174599,16 +174569,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -174633,7 +174594,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -174892,16 +174852,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -174926,7 +174877,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -175144,16 +175094,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -175178,7 +175119,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -175439,16 +175379,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -175473,7 +175404,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -175711,16 +175641,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -175745,7 +175666,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -176026,16 +175946,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -176060,7 +175971,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -176276,16 +176186,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -176310,7 +176211,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -176569,16 +176469,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -176603,7 +176494,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -176841,16 +176731,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -176875,7 +176756,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -177156,16 +177036,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -177190,7 +177061,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -177407,16 +177277,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -177441,7 +177302,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -177701,16 +177561,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -177735,7 +177586,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -177953,16 +177803,7 @@
 										326,
 										328,
 										329,
-										331,
-										332,
-										333,
-										336,
-										337,
-										339,
-										342,
-										343,
-										345,
-										347
+										342
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -177987,7 +177828,6 @@
 										"uint": 63,
 										"ulong": 64,
 										"ushort": 65,
-										"var": 332,
 										"void": 68
 									},
 									"pattern": {
@@ -201434,9 +201274,7 @@
 										326,
 										328,
 										329,
-										331,
 										332,
-										333,
 										336,
 										337,
 										339,
@@ -233251,7 +233089,6 @@
 					328,
 					329,
 					332,
-					333,
 					336,
 					337,
 					339,
@@ -236477,15 +236314,7 @@
 					68,
 					326,
 					328,
-					329,
-					332,
-					333,
-					336,
-					337,
-					339,
-					343,
-					345,
-					347
+					329
 				]
 			}
 		},
@@ -238582,7 +238411,7 @@
 		},
 		{
 			"site": "EnumBase.type",
-			"words": 0
+			"words": 2
 		},
 		{
 			"site": "EnumDeclarationWithoutBody.name",
@@ -238922,7 +238751,7 @@
 		},
 		{
 			"site": "InvocationExpression.function",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "GenericName.type",
@@ -238934,7 +238763,7 @@
 		},
 		{
 			"site": "MemberAccessExpression.object",
-			"words": 3
+			"words": 4
 		},
 		{
 			"site": "MemberAccessExpression.property",
@@ -238942,7 +238771,7 @@
 		},
 		{
 			"site": "ConditionalAccessExpressionMember.object",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "MemberBindingExpression.name",
@@ -238950,11 +238779,11 @@
 		},
 		{
 			"site": "ConditionalAccessExpressionSubscript.object",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "ElementAccessExpression.object",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "ParenthesizedLvalueExpression.lvalueExpression",
@@ -239058,11 +238887,11 @@
 		},
 		{
 			"site": "RangeExpression.end",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "ObjectCreationExpression.callee",
-			"words": 0
+			"words": 5
 		},
 		{
 			"site": "Expressions.items",
@@ -239090,7 +238919,7 @@
 		},
 		{
 			"site": "ArrayType.element",
-			"words": 4
+			"words": 2
 		},
 		{
 			"site": "ArrayRankSpecifier.lengths",
@@ -239142,15 +238971,15 @@
 		},
 		{
 			"site": "PointerIndirectionExpression.expression",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "PostfixUnaryExpressionUpdate.argument",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "PostfixUnaryExpressionNonNull.expression",
-			"words": 2
+			"words": 3
 		},
 		{
 			"site": "AssignmentExpression.left",
@@ -239210,11 +239039,11 @@
 		},
 		{
 			"site": "NullableType.type",
-			"words": 4
+			"words": 2
 		},
 		{
 			"site": "PointerType.type",
-			"words": 4
+			"words": 2
 		},
 		{
 			"site": "RefType.type",
@@ -239472,6 +239301,87 @@
 		{
 			"abstract": "is a reserved word",
 			"as": "is a reserved word",
+			"base": "is a reserved word",
+			"bool": 51,
+			"break": "is a reserved word",
+			"byte": 52,
+			"case": "is a reserved word",
+			"catch": "is a reserved word",
+			"char": 53,
+			"checked": "is a reserved word",
+			"class": "is a reserved word",
+			"const": "is a reserved word",
+			"continue": "is a reserved word",
+			"decimal": 54,
+			"default": "is a reserved word",
+			"delegate": "is a reserved word",
+			"do": "is a reserved word",
+			"double": 55,
+			"else": "is a reserved word",
+			"enum": "is a reserved word",
+			"event": "is a reserved word",
+			"explicit": "is a reserved word",
+			"extern": "is a reserved word",
+			"false": "is a reserved word",
+			"finally": "is a reserved word",
+			"fixed": "is a reserved word",
+			"float": 56,
+			"for": "is a reserved word",
+			"foreach": "is a reserved word",
+			"goto": "is a reserved word",
+			"if": "is a reserved word",
+			"implicit": "is a reserved word",
+			"in": "is a reserved word",
+			"int": 57,
+			"interface": "is a reserved word",
+			"internal": "is a reserved word",
+			"is": "is a reserved word",
+			"lock": "is a reserved word",
+			"long": 58,
+			"namespace": "is a reserved word",
+			"new": "is a reserved word",
+			"null": "is a reserved word",
+			"object": 59,
+			"operator": "is a reserved word",
+			"out": "is a reserved word",
+			"override": "is a reserved word",
+			"params": "is a reserved word",
+			"private": "is a reserved word",
+			"protected": "is a reserved word",
+			"public": "is a reserved word",
+			"readonly": "is a reserved word",
+			"ref": "is a reserved word",
+			"return": "is a reserved word",
+			"sbyte": 60,
+			"sealed": "is a reserved word",
+			"short": 61,
+			"sizeof": "is a reserved word",
+			"stackalloc": "is a reserved word",
+			"static": "is a reserved word",
+			"string": 62,
+			"struct": "is a reserved word",
+			"switch": "is a reserved word",
+			"this": "is a reserved word",
+			"throw": "is a reserved word",
+			"true": "is a reserved word",
+			"try": "is a reserved word",
+			"typeof": "is a reserved word",
+			"uint": 63,
+			"ulong": 64,
+			"unchecked": "is a reserved word",
+			"unsafe": "is a reserved word",
+			"ushort": 65,
+			"using": "is a reserved word",
+			"virtual": "is a reserved word",
+			"void": 68,
+			"volatile": "is a reserved word",
+			"while": "is a reserved word",
+			"nint": 66,
+			"nuint": 67
+		},
+		{
+			"abstract": "is a reserved word",
+			"as": "is a reserved word",
 			"base": 44,
 			"bool": "is a reserved word",
 			"break": "is a reserved word",
@@ -239612,87 +239522,6 @@
 			"struct": "is a reserved word",
 			"switch": "is a reserved word",
 			"this": 37,
-			"throw": "is a reserved word",
-			"true": "is a reserved word",
-			"try": "is a reserved word",
-			"typeof": "is a reserved word",
-			"uint": 63,
-			"ulong": 64,
-			"unchecked": "is a reserved word",
-			"unsafe": "is a reserved word",
-			"ushort": 65,
-			"using": "is a reserved word",
-			"virtual": "is a reserved word",
-			"void": 68,
-			"volatile": "is a reserved word",
-			"while": "is a reserved word",
-			"nint": 66,
-			"nuint": 67
-		},
-		{
-			"abstract": "is a reserved word",
-			"as": "is a reserved word",
-			"base": "is a reserved word",
-			"bool": 51,
-			"break": "is a reserved word",
-			"byte": 52,
-			"case": "is a reserved word",
-			"catch": "is a reserved word",
-			"char": 53,
-			"checked": "is a reserved word",
-			"class": "is a reserved word",
-			"const": "is a reserved word",
-			"continue": "is a reserved word",
-			"decimal": 54,
-			"default": "is a reserved word",
-			"delegate": "is a reserved word",
-			"do": "is a reserved word",
-			"double": 55,
-			"else": "is a reserved word",
-			"enum": "is a reserved word",
-			"event": "is a reserved word",
-			"explicit": "is a reserved word",
-			"extern": "is a reserved word",
-			"false": "is a reserved word",
-			"finally": "is a reserved word",
-			"fixed": "is a reserved word",
-			"float": 56,
-			"for": "is a reserved word",
-			"foreach": "is a reserved word",
-			"goto": "is a reserved word",
-			"if": "is a reserved word",
-			"implicit": "is a reserved word",
-			"in": "is a reserved word",
-			"int": 57,
-			"interface": "is a reserved word",
-			"internal": "is a reserved word",
-			"is": "is a reserved word",
-			"lock": "is a reserved word",
-			"long": 58,
-			"namespace": "is a reserved word",
-			"new": "is a reserved word",
-			"null": "is a reserved word",
-			"object": 59,
-			"operator": "is a reserved word",
-			"out": "is a reserved word",
-			"override": "is a reserved word",
-			"params": "is a reserved word",
-			"private": "is a reserved word",
-			"protected": "is a reserved word",
-			"public": "is a reserved word",
-			"readonly": "is a reserved word",
-			"ref": "is a reserved word",
-			"return": "is a reserved word",
-			"sbyte": 60,
-			"sealed": "is a reserved word",
-			"short": 61,
-			"sizeof": "is a reserved word",
-			"stackalloc": "is a reserved word",
-			"static": "is a reserved word",
-			"string": 62,
-			"struct": "is a reserved word",
-			"switch": "is a reserved word",
-			"this": "is a reserved word",
 			"throw": "is a reserved word",
 			"true": "is a reserved word",
 			"try": "is a reserved word",

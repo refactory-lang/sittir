@@ -2753,7 +2753,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 463:
 			case 464:
 			case 469:
-			case 534:
 			case 553:
 				switch (slot) {
 					case 'type':
@@ -3254,14 +3253,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 580:
-			case 581:
-				switch (slot) {
-					case 'enumBase':
-						return slot5(modifier);
-					default:
-						return undefined;
-				}
 			case 582:
 				switch (slot) {
 					case 'body':
@@ -3530,13 +3521,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'prefix':
 					case 'raw':
 					case 'static':
-						return true;
-					default:
-						return false;
-				}
-			case 'enumBase':
-				switch (modifier) {
-					case 'readonly':
 						return true;
 					default:
 						return false;

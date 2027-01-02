@@ -12743,16 +12743,6 @@
       ],
       "slots": []
     },
-    "enum_base": {
-      "container": {
-        "slot": "type",
-        "kinds": [
-          "type"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "enum_declaration_with_body": {
       "vocab": "declaration.type.enum",
       "read": [

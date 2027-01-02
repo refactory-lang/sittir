@@ -14094,6 +14094,180 @@ impl ::semmetree_core::render::Render for MemberAccessExpressionOperatorNodeSlot
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = ObjectCreationExpressionCalleeNodeSlotRecord)]
+pub enum ObjectCreationExpressionCalleeNodeSlot {
+    #[kind(display(kind::ALIAS_QUALIFIED_NAME))]
+    AliasQualifiedName(AliasQualifiedNameNode),
+    #[kind(display(kind::QUALIFIED_NAME))]
+    QualifiedName(QualifiedNameNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(display(kind::GENERIC_NAME))]
+    GenericName(GenericNameNode),
+    #[kind(kind::NULLABLE_TYPE)]
+    NullableType(NullableTypeNode),
+    #[kind(kind::POINTER_TYPE)]
+    PointerType(PointerTypeNode),
+    #[kind(kind::FUNCTION_POINTER_TYPE)]
+    FunctionPointerType(FunctionPointerTypeNode),
+    #[kind(kind::PREDEFINED_TYPE, kind::BOOL_KEYWORD, kind::BYTE_KEYWORD, kind::CHAR_KEYWORD, kind::DECIMAL_KEYWORD, kind::DOUBLE_KEYWORD, kind::FLOAT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::OBJECT_KEYWORD, kind::SBYTE_KEYWORD, kind::SHORT_KEYWORD, kind::STRING_KEYWORD, kind::UINT_KEYWORD, kind::ULONG_KEYWORD, kind::USHORT_KEYWORD, kind::NINT_KEYWORD, kind::NUINT_KEYWORD, kind::VOID_KEYWORD)]
+    PredefinedType(PredefinedTypeEnum),
+    #[kind(kind::TUPLE_TYPE)]
+    TupleType(TupleTypeNode),
+    #[kind(kind::REF_TYPE)]
+    RefType(RefTypeNode),
+    #[kind(kind::SCOPED_TYPE)]
+    ScopedType(ScopedTypeNode),
+    #[kind(kind::IMPLICIT_TYPE, kind::VAR_KEYWORD)]
+    #[node(edged)]
+    ImplicitType(::semmetree_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::semmetree_core::prepare::Prepare for ObjectCreationExpressionCalleeNodeSlot {
+    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
+        match self {
+            ObjectCreationExpressionCalleeNodeSlot::AliasQualifiedName(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::QualifiedName(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::Identifier(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::GenericName(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::NullableType(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::PointerType(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::FunctionPointerType(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::PredefinedType(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::TupleType(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::RefType(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::ScopedType(t) => t.prepare(ctx),
+            ObjectCreationExpressionCalleeNodeSlot::ImplicitType(_) => Ok(()),
+            ObjectCreationExpressionCalleeNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
+        match self {
+            ObjectCreationExpressionCalleeNodeSlot::AliasQualifiedName(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::QualifiedName(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::Identifier(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::GenericName(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::NullableType(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::PointerType(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::FunctionPointerType(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::PredefinedType(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::TupleType(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::RefType(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::ScopedType(t) => t.gap_edges(),
+            ObjectCreationExpressionCalleeNodeSlot::ImplicitType(edges) => Some(edges),
+            ObjectCreationExpressionCalleeNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
+        match self {
+            ObjectCreationExpressionCalleeNodeSlot::AliasQualifiedName(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::QualifiedName(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::Identifier(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::GenericName(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::NullableType(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::PointerType(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::FunctionPointerType(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::PredefinedType(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::TupleType(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::RefType(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::ScopedType(t) => t.source_coordinate(),
+            ObjectCreationExpressionCalleeNodeSlot::ImplicitType(_) => None,
+            ObjectCreationExpressionCalleeNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
+        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
+        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::semmetree_core::view::KindOf for ObjectCreationExpressionCalleeNodeSlot {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::AliasQualifiedName(inner) => inner.kind_in(kinds),
+            Self::QualifiedName(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericName(inner) => inner.kind_in(kinds),
+            Self::NullableType(inner) => inner.kind_in(kinds),
+            Self::PointerType(inner) => inner.kind_in(kinds),
+            Self::FunctionPointerType(inner) => inner.kind_in(kinds),
+            Self::PredefinedType(inner) => inner.kind_in(kinds),
+            Self::TupleType(inner) => inner.kind_in(kinds),
+            Self::RefType(inner) => inner.kind_in(kinds),
+            Self::ScopedType(inner) => inner.kind_in(kinds),
+            Self::ImplicitType(_) => [::semmetree_core::types::KindId(332)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for ObjectCreationExpressionCalleeNodeSlot {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            ObjectCreationExpressionCalleeNodeSlot::AliasQualifiedName(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::QualifiedName(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::Identifier(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::GenericName(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::NullableType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::PointerType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::FunctionPointerType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::PredefinedType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::TupleType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::RefType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::ScopedType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlot::ImplicitType(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(332), edges, w, render_implicit_type),
+            ObjectCreationExpressionCalleeNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::semmetree_core::records_codec! {
+impl ::semmetree_core::view::KindOf for ObjectCreationExpressionCalleeNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::AliasQualifiedName(inner) => inner.kind_in(kinds),
+            Self::QualifiedName(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericName(inner) => inner.kind_in(kinds),
+            Self::NullableType(inner) => inner.kind_in(kinds),
+            Self::PointerType(inner) => inner.kind_in(kinds),
+            Self::FunctionPointerType(inner) => inner.kind_in(kinds),
+            Self::PredefinedType(inner) => inner.kind_in(kinds),
+            Self::TupleType(inner) => inner.kind_in(kinds),
+            Self::RefType(inner) => inner.kind_in(kinds),
+            Self::ScopedType(inner) => inner.kind_in(kinds),
+            Self::ImplicitType(_) => [::semmetree_core::types::KindId(332)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for ObjectCreationExpressionCalleeNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            ObjectCreationExpressionCalleeNodeSlotRecord::AliasQualifiedName(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::QualifiedName(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::Identifier(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::GenericName(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::NullableType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::PointerType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::FunctionPointerType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::PredefinedType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::TupleType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::RefType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::ScopedType(inner) => inner.render(w),
+            ObjectCreationExpressionCalleeNodeSlotRecord::ImplicitType(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(332), edges, w, render_implicit_type),
+            ObjectCreationExpressionCalleeNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = LambdaExpressionParametersNodeSlotRecord)]
 pub enum LambdaExpressionParametersNodeSlot {
     #[kind(kind::PARAMETER_LIST)]
@@ -18368,6 +18542,116 @@ impl ::semmetree_core::render::Render for CallingConventionArmElementNodeSlotRec
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = EnumBaseTypeNodeSlotRecord)]
+pub enum EnumBaseTypeNodeSlot {
+    #[kind(kind::PREDEFINED_TYPE, kind::BOOL_KEYWORD, kind::BYTE_KEYWORD, kind::CHAR_KEYWORD, kind::DECIMAL_KEYWORD, kind::DOUBLE_KEYWORD, kind::FLOAT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::OBJECT_KEYWORD, kind::SBYTE_KEYWORD, kind::SHORT_KEYWORD, kind::STRING_KEYWORD, kind::UINT_KEYWORD, kind::ULONG_KEYWORD, kind::USHORT_KEYWORD, kind::NINT_KEYWORD, kind::NUINT_KEYWORD, kind::VOID_KEYWORD)]
+    PredefinedType(PredefinedTypeEnum),
+    #[kind(display(kind::ALIAS_QUALIFIED_NAME))]
+    AliasQualifiedName(AliasQualifiedNameNode),
+    #[kind(display(kind::QUALIFIED_NAME))]
+    QualifiedName(QualifiedNameNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(display(kind::GENERIC_NAME))]
+    GenericName(GenericNameNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::semmetree_core::prepare::Prepare for EnumBaseTypeNodeSlot {
+    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
+        match self {
+            EnumBaseTypeNodeSlot::PredefinedType(t) => t.prepare(ctx),
+            EnumBaseTypeNodeSlot::AliasQualifiedName(t) => t.prepare(ctx),
+            EnumBaseTypeNodeSlot::QualifiedName(t) => t.prepare(ctx),
+            EnumBaseTypeNodeSlot::Identifier(t) => t.prepare(ctx),
+            EnumBaseTypeNodeSlot::GenericName(t) => t.prepare(ctx),
+            EnumBaseTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
+        match self {
+            EnumBaseTypeNodeSlot::PredefinedType(t) => t.gap_edges(),
+            EnumBaseTypeNodeSlot::AliasQualifiedName(t) => t.gap_edges(),
+            EnumBaseTypeNodeSlot::QualifiedName(t) => t.gap_edges(),
+            EnumBaseTypeNodeSlot::Identifier(t) => t.gap_edges(),
+            EnumBaseTypeNodeSlot::GenericName(t) => t.gap_edges(),
+            EnumBaseTypeNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
+        match self {
+            EnumBaseTypeNodeSlot::PredefinedType(t) => t.source_coordinate(),
+            EnumBaseTypeNodeSlot::AliasQualifiedName(t) => t.source_coordinate(),
+            EnumBaseTypeNodeSlot::QualifiedName(t) => t.source_coordinate(),
+            EnumBaseTypeNodeSlot::Identifier(t) => t.source_coordinate(),
+            EnumBaseTypeNodeSlot::GenericName(t) => t.source_coordinate(),
+            EnumBaseTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
+        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
+        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::semmetree_core::view::KindOf for EnumBaseTypeNodeSlot {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::PredefinedType(inner) => inner.kind_in(kinds),
+            Self::AliasQualifiedName(inner) => inner.kind_in(kinds),
+            Self::QualifiedName(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericName(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for EnumBaseTypeNodeSlot {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            EnumBaseTypeNodeSlot::PredefinedType(inner) => inner.render(w),
+            EnumBaseTypeNodeSlot::AliasQualifiedName(inner) => inner.render(w),
+            EnumBaseTypeNodeSlot::QualifiedName(inner) => inner.render(w),
+            EnumBaseTypeNodeSlot::Identifier(inner) => inner.render(w),
+            EnumBaseTypeNodeSlot::GenericName(inner) => inner.render(w),
+            EnumBaseTypeNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::semmetree_core::records_codec! {
+impl ::semmetree_core::view::KindOf for EnumBaseTypeNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::PredefinedType(inner) => inner.kind_in(kinds),
+            Self::AliasQualifiedName(inner) => inner.kind_in(kinds),
+            Self::QualifiedName(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericName(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for EnumBaseTypeNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            EnumBaseTypeNodeSlotRecord::PredefinedType(inner) => inner.render(w),
+            EnumBaseTypeNodeSlotRecord::AliasQualifiedName(inner) => inner.render(w),
+            EnumBaseTypeNodeSlotRecord::QualifiedName(inner) => inner.render(w),
+            EnumBaseTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
+            EnumBaseTypeNodeSlotRecord::GenericName(inner) => inner.render(w),
+            EnumBaseTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = NamedArgumentValueNodeSlotRecord)]
 pub enum NamedArgumentValueNodeSlot {
     #[kind(kind::REFERENCE_ARGUMENT)]
@@ -20526,7 +20810,7 @@ pub enum BaseListClassExtendsNodeSlot {
     QualifiedName(QualifiedNameNode),
     #[kind(kind::_CLASS_ALIAS_QUALIFIED_NAME, display(kind::ALIAS_QUALIFIED_NAME))]
     AliasQualifiedName(AliasQualifiedNameNode),
-    #[kind(kind::PREDEFINED_TYPE, kind::BOOL_KEYWORD, kind::BYTE_KEYWORD, kind::CHAR_KEYWORD, kind::DECIMAL_KEYWORD, kind::DOUBLE_KEYWORD, kind::FLOAT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::OBJECT_KEYWORD, kind::SBYTE_KEYWORD, kind::SHORT_KEYWORD, kind::STRING_KEYWORD, kind::UINT_KEYWORD, kind::ULONG_KEYWORD, kind::USHORT_KEYWORD, kind::NINT_KEYWORD, kind::NUINT_KEYWORD, kind::VOID_KEYWORD)]
+    #[kind(kind::PREDEFINED_TYPE, kind::OBJECT_KEYWORD, kind::BOOL_KEYWORD, kind::BYTE_KEYWORD, kind::CHAR_KEYWORD, kind::DECIMAL_KEYWORD, kind::DOUBLE_KEYWORD, kind::FLOAT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::SBYTE_KEYWORD, kind::SHORT_KEYWORD, kind::STRING_KEYWORD, kind::UINT_KEYWORD, kind::ULONG_KEYWORD, kind::USHORT_KEYWORD, kind::NINT_KEYWORD, kind::NUINT_KEYWORD, kind::VOID_KEYWORD)]
     PredefinedType(PredefinedTypeEnum),
     #[kind(kind::PRIMARY_CONSTRUCTOR_BASE_TYPE)]
     PrimaryConstructorBaseType(PrimaryConstructorBaseTypeNode),
@@ -32547,7 +32831,7 @@ pub struct ObjectCreationExpressionNode {
     height: u16,
     #[wire(key = "_callee")]
     #[slot(number = 0, field = field::CALLEE, word = 2)]
-    pub callee: ::semmetree_core::SlotValue<TypeNode>,
+    pub callee: ::semmetree_core::SlotValue<ObjectCreationExpressionCalleeNodeSlot>,
     #[wire(key = "_arguments")]
     #[slot(number = 1, field = field::ARGUMENTS, word = 3)]
     pub arguments: Option<::semmetree_core::SlotValue<ArgumentListNode>>,
@@ -39746,7 +40030,7 @@ pub struct EnumBaseNode {
     height: u16,
     #[wire(key = "_type")]
     #[slot(number = 0, field = field::TYPE, word = 2)]
-    pub type_: ::semmetree_core::SlotValue<TypeNode>,
+    pub type_: ::semmetree_core::SlotValue<EnumBaseTypeNodeSlot>,
 }
 
 impl ::semmetree_core::view::KindOf for EnumBaseNode {
@@ -55392,6 +55676,27 @@ impl ::semmetree_core::prepare::SeatTarget for MemberAccessExpressionObjectNodeS
     }
 }
 
+impl ::semmetree_core::prepare::SeatTarget for ObjectCreationExpressionCalleeNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::AliasQualifiedName(t) => t.seat_target(table, ctx),
+            Self::QualifiedName(t) => t.seat_target(table, ctx),
+            Self::GenericName(t) => t.seat_target(table, ctx),
+            Self::NullableType(t) => t.seat_target(table, ctx),
+            Self::PointerType(t) => t.seat_target(table, ctx),
+            Self::FunctionPointerType(t) => t.seat_target(table, ctx),
+            Self::TupleType(t) => t.seat_target(table, ctx),
+            Self::RefType(t) => t.seat_target(table, ctx),
+            Self::ScopedType(t) => t.seat_target(table, ctx),
+            Self::ImplicitType(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(332)).map(|site| (edges, site)),
+                Self::Identifier { .. } |
+                Self::PredefinedType { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
 impl ::semmetree_core::prepare::SeatTarget for LambdaExpressionBodyNodeSlot {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
         match self {
@@ -55721,6 +56026,20 @@ impl ::semmetree_core::prepare::SeatTarget for AnonymousObjectMemberDeclaratorsI
                 Self::Identifier { .. } |
                 Self::BaseKeyword { .. } |
                 Self::ThisKeyword { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
+impl ::semmetree_core::prepare::SeatTarget for EnumBaseTypeNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::AliasQualifiedName(t) => t.seat_target(table, ctx),
+            Self::QualifiedName(t) => t.seat_target(table, ctx),
+            Self::GenericName(t) => t.seat_target(table, ctx),
+                Self::PredefinedType { .. } |
+                Self::Identifier { .. } |
                 Self::Verbatim { .. }
             => None,
         }
@@ -66240,7 +66559,7 @@ const _: () = assert!(::core::mem::size_of::<WithInitializersNode>() <= 256, "Wi
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementReturnNode>() <= 256, "YieldStatementReturnNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, AttributeArgumentNode, AttributeListNode, EnumDeclarationNode, RecordDeclarationNode, DeclarationListBodyNode, BaseListNode, TypeParameterConstraintNode, DeclarationNode, ArgumentNode, TypeNode, StatementNode, YieldStatementNode, SwitchStatementNode, SwitchSectionNode, GotoStatementNode, PatternNode, ExpressionNode, NonLvalueExpressionNode, LvalueExpressionNode, PostfixUnaryExpressionNode, PrefixUnaryExpressionNode, ConditionalAccessExpressionNode, InterpolatedStringExpressionNode, CharacterLiteralNode, IntegerLiteralNode, RealLiteralNode, VerbatimStringLiteralNode, TuplePatternElementNode, CharacterLiteralEscapedNode, CompilationUnitStatementsNodeSlot, UsingDirectiveArgumentNodeSlot, AttributePathNodeSlot, NamespaceDeclarationTerminatorNodeSlot, ClassDeclarationAttributesNodeSlot, OperatorDeclarationOperatorNodeSlot, OperatorDeclarationBodyNodeSlot, ConversionOperatorDeclarationOperatorNodeSlot, AccessorDeclarationNameNodeSlot, BracketedParameterListElementNodeSlot, PropertyDeclarationContentNodeSlot, ParameterModeNodeSlot, ConstructorInitializerOperatorNodeSlot, VariableDeclaratorContentNodeSlot, AliasQualifiedNameNameNodeSlot, ArrayTypeElementNodeSlot, NullableTypeTypeNodeSlot, CallingConventionConventionNodeSlot, FunctionPointerParameterTypeNodeSlot, FunctionPointerParameterOperatorNodeSlot, ScopedTypeTypeNodeSlot, CheckedStatementOperatorNodeSlot, ExpressionStatementExpressionStatementExpressionNodeSlot, ForStatementInitializersNodeSlot, UsingStatementResourcesNodeSlot, ForeachStatementTargetNodeSlot, ParenthesizedPatternWithDesignationVariableDesignationNodeSlot, RecursivePatternTypeNodeSlot, SubpatternMemberNodeSlot, RelationalPatternOperatorNodeSlot, DeclarationPatternTypeNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, PointerIndirectionExpressionExpressionNodeSlot, QueryExpressionClausesNodeSlot, QueryExpressionBodyNodeSlot, IsExpressionRightNodeSlot, InvocationExpressionFunctionNodeSlot, ElementAccessExpressionObjectNodeSlot, MemberAccessExpressionObjectNodeSlot, MemberAccessExpressionOperatorNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, CollectionElementContentNodeSlot, TupleExpressionElementsNodeSlot, StringLiteralElementsNodeSlot, PreprocIfConditionNodeSlot, PreprocIfAlternativeNodeSlot, PreprocIfInTopLevelElementsNodeSlot, PreprocIfInTopLevelAlternativeNodeSlot, PreprocIfInExpressionAlternativeNodeSlot, PreprocIfInEnumMemberDeclarationAlternativeNodeSlot, PreprocIfInAttributeListAlternativeNodeSlot, PreprocBinaryExpressionOperatorNodeSlot, PreprocLineContentNodeSlot, PreprocPragmaContentNodeSlot, PreprocNullableSettingNodeSlot, PreprocNullableTargetNodeSlot, EnumMemberDeclarationListElementsItemNodeSlot, ListPatternElementsItemNodeSlot, AnonymousObjectMemberDeclaratorsItemNodeSlot, PreprocPragmaArm1ElementNodeSlot, PreprocPragmaArm1OperatorNodeSlot, CallingConventionArmElementNodeSlot, NamedArgumentValueNodeSlot, ReferenceArgumentValueNodeSlot, ModifiersElementsNodeSlot, ForeachVariableDeclarationNameNodeSlot, OrderingDirectionNodeSlot, TypeParameterConstraintDefaultContentNodeSlot, InterpolatedStringExpressionRegularElementsNodeSlot, InterpolatedStringExpressionVerbatimElementsNodeSlot, BaseListClassExtendsNodeSlot, PostfixUnaryExpressionUpdateOperatorNodeSlot, PrefixUnaryExpressionOperatorOperatorNodeSlot, AttributeListPlainTrailingCommaNodeSlot, ListAttributeTargetNodeSlot, InterpolationQuoteContentNodeSlot, CompilationUnitNode, GlobalStatementNode, ExternAliasDirectiveNode, UsingDirectiveNode, AttributeNode, AttributeArgumentListNode, NamespaceDeclarationNode, FileScopedNamespaceDeclarationNode, ClassDeclarationNode, StructDeclarationNode, EnumMemberDeclarationListNode, EnumMemberDeclarationNode, InterfaceDeclarationNode, DelegateDeclarationNode, PrimaryConstructorBaseTypeNode, TypeParameterListNode, TypeParameterNode, TypeParameterConstraintsClauseNode, ConstructorConstraintNode, OperatorDeclarationNode, ConversionOperatorDeclarationNode, DeclarationListNode, FieldDeclarationNode, ConstructorDeclarationNode, DestructorDeclarationNode, MethodDeclarationNode, EventDeclarationNode, EventFieldDeclarationNode, AccessorListNode, AccessorDeclarationNode, IndexerDeclarationNode, BracketedParameterListNode, PropertyDeclarationNode, ExplicitInterfaceSpecifierNode, ParameterListNode, ParameterNode, ParameterArrayNode, ConstructorInitializerNode, ArgumentListNode, TuplePatternNode, BlockNode, ArrowExpressionClauseNode, VariableDeclarationNode, UsingVariableDeclarationNode, VariableDeclaratorNode, UsingVariableDeclaratorNode, BracketedArgumentListNode, AliasQualifiedNameNode, QualifiedNameNode, GenericNameNode, TypeArgumentListNode, ImplicitTypeNode, ArrayTypeNode, ArrayRankSpecifierNode, NullableTypeNode, PointerTypeNode, FunctionPointerTypeNode, CallingConventionNode, FunctionPointerParameterNode, PredefinedTypeEnum, RefTypeNode, ScopedTypeNode, TupleTypeNode, TupleElementNode, BreakStatementNode, CheckedStatementNode, ContinueStatementNode, DoStatementNode, EmptyStatementNode, ExpressionStatementNode, FixedStatementNode, ForStatementNode, ReturnStatementNode, LockStatementNode, SwitchBodyNode, ThrowStatementNode, TryStatementNode, CatchClauseNode, CatchDeclarationNode, CatchFilterClauseNode, FinallyClauseNode, UnsafeStatementNode, UsingStatementNode, ForeachStatementNode, LabeledStatementNode, IfStatementNode, WhileStatementNode, LocalDeclarationStatementNode, LocalFunctionStatementNode, ParenthesizedPatternWithDesignationNode, ConstantPatternNode, DiscardNode, ParenthesizedPatternNode, VarPatternNode, TypePatternNode, ListPatternNode, RecursivePatternNode, PositionalPatternClauseNode, PropertyPatternClauseNode, SubpatternNode, RelationalPatternNode, NegatedPatternNode, AndPatternNode, OrPatternNode, DeclarationPatternNode, VariableDesignationNode, ParenthesizedVariableDesignationNode, AssignmentExpressionNode, BinaryExpressionNode, PointerIndirectionExpressionNode, QueryExpressionNode, FromClauseNode, JoinClauseNode, JoinIntoClauseNode, LetClauseNode, OrderByClauseNode, WhereClauseNode, GroupClauseNode, SelectClauseNode, ConditionalExpressionNode, AsExpressionNode, IsExpressionNode, CastExpressionNode, CheckedExpressionNode, InvocationExpressionNode, SwitchExpressionNode, SwitchExpressionArmNode, WhenClauseNode, AwaitExpressionNode, ThrowExpressionNode, ElementAccessExpressionNode, InterpolationNode, InterpolationAlignmentClauseNode, InterpolationFormatClauseNode, InterpolationFormatClauseTextNode, MemberAccessExpressionNode, MemberBindingExpressionNode, ObjectCreationExpressionNode, ParenthesizedExpressionNode, ParenthesizedLvalueExpressionNode, LambdaExpressionNode, ArrayCreationExpressionNode, AnonymousMethodExpressionNode, AnonymousObjectCreationExpressionNode, ImplicitArrayCreationExpressionNode, ImplicitObjectCreationExpressionNode, ImplicitStackallocExpressionNode, CollectionExpressionNode, CollectionElementNode, ExpressionElementNode, SpreadElementNode, InitializerExpressionNode, DeclarationExpressionNode, DefaultExpressionNode, WithExpressionNode, WithInitializerNode, SizeofExpressionNode, TypeofExpressionNode, MakerefExpressionNode, RefExpressionNode, ReftypeExpressionNode, RefvalueExpressionNode, StackallocExpressionNode, RangeExpressionNode, TupleExpressionNode, NullLiteralNode, StringLiteralNode, StringLiteralContentNode, StringLiteralEncodingNode, RawStringLiteralNode, RawStringLiteralTextNode, BooleanLiteralEnum, IdentifierNode, PreprocIfNode, PreprocIfText2Node, PreprocElseNode, PreprocElifNode, PreprocIfInTopLevelNode, PreprocElseInTopLevelNode, PreprocElifInTopLevelNode, PreprocIfInExpressionNode, PreprocElseInExpressionNode, PreprocElifInExpressionNode, PreprocIfInEnumMemberDeclarationNode, PreprocElseInEnumMemberDeclarationNode, PreprocElifInEnumMemberDeclarationNode, PreprocIfInAttributeListNode, PreprocElseInAttributeListNode, PreprocElifInAttributeListNode, PreprocArgNode, PreprocParenthesizedExpressionNode, UnaryExpressionNode, PreprocBinaryExpressionNode, PreprocRegionNode, PreprocEndregionNode, PreprocLineNode, PreprocPragmaNode, PreprocNullableNode, PreprocErrorNode, PreprocWarningNode, PreprocDefineNode, PreprocUndefNode, ShebangDirectiveNode, CommentArm1Node, CommentArm2Node, EnumMemberDeclarationListElementsNode, ArgumentsNode, ListPatternElementsNode, SubpatternsNode, SwitchExpressionArmsNode, AnonymousObjectMemberDeclaratorsNode, CollectionElementsNode, ExpressionsNode, WithInitializersNode, PreprocLineArm1Node, PreprocLineArm2Node, PreprocPragmaArm1Node, PreprocPragmaArm2Node, PropertyDeclarationArmNode, CallingConventionArmNode, AnonymousObjectMemberDeclaratorArmNode, InterfaceIdentifierNode, StatementExpressionListNode, InterfaceBaseNode, EnumBaseNode, DefaultSwitchLabelNode, SlicePatternNode, NamedArgumentNode, ReferenceArgumentNode, NamedAttributeArgumentNode, PositionalAttributeArgumentNode, ModifiersNode, QueryContinuationNode, ForeachVariableDeclarationNode, UsingDirectiveAliasNode, UsingDirectiveNamespaceNode, RefReadonlyNode, OrderingNode, SwitchStatementParenthesizedNode, SwitchStatementTupleNode, TypeParameterConstraintClassNode, TypeParameterConstraintStructNode, TypeParameterConstraintNotnullNode, TypeParameterConstraintUnmanagedNode, TypeParameterConstraintDefaultNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, RealLiteralPointNode, RealLiteralLeadingPointNode, RealLiteralScientificNode, RealLiteralSuffixedNode, InterpolatedStringExpressionRegularNode, InterpolatedStringExpressionVerbatimNode, InterpolatedStringExpressionRawNode, BaseListClassNode, BaseListInterfacesNode, PostfixUnaryExpressionUpdateNode, PostfixUnaryExpressionNonNullNode, PrefixUnaryExpressionOperatorNode, PrefixUnaryExpressionUpdateNode, PrefixUnaryExpressionReferenceNode, AttributeListPlainNode, YieldStatementReturnNode, YieldStatementBreakNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedHexNode, CharacterLiteralEscapedUnicodeFixedNode, CharacterLiteralEscapedUnicodeWideNode, EscapeSequenceSimpleNode, EscapeSequenceHexNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, VerbatimStringLiteralTextNode, VerbatimStringLiteralBytesNode, EnumDeclarationWithBodyNode, EnumDeclarationWithoutBodyNode, DeclarationListBodyWithBodyNode, DeclarationListBodyWithoutBodyNode, RecordDeclarationClassNode, RecordDeclarationStructNode, ConditionalAccessExpressionMemberNode, ConditionalAccessExpressionSubscriptNode, SwitchSectionCaseNode, SwitchSectionDefaultNode, GotoStatementLabelNode, GotoStatementCaseNode, GotoStatementDefaultNode, InterpolationRegularStartNode, InterpolationVerbatimStartNode, InterpolationRawStartNode, InterpolationStartQuoteNode, InterpolationEndQuoteNode, InterpolationOpenBraceNode, InterpolationCloseBraceNode, StringContentNode, RawStringStartNode, RawStringEndNode, RawStringContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ListAttributeNode, InterpolationQuoteNode, ExternKeywordNode, AliasKeywordNode, SemiNode, GlobalKeywordNode, UsingKeywordNode, StaticKeywordNode, UnsafeKeywordNode, LbrackNode, AssemblyKeywordNode, ModuleKeywordNode, ColonNode, CommaNode, RbrackNode, LparenNode, RparenNode, NamespaceKeywordNode, ClassKeywordNode, RefKeywordNode, StructKeywordNode, LbraceNode, RbraceNode, EqNode, InterfaceKeywordNode, DelegateKeywordNode, LtNode, GtNode, InKeywordNode, OutKeywordNode, WhereKeywordNode, NewKeywordNode, OperatorKeywordNode, CheckedKeywordNode, BangNode, TildeNode, PlusPlusNode, DashDashNode, TrueKeywordNode, FalseKeywordNode, PlusNode, DashNode, StarNode, SlashNode, PercentNode, CaretNode, PipeNode, AmpNode, LtLtNode, GtGtNode, GtGtGtNode, EqEqNode, BangEqNode, GtEqNode, LtEqNode, ImplicitKeywordNode, ExplicitKeywordNode, EventKeywordNode, GetKeywordNode, SetKeywordNode, InitKeywordNode, AddKeywordNode, RemoveKeywordNode, ThisKeywordNode, DotNode, ScopedKeywordNode, ParamsKeywordNode, BaseKeywordNode, EqGtNode, ColonColonNode, VarKeywordNode, QmarkNode, ManagedKeywordNode, BoolKeywordNode, ByteKeywordNode, CharKeywordNode, DecimalKeywordNode, DoubleKeywordNode, FloatKeywordNode, IntKeywordNode, LongKeywordNode, ObjectKeywordNode, SbyteKeywordNode, ShortKeywordNode, StringKeywordNode, UintKeywordNode, UlongKeywordNode, UshortKeywordNode, NintKeywordNode, NuintKeywordNode, VoidKeywordNode, ReadonlyKeywordNode, BreakKeywordNode, UncheckedKeywordNode, ContinueKeywordNode, DoKeywordNode, WhileKeywordNode, FixedKeywordNode, ForKeywordNode, ReturnKeywordNode, LockKeywordNode, ThrowKeywordNode, TryKeywordNode, CatchKeywordNode, WhenKeywordNode, FinallyKeywordNode, AwaitKeywordNode, ForeachKeywordNode, IfKeywordNode, ElseKeywordNode, ConstKeywordNode, NotKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, CaretEqNode, PipeEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, QmarkQmarkEqNode, AmpAmpNode, PipePipeNode, QmarkQmarkNode, FromKeywordNode, JoinKeywordNode, OnKeywordNode, EqualsKeywordNode, IntoKeywordNode, LetKeywordNode, OrderbyKeywordNode, GroupKeywordNode, ByKeywordNode, SelectKeywordNode, AsKeywordNode, IsKeywordNode, SwitchKeywordNode, DashGtNode, AsyncKeywordNode, StackallocKeywordNode, DotDotNode, DefaultKeywordNode, WithKeywordNode, SizeofKeywordNode, TypeofKeywordNode, MakerefKeywordNode, ReftypeKeywordNode, RefvalueKeywordNode, DquoteNode, PreprocIfText1Node, PreprocIfText3Node, PreprocElseTextNode, PreprocElifTextNode, PreprocRegionTextNode, PreprocEndregionTextNode, PreprocLineTextNode, HiddenKeywordNode, PreprocPragmaTextNode, PreprocNullableTextNode, EnableKeywordNode, DisableKeywordNode, RestoreKeywordNode, AnnotationsKeywordNode, WarningsKeywordNode, PreprocErrorTextNode, PreprocWarningTextNode, PreprocDefineTextNode, PreprocUndefTextNode, WarningKeywordNode, ChecksumKeywordNode, UnmanagedKeywordNode, CdeclKeywordNode, StdcallKeywordNode, ThiscallKeywordNode, FastcallKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, InternalKeywordNode, FileKeywordNode, VirtualKeywordNode, AbstractKeywordNode, SealedKeywordNode, OverrideKeywordNode, RequiredKeywordNode, VolatileKeywordNode, PartialKeywordNode, AscendingKeywordNode, DescendingKeywordNode, NotnullKeywordNode, FieldKeywordNode, MethodKeywordNode, ParamKeywordNode, PropertyKeywordNode, TypeKeywordNode, TypevarKeywordNode, YieldKeywordNode, EnumKeywordNode, RecordKeywordNode, CaseKeywordNode, GotoKeywordNode, TriviaNode);
+::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, AttributeArgumentNode, AttributeListNode, EnumDeclarationNode, RecordDeclarationNode, DeclarationListBodyNode, BaseListNode, TypeParameterConstraintNode, DeclarationNode, ArgumentNode, TypeNode, StatementNode, YieldStatementNode, SwitchStatementNode, SwitchSectionNode, GotoStatementNode, PatternNode, ExpressionNode, NonLvalueExpressionNode, LvalueExpressionNode, PostfixUnaryExpressionNode, PrefixUnaryExpressionNode, ConditionalAccessExpressionNode, InterpolatedStringExpressionNode, CharacterLiteralNode, IntegerLiteralNode, RealLiteralNode, VerbatimStringLiteralNode, TuplePatternElementNode, CharacterLiteralEscapedNode, CompilationUnitStatementsNodeSlot, UsingDirectiveArgumentNodeSlot, AttributePathNodeSlot, NamespaceDeclarationTerminatorNodeSlot, ClassDeclarationAttributesNodeSlot, OperatorDeclarationOperatorNodeSlot, OperatorDeclarationBodyNodeSlot, ConversionOperatorDeclarationOperatorNodeSlot, AccessorDeclarationNameNodeSlot, BracketedParameterListElementNodeSlot, PropertyDeclarationContentNodeSlot, ParameterModeNodeSlot, ConstructorInitializerOperatorNodeSlot, VariableDeclaratorContentNodeSlot, AliasQualifiedNameNameNodeSlot, ArrayTypeElementNodeSlot, NullableTypeTypeNodeSlot, CallingConventionConventionNodeSlot, FunctionPointerParameterTypeNodeSlot, FunctionPointerParameterOperatorNodeSlot, ScopedTypeTypeNodeSlot, CheckedStatementOperatorNodeSlot, ExpressionStatementExpressionStatementExpressionNodeSlot, ForStatementInitializersNodeSlot, UsingStatementResourcesNodeSlot, ForeachStatementTargetNodeSlot, ParenthesizedPatternWithDesignationVariableDesignationNodeSlot, RecursivePatternTypeNodeSlot, SubpatternMemberNodeSlot, RelationalPatternOperatorNodeSlot, DeclarationPatternTypeNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, PointerIndirectionExpressionExpressionNodeSlot, QueryExpressionClausesNodeSlot, QueryExpressionBodyNodeSlot, IsExpressionRightNodeSlot, InvocationExpressionFunctionNodeSlot, ElementAccessExpressionObjectNodeSlot, MemberAccessExpressionObjectNodeSlot, MemberAccessExpressionOperatorNodeSlot, ObjectCreationExpressionCalleeNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, CollectionElementContentNodeSlot, TupleExpressionElementsNodeSlot, StringLiteralElementsNodeSlot, PreprocIfConditionNodeSlot, PreprocIfAlternativeNodeSlot, PreprocIfInTopLevelElementsNodeSlot, PreprocIfInTopLevelAlternativeNodeSlot, PreprocIfInExpressionAlternativeNodeSlot, PreprocIfInEnumMemberDeclarationAlternativeNodeSlot, PreprocIfInAttributeListAlternativeNodeSlot, PreprocBinaryExpressionOperatorNodeSlot, PreprocLineContentNodeSlot, PreprocPragmaContentNodeSlot, PreprocNullableSettingNodeSlot, PreprocNullableTargetNodeSlot, EnumMemberDeclarationListElementsItemNodeSlot, ListPatternElementsItemNodeSlot, AnonymousObjectMemberDeclaratorsItemNodeSlot, PreprocPragmaArm1ElementNodeSlot, PreprocPragmaArm1OperatorNodeSlot, CallingConventionArmElementNodeSlot, EnumBaseTypeNodeSlot, NamedArgumentValueNodeSlot, ReferenceArgumentValueNodeSlot, ModifiersElementsNodeSlot, ForeachVariableDeclarationNameNodeSlot, OrderingDirectionNodeSlot, TypeParameterConstraintDefaultContentNodeSlot, InterpolatedStringExpressionRegularElementsNodeSlot, InterpolatedStringExpressionVerbatimElementsNodeSlot, BaseListClassExtendsNodeSlot, PostfixUnaryExpressionUpdateOperatorNodeSlot, PrefixUnaryExpressionOperatorOperatorNodeSlot, AttributeListPlainTrailingCommaNodeSlot, ListAttributeTargetNodeSlot, InterpolationQuoteContentNodeSlot, CompilationUnitNode, GlobalStatementNode, ExternAliasDirectiveNode, UsingDirectiveNode, AttributeNode, AttributeArgumentListNode, NamespaceDeclarationNode, FileScopedNamespaceDeclarationNode, ClassDeclarationNode, StructDeclarationNode, EnumMemberDeclarationListNode, EnumMemberDeclarationNode, InterfaceDeclarationNode, DelegateDeclarationNode, PrimaryConstructorBaseTypeNode, TypeParameterListNode, TypeParameterNode, TypeParameterConstraintsClauseNode, ConstructorConstraintNode, OperatorDeclarationNode, ConversionOperatorDeclarationNode, DeclarationListNode, FieldDeclarationNode, ConstructorDeclarationNode, DestructorDeclarationNode, MethodDeclarationNode, EventDeclarationNode, EventFieldDeclarationNode, AccessorListNode, AccessorDeclarationNode, IndexerDeclarationNode, BracketedParameterListNode, PropertyDeclarationNode, ExplicitInterfaceSpecifierNode, ParameterListNode, ParameterNode, ParameterArrayNode, ConstructorInitializerNode, ArgumentListNode, TuplePatternNode, BlockNode, ArrowExpressionClauseNode, VariableDeclarationNode, UsingVariableDeclarationNode, VariableDeclaratorNode, UsingVariableDeclaratorNode, BracketedArgumentListNode, AliasQualifiedNameNode, QualifiedNameNode, GenericNameNode, TypeArgumentListNode, ImplicitTypeNode, ArrayTypeNode, ArrayRankSpecifierNode, NullableTypeNode, PointerTypeNode, FunctionPointerTypeNode, CallingConventionNode, FunctionPointerParameterNode, PredefinedTypeEnum, RefTypeNode, ScopedTypeNode, TupleTypeNode, TupleElementNode, BreakStatementNode, CheckedStatementNode, ContinueStatementNode, DoStatementNode, EmptyStatementNode, ExpressionStatementNode, FixedStatementNode, ForStatementNode, ReturnStatementNode, LockStatementNode, SwitchBodyNode, ThrowStatementNode, TryStatementNode, CatchClauseNode, CatchDeclarationNode, CatchFilterClauseNode, FinallyClauseNode, UnsafeStatementNode, UsingStatementNode, ForeachStatementNode, LabeledStatementNode, IfStatementNode, WhileStatementNode, LocalDeclarationStatementNode, LocalFunctionStatementNode, ParenthesizedPatternWithDesignationNode, ConstantPatternNode, DiscardNode, ParenthesizedPatternNode, VarPatternNode, TypePatternNode, ListPatternNode, RecursivePatternNode, PositionalPatternClauseNode, PropertyPatternClauseNode, SubpatternNode, RelationalPatternNode, NegatedPatternNode, AndPatternNode, OrPatternNode, DeclarationPatternNode, VariableDesignationNode, ParenthesizedVariableDesignationNode, AssignmentExpressionNode, BinaryExpressionNode, PointerIndirectionExpressionNode, QueryExpressionNode, FromClauseNode, JoinClauseNode, JoinIntoClauseNode, LetClauseNode, OrderByClauseNode, WhereClauseNode, GroupClauseNode, SelectClauseNode, ConditionalExpressionNode, AsExpressionNode, IsExpressionNode, CastExpressionNode, CheckedExpressionNode, InvocationExpressionNode, SwitchExpressionNode, SwitchExpressionArmNode, WhenClauseNode, AwaitExpressionNode, ThrowExpressionNode, ElementAccessExpressionNode, InterpolationNode, InterpolationAlignmentClauseNode, InterpolationFormatClauseNode, InterpolationFormatClauseTextNode, MemberAccessExpressionNode, MemberBindingExpressionNode, ObjectCreationExpressionNode, ParenthesizedExpressionNode, ParenthesizedLvalueExpressionNode, LambdaExpressionNode, ArrayCreationExpressionNode, AnonymousMethodExpressionNode, AnonymousObjectCreationExpressionNode, ImplicitArrayCreationExpressionNode, ImplicitObjectCreationExpressionNode, ImplicitStackallocExpressionNode, CollectionExpressionNode, CollectionElementNode, ExpressionElementNode, SpreadElementNode, InitializerExpressionNode, DeclarationExpressionNode, DefaultExpressionNode, WithExpressionNode, WithInitializerNode, SizeofExpressionNode, TypeofExpressionNode, MakerefExpressionNode, RefExpressionNode, ReftypeExpressionNode, RefvalueExpressionNode, StackallocExpressionNode, RangeExpressionNode, TupleExpressionNode, NullLiteralNode, StringLiteralNode, StringLiteralContentNode, StringLiteralEncodingNode, RawStringLiteralNode, RawStringLiteralTextNode, BooleanLiteralEnum, IdentifierNode, PreprocIfNode, PreprocIfText2Node, PreprocElseNode, PreprocElifNode, PreprocIfInTopLevelNode, PreprocElseInTopLevelNode, PreprocElifInTopLevelNode, PreprocIfInExpressionNode, PreprocElseInExpressionNode, PreprocElifInExpressionNode, PreprocIfInEnumMemberDeclarationNode, PreprocElseInEnumMemberDeclarationNode, PreprocElifInEnumMemberDeclarationNode, PreprocIfInAttributeListNode, PreprocElseInAttributeListNode, PreprocElifInAttributeListNode, PreprocArgNode, PreprocParenthesizedExpressionNode, UnaryExpressionNode, PreprocBinaryExpressionNode, PreprocRegionNode, PreprocEndregionNode, PreprocLineNode, PreprocPragmaNode, PreprocNullableNode, PreprocErrorNode, PreprocWarningNode, PreprocDefineNode, PreprocUndefNode, ShebangDirectiveNode, CommentArm1Node, CommentArm2Node, EnumMemberDeclarationListElementsNode, ArgumentsNode, ListPatternElementsNode, SubpatternsNode, SwitchExpressionArmsNode, AnonymousObjectMemberDeclaratorsNode, CollectionElementsNode, ExpressionsNode, WithInitializersNode, PreprocLineArm1Node, PreprocLineArm2Node, PreprocPragmaArm1Node, PreprocPragmaArm2Node, PropertyDeclarationArmNode, CallingConventionArmNode, AnonymousObjectMemberDeclaratorArmNode, InterfaceIdentifierNode, StatementExpressionListNode, InterfaceBaseNode, EnumBaseNode, DefaultSwitchLabelNode, SlicePatternNode, NamedArgumentNode, ReferenceArgumentNode, NamedAttributeArgumentNode, PositionalAttributeArgumentNode, ModifiersNode, QueryContinuationNode, ForeachVariableDeclarationNode, UsingDirectiveAliasNode, UsingDirectiveNamespaceNode, RefReadonlyNode, OrderingNode, SwitchStatementParenthesizedNode, SwitchStatementTupleNode, TypeParameterConstraintClassNode, TypeParameterConstraintStructNode, TypeParameterConstraintNotnullNode, TypeParameterConstraintUnmanagedNode, TypeParameterConstraintDefaultNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, RealLiteralPointNode, RealLiteralLeadingPointNode, RealLiteralScientificNode, RealLiteralSuffixedNode, InterpolatedStringExpressionRegularNode, InterpolatedStringExpressionVerbatimNode, InterpolatedStringExpressionRawNode, BaseListClassNode, BaseListInterfacesNode, PostfixUnaryExpressionUpdateNode, PostfixUnaryExpressionNonNullNode, PrefixUnaryExpressionOperatorNode, PrefixUnaryExpressionUpdateNode, PrefixUnaryExpressionReferenceNode, AttributeListPlainNode, YieldStatementReturnNode, YieldStatementBreakNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedHexNode, CharacterLiteralEscapedUnicodeFixedNode, CharacterLiteralEscapedUnicodeWideNode, EscapeSequenceSimpleNode, EscapeSequenceHexNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, VerbatimStringLiteralTextNode, VerbatimStringLiteralBytesNode, EnumDeclarationWithBodyNode, EnumDeclarationWithoutBodyNode, DeclarationListBodyWithBodyNode, DeclarationListBodyWithoutBodyNode, RecordDeclarationClassNode, RecordDeclarationStructNode, ConditionalAccessExpressionMemberNode, ConditionalAccessExpressionSubscriptNode, SwitchSectionCaseNode, SwitchSectionDefaultNode, GotoStatementLabelNode, GotoStatementCaseNode, GotoStatementDefaultNode, InterpolationRegularStartNode, InterpolationVerbatimStartNode, InterpolationRawStartNode, InterpolationStartQuoteNode, InterpolationEndQuoteNode, InterpolationOpenBraceNode, InterpolationCloseBraceNode, StringContentNode, RawStringStartNode, RawStringEndNode, RawStringContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ListAttributeNode, InterpolationQuoteNode, ExternKeywordNode, AliasKeywordNode, SemiNode, GlobalKeywordNode, UsingKeywordNode, StaticKeywordNode, UnsafeKeywordNode, LbrackNode, AssemblyKeywordNode, ModuleKeywordNode, ColonNode, CommaNode, RbrackNode, LparenNode, RparenNode, NamespaceKeywordNode, ClassKeywordNode, RefKeywordNode, StructKeywordNode, LbraceNode, RbraceNode, EqNode, InterfaceKeywordNode, DelegateKeywordNode, LtNode, GtNode, InKeywordNode, OutKeywordNode, WhereKeywordNode, NewKeywordNode, OperatorKeywordNode, CheckedKeywordNode, BangNode, TildeNode, PlusPlusNode, DashDashNode, TrueKeywordNode, FalseKeywordNode, PlusNode, DashNode, StarNode, SlashNode, PercentNode, CaretNode, PipeNode, AmpNode, LtLtNode, GtGtNode, GtGtGtNode, EqEqNode, BangEqNode, GtEqNode, LtEqNode, ImplicitKeywordNode, ExplicitKeywordNode, EventKeywordNode, GetKeywordNode, SetKeywordNode, InitKeywordNode, AddKeywordNode, RemoveKeywordNode, ThisKeywordNode, DotNode, ScopedKeywordNode, ParamsKeywordNode, BaseKeywordNode, EqGtNode, ColonColonNode, VarKeywordNode, QmarkNode, ManagedKeywordNode, BoolKeywordNode, ByteKeywordNode, CharKeywordNode, DecimalKeywordNode, DoubleKeywordNode, FloatKeywordNode, IntKeywordNode, LongKeywordNode, ObjectKeywordNode, SbyteKeywordNode, ShortKeywordNode, StringKeywordNode, UintKeywordNode, UlongKeywordNode, UshortKeywordNode, NintKeywordNode, NuintKeywordNode, VoidKeywordNode, ReadonlyKeywordNode, BreakKeywordNode, UncheckedKeywordNode, ContinueKeywordNode, DoKeywordNode, WhileKeywordNode, FixedKeywordNode, ForKeywordNode, ReturnKeywordNode, LockKeywordNode, ThrowKeywordNode, TryKeywordNode, CatchKeywordNode, WhenKeywordNode, FinallyKeywordNode, AwaitKeywordNode, ForeachKeywordNode, IfKeywordNode, ElseKeywordNode, ConstKeywordNode, NotKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, CaretEqNode, PipeEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, QmarkQmarkEqNode, AmpAmpNode, PipePipeNode, QmarkQmarkNode, FromKeywordNode, JoinKeywordNode, OnKeywordNode, EqualsKeywordNode, IntoKeywordNode, LetKeywordNode, OrderbyKeywordNode, GroupKeywordNode, ByKeywordNode, SelectKeywordNode, AsKeywordNode, IsKeywordNode, SwitchKeywordNode, DashGtNode, AsyncKeywordNode, StackallocKeywordNode, DotDotNode, DefaultKeywordNode, WithKeywordNode, SizeofKeywordNode, TypeofKeywordNode, MakerefKeywordNode, ReftypeKeywordNode, RefvalueKeywordNode, DquoteNode, PreprocIfText1Node, PreprocIfText3Node, PreprocElseTextNode, PreprocElifTextNode, PreprocRegionTextNode, PreprocEndregionTextNode, PreprocLineTextNode, HiddenKeywordNode, PreprocPragmaTextNode, PreprocNullableTextNode, EnableKeywordNode, DisableKeywordNode, RestoreKeywordNode, AnnotationsKeywordNode, WarningsKeywordNode, PreprocErrorTextNode, PreprocWarningTextNode, PreprocDefineTextNode, PreprocUndefTextNode, WarningKeywordNode, ChecksumKeywordNode, UnmanagedKeywordNode, CdeclKeywordNode, StdcallKeywordNode, ThiscallKeywordNode, FastcallKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, InternalKeywordNode, FileKeywordNode, VirtualKeywordNode, AbstractKeywordNode, SealedKeywordNode, OverrideKeywordNode, RequiredKeywordNode, VolatileKeywordNode, PartialKeywordNode, AscendingKeywordNode, DescendingKeywordNode, NotnullKeywordNode, FieldKeywordNode, MethodKeywordNode, ParamKeywordNode, PropertyKeywordNode, TypeKeywordNode, TypevarKeywordNode, YieldKeywordNode, EnumKeywordNode, RecordKeywordNode, CaseKeywordNode, GotoKeywordNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -66550,6 +66869,8 @@ const _: () = assert!(::core::mem::size_of::<EmptyStatementNode>() == 8, "EmptyS
 const _: () = assert!(::core::mem::size_of::<EnableKeywordNode>() == 0, "EnableKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EnumBaseNode>() == 184, "EnumBaseNode is not the 184 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<EnumBaseTypeNodeSlot>() == 168, "EnumBaseTypeNodeSlot is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EnumDeclarationNode>() == 16, "EnumDeclarationNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -66900,6 +67221,8 @@ const _: () = assert!(::core::mem::size_of::<NullLiteralNode>() == 8, "NullLiter
 const _: () = assert!(::core::mem::size_of::<NullableTypeNode>() == 56, "NullableTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NullableTypeTypeNodeSlot>() == 168, "NullableTypeTypeNodeSlot is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ObjectCreationExpressionCalleeNodeSlot>() == 168, "ObjectCreationExpressionCalleeNodeSlot is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ObjectCreationExpressionNode>() == 296, "ObjectCreationExpressionNode is not the 296 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

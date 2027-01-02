@@ -44,7 +44,7 @@ describe.each(STORAGES)('a base list, in %s storage', (storage) => {
 		expect([...only(BaseListInterfaces, 'class C : IFoo, B { }').implements()].map(written)).toEqual(['IFoo', 'B']);
 	});
 
-	it.each(['class C : I, B(a) { }', 'class C : int[] { }'])('refuses %s, as C# does', (source) => {
+	it.each(['class C : I, B(a) { }', 'class C : int[] { }', 'class C : int { }', 'enum E : int[] { }', 'enum E : int? { }'])('refuses %s, as C# does', (source) => {
 		expect(engine.parse(source).$errors.length).toBeGreaterThan(0);
 	});
 

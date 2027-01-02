@@ -7788,7 +7788,10 @@ function withInstantiationExpression(node: object, setter: string, args: readonl
 	throw new Error(`instantiation_expression has no $with.${setter}`);
 }
 
-function buildExtendsClause$patch(source: object, value: Admit<T.GenericType | T.Expression>): T.ExtendsClause.Bound {
+function buildExtendsClause$patch(
+	source: object,
+	value: Admit<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>
+): T.ExtendsClause.Bound {
 	const { _value } = D.buildExtendsClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extends_clause', { value: _value });
@@ -7800,8 +7803,11 @@ function withExtendsClause(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.GenericType | T.Expression>>) =>
-				rebuilt(node, handle, () => buildExtendsClause$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<NonNullable<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>>
+				) => rebuilt(node, handle, () => buildExtendsClause$patch(node, value))
 			);
 	}
 	throw new Error(`extends_clause has no $with.${setter}`);
@@ -25369,49 +25375,49 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withMethodSignatureGetter(node, setter, args);
 		case 491 /* MethodSignatureSetter */:
 			return withMethodSignatureSetter(node, setter, args);
-		case 493 /* ImportAliasEntityName */:
+		case 494 /* ImportAliasEntityName */:
 			return withImportAliasEntityName(node, setter, args);
-		case 494 /* ImportAliasExternalModuleReference */:
+		case 495 /* ImportAliasExternalModuleReference */:
 			return withImportAliasExternalModuleReference(node, setter, args);
-		case 495 /* AbstractMethodSignaturePlain */:
+		case 496 /* AbstractMethodSignaturePlain */:
 			return withAbstractMethodSignaturePlain(node, setter, args);
-		case 496 /* AbstractMethodSignatureGetter */:
+		case 497 /* AbstractMethodSignatureGetter */:
 			return withAbstractMethodSignatureGetter(node, setter, args);
-		case 497 /* AbstractMethodSignatureSetter */:
+		case 498 /* AbstractMethodSignatureSetter */:
 			return withAbstractMethodSignatureSetter(node, setter, args);
-		case 498 /* PublicFieldDefinitionPlain */:
+		case 499 /* PublicFieldDefinitionPlain */:
 			return withPublicFieldDefinitionPlain(node, setter, args);
-		case 499 /* PublicFieldDefinitionAccessor */:
+		case 500 /* PublicFieldDefinitionAccessor */:
 			return withPublicFieldDefinitionAccessor(node, setter, args);
-		case 500 /* PublicFieldDefinitionAccessorDefinite */:
+		case 501 /* PublicFieldDefinitionAccessorDefinite */:
 			return withPublicFieldDefinitionAccessorDefinite(node, setter, args);
-		case 501 /* ObjectProperties */:
+		case 502 /* ObjectProperties */:
 			return withObjectProperties(node, setter, args);
-		case 502 /* ObjectPatternProperties */:
+		case 503 /* ObjectPatternProperties */:
 			return withObjectPatternProperties(node, setter, args);
-		case 503 /* ExportDeclarationNamed */:
+		case 504 /* ExportDeclarationNamed */:
 			return withExportDeclarationNamed(node, setter, args);
-		case 504 /* ExportDeclarationFrom */:
+		case 505 /* ExportDeclarationFrom */:
 			return withExportDeclarationFrom(node, setter, args);
-		case 505 /* ExportDeclarationNamespace */:
+		case 506 /* ExportDeclarationNamespace */:
 			return withExportDeclarationNamespace(node, setter, args);
-		case 506 /* ExportDeclarationAll */:
+		case 507 /* ExportDeclarationAll */:
 			return withExportDeclarationAll(node, setter, args);
-		case 507 /* ExportAssignmentDefault */:
+		case 508 /* ExportAssignmentDefault */:
 			return withExportAssignmentDefault(node, setter, args);
-		case 508 /* ExportAssignmentEquals */:
+		case 509 /* ExportAssignmentEquals */:
 			return withExportAssignmentEquals(node, setter, args);
-		case 509 /* ExportedDeclarationPlain */:
+		case 510 /* ExportedDeclarationPlain */:
 			return withExportedDeclarationPlain(node, setter, args);
-		case 510 /* ExportedDeclarationDefault */:
+		case 511 /* ExportedDeclarationDefault */:
 			return withExportedDeclarationDefault(node, setter, args);
-		case 516 /* ReceiverParameterDeclaration */:
+		case 517 /* ReceiverParameterDeclaration */:
 			return withReceiverParameterDeclaration(node, setter, args);
-		case 517 /* FormalParametersElementsReceiver */:
+		case 518 /* FormalParametersElementsReceiver */:
 			return withFormalParametersElementsReceiver(node, setter, args);
-		case 518 /* FormalParametersElementsReceiverGroup */:
+		case 519 /* FormalParametersElementsReceiverGroup */:
 			return withFormalParametersElementsReceiverGroup(node, setter, args);
-		case 551 /* InterfaceBody */:
+		case 552 /* InterfaceBody */:
 			return withInterfaceBody(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
@@ -25874,11 +25880,11 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'parameter'
 				? 1
 				: undefined;
-		case 493 /* ImportAliasEntityName */:
+		case 494 /* ImportAliasEntityName */:
 			return setter === 'name' || setter === 'path' || setter === 'terminator' ? 1 : undefined;
-		case 494 /* ImportAliasExternalModuleReference */:
+		case 495 /* ImportAliasExternalModuleReference */:
 			return setter === 'typeOnly' || setter === 'name' || setter === 'terminator' ? 1 : undefined;
-		case 495 /* AbstractMethodSignaturePlain */:
+		case 496 /* AbstractMethodSignaturePlain */:
 			return setter === 'accessibilityModifier' ||
 				setter === 'override' ||
 				setter === 'generator' ||
@@ -25886,11 +25892,11 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'returnType'
 				? 1
 				: undefined;
-		case 496 /* AbstractMethodSignatureGetter */:
+		case 497 /* AbstractMethodSignatureGetter */:
 			return setter === 'accessibilityModifier' || setter === 'override' || setter === 'type' ? 1 : undefined;
-		case 497 /* AbstractMethodSignatureSetter */:
+		case 498 /* AbstractMethodSignatureSetter */:
 			return setter === 'accessibilityModifier' || setter === 'override' || setter === 'parameter' ? 1 : undefined;
-		case 498 /* PublicFieldDefinitionPlain */:
+		case 499 /* PublicFieldDefinitionPlain */:
 			return setter === 'ambient' ||
 				setter === 'accessibilityModifier' ||
 				setter === 'static' ||
@@ -25902,7 +25908,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'value'
 				? 1
 				: undefined;
-		case 499 /* PublicFieldDefinitionAccessor */:
+		case 500 /* PublicFieldDefinitionAccessor */:
 			return setter === 'accessibilityModifier' ||
 				setter === 'static' ||
 				setter === 'abstract' ||
@@ -25911,29 +25917,29 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'value'
 				? 1
 				: undefined;
-		case 500 /* PublicFieldDefinitionAccessorDefinite */:
+		case 501 /* PublicFieldDefinitionAccessorDefinite */:
 			return setter === 'accessibilityModifier' || setter === 'override' || setter === 'type' ? 1 : undefined;
-		case 501 /* ObjectProperties */:
+		case 502 /* ObjectProperties */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 502 /* ObjectPatternProperties */:
+		case 503 /* ObjectPatternProperties */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 503 /* ExportDeclarationNamed */:
+		case 504 /* ExportDeclarationNamed */:
 			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
-		case 504 /* ExportDeclarationFrom */:
+		case 505 /* ExportDeclarationFrom */:
 			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
-		case 505 /* ExportDeclarationNamespace */:
+		case 506 /* ExportDeclarationNamespace */:
 			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
-		case 506 /* ExportDeclarationAll */:
+		case 507 /* ExportDeclarationAll */:
 			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
-		case 507 /* ExportAssignmentDefault */:
+		case 508 /* ExportAssignmentDefault */:
 			return setter === 'value' || setter === 'terminator' ? 1 : undefined;
-		case 508 /* ExportAssignmentEquals */:
+		case 509 /* ExportAssignmentEquals */:
 			return setter === 'value' || setter === 'terminator' ? 1 : undefined;
-		case 509 /* ExportedDeclarationPlain */:
+		case 510 /* ExportedDeclarationPlain */:
 			return setter === 'declaration' ? 1 : undefined;
-		case 510 /* ExportedDeclarationDefault */:
+		case 511 /* ExportedDeclarationDefault */:
 			return setter === 'declaration' ? 1 : undefined;
-		case 516 /* ReceiverParameterDeclaration */:
+		case 517 /* ReceiverParameterDeclaration */:
 			return setter === 'accessibilityModifier' ||
 				setter === 'override' ||
 				setter === 'readonly' ||
@@ -25941,7 +25947,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'value'
 				? 1
 				: undefined;
-		case 517 /* FormalParametersElementsReceiver */:
+		case 518 /* FormalParametersElementsReceiver */:
 			return setter === 'receiver' ? 1 : undefined;
 	}
 	return undefined;

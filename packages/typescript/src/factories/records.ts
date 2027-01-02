@@ -2898,10 +2898,12 @@ export function buildInstantiationExpression(
 	});
 }
 
-export function buildExtendsClause<V extends Admit<T.GenericType | T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExtendsClause, 'value'>>
-): T.ExtendsClause.Bound;
-export function buildExtendsClause(value: Admit<T.GenericType | T.Expression>): T.ExtendsClause.Bound {
+export function buildExtendsClause<
+	V extends Admit<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExtendsClause, 'value'>>): T.ExtendsClause.Bound;
+export function buildExtendsClause(
+	value: Admit<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>
+): T.ExtendsClause.Bound {
 	const { _value } = D.buildExtendsClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extends_clause', { value: _value });
@@ -9335,28 +9337,28 @@ export const builtViews: BuiltViews = Object.freeze({
 		489: 8,
 		490: 6,
 		491: 6,
-		493: 5,
-		494: 6,
-		495: 8,
-		496: 6,
+		494: 5,
+		495: 6,
+		496: 8,
 		497: 6,
-		498: 9,
-		499: 8,
-		500: 7,
-		501: 3,
+		498: 6,
+		499: 9,
+		500: 8,
+		501: 7,
 		502: 3,
-		503: 5,
-		504: 7,
+		503: 3,
+		504: 5,
 		505: 7,
-		506: 6,
-		507: 5,
-		508: 4,
+		506: 7,
+		507: 6,
+		508: 5,
 		509: 4,
 		510: 4,
-		516: 7,
-		517: 4,
-		518: 3,
-		551: 3
+		511: 4,
+		517: 7,
+		518: 4,
+		519: 3,
+		552: 3
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
@@ -10126,18 +10128,18 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		493: [
+		494: [
 			[2, false, '_name'],
 			[3, false, '_path'],
 			[4, false, '_terminator']
 		],
-		494: [
+		495: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_module'],
 			[5, false, '_terminator']
 		],
-		495: [
+		496: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -10147,19 +10149,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		496: [
+		497: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		497: [
+		498: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		498: [
+		499: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -10172,7 +10174,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		499: [
+		500: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -10182,64 +10184,64 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		500: [
+		501: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[5, false, '_name'],
 			[6, false, '_type']
 		],
-		501: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
 		502: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
 		503: [
-			[2, 0, '_type_only'],
-			[3, false, '_export_clause'],
-			[4, false, '_terminator']
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		504: [
 			[2, 0, '_type_only'],
 			[3, false, '_export_clause'],
-			[4, false, '_source'],
-			[5, false, '_attributes'],
-			[6, false, '_terminator']
+			[4, false, '_terminator']
 		],
 		505: [
 			[2, 0, '_type_only'],
-			[3, false, '_names'],
+			[3, false, '_export_clause'],
 			[4, false, '_source'],
 			[5, false, '_attributes'],
 			[6, false, '_terminator']
 		],
 		506: [
 			[2, 0, '_type_only'],
+			[3, false, '_names'],
+			[4, false, '_source'],
+			[5, false, '_attributes'],
+			[6, false, '_terminator']
+		],
+		507: [
+			[2, 0, '_type_only'],
 			[3, false, '_source'],
 			[4, false, '_attributes'],
 			[5, false, '_terminator']
 		],
-		507: [
+		508: [
 			[2, true, '_attributes'],
 			[3, false, '_value'],
 			[4, false, '_terminator']
 		],
-		508: [
+		509: [
 			[2, false, '_value'],
 			[3, false, '_terminator']
-		],
-		509: [
-			[2, true, '_attributes'],
-			[3, false, '_declaration']
 		],
 		510: [
 			[2, true, '_attributes'],
 			[3, false, '_declaration']
 		],
-		516: [
+		511: [
+			[2, true, '_attributes'],
+			[3, false, '_declaration']
+		],
+		517: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -10247,12 +10249,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		517: [
+		518: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		518: [[2, false, '_elements']],
-		551: [[2, false, '_members']]
+		519: [[2, false, '_elements']],
+		552: [[2, false, '_members']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

@@ -116,7 +116,8 @@ const COLLECTION_MISREAD = [{ text: 'x = (a)[b];\n', form: [expressionSymbol, { 
 
 const CLASS_BASE = 'C# class_base: a class_type, a class_type with arguments, or interface_types; a class_type is a type name, `object`, `string` or `dynamic`';
 const BASE_LIST_WITNESSES = [
-	{ text: 'class A : int* { }\n', form: [':', { symbol: 'type' }], kind: 'base_list', production: CLASS_BASE }
+	{ text: 'class A : int* { }\n', form: [':', { symbol: 'type' }], kind: 'base_list', production: CLASS_BASE },
+	{ text: 'class A : int { }\n', form: [':', { symbol: 'type' }], kind: 'base_list', production: CLASS_BASE }
 ] as const;
 const STATEMENT_EXPRESSION = 'C# statement_expression: an invocation, an object creation, an assignment, `++` or `--`, or `await`';
 const refusedStatement = (text: string, symbol: string) => ({ text, form: [{ symbol }, ';'], kind: 'expression_statement', production: STATEMENT_EXPRESSION }) as const;
@@ -435,7 +436,7 @@ export default grammar(enrich(base), wire({
 		global_attribute: { '.': ($) => seq('[', field('target', choice('assembly', 'module')), ':', attributeItems($), optional(field('trailing_comma', ',')), ']') },
 		_for_statement_conditions: { 1: ($) => field('initializers', optional(choice($.variable_declaration, $.statement_expression_list))), 5: ($) => field('update', optional($.statement_expression_list)) },
 		yield_statement: { '1/0': variant('return'), '1/1': variant('break') },
-		object_creation_expression: { 'arguments:': ($) => optional(prec.dynamic(DECISIVE, $.argument_list)) },
+		object_creation_expression: { 'type:': narrow.except(match('array_type')), 'arguments:': ($) => optional(prec.dynamic(DECISIVE, $.argument_list)) },
 		character_literal: [
 			{ '.': () => choice(token(seq("'", /[^'\\]/, "'")), choice(...CHARACTER_ESCAPES.map((escape) => token(seq("'", '\\', field('content', escape), "'"))))) },
 			{ 0: variant('plain', { default: true }), 1: variant('escaped'), '1/0': variant('simple', { default: true }), '1/1': variant('hex'), '1/2': variant('unicode_fixed'), '1/3': variant('unicode_wide') }
@@ -576,12 +577,12 @@ export default grammar(enrich(base), wire({
 		statement_expression_list: vocabulary(($) => seq(field('item', $._expression_statement_expression), repeat(seq(',', field('item', $._expression_statement_expression))))),
 		base_list: reauthored('accepts-invalid-syntax', BASE_LIST_WITNESSES, ($) =>
 			choice(
-				seq(':', field('extends', choice($._class_type, $.predefined_type, $.primary_constructor_base_type)), repeat(seq(',', field('implements', $._name)))),
+				seq(':', field('extends', choice($._class_type, alias('object', $.predefined_type), alias('string', $.predefined_type), $.primary_constructor_base_type)), repeat(seq(',', field('implements', $._name)))),
 				seq(':', field('implements', seq($._name, repeat(seq(',', $._name)))))
 			)
 		),
 		interface_base: vocabulary(($) => seq(':', field('types', seq($._name, repeat(seq(',', $._name)))))),
-		enum_base: vocabulary(($) => seq(':', field('type', $.type))),
+		enum_base: vocabulary(($) => seq(':', field('type', choice($.predefined_type, $._name)))),
 		_record_struct_declaration_initializer: vocabulary(($) =>
 			seq(
 				field('attribute_lists', repeat($._attribute_list)),

@@ -315,7 +315,7 @@
           "_content": {
             "$type": 321,
             "_body": {
-              "$type": 551,
+              "$type": 552,
               "_members": {
                 "$_layout": {
                   "slots": [
@@ -474,7 +474,7 @@
       "_content": {
         "$type": 321,
         "_body": {
-          "$type": 551,
+          "$type": 552,
           "_members": {
             "$_layout": {
               "slots": [
@@ -647,7 +647,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "slots": [
@@ -731,7 +731,7 @@
     "expectedOutput": "{\n  bar(): number,\n  baz(): IBaz,\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "slots": [
@@ -1478,7 +1478,7 @@
               ]
             }
           },
-          "$type": 510,
+          "$type": 511,
           "_attributes": [],
           "_declaration": {
             "$type": 254,
@@ -1494,7 +1494,7 @@
                       "$_layout": {
                         "trailing": false
                       },
-                      "$type": 501,
+                      "$type": 502,
                       "_delimiter": 0,
                       "_item": [
                         {
@@ -1581,7 +1581,7 @@
               ]
             }
           },
-          "$type": 510,
+          "$type": 511,
           "_attributes": [],
           "_declaration": {
             "$type": 251,
@@ -1598,7 +1598,7 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 307,
@@ -1686,7 +1686,7 @@
     "expectedOutput": "export default function point(x: number, y: number) {\n    return { x, y };\n}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 510,
+      "$type": 511,
       "_attributes": [],
       "_declaration": {
         "$type": 254,
@@ -1702,7 +1702,7 @@
                   "$_layout": {
                     "trailing": false
                   },
-                  "$type": 501,
+                  "$type": 502,
                   "_delimiter": 0,
                   "_item": [
                     {
@@ -1793,7 +1793,7 @@
     "expectedOutput": "export default class A {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 510,
+      "$type": 511,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -1841,7 +1841,7 @@
                 "$_layout": {
                   "trailing": false
                 },
-                "$type": 501,
+                "$type": 502,
                 "_delimiter": 0,
                 "_item": [
                   {
@@ -2447,7 +2447,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 501,
+              "$type": 502,
               "_delimiter": 0,
               "_item": [
                 {
@@ -2492,7 +2492,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -2532,7 +2532,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -2568,7 +2568,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -2653,7 +2653,7 @@
     "expectedOutput": "export async function readFile(filename: string): Promise<Buffer>\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 307,
@@ -2942,7 +2942,7 @@
                 {
                   "$type": 430,
                   "_member": {
-                    "$type": 498,
+                    "$type": 499,
                     "_abstract": false,
                     "_ambient": false,
                     "_attributes": [],
@@ -3006,7 +3006,7 @@
             {
               "$type": 430,
               "_member": {
-                "$type": 498,
+                "$type": 499,
                 "_abstract": false,
                 "_ambient": false,
                 "_attributes": [],
@@ -3066,7 +3066,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -3122,7 +3122,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -3169,7 +3169,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -3212,7 +3212,7 @@
     "expectedOutput": "static findConfiguration: typeof findConfiguration",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -3311,7 +3311,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 508,
+          "$type": 509,
           "_terminator": 48,
           "_value": {
             "$text": "Linter",
@@ -3319,7 +3319,7 @@
           }
         },
         {
-          "$type": 508,
+          "$type": 509,
           "_terminator": 48,
           "_value": {
             "$type": 243
@@ -3346,7 +3346,7 @@
     "expectedOutput": "export = Linter;",
     "grammar": "typescript",
     "input": {
-      "$type": 508,
+      "$type": 509,
       "_terminator": 48,
       "_value": {
         "$text": "Linter",
@@ -3372,7 +3372,7 @@
     "expectedOutput": "export = {};",
     "grammar": "typescript",
     "input": {
-      "$type": 508,
+      "$type": 509,
       "_terminator": 48,
       "_value": {
         "$type": 243
@@ -3423,7 +3423,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 493,
+          "$type": 494,
           "_name": {
             "$text": "r",
             "$type": 1
@@ -3462,7 +3462,7 @@
     "expectedOutput": "import r = X.N;",
     "grammar": "typescript",
     "input": {
-      "$type": 493,
+      "$type": 494,
       "_name": {
         "$text": "r",
         "$type": 1
@@ -3538,7 +3538,7 @@
             "$type": 391,
             "_statements": [
               {
-                "$type": 493,
+                "$type": 494,
                 "_name": {
                   "$text": "r",
                   "$type": 1
@@ -3590,7 +3590,7 @@
         "$type": 391,
         "_statements": [
           {
-            "$type": 493,
+            "$type": 494,
             "_name": {
               "$text": "r",
               "$type": 1
@@ -3638,7 +3638,7 @@
       "$type": 391,
       "_statements": [
         {
-          "$type": 493,
+          "$type": 494,
           "_name": {
             "$text": "r",
             "$type": 1
@@ -3678,7 +3678,7 @@
     "expectedOutput": "import r = X.N;",
     "grammar": "typescript",
     "input": {
-      "$type": 493,
+      "$type": 494,
       "_name": {
         "$text": "r",
         "$type": 1
@@ -3754,7 +3754,7 @@
             "$type": 391,
             "_statements": [
               {
-                "$type": 509,
+                "$type": 510,
                 "_attributes": [],
                 "_declaration": {
                   "$type": 316,
@@ -3770,10 +3770,10 @@
                 }
               },
               {
-                "$type": 509,
+                "$type": 510,
                 "_attributes": [],
                 "_declaration": {
-                  "$type": 493,
+                  "$type": 494,
                   "_name": {
                     "$text": "X",
                     "$type": 1
@@ -3819,7 +3819,7 @@
         "$type": 391,
         "_statements": [
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 316,
@@ -3835,10 +3835,10 @@
             }
           },
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
-              "$type": 493,
+              "$type": 494,
               "_name": {
                 "$text": "X",
                 "$type": 1
@@ -3910,7 +3910,7 @@
       "$type": 391,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 316,
@@ -3926,10 +3926,10 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
-            "$type": 493,
+            "$type": 494,
             "_name": {
               "$text": "X",
               "$type": 1
@@ -3986,7 +3986,7 @@
     "expectedOutput": "export module N {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 316,
@@ -4020,10 +4020,10 @@
     "expectedOutput": "export import X = N;",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
-        "$type": 493,
+        "$type": 494,
         "_name": {
           "$text": "X",
           "$type": 1
@@ -4054,7 +4054,7 @@
     "expectedOutput": "import X = N;",
     "grammar": "typescript",
     "input": {
-      "$type": 493,
+      "$type": 494,
       "_name": {
         "$text": "X",
         "$type": 1
@@ -4096,12 +4096,12 @@
               ]
             }
           },
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 321,
             "_body": {
-              "$type": 551,
+              "$type": 552,
               "_members": {
                 "$_layout": {
                   "trailing": false
@@ -4157,7 +4157,7 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 251,
@@ -4168,7 +4168,7 @@
                 {
                   "$type": 430,
                   "_member": {
-                    "$type": 498,
+                    "$type": 499,
                     "_abstract": false,
                     "_accessibility_modifier": 52,
                     "_ambient": false,
@@ -4221,12 +4221,12 @@
     "expectedOutput": "export interface IAppState {\n  public readonly users: ReadonlyArray<User>\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 321,
         "_body": {
-          "$type": 551,
+          "$type": 552,
           "_members": {
             "$_layout": {
               "trailing": false
@@ -4300,7 +4300,7 @@
     "expectedOutput": "export class CloningRepository {\n  public readonly id = CloningRepositoryID++\n}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -4311,7 +4311,7 @@
             {
               "$type": 430,
               "_member": {
-                "$type": 498,
+                "$type": 499,
                 "_abstract": false,
                 "_accessibility_modifier": 52,
                 "_ambient": false,
@@ -4364,7 +4364,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": false
@@ -4437,7 +4437,7 @@
     "expectedOutput": "{\n  public readonly users: ReadonlyArray<User>\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": false
@@ -4784,7 +4784,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_accessibility_modifier": 52,
               "_ambient": false,
@@ -4839,7 +4839,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_accessibility_modifier": 52,
             "_ambient": false,
@@ -4885,7 +4885,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_accessibility_modifier": 52,
         "_ambient": false,
@@ -4927,7 +4927,7 @@
     "expectedOutput": "public readonly id = CloningRepositoryID++",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_accessibility_modifier": 52,
       "_ambient": false,
@@ -5506,7 +5506,7 @@
                 "_terminator": 170
               },
               {
-                "$type": 509,
+                "$type": 510,
                 "_attributes": [],
                 "_declaration": {
                   "$type": 307,
@@ -5712,7 +5712,7 @@
             "_terminator": 170
           },
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 307,
@@ -5937,7 +5937,7 @@
           "_terminator": 170
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 307,
@@ -6294,7 +6294,7 @@
     "expectedOutput": "export function resolve<R>(value?: Thenable<R>): Promise<R>;",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 307,
@@ -7230,7 +7230,7 @@
                 "$_layout": {
                   "trailing": false
                 },
-                "$type": 501,
+                "$type": 502,
                 "_delimiter": 0,
                 "_item": [
                   {
@@ -7295,7 +7295,7 @@
             "$_layout": {
               "trailing": false
             },
-            "$type": 501,
+            "$type": 502,
             "_delimiter": 0,
             "_item": [
               {
@@ -7356,7 +7356,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -7431,7 +7431,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -7478,7 +7478,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -8078,7 +8078,7 @@
                   }
                 },
                 {
-                  "$type": 509,
+                  "$type": 510,
                   "_attributes": [],
                   "_declaration": {
                     "$type": 212,
@@ -8099,7 +8099,7 @@
                   }
                 },
                 {
-                  "$type": 509,
+                  "$type": 510,
                   "_attributes": [],
                   "_declaration": {
                     "$type": 251,
@@ -8116,7 +8116,7 @@
                   }
                 },
                 {
-                  "$type": 509,
+                  "$type": 510,
                   "_attributes": [],
                   "_declaration": {
                     "$type": 307,
@@ -8139,7 +8139,7 @@
                   }
                 },
                 {
-                  "$type": 509,
+                  "$type": 510,
                   "_attributes": [],
                   "_declaration": {
                     "$type": 323,
@@ -8242,7 +8242,7 @@
               }
             },
             {
-              "$type": 509,
+              "$type": 510,
               "_attributes": [],
               "_declaration": {
                 "$type": 212,
@@ -8263,7 +8263,7 @@
               }
             },
             {
-              "$type": 509,
+              "$type": 510,
               "_attributes": [],
               "_declaration": {
                 "$type": 251,
@@ -8280,7 +8280,7 @@
               }
             },
             {
-              "$type": 509,
+              "$type": 510,
               "_attributes": [],
               "_declaration": {
                 "$type": 307,
@@ -8303,7 +8303,7 @@
               }
             },
             {
-              "$type": 509,
+              "$type": 510,
               "_attributes": [],
               "_declaration": {
                 "$type": 323,
@@ -8402,7 +8402,7 @@
             }
           },
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 212,
@@ -8423,7 +8423,7 @@
             }
           },
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 251,
@@ -8440,7 +8440,7 @@
             }
           },
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 307,
@@ -8463,7 +8463,7 @@
             }
           },
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 323,
@@ -8559,7 +8559,7 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 212,
@@ -8580,7 +8580,7 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 251,
@@ -8597,7 +8597,7 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 307,
@@ -8620,7 +8620,7 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 323,
@@ -8786,7 +8786,7 @@
     "expectedOutput": "export var x: string;",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 212,
@@ -8825,7 +8825,7 @@
     "expectedOutput": "export class foo {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -8860,7 +8860,7 @@
     "expectedOutput": "export function utc(): Moment;",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 307,
@@ -8901,7 +8901,7 @@
     "expectedOutput": "export const enum Blah {\n  Blaz,\n  Bloz,\n  Bleez\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 323,
@@ -9410,12 +9410,12 @@
               "$type": 216,
               "_statements": [
                 {
-                  "$type": 509,
+                  "$type": 510,
                   "_attributes": [],
                   "_declaration": {
                     "$type": 321,
                     "_body": {
-                      "$type": 551
+                      "$type": 552
                     },
                     "_name": {
                       "$text": "Bar",
@@ -9460,12 +9460,12 @@
           "$type": 216,
           "_statements": [
             {
-              "$type": 509,
+              "$type": 510,
               "_attributes": [],
               "_declaration": {
                 "$type": 321,
                 "_body": {
-                  "$type": 551
+                  "$type": 552
                 },
                 "_name": {
                   "$text": "Bar",
@@ -9506,12 +9506,12 @@
         "$type": 216,
         "_statements": [
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 321,
               "_body": {
-                "$type": 551
+                "$type": 552
               },
               "_name": {
                 "$text": "Bar",
@@ -9549,12 +9549,12 @@
       "$type": 216,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 321,
             "_body": {
-              "$type": 551
+              "$type": 552
             },
             "_name": {
               "$text": "Bar",
@@ -9584,12 +9584,12 @@
     "expectedOutput": "export interface Bar {}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 321,
         "_body": {
-          "$type": 551
+          "$type": 552
         },
         "_name": {
           "$text": "Bar",
@@ -9618,7 +9618,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "Bar",
@@ -9644,7 +9644,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -15185,7 +15185,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -15206,7 +15206,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_accessibility_modifier": 52,
                   "_ambient": false,
@@ -15237,7 +15237,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_accessibility_modifier": 52,
                   "_ambient": false,
@@ -15277,7 +15277,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -15316,7 +15316,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -15389,7 +15389,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -15410,7 +15410,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_accessibility_modifier": 52,
               "_ambient": false,
@@ -15441,7 +15441,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_accessibility_modifier": 52,
               "_ambient": false,
@@ -15481,7 +15481,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -15520,7 +15520,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -15588,7 +15588,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -15609,7 +15609,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_accessibility_modifier": 52,
             "_ambient": false,
@@ -15640,7 +15640,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_accessibility_modifier": 52,
             "_ambient": false,
@@ -15680,7 +15680,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -15719,7 +15719,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -15778,7 +15778,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -15817,7 +15817,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_accessibility_modifier": 52,
         "_ambient": false,
@@ -15866,7 +15866,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_accessibility_modifier": 52,
         "_ambient": false,
@@ -15924,7 +15924,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -15981,7 +15981,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -16036,7 +16036,7 @@
     "expectedOutput": "static 2: string",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -16071,7 +16071,7 @@
     "expectedOutput": "public static 2: string = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_accessibility_modifier": 52,
       "_ambient": false,
@@ -16116,7 +16116,7 @@
     "expectedOutput": "public static readonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_accessibility_modifier": 52,
       "_ambient": false,
@@ -16170,7 +16170,7 @@
     "expectedOutput": "static readonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -16223,7 +16223,7 @@
     "expectedOutput": "readonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -17215,7 +17215,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [
@@ -17244,7 +17244,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_accessibility_modifier": 52,
                   "_ambient": false,
@@ -17302,7 +17302,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [
@@ -17491,7 +17491,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [
@@ -17520,7 +17520,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_accessibility_modifier": 52,
               "_ambient": false,
@@ -17578,7 +17578,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [
@@ -17966,7 +17966,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [
@@ -17995,7 +17995,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_accessibility_modifier": 52,
             "_ambient": false,
@@ -18053,7 +18053,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [
@@ -18213,7 +18213,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [
@@ -18260,7 +18260,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_accessibility_modifier": 52,
         "_ambient": false,
@@ -18336,7 +18336,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [
@@ -18399,7 +18399,7 @@
     "expectedOutput": "@foo\nstatic 2: string",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [
@@ -18442,7 +18442,7 @@
     "expectedOutput": "@bar.buzz(grue)\npublic static 2: string = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_accessibility_modifier": 52,
       "_ambient": false,
@@ -18514,7 +18514,7 @@
     "expectedOutput": "@readonly\nreadonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [
@@ -19404,7 +19404,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -19665,7 +19665,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -20110,7 +20110,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -20322,7 +20322,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -20359,7 +20359,7 @@
     "expectedOutput": "bar = 5",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -22346,7 +22346,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": true,
                   "_ambient": false,
                   "_attributes": [],
@@ -22367,7 +22367,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -22389,7 +22389,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 495,
+                  "$type": 496,
                   "_generator": false,
                   "_name": {
                     "$text": "makeSound",
@@ -22410,7 +22410,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 496,
+                  "$type": 497,
                   "_name": {
                     "$text": "readonlyProp",
                     "$type": 1
@@ -22426,7 +22426,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 495,
+                  "$type": 496,
                   "_accessibility_modifier": 54,
                   "_generator": false,
                   "_name": {
@@ -22595,7 +22595,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": true,
               "_ambient": false,
               "_attributes": [],
@@ -22616,7 +22616,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -22638,7 +22638,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 495,
+              "$type": 496,
               "_generator": false,
               "_name": {
                 "$text": "makeSound",
@@ -22659,7 +22659,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 496,
+              "$type": 497,
               "_name": {
                 "$text": "readonlyProp",
                 "$type": 1
@@ -22675,7 +22675,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 495,
+              "$type": 496,
               "_accessibility_modifier": 54,
               "_generator": false,
               "_name": {
@@ -22849,7 +22849,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": true,
             "_ambient": false,
             "_attributes": [],
@@ -22870,7 +22870,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -22892,7 +22892,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 495,
+            "$type": 496,
             "_generator": false,
             "_name": {
               "$text": "makeSound",
@@ -22913,7 +22913,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 496,
+            "$type": 497,
             "_name": {
               "$text": "readonlyProp",
               "$type": 1
@@ -22929,7 +22929,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 495,
+            "$type": 496,
             "_accessibility_modifier": 54,
             "_generator": false,
             "_name": {
@@ -23057,7 +23057,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": true,
         "_ambient": false,
         "_attributes": [],
@@ -23096,7 +23096,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -23136,7 +23136,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 495,
+        "$type": 496,
         "_generator": false,
         "_name": {
           "$text": "makeSound",
@@ -23175,7 +23175,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 496,
+        "$type": 497,
         "_name": {
           "$text": "readonlyProp",
           "$type": 1
@@ -23209,7 +23209,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 495,
+        "$type": 496,
         "_accessibility_modifier": 54,
         "_generator": false,
         "_name": {
@@ -23247,7 +23247,7 @@
     "expectedOutput": "abstract readonly prop: string",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": true,
       "_ambient": false,
       "_attributes": [],
@@ -23282,7 +23282,7 @@
     "expectedOutput": "requiredProp!: string",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -23450,7 +23450,7 @@
     "expectedOutput": "abstract makeSound(): void",
     "grammar": "typescript",
     "input": {
-      "$type": 495,
+      "$type": 496,
       "_generator": false,
       "_name": {
         "$text": "makeSound",
@@ -23485,7 +23485,7 @@
     "expectedOutput": "protected abstract readonlyProp?(): string",
     "grammar": "typescript",
     "input": {
-      "$type": 495,
+      "$type": 496,
       "_accessibility_modifier": 54,
       "_generator": false,
       "_name": {
@@ -23584,7 +23584,7 @@
     "expectedOutput": "abstract get readonlyProp(): string",
     "grammar": "typescript",
     "input": {
-      "$type": 496,
+      "$type": 497,
       "_name": {
         "$text": "readonlyProp",
         "$type": 1
@@ -24500,7 +24500,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 326,
@@ -24570,7 +24570,7 @@
     "expectedOutput": "export type Extracted = keyof Pick<Base, \"id\">\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 326,
@@ -25219,7 +25219,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 510,
+          "$type": 511,
           "_attributes": [],
           "_declaration": {
             "$type": 315,
@@ -25235,24 +25235,7 @@
           }
         },
         {
-          "$type": 510,
-          "_attributes": [],
-          "_declaration": {
-            "$type": 251,
-            "_attributes": [],
-            "_body": {
-              "$type": 292,
-              "_members": []
-            },
-            "_name": {
-              "$text": "C",
-              "$type": 1
-            },
-            "_terminator": 170
-          }
-        },
-        {
-          "$type": 509,
+          "$type": 511,
           "_attributes": [],
           "_declaration": {
             "$type": 251,
@@ -25270,11 +25253,28 @@
         },
         {
           "$type": 510,
+          "_attributes": [],
+          "_declaration": {
+            "$type": 251,
+            "_attributes": [],
+            "_body": {
+              "$type": 292,
+              "_members": []
+            },
+            "_name": {
+              "$text": "C",
+              "$type": 1
+            },
+            "_terminator": 170
+          }
+        },
+        {
+          "$type": 511,
           "_attributes": [],
           "_declaration": {
             "$type": 321,
             "_body": {
-              "$type": 551
+              "$type": 552
             },
             "_name": {
               "$text": "I",
@@ -25283,12 +25283,12 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 321,
             "_body": {
-              "$type": 551
+              "$type": 552
             },
             "_name": {
               "$text": "I",
@@ -25317,7 +25317,7 @@
     "expectedOutput": "export default abstract class C {}",
     "grammar": "typescript",
     "input": {
-      "$type": 510,
+      "$type": 511,
       "_attributes": [],
       "_declaration": {
         "$type": 315,
@@ -25351,7 +25351,7 @@
     "expectedOutput": "export default class C {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 510,
+      "$type": 511,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -25386,12 +25386,12 @@
     "expectedOutput": "export default interface I {}",
     "grammar": "typescript",
     "input": {
-      "$type": 510,
+      "$type": 511,
       "_attributes": [],
       "_declaration": {
         "$type": 321,
         "_body": {
-          "$type": 551
+          "$type": 552
         },
         "_name": {
           "$text": "I",
@@ -25576,7 +25576,7 @@
     "expectedOutput": "export class C {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -25611,12 +25611,12 @@
     "expectedOutput": "export interface I {}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 321,
         "_body": {
-          "$type": 551
+          "$type": 552
         },
         "_name": {
           "$text": "I",
@@ -25645,7 +25645,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "I",
@@ -25673,7 +25673,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "I",
@@ -25699,7 +25699,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -25720,7 +25720,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -26540,7 +26540,7 @@
               ]
             }
           },
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 251,
@@ -26696,7 +26696,7 @@
               ]
             }
           },
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 251,
@@ -26782,7 +26782,7 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 251,
@@ -29347,7 +29347,7 @@
     "expectedOutput": "export class A extends B<C>(D) implements C {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -29432,7 +29432,7 @@
     "expectedOutput": "export class A extends B<C>(D)<E> implements C {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -29536,7 +29536,7 @@
     "expectedOutput": "export class A extends B<C, D> implements C {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 251,
@@ -30123,7 +30123,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 495,
+                  "$type": 496,
                   "_generator": false,
                   "_name": {
                     "$text": "baz",
@@ -30230,7 +30230,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 495,
+              "$type": 496,
               "_generator": false,
               "_name": {
                 "$text": "baz",
@@ -30279,7 +30279,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 495,
+            "$type": 496,
             "_generator": false,
             "_name": {
               "$text": "baz",
@@ -30369,7 +30369,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 495,
+        "$type": 496,
         "_generator": false,
         "_name": {
           "$text": "baz",
@@ -30406,7 +30406,7 @@
     "expectedOutput": "abstract baz(): void",
     "grammar": "typescript",
     "input": {
-      "$type": 495,
+      "$type": 496,
       "_generator": false,
       "_name": {
         "$text": "baz",
@@ -35367,7 +35367,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 501,
+              "$type": 502,
               "_delimiter": 0,
               "_item": [
                 {
@@ -35407,7 +35407,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 501,
+              "$type": 502,
               "_delimiter": 0,
               "_item": [
                 {
@@ -35476,7 +35476,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -35534,7 +35534,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -35599,7 +35599,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -35653,7 +35653,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -35714,7 +35714,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -35765,7 +35765,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -38624,9 +38624,9 @@
           "_parameters": {
             "$type": 293,
             "_elements": {
-              "$type": 517,
+              "$type": 518,
               "_receiver": {
-                "$type": 516,
+                "$type": 517,
                 "_attributes": [],
                 "_override": false,
                 "_readonly": false,
@@ -39174,9 +39174,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -39634,9 +39634,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -41856,9 +41856,9 @@
     "expectedOutput": "this: T[]",
     "grammar": "typescript",
     "input": {
-      "$type": 517,
+      "$type": 518,
       "_receiver": {
-        "$type": 516,
+        "$type": 517,
         "_attributes": [],
         "_override": false,
         "_readonly": false,
@@ -41893,7 +41893,7 @@
     "expectedOutput": "this: T[]",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -47475,7 +47475,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 510,
+          "$type": 511,
           "_attributes": [],
           "_declaration": {
             "$type": 307,
@@ -47518,7 +47518,7 @@
     "expectedOutput": "export default function foo(): bar\n",
     "grammar": "typescript",
     "input": {
-      "$type": 510,
+      "$type": 511,
       "_attributes": [],
       "_declaration": {
         "$type": 307,
@@ -55062,9 +55062,9 @@
                   "_parameters": {
                     "$type": 293,
                     "_elements": {
-                      "$type": 517,
+                      "$type": 518,
                       "_formal_parameters_elements_receiver_group": {
-                        "$type": 518,
+                        "$type": 519,
                         "_elements": {
                           "$_layout": {
                             "trailing": false
@@ -55093,7 +55093,7 @@
                         }
                       },
                       "_receiver": {
-                        "$type": 516,
+                        "$type": 517,
                         "_attributes": [],
                         "_override": false,
                         "_readonly": false,
@@ -55219,9 +55219,9 @@
               "_parameters": {
                 "$type": 293,
                 "_elements": {
-                  "$type": 517,
+                  "$type": 518,
                   "_formal_parameters_elements_receiver_group": {
-                    "$type": 518,
+                    "$type": 519,
                     "_elements": {
                       "$_layout": {
                         "trailing": false
@@ -55250,7 +55250,7 @@
                     }
                   },
                   "_receiver": {
-                    "$type": 516,
+                    "$type": 517,
                     "_attributes": [],
                     "_override": false,
                     "_readonly": false,
@@ -55364,9 +55364,9 @@
           "_parameters": {
             "$type": 293,
             "_elements": {
-              "$type": 517,
+              "$type": 518,
               "_formal_parameters_elements_receiver_group": {
-                "$type": 518,
+                "$type": 519,
                 "_elements": {
                   "$_layout": {
                     "trailing": false
@@ -55395,7 +55395,7 @@
                 }
               },
               "_receiver": {
-                "$type": 516,
+                "$type": 517,
                 "_attributes": [],
                 "_override": false,
                 "_readonly": false,
@@ -55514,9 +55514,9 @@
         "_parameters": {
           "$type": 293,
           "_elements": {
-            "$type": 517,
+            "$type": 518,
             "_formal_parameters_elements_receiver_group": {
-              "$type": 518,
+              "$type": 519,
               "_elements": {
                 "$_layout": {
                   "trailing": false
@@ -55545,7 +55545,7 @@
               }
             },
             "_receiver": {
-              "$type": 516,
+              "$type": 517,
               "_attributes": [],
               "_override": false,
               "_readonly": false,
@@ -55683,9 +55683,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_formal_parameters_elements_receiver_group": {
-            "$type": 518,
+            "$type": 519,
             "_elements": {
               "$_layout": {
                 "trailing": false
@@ -55714,7 +55714,7 @@
             }
           },
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -55798,9 +55798,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_formal_parameters_elements_receiver_group": {
-          "$type": 518,
+          "$type": 519,
           "_elements": {
             "$_layout": {
               "trailing": false
@@ -55829,7 +55829,7 @@
           }
         },
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -56035,9 +56035,9 @@
     "expectedOutput": "this: Readable, size?: number",
     "grammar": "typescript",
     "input": {
-      "$type": 517,
+      "$type": 518,
       "_formal_parameters_elements_receiver_group": {
-        "$type": 518,
+        "$type": 519,
         "_elements": {
           "$_layout": {
             "trailing": false
@@ -56066,7 +56066,7 @@
         }
       },
       "_receiver": {
-        "$type": 516,
+        "$type": 517,
         "_attributes": [],
         "_override": false,
         "_readonly": false,
@@ -56098,7 +56098,7 @@
     "expectedOutput": "this: Readable",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -56129,7 +56129,7 @@
     "expectedOutput": ", size?: number",
     "grammar": "typescript",
     "input": {
-      "$type": 518,
+      "$type": 519,
       "_elements": {
         "$_layout": {
           "trailing": false
@@ -56248,7 +56248,7 @@
                                 "$_layout": {
                                   "trailing": false
                                 },
-                                "$type": 502,
+                                "$type": 503,
                                 "_delimiter": 0,
                                 "_item": [
                                   {
@@ -56333,7 +56333,7 @@
                             "$_layout": {
                               "trailing": false
                             },
-                            "$type": 502,
+                            "$type": 503,
                             "_delimiter": 0,
                             "_item": [
                               {
@@ -56413,7 +56413,7 @@
                         "$_layout": {
                           "trailing": false
                         },
-                        "$type": 502,
+                        "$type": 503,
                         "_delimiter": 0,
                         "_item": [
                           {
@@ -56483,7 +56483,7 @@
                       "$_layout": {
                         "trailing": false
                       },
-                      "$type": 502,
+                      "$type": 503,
                       "_delimiter": 0,
                       "_item": [
                         {
@@ -56575,7 +56575,7 @@
                     "$_layout": {
                       "trailing": false
                     },
-                    "$type": 502,
+                    "$type": 503,
                     "_delimiter": 0,
                     "_item": [
                       {
@@ -56639,7 +56639,7 @@
                   "$_layout": {
                     "trailing": false
                   },
-                  "$type": 502,
+                  "$type": 503,
                   "_delimiter": 0,
                   "_item": [
                     {
@@ -56699,7 +56699,7 @@
                 "$_layout": {
                   "trailing": false
                 },
-                "$type": 502,
+                "$type": 503,
                 "_delimiter": 0,
                 "_item": [
                   {
@@ -56751,7 +56751,7 @@
             "$_layout": {
               "trailing": false
             },
-            "$type": 502,
+            "$type": 503,
             "_delimiter": 0,
             "_item": [
               {
@@ -56798,7 +56798,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 502,
+          "$type": 503,
           "_delimiter": 0,
           "_item": [
             {
@@ -56833,7 +56833,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 502,
+        "$type": 503,
         "_delimiter": 0,
         "_item": [
           {
@@ -56865,7 +56865,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 502,
+      "$type": 503,
       "_delimiter": 0,
       "_item": [
         {
@@ -58425,7 +58425,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 503,
+          "$type": 504,
           "_export_clause": {
             "$type": 198,
             "_export_specifiers": {
@@ -58450,7 +58450,7 @@
           "_type_only": true
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -58484,7 +58484,7 @@
           "_type_only": true
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -58558,7 +58558,7 @@
     "expectedOutput": "export type { UserType }\n",
     "grammar": "typescript",
     "input": {
-      "$type": 503,
+      "$type": 504,
       "_export_clause": {
         "$type": 198,
         "_export_specifiers": {
@@ -58700,7 +58700,7 @@
     "expectedOutput": "export type { UserType } from \"./User.js\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -58752,7 +58752,7 @@
     "expectedOutput": "export type { A, B, C as D } from 'mymodule';",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -59177,7 +59177,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 326,
@@ -59192,12 +59192,12 @@
           }
         },
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 321,
             "_body": {
-              "$type": 551
+              "$type": 552
             },
             "_name": {
               "$text": "UserInterface",
@@ -59226,7 +59226,7 @@
     "expectedOutput": "export type UserType = {};",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 326,
@@ -59259,12 +59259,12 @@
     "expectedOutput": "export interface UserInterface {}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 321,
         "_body": {
-          "$type": 551
+          "$type": 552
         },
         "_name": {
           "$text": "UserInterface",
@@ -59343,7 +59343,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "UserInterface",
@@ -59369,7 +59369,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -62431,7 +62431,7 @@
           },
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -62472,7 +62472,7 @@
           },
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -62522,7 +62522,7 @@
           },
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -62578,7 +62578,7 @@
           },
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -62680,7 +62680,7 @@
           },
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "slots": [
@@ -62793,7 +62793,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -62892,7 +62892,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -62944,7 +62944,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -63005,7 +63005,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -63072,7 +63072,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -63185,7 +63185,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -63280,7 +63280,7 @@
     "expectedOutput": "{\n  a: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -63325,7 +63325,7 @@
     "expectedOutput": "{\n  b: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -63370,7 +63370,7 @@
     "expectedOutput": "{\n  name: string;\n  favoriteColor?: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -63430,7 +63430,7 @@
     "expectedOutput": "{\n  x: T;\n  y: U;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -63496,7 +63496,7 @@
     "expectedOutput": "{\n  public toEnum(): Int;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -66076,7 +66076,7 @@
           },
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -66281,7 +66281,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -66377,7 +66377,7 @@
     "expectedOutput": "{\n  x(): Promise<Array<Foo>>;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -70737,7 +70737,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 326,
@@ -70836,7 +70836,7 @@
     "expectedOutput": "export type NoInfer<T> = T & {\n  [K in keyof T]: T[K]\n};",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 326,
@@ -87573,7 +87573,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -87675,7 +87675,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -87765,7 +87765,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -87867,7 +87867,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -87952,7 +87952,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -88054,7 +88054,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -88130,7 +88130,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -88250,7 +88250,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -88322,7 +88322,7 @@
     "expectedOutput": "colors: [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -88438,7 +88438,7 @@
     "expectedOutput": "color: (typeof this.colors)[number] = this.colors[0]",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -91440,7 +91440,7 @@
                 {
                   "$type": 430,
                   "_member": {
-                    "$type": 498,
+                    "$type": 499,
                     "_abstract": false,
                     "_ambient": false,
                     "_attributes": [],
@@ -91666,7 +91666,7 @@
                 {
                   "$type": 321,
                   "_body": {
-                    "$type": 551,
+                    "$type": 552,
                     "_members": {
                       "$_layout": {
                         "trailing": true
@@ -91700,7 +91700,7 @@
                 {
                   "$type": 321,
                   "_body": {
-                    "$type": 551,
+                    "$type": 552,
                     "_members": {
                       "$_layout": {
                         "trailing": true
@@ -91829,7 +91829,7 @@
                 {
                   "$type": 430,
                   "_member": {
-                    "$type": 498,
+                    "$type": 499,
                     "_abstract": false,
                     "_ambient": false,
                     "_attributes": [],
@@ -91888,7 +91888,7 @@
               "$type": 391,
               "_statements": [
                 {
-                  "$type": 509,
+                  "$type": 510,
                   "_attributes": [],
                   "_declaration": {
                     "$type": 212,
@@ -92179,7 +92179,7 @@
             {
               "$type": 430,
               "_member": {
-                "$type": 498,
+                "$type": 499,
                 "_abstract": false,
                 "_ambient": false,
                 "_attributes": [],
@@ -92449,7 +92449,7 @@
             {
               "$type": 321,
               "_body": {
-                "$type": 551,
+                "$type": 552,
                 "_members": {
                   "$_layout": {
                     "trailing": true
@@ -92483,7 +92483,7 @@
             {
               "$type": 321,
               "_body": {
-                "$type": 551,
+                "$type": 552,
                 "_members": {
                   "$_layout": {
                     "trailing": true
@@ -92623,7 +92623,7 @@
             {
               "$type": 430,
               "_member": {
-                "$type": 498,
+                "$type": 499,
                 "_abstract": false,
                 "_ambient": false,
                 "_attributes": [],
@@ -92700,7 +92700,7 @@
           "$type": 391,
           "_statements": [
             {
-              "$type": 509,
+              "$type": 510,
               "_attributes": [],
               "_declaration": {
                 "$type": 212,
@@ -93004,7 +93004,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -93101,7 +93101,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -93175,7 +93175,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -93263,7 +93263,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -93328,7 +93328,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -93370,7 +93370,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -93449,7 +93449,7 @@
     "expectedOutput": "ctor: Function",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -93487,7 +93487,7 @@
     "expectedOutput": "greeting: string",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -94869,7 +94869,7 @@
           {
             "$type": 321,
             "_body": {
-              "$type": 551,
+              "$type": 552,
               "_members": {
                 "$_layout": {
                   "trailing": true
@@ -94903,7 +94903,7 @@
           {
             "$type": 321,
             "_body": {
-              "$type": 551,
+              "$type": 552,
               "_members": {
                 "$_layout": {
                   "trailing": true
@@ -95063,7 +95063,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -95097,7 +95097,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -95389,7 +95389,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -95441,7 +95441,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -95521,7 +95521,7 @@
     "expectedOutput": "{\n  verbose?: boolean;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -95566,7 +95566,7 @@
     "expectedOutput": "{\n  modal: boolean;\n  title?: string;\n  color?: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -95982,7 +95982,7 @@
         "$type": 391,
         "_statements": [
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 212,
@@ -96306,7 +96306,7 @@
       "$type": 391,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 212,
@@ -96579,7 +96579,7 @@
     "expectedOutput": "export var foo;",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 212,
@@ -98435,7 +98435,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 506,
+          "$type": 507,
           "_source": {
             "$type": 439,
             "_elements": [
@@ -98469,7 +98469,7 @@
     "expectedOutput": "export type * from './x.ts';",
     "grammar": "typescript",
     "input": {
-      "$type": 506,
+      "$type": 507,
       "_source": {
         "$type": 439,
         "_elements": [
@@ -98533,7 +98533,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 505,
+          "$type": 506,
           "_names": {
             "$type": 197,
             "_module_export_name": {
@@ -98574,7 +98574,7 @@
     "expectedOutput": "export type * as ns from './y.ts';",
     "grammar": "typescript",
     "input": {
-      "$type": 505,
+      "$type": 506,
       "_names": {
         "$type": 197,
         "_module_export_name": {
@@ -98670,7 +98670,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -98724,7 +98724,7 @@
     "expectedOutput": "export type { A } from './z.ts';",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -110807,10 +110807,10 @@
               ]
             }
           },
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
-            "$type": 494,
+            "$type": 495,
             "_module": {
               "$type": 438,
               "_elements": [
@@ -110836,10 +110836,10 @@
               ]
             }
           },
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
-            "$type": 494,
+            "$type": 495,
             "_module": {
               "$type": 438,
               "_elements": [
@@ -110858,7 +110858,7 @@
           }
         },
         {
-          "$type": 494,
+          "$type": 495,
           "_module": {
             "$type": 438,
             "_elements": [
@@ -110896,10 +110896,10 @@
     "expectedOutput": "export import x = require(\"m\");",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
-        "$type": 494,
+        "$type": 495,
         "_module": {
           "$type": 438,
           "_elements": [
@@ -110936,10 +110936,10 @@
     "expectedOutput": "export import type y = require(\"m\");",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
-        "$type": 494,
+        "$type": 495,
         "_module": {
           "$type": 438,
           "_elements": [
@@ -110976,7 +110976,7 @@
     "expectedOutput": "import x = require(\"m\");",
     "grammar": "typescript",
     "input": {
-      "$type": 494,
+      "$type": 495,
       "_module": {
         "$type": 438,
         "_elements": [
@@ -111012,7 +111012,7 @@
     "expectedOutput": "import type y = require(\"m\");",
     "grammar": "typescript",
     "input": {
-      "$type": 494,
+      "$type": 495,
       "_module": {
         "$type": 438,
         "_elements": [
@@ -111048,7 +111048,7 @@
     "expectedOutput": "import type z = require(\"m\");",
     "grammar": "typescript",
     "input": {
-      "$type": 494,
+      "$type": 495,
       "_module": {
         "$type": 438,
         "_elements": [
@@ -111804,12 +111804,12 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 321,
             "_body": {
-              "$type": 551,
+              "$type": 552,
               "_members": {
                 "$_layout": {
                   "trailing": true
@@ -111984,12 +111984,12 @@
     "expectedOutput": "export interface Foo {\n  OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 321,
         "_body": {
-          "$type": 551,
+          "$type": 552,
           "_members": {
             "$_layout": {
               "trailing": true
@@ -112164,7 +112164,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -112336,7 +112336,7 @@
     "expectedOutput": "{\n  OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -114811,7 +114811,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "slots": [
@@ -115285,7 +115285,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "slots": [
@@ -115454,7 +115454,7 @@
     "expectedOutput": "{\n  <T>(x: T): T\n  <U>(y: U): U\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "slots": [
@@ -118901,7 +118901,7 @@
                   "$_layout": {
                     "trailing": false
                   },
-                  "$type": 501,
+                  "$type": 502,
                   "_delimiter": 0,
                   "_item": [
                     {
@@ -118971,7 +118971,7 @@
             "$type": 216,
             "_statements": [
               {
-                "$type": 509,
+                "$type": 510,
                 "_attributes": [],
                 "_declaration": {
                   "$type": 326,
@@ -119028,7 +119028,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551
+            "$type": 552
           },
           "_extends_type_clause": {
             "$type": 322,
@@ -119500,7 +119500,7 @@
       "$type": 216,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 326,
@@ -119580,7 +119580,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 501,
+              "$type": 502,
               "_delimiter": 0,
               "_item": [
                 {
@@ -119678,7 +119678,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -119759,7 +119759,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -119798,7 +119798,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -120141,7 +120141,7 @@
         "$type": 216,
         "_statements": [
           {
-            "$type": 509,
+            "$type": 510,
             "_attributes": [],
             "_declaration": {
               "$type": 326,
@@ -120186,7 +120186,7 @@
     "expectedOutput": "export type A = 1\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 326,
@@ -120279,7 +120279,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_extends_type_clause": {
         "$type": 322,
@@ -120341,7 +120341,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -120519,7 +120519,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -120553,7 +120553,7 @@
           "_type_only": false
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -120591,7 +120591,7 @@
           "_type_only": false
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -120629,7 +120629,7 @@
           "_type_only": false
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -120667,7 +120667,7 @@
           "_type_only": false
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -120820,7 +120820,7 @@
           "_type_only": true
         },
         {
-          "$type": 493,
+          "$type": 494,
           "_name": {
             "$text": "type",
             "$type": 1
@@ -120859,7 +120859,7 @@
     "expectedOutput": "export { type } from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -120911,7 +120911,7 @@
     "expectedOutput": "export { type as x } from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -120967,7 +120967,7 @@
     "expectedOutput": "export { type as as } from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -121023,7 +121023,7 @@
     "expectedOutput": "export { type as as as } from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -121079,7 +121079,7 @@
     "expectedOutput": "export { type, x } from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -122592,7 +122592,7 @@
     "expectedOutput": "import type = N.x;",
     "grammar": "typescript",
     "input": {
-      "$type": 493,
+      "$type": 494,
       "_name": {
         "$text": "type",
         "$type": 1
@@ -122665,7 +122665,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551
+            "$type": 552
           },
           "_name": {
             "$text": "I",
@@ -122822,7 +122822,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551
+            "$type": 552
           },
           "_name": {
             "$text": "I",
@@ -122871,7 +122871,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551
+            "$type": 552
           },
           "_name": {
             "$text": "I",
@@ -122985,7 +122985,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "I",
@@ -123055,7 +123055,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "I",
@@ -123122,7 +123122,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "I",
@@ -124106,7 +124106,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -124127,7 +124127,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -124148,7 +124148,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -124772,7 +124772,7 @@
                       {
                         "$type": 321,
                         "_body": {
-                          "$type": 551
+                          "$type": 552
                         },
                         "_name": {
                           "$text": "A",
@@ -124784,7 +124784,7 @@
                   }
                 },
                 {
-                  "$type": 503,
+                  "$type": 504,
                   "_export_clause": {
                     "$type": 198,
                     "_export_specifiers": {
@@ -124850,7 +124850,7 @@
                 {
                   "$type": 321,
                   "_body": {
-                    "$type": 551,
+                    "$type": 552,
                     "_members": {
                       "$_layout": {
                         "trailing": false
@@ -125053,7 +125053,7 @@
                   {
                     "$type": 321,
                     "_body": {
-                      "$type": 551
+                      "$type": 552
                     },
                     "_name": {
                       "$text": "A",
@@ -125065,7 +125065,7 @@
               }
             },
             {
-              "$type": 503,
+              "$type": 504,
               "_export_clause": {
                 "$type": 198,
                 "_export_specifiers": {
@@ -125149,7 +125149,7 @@
             {
               "$type": 321,
               "_body": {
-                "$type": 551,
+                "$type": 552,
                 "_members": {
                   "$_layout": {
                     "trailing": false
@@ -125363,7 +125363,7 @@
                 {
                   "$type": 321,
                   "_body": {
-                    "$type": 551
+                    "$type": 552
                   },
                   "_name": {
                     "$text": "A",
@@ -125375,7 +125375,7 @@
             }
           },
           {
-            "$type": 503,
+            "$type": 504,
             "_export_clause": {
               "$type": 198,
               "_export_specifiers": {
@@ -125456,7 +125456,7 @@
           {
             "$type": 321,
             "_body": {
-              "$type": 551,
+              "$type": 552,
               "_members": {
                 "$_layout": {
                   "trailing": false
@@ -125715,7 +125715,7 @@
               {
                 "$type": 321,
                 "_body": {
-                  "$type": 551
+                  "$type": 552
                 },
                 "_name": {
                   "$text": "A",
@@ -125727,7 +125727,7 @@
           }
         },
         {
-          "$type": 503,
+          "$type": 504,
           "_export_clause": {
             "$type": 198,
             "_export_specifiers": {
@@ -125796,7 +125796,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": false
@@ -125901,7 +125901,7 @@
           {
             "$type": 321,
             "_body": {
-              "$type": 551
+              "$type": 552
             },
             "_name": {
               "$text": "A",
@@ -126023,7 +126023,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551
+            "$type": 552
           },
           "_name": {
             "$text": "A",
@@ -126517,7 +126517,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551
+        "$type": 552
       },
       "_name": {
         "$text": "A",
@@ -126545,7 +126545,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": false
@@ -126595,7 +126595,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 551
+      "$type": 552
     },
     "kind": "render",
     "pattern": "interface_body",
@@ -126616,7 +126616,7 @@
     "expectedOutput": "{\n  global: number\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": false
@@ -126661,7 +126661,7 @@
     "expectedOutput": "export { a };",
     "grammar": "typescript",
     "input": {
-      "$type": 503,
+      "$type": 504,
       "_export_clause": {
         "$type": 198,
         "_export_specifiers": {
@@ -130821,9 +130821,9 @@
           "_parameters": {
             "$type": 293,
             "_elements": {
-              "$type": 517,
+              "$type": 518,
               "_receiver": {
-                "$type": 516,
+                "$type": 517,
                 "_attributes": [],
                 "_override": false,
                 "_readonly": false,
@@ -130856,9 +130856,9 @@
                 "_parameters": {
                   "$type": 293,
                   "_elements": {
-                    "$type": 517,
+                    "$type": 518,
                     "_receiver": {
-                      "$type": 516,
+                      "$type": 517,
                       "_attributes": [],
                       "_override": false,
                       "_readonly": false,
@@ -130902,9 +130902,9 @@
                   "_parameters": {
                     "$type": 293,
                     "_elements": {
-                      "$type": 517,
+                      "$type": 518,
                       "_receiver": {
-                        "$type": 516,
+                        "$type": 517,
                         "_attributes": [],
                         "_override": false,
                         "_readonly": false,
@@ -130946,7 +130946,7 @@
                   "$_layout": {
                     "trailing": false
                   },
-                  "$type": 501,
+                  "$type": 502,
                   "_delimiter": 0,
                   "_item": [
                     {
@@ -130967,9 +130967,9 @@
                       "_parameters": {
                         "$type": 293,
                         "_elements": {
-                          "$type": 517,
+                          "$type": 518,
                           "_receiver": {
-                            "$type": 516,
+                            "$type": 517,
                             "_attributes": [],
                             "_override": false,
                             "_readonly": false,
@@ -131001,9 +131001,9 @@
                       "_parameters": {
                         "$type": 293,
                         "_elements": {
-                          "$type": 517,
+                          "$type": 518,
                           "_receiver": {
-                            "$type": 516,
+                            "$type": 517,
                             "_attributes": [],
                             "_override": false,
                             "_readonly": false,
@@ -131037,9 +131037,9 @@
             "_parameters": {
               "$type": 293,
               "_elements": {
-                "$type": 517,
+                "$type": 518,
                 "_receiver": {
-                  "$type": 516,
+                  "$type": 517,
                   "_attributes": [],
                   "_override": false,
                   "_readonly": false,
@@ -131056,7 +131056,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": false
@@ -131069,9 +131069,9 @@
                   "_parameters": {
                     "$type": 293,
                     "_elements": {
-                      "$type": 517,
+                      "$type": 518,
                       "_receiver": {
-                        "$type": 516,
+                        "$type": 517,
                         "_attributes": [],
                         "_override": false,
                         "_readonly": false,
@@ -131100,9 +131100,9 @@
                   "_parameters": {
                     "$type": 293,
                     "_elements": {
-                      "$type": 517,
+                      "$type": 518,
                       "_receiver": {
-                        "$type": 516,
+                        "$type": 517,
                         "_attributes": [],
                         "_override": false,
                         "_readonly": false,
@@ -131214,9 +131214,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -131250,9 +131250,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131284,9 +131284,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131318,9 +131318,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131355,9 +131355,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131389,9 +131389,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131423,9 +131423,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131457,9 +131457,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131491,9 +131491,9 @@
     "input": {
       "$type": 293,
       "_elements": {
-        "$type": 517,
+        "$type": 518,
         "_receiver": {
-          "$type": 516,
+          "$type": 517,
           "_attributes": [],
           "_override": false,
           "_readonly": false,
@@ -131570,9 +131570,9 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 517,
+      "$type": 518,
       "_receiver": {
-        "$type": 516,
+        "$type": 517,
         "_attributes": [],
         "_override": false,
         "_readonly": false,
@@ -131601,9 +131601,9 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 517,
+      "$type": 518,
       "_receiver": {
-        "$type": 516,
+        "$type": 517,
         "_attributes": [],
         "_override": false,
         "_readonly": false,
@@ -131632,9 +131632,9 @@
     "expectedOutput": "this: C",
     "grammar": "typescript",
     "input": {
-      "$type": 517,
+      "$type": 518,
       "_receiver": {
-        "$type": 516,
+        "$type": 517,
         "_attributes": [],
         "_override": false,
         "_readonly": false,
@@ -131666,9 +131666,133 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 517,
+      "$type": 518,
       "_receiver": {
-        "$type": 516,
+        "$type": 517,
+        "_attributes": [],
+        "_override": false,
+        "_readonly": false,
+        "_type": {
+          "$type": 332,
+          "_type": 61
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "formal_parameters_elements_receiver",
+    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "this: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters_elements_receiver",
+    "sourceIn": "this: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(this: string) {}"
+  },
+  {
+    "expectedOutput": "this: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 518,
+      "_receiver": {
+        "$type": 517,
+        "_attributes": [],
+        "_override": false,
+        "_readonly": false,
+        "_type": {
+          "$type": 332,
+          "_type": 61
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "formal_parameters_elements_receiver",
+    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "this: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters_elements_receiver",
+    "sourceIn": "this: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(this: string) {}"
+  },
+  {
+    "expectedOutput": "this: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 518,
+      "_receiver": {
+        "$type": 517,
+        "_attributes": [],
+        "_override": false,
+        "_readonly": false,
+        "_type": {
+          "$type": 332,
+          "_type": 61
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "formal_parameters_elements_receiver",
+    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "this: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters_elements_receiver",
+    "sourceIn": "this: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(this: string) {}"
+  },
+  {
+    "expectedOutput": "this: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 518,
+      "_receiver": {
+        "$type": 517,
+        "_attributes": [],
+        "_override": false,
+        "_readonly": false,
+        "_type": {
+          "$type": 332,
+          "_type": 61
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "formal_parameters_elements_receiver",
+    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "this: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters_elements_receiver",
+    "sourceIn": "this: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(this: string) {}"
+  },
+  {
+    "expectedOutput": "this: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 518,
+      "_receiver": {
+        "$type": 517,
         "_attributes": [],
         "_override": false,
         "_readonly": false,
@@ -131698,130 +131822,6 @@
     "grammar": "typescript",
     "input": {
       "$type": 517,
-      "_receiver": {
-        "$type": 516,
-        "_attributes": [],
-        "_override": false,
-        "_readonly": false,
-        "_type": {
-          "$type": 332,
-          "_type": 61
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "formal_parameters_elements_receiver",
-    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
-    "expectedSourceOut": "this: string",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "formal_parameters_elements_receiver",
-    "sourceIn": "this: string",
-    "wrappedOffset": 12,
-    "wrappedText": "function _f(this: string) {}"
-  },
-  {
-    "expectedOutput": "this: string",
-    "grammar": "typescript",
-    "input": {
-      "$type": 517,
-      "_receiver": {
-        "$type": 516,
-        "_attributes": [],
-        "_override": false,
-        "_readonly": false,
-        "_type": {
-          "$type": 332,
-          "_type": 61
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "formal_parameters_elements_receiver",
-    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
-    "expectedSourceOut": "this: string",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "formal_parameters_elements_receiver",
-    "sourceIn": "this: string",
-    "wrappedOffset": 12,
-    "wrappedText": "function _f(this: string) {}"
-  },
-  {
-    "expectedOutput": "this: string",
-    "grammar": "typescript",
-    "input": {
-      "$type": 517,
-      "_receiver": {
-        "$type": 516,
-        "_attributes": [],
-        "_override": false,
-        "_readonly": false,
-        "_type": {
-          "$type": 332,
-          "_type": 61
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "formal_parameters_elements_receiver",
-    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
-    "expectedSourceOut": "this: string",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "formal_parameters_elements_receiver",
-    "sourceIn": "this: string",
-    "wrappedOffset": 12,
-    "wrappedText": "function _f(this: string) {}"
-  },
-  {
-    "expectedOutput": "this: string",
-    "grammar": "typescript",
-    "input": {
-      "$type": 517,
-      "_receiver": {
-        "$type": 516,
-        "_attributes": [],
-        "_override": false,
-        "_readonly": false,
-        "_type": {
-          "$type": 332,
-          "_type": 61
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "formal_parameters_elements_receiver",
-    "source": "\nfunction f(this: string) {}\nlet g = function (this: string) {};\nclass C { m(this: C) {} }\nlet o = { m(this: string) {}, constructor(this: string) {} };\ntype F = (this: string) => void;\ninterface I { (this: string): void; m(this: string): void }\nlet f = (a: number) => this;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(formal_parameters_elements_receiver receiver: (receiver_parameter_declaration name: (this) type: (type_annotation type: (predefined_type))))",
-    "expectedSourceOut": "this: string",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "formal_parameters_elements_receiver",
-    "sourceIn": "this: string",
-    "wrappedOffset": 12,
-    "wrappedText": "function _f(this: string) {}"
-  },
-  {
-    "expectedOutput": "this: string",
-    "grammar": "typescript",
-    "input": {
-      "$type": 516,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -131849,7 +131849,7 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -131877,7 +131877,7 @@
     "expectedOutput": "this: C",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -131908,7 +131908,7 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -131936,7 +131936,7 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -131964,7 +131964,7 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -131992,7 +131992,7 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -132020,7 +132020,7 @@
     "expectedOutput": "this: string",
     "grammar": "typescript",
     "input": {
-      "$type": 516,
+      "$type": 517,
       "_attributes": [],
       "_override": false,
       "_readonly": false,
@@ -132427,9 +132427,9 @@
             "_parameters": {
               "$type": 293,
               "_elements": {
-                "$type": 517,
+                "$type": 518,
                 "_receiver": {
-                  "$type": 516,
+                  "$type": 517,
                   "_attributes": [],
                   "_override": false,
                   "_readonly": false,
@@ -132479,7 +132479,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 501,
+              "$type": 502,
               "_delimiter": 0,
               "_item": [
                 {
@@ -132500,9 +132500,9 @@
                   "_parameters": {
                     "$type": 293,
                     "_elements": {
-                      "$type": 517,
+                      "$type": 518,
                       "_receiver": {
-                        "$type": 516,
+                        "$type": 517,
                         "_attributes": [],
                         "_override": false,
                         "_readonly": false,
@@ -132534,9 +132534,9 @@
                   "_parameters": {
                     "$type": 293,
                     "_elements": {
-                      "$type": 517,
+                      "$type": 518,
                       "_receiver": {
-                        "$type": 516,
+                        "$type": 517,
                         "_attributes": [],
                         "_override": false,
                         "_readonly": false,
@@ -132662,9 +132662,9 @@
         "_parameters": {
           "$type": 293,
           "_elements": {
-            "$type": 517,
+            "$type": 518,
             "_receiver": {
-              "$type": 516,
+              "$type": 517,
               "_attributes": [],
               "_override": false,
               "_readonly": false,
@@ -132707,7 +132707,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -132728,9 +132728,9 @@
               "_parameters": {
                 "$type": 293,
                 "_elements": {
-                  "$type": 517,
+                  "$type": 518,
                   "_receiver": {
-                    "$type": 516,
+                    "$type": 517,
                     "_attributes": [],
                     "_override": false,
                     "_readonly": false,
@@ -132762,9 +132762,9 @@
               "_parameters": {
                 "$type": 293,
                 "_elements": {
-                  "$type": 517,
+                  "$type": 518,
                   "_receiver": {
-                    "$type": 516,
+                    "$type": 517,
                     "_attributes": [],
                     "_override": false,
                     "_readonly": false,
@@ -132873,9 +132873,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -132932,9 +132932,9 @@
               "_parameters": {
                 "$type": 293,
                 "_elements": {
-                  "$type": 517,
+                  "$type": 518,
                   "_receiver": {
-                    "$type": 516,
+                    "$type": 517,
                     "_attributes": [],
                     "_override": false,
                     "_readonly": false,
@@ -133003,9 +133003,9 @@
             "_parameters": {
               "$type": 293,
               "_elements": {
-                "$type": 517,
+                "$type": 518,
                 "_receiver": {
-                  "$type": 516,
+                  "$type": 517,
                   "_attributes": [],
                   "_override": false,
                   "_readonly": false,
@@ -133065,9 +133065,9 @@
         "_parameters": {
           "$type": 293,
           "_elements": {
-            "$type": 517,
+            "$type": 518,
             "_receiver": {
-              "$type": 516,
+              "$type": 517,
               "_attributes": [],
               "_override": false,
               "_readonly": false,
@@ -133122,9 +133122,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -133177,9 +133177,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -133229,9 +133229,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -133269,7 +133269,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -133290,9 +133290,9 @@
             "_parameters": {
               "$type": 293,
               "_elements": {
-                "$type": 517,
+                "$type": 518,
                 "_receiver": {
-                  "$type": 516,
+                  "$type": 517,
                   "_attributes": [],
                   "_override": false,
                   "_readonly": false,
@@ -133324,9 +133324,9 @@
             "_parameters": {
               "$type": 293,
               "_elements": {
-                "$type": 517,
+                "$type": 518,
                 "_receiver": {
-                  "$type": 516,
+                  "$type": 517,
                   "_attributes": [],
                   "_override": false,
                   "_readonly": false,
@@ -133365,7 +133365,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -133386,9 +133386,9 @@
           "_parameters": {
             "$type": 293,
             "_elements": {
-              "$type": 517,
+              "$type": 518,
               "_receiver": {
-                "$type": 516,
+                "$type": 517,
                 "_attributes": [],
                 "_override": false,
                 "_readonly": false,
@@ -133420,9 +133420,9 @@
           "_parameters": {
             "$type": 293,
             "_elements": {
-              "$type": 517,
+              "$type": 518,
               "_receiver": {
-                "$type": 516,
+                "$type": 517,
                 "_attributes": [],
                 "_override": false,
                 "_readonly": false,
@@ -133468,9 +133468,9 @@
         "_parameters": {
           "$type": 293,
           "_elements": {
-            "$type": 517,
+            "$type": 518,
             "_receiver": {
-              "$type": 516,
+              "$type": 517,
               "_attributes": [],
               "_override": false,
               "_readonly": false,
@@ -133507,9 +133507,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -133543,7 +133543,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": false
@@ -133556,9 +133556,9 @@
               "_parameters": {
                 "$type": 293,
                 "_elements": {
-                  "$type": 517,
+                  "$type": 518,
                   "_receiver": {
-                    "$type": 516,
+                    "$type": 517,
                     "_attributes": [],
                     "_override": false,
                     "_readonly": false,
@@ -133587,9 +133587,9 @@
               "_parameters": {
                 "$type": 293,
                 "_elements": {
-                  "$type": 517,
+                  "$type": 518,
                   "_receiver": {
-                    "$type": 516,
+                    "$type": 517,
                     "_attributes": [],
                     "_override": false,
                     "_readonly": false,
@@ -133634,7 +133634,7 @@
     "expectedOutput": "{\n  (this: string): void;\n  m(this: string): void\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": false
@@ -133647,9 +133647,9 @@
             "_parameters": {
               "$type": 293,
               "_elements": {
-                "$type": 517,
+                "$type": 518,
                 "_receiver": {
-                  "$type": 516,
+                  "$type": 517,
                   "_attributes": [],
                   "_override": false,
                   "_readonly": false,
@@ -133678,9 +133678,9 @@
             "_parameters": {
               "$type": 293,
               "_elements": {
-                "$type": 517,
+                "$type": 518,
                 "_receiver": {
-                  "$type": 516,
+                  "$type": 517,
                   "_attributes": [],
                   "_override": false,
                   "_readonly": false,
@@ -133731,9 +133731,9 @@
           "_parameters": {
             "$type": 293,
             "_elements": {
-              "$type": 517,
+              "$type": 518,
               "_receiver": {
-                "$type": 516,
+                "$type": 517,
                 "_attributes": [],
                 "_override": false,
                 "_readonly": false,
@@ -133762,9 +133762,9 @@
           "_parameters": {
             "$type": 293,
             "_elements": {
-              "$type": 517,
+              "$type": 518,
               "_receiver": {
-                "$type": 516,
+                "$type": 517,
                 "_attributes": [],
                 "_override": false,
                 "_readonly": false,
@@ -133807,9 +133807,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -133906,9 +133906,9 @@
       "_parameters": {
         "$type": 293,
         "_elements": {
-          "$type": 517,
+          "$type": 518,
           "_receiver": {
-            "$type": 516,
+            "$type": 517,
             "_attributes": [],
             "_override": false,
             "_readonly": false,
@@ -134397,7 +134397,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": false
@@ -134446,7 +134446,7 @@
                   "$_layout": {
                     "trailing": false
                   },
-                  "$type": 501,
+                  "$type": 502,
                   "_delimiter": 0,
                   "_item": [
                     {
@@ -136711,7 +136711,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": false
@@ -136764,7 +136764,7 @@
     "expectedOutput": "{\n  constructor: Function\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": false
@@ -136907,7 +136907,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 501,
+              "$type": 502,
               "_delimiter": 0,
               "_item": [
                 {
@@ -136959,7 +136959,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -137001,7 +137001,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -137040,7 +137040,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -137225,7 +137225,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "slots": [
@@ -137310,7 +137310,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "slots": [
@@ -137386,7 +137386,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -137407,7 +137407,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -137428,7 +137428,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -137449,7 +137449,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -138075,7 +138075,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "slots": [
@@ -138178,7 +138178,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "slots": [
@@ -138264,7 +138264,7 @@
     "expectedOutput": "{\n  a: string\n  in_x: number\n  in1: number\n  instanceof_x: number\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "slots": [
@@ -138360,7 +138360,7 @@
     "expectedOutput": "{\n  a: string\n  in: number\n  instanceof: number\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "slots": [
@@ -139130,7 +139130,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -139151,7 +139151,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -139172,7 +139172,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -139193,7 +139193,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -139293,7 +139293,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -139314,7 +139314,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -139335,7 +139335,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -139356,7 +139356,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -139447,7 +139447,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -139486,7 +139486,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -139525,7 +139525,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -139564,7 +139564,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -139643,7 +139643,7 @@
     "expectedOutput": "a = 1",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -139678,7 +139678,7 @@
     "expectedOutput": "in_x = 2",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -139713,7 +139713,7 @@
     "expectedOutput": "b: number",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -139748,7 +139748,7 @@
     "expectedOutput": "in = 3",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -143035,7 +143035,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 509,
+          "$type": 510,
           "_attributes": [],
           "_declaration": {
             "$type": 254,
@@ -143056,7 +143056,7 @@
           }
         },
         {
-          "$type": 503,
+          "$type": 504,
           "_export_clause": {
             "$type": 198,
             "_export_specifiers": {
@@ -143081,7 +143081,7 @@
           "_type_only": false
         },
         {
-          "$type": 507,
+          "$type": 508,
           "_attributes": [],
           "_terminator": 48,
           "_value": {
@@ -143170,7 +143170,7 @@
                 "$_layout": {
                   "trailing": false
                 },
-                "$type": 501,
+                "$type": 502,
                 "_delimiter": 0,
                 "_item": [
                   {
@@ -143288,7 +143288,7 @@
     "expectedOutput": "export function f() {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 510,
       "_attributes": [],
       "_declaration": {
         "$type": 254,
@@ -143494,7 +143494,7 @@
     "expectedOutput": "export { a };",
     "grammar": "typescript",
     "input": {
-      "$type": 503,
+      "$type": 504,
       "_export_clause": {
         "$type": 198,
         "_export_specifiers": {
@@ -143636,7 +143636,7 @@
     "expectedOutput": "export default 1;",
     "grammar": "typescript",
     "input": {
-      "$type": 507,
+      "$type": 508,
       "_attributes": [],
       "_terminator": 48,
       "_value": {
@@ -143797,7 +143797,7 @@
             "$_layout": {
               "trailing": false
             },
-            "$type": 501,
+            "$type": 502,
             "_delimiter": 0,
             "_item": [
               {
@@ -143900,7 +143900,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -144173,7 +144173,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -144223,7 +144223,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -146400,7 +146400,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 503,
+          "$type": 504,
           "_export_clause": {
             "$type": 198
           },
@@ -146408,7 +146408,7 @@
           "_type_only": false
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398
           },
@@ -146425,7 +146425,7 @@
           "_type_only": false
         },
         {
-          "$type": 506,
+          "$type": 507,
           "_source": {
             "$type": 438,
             "_elements": [
@@ -146439,7 +146439,7 @@
           "_type_only": false
         },
         {
-          "$type": 505,
+          "$type": 506,
           "_names": {
             "$type": 197,
             "_module_export_name": {
@@ -146460,7 +146460,7 @@
           "_type_only": false
         },
         {
-          "$type": 503,
+          "$type": 504,
           "_export_clause": {
             "$type": 198,
             "_export_specifiers": {
@@ -146485,7 +146485,7 @@
           "_type_only": false
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_export_clause": {
             "$type": 398,
             "_specifiers": {
@@ -146539,7 +146539,7 @@
     "expectedOutput": "export {};",
     "grammar": "typescript",
     "input": {
-      "$type": 503,
+      "$type": 504,
       "_export_clause": {
         "$type": 198
       },
@@ -146565,7 +146565,7 @@
     "expectedOutput": "export { a };",
     "grammar": "typescript",
     "input": {
-      "$type": 503,
+      "$type": 504,
       "_export_clause": {
         "$type": 198,
         "_export_specifiers": {
@@ -146667,7 +146667,7 @@
     "expectedOutput": "export {} from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398
       },
@@ -146702,7 +146702,7 @@
     "expectedOutput": "export { a } from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_export_clause": {
         "$type": 398,
         "_specifiers": {
@@ -146921,7 +146921,7 @@
     "expectedOutput": "export * from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 506,
+      "$type": 507,
       "_source": {
         "$type": 438,
         "_elements": [
@@ -146953,7 +146953,7 @@
     "expectedOutput": "export * as ns from \"m\";",
     "grammar": "typescript",
     "input": {
-      "$type": 505,
+      "$type": 506,
       "_names": {
         "$type": 197,
         "_module_export_name": {
@@ -147152,7 +147152,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -147173,7 +147173,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -147195,7 +147195,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -147217,7 +147217,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -147238,7 +147238,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 499,
+                  "$type": 500,
                   "_abstract": false,
                   "_attributes": [],
                   "_name": {
@@ -147257,7 +147257,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 500,
+                  "$type": 501,
                   "_attributes": [],
                   "_name": {
                     "$type": 116,
@@ -147472,7 +147472,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -147493,7 +147493,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -147515,7 +147515,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -147537,7 +147537,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -147558,7 +147558,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 499,
+              "$type": 500,
               "_abstract": false,
               "_attributes": [],
               "_name": {
@@ -147577,7 +147577,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 500,
+              "$type": 501,
               "_attributes": [],
               "_name": {
                 "$type": 116,
@@ -147787,7 +147787,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -147808,7 +147808,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -147830,7 +147830,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -147852,7 +147852,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -147873,7 +147873,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 499,
+            "$type": 500,
             "_abstract": false,
             "_attributes": [],
             "_name": {
@@ -147892,7 +147892,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 500,
+            "$type": 501,
             "_attributes": [],
             "_name": {
               "$type": 116,
@@ -148093,7 +148093,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -148132,7 +148132,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -148172,7 +148172,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -148212,7 +148212,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -148251,7 +148251,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 499,
+        "$type": 500,
         "_abstract": false,
         "_attributes": [],
         "_name": {
@@ -148288,7 +148288,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 500,
+        "$type": 501,
         "_attributes": [],
         "_name": {
           "$type": 116,
@@ -148405,7 +148405,7 @@
     "expectedOutput": "#a = 1",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -148440,7 +148440,7 @@
     "expectedOutput": "#b?: number",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -148476,7 +148476,7 @@
     "expectedOutput": "#c!: number",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -148512,7 +148512,7 @@
     "expectedOutput": "static #d = 1",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -148921,7 +148921,7 @@
     "expectedOutput": "accessor #e = 1",
     "grammar": "typescript",
     "input": {
-      "$type": 499,
+      "$type": 500,
       "_abstract": false,
       "_attributes": [],
       "_name": {
@@ -148954,7 +148954,7 @@
     "expectedOutput": "accessor #f!: number",
     "grammar": "typescript",
     "input": {
-      "$type": 500,
+      "$type": 501,
       "_attributes": [],
       "_name": {
         "$type": 116,
@@ -149732,7 +149732,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 499,
+                  "$type": 500,
                   "_abstract": true,
                   "_attributes": [],
                   "_name": {
@@ -149751,7 +149751,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 499,
+                  "$type": 500,
                   "_abstract": true,
                   "_accessibility_modifier": 53,
                   "_attributes": [],
@@ -149771,7 +149771,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 499,
+                  "$type": 500,
                   "_abstract": true,
                   "_accessibility_modifier": 54,
                   "_attributes": [],
@@ -149791,7 +149791,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 499,
+                  "$type": 500,
                   "_abstract": true,
                   "_accessibility_modifier": 52,
                   "_attributes": [],
@@ -149844,7 +149844,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 499,
+              "$type": 500,
               "_abstract": true,
               "_attributes": [],
               "_name": {
@@ -149863,7 +149863,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 499,
+              "$type": 500,
               "_abstract": true,
               "_accessibility_modifier": 53,
               "_attributes": [],
@@ -149883,7 +149883,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 499,
+              "$type": 500,
               "_abstract": true,
               "_accessibility_modifier": 54,
               "_attributes": [],
@@ -149903,7 +149903,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 499,
+              "$type": 500,
               "_abstract": true,
               "_accessibility_modifier": 52,
               "_attributes": [],
@@ -149951,7 +149951,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 499,
+            "$type": 500,
             "_abstract": true,
             "_attributes": [],
             "_name": {
@@ -149970,7 +149970,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 499,
+            "$type": 500,
             "_abstract": true,
             "_accessibility_modifier": 53,
             "_attributes": [],
@@ -149990,7 +149990,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 499,
+            "$type": 500,
             "_abstract": true,
             "_accessibility_modifier": 54,
             "_attributes": [],
@@ -150010,7 +150010,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 499,
+            "$type": 500,
             "_abstract": true,
             "_accessibility_modifier": 52,
             "_attributes": [],
@@ -150050,7 +150050,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 499,
+        "$type": 500,
         "_abstract": true,
         "_attributes": [],
         "_name": {
@@ -150087,7 +150087,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 499,
+        "$type": 500,
         "_abstract": true,
         "_accessibility_modifier": 53,
         "_attributes": [],
@@ -150125,7 +150125,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 499,
+        "$type": 500,
         "_abstract": true,
         "_accessibility_modifier": 54,
         "_attributes": [],
@@ -150163,7 +150163,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 499,
+        "$type": 500,
         "_abstract": true,
         "_accessibility_modifier": 52,
         "_attributes": [],
@@ -150199,7 +150199,7 @@
     "expectedOutput": "abstract accessor a: number",
     "grammar": "typescript",
     "input": {
-      "$type": 499,
+      "$type": 500,
       "_abstract": true,
       "_attributes": [],
       "_name": {
@@ -150232,7 +150232,7 @@
     "expectedOutput": "private abstract accessor b: number",
     "grammar": "typescript",
     "input": {
-      "$type": 499,
+      "$type": 500,
       "_abstract": true,
       "_accessibility_modifier": 53,
       "_attributes": [],
@@ -150266,7 +150266,7 @@
     "expectedOutput": "protected abstract accessor c: number",
     "grammar": "typescript",
     "input": {
-      "$type": 499,
+      "$type": 500,
       "_abstract": true,
       "_accessibility_modifier": 54,
       "_attributes": [],
@@ -150300,7 +150300,7 @@
     "expectedOutput": "public abstract accessor d: number",
     "grammar": "typescript",
     "input": {
-      "$type": 499,
+      "$type": 500,
       "_abstract": true,
       "_accessibility_modifier": 52,
       "_attributes": [],
@@ -150441,7 +150441,7 @@
                   "$_layout": {
                     "trailing": false
                   },
-                  "$type": 501,
+                  "$type": 502,
                   "_delimiter": 0,
                   "_item": [
                     {
@@ -150522,7 +150522,7 @@
                   "$_layout": {
                     "trailing": false
                   },
-                  "$type": 502,
+                  "$type": 503,
                   "_delimiter": 0,
                   "_item": [
                     {
@@ -150570,7 +150570,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -150711,7 +150711,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 495,
+                  "$type": 496,
                   "_generator": false,
                   "_name": {
                     "$type": 301,
@@ -150742,7 +150742,7 @@
         {
           "$type": 321,
           "_body": {
-            "$type": 551,
+            "$type": 552,
             "_members": {
               "$_layout": {
                 "trailing": true
@@ -150845,7 +150845,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 501,
+              "$type": 502,
               "_delimiter": 0,
               "_item": [
                 {
@@ -150944,7 +150944,7 @@
               "$_layout": {
                 "trailing": false
               },
-              "$type": 502,
+              "$type": 503,
               "_delimiter": 0,
               "_item": [
                 {
@@ -151006,7 +151006,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 501,
+          "$type": 502,
           "_delimiter": 0,
           "_item": [
             {
@@ -151098,7 +151098,7 @@
           "$_layout": {
             "trailing": false
           },
-          "$type": 502,
+          "$type": 503,
           "_delimiter": 0,
           "_item": [
             {
@@ -151150,7 +151150,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 501,
+        "$type": 502,
         "_delimiter": 0,
         "_item": [
           {
@@ -151237,7 +151237,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 501,
+      "$type": 502,
       "_delimiter": 0,
       "_item": [
         {
@@ -151801,7 +151801,7 @@
         "$_layout": {
           "trailing": false
         },
-        "$type": 502,
+        "$type": 503,
         "_delimiter": 0,
         "_item": [
           {
@@ -151846,7 +151846,7 @@
       "$_layout": {
         "trailing": false
       },
-      "$type": 502,
+      "$type": 503,
       "_delimiter": 0,
       "_item": [
         {
@@ -151980,7 +151980,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -152129,7 +152129,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -152272,7 +152272,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 495,
+            "$type": 496,
             "_generator": false,
             "_name": {
               "$type": 301,
@@ -152316,7 +152316,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -152358,7 +152358,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 495,
+        "$type": 496,
         "_generator": false,
         "_name": {
           "$type": 301,
@@ -152398,7 +152398,7 @@
     "expectedOutput": "[k] = 1",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -152962,7 +152962,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 495,
+              "$type": 496,
               "_generator": false,
               "_name": {
                 "$type": 301,
@@ -153009,7 +153009,7 @@
     "expectedOutput": "abstract [m](): void",
     "grammar": "typescript",
     "input": {
-      "$type": 495,
+      "$type": 496,
       "_generator": false,
       "_name": {
         "$type": 301,
@@ -153118,7 +153118,7 @@
     "input": {
       "$type": 321,
       "_body": {
-        "$type": 551,
+        "$type": 552,
         "_members": {
           "$_layout": {
             "trailing": true
@@ -153205,7 +153205,7 @@
     "expectedOutput": "{\n  [Symbol.iterator](): T;\n  [k]: number;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 551,
+      "$type": 552,
       "_members": {
         "$_layout": {
           "trailing": true
@@ -155960,7 +155960,7 @@
               {
                 "$type": 430,
                 "_member": {
-                  "$type": 498,
+                  "$type": 499,
                   "_abstract": false,
                   "_ambient": false,
                   "_attributes": [],
@@ -158434,7 +158434,7 @@
           {
             "$type": 430,
             "_member": {
-              "$type": 498,
+              "$type": 499,
               "_abstract": false,
               "_ambient": false,
               "_attributes": [],
@@ -158567,7 +158567,7 @@
         {
           "$type": 430,
           "_member": {
-            "$type": 498,
+            "$type": 499,
             "_abstract": false,
             "_ambient": false,
             "_attributes": [],
@@ -158691,7 +158691,7 @@
     "input": {
       "$type": 430,
       "_member": {
-        "$type": 498,
+        "$type": 499,
         "_abstract": false,
         "_ambient": false,
         "_attributes": [],
@@ -158811,7 +158811,7 @@
     "expectedOutput": "p = <T extends U = V>(x: T): T => x",
     "grammar": "typescript",
     "input": {
-      "$type": 498,
+      "$type": 499,
       "_abstract": false,
       "_ambient": false,
       "_attributes": [],
@@ -158959,7 +158959,7 @@
       "$type": 195,
       "_statements": [
         {
-          "$type": 506,
+          "$type": 507,
           "_attributes": {
             "$type": 209,
             "_elements": {
@@ -159002,7 +159002,7 @@
           "_type_only": false
         },
         {
-          "$type": 505,
+          "$type": 506,
           "_attributes": {
             "$type": 209,
             "_elements": {
@@ -159052,7 +159052,7 @@
           "_type_only": false
         },
         {
-          "$type": 504,
+          "$type": 505,
           "_attributes": {
             "$type": 209,
             "_elements": {
@@ -159136,7 +159136,7 @@
     "expectedOutput": "export * from \"./a.json\" with { type: \"json\" };",
     "grammar": "typescript",
     "input": {
-      "$type": 506,
+      "$type": 507,
       "_attributes": {
         "$type": 209,
         "_elements": {
@@ -159731,7 +159731,7 @@
     "expectedOutput": "export * as b from \"./b.json\" with { type: \"json\" };",
     "grammar": "typescript",
     "input": {
-      "$type": 505,
+      "$type": 506,
       "_attributes": {
         "$type": 209,
         "_elements": {
@@ -159824,7 +159824,7 @@
     "expectedOutput": "export { default as c } from \"./c.json\" with { type: \"json\" };",
     "grammar": "typescript",
     "input": {
-      "$type": 504,
+      "$type": 505,
       "_attributes": {
         "$type": 209,
         "_elements": {

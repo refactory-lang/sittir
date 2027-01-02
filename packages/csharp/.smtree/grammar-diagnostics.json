@@ -19,6 +19,43 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "conflict between _array_base_type, object_creation_expression on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_array_base_type",
+          "object_creation_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_array_base_type"
+        ],
+        [
+          "object_creation_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'new'",
+          "_name"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "_array_base_type",
+          "object_creation_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "conflict between _class_identifier, modifiers on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -250,6 +287,43 @@
         "interpretations": [
           "_parenthesized_pattern_with_designation",
           "parenthesized_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _pointer_base_type, object_creation_expression on '*' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_pointer_base_type",
+          "object_creation_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_pointer_base_type"
+        ],
+        [
+          "object_creation_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'new'",
+          "_name"
+        ],
+        "lookahead": "'*'",
+        "interpretations": [
+          "_pointer_base_type",
+          "object_creation_expression"
         ]
       }
     }
@@ -1601,6 +1675,43 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "conflict between nullable_type, array_creation_expression on '?' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "nullable_type",
+          "array_creation_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "nullable_type"
+        ],
+        [
+          "array_creation_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'new'",
+          "array_type"
+        ],
+        "lookahead": "'?'",
+        "interpretations": [
+          "nullable_type",
+          "array_creation_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "conflict between object_creation_expression, array_creation_expression, implicit_object_creation_expression, modifiers on '(' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -1634,6 +1745,14 @@
         ],
         "lookahead": "'('",
         "interpretations": [
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
@@ -1681,6 +1800,14 @@
         ],
         "lookahead": "'alias'",
         "interpretations": [
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
@@ -2392,6 +2519,7 @@
       "conflict": {
         "symbolSequence": [
           "'new'",
+          "'ref'",
           "_name"
         ],
         "lookahead": "'['",
@@ -2467,6 +2595,7 @@
       "conflict": {
         "symbolSequence": [
           "'new'",
+          "'ref'",
           "_name"
         ],
         "lookahead": "'*'",
@@ -2520,85 +2649,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between type, array_creation_expression on '[' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "type",
-          "array_creation_expression"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "type"
-        ],
-        [
-          "array_creation_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'new'",
-          "array_type"
-        ],
-        "lookahead": "'['",
-        "interpretations": [
-          "type",
-          "array_creation_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between type, nullable_type, array_creation_expression on '?' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "type",
-          "nullable_type",
-          "array_creation_expression"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "type"
-        ],
-        [
-          "nullable_type"
-        ],
-        [
-          "array_creation_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'new'",
-          "array_type"
-        ],
-        "lookahead": "'?'",
-        "interpretations": [
-          "type",
-          "nullable_type",
-          "array_creation_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
     "message": "conflict between type, nullable_type on '?' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -2621,6 +2671,7 @@
       "conflict": {
         "symbolSequence": [
           "'new'",
+          "'ref'",
           "_name"
         ],
         "lookahead": "'?'",
@@ -2859,12 +2910,41 @@
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "upstream declares the conflict type, nullable_type, array_creation_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "type",
+        "nullable_type",
+        "array_creation_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "upstream declares the conflict type, _array_base_type, array_creation_expression, which the reshaped grammar never reports",
     "canProceed": true,
     "details": {
       "symbols": [
         "type",
         "_array_base_type",
+        "array_creation_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict type, array_creation_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "type",
         "array_creation_expression"
       ]
     }

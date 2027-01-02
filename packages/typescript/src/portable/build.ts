@@ -4428,309 +4428,6 @@ type _I27 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
-			expression_assignment_compound_add$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
-			expression_assignment_compound_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
-			expression_assignment_compound_bitwise_and$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
-			expression_assignment_compound_bitwise_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
-			expression_assignment_compound_bitwise_or$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
-			expression_assignment_compound_bitwise_or$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
-			expression_assignment_compound_bitwise_xor$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
-			expression_assignment_compound_bitwise_xor$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
-			expression_assignment_compound_coalesce$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
-			expression_assignment_compound_coalesce$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
-			expression_assignment_compound_divide$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
-			expression_assignment_compound_divide$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
-			expression_assignment_compound_exponent$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
-			expression_assignment_compound_exponent$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
-			expression_assignment_compound_modulo$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
-			expression_assignment_compound_modulo$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
-			expression_assignment_compound_multiply$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
-			expression_assignment_compound_multiply$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
-			expression_assignment_compound_or$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
-			expression_assignment_compound_shift_left$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
-			expression_assignment_compound_shift_left$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
-			expression_assignment_compound_shift_right$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
-			expression_assignment_compound_shift_right$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
-			expression_assignment_compound_shift_right_unsigned$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
-			expression_assignment_compound_shift_right_unsigned$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
-			expression_assignment_compound_subtract$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
-			expression_assignment_compound_subtract$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
-			expression_binary_arithmetic_add$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
-			expression_binary_arithmetic_divide$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
-			expression_binary_arithmetic_divide$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
-			expression_binary_arithmetic_exponent$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
-			expression_binary_arithmetic_exponent$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
-			expression_binary_arithmetic_modulo$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
-			expression_binary_arithmetic_modulo$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
-			expression_binary_arithmetic_multiply$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
-			expression_binary_arithmetic_multiply$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
-			expression_binary_arithmetic_subtract$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
-			expression_binary_arithmetic_subtract$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
-			expression_binary_bitwise_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
-			expression_binary_coalesce$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
-			expression_binary_comparison_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
-			expression_binary_comparison_greater$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
-			expression_binary_comparison_greater$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
-			expression_binary_comparison_greater_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
-			expression_binary_comparison_greater_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
-			expression_binary_comparison_less$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
-			expression_binary_comparison_less_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
-			expression_binary_comparison_less_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
-			expression_binary_comparison_loose_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
-			expression_binary_comparison_loose_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
-			expression_binary_comparison_loose_not_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
-			expression_binary_comparison_loose_not_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
-			expression_binary_comparison_not_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
-			expression_binary_comparison_not_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
-			expression_binary_logical_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
-			expression_binary_membership_instanceof$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
-			expression_binary_membership_instanceof$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
-			expression_binary_shift_right_unsigned$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
-			expression_binary_shift_right_unsigned$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 	| TypeScriptMap['nodes']['expression.call']
@@ -4749,24 +4446,9 @@ type _I27 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
 	| TypeScriptMap['nodes']['expression.call.template']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
-			expression_cast_assertion_angle_bracket$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
-			expression_cast_assertion_angle_bracket$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
 	| TypeScriptMap['nodes']['expression.class']
@@ -4776,9 +4458,6 @@ type _I27 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
 	| TypeScriptMap['nodes']['expression.collection.object']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 	| TypeScriptMap['nodes']['expression.function']
@@ -4787,9 +4466,6 @@ type _I27 =
 			expression_instantiation$Slots
 	  >
 	| TypeScriptMap['nodes']['expression.instantiation']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
@@ -4798,42 +4474,6 @@ type _I27 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 	| TypeScriptMap['nodes']['expression.subscript']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
-			expression_unary_bitwise_not$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| TypeScriptMap['nodes']['identifier.simple']
@@ -11844,20 +11484,20 @@ type declaration_member_accessor_getter_signature$Slots = {
 	readonly type: declaration_member_accessor_getter_signature$490_type$Item;
 };
 type declaration_member_accessor_getter_signature_abstract$Slots = {
-	readonly name: declaration_member_accessor_getter_signature_abstract$496_name$Item;
-	readonly type: declaration_member_accessor_getter_signature_abstract$496_type$Item;
+	readonly name: declaration_member_accessor_getter_signature_abstract$497_name$Item;
+	readonly type: declaration_member_accessor_getter_signature_abstract$497_type$Item;
 };
 type declaration_member_accessor_getter_signature_abstract_private$Slots = {
-	readonly name: declaration_member_accessor_getter_signature_abstract_private$496_name$Item;
-	readonly type: declaration_member_accessor_getter_signature_abstract_private$496_type$Item;
+	readonly name: declaration_member_accessor_getter_signature_abstract_private$497_name$Item;
+	readonly type: declaration_member_accessor_getter_signature_abstract_private$497_type$Item;
 };
 type declaration_member_accessor_getter_signature_abstract_protected$Slots = {
-	readonly name: declaration_member_accessor_getter_signature_abstract_protected$496_name$Item;
-	readonly type: declaration_member_accessor_getter_signature_abstract_protected$496_type$Item;
+	readonly name: declaration_member_accessor_getter_signature_abstract_protected$497_name$Item;
+	readonly type: declaration_member_accessor_getter_signature_abstract_protected$497_type$Item;
 };
 type declaration_member_accessor_getter_signature_abstract_public$Slots = {
-	readonly name: declaration_member_accessor_getter_signature_abstract_public$496_name$Item;
-	readonly type: declaration_member_accessor_getter_signature_abstract_public$496_type$Item;
+	readonly name: declaration_member_accessor_getter_signature_abstract_public$497_name$Item;
+	readonly type: declaration_member_accessor_getter_signature_abstract_public$497_type$Item;
 };
 type declaration_member_accessor_getter_signature_private$Slots = {
 	readonly name: declaration_member_accessor_getter_signature_private$490_name$Item;
@@ -11908,20 +11548,20 @@ type declaration_member_accessor_setter_signature$Slots = {
 	readonly parameter: declaration_member_accessor_setter_signature$491_parameter$Item;
 };
 type declaration_member_accessor_setter_signature_abstract$Slots = {
-	readonly name: declaration_member_accessor_setter_signature_abstract$497_name$Item;
-	readonly parameter: declaration_member_accessor_setter_signature_abstract$497_parameter$Item;
+	readonly name: declaration_member_accessor_setter_signature_abstract$498_name$Item;
+	readonly parameter: declaration_member_accessor_setter_signature_abstract$498_parameter$Item;
 };
 type declaration_member_accessor_setter_signature_abstract_private$Slots = {
-	readonly name: declaration_member_accessor_setter_signature_abstract_private$497_name$Item;
-	readonly parameter: declaration_member_accessor_setter_signature_abstract_private$497_parameter$Item;
+	readonly name: declaration_member_accessor_setter_signature_abstract_private$498_name$Item;
+	readonly parameter: declaration_member_accessor_setter_signature_abstract_private$498_parameter$Item;
 };
 type declaration_member_accessor_setter_signature_abstract_protected$Slots = {
-	readonly name: declaration_member_accessor_setter_signature_abstract_protected$497_name$Item;
-	readonly parameter: declaration_member_accessor_setter_signature_abstract_protected$497_parameter$Item;
+	readonly name: declaration_member_accessor_setter_signature_abstract_protected$498_name$Item;
+	readonly parameter: declaration_member_accessor_setter_signature_abstract_protected$498_parameter$Item;
 };
 type declaration_member_accessor_setter_signature_abstract_public$Slots = {
-	readonly name: declaration_member_accessor_setter_signature_abstract_public$497_name$Item;
-	readonly parameter: declaration_member_accessor_setter_signature_abstract_public$497_parameter$Item;
+	readonly name: declaration_member_accessor_setter_signature_abstract_public$498_name$Item;
+	readonly parameter: declaration_member_accessor_setter_signature_abstract_public$498_parameter$Item;
 };
 type declaration_member_accessor_setter_signature_private$Slots = {
 	readonly name: declaration_member_accessor_setter_signature_private$491_name$Item;
@@ -11979,91 +11619,91 @@ type declaration_member_enum_member$Slots = {
 	readonly value: declaration_member_enum_member$325_value$Item;
 };
 type declaration_member_field$Slots = {
-	readonly attributes: declaration_member_field$498_attributes$Item;
-	readonly name: declaration_member_field$498_name$Item;
-	readonly type: declaration_member_field$498_type$Item;
-	readonly value: declaration_member_field$498_value$Item;
+	readonly attributes: declaration_member_field$499_attributes$Item;
+	readonly name: declaration_member_field$499_name$Item;
+	readonly type: declaration_member_field$499_type$Item;
+	readonly value: declaration_member_field$499_value$Item;
 };
 type declaration_member_field_definite$Slots = {
-	readonly attributes: declaration_member_field_definite$498_attributes$Item;
-	readonly name: declaration_member_field_definite$498_name$Item;
-	readonly type: declaration_member_field_definite$498_type$Item;
-	readonly value: declaration_member_field_definite$498_value$Item;
+	readonly attributes: declaration_member_field_definite$499_attributes$Item;
+	readonly name: declaration_member_field_definite$499_name$Item;
+	readonly type: declaration_member_field_definite$499_type$Item;
+	readonly value: declaration_member_field_definite$499_value$Item;
 };
 type declaration_member_field_definite_private$Slots = {
-	readonly attributes: declaration_member_field_definite_private$498_attributes$Item;
-	readonly name: declaration_member_field_definite_private$498_name$Item;
-	readonly type: declaration_member_field_definite_private$498_type$Item;
-	readonly value: declaration_member_field_definite_private$498_value$Item;
+	readonly attributes: declaration_member_field_definite_private$499_attributes$Item;
+	readonly name: declaration_member_field_definite_private$499_name$Item;
+	readonly type: declaration_member_field_definite_private$499_type$Item;
+	readonly value: declaration_member_field_definite_private$499_value$Item;
 };
 type declaration_member_field_definite_private_name$Slots = {
-	readonly attributes: declaration_member_field_definite_private_name$498_attributes$Item;
-	readonly type: declaration_member_field_definite_private_name$498_type$Item;
-	readonly value: declaration_member_field_definite_private_name$498_value$Item;
+	readonly attributes: declaration_member_field_definite_private_name$499_attributes$Item;
+	readonly type: declaration_member_field_definite_private_name$499_type$Item;
+	readonly value: declaration_member_field_definite_private_name$499_value$Item;
 };
 type declaration_member_field_definite_protected$Slots = {
-	readonly attributes: declaration_member_field_definite_protected$498_attributes$Item;
-	readonly name: declaration_member_field_definite_protected$498_name$Item;
-	readonly type: declaration_member_field_definite_protected$498_type$Item;
-	readonly value: declaration_member_field_definite_protected$498_value$Item;
+	readonly attributes: declaration_member_field_definite_protected$499_attributes$Item;
+	readonly name: declaration_member_field_definite_protected$499_name$Item;
+	readonly type: declaration_member_field_definite_protected$499_type$Item;
+	readonly value: declaration_member_field_definite_protected$499_value$Item;
 };
 type declaration_member_field_definite_public$Slots = {
-	readonly attributes: declaration_member_field_definite_public$498_attributes$Item;
-	readonly name: declaration_member_field_definite_public$498_name$Item;
-	readonly type: declaration_member_field_definite_public$498_type$Item;
-	readonly value: declaration_member_field_definite_public$498_value$Item;
+	readonly attributes: declaration_member_field_definite_public$499_attributes$Item;
+	readonly name: declaration_member_field_definite_public$499_name$Item;
+	readonly type: declaration_member_field_definite_public$499_type$Item;
+	readonly value: declaration_member_field_definite_public$499_value$Item;
 };
 type declaration_member_field_optional$Slots = {
-	readonly attributes: declaration_member_field_optional$498_attributes$Item;
-	readonly name: declaration_member_field_optional$498_name$Item;
-	readonly type: declaration_member_field_optional$498_type$Item;
-	readonly value: declaration_member_field_optional$498_value$Item;
+	readonly attributes: declaration_member_field_optional$499_attributes$Item;
+	readonly name: declaration_member_field_optional$499_name$Item;
+	readonly type: declaration_member_field_optional$499_type$Item;
+	readonly value: declaration_member_field_optional$499_value$Item;
 };
 type declaration_member_field_optional_private$Slots = {
-	readonly attributes: declaration_member_field_optional_private$498_attributes$Item;
-	readonly name: declaration_member_field_optional_private$498_name$Item;
-	readonly type: declaration_member_field_optional_private$498_type$Item;
-	readonly value: declaration_member_field_optional_private$498_value$Item;
+	readonly attributes: declaration_member_field_optional_private$499_attributes$Item;
+	readonly name: declaration_member_field_optional_private$499_name$Item;
+	readonly type: declaration_member_field_optional_private$499_type$Item;
+	readonly value: declaration_member_field_optional_private$499_value$Item;
 };
 type declaration_member_field_optional_private_name$Slots = {
-	readonly attributes: declaration_member_field_optional_private_name$498_attributes$Item;
-	readonly type: declaration_member_field_optional_private_name$498_type$Item;
-	readonly value: declaration_member_field_optional_private_name$498_value$Item;
+	readonly attributes: declaration_member_field_optional_private_name$499_attributes$Item;
+	readonly type: declaration_member_field_optional_private_name$499_type$Item;
+	readonly value: declaration_member_field_optional_private_name$499_value$Item;
 };
 type declaration_member_field_optional_protected$Slots = {
-	readonly attributes: declaration_member_field_optional_protected$498_attributes$Item;
-	readonly name: declaration_member_field_optional_protected$498_name$Item;
-	readonly type: declaration_member_field_optional_protected$498_type$Item;
-	readonly value: declaration_member_field_optional_protected$498_value$Item;
+	readonly attributes: declaration_member_field_optional_protected$499_attributes$Item;
+	readonly name: declaration_member_field_optional_protected$499_name$Item;
+	readonly type: declaration_member_field_optional_protected$499_type$Item;
+	readonly value: declaration_member_field_optional_protected$499_value$Item;
 };
 type declaration_member_field_optional_public$Slots = {
-	readonly attributes: declaration_member_field_optional_public$498_attributes$Item;
-	readonly name: declaration_member_field_optional_public$498_name$Item;
-	readonly type: declaration_member_field_optional_public$498_type$Item;
-	readonly value: declaration_member_field_optional_public$498_value$Item;
+	readonly attributes: declaration_member_field_optional_public$499_attributes$Item;
+	readonly name: declaration_member_field_optional_public$499_name$Item;
+	readonly type: declaration_member_field_optional_public$499_type$Item;
+	readonly value: declaration_member_field_optional_public$499_value$Item;
 };
 type declaration_member_field_private$Slots = {
-	readonly attributes: declaration_member_field_private$498_attributes$Item;
-	readonly name: declaration_member_field_private$498_name$Item;
-	readonly type: declaration_member_field_private$498_type$Item;
-	readonly value: declaration_member_field_private$498_value$Item;
+	readonly attributes: declaration_member_field_private$499_attributes$Item;
+	readonly name: declaration_member_field_private$499_name$Item;
+	readonly type: declaration_member_field_private$499_type$Item;
+	readonly value: declaration_member_field_private$499_value$Item;
 };
 type declaration_member_field_private_name$Slots = {
-	readonly attributes: declaration_member_field_private_name$498_attributes$Item;
-	readonly type: declaration_member_field_private_name$498_type$Item;
-	readonly value: declaration_member_field_private_name$498_value$Item;
+	readonly attributes: declaration_member_field_private_name$499_attributes$Item;
+	readonly type: declaration_member_field_private_name$499_type$Item;
+	readonly value: declaration_member_field_private_name$499_value$Item;
 };
 type declaration_member_field_protected$Slots = {
-	readonly attributes: declaration_member_field_protected$498_attributes$Item;
-	readonly name: declaration_member_field_protected$498_name$Item;
-	readonly type: declaration_member_field_protected$498_type$Item;
-	readonly value: declaration_member_field_protected$498_value$Item;
+	readonly attributes: declaration_member_field_protected$499_attributes$Item;
+	readonly name: declaration_member_field_protected$499_name$Item;
+	readonly type: declaration_member_field_protected$499_type$Item;
+	readonly value: declaration_member_field_protected$499_value$Item;
 };
 type declaration_member_field_public$Slots = {
-	readonly attributes: declaration_member_field_public$498_attributes$Item;
-	readonly name: declaration_member_field_public$498_name$Item;
-	readonly type: declaration_member_field_public$498_type$Item;
-	readonly value: declaration_member_field_public$498_value$Item;
+	readonly attributes: declaration_member_field_public$499_attributes$Item;
+	readonly name: declaration_member_field_public$499_name$Item;
+	readonly type: declaration_member_field_public$499_type$Item;
+	readonly value: declaration_member_field_public$499_value$Item;
 };
 type declaration_member_field_signature$Slots = {
 	readonly name: declaration_member_field_signature$363_name$Item;
@@ -12146,40 +11786,40 @@ type declaration_member_method_signature$Slots = {
 	readonly typeParameters: declaration_member_method_signature$489_typeParameters$item$Item;
 };
 type declaration_member_method_signature_abstract$Slots = {
-	readonly name: declaration_member_method_signature_abstract$495_name$Item;
+	readonly name: declaration_member_method_signature_abstract$496_name$Item;
 	readonly parameters:
-		| declaration_member_method_signature_abstract$495_parameters$Item
-		| declaration_member_method_signature_abstract$495_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_abstract$495_receiver$Item;
-	readonly returnType: declaration_member_method_signature_abstract$495_returnType$Item;
-	readonly typeParameters: declaration_member_method_signature_abstract$495_typeParameters$item$Item;
+		| declaration_member_method_signature_abstract$496_parameters$Item
+		| declaration_member_method_signature_abstract$496_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_abstract$496_receiver$Item;
+	readonly returnType: declaration_member_method_signature_abstract$496_returnType$Item;
+	readonly typeParameters: declaration_member_method_signature_abstract$496_typeParameters$item$Item;
 };
 type declaration_member_method_signature_abstract_private$Slots = {
-	readonly name: declaration_member_method_signature_abstract_private$495_name$Item;
+	readonly name: declaration_member_method_signature_abstract_private$496_name$Item;
 	readonly parameters:
-		| declaration_member_method_signature_abstract_private$495_parameters$Item
-		| declaration_member_method_signature_abstract_private$495_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_abstract_private$495_receiver$Item;
-	readonly returnType: declaration_member_method_signature_abstract_private$495_returnType$Item;
-	readonly typeParameters: declaration_member_method_signature_abstract_private$495_typeParameters$item$Item;
+		| declaration_member_method_signature_abstract_private$496_parameters$Item
+		| declaration_member_method_signature_abstract_private$496_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_abstract_private$496_receiver$Item;
+	readonly returnType: declaration_member_method_signature_abstract_private$496_returnType$Item;
+	readonly typeParameters: declaration_member_method_signature_abstract_private$496_typeParameters$item$Item;
 };
 type declaration_member_method_signature_abstract_protected$Slots = {
-	readonly name: declaration_member_method_signature_abstract_protected$495_name$Item;
+	readonly name: declaration_member_method_signature_abstract_protected$496_name$Item;
 	readonly parameters:
-		| declaration_member_method_signature_abstract_protected$495_parameters$Item
-		| declaration_member_method_signature_abstract_protected$495_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_abstract_protected$495_receiver$Item;
-	readonly returnType: declaration_member_method_signature_abstract_protected$495_returnType$Item;
-	readonly typeParameters: declaration_member_method_signature_abstract_protected$495_typeParameters$item$Item;
+		| declaration_member_method_signature_abstract_protected$496_parameters$Item
+		| declaration_member_method_signature_abstract_protected$496_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_abstract_protected$496_receiver$Item;
+	readonly returnType: declaration_member_method_signature_abstract_protected$496_returnType$Item;
+	readonly typeParameters: declaration_member_method_signature_abstract_protected$496_typeParameters$item$Item;
 };
 type declaration_member_method_signature_abstract_public$Slots = {
-	readonly name: declaration_member_method_signature_abstract_public$495_name$Item;
+	readonly name: declaration_member_method_signature_abstract_public$496_name$Item;
 	readonly parameters:
-		| declaration_member_method_signature_abstract_public$495_parameters$Item
-		| declaration_member_method_signature_abstract_public$495_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_abstract_public$495_receiver$Item;
-	readonly returnType: declaration_member_method_signature_abstract_public$495_returnType$Item;
-	readonly typeParameters: declaration_member_method_signature_abstract_public$495_typeParameters$item$Item;
+		| declaration_member_method_signature_abstract_public$496_parameters$Item
+		| declaration_member_method_signature_abstract_public$496_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_abstract_public$496_receiver$Item;
+	readonly returnType: declaration_member_method_signature_abstract_public$496_returnType$Item;
+	readonly typeParameters: declaration_member_method_signature_abstract_public$496_typeParameters$item$Item;
 };
 type declaration_member_method_signature_private$Slots = {
 	readonly name: declaration_member_method_signature_private$489_name$Item;
@@ -12315,81 +11955,81 @@ type declaration_member_method_static_public$Slots = {
 	readonly typeParameters: declaration_member_method_static_public$486_typeParameters$item$Item;
 };
 type declaration_member_property$Slots = {
-	readonly attributes: declaration_member_property$499_attributes$Item;
-	readonly name: declaration_member_property$499_name$Item;
-	readonly type: declaration_member_property$499_type$Item;
-	readonly value: declaration_member_property$499_value$Item;
+	readonly attributes: declaration_member_property$500_attributes$Item;
+	readonly name: declaration_member_property$500_name$Item;
+	readonly type: declaration_member_property$500_type$Item;
+	readonly value: declaration_member_property$500_value$Item;
 };
 type declaration_member_property_definite$Slots = {
-	readonly attributes: declaration_member_property_definite$500_attributes$Item;
-	readonly name: declaration_member_property_definite$500_name$Item;
-	readonly type: declaration_member_property_definite$500_type$Item;
+	readonly attributes: declaration_member_property_definite$501_attributes$Item;
+	readonly name: declaration_member_property_definite$501_name$Item;
+	readonly type: declaration_member_property_definite$501_type$Item;
 };
 type declaration_member_property_definite_private$Slots = {
-	readonly attributes: declaration_member_property_definite_private$500_attributes$Item;
-	readonly name: declaration_member_property_definite_private$500_name$Item;
-	readonly type: declaration_member_property_definite_private$500_type$Item;
+	readonly attributes: declaration_member_property_definite_private$501_attributes$Item;
+	readonly name: declaration_member_property_definite_private$501_name$Item;
+	readonly type: declaration_member_property_definite_private$501_type$Item;
 };
 type declaration_member_property_definite_private_name$Slots = {
-	readonly attributes: declaration_member_property_definite_private_name$500_attributes$Item;
-	readonly type: declaration_member_property_definite_private_name$500_type$Item;
+	readonly attributes: declaration_member_property_definite_private_name$501_attributes$Item;
+	readonly type: declaration_member_property_definite_private_name$501_type$Item;
 };
 type declaration_member_property_definite_protected$Slots = {
-	readonly attributes: declaration_member_property_definite_protected$500_attributes$Item;
-	readonly name: declaration_member_property_definite_protected$500_name$Item;
-	readonly type: declaration_member_property_definite_protected$500_type$Item;
+	readonly attributes: declaration_member_property_definite_protected$501_attributes$Item;
+	readonly name: declaration_member_property_definite_protected$501_name$Item;
+	readonly type: declaration_member_property_definite_protected$501_type$Item;
 };
 type declaration_member_property_definite_public$Slots = {
-	readonly attributes: declaration_member_property_definite_public$500_attributes$Item;
-	readonly name: declaration_member_property_definite_public$500_name$Item;
-	readonly type: declaration_member_property_definite_public$500_type$Item;
+	readonly attributes: declaration_member_property_definite_public$501_attributes$Item;
+	readonly name: declaration_member_property_definite_public$501_name$Item;
+	readonly type: declaration_member_property_definite_public$501_type$Item;
 };
 type declaration_member_property_private$Slots = {
-	readonly attributes: declaration_member_property_private$499_attributes$Item;
-	readonly name: declaration_member_property_private$499_name$Item;
-	readonly type: declaration_member_property_private$499_type$Item;
-	readonly value: declaration_member_property_private$499_value$Item;
+	readonly attributes: declaration_member_property_private$500_attributes$Item;
+	readonly name: declaration_member_property_private$500_name$Item;
+	readonly type: declaration_member_property_private$500_type$Item;
+	readonly value: declaration_member_property_private$500_value$Item;
 };
 type declaration_member_property_private_name$Slots = {
-	readonly attributes: declaration_member_property_private_name$499_attributes$Item;
-	readonly type: declaration_member_property_private_name$499_type$Item;
-	readonly value: declaration_member_property_private_name$499_value$Item;
+	readonly attributes: declaration_member_property_private_name$500_attributes$Item;
+	readonly type: declaration_member_property_private_name$500_type$Item;
+	readonly value: declaration_member_property_private_name$500_value$Item;
 };
 type declaration_member_property_protected$Slots = {
-	readonly attributes: declaration_member_property_protected$499_attributes$Item;
-	readonly name: declaration_member_property_protected$499_name$Item;
-	readonly type: declaration_member_property_protected$499_type$Item;
-	readonly value: declaration_member_property_protected$499_value$Item;
+	readonly attributes: declaration_member_property_protected$500_attributes$Item;
+	readonly name: declaration_member_property_protected$500_name$Item;
+	readonly type: declaration_member_property_protected$500_type$Item;
+	readonly value: declaration_member_property_protected$500_value$Item;
 };
 type declaration_member_property_public$Slots = {
-	readonly attributes: declaration_member_property_public$499_attributes$Item;
-	readonly name: declaration_member_property_public$499_name$Item;
-	readonly type: declaration_member_property_public$499_type$Item;
-	readonly value: declaration_member_property_public$499_value$Item;
+	readonly attributes: declaration_member_property_public$500_attributes$Item;
+	readonly name: declaration_member_property_public$500_name$Item;
+	readonly type: declaration_member_property_public$500_type$Item;
+	readonly value: declaration_member_property_public$500_value$Item;
 };
 type declaration_member_property_signature_abstract$Slots = {
-	readonly attributes: declaration_member_property_signature_abstract$499_attributes$Item;
-	readonly name: declaration_member_property_signature_abstract$499_name$Item;
-	readonly type: declaration_member_property_signature_abstract$499_type$Item;
-	readonly value: declaration_member_property_signature_abstract$499_value$Item;
+	readonly attributes: declaration_member_property_signature_abstract$500_attributes$Item;
+	readonly name: declaration_member_property_signature_abstract$500_name$Item;
+	readonly type: declaration_member_property_signature_abstract$500_type$Item;
+	readonly value: declaration_member_property_signature_abstract$500_value$Item;
 };
 type declaration_member_property_signature_abstract_private$Slots = {
-	readonly attributes: declaration_member_property_signature_abstract_private$499_attributes$Item;
-	readonly name: declaration_member_property_signature_abstract_private$499_name$Item;
-	readonly type: declaration_member_property_signature_abstract_private$499_type$Item;
-	readonly value: declaration_member_property_signature_abstract_private$499_value$Item;
+	readonly attributes: declaration_member_property_signature_abstract_private$500_attributes$Item;
+	readonly name: declaration_member_property_signature_abstract_private$500_name$Item;
+	readonly type: declaration_member_property_signature_abstract_private$500_type$Item;
+	readonly value: declaration_member_property_signature_abstract_private$500_value$Item;
 };
 type declaration_member_property_signature_abstract_protected$Slots = {
-	readonly attributes: declaration_member_property_signature_abstract_protected$499_attributes$Item;
-	readonly name: declaration_member_property_signature_abstract_protected$499_name$Item;
-	readonly type: declaration_member_property_signature_abstract_protected$499_type$Item;
-	readonly value: declaration_member_property_signature_abstract_protected$499_value$Item;
+	readonly attributes: declaration_member_property_signature_abstract_protected$500_attributes$Item;
+	readonly name: declaration_member_property_signature_abstract_protected$500_name$Item;
+	readonly type: declaration_member_property_signature_abstract_protected$500_type$Item;
+	readonly value: declaration_member_property_signature_abstract_protected$500_value$Item;
 };
 type declaration_member_property_signature_abstract_public$Slots = {
-	readonly attributes: declaration_member_property_signature_abstract_public$499_attributes$Item;
-	readonly name: declaration_member_property_signature_abstract_public$499_name$Item;
-	readonly type: declaration_member_property_signature_abstract_public$499_type$Item;
-	readonly value: declaration_member_property_signature_abstract_public$499_value$Item;
+	readonly attributes: declaration_member_property_signature_abstract_public$500_attributes$Item;
+	readonly name: declaration_member_property_signature_abstract_public$500_name$Item;
+	readonly type: declaration_member_property_signature_abstract_public$500_type$Item;
+	readonly value: declaration_member_property_signature_abstract_public$500_value$Item;
 };
 type declaration_member_signature_call$Slots = {
 	readonly parameters:
@@ -12585,9 +12225,9 @@ type declaration_parameter_public$480$Slots = {
 	readonly type: declaration_parameter_public$480_type$Item;
 };
 type declaration_parameter_receiver$Slots = {
-	readonly attributes: declaration_parameter_receiver$516_attributes$Item;
-	readonly default: declaration_parameter_receiver$516_default$Item;
-	readonly type: declaration_parameter_receiver$516_type$Item;
+	readonly attributes: declaration_parameter_receiver$517_attributes$Item;
+	readonly default: declaration_parameter_receiver$517_default$Item;
+	readonly type: declaration_parameter_receiver$517_type$Item;
 };
 type declaration_type_alias$Slots = {
 	readonly typeParameters: declaration_type_alias$326_typeParameters$item$Item;
@@ -13031,19 +12671,19 @@ type statement_block$Slots = {
 };
 type statement_export$Slots = {
 	readonly attributes:
-		| statement_export$504_attributes$Item
 		| statement_export$505_attributes$Item
 		| statement_export$506_attributes$Item
-		| statement_export$509_attributes$Item;
-	readonly declaration: statement_export$509_declaration$Item;
+		| statement_export$507_attributes$Item
+		| statement_export$510_attributes$Item;
+	readonly declaration: statement_export$510_declaration$Item;
 };
 type statement_export_assignment$Slots = {
-	readonly attributes: statement_export_assignment$507_attributes$Item;
-	readonly value: statement_export_assignment$507_value$Item | statement_export_assignment$508_value$Item;
+	readonly attributes: statement_export_assignment$508_attributes$Item;
+	readonly value: statement_export_assignment$508_value$Item | statement_export_assignment$509_value$Item;
 };
 type statement_export_default$Slots = {
-	readonly attributes: statement_export_default$510_attributes$Item;
-	readonly declaration: statement_export_default$510_declaration$Item;
+	readonly attributes: statement_export_default$511_attributes$Item;
+	readonly declaration: statement_export_default$511_declaration$Item;
 };
 type statement_if$Slots = {
 	readonly alternative: statement_if$218_alternative$Item;
@@ -14029,7 +13669,7 @@ const attribute$290_typeArguments$item = (value: attribute$Slots['typeArguments'
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -14067,7 +13707,7 @@ const attribute$290_typeArguments$item = (value: attribute$Slots['typeArguments'
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -14669,7 +14309,7 @@ const clause_case_switch$235_statements = (value: clause_case_switch$Slots['stat
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [319, 390, 493, 494])) return b.ambientDeclaration(value);
+		if (seated(value, [319, 390, 494, 495])) return b.ambientDeclaration(value);
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
@@ -14699,12 +14339,12 @@ const clause_case_switch$235_statements = (value: clause_case_switch$Slots['stat
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
 			}
 			{
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 			}
 		case 'module':
 		case 'declaration.module': {
@@ -15254,7 +14894,7 @@ const clause_case_switch$236_statements = (value: clause_case_switch$Slots['stat
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [319, 390, 493, 494])) return b.ambientDeclaration(value);
+		if (seated(value, [319, 390, 494, 495])) return b.ambientDeclaration(value);
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
@@ -15284,12 +14924,12 @@ const clause_case_switch$236_statements = (value: clause_case_switch$Slots['stat
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
 			}
 			{
 				if (!(value.$modifiers ?? []).includes('ambient'))
 					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
-				return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 			}
 		case 'module':
 		case 'declaration.module': {
@@ -15857,8 +15497,8 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -15902,15 +15542,15 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -16328,7 +15968,7 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -16343,40 +15983,40 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('clause.catch.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -16493,7 +16133,7 @@ const clause_catch$237_type = (value: clause_catch$Slots['type']) => {
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -16535,7 +16175,7 @@ const clause_catch$237_type = (value: clause_catch$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -17069,7 +16709,7 @@ const declaration_function$254_receiver = (value: declaration_function$Slots['re
 		return unnumbered('declaration.function.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.function.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.receiver', value);
@@ -17077,7 +16717,7 @@ const declaration_function$254_receiver = (value: declaration_function$Slots['re
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.function.receiver', value);
 	}
@@ -17105,7 +16745,7 @@ const declaration_function$254_returnType = (value: declaration_function$Slots['
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -17147,7 +16787,7 @@ const declaration_function$254_returnType = (value: declaration_function$Slots['
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -17373,8 +17013,8 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -17418,15 +17058,15 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -17844,7 +17484,7 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -17859,40 +17499,40 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -18152,7 +17792,7 @@ const declaration_function$256_receiver = (value: declaration_function$Slots['re
 		return unnumbered('declaration.function.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.function.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.receiver', value);
@@ -18160,7 +17800,7 @@ const declaration_function$256_receiver = (value: declaration_function$Slots['re
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.function.receiver', value);
 	}
@@ -18188,7 +17828,7 @@ const declaration_function$256_returnType = (value: declaration_function$Slots['
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -18230,7 +17870,7 @@ const declaration_function$256_returnType = (value: declaration_function$Slots['
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -18456,8 +18096,8 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -18501,15 +18141,15 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -18927,7 +18567,7 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -18942,40 +18582,40 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -19235,7 +18875,7 @@ const declaration_function_signature$307_receiver = (value: declaration_function
 		return unnumbered('declaration.function.signature.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.function.signature.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.receiver', value);
@@ -19243,7 +18883,7 @@ const declaration_function_signature$307_receiver = (value: declaration_function
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.function.signature.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.function.signature.receiver', value);
 	}
@@ -19271,7 +18911,7 @@ const declaration_function_signature$307_returnType = (value: declaration_functi
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -19313,7 +18953,7 @@ const declaration_function_signature$307_returnType = (value: declaration_functi
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -19518,8 +19158,8 @@ const declaration_function_signature$307_typeParameters$item = (
 			return unbuilt('declaration.function.signature.typeParameters', value);
 	}
 };
-type declaration_import_alias$493_name$Item = _I9;
-const declaration_import_alias$493_name = (value: declaration_import_alias$493_name$Item) => {
+type declaration_import_alias$494_name$Item = _I9;
+const declaration_import_alias$494_name = (value: declaration_import_alias$494_name$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -19545,8 +19185,8 @@ const declaration_import_alias$493_name = (value: declaration_import_alias$493_n
 			return unbuilt('declaration.import.alias.name', value);
 	}
 };
-type declaration_import_alias$493_path$Item = _I14;
-const declaration_import_alias$493_path = (value: declaration_import_alias$493_path$Item) => {
+type declaration_import_alias$494_path$Item = _I14;
+const declaration_import_alias$494_path = (value: declaration_import_alias$494_path$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -19579,8 +19219,8 @@ const declaration_import_alias$493_path = (value: declaration_import_alias$493_p
 			return unbuilt('declaration.import.alias.path', value);
 	}
 };
-type declaration_import_alias$494_module$Item = _I15;
-const declaration_import_alias$494_module = (value: declaration_import_alias$494_module$Item) => {
+type declaration_import_alias$495_module$Item = _I15;
+const declaration_import_alias$495_module = (value: declaration_import_alias$495_module$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.alias.module', value);
 	}
@@ -19603,8 +19243,8 @@ const declaration_import_alias$494_module = (value: declaration_import_alias$494
 			return unbuilt('declaration.import.alias.module', value);
 	}
 };
-type declaration_import_alias$494_name$Item = _I9;
-const declaration_import_alias$494_name = (value: declaration_import_alias$494_name$Item) => {
+type declaration_import_alias$495_name$Item = _I9;
+const declaration_import_alias$495_name = (value: declaration_import_alias$495_name$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -20021,8 +19661,8 @@ const declaration_member_accessor_getter$487_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -20067,15 +19707,15 @@ const declaration_member_accessor_getter$487_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -20493,7 +20133,7 @@ const declaration_member_accessor_getter$487_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -20508,40 +20148,40 @@ const declaration_member_accessor_getter$487_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.getter.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -20658,7 +20298,7 @@ const declaration_member_accessor_getter$487_type = (value: declaration_member_a
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -20700,7 +20340,7 @@ const declaration_member_accessor_getter$487_type = (value: declaration_member_a
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -21050,8 +20690,8 @@ const declaration_member_accessor_getter_private$487_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -21096,15 +20736,15 @@ const declaration_member_accessor_getter_private$487_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -21522,7 +21162,7 @@ const declaration_member_accessor_getter_private$487_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -21537,40 +21177,40 @@ const declaration_member_accessor_getter_private$487_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.getter.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -21689,7 +21329,7 @@ const declaration_member_accessor_getter_private$487_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -21731,7 +21371,7 @@ const declaration_member_accessor_getter_private$487_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -22010,8 +21650,8 @@ const declaration_member_accessor_getter_private_name$487_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -22056,15 +21696,15 @@ const declaration_member_accessor_getter_private_name$487_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -22482,7 +22122,7 @@ const declaration_member_accessor_getter_private_name$487_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -22497,40 +22137,40 @@ const declaration_member_accessor_getter_private_name$487_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.getter.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -22649,7 +22289,7 @@ const declaration_member_accessor_getter_private_name$487_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -22691,7 +22331,7 @@ const declaration_member_accessor_getter_private_name$487_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -23042,8 +22682,8 @@ const declaration_member_accessor_getter_protected$487_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -23088,15 +22728,15 @@ const declaration_member_accessor_getter_protected$487_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -23514,7 +23154,7 @@ const declaration_member_accessor_getter_protected$487_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -23529,40 +23169,40 @@ const declaration_member_accessor_getter_protected$487_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.getter.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -23681,7 +23321,7 @@ const declaration_member_accessor_getter_protected$487_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -23723,7 +23363,7 @@ const declaration_member_accessor_getter_protected$487_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -24074,8 +23714,8 @@ const declaration_member_accessor_getter_public$487_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -24120,15 +23760,15 @@ const declaration_member_accessor_getter_public$487_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -24546,7 +24186,7 @@ const declaration_member_accessor_getter_public$487_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -24561,40 +24201,40 @@ const declaration_member_accessor_getter_public$487_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.getter.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -24713,7 +24353,7 @@ const declaration_member_accessor_getter_public$487_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -24755,7 +24395,7 @@ const declaration_member_accessor_getter_public$487_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -25048,7 +24688,7 @@ const declaration_member_accessor_getter_signature$490_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -25090,7 +24730,7 @@ const declaration_member_accessor_getter_signature$490_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -25268,8 +24908,8 @@ const declaration_member_accessor_getter_signature$490_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract$496_name$Item = _I18;
-const declaration_member_accessor_getter_signature_abstract$496_name = (
+type declaration_member_accessor_getter_signature_abstract$497_name$Item = _I18;
+const declaration_member_accessor_getter_signature_abstract$497_name = (
 	value: declaration_member_accessor_getter_signature_abstract$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -25358,8 +24998,8 @@ const declaration_member_accessor_getter_signature_abstract$496_name = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.name', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract$496_type$Item = _I12;
-const declaration_member_accessor_getter_signature_abstract$496_type = (
+type declaration_member_accessor_getter_signature_abstract$497_type$Item = _I12;
+const declaration_member_accessor_getter_signature_abstract$497_type = (
 	value: declaration_member_accessor_getter_signature_abstract$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -25383,7 +25023,7 @@ const declaration_member_accessor_getter_signature_abstract$496_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -25425,7 +25065,7 @@ const declaration_member_accessor_getter_signature_abstract$496_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -25603,8 +25243,8 @@ const declaration_member_accessor_getter_signature_abstract$496_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_private$496_name$Item = _I18;
-const declaration_member_accessor_getter_signature_abstract_private$496_name = (
+type declaration_member_accessor_getter_signature_abstract_private$497_name$Item = _I18;
+const declaration_member_accessor_getter_signature_abstract_private$497_name = (
 	value: declaration_member_accessor_getter_signature_abstract_private$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -25693,8 +25333,8 @@ const declaration_member_accessor_getter_signature_abstract_private$496_name = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.private.name', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_private$496_type$Item = _I12;
-const declaration_member_accessor_getter_signature_abstract_private$496_type = (
+type declaration_member_accessor_getter_signature_abstract_private$497_type$Item = _I12;
+const declaration_member_accessor_getter_signature_abstract_private$497_type = (
 	value: declaration_member_accessor_getter_signature_abstract_private$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -25718,7 +25358,7 @@ const declaration_member_accessor_getter_signature_abstract_private$496_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -25760,7 +25400,7 @@ const declaration_member_accessor_getter_signature_abstract_private$496_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -25938,8 +25578,8 @@ const declaration_member_accessor_getter_signature_abstract_private$496_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.private.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_protected$496_name$Item = _I18;
-const declaration_member_accessor_getter_signature_abstract_protected$496_name = (
+type declaration_member_accessor_getter_signature_abstract_protected$497_name$Item = _I18;
+const declaration_member_accessor_getter_signature_abstract_protected$497_name = (
 	value: declaration_member_accessor_getter_signature_abstract_protected$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -26028,8 +25668,8 @@ const declaration_member_accessor_getter_signature_abstract_protected$496_name =
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.protected.name', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_protected$496_type$Item = _I12;
-const declaration_member_accessor_getter_signature_abstract_protected$496_type = (
+type declaration_member_accessor_getter_signature_abstract_protected$497_type$Item = _I12;
+const declaration_member_accessor_getter_signature_abstract_protected$497_type = (
 	value: declaration_member_accessor_getter_signature_abstract_protected$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -26053,7 +25693,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$496_type =
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -26095,7 +25735,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$496_type =
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -26273,8 +25913,8 @@ const declaration_member_accessor_getter_signature_abstract_protected$496_type =
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.protected.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_public$496_name$Item = _I18;
-const declaration_member_accessor_getter_signature_abstract_public$496_name = (
+type declaration_member_accessor_getter_signature_abstract_public$497_name$Item = _I18;
+const declaration_member_accessor_getter_signature_abstract_public$497_name = (
 	value: declaration_member_accessor_getter_signature_abstract_public$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -26363,8 +26003,8 @@ const declaration_member_accessor_getter_signature_abstract_public$496_name = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.public.name', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_public$496_type$Item = _I12;
-const declaration_member_accessor_getter_signature_abstract_public$496_type = (
+type declaration_member_accessor_getter_signature_abstract_public$497_type$Item = _I12;
+const declaration_member_accessor_getter_signature_abstract_public$497_type = (
 	value: declaration_member_accessor_getter_signature_abstract_public$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -26388,7 +26028,7 @@ const declaration_member_accessor_getter_signature_abstract_public$496_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -26430,7 +26070,7 @@ const declaration_member_accessor_getter_signature_abstract_public$496_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -26725,7 +26365,7 @@ const declaration_member_accessor_getter_signature_private$490_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -26767,7 +26407,7 @@ const declaration_member_accessor_getter_signature_private$490_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -26990,7 +26630,7 @@ const declaration_member_accessor_getter_signature_private_name$490_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -27032,7 +26672,7 @@ const declaration_member_accessor_getter_signature_private_name$490_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -27327,7 +26967,7 @@ const declaration_member_accessor_getter_signature_protected$490_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -27369,7 +27009,7 @@ const declaration_member_accessor_getter_signature_protected$490_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -27664,7 +27304,7 @@ const declaration_member_accessor_getter_signature_public$490_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -27706,7 +27346,7 @@ const declaration_member_accessor_getter_signature_public$490_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -28104,8 +27744,8 @@ const declaration_member_accessor_setter$488_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -28150,15 +27790,15 @@ const declaration_member_accessor_setter$488_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -28576,7 +28216,7 @@ const declaration_member_accessor_setter$488_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -28591,40 +28231,40 @@ const declaration_member_accessor_setter$488_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.setter.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -28943,8 +28583,8 @@ const declaration_member_accessor_setter_private$488_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -28989,15 +28629,15 @@ const declaration_member_accessor_setter_private$488_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -29415,7 +29055,7 @@ const declaration_member_accessor_setter_private$488_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -29430,40 +29070,40 @@ const declaration_member_accessor_setter_private$488_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.setter.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -29710,8 +29350,8 @@ const declaration_member_accessor_setter_private_name$488_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -29756,15 +29396,15 @@ const declaration_member_accessor_setter_private_name$488_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -30182,7 +29822,7 @@ const declaration_member_accessor_setter_private_name$488_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -30197,40 +29837,40 @@ const declaration_member_accessor_setter_private_name$488_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.setter.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -30549,8 +30189,8 @@ const declaration_member_accessor_setter_protected$488_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -30595,15 +30235,15 @@ const declaration_member_accessor_setter_protected$488_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -31021,7 +30661,7 @@ const declaration_member_accessor_setter_protected$488_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -31036,40 +30676,40 @@ const declaration_member_accessor_setter_protected$488_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.setter.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -31388,8 +31028,8 @@ const declaration_member_accessor_setter_public$488_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -31434,15 +31074,15 @@ const declaration_member_accessor_setter_public$488_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -31860,7 +31500,7 @@ const declaration_member_accessor_setter_public$488_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -31875,40 +31515,40 @@ const declaration_member_accessor_setter_public$488_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.accessor.setter.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -32144,8 +31784,8 @@ const declaration_member_accessor_setter_signature$491_parameter = (
 			return unbuilt('declaration.member.accessor.setter.signature.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract$497_name$Item = _I18;
-const declaration_member_accessor_setter_signature_abstract$497_name = (
+type declaration_member_accessor_setter_signature_abstract$498_name$Item = _I18;
+const declaration_member_accessor_setter_signature_abstract$498_name = (
 	value: declaration_member_accessor_setter_signature_abstract$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -32234,8 +31874,8 @@ const declaration_member_accessor_setter_signature_abstract$497_name = (
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.name', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract$497_parameter$Item = _I20;
-const declaration_member_accessor_setter_signature_abstract$497_parameter = (
+type declaration_member_accessor_setter_signature_abstract$498_parameter$Item = _I20;
+const declaration_member_accessor_setter_signature_abstract$498_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract$Slots['parameter']
 ) => {
 	if (typeof value === 'string') {
@@ -32286,8 +31926,8 @@ const declaration_member_accessor_setter_signature_abstract$497_parameter = (
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_private$497_name$Item = _I18;
-const declaration_member_accessor_setter_signature_abstract_private$497_name = (
+type declaration_member_accessor_setter_signature_abstract_private$498_name$Item = _I18;
+const declaration_member_accessor_setter_signature_abstract_private$498_name = (
 	value: declaration_member_accessor_setter_signature_abstract_private$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -32376,8 +32016,8 @@ const declaration_member_accessor_setter_signature_abstract_private$497_name = (
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.private.name', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_private$497_parameter$Item = _I20;
-const declaration_member_accessor_setter_signature_abstract_private$497_parameter = (
+type declaration_member_accessor_setter_signature_abstract_private$498_parameter$Item = _I20;
+const declaration_member_accessor_setter_signature_abstract_private$498_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract_private$Slots['parameter']
 ) => {
 	if (typeof value === 'string') {
@@ -32428,8 +32068,8 @@ const declaration_member_accessor_setter_signature_abstract_private$497_paramete
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.private.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_protected$497_name$Item = _I18;
-const declaration_member_accessor_setter_signature_abstract_protected$497_name = (
+type declaration_member_accessor_setter_signature_abstract_protected$498_name$Item = _I18;
+const declaration_member_accessor_setter_signature_abstract_protected$498_name = (
 	value: declaration_member_accessor_setter_signature_abstract_protected$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -32518,8 +32158,8 @@ const declaration_member_accessor_setter_signature_abstract_protected$497_name =
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.name', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_protected$497_parameter$Item = _I20;
-const declaration_member_accessor_setter_signature_abstract_protected$497_parameter = (
+type declaration_member_accessor_setter_signature_abstract_protected$498_parameter$Item = _I20;
+const declaration_member_accessor_setter_signature_abstract_protected$498_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract_protected$Slots['parameter']
 ) => {
 	if (typeof value === 'string') {
@@ -32570,8 +32210,8 @@ const declaration_member_accessor_setter_signature_abstract_protected$497_parame
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_public$497_name$Item = _I18;
-const declaration_member_accessor_setter_signature_abstract_public$497_name = (
+type declaration_member_accessor_setter_signature_abstract_public$498_name$Item = _I18;
+const declaration_member_accessor_setter_signature_abstract_public$498_name = (
 	value: declaration_member_accessor_setter_signature_abstract_public$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -32660,8 +32300,8 @@ const declaration_member_accessor_setter_signature_abstract_public$497_name = (
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.public.name', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_public$497_parameter$Item = _I20;
-const declaration_member_accessor_setter_signature_abstract_public$497_parameter = (
+type declaration_member_accessor_setter_signature_abstract_public$498_parameter$Item = _I20;
+const declaration_member_accessor_setter_signature_abstract_public$498_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract_public$Slots['parameter']
 ) => {
 	if (typeof value === 'string') {
@@ -33343,8 +32983,8 @@ const declaration_member_constructor$410_statements = (value: declaration_member
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -33388,15 +33028,15 @@ const declaration_member_constructor$410_statements = (value: declaration_member
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -33814,7 +33454,7 @@ const declaration_member_constructor$410_statements = (value: declaration_member
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -33829,40 +33469,40 @@ const declaration_member_constructor$410_statements = (value: declaration_member
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -34097,8 +33737,8 @@ const declaration_member_constructor_private$410_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -34143,15 +33783,15 @@ const declaration_member_constructor_private$410_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -34569,7 +34209,7 @@ const declaration_member_constructor_private$410_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -34584,40 +34224,40 @@ const declaration_member_constructor_private$410_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -34852,8 +34492,8 @@ const declaration_member_constructor_protected$410_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -34898,15 +34538,15 @@ const declaration_member_constructor_protected$410_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -35324,7 +34964,7 @@ const declaration_member_constructor_protected$410_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -35339,40 +34979,40 @@ const declaration_member_constructor_protected$410_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -35607,8 +35247,8 @@ const declaration_member_constructor_public$410_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -35653,15 +35293,15 @@ const declaration_member_constructor_public$410_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -36079,7 +35719,7 @@ const declaration_member_constructor_public$410_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -36094,40 +35734,40 @@ const declaration_member_constructor_public$410_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -37107,8 +36747,8 @@ const declaration_member_enum_member$380_name = (value: declaration_member_enum_
 			return unbuilt('declaration.member.enum_member.name', value);
 	}
 };
-type declaration_member_field$498_attributes$Item = _I17;
-const declaration_member_field$498_attributes = (value: declaration_member_field$Slots['attributes']) => {
+type declaration_member_field$499_attributes$Item = _I17;
+const declaration_member_field$499_attributes = (value: declaration_member_field$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.attributes', value);
 	}
@@ -37129,8 +36769,8 @@ const declaration_member_field$498_attributes = (value: declaration_member_field
 			return unbuilt('declaration.member.field.attributes', value);
 	}
 };
-type declaration_member_field$498_name$Item = _I18;
-const declaration_member_field$498_name = (value: declaration_member_field$Slots['name']) => {
+type declaration_member_field$499_name$Item = _I18;
+const declaration_member_field$499_name = (value: declaration_member_field$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -37216,8 +36856,8 @@ const declaration_member_field$498_name = (value: declaration_member_field$Slots
 			return unbuilt('declaration.member.field.name', value);
 	}
 };
-type declaration_member_field$498_type$Item = _I3;
-const declaration_member_field$498_type = (value: declaration_member_field$Slots['type']) => {
+type declaration_member_field$499_type$Item = _I3;
+const declaration_member_field$499_type = (value: declaration_member_field$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -37239,7 +36879,7 @@ const declaration_member_field$498_type = (value: declaration_member_field$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -37281,7 +36921,7 @@ const declaration_member_field$498_type = (value: declaration_member_field$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -37451,8 +37091,8 @@ const declaration_member_field$498_type = (value: declaration_member_field$Slots
 			return unbuilt('declaration.member.field.type', value);
 	}
 };
-type declaration_member_field$498_value$Item = _I22;
-const declaration_member_field$498_value = (value: declaration_member_field$Slots['value']) => {
+type declaration_member_field$499_value$Item = _I22;
+const declaration_member_field$499_value = (value: declaration_member_field$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -37807,8 +37447,8 @@ const declaration_member_field$498_value = (value: declaration_member_field$Slot
 			return unbuilt('declaration.member.field.value', value);
 	}
 };
-type declaration_member_field_definite$498_attributes$Item = _I17;
-const declaration_member_field_definite$498_attributes = (
+type declaration_member_field_definite$499_attributes$Item = _I17;
+const declaration_member_field_definite$499_attributes = (
 	value: declaration_member_field_definite$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -37835,8 +37475,8 @@ const declaration_member_field_definite$498_attributes = (
 			return unbuilt('declaration.member.field.definite.attributes', value);
 	}
 };
-type declaration_member_field_definite$498_name$Item = _I19;
-const declaration_member_field_definite$498_name = (value: declaration_member_field_definite$Slots['name']) => {
+type declaration_member_field_definite$499_name$Item = _I19;
+const declaration_member_field_definite$499_name = (value: declaration_member_field_definite$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -37924,8 +37564,8 @@ const declaration_member_field_definite$498_name = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.definite.name', value);
 	}
 };
-type declaration_member_field_definite$498_type$Item = _I3;
-const declaration_member_field_definite$498_type = (value: declaration_member_field_definite$Slots['type']) => {
+type declaration_member_field_definite$499_type$Item = _I3;
+const declaration_member_field_definite$499_type = (value: declaration_member_field_definite$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -37947,7 +37587,7 @@ const declaration_member_field_definite$498_type = (value: declaration_member_fi
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -37989,7 +37629,7 @@ const declaration_member_field_definite$498_type = (value: declaration_member_fi
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -38159,8 +37799,8 @@ const declaration_member_field_definite$498_type = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.definite.type', value);
 	}
 };
-type declaration_member_field_definite$498_value$Item = _I22;
-const declaration_member_field_definite$498_value = (value: declaration_member_field_definite$Slots['value']) => {
+type declaration_member_field_definite$499_value$Item = _I22;
+const declaration_member_field_definite$499_value = (value: declaration_member_field_definite$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -38515,8 +38155,8 @@ const declaration_member_field_definite$498_value = (value: declaration_member_f
 			return unbuilt('declaration.member.field.definite.value', value);
 	}
 };
-type declaration_member_field_definite_private$498_attributes$Item = _I17;
-const declaration_member_field_definite_private$498_attributes = (
+type declaration_member_field_definite_private$499_attributes$Item = _I17;
+const declaration_member_field_definite_private$499_attributes = (
 	value: declaration_member_field_definite_private$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -38543,8 +38183,8 @@ const declaration_member_field_definite_private$498_attributes = (
 			return unbuilt('declaration.member.field.definite.private.attributes', value);
 	}
 };
-type declaration_member_field_definite_private$498_name$Item = _I19;
-const declaration_member_field_definite_private$498_name = (
+type declaration_member_field_definite_private$499_name$Item = _I19;
+const declaration_member_field_definite_private$499_name = (
 	value: declaration_member_field_definite_private$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -38635,8 +38275,8 @@ const declaration_member_field_definite_private$498_name = (
 			return unbuilt('declaration.member.field.definite.private.name', value);
 	}
 };
-type declaration_member_field_definite_private$498_type$Item = _I3;
-const declaration_member_field_definite_private$498_type = (
+type declaration_member_field_definite_private$499_type$Item = _I3;
+const declaration_member_field_definite_private$499_type = (
 	value: declaration_member_field_definite_private$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -38660,7 +38300,7 @@ const declaration_member_field_definite_private$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -38702,7 +38342,7 @@ const declaration_member_field_definite_private$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -38873,8 +38513,8 @@ const declaration_member_field_definite_private$498_type = (
 			return unbuilt('declaration.member.field.definite.private.type', value);
 	}
 };
-type declaration_member_field_definite_private$498_value$Item = _I22;
-const declaration_member_field_definite_private$498_value = (
+type declaration_member_field_definite_private$499_value$Item = _I22;
+const declaration_member_field_definite_private$499_value = (
 	value: declaration_member_field_definite_private$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -39232,8 +38872,8 @@ const declaration_member_field_definite_private$498_value = (
 			return unbuilt('declaration.member.field.definite.private.value', value);
 	}
 };
-type declaration_member_field_definite_private_name$498_attributes$Item = _I17;
-const declaration_member_field_definite_private_name$498_attributes = (
+type declaration_member_field_definite_private_name$499_attributes$Item = _I17;
+const declaration_member_field_definite_private_name$499_attributes = (
 	value: declaration_member_field_definite_private_name$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -39260,9 +38900,9 @@ const declaration_member_field_definite_private_name$498_attributes = (
 			return unbuilt('declaration.member.field.definite.private_name.attributes', value);
 	}
 };
-type declaration_member_field_definite_private_name$498_name$Item = string;
-const declaration_member_field_definite_private_name$498_name = (
-	value: declaration_member_field_definite_private_name$498_name$Item
+type declaration_member_field_definite_private_name$499_name$Item = string;
+const declaration_member_field_definite_private_name$499_name = (
+	value: declaration_member_field_definite_private_name$499_name$Item
 ) => {
 	if (typeof value === 'string') {
 		return value;
@@ -39280,8 +38920,8 @@ const declaration_member_field_definite_private_name$498_name = (
 		return unbuilt('declaration.member.field.definite.private_name.name', value);
 	throw new Error('declaration.member.field.definite.private_name.name takes no structure');
 };
-type declaration_member_field_definite_private_name$498_type$Item = _I3;
-const declaration_member_field_definite_private_name$498_type = (
+type declaration_member_field_definite_private_name$499_type$Item = _I3;
+const declaration_member_field_definite_private_name$499_type = (
 	value: declaration_member_field_definite_private_name$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -39305,7 +38945,7 @@ const declaration_member_field_definite_private_name$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -39347,7 +38987,7 @@ const declaration_member_field_definite_private_name$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -39518,8 +39158,8 @@ const declaration_member_field_definite_private_name$498_type = (
 			return unbuilt('declaration.member.field.definite.private_name.type', value);
 	}
 };
-type declaration_member_field_definite_private_name$498_value$Item = _I22;
-const declaration_member_field_definite_private_name$498_value = (
+type declaration_member_field_definite_private_name$499_value$Item = _I22;
+const declaration_member_field_definite_private_name$499_value = (
 	value: declaration_member_field_definite_private_name$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -39877,8 +39517,8 @@ const declaration_member_field_definite_private_name$498_value = (
 			return unbuilt('declaration.member.field.definite.private_name.value', value);
 	}
 };
-type declaration_member_field_definite_protected$498_attributes$Item = _I17;
-const declaration_member_field_definite_protected$498_attributes = (
+type declaration_member_field_definite_protected$499_attributes$Item = _I17;
+const declaration_member_field_definite_protected$499_attributes = (
 	value: declaration_member_field_definite_protected$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -39905,8 +39545,8 @@ const declaration_member_field_definite_protected$498_attributes = (
 			return unbuilt('declaration.member.field.definite.protected.attributes', value);
 	}
 };
-type declaration_member_field_definite_protected$498_name$Item = _I19;
-const declaration_member_field_definite_protected$498_name = (
+type declaration_member_field_definite_protected$499_name$Item = _I19;
+const declaration_member_field_definite_protected$499_name = (
 	value: declaration_member_field_definite_protected$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -39997,8 +39637,8 @@ const declaration_member_field_definite_protected$498_name = (
 			return unbuilt('declaration.member.field.definite.protected.name', value);
 	}
 };
-type declaration_member_field_definite_protected$498_type$Item = _I3;
-const declaration_member_field_definite_protected$498_type = (
+type declaration_member_field_definite_protected$499_type$Item = _I3;
+const declaration_member_field_definite_protected$499_type = (
 	value: declaration_member_field_definite_protected$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -40022,7 +39662,7 @@ const declaration_member_field_definite_protected$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -40064,7 +39704,7 @@ const declaration_member_field_definite_protected$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -40235,8 +39875,8 @@ const declaration_member_field_definite_protected$498_type = (
 			return unbuilt('declaration.member.field.definite.protected.type', value);
 	}
 };
-type declaration_member_field_definite_protected$498_value$Item = _I22;
-const declaration_member_field_definite_protected$498_value = (
+type declaration_member_field_definite_protected$499_value$Item = _I22;
+const declaration_member_field_definite_protected$499_value = (
 	value: declaration_member_field_definite_protected$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -40594,8 +40234,8 @@ const declaration_member_field_definite_protected$498_value = (
 			return unbuilt('declaration.member.field.definite.protected.value', value);
 	}
 };
-type declaration_member_field_definite_public$498_attributes$Item = _I17;
-const declaration_member_field_definite_public$498_attributes = (
+type declaration_member_field_definite_public$499_attributes$Item = _I17;
+const declaration_member_field_definite_public$499_attributes = (
 	value: declaration_member_field_definite_public$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -40622,8 +40262,8 @@ const declaration_member_field_definite_public$498_attributes = (
 			return unbuilt('declaration.member.field.definite.public.attributes', value);
 	}
 };
-type declaration_member_field_definite_public$498_name$Item = _I19;
-const declaration_member_field_definite_public$498_name = (
+type declaration_member_field_definite_public$499_name$Item = _I19;
+const declaration_member_field_definite_public$499_name = (
 	value: declaration_member_field_definite_public$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -40714,8 +40354,8 @@ const declaration_member_field_definite_public$498_name = (
 			return unbuilt('declaration.member.field.definite.public.name', value);
 	}
 };
-type declaration_member_field_definite_public$498_type$Item = _I3;
-const declaration_member_field_definite_public$498_type = (
+type declaration_member_field_definite_public$499_type$Item = _I3;
+const declaration_member_field_definite_public$499_type = (
 	value: declaration_member_field_definite_public$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -40739,7 +40379,7 @@ const declaration_member_field_definite_public$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -40781,7 +40421,7 @@ const declaration_member_field_definite_public$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -40952,8 +40592,8 @@ const declaration_member_field_definite_public$498_type = (
 			return unbuilt('declaration.member.field.definite.public.type', value);
 	}
 };
-type declaration_member_field_definite_public$498_value$Item = _I22;
-const declaration_member_field_definite_public$498_value = (
+type declaration_member_field_definite_public$499_value$Item = _I22;
+const declaration_member_field_definite_public$499_value = (
 	value: declaration_member_field_definite_public$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -41311,8 +40951,8 @@ const declaration_member_field_definite_public$498_value = (
 			return unbuilt('declaration.member.field.definite.public.value', value);
 	}
 };
-type declaration_member_field_optional$498_attributes$Item = _I17;
-const declaration_member_field_optional$498_attributes = (
+type declaration_member_field_optional$499_attributes$Item = _I17;
+const declaration_member_field_optional$499_attributes = (
 	value: declaration_member_field_optional$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -41339,8 +40979,8 @@ const declaration_member_field_optional$498_attributes = (
 			return unbuilt('declaration.member.field.optional.attributes', value);
 	}
 };
-type declaration_member_field_optional$498_name$Item = _I19;
-const declaration_member_field_optional$498_name = (value: declaration_member_field_optional$Slots['name']) => {
+type declaration_member_field_optional$499_name$Item = _I19;
+const declaration_member_field_optional$499_name = (value: declaration_member_field_optional$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -41428,8 +41068,8 @@ const declaration_member_field_optional$498_name = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.optional.name', value);
 	}
 };
-type declaration_member_field_optional$498_type$Item = _I3;
-const declaration_member_field_optional$498_type = (value: declaration_member_field_optional$Slots['type']) => {
+type declaration_member_field_optional$499_type$Item = _I3;
+const declaration_member_field_optional$499_type = (value: declaration_member_field_optional$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -41451,7 +41091,7 @@ const declaration_member_field_optional$498_type = (value: declaration_member_fi
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -41493,7 +41133,7 @@ const declaration_member_field_optional$498_type = (value: declaration_member_fi
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -41663,8 +41303,8 @@ const declaration_member_field_optional$498_type = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.optional.type', value);
 	}
 };
-type declaration_member_field_optional$498_value$Item = _I22;
-const declaration_member_field_optional$498_value = (value: declaration_member_field_optional$Slots['value']) => {
+type declaration_member_field_optional$499_value$Item = _I22;
+const declaration_member_field_optional$499_value = (value: declaration_member_field_optional$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -42019,8 +41659,8 @@ const declaration_member_field_optional$498_value = (value: declaration_member_f
 			return unbuilt('declaration.member.field.optional.value', value);
 	}
 };
-type declaration_member_field_optional_private$498_attributes$Item = _I17;
-const declaration_member_field_optional_private$498_attributes = (
+type declaration_member_field_optional_private$499_attributes$Item = _I17;
+const declaration_member_field_optional_private$499_attributes = (
 	value: declaration_member_field_optional_private$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -42047,8 +41687,8 @@ const declaration_member_field_optional_private$498_attributes = (
 			return unbuilt('declaration.member.field.optional.private.attributes', value);
 	}
 };
-type declaration_member_field_optional_private$498_name$Item = _I19;
-const declaration_member_field_optional_private$498_name = (
+type declaration_member_field_optional_private$499_name$Item = _I19;
+const declaration_member_field_optional_private$499_name = (
 	value: declaration_member_field_optional_private$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -42139,8 +41779,8 @@ const declaration_member_field_optional_private$498_name = (
 			return unbuilt('declaration.member.field.optional.private.name', value);
 	}
 };
-type declaration_member_field_optional_private$498_type$Item = _I3;
-const declaration_member_field_optional_private$498_type = (
+type declaration_member_field_optional_private$499_type$Item = _I3;
+const declaration_member_field_optional_private$499_type = (
 	value: declaration_member_field_optional_private$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -42164,7 +41804,7 @@ const declaration_member_field_optional_private$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -42206,7 +41846,7 @@ const declaration_member_field_optional_private$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -42377,8 +42017,8 @@ const declaration_member_field_optional_private$498_type = (
 			return unbuilt('declaration.member.field.optional.private.type', value);
 	}
 };
-type declaration_member_field_optional_private$498_value$Item = _I22;
-const declaration_member_field_optional_private$498_value = (
+type declaration_member_field_optional_private$499_value$Item = _I22;
+const declaration_member_field_optional_private$499_value = (
 	value: declaration_member_field_optional_private$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -42736,8 +42376,8 @@ const declaration_member_field_optional_private$498_value = (
 			return unbuilt('declaration.member.field.optional.private.value', value);
 	}
 };
-type declaration_member_field_optional_private_name$498_attributes$Item = _I17;
-const declaration_member_field_optional_private_name$498_attributes = (
+type declaration_member_field_optional_private_name$499_attributes$Item = _I17;
+const declaration_member_field_optional_private_name$499_attributes = (
 	value: declaration_member_field_optional_private_name$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -42764,9 +42404,9 @@ const declaration_member_field_optional_private_name$498_attributes = (
 			return unbuilt('declaration.member.field.optional.private_name.attributes', value);
 	}
 };
-type declaration_member_field_optional_private_name$498_name$Item = string;
-const declaration_member_field_optional_private_name$498_name = (
-	value: declaration_member_field_optional_private_name$498_name$Item
+type declaration_member_field_optional_private_name$499_name$Item = string;
+const declaration_member_field_optional_private_name$499_name = (
+	value: declaration_member_field_optional_private_name$499_name$Item
 ) => {
 	if (typeof value === 'string') {
 		return value;
@@ -42784,8 +42424,8 @@ const declaration_member_field_optional_private_name$498_name = (
 		return unbuilt('declaration.member.field.optional.private_name.name', value);
 	throw new Error('declaration.member.field.optional.private_name.name takes no structure');
 };
-type declaration_member_field_optional_private_name$498_type$Item = _I3;
-const declaration_member_field_optional_private_name$498_type = (
+type declaration_member_field_optional_private_name$499_type$Item = _I3;
+const declaration_member_field_optional_private_name$499_type = (
 	value: declaration_member_field_optional_private_name$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -42809,7 +42449,7 @@ const declaration_member_field_optional_private_name$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -42851,7 +42491,7 @@ const declaration_member_field_optional_private_name$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -43022,8 +42662,8 @@ const declaration_member_field_optional_private_name$498_type = (
 			return unbuilt('declaration.member.field.optional.private_name.type', value);
 	}
 };
-type declaration_member_field_optional_private_name$498_value$Item = _I22;
-const declaration_member_field_optional_private_name$498_value = (
+type declaration_member_field_optional_private_name$499_value$Item = _I22;
+const declaration_member_field_optional_private_name$499_value = (
 	value: declaration_member_field_optional_private_name$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -43381,8 +43021,8 @@ const declaration_member_field_optional_private_name$498_value = (
 			return unbuilt('declaration.member.field.optional.private_name.value', value);
 	}
 };
-type declaration_member_field_optional_protected$498_attributes$Item = _I17;
-const declaration_member_field_optional_protected$498_attributes = (
+type declaration_member_field_optional_protected$499_attributes$Item = _I17;
+const declaration_member_field_optional_protected$499_attributes = (
 	value: declaration_member_field_optional_protected$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -43409,8 +43049,8 @@ const declaration_member_field_optional_protected$498_attributes = (
 			return unbuilt('declaration.member.field.optional.protected.attributes', value);
 	}
 };
-type declaration_member_field_optional_protected$498_name$Item = _I19;
-const declaration_member_field_optional_protected$498_name = (
+type declaration_member_field_optional_protected$499_name$Item = _I19;
+const declaration_member_field_optional_protected$499_name = (
 	value: declaration_member_field_optional_protected$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -43501,8 +43141,8 @@ const declaration_member_field_optional_protected$498_name = (
 			return unbuilt('declaration.member.field.optional.protected.name', value);
 	}
 };
-type declaration_member_field_optional_protected$498_type$Item = _I3;
-const declaration_member_field_optional_protected$498_type = (
+type declaration_member_field_optional_protected$499_type$Item = _I3;
+const declaration_member_field_optional_protected$499_type = (
 	value: declaration_member_field_optional_protected$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -43526,7 +43166,7 @@ const declaration_member_field_optional_protected$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -43568,7 +43208,7 @@ const declaration_member_field_optional_protected$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -43739,8 +43379,8 @@ const declaration_member_field_optional_protected$498_type = (
 			return unbuilt('declaration.member.field.optional.protected.type', value);
 	}
 };
-type declaration_member_field_optional_protected$498_value$Item = _I22;
-const declaration_member_field_optional_protected$498_value = (
+type declaration_member_field_optional_protected$499_value$Item = _I22;
+const declaration_member_field_optional_protected$499_value = (
 	value: declaration_member_field_optional_protected$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -44098,8 +43738,8 @@ const declaration_member_field_optional_protected$498_value = (
 			return unbuilt('declaration.member.field.optional.protected.value', value);
 	}
 };
-type declaration_member_field_optional_public$498_attributes$Item = _I17;
-const declaration_member_field_optional_public$498_attributes = (
+type declaration_member_field_optional_public$499_attributes$Item = _I17;
+const declaration_member_field_optional_public$499_attributes = (
 	value: declaration_member_field_optional_public$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -44126,8 +43766,8 @@ const declaration_member_field_optional_public$498_attributes = (
 			return unbuilt('declaration.member.field.optional.public.attributes', value);
 	}
 };
-type declaration_member_field_optional_public$498_name$Item = _I19;
-const declaration_member_field_optional_public$498_name = (
+type declaration_member_field_optional_public$499_name$Item = _I19;
+const declaration_member_field_optional_public$499_name = (
 	value: declaration_member_field_optional_public$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -44218,8 +43858,8 @@ const declaration_member_field_optional_public$498_name = (
 			return unbuilt('declaration.member.field.optional.public.name', value);
 	}
 };
-type declaration_member_field_optional_public$498_type$Item = _I3;
-const declaration_member_field_optional_public$498_type = (
+type declaration_member_field_optional_public$499_type$Item = _I3;
+const declaration_member_field_optional_public$499_type = (
 	value: declaration_member_field_optional_public$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -44243,7 +43883,7 @@ const declaration_member_field_optional_public$498_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -44285,7 +43925,7 @@ const declaration_member_field_optional_public$498_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -44456,8 +44096,8 @@ const declaration_member_field_optional_public$498_type = (
 			return unbuilt('declaration.member.field.optional.public.type', value);
 	}
 };
-type declaration_member_field_optional_public$498_value$Item = _I22;
-const declaration_member_field_optional_public$498_value = (
+type declaration_member_field_optional_public$499_value$Item = _I22;
+const declaration_member_field_optional_public$499_value = (
 	value: declaration_member_field_optional_public$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -44815,8 +44455,8 @@ const declaration_member_field_optional_public$498_value = (
 			return unbuilt('declaration.member.field.optional.public.value', value);
 	}
 };
-type declaration_member_field_private$498_attributes$Item = _I17;
-const declaration_member_field_private$498_attributes = (
+type declaration_member_field_private$499_attributes$Item = _I17;
+const declaration_member_field_private$499_attributes = (
 	value: declaration_member_field_private$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -44839,8 +44479,8 @@ const declaration_member_field_private$498_attributes = (
 			return unbuilt('declaration.member.field.private.attributes', value);
 	}
 };
-type declaration_member_field_private$498_name$Item = _I19;
-const declaration_member_field_private$498_name = (value: declaration_member_field_private$Slots['name']) => {
+type declaration_member_field_private$499_name$Item = _I19;
+const declaration_member_field_private$499_name = (value: declaration_member_field_private$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -44928,8 +44568,8 @@ const declaration_member_field_private$498_name = (value: declaration_member_fie
 			return unbuilt('declaration.member.field.private.name', value);
 	}
 };
-type declaration_member_field_private$498_type$Item = _I3;
-const declaration_member_field_private$498_type = (value: declaration_member_field_private$Slots['type']) => {
+type declaration_member_field_private$499_type$Item = _I3;
+const declaration_member_field_private$499_type = (value: declaration_member_field_private$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -44951,7 +44591,7 @@ const declaration_member_field_private$498_type = (value: declaration_member_fie
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -44993,7 +44633,7 @@ const declaration_member_field_private$498_type = (value: declaration_member_fie
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -45163,8 +44803,8 @@ const declaration_member_field_private$498_type = (value: declaration_member_fie
 			return unbuilt('declaration.member.field.private.type', value);
 	}
 };
-type declaration_member_field_private$498_value$Item = _I22;
-const declaration_member_field_private$498_value = (value: declaration_member_field_private$Slots['value']) => {
+type declaration_member_field_private$499_value$Item = _I22;
+const declaration_member_field_private$499_value = (value: declaration_member_field_private$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -45519,8 +45159,8 @@ const declaration_member_field_private$498_value = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.private.value', value);
 	}
 };
-type declaration_member_field_private_name$498_attributes$Item = _I17;
-const declaration_member_field_private_name$498_attributes = (
+type declaration_member_field_private_name$499_attributes$Item = _I17;
+const declaration_member_field_private_name$499_attributes = (
 	value: declaration_member_field_private_name$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -45547,8 +45187,8 @@ const declaration_member_field_private_name$498_attributes = (
 			return unbuilt('declaration.member.field.private_name.attributes', value);
 	}
 };
-type declaration_member_field_private_name$498_name$Item = string;
-const declaration_member_field_private_name$498_name = (value: declaration_member_field_private_name$498_name$Item) => {
+type declaration_member_field_private_name$499_name$Item = string;
+const declaration_member_field_private_name$499_name = (value: declaration_member_field_private_name$499_name$Item) => {
 	if (typeof value === 'string') {
 		return value;
 	}
@@ -45561,8 +45201,8 @@ const declaration_member_field_private_name$498_name = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private_name.name', value);
 	throw new Error('declaration.member.field.private_name.name takes no structure');
 };
-type declaration_member_field_private_name$498_type$Item = _I3;
-const declaration_member_field_private_name$498_type = (value: declaration_member_field_private_name$Slots['type']) => {
+type declaration_member_field_private_name$499_type$Item = _I3;
+const declaration_member_field_private_name$499_type = (value: declaration_member_field_private_name$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -45584,7 +45224,7 @@ const declaration_member_field_private_name$498_type = (value: declaration_membe
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -45626,7 +45266,7 @@ const declaration_member_field_private_name$498_type = (value: declaration_membe
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -45796,8 +45436,8 @@ const declaration_member_field_private_name$498_type = (value: declaration_membe
 			return unbuilt('declaration.member.field.private_name.type', value);
 	}
 };
-type declaration_member_field_private_name$498_value$Item = _I22;
-const declaration_member_field_private_name$498_value = (
+type declaration_member_field_private_name$499_value$Item = _I22;
+const declaration_member_field_private_name$499_value = (
 	value: declaration_member_field_private_name$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -46154,8 +45794,8 @@ const declaration_member_field_private_name$498_value = (
 			return unbuilt('declaration.member.field.private_name.value', value);
 	}
 };
-type declaration_member_field_protected$498_attributes$Item = _I17;
-const declaration_member_field_protected$498_attributes = (
+type declaration_member_field_protected$499_attributes$Item = _I17;
+const declaration_member_field_protected$499_attributes = (
 	value: declaration_member_field_protected$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -46182,8 +45822,8 @@ const declaration_member_field_protected$498_attributes = (
 			return unbuilt('declaration.member.field.protected.attributes', value);
 	}
 };
-type declaration_member_field_protected$498_name$Item = _I19;
-const declaration_member_field_protected$498_name = (value: declaration_member_field_protected$Slots['name']) => {
+type declaration_member_field_protected$499_name$Item = _I19;
+const declaration_member_field_protected$499_name = (value: declaration_member_field_protected$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -46271,8 +45911,8 @@ const declaration_member_field_protected$498_name = (value: declaration_member_f
 			return unbuilt('declaration.member.field.protected.name', value);
 	}
 };
-type declaration_member_field_protected$498_type$Item = _I3;
-const declaration_member_field_protected$498_type = (value: declaration_member_field_protected$Slots['type']) => {
+type declaration_member_field_protected$499_type$Item = _I3;
+const declaration_member_field_protected$499_type = (value: declaration_member_field_protected$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -46294,7 +45934,7 @@ const declaration_member_field_protected$498_type = (value: declaration_member_f
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -46336,7 +45976,7 @@ const declaration_member_field_protected$498_type = (value: declaration_member_f
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -46506,8 +46146,8 @@ const declaration_member_field_protected$498_type = (value: declaration_member_f
 			return unbuilt('declaration.member.field.protected.type', value);
 	}
 };
-type declaration_member_field_protected$498_value$Item = _I22;
-const declaration_member_field_protected$498_value = (value: declaration_member_field_protected$Slots['value']) => {
+type declaration_member_field_protected$499_value$Item = _I22;
+const declaration_member_field_protected$499_value = (value: declaration_member_field_protected$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -46862,8 +46502,8 @@ const declaration_member_field_protected$498_value = (value: declaration_member_
 			return unbuilt('declaration.member.field.protected.value', value);
 	}
 };
-type declaration_member_field_public$498_attributes$Item = _I17;
-const declaration_member_field_public$498_attributes = (value: declaration_member_field_public$Slots['attributes']) => {
+type declaration_member_field_public$499_attributes$Item = _I17;
+const declaration_member_field_public$499_attributes = (value: declaration_member_field_public$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.attributes', value);
 	}
@@ -46884,8 +46524,8 @@ const declaration_member_field_public$498_attributes = (value: declaration_membe
 			return unbuilt('declaration.member.field.public.attributes', value);
 	}
 };
-type declaration_member_field_public$498_name$Item = _I19;
-const declaration_member_field_public$498_name = (value: declaration_member_field_public$Slots['name']) => {
+type declaration_member_field_public$499_name$Item = _I19;
+const declaration_member_field_public$499_name = (value: declaration_member_field_public$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -46973,8 +46613,8 @@ const declaration_member_field_public$498_name = (value: declaration_member_fiel
 			return unbuilt('declaration.member.field.public.name', value);
 	}
 };
-type declaration_member_field_public$498_type$Item = _I3;
-const declaration_member_field_public$498_type = (value: declaration_member_field_public$Slots['type']) => {
+type declaration_member_field_public$499_type$Item = _I3;
+const declaration_member_field_public$499_type = (value: declaration_member_field_public$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -46996,7 +46636,7 @@ const declaration_member_field_public$498_type = (value: declaration_member_fiel
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -47038,7 +46678,7 @@ const declaration_member_field_public$498_type = (value: declaration_member_fiel
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -47208,8 +46848,8 @@ const declaration_member_field_public$498_type = (value: declaration_member_fiel
 			return unbuilt('declaration.member.field.public.type', value);
 	}
 };
-type declaration_member_field_public$498_value$Item = _I22;
-const declaration_member_field_public$498_value = (value: declaration_member_field_public$Slots['value']) => {
+type declaration_member_field_public$499_value$Item = _I22;
+const declaration_member_field_public$499_value = (value: declaration_member_field_public$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -47674,7 +47314,7 @@ const declaration_member_field_signature$363_type = (value: declaration_member_f
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -47716,7 +47356,7 @@ const declaration_member_field_signature$363_type = (value: declaration_member_f
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -48003,7 +47643,7 @@ const declaration_member_field_signature_private$363_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -48045,7 +47685,7 @@ const declaration_member_field_signature_private$363_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -48261,7 +47901,7 @@ const declaration_member_field_signature_private_name$363_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -48303,7 +47943,7 @@ const declaration_member_field_signature_private_name$363_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -48591,7 +48231,7 @@ const declaration_member_field_signature_protected$363_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -48633,7 +48273,7 @@ const declaration_member_field_signature_protected$363_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -48921,7 +48561,7 @@ const declaration_member_field_signature_public$363_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -48963,7 +48603,7 @@ const declaration_member_field_signature_public$363_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -49360,7 +49000,7 @@ const declaration_member_method$486_receiver = (value: declaration_member_method
 		return unnumbered('declaration.member.method.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.receiver', value);
@@ -49368,7 +49008,7 @@ const declaration_member_method$486_receiver = (value: declaration_member_method
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.receiver', value);
 	}
@@ -49396,7 +49036,7 @@ const declaration_member_method$486_returnType = (value: declaration_member_meth
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -49438,7 +49078,7 @@ const declaration_member_method$486_returnType = (value: declaration_member_meth
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -49666,8 +49306,8 @@ const declaration_member_method$486_statements = (value: declaration_member_meth
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -49711,15 +49351,15 @@ const declaration_member_method$486_statements = (value: declaration_member_meth
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -50137,7 +49777,7 @@ const declaration_member_method$486_statements = (value: declaration_member_meth
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -50152,40 +49792,40 @@ const declaration_member_method$486_statements = (value: declaration_member_meth
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -50549,7 +50189,7 @@ const declaration_member_method_private$486_receiver = (value: declaration_membe
 		return unnumbered('declaration.member.method.private.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.private.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.receiver', value);
@@ -50557,7 +50197,7 @@ const declaration_member_method_private$486_receiver = (value: declaration_membe
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.private.receiver', value);
 	}
@@ -50587,7 +50227,7 @@ const declaration_member_method_private$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -50629,7 +50269,7 @@ const declaration_member_method_private$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -50860,8 +50500,8 @@ const declaration_member_method_private$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -50906,15 +50546,15 @@ const declaration_member_method_private$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -51332,7 +50972,7 @@ const declaration_member_method_private$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -51347,40 +50987,40 @@ const declaration_member_method_private$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -51680,7 +51320,7 @@ const declaration_member_method_private_name$486_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.private_name.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -51689,7 +51329,7 @@ const declaration_member_method_private_name$486_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.private_name.receiver', value);
 	}
@@ -51719,7 +51359,7 @@ const declaration_member_method_private_name$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -51761,7 +51401,7 @@ const declaration_member_method_private_name$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -51992,8 +51632,8 @@ const declaration_member_method_private_name$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -52038,15 +51678,15 @@ const declaration_member_method_private_name$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -52464,7 +52104,7 @@ const declaration_member_method_private_name$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -52479,40 +52119,40 @@ const declaration_member_method_private_name$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -52885,7 +52525,7 @@ const declaration_member_method_protected$486_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.protected.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -52894,7 +52534,7 @@ const declaration_member_method_protected$486_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.protected.receiver', value);
 	}
@@ -52924,7 +52564,7 @@ const declaration_member_method_protected$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -52966,7 +52606,7 @@ const declaration_member_method_protected$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -53197,8 +52837,8 @@ const declaration_member_method_protected$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -53243,15 +52883,15 @@ const declaration_member_method_protected$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -53669,7 +53309,7 @@ const declaration_member_method_protected$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -53684,40 +53324,40 @@ const declaration_member_method_protected$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -54073,7 +53713,7 @@ const declaration_member_method_public$486_receiver = (value: declaration_member
 		return unnumbered('declaration.member.method.public.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.public.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.receiver', value);
@@ -54081,7 +53721,7 @@ const declaration_member_method_public$486_receiver = (value: declaration_member
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.public.receiver', value);
 	}
@@ -54111,7 +53751,7 @@ const declaration_member_method_public$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -54153,7 +53793,7 @@ const declaration_member_method_public$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -54383,8 +54023,8 @@ const declaration_member_method_public$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -54428,15 +54068,15 @@ const declaration_member_method_public$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -54854,7 +54494,7 @@ const declaration_member_method_public$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -54869,40 +54509,40 @@ const declaration_member_method_public$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -55245,7 +54885,7 @@ const declaration_member_method_signature$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -55254,7 +54894,7 @@ const declaration_member_method_signature$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.receiver', value);
 	}
@@ -55284,7 +54924,7 @@ const declaration_member_method_signature$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -55326,7 +54966,7 @@ const declaration_member_method_signature$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -55532,8 +55172,8 @@ const declaration_member_method_signature$489_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract$495_name$Item = _I18;
-const declaration_member_method_signature_abstract$495_name = (
+type declaration_member_method_signature_abstract$496_name$Item = _I18;
+const declaration_member_method_signature_abstract$496_name = (
 	value: declaration_member_method_signature_abstract$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -55622,8 +55262,8 @@ const declaration_member_method_signature_abstract$495_name = (
 			return unbuilt('declaration.member.method.signature.abstract.name', value);
 	}
 };
-type declaration_member_method_signature_abstract$495_parameters$Item = _I10;
-const declaration_member_method_signature_abstract$495_parameters = (
+type declaration_member_method_signature_abstract$496_parameters$Item = _I10;
+const declaration_member_method_signature_abstract$496_parameters = (
 	value: declaration_member_method_signature_abstract$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -55682,8 +55322,8 @@ const declaration_member_method_signature_abstract$495_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract$495_parameters$1$Item = _I10;
-const declaration_member_method_signature_abstract$495_parameters$1 = (
+type declaration_member_method_signature_abstract$496_parameters$1$Item = _I10;
+const declaration_member_method_signature_abstract$496_parameters$1 = (
 	value: declaration_member_method_signature_abstract$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -55742,8 +55382,8 @@ const declaration_member_method_signature_abstract$495_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.abstract.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract$495_receiver$Item = _I11;
-const declaration_member_method_signature_abstract$495_receiver = (
+type declaration_member_method_signature_abstract$496_receiver$Item = _I11;
+const declaration_member_method_signature_abstract$496_receiver = (
 	value: declaration_member_method_signature_abstract$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
@@ -55756,7 +55396,7 @@ const declaration_member_method_signature_abstract$495_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.abstract.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -55765,13 +55405,13 @@ const declaration_member_method_signature_abstract$495_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract$495_returnType$Item = _I12;
-const declaration_member_method_signature_abstract$495_returnType = (
+type declaration_member_method_signature_abstract$496_returnType$Item = _I12;
+const declaration_member_method_signature_abstract$496_returnType = (
 	value: declaration_member_method_signature_abstract$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
@@ -55795,7 +55435,7 @@ const declaration_member_method_signature_abstract$495_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -55837,7 +55477,7 @@ const declaration_member_method_signature_abstract$495_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -56015,8 +55655,8 @@ const declaration_member_method_signature_abstract$495_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract$495_typeParameters$item$Item = _I13;
-const declaration_member_method_signature_abstract$495_typeParameters$item = (
+type declaration_member_method_signature_abstract$496_typeParameters$item$Item = _I13;
+const declaration_member_method_signature_abstract$496_typeParameters$item = (
 	value: declaration_member_method_signature_abstract$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -56043,8 +55683,8 @@ const declaration_member_method_signature_abstract$495_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.abstract.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$495_name$Item = _I18;
-const declaration_member_method_signature_abstract_private$495_name = (
+type declaration_member_method_signature_abstract_private$496_name$Item = _I18;
+const declaration_member_method_signature_abstract_private$496_name = (
 	value: declaration_member_method_signature_abstract_private$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -56133,8 +55773,8 @@ const declaration_member_method_signature_abstract_private$495_name = (
 			return unbuilt('declaration.member.method.signature.abstract.private.name', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$495_parameters$Item = _I10;
-const declaration_member_method_signature_abstract_private$495_parameters = (
+type declaration_member_method_signature_abstract_private$496_parameters$Item = _I10;
+const declaration_member_method_signature_abstract_private$496_parameters = (
 	value: declaration_member_method_signature_abstract_private$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -56193,8 +55833,8 @@ const declaration_member_method_signature_abstract_private$495_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$495_parameters$1$Item = _I10;
-const declaration_member_method_signature_abstract_private$495_parameters$1 = (
+type declaration_member_method_signature_abstract_private$496_parameters$1$Item = _I10;
+const declaration_member_method_signature_abstract_private$496_parameters$1 = (
 	value: declaration_member_method_signature_abstract_private$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -56253,8 +55893,8 @@ const declaration_member_method_signature_abstract_private$495_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$495_receiver$Item = _I11;
-const declaration_member_method_signature_abstract_private$495_receiver = (
+type declaration_member_method_signature_abstract_private$496_receiver$Item = _I11;
+const declaration_member_method_signature_abstract_private$496_receiver = (
 	value: declaration_member_method_signature_abstract_private$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
@@ -56267,7 +55907,7 @@ const declaration_member_method_signature_abstract_private$495_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.abstract.private.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -56276,13 +55916,13 @@ const declaration_member_method_signature_abstract_private$495_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.private.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$495_returnType$Item = _I12;
-const declaration_member_method_signature_abstract_private$495_returnType = (
+type declaration_member_method_signature_abstract_private$496_returnType$Item = _I12;
+const declaration_member_method_signature_abstract_private$496_returnType = (
 	value: declaration_member_method_signature_abstract_private$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
@@ -56306,7 +55946,7 @@ const declaration_member_method_signature_abstract_private$495_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -56348,7 +55988,7 @@ const declaration_member_method_signature_abstract_private$495_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -56526,8 +56166,8 @@ const declaration_member_method_signature_abstract_private$495_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.private.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$495_typeParameters$item$Item = _I13;
-const declaration_member_method_signature_abstract_private$495_typeParameters$item = (
+type declaration_member_method_signature_abstract_private$496_typeParameters$item$Item = _I13;
+const declaration_member_method_signature_abstract_private$496_typeParameters$item = (
 	value: declaration_member_method_signature_abstract_private$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -56555,8 +56195,8 @@ const declaration_member_method_signature_abstract_private$495_typeParameters$it
 			return unbuilt('declaration.member.method.signature.abstract.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$495_name$Item = _I18;
-const declaration_member_method_signature_abstract_protected$495_name = (
+type declaration_member_method_signature_abstract_protected$496_name$Item = _I18;
+const declaration_member_method_signature_abstract_protected$496_name = (
 	value: declaration_member_method_signature_abstract_protected$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -56645,8 +56285,8 @@ const declaration_member_method_signature_abstract_protected$495_name = (
 			return unbuilt('declaration.member.method.signature.abstract.protected.name', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$495_parameters$Item = _I10;
-const declaration_member_method_signature_abstract_protected$495_parameters = (
+type declaration_member_method_signature_abstract_protected$496_parameters$Item = _I10;
+const declaration_member_method_signature_abstract_protected$496_parameters = (
 	value: declaration_member_method_signature_abstract_protected$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -56705,8 +56345,8 @@ const declaration_member_method_signature_abstract_protected$495_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$495_parameters$1$Item = _I10;
-const declaration_member_method_signature_abstract_protected$495_parameters$1 = (
+type declaration_member_method_signature_abstract_protected$496_parameters$1$Item = _I10;
+const declaration_member_method_signature_abstract_protected$496_parameters$1 = (
 	value: declaration_member_method_signature_abstract_protected$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -56765,8 +56405,8 @@ const declaration_member_method_signature_abstract_protected$495_parameters$1 = 
 			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$495_receiver$Item = _I11;
-const declaration_member_method_signature_abstract_protected$495_receiver = (
+type declaration_member_method_signature_abstract_protected$496_receiver$Item = _I11;
+const declaration_member_method_signature_abstract_protected$496_receiver = (
 	value: declaration_member_method_signature_abstract_protected$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
@@ -56779,7 +56419,7 @@ const declaration_member_method_signature_abstract_protected$495_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.abstract.protected.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -56789,13 +56429,13 @@ const declaration_member_method_signature_abstract_protected$495_receiver = (
 			if (Array.isArray(value))
 				return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$495_returnType$Item = _I12;
-const declaration_member_method_signature_abstract_protected$495_returnType = (
+type declaration_member_method_signature_abstract_protected$496_returnType$Item = _I12;
+const declaration_member_method_signature_abstract_protected$496_returnType = (
 	value: declaration_member_method_signature_abstract_protected$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
@@ -56819,7 +56459,7 @@ const declaration_member_method_signature_abstract_protected$495_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -56861,7 +56501,7 @@ const declaration_member_method_signature_abstract_protected$495_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -57039,8 +56679,8 @@ const declaration_member_method_signature_abstract_protected$495_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.protected.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$495_typeParameters$item$Item = _I13;
-const declaration_member_method_signature_abstract_protected$495_typeParameters$item = (
+type declaration_member_method_signature_abstract_protected$496_typeParameters$item$Item = _I13;
+const declaration_member_method_signature_abstract_protected$496_typeParameters$item = (
 	value: declaration_member_method_signature_abstract_protected$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -57068,8 +56708,8 @@ const declaration_member_method_signature_abstract_protected$495_typeParameters$
 			return unbuilt('declaration.member.method.signature.abstract.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$495_name$Item = _I18;
-const declaration_member_method_signature_abstract_public$495_name = (
+type declaration_member_method_signature_abstract_public$496_name$Item = _I18;
+const declaration_member_method_signature_abstract_public$496_name = (
 	value: declaration_member_method_signature_abstract_public$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -57158,8 +56798,8 @@ const declaration_member_method_signature_abstract_public$495_name = (
 			return unbuilt('declaration.member.method.signature.abstract.public.name', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$495_parameters$Item = _I10;
-const declaration_member_method_signature_abstract_public$495_parameters = (
+type declaration_member_method_signature_abstract_public$496_parameters$Item = _I10;
+const declaration_member_method_signature_abstract_public$496_parameters = (
 	value: declaration_member_method_signature_abstract_public$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -57218,8 +56858,8 @@ const declaration_member_method_signature_abstract_public$495_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$495_parameters$1$Item = _I10;
-const declaration_member_method_signature_abstract_public$495_parameters$1 = (
+type declaration_member_method_signature_abstract_public$496_parameters$1$Item = _I10;
+const declaration_member_method_signature_abstract_public$496_parameters$1 = (
 	value: declaration_member_method_signature_abstract_public$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -57278,8 +56918,8 @@ const declaration_member_method_signature_abstract_public$495_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$495_receiver$Item = _I11;
-const declaration_member_method_signature_abstract_public$495_receiver = (
+type declaration_member_method_signature_abstract_public$496_receiver$Item = _I11;
+const declaration_member_method_signature_abstract_public$496_receiver = (
 	value: declaration_member_method_signature_abstract_public$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
@@ -57292,7 +56932,7 @@ const declaration_member_method_signature_abstract_public$495_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.abstract.public.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -57301,13 +56941,13 @@ const declaration_member_method_signature_abstract_public$495_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.public.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$495_returnType$Item = _I12;
-const declaration_member_method_signature_abstract_public$495_returnType = (
+type declaration_member_method_signature_abstract_public$496_returnType$Item = _I12;
+const declaration_member_method_signature_abstract_public$496_returnType = (
 	value: declaration_member_method_signature_abstract_public$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
@@ -57331,7 +56971,7 @@ const declaration_member_method_signature_abstract_public$495_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -57373,7 +57013,7 @@ const declaration_member_method_signature_abstract_public$495_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -57551,8 +57191,8 @@ const declaration_member_method_signature_abstract_public$495_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.public.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$495_typeParameters$item$Item = _I13;
-const declaration_member_method_signature_abstract_public$495_typeParameters$item = (
+type declaration_member_method_signature_abstract_public$496_typeParameters$item$Item = _I13;
+const declaration_member_method_signature_abstract_public$496_typeParameters$item = (
 	value: declaration_member_method_signature_abstract_public$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
@@ -57806,7 +57446,7 @@ const declaration_member_method_signature_private$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.private.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -57815,7 +57455,7 @@ const declaration_member_method_signature_private$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.private.receiver', value);
 	}
@@ -57845,7 +57485,7 @@ const declaration_member_method_signature_private$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -57887,7 +57527,7 @@ const declaration_member_method_signature_private$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -58247,7 +57887,7 @@ const declaration_member_method_signature_private_name$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.private_name.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -58256,7 +57896,7 @@ const declaration_member_method_signature_private_name$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.private_name.receiver', value);
 	}
@@ -58286,7 +57926,7 @@ const declaration_member_method_signature_private_name$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -58328,7 +57968,7 @@ const declaration_member_method_signature_private_name$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -58761,7 +58401,7 @@ const declaration_member_method_signature_protected$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.protected.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -58770,7 +58410,7 @@ const declaration_member_method_signature_protected$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.protected.receiver', value);
 	}
@@ -58800,7 +58440,7 @@ const declaration_member_method_signature_protected$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -58842,7 +58482,7 @@ const declaration_member_method_signature_protected$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -59274,7 +58914,7 @@ const declaration_member_method_signature_public$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.public.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -59283,7 +58923,7 @@ const declaration_member_method_signature_public$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.public.receiver', value);
 	}
@@ -59313,7 +58953,7 @@ const declaration_member_method_signature_public$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -59355,7 +58995,7 @@ const declaration_member_method_signature_public$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -59785,7 +59425,7 @@ const declaration_member_method_signature_static$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.static.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -59794,7 +59434,7 @@ const declaration_member_method_signature_static$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.static.receiver', value);
 	}
@@ -59824,7 +59464,7 @@ const declaration_member_method_signature_static$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -59866,7 +59506,7 @@ const declaration_member_method_signature_static$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -60298,7 +59938,7 @@ const declaration_member_method_signature_static_private$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.static.private.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -60307,7 +59947,7 @@ const declaration_member_method_signature_static_private$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 	}
@@ -60337,7 +59977,7 @@ const declaration_member_method_signature_static_private$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -60379,7 +60019,7 @@ const declaration_member_method_signature_static_private$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -60740,7 +60380,7 @@ const declaration_member_method_signature_static_private_name$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.static.private_name.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -60750,7 +60390,7 @@ const declaration_member_method_signature_static_private_name$489_receiver = (
 			if (Array.isArray(value))
 				return unbuilt('declaration.member.method.signature.static.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.static.private_name.receiver', value);
 	}
@@ -60780,7 +60420,7 @@ const declaration_member_method_signature_static_private_name$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -60822,7 +60462,7 @@ const declaration_member_method_signature_static_private_name$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -61255,7 +60895,7 @@ const declaration_member_method_signature_static_protected$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.static.protected.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -61264,7 +60904,7 @@ const declaration_member_method_signature_static_protected$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
 	}
@@ -61294,7 +60934,7 @@ const declaration_member_method_signature_static_protected$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -61336,7 +60976,7 @@ const declaration_member_method_signature_static_protected$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -61769,7 +61409,7 @@ const declaration_member_method_signature_static_public$489_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.signature.static.public.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -61778,7 +61418,7 @@ const declaration_member_method_signature_static_public$489_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 	}
@@ -61808,7 +61448,7 @@ const declaration_member_method_signature_static_public$489_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -61850,7 +61490,7 @@ const declaration_member_method_signature_static_public$489_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -62289,7 +61929,7 @@ const declaration_member_method_static$486_receiver = (value: declaration_member
 		return unnumbered('declaration.member.method.static.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.static.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.receiver', value);
@@ -62297,7 +61937,7 @@ const declaration_member_method_static$486_receiver = (value: declaration_member
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.static.receiver', value);
 	}
@@ -62327,7 +61967,7 @@ const declaration_member_method_static$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -62369,7 +62009,7 @@ const declaration_member_method_static$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -62599,8 +62239,8 @@ const declaration_member_method_static$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -62644,15 +62284,15 @@ const declaration_member_method_static$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -63070,7 +62710,7 @@ const declaration_member_method_static$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -63085,40 +62725,40 @@ const declaration_member_method_static$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.static.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -63494,7 +63134,7 @@ const declaration_member_method_static_private$486_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.static.private.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -63503,7 +63143,7 @@ const declaration_member_method_static_private$486_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.static.private.receiver', value);
 	}
@@ -63533,7 +63173,7 @@ const declaration_member_method_static_private$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -63575,7 +63215,7 @@ const declaration_member_method_static_private$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -63806,8 +63446,8 @@ const declaration_member_method_static_private$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -63852,15 +63492,15 @@ const declaration_member_method_static_private$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -64278,7 +63918,7 @@ const declaration_member_method_static_private$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -64293,40 +63933,40 @@ const declaration_member_method_static_private$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.static.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -64630,7 +64270,7 @@ const declaration_member_method_static_private_name$486_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.static.private_name.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -64639,7 +64279,7 @@ const declaration_member_method_static_private_name$486_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.static.private_name.receiver', value);
 	}
@@ -64669,7 +64309,7 @@ const declaration_member_method_static_private_name$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -64711,7 +64351,7 @@ const declaration_member_method_static_private_name$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -64942,8 +64582,8 @@ const declaration_member_method_static_private_name$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -64988,15 +64628,15 @@ const declaration_member_method_static_private_name$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -65414,7 +65054,7 @@ const declaration_member_method_static_private_name$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -65429,40 +65069,40 @@ const declaration_member_method_static_private_name$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.static.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -65838,7 +65478,7 @@ const declaration_member_method_static_protected$486_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.static.protected.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -65847,7 +65487,7 @@ const declaration_member_method_static_protected$486_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.static.protected.receiver', value);
 	}
@@ -65877,7 +65517,7 @@ const declaration_member_method_static_protected$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -65919,7 +65559,7 @@ const declaration_member_method_static_protected$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -66150,8 +65790,8 @@ const declaration_member_method_static_protected$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -66196,15 +65836,15 @@ const declaration_member_method_static_protected$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -66622,7 +66262,7 @@ const declaration_member_method_static_protected$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -66637,40 +66277,40 @@ const declaration_member_method_static_protected$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.static.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -67046,7 +66686,7 @@ const declaration_member_method_static_public$486_receiver = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.method.static.public.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -67055,7 +66695,7 @@ const declaration_member_method_static_public$486_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.method.static.public.receiver', value);
 	}
@@ -67085,7 +66725,7 @@ const declaration_member_method_static_public$486_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -67127,7 +66767,7 @@ const declaration_member_method_static_public$486_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -67358,8 +66998,8 @@ const declaration_member_method_static_public$486_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -67404,15 +67044,15 @@ const declaration_member_method_static_public$486_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -67830,7 +67470,7 @@ const declaration_member_method_static_public$486_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -67845,40 +67485,40 @@ const declaration_member_method_static_public$486_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.method.static.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -68000,8 +67640,8 @@ const declaration_member_method_static_public$486_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	}
 };
-type declaration_member_property$499_attributes$Item = _I17;
-const declaration_member_property$499_attributes = (value: declaration_member_property$Slots['attributes']) => {
+type declaration_member_property$500_attributes$Item = _I17;
+const declaration_member_property$500_attributes = (value: declaration_member_property$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.property.attributes', value);
 	}
@@ -68022,8 +67662,8 @@ const declaration_member_property$499_attributes = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.attributes', value);
 	}
 };
-type declaration_member_property$499_name$Item = _I18;
-const declaration_member_property$499_name = (value: declaration_member_property$Slots['name']) => {
+type declaration_member_property$500_name$Item = _I18;
+const declaration_member_property$500_name = (value: declaration_member_property$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -68109,8 +67749,8 @@ const declaration_member_property$499_name = (value: declaration_member_property
 			return unbuilt('declaration.member.property.name', value);
 	}
 };
-type declaration_member_property$499_type$Item = _I3;
-const declaration_member_property$499_type = (value: declaration_member_property$Slots['type']) => {
+type declaration_member_property$500_type$Item = _I3;
+const declaration_member_property$500_type = (value: declaration_member_property$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -68132,7 +67772,7 @@ const declaration_member_property$499_type = (value: declaration_member_property
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -68174,7 +67814,7 @@ const declaration_member_property$499_type = (value: declaration_member_property
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -68344,8 +67984,8 @@ const declaration_member_property$499_type = (value: declaration_member_property
 			return unbuilt('declaration.member.property.type', value);
 	}
 };
-type declaration_member_property$499_value$Item = _I22;
-const declaration_member_property$499_value = (value: declaration_member_property$Slots['value']) => {
+type declaration_member_property$500_value$Item = _I22;
+const declaration_member_property$500_value = (value: declaration_member_property$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -68700,8 +68340,8 @@ const declaration_member_property$499_value = (value: declaration_member_propert
 			return unbuilt('declaration.member.property.value', value);
 	}
 };
-type declaration_member_property_definite$500_attributes$Item = _I17;
-const declaration_member_property_definite$500_attributes = (
+type declaration_member_property_definite$501_attributes$Item = _I17;
+const declaration_member_property_definite$501_attributes = (
 	value: declaration_member_property_definite$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -68728,8 +68368,8 @@ const declaration_member_property_definite$500_attributes = (
 			return unbuilt('declaration.member.property.definite.attributes', value);
 	}
 };
-type declaration_member_property_definite$500_name$Item = _I18;
-const declaration_member_property_definite$500_name = (value: declaration_member_property_definite$Slots['name']) => {
+type declaration_member_property_definite$501_name$Item = _I18;
+const declaration_member_property_definite$501_name = (value: declaration_member_property_definite$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -68815,8 +68455,8 @@ const declaration_member_property_definite$500_name = (value: declaration_member
 			return unbuilt('declaration.member.property.definite.name', value);
 	}
 };
-type declaration_member_property_definite$500_type$Item = _I3;
-const declaration_member_property_definite$500_type = (value: declaration_member_property_definite$Slots['type']) => {
+type declaration_member_property_definite$501_type$Item = _I3;
+const declaration_member_property_definite$501_type = (value: declaration_member_property_definite$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -68838,7 +68478,7 @@ const declaration_member_property_definite$500_type = (value: declaration_member
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -68880,7 +68520,7 @@ const declaration_member_property_definite$500_type = (value: declaration_member
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -69050,8 +68690,8 @@ const declaration_member_property_definite$500_type = (value: declaration_member
 			return unbuilt('declaration.member.property.definite.type', value);
 	}
 };
-type declaration_member_property_definite_private$500_attributes$Item = _I17;
-const declaration_member_property_definite_private$500_attributes = (
+type declaration_member_property_definite_private$501_attributes$Item = _I17;
+const declaration_member_property_definite_private$501_attributes = (
 	value: declaration_member_property_definite_private$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -69078,8 +68718,8 @@ const declaration_member_property_definite_private$500_attributes = (
 			return unbuilt('declaration.member.property.definite.private.attributes', value);
 	}
 };
-type declaration_member_property_definite_private$500_name$Item = _I19;
-const declaration_member_property_definite_private$500_name = (
+type declaration_member_property_definite_private$501_name$Item = _I19;
+const declaration_member_property_definite_private$501_name = (
 	value: declaration_member_property_definite_private$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -69170,8 +68810,8 @@ const declaration_member_property_definite_private$500_name = (
 			return unbuilt('declaration.member.property.definite.private.name', value);
 	}
 };
-type declaration_member_property_definite_private$500_type$Item = _I3;
-const declaration_member_property_definite_private$500_type = (
+type declaration_member_property_definite_private$501_type$Item = _I3;
+const declaration_member_property_definite_private$501_type = (
 	value: declaration_member_property_definite_private$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -69195,7 +68835,7 @@ const declaration_member_property_definite_private$500_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -69237,7 +68877,7 @@ const declaration_member_property_definite_private$500_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -69408,8 +69048,8 @@ const declaration_member_property_definite_private$500_type = (
 			return unbuilt('declaration.member.property.definite.private.type', value);
 	}
 };
-type declaration_member_property_definite_private_name$500_attributes$Item = _I17;
-const declaration_member_property_definite_private_name$500_attributes = (
+type declaration_member_property_definite_private_name$501_attributes$Item = _I17;
+const declaration_member_property_definite_private_name$501_attributes = (
 	value: declaration_member_property_definite_private_name$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -69436,9 +69076,9 @@ const declaration_member_property_definite_private_name$500_attributes = (
 			return unbuilt('declaration.member.property.definite.private_name.attributes', value);
 	}
 };
-type declaration_member_property_definite_private_name$500_name$Item = string;
-const declaration_member_property_definite_private_name$500_name = (
-	value: declaration_member_property_definite_private_name$500_name$Item
+type declaration_member_property_definite_private_name$501_name$Item = string;
+const declaration_member_property_definite_private_name$501_name = (
+	value: declaration_member_property_definite_private_name$501_name$Item
 ) => {
 	if (typeof value === 'string') {
 		return value;
@@ -69456,8 +69096,8 @@ const declaration_member_property_definite_private_name$500_name = (
 		return unbuilt('declaration.member.property.definite.private_name.name', value);
 	throw new Error('declaration.member.property.definite.private_name.name takes no structure');
 };
-type declaration_member_property_definite_private_name$500_type$Item = _I3;
-const declaration_member_property_definite_private_name$500_type = (
+type declaration_member_property_definite_private_name$501_type$Item = _I3;
+const declaration_member_property_definite_private_name$501_type = (
 	value: declaration_member_property_definite_private_name$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -69481,7 +69121,7 @@ const declaration_member_property_definite_private_name$500_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -69523,7 +69163,7 @@ const declaration_member_property_definite_private_name$500_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -69694,8 +69334,8 @@ const declaration_member_property_definite_private_name$500_type = (
 			return unbuilt('declaration.member.property.definite.private_name.type', value);
 	}
 };
-type declaration_member_property_definite_protected$500_attributes$Item = _I17;
-const declaration_member_property_definite_protected$500_attributes = (
+type declaration_member_property_definite_protected$501_attributes$Item = _I17;
+const declaration_member_property_definite_protected$501_attributes = (
 	value: declaration_member_property_definite_protected$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -69722,8 +69362,8 @@ const declaration_member_property_definite_protected$500_attributes = (
 			return unbuilt('declaration.member.property.definite.protected.attributes', value);
 	}
 };
-type declaration_member_property_definite_protected$500_name$Item = _I19;
-const declaration_member_property_definite_protected$500_name = (
+type declaration_member_property_definite_protected$501_name$Item = _I19;
+const declaration_member_property_definite_protected$501_name = (
 	value: declaration_member_property_definite_protected$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -69814,8 +69454,8 @@ const declaration_member_property_definite_protected$500_name = (
 			return unbuilt('declaration.member.property.definite.protected.name', value);
 	}
 };
-type declaration_member_property_definite_protected$500_type$Item = _I3;
-const declaration_member_property_definite_protected$500_type = (
+type declaration_member_property_definite_protected$501_type$Item = _I3;
+const declaration_member_property_definite_protected$501_type = (
 	value: declaration_member_property_definite_protected$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -69839,7 +69479,7 @@ const declaration_member_property_definite_protected$500_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -69881,7 +69521,7 @@ const declaration_member_property_definite_protected$500_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -70052,8 +69692,8 @@ const declaration_member_property_definite_protected$500_type = (
 			return unbuilt('declaration.member.property.definite.protected.type', value);
 	}
 };
-type declaration_member_property_definite_public$500_attributes$Item = _I17;
-const declaration_member_property_definite_public$500_attributes = (
+type declaration_member_property_definite_public$501_attributes$Item = _I17;
+const declaration_member_property_definite_public$501_attributes = (
 	value: declaration_member_property_definite_public$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -70080,8 +69720,8 @@ const declaration_member_property_definite_public$500_attributes = (
 			return unbuilt('declaration.member.property.definite.public.attributes', value);
 	}
 };
-type declaration_member_property_definite_public$500_name$Item = _I19;
-const declaration_member_property_definite_public$500_name = (
+type declaration_member_property_definite_public$501_name$Item = _I19;
+const declaration_member_property_definite_public$501_name = (
 	value: declaration_member_property_definite_public$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -70172,8 +69812,8 @@ const declaration_member_property_definite_public$500_name = (
 			return unbuilt('declaration.member.property.definite.public.name', value);
 	}
 };
-type declaration_member_property_definite_public$500_type$Item = _I3;
-const declaration_member_property_definite_public$500_type = (
+type declaration_member_property_definite_public$501_type$Item = _I3;
+const declaration_member_property_definite_public$501_type = (
 	value: declaration_member_property_definite_public$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -70197,7 +69837,7 @@ const declaration_member_property_definite_public$500_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -70239,7 +69879,7 @@ const declaration_member_property_definite_public$500_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -70410,8 +70050,8 @@ const declaration_member_property_definite_public$500_type = (
 			return unbuilt('declaration.member.property.definite.public.type', value);
 	}
 };
-type declaration_member_property_private$499_attributes$Item = _I17;
-const declaration_member_property_private$499_attributes = (
+type declaration_member_property_private$500_attributes$Item = _I17;
+const declaration_member_property_private$500_attributes = (
 	value: declaration_member_property_private$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -70438,8 +70078,8 @@ const declaration_member_property_private$499_attributes = (
 			return unbuilt('declaration.member.property.private.attributes', value);
 	}
 };
-type declaration_member_property_private$499_name$Item = _I19;
-const declaration_member_property_private$499_name = (value: declaration_member_property_private$Slots['name']) => {
+type declaration_member_property_private$500_name$Item = _I19;
+const declaration_member_property_private$500_name = (value: declaration_member_property_private$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -70527,8 +70167,8 @@ const declaration_member_property_private$499_name = (value: declaration_member_
 			return unbuilt('declaration.member.property.private.name', value);
 	}
 };
-type declaration_member_property_private$499_type$Item = _I3;
-const declaration_member_property_private$499_type = (value: declaration_member_property_private$Slots['type']) => {
+type declaration_member_property_private$500_type$Item = _I3;
+const declaration_member_property_private$500_type = (value: declaration_member_property_private$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -70550,7 +70190,7 @@ const declaration_member_property_private$499_type = (value: declaration_member_
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -70592,7 +70232,7 @@ const declaration_member_property_private$499_type = (value: declaration_member_
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -70762,8 +70402,8 @@ const declaration_member_property_private$499_type = (value: declaration_member_
 			return unbuilt('declaration.member.property.private.type', value);
 	}
 };
-type declaration_member_property_private$499_value$Item = _I22;
-const declaration_member_property_private$499_value = (value: declaration_member_property_private$Slots['value']) => {
+type declaration_member_property_private$500_value$Item = _I22;
+const declaration_member_property_private$500_value = (value: declaration_member_property_private$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -71118,8 +70758,8 @@ const declaration_member_property_private$499_value = (value: declaration_member
 			return unbuilt('declaration.member.property.private.value', value);
 	}
 };
-type declaration_member_property_private_name$499_attributes$Item = _I17;
-const declaration_member_property_private_name$499_attributes = (
+type declaration_member_property_private_name$500_attributes$Item = _I17;
+const declaration_member_property_private_name$500_attributes = (
 	value: declaration_member_property_private_name$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -71146,9 +70786,9 @@ const declaration_member_property_private_name$499_attributes = (
 			return unbuilt('declaration.member.property.private_name.attributes', value);
 	}
 };
-type declaration_member_property_private_name$499_name$Item = string;
-const declaration_member_property_private_name$499_name = (
-	value: declaration_member_property_private_name$499_name$Item
+type declaration_member_property_private_name$500_name$Item = string;
+const declaration_member_property_private_name$500_name = (
+	value: declaration_member_property_private_name$500_name$Item
 ) => {
 	if (typeof value === 'string') {
 		return value;
@@ -71166,8 +70806,8 @@ const declaration_member_property_private_name$499_name = (
 		return unbuilt('declaration.member.property.private_name.name', value);
 	throw new Error('declaration.member.property.private_name.name takes no structure');
 };
-type declaration_member_property_private_name$499_type$Item = _I3;
-const declaration_member_property_private_name$499_type = (
+type declaration_member_property_private_name$500_type$Item = _I3;
+const declaration_member_property_private_name$500_type = (
 	value: declaration_member_property_private_name$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -71191,7 +70831,7 @@ const declaration_member_property_private_name$499_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -71233,7 +70873,7 @@ const declaration_member_property_private_name$499_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -71404,8 +71044,8 @@ const declaration_member_property_private_name$499_type = (
 			return unbuilt('declaration.member.property.private_name.type', value);
 	}
 };
-type declaration_member_property_private_name$499_value$Item = _I22;
-const declaration_member_property_private_name$499_value = (
+type declaration_member_property_private_name$500_value$Item = _I22;
+const declaration_member_property_private_name$500_value = (
 	value: declaration_member_property_private_name$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -71763,8 +71403,8 @@ const declaration_member_property_private_name$499_value = (
 			return unbuilt('declaration.member.property.private_name.value', value);
 	}
 };
-type declaration_member_property_protected$499_attributes$Item = _I17;
-const declaration_member_property_protected$499_attributes = (
+type declaration_member_property_protected$500_attributes$Item = _I17;
+const declaration_member_property_protected$500_attributes = (
 	value: declaration_member_property_protected$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -71791,8 +71431,8 @@ const declaration_member_property_protected$499_attributes = (
 			return unbuilt('declaration.member.property.protected.attributes', value);
 	}
 };
-type declaration_member_property_protected$499_name$Item = _I19;
-const declaration_member_property_protected$499_name = (value: declaration_member_property_protected$Slots['name']) => {
+type declaration_member_property_protected$500_name$Item = _I19;
+const declaration_member_property_protected$500_name = (value: declaration_member_property_protected$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -71880,8 +71520,8 @@ const declaration_member_property_protected$499_name = (value: declaration_membe
 			return unbuilt('declaration.member.property.protected.name', value);
 	}
 };
-type declaration_member_property_protected$499_type$Item = _I3;
-const declaration_member_property_protected$499_type = (value: declaration_member_property_protected$Slots['type']) => {
+type declaration_member_property_protected$500_type$Item = _I3;
+const declaration_member_property_protected$500_type = (value: declaration_member_property_protected$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -71903,7 +71543,7 @@ const declaration_member_property_protected$499_type = (value: declaration_membe
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -71945,7 +71585,7 @@ const declaration_member_property_protected$499_type = (value: declaration_membe
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -72115,8 +71755,8 @@ const declaration_member_property_protected$499_type = (value: declaration_membe
 			return unbuilt('declaration.member.property.protected.type', value);
 	}
 };
-type declaration_member_property_protected$499_value$Item = _I22;
-const declaration_member_property_protected$499_value = (
+type declaration_member_property_protected$500_value$Item = _I22;
+const declaration_member_property_protected$500_value = (
 	value: declaration_member_property_protected$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -72473,8 +72113,8 @@ const declaration_member_property_protected$499_value = (
 			return unbuilt('declaration.member.property.protected.value', value);
 	}
 };
-type declaration_member_property_public$499_attributes$Item = _I17;
-const declaration_member_property_public$499_attributes = (
+type declaration_member_property_public$500_attributes$Item = _I17;
+const declaration_member_property_public$500_attributes = (
 	value: declaration_member_property_public$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -72501,8 +72141,8 @@ const declaration_member_property_public$499_attributes = (
 			return unbuilt('declaration.member.property.public.attributes', value);
 	}
 };
-type declaration_member_property_public$499_name$Item = _I19;
-const declaration_member_property_public$499_name = (value: declaration_member_property_public$Slots['name']) => {
+type declaration_member_property_public$500_name$Item = _I19;
+const declaration_member_property_public$500_name = (value: declaration_member_property_public$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -72590,8 +72230,8 @@ const declaration_member_property_public$499_name = (value: declaration_member_p
 			return unbuilt('declaration.member.property.public.name', value);
 	}
 };
-type declaration_member_property_public$499_type$Item = _I3;
-const declaration_member_property_public$499_type = (value: declaration_member_property_public$Slots['type']) => {
+type declaration_member_property_public$500_type$Item = _I3;
+const declaration_member_property_public$500_type = (value: declaration_member_property_public$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -72613,7 +72253,7 @@ const declaration_member_property_public$499_type = (value: declaration_member_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -72655,7 +72295,7 @@ const declaration_member_property_public$499_type = (value: declaration_member_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -72825,8 +72465,8 @@ const declaration_member_property_public$499_type = (value: declaration_member_p
 			return unbuilt('declaration.member.property.public.type', value);
 	}
 };
-type declaration_member_property_public$499_value$Item = _I22;
-const declaration_member_property_public$499_value = (value: declaration_member_property_public$Slots['value']) => {
+type declaration_member_property_public$500_value$Item = _I22;
+const declaration_member_property_public$500_value = (value: declaration_member_property_public$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -73181,8 +72821,8 @@ const declaration_member_property_public$499_value = (value: declaration_member_
 			return unbuilt('declaration.member.property.public.value', value);
 	}
 };
-type declaration_member_property_signature_abstract$499_attributes$Item = _I17;
-const declaration_member_property_signature_abstract$499_attributes = (
+type declaration_member_property_signature_abstract$500_attributes$Item = _I17;
+const declaration_member_property_signature_abstract$500_attributes = (
 	value: declaration_member_property_signature_abstract$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -73209,8 +72849,8 @@ const declaration_member_property_signature_abstract$499_attributes = (
 			return unbuilt('declaration.member.property.signature.abstract.attributes', value);
 	}
 };
-type declaration_member_property_signature_abstract$499_name$Item = _I19;
-const declaration_member_property_signature_abstract$499_name = (
+type declaration_member_property_signature_abstract$500_name$Item = _I19;
+const declaration_member_property_signature_abstract$500_name = (
 	value: declaration_member_property_signature_abstract$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -73301,8 +72941,8 @@ const declaration_member_property_signature_abstract$499_name = (
 			return unbuilt('declaration.member.property.signature.abstract.name', value);
 	}
 };
-type declaration_member_property_signature_abstract$499_type$Item = _I3;
-const declaration_member_property_signature_abstract$499_type = (
+type declaration_member_property_signature_abstract$500_type$Item = _I3;
+const declaration_member_property_signature_abstract$500_type = (
 	value: declaration_member_property_signature_abstract$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -73326,7 +72966,7 @@ const declaration_member_property_signature_abstract$499_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -73368,7 +73008,7 @@ const declaration_member_property_signature_abstract$499_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -73539,8 +73179,8 @@ const declaration_member_property_signature_abstract$499_type = (
 			return unbuilt('declaration.member.property.signature.abstract.type', value);
 	}
 };
-type declaration_member_property_signature_abstract$499_value$Item = _I22;
-const declaration_member_property_signature_abstract$499_value = (
+type declaration_member_property_signature_abstract$500_value$Item = _I22;
+const declaration_member_property_signature_abstract$500_value = (
 	value: declaration_member_property_signature_abstract$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -73898,8 +73538,8 @@ const declaration_member_property_signature_abstract$499_value = (
 			return unbuilt('declaration.member.property.signature.abstract.value', value);
 	}
 };
-type declaration_member_property_signature_abstract_private$499_attributes$Item = _I17;
-const declaration_member_property_signature_abstract_private$499_attributes = (
+type declaration_member_property_signature_abstract_private$500_attributes$Item = _I17;
+const declaration_member_property_signature_abstract_private$500_attributes = (
 	value: declaration_member_property_signature_abstract_private$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -73927,8 +73567,8 @@ const declaration_member_property_signature_abstract_private$499_attributes = (
 			return unbuilt('declaration.member.property.signature.abstract.private.attributes', value);
 	}
 };
-type declaration_member_property_signature_abstract_private$499_name$Item = _I19;
-const declaration_member_property_signature_abstract_private$499_name = (
+type declaration_member_property_signature_abstract_private$500_name$Item = _I19;
+const declaration_member_property_signature_abstract_private$500_name = (
 	value: declaration_member_property_signature_abstract_private$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -74019,8 +73659,8 @@ const declaration_member_property_signature_abstract_private$499_name = (
 			return unbuilt('declaration.member.property.signature.abstract.private.name', value);
 	}
 };
-type declaration_member_property_signature_abstract_private$499_type$Item = _I3;
-const declaration_member_property_signature_abstract_private$499_type = (
+type declaration_member_property_signature_abstract_private$500_type$Item = _I3;
+const declaration_member_property_signature_abstract_private$500_type = (
 	value: declaration_member_property_signature_abstract_private$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -74044,7 +73684,7 @@ const declaration_member_property_signature_abstract_private$499_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -74086,7 +73726,7 @@ const declaration_member_property_signature_abstract_private$499_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -74257,8 +73897,8 @@ const declaration_member_property_signature_abstract_private$499_type = (
 			return unbuilt('declaration.member.property.signature.abstract.private.type', value);
 	}
 };
-type declaration_member_property_signature_abstract_private$499_value$Item = _I22;
-const declaration_member_property_signature_abstract_private$499_value = (
+type declaration_member_property_signature_abstract_private$500_value$Item = _I22;
+const declaration_member_property_signature_abstract_private$500_value = (
 	value: declaration_member_property_signature_abstract_private$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -74616,8 +74256,8 @@ const declaration_member_property_signature_abstract_private$499_value = (
 			return unbuilt('declaration.member.property.signature.abstract.private.value', value);
 	}
 };
-type declaration_member_property_signature_abstract_protected$499_attributes$Item = _I17;
-const declaration_member_property_signature_abstract_protected$499_attributes = (
+type declaration_member_property_signature_abstract_protected$500_attributes$Item = _I17;
+const declaration_member_property_signature_abstract_protected$500_attributes = (
 	value: declaration_member_property_signature_abstract_protected$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -74645,8 +74285,8 @@ const declaration_member_property_signature_abstract_protected$499_attributes = 
 			return unbuilt('declaration.member.property.signature.abstract.protected.attributes', value);
 	}
 };
-type declaration_member_property_signature_abstract_protected$499_name$Item = _I19;
-const declaration_member_property_signature_abstract_protected$499_name = (
+type declaration_member_property_signature_abstract_protected$500_name$Item = _I19;
+const declaration_member_property_signature_abstract_protected$500_name = (
 	value: declaration_member_property_signature_abstract_protected$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -74737,8 +74377,8 @@ const declaration_member_property_signature_abstract_protected$499_name = (
 			return unbuilt('declaration.member.property.signature.abstract.protected.name', value);
 	}
 };
-type declaration_member_property_signature_abstract_protected$499_type$Item = _I3;
-const declaration_member_property_signature_abstract_protected$499_type = (
+type declaration_member_property_signature_abstract_protected$500_type$Item = _I3;
+const declaration_member_property_signature_abstract_protected$500_type = (
 	value: declaration_member_property_signature_abstract_protected$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -74762,7 +74402,7 @@ const declaration_member_property_signature_abstract_protected$499_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -74804,7 +74444,7 @@ const declaration_member_property_signature_abstract_protected$499_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -74975,8 +74615,8 @@ const declaration_member_property_signature_abstract_protected$499_type = (
 			return unbuilt('declaration.member.property.signature.abstract.protected.type', value);
 	}
 };
-type declaration_member_property_signature_abstract_protected$499_value$Item = _I22;
-const declaration_member_property_signature_abstract_protected$499_value = (
+type declaration_member_property_signature_abstract_protected$500_value$Item = _I22;
+const declaration_member_property_signature_abstract_protected$500_value = (
 	value: declaration_member_property_signature_abstract_protected$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -75334,8 +74974,8 @@ const declaration_member_property_signature_abstract_protected$499_value = (
 			return unbuilt('declaration.member.property.signature.abstract.protected.value', value);
 	}
 };
-type declaration_member_property_signature_abstract_public$499_attributes$Item = _I17;
-const declaration_member_property_signature_abstract_public$499_attributes = (
+type declaration_member_property_signature_abstract_public$500_attributes$Item = _I17;
+const declaration_member_property_signature_abstract_public$500_attributes = (
 	value: declaration_member_property_signature_abstract_public$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
@@ -75363,8 +75003,8 @@ const declaration_member_property_signature_abstract_public$499_attributes = (
 			return unbuilt('declaration.member.property.signature.abstract.public.attributes', value);
 	}
 };
-type declaration_member_property_signature_abstract_public$499_name$Item = _I19;
-const declaration_member_property_signature_abstract_public$499_name = (
+type declaration_member_property_signature_abstract_public$500_name$Item = _I19;
+const declaration_member_property_signature_abstract_public$500_name = (
 	value: declaration_member_property_signature_abstract_public$Slots['name']
 ) => {
 	if (typeof value === 'string') {
@@ -75455,8 +75095,8 @@ const declaration_member_property_signature_abstract_public$499_name = (
 			return unbuilt('declaration.member.property.signature.abstract.public.name', value);
 	}
 };
-type declaration_member_property_signature_abstract_public$499_type$Item = _I3;
-const declaration_member_property_signature_abstract_public$499_type = (
+type declaration_member_property_signature_abstract_public$500_type$Item = _I3;
+const declaration_member_property_signature_abstract_public$500_type = (
 	value: declaration_member_property_signature_abstract_public$Slots['type']
 ) => {
 	if (typeof value === 'string') {
@@ -75480,7 +75120,7 @@ const declaration_member_property_signature_abstract_public$499_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -75522,7 +75162,7 @@ const declaration_member_property_signature_abstract_public$499_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -75693,8 +75333,8 @@ const declaration_member_property_signature_abstract_public$499_type = (
 			return unbuilt('declaration.member.property.signature.abstract.public.type', value);
 	}
 };
-type declaration_member_property_signature_abstract_public$499_value$Item = _I22;
-const declaration_member_property_signature_abstract_public$499_value = (
+type declaration_member_property_signature_abstract_public$500_value$Item = _I22;
+const declaration_member_property_signature_abstract_public$500_value = (
 	value: declaration_member_property_signature_abstract_public$Slots['value']
 ) => {
 	if (typeof value === 'string') {
@@ -76181,7 +75821,7 @@ const declaration_member_signature_call$362_receiver = (value: declaration_membe
 		return unnumbered('declaration.member.signature.call.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('declaration.member.signature.call.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.signature.call.receiver', value);
@@ -76189,7 +75829,7 @@ const declaration_member_signature_call$362_receiver = (value: declaration_membe
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.signature.call.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('declaration.member.signature.call.receiver', value);
 	}
@@ -76219,7 +75859,7 @@ const declaration_member_signature_call$362_returnType = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -76261,7 +75901,7 @@ const declaration_member_signature_call$362_returnType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -76552,7 +76192,7 @@ const declaration_member_signature_construct$368_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -76594,7 +76234,7 @@ const declaration_member_signature_construct$368_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -76817,7 +76457,7 @@ const declaration_member_signature_index$369_indexType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -76855,7 +76495,7 @@ const declaration_member_signature_index$369_indexType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -77076,7 +76716,7 @@ const declaration_member_signature_index$369_type = (value: declaration_member_s
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -77118,7 +76758,7 @@ const declaration_member_signature_index$369_type = (value: declaration_member_s
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -77339,8 +76979,8 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -77384,15 +77024,15 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -77810,7 +77450,7 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -77825,40 +77465,40 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.member.static_block.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -78037,8 +77677,8 @@ const declaration_module$317_statements = (value: declaration_module$Slots['stat
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -78082,15 +77722,15 @@ const declaration_module$317_statements = (value: declaration_module$Slots['stat
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -78508,7 +78148,7 @@ const declaration_module$317_statements = (value: declaration_module$Slots['stat
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -78523,40 +78163,40 @@ const declaration_module$317_statements = (value: declaration_module$Slots['stat
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.module.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -78737,8 +78377,8 @@ const declaration_module_external$316_statements = (value: declaration_module_ex
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 390, 415, 416, 417, 434, 493, 494, 503, 504,
-					505, 506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 390, 415, 416, 417, 434, 494, 495, 504, 505,
+					506, 507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -78781,15 +78421,15 @@ const declaration_module_external$316_statements = (value: declaration_module_ex
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -79208,7 +78848,7 @@ const declaration_module_external$316_statements = (value: declaration_module_ex
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -79223,40 +78863,40 @@ const declaration_module_external$316_statements = (value: declaration_module_ex
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.module.external.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -79401,8 +79041,8 @@ const declaration_module_global$390_statements = (value: declaration_module_glob
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -79446,15 +79086,15 @@ const declaration_module_global$390_statements = (value: declaration_module_glob
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -79872,7 +79512,7 @@ const declaration_module_global$390_statements = (value: declaration_module_glob
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -79887,40 +79527,40 @@ const declaration_module_global$390_statements = (value: declaration_module_glob
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('declaration.module.global.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -80472,7 +80112,7 @@ const declaration_parameter$329_type = (value: declaration_parameter$330_329_480
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -80514,7 +80154,7 @@ const declaration_parameter$329_type = (value: declaration_parameter$330_329_480
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -81142,7 +80782,7 @@ const declaration_parameter$330_type = (value: declaration_parameter$330_329_480
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -81184,7 +80824,7 @@ const declaration_parameter$330_type = (value: declaration_parameter$330_329_480
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -81458,7 +81098,7 @@ const declaration_parameter$463_type = (value: declaration_parameter$463$Slots['
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -81500,7 +81140,7 @@ const declaration_parameter$463_type = (value: declaration_parameter$463$Slots['
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -82128,7 +81768,7 @@ const declaration_parameter$480_type = (value: declaration_parameter$330_329_480
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -82170,7 +81810,7 @@ const declaration_parameter$480_type = (value: declaration_parameter$330_329_480
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -82802,7 +82442,7 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -82844,7 +82484,7 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -83476,7 +83116,7 @@ const declaration_parameter_private$330_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -83518,7 +83158,7 @@ const declaration_parameter_private$330_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -83792,7 +83432,7 @@ const declaration_parameter_private$463_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -83834,7 +83474,7 @@ const declaration_parameter_private$463_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -84466,7 +84106,7 @@ const declaration_parameter_private$480_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -84508,7 +84148,7 @@ const declaration_parameter_private$480_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -85140,7 +84780,7 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -85182,7 +84822,7 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -85814,7 +85454,7 @@ const declaration_parameter_protected$330_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -85856,7 +85496,7 @@ const declaration_parameter_protected$330_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -86132,7 +85772,7 @@ const declaration_parameter_protected$463_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -86174,7 +85814,7 @@ const declaration_parameter_protected$463_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -86806,7 +86446,7 @@ const declaration_parameter_protected$480_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -86848,7 +86488,7 @@ const declaration_parameter_protected$480_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -87478,7 +87118,7 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -87520,7 +87160,7 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -88150,7 +87790,7 @@ const declaration_parameter_public$330_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -88192,7 +87832,7 @@ const declaration_parameter_public$330_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -88466,7 +88106,7 @@ const declaration_parameter_public$463_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -88508,7 +88148,7 @@ const declaration_parameter_public$463_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -89138,7 +88778,7 @@ const declaration_parameter_public$480_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -89180,7 +88820,7 @@ const declaration_parameter_public$480_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -89350,8 +88990,8 @@ const declaration_parameter_public$480_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_receiver$516_attributes$Item = _I17;
-const declaration_parameter_receiver$516_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
+type declaration_parameter_receiver$517_attributes$Item = _I17;
+const declaration_parameter_receiver$517_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.receiver.attributes', value);
 	}
@@ -89372,8 +89012,8 @@ const declaration_parameter_receiver$516_attributes = (value: declaration_parame
 			return unbuilt('declaration.parameter.receiver.attributes', value);
 	}
 };
-type declaration_parameter_receiver$516_default$Item = _I22;
-const declaration_parameter_receiver$516_default = (value: declaration_parameter_receiver$Slots['default']) => {
+type declaration_parameter_receiver$517_default$Item = _I22;
+const declaration_parameter_receiver$517_default = (value: declaration_parameter_receiver$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -89728,8 +89368,8 @@ const declaration_parameter_receiver$516_default = (value: declaration_parameter
 			return unbuilt('declaration.parameter.receiver.default', value);
 	}
 };
-type declaration_parameter_receiver$516_type$Item = _I3;
-const declaration_parameter_receiver$516_type = (value: declaration_parameter_receiver$Slots['type']) => {
+type declaration_parameter_receiver$517_type$Item = _I3;
+const declaration_parameter_receiver$517_type = (value: declaration_parameter_receiver$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -89751,7 +89391,7 @@ const declaration_parameter_receiver$516_type = (value: declaration_parameter_re
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -89793,7 +89433,7 @@ const declaration_parameter_receiver$516_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -90035,7 +89675,7 @@ const declaration_type_alias$326_value = (value: declaration_type_alias$Slots['v
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -90073,7 +89713,7 @@ const declaration_type_alias$326_value = (value: declaration_type_alias$Slots['v
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -90305,9 +89945,9 @@ const declaration_type_class$251_extends = (value: declaration_type_class$Slots[
 			seated(
 				value,
 				[
-					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
-					255, 257, 261, 262, 263, 264, 265, 267, 269, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286, 287,
-					288, 304, 308, 309, 310, 311, 347, 423, 424, 425, 435, 436, 437, 438, 439, 440, 441, 447, 448
+					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 243, 247, 250, 253, 255, 261, 262,
+					264, 265, 278, 279, 281, 282, 283, 284, 285, 286, 287, 288, 304, 311, 347, 423, 435, 436, 437, 438, 439, 447,
+					448
 				]
 			)
 		)
@@ -90316,132 +89956,6 @@ const declaration_type_class$251_extends = (value: declaration_type_class$Slots[
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.extends', value);
 	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$267(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'compound.and':
-		case 'expression.assignment.compound.and':
-			return expression_assignment_compound_and$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.coalesce':
-		case 'expression.assignment.compound.coalesce':
-			return expression_assignment_compound_coalesce$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.exponent':
-		case 'expression.assignment.compound.exponent':
-			return expression_assignment_compound_exponent$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'compound.or':
-		case 'expression.assignment.compound.or':
-			return expression_assignment_compound_or$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return expression_assignment_compound_shift_right_unsigned$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$263(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$425(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$425(value);
-		case 'arithmetic.exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$425(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$425(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$425(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$425(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$425(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$425(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$425(value);
-		case 'binary.coalesce':
-		case 'expression.binary.coalesce':
-			return expression_binary_coalesce$425(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$425(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$425(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$425(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$425(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$425(value);
-		case 'loose_equal':
-		case 'expression.binary.comparison.loose_equal':
-			return expression_binary_comparison_loose_equal$425(value);
-		case 'loose_not_equal':
-		case 'expression.binary.comparison.loose_not_equal':
-			return expression_binary_comparison_loose_not_equal$425(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$425(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$425(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$425(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return expression_binary_membership_in$424(value);
-		case 'instanceof':
-		case 'expression.binary.membership.instanceof':
-			return expression_binary_membership_instanceof$425(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$425(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$425(value);
-		case 'right_unsigned':
-		case 'expression.binary.shift.right_unsigned':
-			return expression_binary_shift_right_unsigned$425(value);
 		case 'call':
 		case 'expression.call':
 			if (
@@ -90467,18 +89981,9 @@ const declaration_type_class$251_extends = (value: declaration_type_class$Slots[
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$436(value);
-		case 'assertion':
-		case 'expression.cast.assertion':
-			return expression_cast_assertion$309(value);
-		case 'angle_bracket':
-		case 'expression.cast.assertion.angle_bracket':
-			return expression_cast_assertion_angle_bracket$308(value);
 		case 'non_null':
 		case 'expression.cast.non_null':
 			return expression_cast_non_null$304(value);
-		case 'satisfies':
-		case 'expression.cast.satisfies':
-			return expression_cast_satisfies$310(value);
 		case 'class':
 		case 'expression.class':
 			return expression_class$250(value);
@@ -90488,18 +89993,12 @@ const declaration_type_class$251_extends = (value: declaration_type_class$Slots[
 		case 'object':
 		case 'expression.collection.object':
 			return expression_collection_object$243(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$273(value);
 		case 'function':
 		case 'expression.function':
 			if ((value.$modifiers ?? []).includes('generator')) return expression_function$255(value);
 			return expression_function$253(value);
 		case 'expression.instantiation':
 			return expression_instantiation$311(value);
-		case 'lambda':
-		case 'expression.lambda':
-			return expression_lambda$257(value);
 		case 'expression.member':
 			return expression_member$264(value);
 		case 'parenthesized':
@@ -90508,43 +90007,6 @@ const declaration_type_class$251_extends = (value: declaration_type_class$Slots[
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$265(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$275(value);
-		case 'delete':
-		case 'expression.unary.delete':
-			return expression_unary_delete$275(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$275(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$275(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$275(value);
-		case 'typeof':
-		case 'expression.unary.typeof':
-			return expression_unary_typeof$275(value);
-		case 'void':
-		case 'expression.unary.void':
-			return expression_unary_void$275(value);
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_decrement$441(value);
-			return expression_update_decrement$440(value);
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_increment$441(value);
-			return expression_update_increment$440(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$242(value);
-		case 'delegate':
-		case 'expression.yield.delegate':
-			return expression_yield_delegate$242(value);
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
@@ -90645,7 +90107,7 @@ const declaration_type_class$251_implements = (value: declaration_type_class$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -90683,7 +90145,7 @@ const declaration_type_class$251_implements = (value: declaration_type_class$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -90876,7 +90338,7 @@ const declaration_type_class$251_implements$1 = (value: declaration_type_class$S
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -90914,7 +90376,7 @@ const declaration_type_class$251_implements$1 = (value: declaration_type_class$S
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -91103,7 +90565,7 @@ const declaration_type_class$251_members$item = (value: declaration_type_class$S
 		if (seated(value, [294, 378, 410, 411, 427, 428])) return value;
 		if (seated(value, [297, 486, 487, 488])) return b.classBodyMemberMethod({ methodDefinition: value });
 		if (seated(value, [305, 489, 490, 491])) return b.classBodyMemberMethodSig(value);
-		if (seated(value, [302, 306, 369, 495, 496, 497, 498, 499, 500])) return b.classBodyMemberDeclaration(value);
+		if (seated(value, [302, 306, 369, 496, 497, 498, 499, 500, 501])) return b.classBodyMemberDeclaration(value);
 		return unseated('declaration.type.class.members', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.members', value);
@@ -91143,16 +90605,16 @@ const declaration_type_class$251_members$item = (value: declaration_type_class$S
 			return b.classBodyMemberMethodSig(declaration_member_accessor_getter_signature$490(value));
 		case 'getter.signature.abstract':
 		case 'declaration.member.accessor.getter.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract$497(value));
 		case 'getter.signature.abstract.private':
 		case 'declaration.member.accessor.getter.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_private$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_private$497(value));
 		case 'getter.signature.abstract.protected':
 		case 'declaration.member.accessor.getter.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_protected$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_protected$497(value));
 		case 'getter.signature.abstract.public':
 		case 'declaration.member.accessor.getter.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_public$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_public$497(value));
 		case 'getter.signature.private':
 		case 'declaration.member.accessor.getter.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_accessor_getter_signature_private$490(value));
@@ -91200,16 +90662,16 @@ const declaration_type_class$251_members$item = (value: declaration_type_class$S
 			return b.classBodyMemberMethodSig(declaration_member_accessor_setter_signature$491(value));
 		case 'setter.signature.abstract':
 		case 'declaration.member.accessor.setter.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract$498(value));
 		case 'setter.signature.abstract.private':
 		case 'declaration.member.accessor.setter.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_private$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_private$498(value));
 		case 'setter.signature.abstract.protected':
 		case 'declaration.member.accessor.setter.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_protected$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_protected$498(value));
 		case 'setter.signature.abstract.public':
 		case 'declaration.member.accessor.setter.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_public$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_public$498(value));
 		case 'setter.signature.private':
 		case 'declaration.member.accessor.setter.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_accessor_setter_signature_private$491(value));
@@ -91248,49 +90710,49 @@ const declaration_type_class$251_members$item = (value: declaration_type_class$S
 			return declaration_member_constructor_signature_public$411(value);
 		case 'field':
 		case 'declaration.member.field':
-			return b.classBodyMemberDeclaration(declaration_member_field$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field$499(value));
 		case 'field.definite':
 		case 'declaration.member.field.definite':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite$499(value));
 		case 'field.definite.private':
 		case 'declaration.member.field.definite.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_private$499(value));
 		case 'field.definite.private_name':
 		case 'declaration.member.field.definite.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_private_name$499(value));
 		case 'field.definite.protected':
 		case 'declaration.member.field.definite.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_protected$499(value));
 		case 'field.definite.public':
 		case 'declaration.member.field.definite.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_public$499(value));
 		case 'optional':
 		case 'declaration.member.field.optional':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional$499(value));
 		case 'optional.private':
 		case 'declaration.member.field.optional.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_private$499(value));
 		case 'optional.private_name':
 		case 'declaration.member.field.optional.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_private_name$499(value));
 		case 'optional.protected':
 		case 'declaration.member.field.optional.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_protected$499(value));
 		case 'optional.public':
 		case 'declaration.member.field.optional.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_public$499(value));
 		case 'field.private':
 		case 'declaration.member.field.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_private$499(value));
 		case 'field.private_name':
 		case 'declaration.member.field.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_private_name$499(value));
 		case 'field.protected':
 		case 'declaration.member.field.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_protected$499(value));
 		case 'field.public':
 		case 'declaration.member.field.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_public$499(value));
 		case 'method':
 		case 'declaration.member.method':
 			return b.classBodyMemberMethod({
@@ -91326,16 +90788,16 @@ const declaration_type_class$251_members$item = (value: declaration_type_class$S
 			return b.classBodyMemberMethodSig(declaration_member_method_signature$489(value));
 		case 'method.signature.abstract':
 		case 'declaration.member.method.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract$496(value));
 		case 'method.signature.abstract.private':
 		case 'declaration.member.method.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_private$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_private$496(value));
 		case 'method.signature.abstract.protected':
 		case 'declaration.member.method.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_protected$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_protected$496(value));
 		case 'method.signature.abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_public$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_public$496(value));
 		case 'method.signature.private':
 		case 'declaration.member.method.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_method_signature_private$489(value));
@@ -91395,46 +90857,46 @@ const declaration_type_class$251_members$item = (value: declaration_type_class$S
 			});
 		case 'property':
 		case 'declaration.member.property':
-			return b.classBodyMemberDeclaration(declaration_member_property$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property$500(value));
 		case 'property.definite':
 		case 'declaration.member.property.definite':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite$501(value));
 		case 'property.definite.private':
 		case 'declaration.member.property.definite.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_private$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_private$501(value));
 		case 'property.definite.private_name':
 		case 'declaration.member.property.definite.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_private_name$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_private_name$501(value));
 		case 'property.definite.protected':
 		case 'declaration.member.property.definite.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_protected$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_protected$501(value));
 		case 'property.definite.public':
 		case 'declaration.member.property.definite.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_public$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_public$501(value));
 		case 'property.private':
 		case 'declaration.member.property.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_private$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_private$500(value));
 		case 'property.private_name':
 		case 'declaration.member.property.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_property_private_name$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_private_name$500(value));
 		case 'property.protected':
 		case 'declaration.member.property.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_protected$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_protected$500(value));
 		case 'property.public':
 		case 'declaration.member.property.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_public$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_public$500(value));
 		case 'property.signature.abstract':
 		case 'declaration.member.property.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$500(value));
 		case 'property.signature.abstract.private':
 		case 'declaration.member.property.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$500(value));
 		case 'property.signature.abstract.protected':
 		case 'declaration.member.property.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$500(value));
 		case 'property.signature.abstract.public':
 		case 'declaration.member.property.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$500(value));
 		case 'index':
 		case 'declaration.member.signature.index':
 			return b.classBodyMemberDeclaration(declaration_member_signature_index$369(value));
@@ -91556,9 +91018,9 @@ const declaration_type_class$315_extends = (value: declaration_type_class$Slots[
 			seated(
 				value,
 				[
-					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
-					255, 257, 261, 262, 263, 264, 265, 267, 269, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286, 287,
-					288, 304, 308, 309, 310, 311, 347, 423, 424, 425, 435, 436, 437, 438, 439, 440, 441, 447, 448
+					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 243, 247, 250, 253, 255, 261, 262,
+					264, 265, 278, 279, 281, 282, 283, 284, 285, 286, 287, 288, 304, 311, 347, 423, 435, 436, 437, 438, 439, 447,
+					448
 				]
 			)
 		)
@@ -91567,132 +91029,6 @@ const declaration_type_class$315_extends = (value: declaration_type_class$Slots[
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.extends', value);
 	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$267(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'compound.and':
-		case 'expression.assignment.compound.and':
-			return expression_assignment_compound_and$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.coalesce':
-		case 'expression.assignment.compound.coalesce':
-			return expression_assignment_compound_coalesce$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.exponent':
-		case 'expression.assignment.compound.exponent':
-			return expression_assignment_compound_exponent$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'compound.or':
-		case 'expression.assignment.compound.or':
-			return expression_assignment_compound_or$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return expression_assignment_compound_shift_right_unsigned$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$263(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$425(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$425(value);
-		case 'arithmetic.exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$425(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$425(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$425(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$425(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$425(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$425(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$425(value);
-		case 'binary.coalesce':
-		case 'expression.binary.coalesce':
-			return expression_binary_coalesce$425(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$425(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$425(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$425(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$425(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$425(value);
-		case 'loose_equal':
-		case 'expression.binary.comparison.loose_equal':
-			return expression_binary_comparison_loose_equal$425(value);
-		case 'loose_not_equal':
-		case 'expression.binary.comparison.loose_not_equal':
-			return expression_binary_comparison_loose_not_equal$425(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$425(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$425(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$425(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return expression_binary_membership_in$424(value);
-		case 'instanceof':
-		case 'expression.binary.membership.instanceof':
-			return expression_binary_membership_instanceof$425(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$425(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$425(value);
-		case 'right_unsigned':
-		case 'expression.binary.shift.right_unsigned':
-			return expression_binary_shift_right_unsigned$425(value);
 		case 'call':
 		case 'expression.call':
 			if (
@@ -91718,18 +91054,9 @@ const declaration_type_class$315_extends = (value: declaration_type_class$Slots[
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$436(value);
-		case 'assertion':
-		case 'expression.cast.assertion':
-			return expression_cast_assertion$309(value);
-		case 'angle_bracket':
-		case 'expression.cast.assertion.angle_bracket':
-			return expression_cast_assertion_angle_bracket$308(value);
 		case 'non_null':
 		case 'expression.cast.non_null':
 			return expression_cast_non_null$304(value);
-		case 'satisfies':
-		case 'expression.cast.satisfies':
-			return expression_cast_satisfies$310(value);
 		case 'class':
 		case 'expression.class':
 			return expression_class$250(value);
@@ -91739,18 +91066,12 @@ const declaration_type_class$315_extends = (value: declaration_type_class$Slots[
 		case 'object':
 		case 'expression.collection.object':
 			return expression_collection_object$243(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$273(value);
 		case 'function':
 		case 'expression.function':
 			if ((value.$modifiers ?? []).includes('generator')) return expression_function$255(value);
 			return expression_function$253(value);
 		case 'expression.instantiation':
 			return expression_instantiation$311(value);
-		case 'lambda':
-		case 'expression.lambda':
-			return expression_lambda$257(value);
 		case 'expression.member':
 			return expression_member$264(value);
 		case 'parenthesized':
@@ -91759,43 +91080,6 @@ const declaration_type_class$315_extends = (value: declaration_type_class$Slots[
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$265(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$275(value);
-		case 'delete':
-		case 'expression.unary.delete':
-			return expression_unary_delete$275(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$275(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$275(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$275(value);
-		case 'typeof':
-		case 'expression.unary.typeof':
-			return expression_unary_typeof$275(value);
-		case 'void':
-		case 'expression.unary.void':
-			return expression_unary_void$275(value);
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_decrement$441(value);
-			return expression_update_decrement$440(value);
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_increment$441(value);
-			return expression_update_increment$440(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$242(value);
-		case 'delegate':
-		case 'expression.yield.delegate':
-			return expression_yield_delegate$242(value);
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
@@ -91896,7 +91180,7 @@ const declaration_type_class$315_implements = (value: declaration_type_class$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -91934,7 +91218,7 @@ const declaration_type_class$315_implements = (value: declaration_type_class$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -92127,7 +91411,7 @@ const declaration_type_class$315_implements$1 = (value: declaration_type_class$S
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -92165,7 +91449,7 @@ const declaration_type_class$315_implements$1 = (value: declaration_type_class$S
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -92354,7 +91638,7 @@ const declaration_type_class$315_members$item = (value: declaration_type_class$S
 		if (seated(value, [294, 378, 410, 411, 427, 428])) return value;
 		if (seated(value, [297, 486, 487, 488])) return b.classBodyMemberMethod({ methodDefinition: value });
 		if (seated(value, [305, 489, 490, 491])) return b.classBodyMemberMethodSig(value);
-		if (seated(value, [302, 306, 369, 495, 496, 497, 498, 499, 500])) return b.classBodyMemberDeclaration(value);
+		if (seated(value, [302, 306, 369, 496, 497, 498, 499, 500, 501])) return b.classBodyMemberDeclaration(value);
 		return unseated('declaration.type.class.members', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.members', value);
@@ -92394,16 +91678,16 @@ const declaration_type_class$315_members$item = (value: declaration_type_class$S
 			return b.classBodyMemberMethodSig(declaration_member_accessor_getter_signature$490(value));
 		case 'getter.signature.abstract':
 		case 'declaration.member.accessor.getter.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract$497(value));
 		case 'getter.signature.abstract.private':
 		case 'declaration.member.accessor.getter.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_private$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_private$497(value));
 		case 'getter.signature.abstract.protected':
 		case 'declaration.member.accessor.getter.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_protected$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_protected$497(value));
 		case 'getter.signature.abstract.public':
 		case 'declaration.member.accessor.getter.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_public$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_public$497(value));
 		case 'getter.signature.private':
 		case 'declaration.member.accessor.getter.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_accessor_getter_signature_private$490(value));
@@ -92451,16 +91735,16 @@ const declaration_type_class$315_members$item = (value: declaration_type_class$S
 			return b.classBodyMemberMethodSig(declaration_member_accessor_setter_signature$491(value));
 		case 'setter.signature.abstract':
 		case 'declaration.member.accessor.setter.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract$498(value));
 		case 'setter.signature.abstract.private':
 		case 'declaration.member.accessor.setter.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_private$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_private$498(value));
 		case 'setter.signature.abstract.protected':
 		case 'declaration.member.accessor.setter.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_protected$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_protected$498(value));
 		case 'setter.signature.abstract.public':
 		case 'declaration.member.accessor.setter.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_public$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_public$498(value));
 		case 'setter.signature.private':
 		case 'declaration.member.accessor.setter.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_accessor_setter_signature_private$491(value));
@@ -92499,49 +91783,49 @@ const declaration_type_class$315_members$item = (value: declaration_type_class$S
 			return declaration_member_constructor_signature_public$411(value);
 		case 'field':
 		case 'declaration.member.field':
-			return b.classBodyMemberDeclaration(declaration_member_field$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field$499(value));
 		case 'field.definite':
 		case 'declaration.member.field.definite':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite$499(value));
 		case 'field.definite.private':
 		case 'declaration.member.field.definite.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_private$499(value));
 		case 'field.definite.private_name':
 		case 'declaration.member.field.definite.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_private_name$499(value));
 		case 'field.definite.protected':
 		case 'declaration.member.field.definite.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_protected$499(value));
 		case 'field.definite.public':
 		case 'declaration.member.field.definite.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_public$499(value));
 		case 'optional':
 		case 'declaration.member.field.optional':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional$499(value));
 		case 'optional.private':
 		case 'declaration.member.field.optional.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_private$499(value));
 		case 'optional.private_name':
 		case 'declaration.member.field.optional.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_private_name$499(value));
 		case 'optional.protected':
 		case 'declaration.member.field.optional.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_protected$499(value));
 		case 'optional.public':
 		case 'declaration.member.field.optional.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_public$499(value));
 		case 'field.private':
 		case 'declaration.member.field.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_private$499(value));
 		case 'field.private_name':
 		case 'declaration.member.field.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_private_name$499(value));
 		case 'field.protected':
 		case 'declaration.member.field.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_protected$499(value));
 		case 'field.public':
 		case 'declaration.member.field.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_public$499(value));
 		case 'method':
 		case 'declaration.member.method':
 			return b.classBodyMemberMethod({
@@ -92577,16 +91861,16 @@ const declaration_type_class$315_members$item = (value: declaration_type_class$S
 			return b.classBodyMemberMethodSig(declaration_member_method_signature$489(value));
 		case 'method.signature.abstract':
 		case 'declaration.member.method.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract$496(value));
 		case 'method.signature.abstract.private':
 		case 'declaration.member.method.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_private$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_private$496(value));
 		case 'method.signature.abstract.protected':
 		case 'declaration.member.method.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_protected$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_protected$496(value));
 		case 'method.signature.abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_public$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_public$496(value));
 		case 'method.signature.private':
 		case 'declaration.member.method.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_method_signature_private$489(value));
@@ -92646,46 +91930,46 @@ const declaration_type_class$315_members$item = (value: declaration_type_class$S
 			});
 		case 'property':
 		case 'declaration.member.property':
-			return b.classBodyMemberDeclaration(declaration_member_property$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property$500(value));
 		case 'property.definite':
 		case 'declaration.member.property.definite':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite$501(value));
 		case 'property.definite.private':
 		case 'declaration.member.property.definite.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_private$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_private$501(value));
 		case 'property.definite.private_name':
 		case 'declaration.member.property.definite.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_private_name$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_private_name$501(value));
 		case 'property.definite.protected':
 		case 'declaration.member.property.definite.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_protected$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_protected$501(value));
 		case 'property.definite.public':
 		case 'declaration.member.property.definite.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_public$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_public$501(value));
 		case 'property.private':
 		case 'declaration.member.property.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_private$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_private$500(value));
 		case 'property.private_name':
 		case 'declaration.member.property.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_property_private_name$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_private_name$500(value));
 		case 'property.protected':
 		case 'declaration.member.property.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_protected$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_protected$500(value));
 		case 'property.public':
 		case 'declaration.member.property.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_public$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_public$500(value));
 		case 'property.signature.abstract':
 		case 'declaration.member.property.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$500(value));
 		case 'property.signature.abstract.private':
 		case 'declaration.member.property.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$500(value));
 		case 'property.signature.abstract.protected':
 		case 'declaration.member.property.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$500(value));
 		case 'property.signature.abstract.public':
 		case 'declaration.member.property.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$500(value));
 		case 'index':
 		case 'declaration.member.signature.index':
 			return b.classBodyMemberDeclaration(declaration_member_signature_index$369(value));
@@ -93006,7 +92290,7 @@ const declaration_type_parameter$365_bounds = (value: declaration_type_parameter
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -93044,7 +92328,7 @@ const declaration_type_parameter$365_bounds = (value: declaration_type_parameter
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -93245,7 +92529,7 @@ const declaration_type_parameter$365_default = (value: declaration_type_paramete
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -93283,7 +92567,7 @@ const declaration_type_parameter$365_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -93617,7 +92901,7 @@ const declaration_variable$445_type = (value: declaration_variable$446_445$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -93659,7 +92943,7 @@ const declaration_variable$445_type = (value: declaration_variable$446_445$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -94235,7 +93519,7 @@ const declaration_variable$446_type = (value: declaration_variable$446_445$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -94277,7 +93561,7 @@ const declaration_variable$446_type = (value: declaration_variable$446_445$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -94736,7 +94020,7 @@ const declaration_variable_pattern$445_type = (value: declaration_variable_patte
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -94778,7 +94062,7 @@ const declaration_variable_pattern$445_type = (value: declaration_variable_patte
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -96427,7 +95711,7 @@ const element_template_substitution$343_type = (value: element_template_substitu
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -96465,7 +95749,7 @@ const element_template_substitution$343_type = (value: element_template_substitu
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -122206,7 +121490,7 @@ const expression_call$435_typeArguments$item = (value: expression_call$Slots['ty
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -122244,7 +121528,7 @@ const expression_call$435_typeArguments$item = (value: expression_call$Slots['ty
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -123325,7 +122609,7 @@ const expression_call$437_typeArguments$item = (value: expression_call$Slots['ty
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -123363,7 +122647,7 @@ const expression_call$437_typeArguments$item = (value: expression_call$Slots['ty
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -124090,7 +123374,7 @@ const expression_call_construct$262_typeArguments$item = (value: expression_call
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -124128,7 +123412,7 @@ const expression_call_construct$262_typeArguments$item = (value: expression_call
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -124497,7 +123781,7 @@ const expression_call_construct_bare$262_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -124535,7 +123819,7 @@ const expression_call_construct_bare$262_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -125450,7 +124734,7 @@ const expression_call_import$435_typeArguments$item = (value: expression_call_im
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -125488,7 +124772,7 @@ const expression_call_import$435_typeArguments$item = (value: expression_call_im
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -126424,7 +125708,7 @@ const expression_call_member$435_typeArguments$item = (value: expression_call_me
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -126462,7 +125746,7 @@ const expression_call_member$435_typeArguments$item = (value: expression_call_me
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -127207,7 +126491,7 @@ const expression_cast_assertion$309_type = (value: expression_cast_assertion$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -127248,7 +126532,7 @@ const expression_cast_assertion$309_type = (value: expression_cast_assertion$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -127804,7 +127088,7 @@ const expression_cast_assertion_angle_bracket$308_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -127842,7 +127126,7 @@ const expression_cast_assertion_angle_bracket$308_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -128570,7 +127854,7 @@ const expression_cast_satisfies$310_type = (value: expression_cast_satisfies$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -128608,7 +127892,7 @@ const expression_cast_satisfies$310_type = (value: expression_cast_satisfies$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -128840,9 +128124,9 @@ const expression_class$250_extends = (value: expression_class$Slots['extends']) 
 			seated(
 				value,
 				[
-					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
-					255, 257, 261, 262, 263, 264, 265, 267, 269, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286, 287,
-					288, 304, 308, 309, 310, 311, 347, 423, 424, 425, 435, 436, 437, 438, 439, 440, 441, 447, 448
+					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 243, 247, 250, 253, 255, 261, 262,
+					264, 265, 278, 279, 281, 282, 283, 284, 285, 286, 287, 288, 304, 311, 347, 423, 435, 436, 437, 438, 439, 447,
+					448
 				]
 			)
 		)
@@ -128851,132 +128135,6 @@ const expression_class$250_extends = (value: expression_class$Slots['extends']) 
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.extends', value);
 	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$267(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'compound.and':
-		case 'expression.assignment.compound.and':
-			return expression_assignment_compound_and$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.coalesce':
-		case 'expression.assignment.compound.coalesce':
-			return expression_assignment_compound_coalesce$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.exponent':
-		case 'expression.assignment.compound.exponent':
-			return expression_assignment_compound_exponent$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'compound.or':
-		case 'expression.assignment.compound.or':
-			return expression_assignment_compound_or$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return expression_assignment_compound_shift_right_unsigned$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$263(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$425(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$425(value);
-		case 'arithmetic.exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$425(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$425(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$425(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$425(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$425(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$425(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$425(value);
-		case 'binary.coalesce':
-		case 'expression.binary.coalesce':
-			return expression_binary_coalesce$425(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$425(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$425(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$425(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$425(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$425(value);
-		case 'loose_equal':
-		case 'expression.binary.comparison.loose_equal':
-			return expression_binary_comparison_loose_equal$425(value);
-		case 'loose_not_equal':
-		case 'expression.binary.comparison.loose_not_equal':
-			return expression_binary_comparison_loose_not_equal$425(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$425(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$425(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$425(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return expression_binary_membership_in$424(value);
-		case 'instanceof':
-		case 'expression.binary.membership.instanceof':
-			return expression_binary_membership_instanceof$425(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$425(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$425(value);
-		case 'right_unsigned':
-		case 'expression.binary.shift.right_unsigned':
-			return expression_binary_shift_right_unsigned$425(value);
 		case 'call':
 		case 'expression.call':
 			if (
@@ -129002,18 +128160,9 @@ const expression_class$250_extends = (value: expression_class$Slots['extends']) 
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$436(value);
-		case 'assertion':
-		case 'expression.cast.assertion':
-			return expression_cast_assertion$309(value);
-		case 'angle_bracket':
-		case 'expression.cast.assertion.angle_bracket':
-			return expression_cast_assertion_angle_bracket$308(value);
 		case 'non_null':
 		case 'expression.cast.non_null':
 			return expression_cast_non_null$304(value);
-		case 'satisfies':
-		case 'expression.cast.satisfies':
-			return expression_cast_satisfies$310(value);
 		case 'class':
 		case 'expression.class':
 			return expression_class$250(value);
@@ -129023,18 +128172,12 @@ const expression_class$250_extends = (value: expression_class$Slots['extends']) 
 		case 'object':
 		case 'expression.collection.object':
 			return expression_collection_object$243(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$273(value);
 		case 'function':
 		case 'expression.function':
 			if ((value.$modifiers ?? []).includes('generator')) return expression_function$255(value);
 			return expression_function$253(value);
 		case 'expression.instantiation':
 			return expression_instantiation$311(value);
-		case 'lambda':
-		case 'expression.lambda':
-			return expression_lambda$257(value);
 		case 'expression.member':
 			return expression_member$264(value);
 		case 'parenthesized':
@@ -129043,43 +128186,6 @@ const expression_class$250_extends = (value: expression_class$Slots['extends']) 
 		case 'subscript':
 		case 'expression.subscript':
 			return expression_subscript$265(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$275(value);
-		case 'delete':
-		case 'expression.unary.delete':
-			return expression_unary_delete$275(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$275(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$275(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$275(value);
-		case 'typeof':
-		case 'expression.unary.typeof':
-			return expression_unary_typeof$275(value);
-		case 'void':
-		case 'expression.unary.void':
-			return expression_unary_void$275(value);
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_decrement$441(value);
-			return expression_update_decrement$440(value);
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_increment$441(value);
-			return expression_update_increment$440(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$242(value);
-		case 'delegate':
-		case 'expression.yield.delegate':
-			return expression_yield_delegate$242(value);
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
@@ -129180,7 +128286,7 @@ const expression_class$250_implements = (value: expression_class$Slots['implemen
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -129218,7 +128324,7 @@ const expression_class$250_implements = (value: expression_class$Slots['implemen
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -129411,7 +128517,7 @@ const expression_class$250_implements$1 = (value: expression_class$Slots['implem
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -129449,7 +128555,7 @@ const expression_class$250_implements$1 = (value: expression_class$Slots['implem
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -129636,7 +128742,7 @@ const expression_class$250_members$item = (value: expression_class$Slots['member
 		if (seated(value, [294, 378, 410, 411, 427, 428])) return value;
 		if (seated(value, [297, 486, 487, 488])) return b.classBodyMemberMethod({ methodDefinition: value });
 		if (seated(value, [305, 489, 490, 491])) return b.classBodyMemberMethodSig(value);
-		if (seated(value, [302, 306, 369, 495, 496, 497, 498, 499, 500])) return b.classBodyMemberDeclaration(value);
+		if (seated(value, [302, 306, 369, 496, 497, 498, 499, 500, 501])) return b.classBodyMemberDeclaration(value);
 		return unseated('expression.class.members', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.members', value);
@@ -129676,16 +128782,16 @@ const expression_class$250_members$item = (value: expression_class$Slots['member
 			return b.classBodyMemberMethodSig(declaration_member_accessor_getter_signature$490(value));
 		case 'getter.signature.abstract':
 		case 'declaration.member.accessor.getter.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract$497(value));
 		case 'getter.signature.abstract.private':
 		case 'declaration.member.accessor.getter.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_private$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_private$497(value));
 		case 'getter.signature.abstract.protected':
 		case 'declaration.member.accessor.getter.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_protected$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_protected$497(value));
 		case 'getter.signature.abstract.public':
 		case 'declaration.member.accessor.getter.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_public$496(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_getter_signature_abstract_public$497(value));
 		case 'getter.signature.private':
 		case 'declaration.member.accessor.getter.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_accessor_getter_signature_private$490(value));
@@ -129733,16 +128839,16 @@ const expression_class$250_members$item = (value: expression_class$Slots['member
 			return b.classBodyMemberMethodSig(declaration_member_accessor_setter_signature$491(value));
 		case 'setter.signature.abstract':
 		case 'declaration.member.accessor.setter.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract$498(value));
 		case 'setter.signature.abstract.private':
 		case 'declaration.member.accessor.setter.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_private$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_private$498(value));
 		case 'setter.signature.abstract.protected':
 		case 'declaration.member.accessor.setter.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_protected$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_protected$498(value));
 		case 'setter.signature.abstract.public':
 		case 'declaration.member.accessor.setter.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_public$497(value));
+			return b.classBodyMemberDeclaration(declaration_member_accessor_setter_signature_abstract_public$498(value));
 		case 'setter.signature.private':
 		case 'declaration.member.accessor.setter.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_accessor_setter_signature_private$491(value));
@@ -129781,49 +128887,49 @@ const expression_class$250_members$item = (value: expression_class$Slots['member
 			return declaration_member_constructor_signature_public$411(value);
 		case 'field':
 		case 'declaration.member.field':
-			return b.classBodyMemberDeclaration(declaration_member_field$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field$499(value));
 		case 'field.definite':
 		case 'declaration.member.field.definite':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite$499(value));
 		case 'field.definite.private':
 		case 'declaration.member.field.definite.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_private$499(value));
 		case 'field.definite.private_name':
 		case 'declaration.member.field.definite.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_private_name$499(value));
 		case 'field.definite.protected':
 		case 'declaration.member.field.definite.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_protected$499(value));
 		case 'field.definite.public':
 		case 'declaration.member.field.definite.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_definite_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_definite_public$499(value));
 		case 'optional':
 		case 'declaration.member.field.optional':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional$499(value));
 		case 'optional.private':
 		case 'declaration.member.field.optional.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_private$499(value));
 		case 'optional.private_name':
 		case 'declaration.member.field.optional.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_private_name$499(value));
 		case 'optional.protected':
 		case 'declaration.member.field.optional.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_protected$499(value));
 		case 'optional.public':
 		case 'declaration.member.field.optional.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_optional_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_optional_public$499(value));
 		case 'field.private':
 		case 'declaration.member.field.private':
-			return b.classBodyMemberDeclaration(declaration_member_field_private$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_private$499(value));
 		case 'field.private_name':
 		case 'declaration.member.field.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_field_private_name$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_private_name$499(value));
 		case 'field.protected':
 		case 'declaration.member.field.protected':
-			return b.classBodyMemberDeclaration(declaration_member_field_protected$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_protected$499(value));
 		case 'field.public':
 		case 'declaration.member.field.public':
-			return b.classBodyMemberDeclaration(declaration_member_field_public$498(value));
+			return b.classBodyMemberDeclaration(declaration_member_field_public$499(value));
 		case 'method':
 		case 'declaration.member.method':
 			return b.classBodyMemberMethod({
@@ -129859,16 +128965,16 @@ const expression_class$250_members$item = (value: expression_class$Slots['member
 			return b.classBodyMemberMethodSig(declaration_member_method_signature$489(value));
 		case 'method.signature.abstract':
 		case 'declaration.member.method.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract$496(value));
 		case 'method.signature.abstract.private':
 		case 'declaration.member.method.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_private$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_private$496(value));
 		case 'method.signature.abstract.protected':
 		case 'declaration.member.method.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_protected$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_protected$496(value));
 		case 'method.signature.abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_public$495(value));
+			return b.classBodyMemberDeclaration(declaration_member_method_signature_abstract_public$496(value));
 		case 'method.signature.private':
 		case 'declaration.member.method.signature.private':
 			return b.classBodyMemberMethodSig(declaration_member_method_signature_private$489(value));
@@ -129928,46 +129034,46 @@ const expression_class$250_members$item = (value: expression_class$Slots['member
 			});
 		case 'property':
 		case 'declaration.member.property':
-			return b.classBodyMemberDeclaration(declaration_member_property$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property$500(value));
 		case 'property.definite':
 		case 'declaration.member.property.definite':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite$501(value));
 		case 'property.definite.private':
 		case 'declaration.member.property.definite.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_private$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_private$501(value));
 		case 'property.definite.private_name':
 		case 'declaration.member.property.definite.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_private_name$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_private_name$501(value));
 		case 'property.definite.protected':
 		case 'declaration.member.property.definite.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_protected$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_protected$501(value));
 		case 'property.definite.public':
 		case 'declaration.member.property.definite.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_definite_public$500(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_definite_public$501(value));
 		case 'property.private':
 		case 'declaration.member.property.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_private$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_private$500(value));
 		case 'property.private_name':
 		case 'declaration.member.property.private_name':
-			return b.classBodyMemberDeclaration(declaration_member_property_private_name$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_private_name$500(value));
 		case 'property.protected':
 		case 'declaration.member.property.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_protected$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_protected$500(value));
 		case 'property.public':
 		case 'declaration.member.property.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_public$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_public$500(value));
 		case 'property.signature.abstract':
 		case 'declaration.member.property.signature.abstract':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$500(value));
 		case 'property.signature.abstract.private':
 		case 'declaration.member.property.signature.abstract.private':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$500(value));
 		case 'property.signature.abstract.protected':
 		case 'declaration.member.property.signature.abstract.protected':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$500(value));
 		case 'property.signature.abstract.public':
 		case 'declaration.member.property.signature.abstract.public':
-			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$499(value));
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$500(value));
 		case 'index':
 		case 'declaration.member.signature.index':
 			return b.classBodyMemberDeclaration(declaration_member_signature_index$369(value));
@@ -131753,7 +130859,7 @@ const expression_function$253_receiver = (value: expression_function$Slots['rece
 		return unnumbered('expression.function.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('expression.function.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.receiver', value);
@@ -131761,7 +130867,7 @@ const expression_function$253_receiver = (value: expression_function$Slots['rece
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('expression.function.receiver', value);
 	}
@@ -131789,7 +130895,7 @@ const expression_function$253_returnType = (value: expression_function$Slots['re
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -131831,7 +130937,7 @@ const expression_function$253_returnType = (value: expression_function$Slots['re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -132057,8 +131163,8 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -132102,15 +131208,15 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -132528,7 +131634,7 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -132543,40 +131649,40 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('expression.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -132836,7 +131942,7 @@ const expression_function$255_receiver = (value: expression_function$Slots['rece
 		return unnumbered('expression.function.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('expression.function.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.receiver', value);
@@ -132844,7 +131950,7 @@ const expression_function$255_receiver = (value: expression_function$Slots['rece
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('expression.function.receiver', value);
 	}
@@ -132872,7 +131978,7 @@ const expression_function$255_returnType = (value: expression_function$Slots['re
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -132914,7 +132020,7 @@ const expression_function$255_returnType = (value: expression_function$Slots['re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -133140,8 +132246,8 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -133185,15 +132291,15 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -133611,7 +132717,7 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -133626,40 +132732,40 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('expression.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -133972,7 +133078,7 @@ const expression_instantiation$311_typeArguments$item = (value: expression_insta
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -134010,7 +133116,7 @@ const expression_instantiation$311_typeArguments$item = (value: expression_insta
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -134244,7 +133350,7 @@ const expression_instantiation$352_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -134282,7 +133388,7 @@ const expression_instantiation$352_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -135288,7 +134394,7 @@ const expression_lambda$257_returnType = (value: expression_lambda$Slots['return
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -135330,7 +134436,7 @@ const expression_lambda$257_returnType = (value: expression_lambda$Slots['return
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -135556,8 +134662,8 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -135601,15 +134707,15 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -136027,7 +135133,7 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -136042,40 +135148,40 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('expression.lambda.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -142339,8 +141445,8 @@ const file$195_statements = (value: file$Slots['statements']) => {
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -142384,15 +141490,15 @@ const file$195_statements = (value: file$Slots['statements']) => {
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -142810,7 +141916,7 @@ const file$195_statements = (value: file$Slots['statements']) => {
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -142825,40 +141931,40 @@ const file$195_statements = (value: file$Slots['statements']) => {
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('file.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -145060,8 +144166,8 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -145105,15 +144211,15 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -145531,7 +144637,7 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -145546,40 +144652,40 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.block.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -145754,8 +144860,8 @@ const statement_export$434_name = (value: statement_export$434_name$Item) => {
 			return unbuilt('statement.export.name', value);
 	}
 };
-type statement_export$503_names$Item = _I64;
-const statement_export$503_names = (value: statement_export$503_names$Item) => {
+type statement_export$504_names$Item = _I64;
+const statement_export$504_names = (value: statement_export$504_names$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.names', value);
 	}
@@ -145776,92 +144882,6 @@ const statement_export$503_names = (value: statement_export$503_names$Item) => {
 			return declaration_export_specifier$199(value);
 		default:
 			return unbuilt('statement.export.names', value);
-	}
-};
-type statement_export$504_attributes$Item =
-	| _I65
-	| TypeScriptMap['narrowings']['statement.export']['attributes']['element.pair'];
-const statement_export$504_attributes = (value: statement_export$Slots['attributes']) => {
-	if (typeof value === 'string') {
-		return untexted('statement.export.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('statement.export.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [475])) return value;
-		return unseated('statement.export.attributes', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('statement.export.attributes', value);
-	switch (value.$path) {
-		case 'pair':
-		case 'element.pair':
-			return element_pair$475(value);
-		default:
-			return unbuilt('statement.export.attributes', value);
-	}
-};
-type statement_export$504_module$Item = _I15;
-const statement_export$504_module = (value: statement_export$504_module$Item) => {
-	if (typeof value === 'string') {
-		return untexted('statement.export.module', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('statement.export.module', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [278, 438, 439])) return value;
-		return unseated('statement.export.module', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('statement.export.module', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('statement.export.module', value);
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$438(value);
-			return literal_string$439(value);
-		default:
-			return unbuilt('statement.export.module', value);
-	}
-};
-type statement_export$504_names$Item = _I64;
-const statement_export$504_names = (value: statement_export$504_names$Item) => {
-	if (typeof value === 'string') {
-		return untexted('statement.export.names', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('statement.export.names', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [394])) return value;
-		return unseated('statement.export.names', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('statement.export.names', value);
-	switch (value.$path) {
-		case 'namespace':
-		case 'declaration.export.namespace':
-			return unbuilt('statement.export.names', value);
-		case 'specifier':
-		case 'declaration.export.specifier':
-			return declaration_export_specifier$394(value);
-		default:
-			return unbuilt('statement.export.names', value);
-	}
-};
-type statement_export$504_names$kind$Item = _I64;
-const statement_export$504_names$kind = (value: statement_export$504_names$kind$Item): number | undefined => {
-	if (typeof value === 'number') {
-		return undefined;
-	}
-	if (isNode(value)) return value.$type;
-	if (value === null || typeof value !== 'object') return undefined;
-	switch (value.$path) {
-		case 'specifier':
-		case 'declaration.export.specifier':
-			return 394;
-		default:
-			return undefined;
 	}
 };
 type statement_export$505_attributes$Item =
@@ -145920,17 +144940,17 @@ const statement_export$505_names = (value: statement_export$505_names$Item) => {
 		return unnumbered('statement.export.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [197])) return value;
+		if (seated(value, [394])) return value;
 		return unseated('statement.export.names', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.names', value);
 	switch (value.$path) {
 		case 'namespace':
 		case 'declaration.export.namespace':
-			return declaration_export_namespace$197(value);
+			return unbuilt('statement.export.names', value);
 		case 'specifier':
 		case 'declaration.export.specifier':
-			return unbuilt('statement.export.names', value);
+			return declaration_export_specifier$394(value);
 		default:
 			return unbuilt('statement.export.names', value);
 	}
@@ -145943,20 +144963,12 @@ const statement_export$505_names$kind = (value: statement_export$505_names$kind$
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
 	switch (value.$path) {
-		case 'namespace':
-		case 'declaration.export.namespace':
-			return 197;
+		case 'specifier':
+		case 'declaration.export.specifier':
+			return 394;
 		default:
 			return undefined;
 	}
-};
-const statement_export$505_names$only = (
-	value: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>['names']
-) => {
-	if (!listed(value) || value.length !== 1) return undefined;
-	const item = value[0];
-	if (item === undefined) return undefined;
-	return statement_export$505_names(item);
 };
 type statement_export$506_attributes$Item =
 	| _I65
@@ -146005,8 +145017,102 @@ const statement_export$506_module = (value: statement_export$506_module$Item) =>
 			return unbuilt('statement.export.module', value);
 	}
 };
-type statement_export$509_attributes$Item = _I66;
-const statement_export$509_attributes = (value: statement_export$Slots['attributes']) => {
+type statement_export$506_names$Item = _I64;
+const statement_export$506_names = (value: statement_export$506_names$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.names', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.export.names', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [197])) return value;
+		return unseated('statement.export.names', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.names', value);
+	switch (value.$path) {
+		case 'namespace':
+		case 'declaration.export.namespace':
+			return declaration_export_namespace$197(value);
+		case 'specifier':
+		case 'declaration.export.specifier':
+			return unbuilt('statement.export.names', value);
+		default:
+			return unbuilt('statement.export.names', value);
+	}
+};
+type statement_export$506_names$kind$Item = _I64;
+const statement_export$506_names$kind = (value: statement_export$506_names$kind$Item): number | undefined => {
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'namespace':
+		case 'declaration.export.namespace':
+			return 197;
+		default:
+			return undefined;
+	}
+};
+const statement_export$506_names$only = (
+	value: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>['names']
+) => {
+	if (!listed(value) || value.length !== 1) return undefined;
+	const item = value[0];
+	if (item === undefined) return undefined;
+	return statement_export$506_names(item);
+};
+type statement_export$507_attributes$Item =
+	| _I65
+	| TypeScriptMap['narrowings']['statement.export']['attributes']['element.pair'];
+const statement_export$507_attributes = (value: statement_export$Slots['attributes']) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.export.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [475])) return value;
+		return unseated('statement.export.attributes', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.attributes', value);
+	switch (value.$path) {
+		case 'pair':
+		case 'element.pair':
+			return element_pair$475(value);
+		default:
+			return unbuilt('statement.export.attributes', value);
+	}
+};
+type statement_export$507_module$Item = _I15;
+const statement_export$507_module = (value: statement_export$507_module$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.module', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.export.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [278, 438, 439])) return value;
+		return unseated('statement.export.module', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.module', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.export.module', value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$438(value);
+			return literal_string$439(value);
+		default:
+			return unbuilt('statement.export.module', value);
+	}
+};
+type statement_export$510_attributes$Item = _I66;
+const statement_export$510_attributes = (value: statement_export$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.attributes', value);
 	}
@@ -146025,8 +145131,8 @@ const statement_export$509_attributes = (value: statement_export$Slots['attribut
 			return unbuilt('statement.export.attributes', value);
 	}
 };
-type statement_export$509_declaration$Item = _I67 | TypeScriptMap['wrappers']['statement.export']['declaration'];
-const statement_export$509_declaration = (value: statement_export$Slots['declaration']) => {
+type statement_export$510_declaration$Item = _I67 | TypeScriptMap['wrappers']['statement.export']['declaration'];
+const statement_export$510_declaration = (value: statement_export$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.declaration', value);
 	}
@@ -146034,7 +145140,7 @@ const statement_export$509_declaration = (value: statement_export$Slots['declara
 		return unnumbered('statement.export.declaration', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [212, 213, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 493, 494])) return value;
+		if (seated(value, [212, 213, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 494, 495])) return value;
 		if (seated(value, [390])) return b.ambientDeclaration(value);
 		return unseated('statement.export.declaration', value);
 	}
@@ -146064,15 +145170,15 @@ const statement_export$509_declaration = (value: statement_export$Slots['declara
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of declaration's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of declaration's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of declaration's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -146160,8 +145266,8 @@ const statement_export$509_declaration = (value: statement_export$Slots['declara
 			return unbuilt('statement.export.declaration', value);
 	}
 };
-type statement_export_assignment$507_attributes$Item = _I17;
-const statement_export_assignment$507_attributes = (value: statement_export_assignment$Slots['attributes']) => {
+type statement_export_assignment$508_attributes$Item = _I17;
+const statement_export_assignment$508_attributes = (value: statement_export_assignment$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.assignment.attributes', value);
 	}
@@ -146182,8 +145288,8 @@ const statement_export_assignment$507_attributes = (value: statement_export_assi
 			return unbuilt('statement.export.assignment.attributes', value);
 	}
 };
-type statement_export_assignment$507_value$Item = _I22;
-const statement_export_assignment$507_value = (value: statement_export_assignment$Slots['value']) => {
+type statement_export_assignment$508_value$Item = _I22;
+const statement_export_assignment$508_value = (value: statement_export_assignment$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -146538,8 +145644,8 @@ const statement_export_assignment$507_value = (value: statement_export_assignmen
 			return unbuilt('statement.export.assignment.value', value);
 	}
 };
-type statement_export_assignment$508_value$Item = _I22;
-const statement_export_assignment$508_value = (value: statement_export_assignment$Slots['value']) => {
+type statement_export_assignment$509_value$Item = _I22;
+const statement_export_assignment$509_value = (value: statement_export_assignment$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -146894,8 +146000,8 @@ const statement_export_assignment$508_value = (value: statement_export_assignmen
 			return unbuilt('statement.export.assignment.value', value);
 	}
 };
-type statement_export_default$510_attributes$Item = _I17;
-const statement_export_default$510_attributes = (value: statement_export_default$Slots['attributes']) => {
+type statement_export_default$511_attributes$Item = _I17;
+const statement_export_default$511_attributes = (value: statement_export_default$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.default.attributes', value);
 	}
@@ -146916,8 +146022,8 @@ const statement_export_default$510_attributes = (value: statement_export_default
 			return unbuilt('statement.export.default.attributes', value);
 	}
 };
-type statement_export_default$510_declaration$Item = _I68;
-const statement_export_default$510_declaration = (value: statement_export_default$Slots['declaration']) => {
+type statement_export_default$511_declaration$Item = _I68;
+const statement_export_default$511_declaration = (value: statement_export_default$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.default.declaration', value);
 	}
@@ -146999,8 +146105,8 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -147044,15 +146150,15 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -147470,7 +146576,7 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -147485,40 +146591,40 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.if.alternative', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -147701,8 +146807,8 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -147746,15 +146852,15 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -148172,7 +147278,7 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -148187,40 +147293,40 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.if.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -150083,8 +149189,8 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -150128,15 +149234,15 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -150554,7 +149660,7 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -150569,40 +149675,40 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.loop.counted.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -150796,8 +149902,8 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -150841,15 +149947,15 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -151267,7 +150373,7 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -151282,40 +150388,40 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.loop.do_while.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -151846,8 +150952,8 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -151891,15 +150997,15 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -152317,7 +151423,7 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -152332,40 +151438,40 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -152979,8 +152085,8 @@ const statement_loop_for_each_enumerate$221_statements = (
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -153025,15 +152131,15 @@ const statement_loop_for_each_enumerate$221_statements = (
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -153451,7 +152557,7 @@ const statement_loop_for_each_enumerate$221_statements = (
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -153466,40 +152572,40 @@ const statement_loop_for_each_enumerate$221_statements = (
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -153772,8 +152878,8 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -153817,15 +152923,15 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -154243,7 +153349,7 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -154258,40 +153364,40 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.loop.while.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -155708,8 +154814,8 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -155753,15 +154859,15 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -156179,7 +155285,7 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -156194,40 +155300,40 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.try.finalizer', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -156400,8 +155506,8 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 				value,
 				[
 					196, 201, 203, 210, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
-					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 493, 494, 503, 504, 505,
-					506, 507, 508, 509, 510
+					233, 251, 254, 256, 307, 314, 315, 316, 317, 319, 321, 323, 326, 415, 416, 417, 434, 494, 495, 504, 505, 506,
+					507, 508, 509, 510, 511
 				]
 			)
 		)
@@ -156445,15 +155551,15 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(value);
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-			}
-			{
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
 				if ((value.$modifiers ?? []).includes('ambient'))
 					return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			{
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(value, ['ambient'])));
 				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
 			}
 		case 'module':
@@ -156871,7 +155977,7 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 				value.module === undefined &&
 				value.name === undefined
 			)
-				return statement_export$503(value);
+				return statement_export$504(value);
 			if (
 				value.name !== undefined &&
 				value.attributes === undefined &&
@@ -156886,40 +155992,40 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$506(value);
+				return statement_export$507(value);
 			if (
 				value.declaration !== undefined &&
 				value.module === undefined &&
 				value.name === undefined &&
 				value.names === undefined
 			)
-				return statement_export$509(value);
+				return statement_export$510(value);
 			if (
-				(value.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-				value.module !== undefined &&
-				value.names !== undefined &&
-				value.declaration === undefined &&
-				value.name === undefined
-			)
-				return statement_export$504(value);
-			if (
-				(value.names ?? []).length > 0 &&
-				(value.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+				(value.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$505(value);
+			if (
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+				value.module !== undefined &&
+				value.names !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined
+			)
+				return statement_export$506(value);
 			return unbuilt('statement.try.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
-				return statement_export_assignment$508(value);
-			return statement_export_assignment$507(value);
+				return statement_export_assignment$509(value);
+			return statement_export_assignment$508(value);
 		case 'default':
 		case 'statement.export.default':
-			return statement_export_default$510(value);
+			return statement_export_default$511(value);
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
@@ -157036,7 +156142,7 @@ const type_declaration_type_parameter$345_bounds = (value: type_declaration_type
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -157074,7 +156180,7 @@ const type_declaration_type_parameter$345_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -157294,7 +156400,7 @@ const type_declaration_type_parameter$405_bounds = (value: type_declaration_type
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -157332,7 +156438,7 @@ const type_declaration_type_parameter$405_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -157552,7 +156658,7 @@ const type_element_spread$339_type = (value: type_element_spread$Slots['type']) 
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -157590,7 +156696,7 @@ const type_element_spread$339_type = (value: type_element_spread$Slots['type']) 
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -157816,7 +156922,7 @@ const type_element_tuple_member$336_type = (value: type_element_tuple_member$Slo
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -157858,7 +156964,7 @@ const type_element_tuple_member$336_type = (value: type_element_tuple_member$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -158078,7 +157184,7 @@ const type_element_tuple_member_optional$337_type = (value: type_element_tuple_m
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(553);
+				return b.typeAnnotation(554);
 			case 'unique symbol':
 				return b.typeAnnotation(127);
 			case 'unknown':
@@ -158120,7 +157226,7 @@ const type_element_tuple_member_optional$337_type = (value: type_element_tuple_m
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -158313,7 +157419,7 @@ const type_element_tuple_member_optional$338_type = (value: type_element_tuple_m
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -158351,7 +157457,7 @@ const type_element_tuple_member_optional$338_type = (value: type_element_tuple_m
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -158544,7 +157650,7 @@ const type_expression_binary_logical_and$457_types = (value: type_expression_bin
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -158582,7 +157688,7 @@ const type_expression_binary_logical_and$457_types = (value: type_expression_bin
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 342, 344, 345, 347, 353, 354, 355, 358, 359, 361,
-					370, 371, 372, 404, 409, 553
+					370, 371, 372, 404, 409, 554
 				]
 			)
 		)
@@ -158760,7 +157866,7 @@ const type_expression_binary_logical_or$455_types = (value: type_expression_bina
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -158798,7 +157904,7 @@ const type_expression_binary_logical_or$455_types = (value: type_expression_bina
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 342, 344, 345, 347, 353, 354, 355, 358, 359, 361,
-					370, 371, 372, 374, 404, 409, 457, 553
+					370, 371, 372, 374, 404, 409, 457, 554
 				]
 			)
 		)
@@ -159063,7 +158169,7 @@ const type_expression_call_import$404_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -159101,7 +158207,7 @@ const type_expression_call_import$404_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -159294,7 +158400,7 @@ const type_expression_collection_list$370_element = (value: type_expression_coll
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -159332,7 +158438,7 @@ const type_expression_collection_list$370_element = (value: type_expression_coll
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 342, 344, 347, 353, 354, 355, 358, 359, 361, 370,
-					371, 404, 409, 553
+					371, 404, 409, 554
 				]
 			)
 		)
@@ -159608,7 +158714,7 @@ const type_expression_collection_tuple$371_elements = (value: type_expression_co
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -159646,7 +158752,7 @@ const type_expression_collection_tuple$371_elements = (value: type_expression_co
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 336, 337, 338, 339, 341, 342, 344, 345, 346,
-					347, 353, 354, 355, 358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					347, 353, 354, 355, 358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -159849,7 +158955,7 @@ const type_expression_comprehension_map$409_nameType = (value: type_expression_c
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -159887,7 +158993,7 @@ const type_expression_comprehension_map$409_nameType = (value: type_expression_c
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -160080,7 +159186,7 @@ const type_expression_comprehension_map$409_type = (value: type_expression_compr
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -160118,7 +159224,7 @@ const type_expression_comprehension_map$409_type = (value: type_expression_compr
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -160341,7 +159447,7 @@ const type_expression_comprehension_map_mutable$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -160379,7 +159485,7 @@ const type_expression_comprehension_map_mutable$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -160575,7 +159681,7 @@ const type_expression_comprehension_map_mutable$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -160613,7 +159719,7 @@ const type_expression_comprehension_map_mutable$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -160837,7 +159943,7 @@ const type_expression_comprehension_map_mutable_optional$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -160875,7 +159981,7 @@ const type_expression_comprehension_map_mutable_optional$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -161071,7 +160177,7 @@ const type_expression_comprehension_map_mutable_optional$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -161109,7 +160215,7 @@ const type_expression_comprehension_map_mutable_optional$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -161334,7 +160440,7 @@ const type_expression_comprehension_map_mutable_required$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -161372,7 +160478,7 @@ const type_expression_comprehension_map_mutable_required$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -161568,7 +160674,7 @@ const type_expression_comprehension_map_mutable_required$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -161606,7 +160712,7 @@ const type_expression_comprehension_map_mutable_required$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -161831,7 +160937,7 @@ const type_expression_comprehension_map_optional$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -161869,7 +160975,7 @@ const type_expression_comprehension_map_optional$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -162065,7 +161171,7 @@ const type_expression_comprehension_map_optional$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -162103,7 +161209,7 @@ const type_expression_comprehension_map_optional$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -162327,7 +161433,7 @@ const type_expression_comprehension_map_readonly$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -162365,7 +161471,7 @@ const type_expression_comprehension_map_readonly$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -162561,7 +161667,7 @@ const type_expression_comprehension_map_readonly$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -162599,7 +161705,7 @@ const type_expression_comprehension_map_readonly$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -162823,7 +161929,7 @@ const type_expression_comprehension_map_readonly_optional$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -162861,7 +161967,7 @@ const type_expression_comprehension_map_readonly_optional$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -163057,7 +162163,7 @@ const type_expression_comprehension_map_readonly_optional$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -163095,7 +162201,7 @@ const type_expression_comprehension_map_readonly_optional$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -163320,7 +162426,7 @@ const type_expression_comprehension_map_readonly_required$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -163358,7 +162464,7 @@ const type_expression_comprehension_map_readonly_required$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -163554,7 +162660,7 @@ const type_expression_comprehension_map_readonly_required$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -163592,7 +162698,7 @@ const type_expression_comprehension_map_readonly_required$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -163817,7 +162923,7 @@ const type_expression_comprehension_map_required$409_nameType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -163855,7 +162961,7 @@ const type_expression_comprehension_map_required$409_nameType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -164051,7 +163157,7 @@ const type_expression_comprehension_map_required$409_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -164089,7 +163195,7 @@ const type_expression_comprehension_map_required$409_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -164311,7 +163417,7 @@ const type_expression_conditional$346_alternative = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -164349,7 +163455,7 @@ const type_expression_conditional$346_alternative = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -164542,7 +163648,7 @@ const type_expression_conditional$346_checkType = (value: type_expression_condit
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -164580,7 +163686,7 @@ const type_expression_conditional$346_checkType = (value: type_expression_condit
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -164773,7 +163879,7 @@ const type_expression_conditional$346_consequence = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -164811,7 +163917,7 @@ const type_expression_conditional$346_consequence = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -165004,7 +164110,7 @@ const type_expression_conditional$346_extendsType = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -165042,7 +164148,7 @@ const type_expression_conditional$346_extendsType = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -165329,7 +164435,7 @@ const type_expression_function$375_receiver = (value: type_expression_function$S
 		return unnumbered('type.expression.function.receiver', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [516])) return value;
+		if (seated(value, [517])) return value;
 		return unseated('type.expression.function.receiver', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.receiver', value);
@@ -165337,7 +164443,7 @@ const type_expression_function$375_receiver = (value: type_expression_function$S
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('type.expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$516(value);
+			return declaration_parameter_receiver$517(value);
 		default:
 			return unbuilt('type.expression.function.receiver', value);
 	}
@@ -165365,7 +164471,7 @@ const type_expression_function$375_returnType = (value: type_expression_function
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -165403,7 +164509,7 @@ const type_expression_function$375_returnType = (value: type_expression_function
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 333, 335, 341, 342, 344, 345, 346, 347, 348, 353,
-					354, 355, 358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					354, 355, 358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -165683,7 +164789,7 @@ const type_expression_function_constructor$341_type = (value: type_expression_fu
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -165721,7 +164827,7 @@ const type_expression_function_constructor$341_type = (value: type_expression_fu
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -165978,7 +165084,7 @@ const type_expression_instantiation$347_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -166016,7 +165122,7 @@ const type_expression_instantiation$347_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -166209,7 +165315,7 @@ const type_expression_parenthesized$358_type = (value: type_expression_parenthes
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -166247,7 +165353,7 @@ const type_expression_parenthesized$358_type = (value: type_expression_parenthes
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -166440,7 +165546,7 @@ const type_expression_subscript$355_indexType = (value: type_expression_subscrip
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -166478,7 +165584,7 @@ const type_expression_subscript$355_indexType = (value: type_expression_subscrip
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -166671,7 +165777,7 @@ const type_expression_subscript$355_objectType = (value: type_expression_subscri
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -166709,7 +165815,7 @@ const type_expression_subscript$355_objectType = (value: type_expression_subscri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 342, 344, 347, 353, 354, 355, 358, 359, 361, 370,
-					371, 404, 409, 553
+					371, 404, 409, 554
 				]
 			)
 		)
@@ -166881,7 +165987,7 @@ const type_expression_unary_keyof$354_type = (value: type_expression_unary_keyof
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -166919,7 +166025,7 @@ const type_expression_unary_keyof$354_type = (value: type_expression_unary_keyof
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 342, 344, 345, 347, 353, 354, 355, 358, 359, 361,
-					370, 371, 372, 404, 409, 553
+					370, 371, 372, 404, 409, 554
 				]
 			)
 		)
@@ -167097,7 +166203,7 @@ const type_expression_unary_readonly$372_type = (value: type_expression_unary_re
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -167135,7 +166241,7 @@ const type_expression_unary_readonly$372_type = (value: type_expression_unary_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 342, 344, 345, 347, 353, 354, 355, 358, 359, 361,
-					370, 371, 372, 404, 409, 553
+					370, 371, 372, 404, 409, 554
 				]
 			)
 		)
@@ -167500,7 +166606,7 @@ const type_predicate$333_type = (value: type_predicate$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -167538,7 +166644,7 @@ const type_predicate$333_type = (value: type_predicate$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -167831,7 +166937,7 @@ const type_predicate$348_type = (value: type_predicate$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 553;
+				return 554;
 			case 'unique symbol':
 				return 127;
 			case 'unknown':
@@ -167869,7 +166975,7 @@ const type_predicate$348_type = (value: type_predicate$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 320, 335, 341, 342, 344, 345, 346, 347, 353, 354, 355,
-					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 553
+					358, 359, 361, 370, 371, 372, 373, 374, 375, 404, 409, 455, 457, 554
 				]
 			)
 		)
@@ -170068,28 +169174,28 @@ const declaration_function_signature$307 = (
 		});
 	throw noFormBuildsError('typescript', 'declaration.function.signature', input, []);
 };
-const declaration_import_alias$493 = (
+const declaration_import_alias$494 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'import.alias'>
 ): ReturnType<typeof b.importAliasEntityName> => {
 	refuseUnheld('declaration.import.alias', input, ['name', 'path']);
 	return b.importAliasEntityName({
-		name: declaration_import_alias$493_name(input.name),
+		name: declaration_import_alias$494_name(input.name),
 		path:
 			input.path === undefined
 				? missing('declaration.import.alias.path')
-				: declaration_import_alias$493_path(input.path)
+				: declaration_import_alias$494_path(input.path)
 	});
 };
-const declaration_import_alias$494 = (
+const declaration_import_alias$495 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'import.alias'>
 ): ReturnType<typeof b.importAliasExternalModuleReference> => {
 	refuseUnheld('declaration.import.alias', input, ['module', 'name'], ['typeOnly']);
 	return b.importAliasExternalModuleReference({
-		name: declaration_import_alias$494_name(input.name),
+		name: declaration_import_alias$495_name(input.name),
 		module:
 			input.module === undefined
 				? missing('declaration.import.alias.module')
-				: declaration_import_alias$494_module(input.module),
+				: declaration_import_alias$495_module(input.module),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
@@ -170355,7 +169461,7 @@ const declaration_member_accessor_getter_signature$490 = (
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_getter_signature_abstract$496 = (
+const declaration_member_accessor_getter_signature_abstract$497 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract', 'getter.signature.abstract'>,
 		declaration_member_accessor_getter_signature_abstract$Slots
@@ -170373,13 +169479,13 @@ const declaration_member_accessor_getter_signature_abstract$496 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.getter.signature.abstract.name')
-				: declaration_member_accessor_getter_signature_abstract$496_name(input.name),
+				: declaration_member_accessor_getter_signature_abstract$497_name(input.name),
 		type:
-			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_abstract$496_type(input.type),
+			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_abstract$497_type(input.type),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_getter_signature_abstract_private$496 = (
+const declaration_member_accessor_getter_signature_abstract_private$497 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -170401,16 +169507,16 @@ const declaration_member_accessor_getter_signature_abstract_private$496 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.getter.signature.abstract.private.name')
-				: declaration_member_accessor_getter_signature_abstract_private$496_name(input.name),
+				: declaration_member_accessor_getter_signature_abstract_private$497_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
-				: declaration_member_accessor_getter_signature_abstract_private$496_type(input.type),
+				: declaration_member_accessor_getter_signature_abstract_private$497_type(input.type),
 		accessibilityModifier: 53,
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_getter_signature_abstract_protected$496 = (
+const declaration_member_accessor_getter_signature_abstract_protected$497 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -170432,16 +169538,16 @@ const declaration_member_accessor_getter_signature_abstract_protected$496 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.getter.signature.abstract.protected.name')
-				: declaration_member_accessor_getter_signature_abstract_protected$496_name(input.name),
+				: declaration_member_accessor_getter_signature_abstract_protected$497_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
-				: declaration_member_accessor_getter_signature_abstract_protected$496_type(input.type),
+				: declaration_member_accessor_getter_signature_abstract_protected$497_type(input.type),
 		accessibilityModifier: 54,
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_getter_signature_abstract_public$496 = (
+const declaration_member_accessor_getter_signature_abstract_public$497 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -170463,11 +169569,11 @@ const declaration_member_accessor_getter_signature_abstract_public$496 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.getter.signature.abstract.public.name')
-				: declaration_member_accessor_getter_signature_abstract_public$496_name(input.name),
+				: declaration_member_accessor_getter_signature_abstract_public$497_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
-				: declaration_member_accessor_getter_signature_abstract_public$496_type(input.type),
+				: declaration_member_accessor_getter_signature_abstract_public$497_type(input.type),
 		accessibilityModifier: 52,
 		override: (input.$modifiers ?? []).includes('override')
 	});
@@ -170800,7 +169906,7 @@ const declaration_member_accessor_setter_signature$491 = (
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_setter_signature_abstract$497 = (
+const declaration_member_accessor_setter_signature_abstract$498 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract', 'setter.signature.abstract'>,
 		declaration_member_accessor_setter_signature_abstract$Slots
@@ -170818,12 +169924,12 @@ const declaration_member_accessor_setter_signature_abstract$497 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.setter.signature.abstract.name')
-				: declaration_member_accessor_setter_signature_abstract$497_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature_abstract$497_parameter(input.parameter)),
+				: declaration_member_accessor_setter_signature_abstract$498_name(input.name),
+		parameter: b.setterParameters(declaration_member_accessor_setter_signature_abstract$498_parameter(input.parameter)),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_setter_signature_abstract_private$497 = (
+const declaration_member_accessor_setter_signature_abstract_private$498 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -170845,15 +169951,15 @@ const declaration_member_accessor_setter_signature_abstract_private$497 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.setter.signature.abstract.private.name')
-				: declaration_member_accessor_setter_signature_abstract_private$497_name(input.name),
+				: declaration_member_accessor_setter_signature_abstract_private$498_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_abstract_private$497_parameter(input.parameter)
+			declaration_member_accessor_setter_signature_abstract_private$498_parameter(input.parameter)
 		),
 		accessibilityModifier: 53,
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_setter_signature_abstract_protected$497 = (
+const declaration_member_accessor_setter_signature_abstract_protected$498 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -170875,15 +169981,15 @@ const declaration_member_accessor_setter_signature_abstract_protected$497 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.setter.signature.abstract.protected.name')
-				: declaration_member_accessor_setter_signature_abstract_protected$497_name(input.name),
+				: declaration_member_accessor_setter_signature_abstract_protected$498_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_abstract_protected$497_parameter(input.parameter)
+			declaration_member_accessor_setter_signature_abstract_protected$498_parameter(input.parameter)
 		),
 		accessibilityModifier: 54,
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_accessor_setter_signature_abstract_public$497 = (
+const declaration_member_accessor_setter_signature_abstract_public$498 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -170905,9 +170011,9 @@ const declaration_member_accessor_setter_signature_abstract_public$497 = (
 		name:
 			input.name === undefined
 				? missing('declaration.member.accessor.setter.signature.abstract.public.name')
-				: declaration_member_accessor_setter_signature_abstract_public$497_name(input.name),
+				: declaration_member_accessor_setter_signature_abstract_public$498_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_abstract_public$497_parameter(input.parameter)
+			declaration_member_accessor_setter_signature_abstract_public$498_parameter(input.parameter)
 		),
 		accessibilityModifier: 52,
 		override: (input.$modifiers ?? []).includes('override')
@@ -171332,7 +170438,7 @@ const declaration_member_enum_member$380 = (
 	refuseUnheld('declaration.member.enum_member', input, ['name'], [], [], declaration_member_enum_member$lacked);
 	return b.enumBodyElementName(declaration_member_enum_member$380_name(input.name));
 };
-const declaration_member_field$498 = (
+const declaration_member_field$499 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseUnheld(
@@ -171344,13 +170450,13 @@ const declaration_member_field$498 = (
 		declaration_member_field$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.name')
-				: declaration_member_field$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field$498_value(input.value),
+				: declaration_member_field$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field$499_value(input.value),
 		static: (input.$modifiers ?? []).includes('static'),
 		abstract: (input.$modifiers ?? []).includes('abstract'),
 		override: (input.$modifiers ?? []).includes('override'),
@@ -171358,7 +170464,7 @@ const declaration_member_field$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_definite$498 = (
+const declaration_member_field_definite$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite', 'field.definite'>,
 		declaration_member_field_definite$Slots
@@ -171373,13 +170479,13 @@ const declaration_member_field_definite$498 = (
 		declaration_member_field_definite$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_definite$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_definite$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.definite.name')
-				: declaration_member_field_definite$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_definite$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_definite$498_value(input.value),
+				: declaration_member_field_definite$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_definite$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_definite$499_value(input.value),
 		operator: 105,
 		static: (input.$modifiers ?? []).includes('static'),
 		abstract: (input.$modifiers ?? []).includes('abstract'),
@@ -171388,7 +170494,7 @@ const declaration_member_field_definite$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_definite_private$498 = (
+const declaration_member_field_definite_private$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.private', 'field.definite.private'>,
 		declaration_member_field_definite_private$Slots
@@ -171403,13 +170509,13 @@ const declaration_member_field_definite_private$498 = (
 		declaration_member_field_definite_private$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_definite_private$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_definite_private$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.definite.private.name')
-				: declaration_member_field_definite_private$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_definite_private$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_definite_private$498_value(input.value),
+				: declaration_member_field_definite_private$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_definite_private$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_definite_private$499_value(input.value),
 		operator: 105,
 		accessibilityModifier: 53,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -171419,7 +170525,7 @@ const declaration_member_field_definite_private$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_definite_private_name$498 = (
+const declaration_member_field_definite_private_name$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.private_name', 'field.definite.private_name'>,
 		declaration_member_field_definite_private_name$Slots
@@ -171434,22 +170540,22 @@ const declaration_member_field_definite_private_name$498 = (
 		declaration_member_field_definite_private_name$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_definite_private_name$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_definite_private_name$499_attributes),
 		name: b.privatePropertyIdentifier(
 			input.name === undefined
 				? missing('declaration.member.field.definite.private_name.name')
-				: declaration_member_field_definite_private_name$498_name(input.name)
+				: declaration_member_field_definite_private_name$499_name(input.name)
 		),
-		type: input.type === undefined ? undefined : declaration_member_field_definite_private_name$498_type(input.type),
+		type: input.type === undefined ? undefined : declaration_member_field_definite_private_name$499_type(input.type),
 		value:
-			input.value === undefined ? undefined : declaration_member_field_definite_private_name$498_value(input.value),
+			input.value === undefined ? undefined : declaration_member_field_definite_private_name$499_value(input.value),
 		operator: 105,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_member_field_definite_protected$498 = (
+const declaration_member_field_definite_protected$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.protected', 'field.definite.protected'>,
 		declaration_member_field_definite_protected$Slots
@@ -171464,13 +170570,13 @@ const declaration_member_field_definite_protected$498 = (
 		declaration_member_field_definite_protected$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_definite_protected$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_definite_protected$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.definite.protected.name')
-				: declaration_member_field_definite_protected$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_definite_protected$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_definite_protected$498_value(input.value),
+				: declaration_member_field_definite_protected$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_definite_protected$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_definite_protected$499_value(input.value),
 		operator: 105,
 		accessibilityModifier: 54,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -171480,7 +170586,7 @@ const declaration_member_field_definite_protected$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_definite_public$498 = (
+const declaration_member_field_definite_public$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.public', 'field.definite.public'>,
 		declaration_member_field_definite_public$Slots
@@ -171495,13 +170601,13 @@ const declaration_member_field_definite_public$498 = (
 		declaration_member_field_definite_public$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_definite_public$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_definite_public$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.definite.public.name')
-				: declaration_member_field_definite_public$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_definite_public$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_definite_public$498_value(input.value),
+				: declaration_member_field_definite_public$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_definite_public$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_definite_public$499_value(input.value),
 		operator: 105,
 		accessibilityModifier: 52,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -171511,7 +170617,7 @@ const declaration_member_field_definite_public$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_optional$498 = (
+const declaration_member_field_optional$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional', 'optional'>,
 		declaration_member_field_optional$Slots
@@ -171526,13 +170632,13 @@ const declaration_member_field_optional$498 = (
 		declaration_member_field_optional$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_optional$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_optional$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.optional.name')
-				: declaration_member_field_optional$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_optional$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_optional$498_value(input.value),
+				: declaration_member_field_optional$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_optional$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_optional$499_value(input.value),
 		operator: 123,
 		static: (input.$modifiers ?? []).includes('static'),
 		abstract: (input.$modifiers ?? []).includes('abstract'),
@@ -171541,7 +170647,7 @@ const declaration_member_field_optional$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_optional_private$498 = (
+const declaration_member_field_optional_private$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.private', 'optional.private'>,
 		declaration_member_field_optional_private$Slots
@@ -171556,13 +170662,13 @@ const declaration_member_field_optional_private$498 = (
 		declaration_member_field_optional_private$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_optional_private$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_optional_private$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.optional.private.name')
-				: declaration_member_field_optional_private$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_optional_private$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_optional_private$498_value(input.value),
+				: declaration_member_field_optional_private$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_optional_private$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_optional_private$499_value(input.value),
 		operator: 123,
 		accessibilityModifier: 53,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -171572,7 +170678,7 @@ const declaration_member_field_optional_private$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_optional_private_name$498 = (
+const declaration_member_field_optional_private_name$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.private_name', 'optional.private_name'>,
 		declaration_member_field_optional_private_name$Slots
@@ -171587,22 +170693,22 @@ const declaration_member_field_optional_private_name$498 = (
 		declaration_member_field_optional_private_name$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_optional_private_name$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_optional_private_name$499_attributes),
 		name: b.privatePropertyIdentifier(
 			input.name === undefined
 				? missing('declaration.member.field.optional.private_name.name')
-				: declaration_member_field_optional_private_name$498_name(input.name)
+				: declaration_member_field_optional_private_name$499_name(input.name)
 		),
-		type: input.type === undefined ? undefined : declaration_member_field_optional_private_name$498_type(input.type),
+		type: input.type === undefined ? undefined : declaration_member_field_optional_private_name$499_type(input.type),
 		value:
-			input.value === undefined ? undefined : declaration_member_field_optional_private_name$498_value(input.value),
+			input.value === undefined ? undefined : declaration_member_field_optional_private_name$499_value(input.value),
 		operator: 123,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_member_field_optional_protected$498 = (
+const declaration_member_field_optional_protected$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.protected', 'optional.protected'>,
 		declaration_member_field_optional_protected$Slots
@@ -171617,13 +170723,13 @@ const declaration_member_field_optional_protected$498 = (
 		declaration_member_field_optional_protected$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_optional_protected$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_optional_protected$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.optional.protected.name')
-				: declaration_member_field_optional_protected$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_optional_protected$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_optional_protected$498_value(input.value),
+				: declaration_member_field_optional_protected$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_optional_protected$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_optional_protected$499_value(input.value),
 		operator: 123,
 		accessibilityModifier: 54,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -171633,7 +170739,7 @@ const declaration_member_field_optional_protected$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_optional_public$498 = (
+const declaration_member_field_optional_public$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.public', 'optional.public'>,
 		declaration_member_field_optional_public$Slots
@@ -171648,13 +170754,13 @@ const declaration_member_field_optional_public$498 = (
 		declaration_member_field_optional_public$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_optional_public$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_optional_public$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.optional.public.name')
-				: declaration_member_field_optional_public$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_optional_public$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_optional_public$498_value(input.value),
+				: declaration_member_field_optional_public$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_optional_public$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_optional_public$499_value(input.value),
 		operator: 123,
 		accessibilityModifier: 52,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -171664,7 +170770,7 @@ const declaration_member_field_optional_public$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_private$498 = (
+const declaration_member_field_private$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.private', 'field.private'>,
 		declaration_member_field_private$Slots
@@ -171679,13 +170785,13 @@ const declaration_member_field_private$498 = (
 		declaration_member_field_private$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_private$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_private$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.private.name')
-				: declaration_member_field_private$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_private$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_private$498_value(input.value),
+				: declaration_member_field_private$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_private$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_private$499_value(input.value),
 		accessibilityModifier: 53,
 		static: (input.$modifiers ?? []).includes('static'),
 		abstract: (input.$modifiers ?? []).includes('abstract'),
@@ -171694,7 +170800,7 @@ const declaration_member_field_private$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_private_name$498 = (
+const declaration_member_field_private_name$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.private_name', 'field.private_name'>,
 		declaration_member_field_private_name$Slots
@@ -171709,20 +170815,20 @@ const declaration_member_field_private_name$498 = (
 		declaration_member_field_private_name$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_private_name$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_private_name$499_attributes),
 		name: b.privatePropertyIdentifier(
 			input.name === undefined
 				? missing('declaration.member.field.private_name.name')
-				: declaration_member_field_private_name$498_name(input.name)
+				: declaration_member_field_private_name$499_name(input.name)
 		),
-		type: input.type === undefined ? undefined : declaration_member_field_private_name$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_private_name$498_value(input.value),
+		type: input.type === undefined ? undefined : declaration_member_field_private_name$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_private_name$499_value(input.value),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_member_field_protected$498 = (
+const declaration_member_field_protected$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.protected', 'field.protected'>,
 		declaration_member_field_protected$Slots
@@ -171737,13 +170843,13 @@ const declaration_member_field_protected$498 = (
 		declaration_member_field_protected$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_protected$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_protected$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.protected.name')
-				: declaration_member_field_protected$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_protected$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_protected$498_value(input.value),
+				: declaration_member_field_protected$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_protected$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_protected$499_value(input.value),
 		accessibilityModifier: 54,
 		static: (input.$modifiers ?? []).includes('static'),
 		abstract: (input.$modifiers ?? []).includes('abstract'),
@@ -171752,7 +170858,7 @@ const declaration_member_field_protected$498 = (
 		ambient: (input.$modifiers ?? []).includes('ambient')
 	});
 };
-const declaration_member_field_public$498 = (
+const declaration_member_field_public$499 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.public', 'field.public'>,
 		declaration_member_field_public$Slots
@@ -171767,13 +170873,13 @@ const declaration_member_field_public$498 = (
 		declaration_member_field_public$lacked
 	);
 	return b.publicFieldDefinitionPlain({
-		attributes: (input.attributes ?? []).map(declaration_member_field_public$498_attributes),
+		attributes: (input.attributes ?? []).map(declaration_member_field_public$499_attributes),
 		name:
 			input.name === undefined
 				? missing('declaration.member.field.public.name')
-				: declaration_member_field_public$498_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_field_public$498_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_field_public$498_value(input.value),
+				: declaration_member_field_public$499_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_field_public$499_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_field_public$499_value(input.value),
 		accessibilityModifier: 52,
 		static: (input.$modifiers ?? []).includes('static'),
 		abstract: (input.$modifiers ?? []).includes('abstract'),
@@ -172549,7 +171655,7 @@ const declaration_member_method_signature$489 = (
 		});
 	throw noFormBuildsError('typescript', 'declaration.member.method.signature', input, []);
 };
-const declaration_member_method_signature_abstract$495 = (
+const declaration_member_method_signature_abstract$496 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.abstract', 'method.signature.abstract'>,
 		declaration_member_method_signature_abstract$Slots
@@ -172570,7 +171676,7 @@ const declaration_member_method_signature_abstract$495 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	if (input.receiver === undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract$495_name(input.name),
+			name: declaration_member_method_signature_abstract$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.typeParameters',
 				typeParameters$first,
@@ -172579,20 +171685,20 @@ const declaration_member_method_signature_abstract$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract$495_typeParameters$item)
+							declaration_member_method_signature_abstract$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				holdsNone('declaration.member.method.signature.abstract.parameters', parameters$first, input.parameters ?? [])
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_abstract$495_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_abstract$495_parameters)
+							declaration_member_method_signature_abstract$496_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_abstract$496_parameters)
 						)
 			),
 			override: (input.$modifiers ?? []).includes('override'),
@@ -172601,7 +171707,7 @@ const declaration_member_method_signature_abstract$495 = (
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract$495_name(input.name),
+			name: declaration_member_method_signature_abstract$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.typeParameters',
 				typeParameters$first,
@@ -172610,14 +171716,14 @@ const declaration_member_method_signature_abstract$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract$495_typeParameters$item)
+							declaration_member_method_signature_abstract$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -172630,11 +171736,11 @@ const declaration_member_method_signature_abstract$495 = (
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_abstract$495_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_abstract$495_parameters$1)
+											declaration_member_method_signature_abstract$496_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_method_signature_abstract$496_parameters$1)
 										)
 									],
-							receiver: declaration_member_method_signature_abstract$495_receiver(input.receiver)
+							receiver: declaration_member_method_signature_abstract$496_receiver(input.receiver)
 						})
 			),
 			override: (input.$modifiers ?? []).includes('override'),
@@ -172643,7 +171749,7 @@ const declaration_member_method_signature_abstract$495 = (
 		});
 	throw noFormBuildsError('typescript', 'declaration.member.method.signature.abstract', input, []);
 };
-const declaration_member_method_signature_abstract_private$495 = (
+const declaration_member_method_signature_abstract_private$496 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -172668,7 +171774,7 @@ const declaration_member_method_signature_abstract_private$495 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	if (input.receiver === undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract_private$495_name(input.name),
+			name: declaration_member_method_signature_abstract_private$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.private.typeParameters',
 				typeParameters$first,
@@ -172677,14 +171783,14 @@ const declaration_member_method_signature_abstract_private$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract_private$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract_private$495_typeParameters$item)
+							declaration_member_method_signature_abstract_private$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract_private$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract_private$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract_private$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				holdsNone(
 					'declaration.member.method.signature.abstract.private.parameters',
@@ -172693,8 +171799,8 @@ const declaration_member_method_signature_abstract_private$495 = (
 				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_abstract_private$495_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_abstract_private$495_parameters)
+							declaration_member_method_signature_abstract_private$496_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_abstract_private$496_parameters)
 						)
 			),
 			accessibilityModifier: 53,
@@ -172704,7 +171810,7 @@ const declaration_member_method_signature_abstract_private$495 = (
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract_private$495_name(input.name),
+			name: declaration_member_method_signature_abstract_private$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.private.typeParameters',
 				typeParameters$first,
@@ -172713,14 +171819,14 @@ const declaration_member_method_signature_abstract_private$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract_private$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract_private$495_typeParameters$item)
+							declaration_member_method_signature_abstract_private$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract_private$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract_private$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract_private$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -172733,11 +171839,11 @@ const declaration_member_method_signature_abstract_private$495 = (
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_abstract_private$495_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_abstract_private$495_parameters$1)
+											declaration_member_method_signature_abstract_private$496_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_method_signature_abstract_private$496_parameters$1)
 										)
 									],
-							receiver: declaration_member_method_signature_abstract_private$495_receiver(input.receiver)
+							receiver: declaration_member_method_signature_abstract_private$496_receiver(input.receiver)
 						})
 			),
 			accessibilityModifier: 53,
@@ -172747,7 +171853,7 @@ const declaration_member_method_signature_abstract_private$495 = (
 		});
 	throw noFormBuildsError('typescript', 'declaration.member.method.signature.abstract.private', input, []);
 };
-const declaration_member_method_signature_abstract_protected$495 = (
+const declaration_member_method_signature_abstract_protected$496 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -172773,7 +171879,7 @@ const declaration_member_method_signature_abstract_protected$495 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	if (input.receiver === undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract_protected$495_name(input.name),
+			name: declaration_member_method_signature_abstract_protected$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.protected.typeParameters',
 				typeParameters$first,
@@ -172782,14 +171888,14 @@ const declaration_member_method_signature_abstract_protected$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract_protected$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract_protected$495_typeParameters$item)
+							declaration_member_method_signature_abstract_protected$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract_protected$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract_protected$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract_protected$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				holdsNone(
 					'declaration.member.method.signature.abstract.protected.parameters',
@@ -172798,8 +171904,8 @@ const declaration_member_method_signature_abstract_protected$495 = (
 				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_abstract_protected$495_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_abstract_protected$495_parameters)
+							declaration_member_method_signature_abstract_protected$496_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_abstract_protected$496_parameters)
 						)
 			),
 			accessibilityModifier: 54,
@@ -172809,7 +171915,7 @@ const declaration_member_method_signature_abstract_protected$495 = (
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract_protected$495_name(input.name),
+			name: declaration_member_method_signature_abstract_protected$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.protected.typeParameters',
 				typeParameters$first,
@@ -172818,14 +171924,14 @@ const declaration_member_method_signature_abstract_protected$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract_protected$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract_protected$495_typeParameters$item)
+							declaration_member_method_signature_abstract_protected$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract_protected$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract_protected$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract_protected$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -172838,11 +171944,11 @@ const declaration_member_method_signature_abstract_protected$495 = (
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_abstract_protected$495_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_abstract_protected$495_parameters$1)
+											declaration_member_method_signature_abstract_protected$496_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_method_signature_abstract_protected$496_parameters$1)
 										)
 									],
-							receiver: declaration_member_method_signature_abstract_protected$495_receiver(input.receiver)
+							receiver: declaration_member_method_signature_abstract_protected$496_receiver(input.receiver)
 						})
 			),
 			accessibilityModifier: 54,
@@ -172852,7 +171958,7 @@ const declaration_member_method_signature_abstract_protected$495 = (
 		});
 	throw noFormBuildsError('typescript', 'declaration.member.method.signature.abstract.protected', input, []);
 };
-const declaration_member_method_signature_abstract_public$495 = (
+const declaration_member_method_signature_abstract_public$496 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.abstract.public', 'method.signature.abstract.public'>,
 		declaration_member_method_signature_abstract_public$Slots
@@ -172873,7 +171979,7 @@ const declaration_member_method_signature_abstract_public$495 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	if (input.receiver === undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract_public$495_name(input.name),
+			name: declaration_member_method_signature_abstract_public$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.public.typeParameters',
 				typeParameters$first,
@@ -172882,14 +171988,14 @@ const declaration_member_method_signature_abstract_public$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract_public$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract_public$495_typeParameters$item)
+							declaration_member_method_signature_abstract_public$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract_public$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract_public$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract_public$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				holdsNone(
 					'declaration.member.method.signature.abstract.public.parameters',
@@ -172898,8 +172004,8 @@ const declaration_member_method_signature_abstract_public$495 = (
 				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_abstract_public$495_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_abstract_public$495_parameters)
+							declaration_member_method_signature_abstract_public$496_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_abstract_public$496_parameters)
 						)
 			),
 			accessibilityModifier: 52,
@@ -172909,7 +172015,7 @@ const declaration_member_method_signature_abstract_public$495 = (
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.abstractMethodSignaturePlain({
-			name: declaration_member_method_signature_abstract_public$495_name(input.name),
+			name: declaration_member_method_signature_abstract_public$496_name(input.name),
 			typeParameters: holdsNone(
 				'declaration.member.method.signature.abstract.public.typeParameters',
 				typeParameters$first,
@@ -172918,14 +172024,14 @@ const declaration_member_method_signature_abstract_public$495 = (
 				? undefined
 				: b.typeParameters(
 						b.typeParametersElements(
-							declaration_member_method_signature_abstract_public$495_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_signature_abstract_public$495_typeParameters$item)
+							declaration_member_method_signature_abstract_public$496_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_signature_abstract_public$496_typeParameters$item)
 						)
 					),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_method_signature_abstract_public$495_returnType(input.returnType),
+					: declaration_member_method_signature_abstract_public$496_returnType(input.returnType),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
@@ -172938,11 +172044,11 @@ const declaration_member_method_signature_abstract_public$495 = (
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_abstract_public$495_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_abstract_public$495_parameters$1)
+											declaration_member_method_signature_abstract_public$496_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_method_signature_abstract_public$496_parameters$1)
 										)
 									],
-							receiver: declaration_member_method_signature_abstract_public$495_receiver(input.receiver)
+							receiver: declaration_member_method_signature_abstract_public$496_receiver(input.receiver)
 						})
 			),
 			accessibilityModifier: 52,
@@ -174485,7 +173591,7 @@ const declaration_member_method_static_public$486 = (
 		});
 	throw noFormBuildsError('typescript', 'declaration.member.method.static.public', input, []);
 };
-const declaration_member_property$499 = (
+const declaration_member_property$500 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property', 'property'>,
 		declaration_member_property$Slots
@@ -174493,15 +173599,15 @@ const declaration_member_property$499 = (
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseUnheld('declaration.member.property', input, ['attributes', 'name', 'type', 'value'], ['override', 'static']);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property$499_attributes),
-		name: declaration_member_property$499_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_property$499_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_property$499_value(input.value),
+		attributes: (input.attributes ?? []).map(declaration_member_property$500_attributes),
+		name: declaration_member_property$500_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_property$500_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_property$500_value(input.value),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_definite$500 = (
+const declaration_member_property_definite$501 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite', 'property.definite'>,
 		declaration_member_property_definite$Slots
@@ -174516,16 +173622,16 @@ const declaration_member_property_definite$500 = (
 		declaration_member_property_definite$lacked
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
-		attributes: (input.attributes ?? []).map(declaration_member_property_definite$500_attributes),
-		name: declaration_member_property_definite$500_name(input.name),
+		attributes: (input.attributes ?? []).map(declaration_member_property_definite$501_attributes),
+		name: declaration_member_property_definite$501_name(input.name),
 		type:
 			input.type === undefined
 				? missing('declaration.member.property.definite.type')
-				: declaration_member_property_definite$500_type(input.type),
+				: declaration_member_property_definite$501_type(input.type),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_definite_private$500 = (
+const declaration_member_property_definite_private$501 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.private', 'property.definite.private'>,
 		declaration_member_property_definite_private$Slots
@@ -174540,17 +173646,17 @@ const declaration_member_property_definite_private$500 = (
 		declaration_member_property_definite_private$lacked
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
-		attributes: (input.attributes ?? []).map(declaration_member_property_definite_private$500_attributes),
-		name: declaration_member_property_definite_private$500_name(input.name),
+		attributes: (input.attributes ?? []).map(declaration_member_property_definite_private$501_attributes),
+		name: declaration_member_property_definite_private$501_name(input.name),
 		type:
 			input.type === undefined
 				? missing('declaration.member.property.definite.private.type')
-				: declaration_member_property_definite_private$500_type(input.type),
+				: declaration_member_property_definite_private$501_type(input.type),
 		accessibilityModifier: 53,
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_definite_private_name$500 = (
+const declaration_member_property_definite_private_name$501 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.private_name', 'property.definite.private_name'>,
 		declaration_member_property_definite_private_name$Slots
@@ -174565,16 +173671,16 @@ const declaration_member_property_definite_private_name$500 = (
 		declaration_member_property_definite_private_name$lacked
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
-		attributes: (input.attributes ?? []).map(declaration_member_property_definite_private_name$500_attributes),
-		name: b.privatePropertyIdentifier(declaration_member_property_definite_private_name$500_name(input.name)),
+		attributes: (input.attributes ?? []).map(declaration_member_property_definite_private_name$501_attributes),
+		name: b.privatePropertyIdentifier(declaration_member_property_definite_private_name$501_name(input.name)),
 		type:
 			input.type === undefined
 				? missing('declaration.member.property.definite.private_name.type')
-				: declaration_member_property_definite_private_name$500_type(input.type),
+				: declaration_member_property_definite_private_name$501_type(input.type),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_definite_protected$500 = (
+const declaration_member_property_definite_protected$501 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.protected', 'property.definite.protected'>,
 		declaration_member_property_definite_protected$Slots
@@ -174589,17 +173695,17 @@ const declaration_member_property_definite_protected$500 = (
 		declaration_member_property_definite_protected$lacked
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
-		attributes: (input.attributes ?? []).map(declaration_member_property_definite_protected$500_attributes),
-		name: declaration_member_property_definite_protected$500_name(input.name),
+		attributes: (input.attributes ?? []).map(declaration_member_property_definite_protected$501_attributes),
+		name: declaration_member_property_definite_protected$501_name(input.name),
 		type:
 			input.type === undefined
 				? missing('declaration.member.property.definite.protected.type')
-				: declaration_member_property_definite_protected$500_type(input.type),
+				: declaration_member_property_definite_protected$501_type(input.type),
 		accessibilityModifier: 54,
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_definite_public$500 = (
+const declaration_member_property_definite_public$501 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.public', 'property.definite.public'>,
 		declaration_member_property_definite_public$Slots
@@ -174614,17 +173720,17 @@ const declaration_member_property_definite_public$500 = (
 		declaration_member_property_definite_public$lacked
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
-		attributes: (input.attributes ?? []).map(declaration_member_property_definite_public$500_attributes),
-		name: declaration_member_property_definite_public$500_name(input.name),
+		attributes: (input.attributes ?? []).map(declaration_member_property_definite_public$501_attributes),
+		name: declaration_member_property_definite_public$501_name(input.name),
 		type:
 			input.type === undefined
 				? missing('declaration.member.property.definite.public.type')
-				: declaration_member_property_definite_public$500_type(input.type),
+				: declaration_member_property_definite_public$501_type(input.type),
 		accessibilityModifier: 52,
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_private$499 = (
+const declaration_member_property_private$500 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.private', 'property.private'>,
 		declaration_member_property_private$Slots
@@ -174637,16 +173743,16 @@ const declaration_member_property_private$499 = (
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_private$499_attributes),
-		name: declaration_member_property_private$499_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_property_private$499_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_property_private$499_value(input.value),
+		attributes: (input.attributes ?? []).map(declaration_member_property_private$500_attributes),
+		name: declaration_member_property_private$500_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_property_private$500_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_property_private$500_value(input.value),
 		accessibilityModifier: 53,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_private_name$499 = (
+const declaration_member_property_private_name$500 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.private_name', 'property.private_name'>,
 		declaration_member_property_private_name$Slots
@@ -174661,15 +173767,15 @@ const declaration_member_property_private_name$499 = (
 		declaration_member_property_private_name$lacked
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_private_name$499_attributes),
-		name: b.privatePropertyIdentifier(declaration_member_property_private_name$499_name(input.name)),
-		type: input.type === undefined ? undefined : declaration_member_property_private_name$499_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_property_private_name$499_value(input.value),
+		attributes: (input.attributes ?? []).map(declaration_member_property_private_name$500_attributes),
+		name: b.privatePropertyIdentifier(declaration_member_property_private_name$500_name(input.name)),
+		type: input.type === undefined ? undefined : declaration_member_property_private_name$500_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_property_private_name$500_value(input.value),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_protected$499 = (
+const declaration_member_property_protected$500 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.protected', 'property.protected'>,
 		declaration_member_property_protected$Slots
@@ -174682,16 +173788,16 @@ const declaration_member_property_protected$499 = (
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_protected$499_attributes),
-		name: declaration_member_property_protected$499_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_property_protected$499_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_property_protected$499_value(input.value),
+		attributes: (input.attributes ?? []).map(declaration_member_property_protected$500_attributes),
+		name: declaration_member_property_protected$500_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_property_protected$500_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_property_protected$500_value(input.value),
 		accessibilityModifier: 54,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_public$499 = (
+const declaration_member_property_public$500 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.public', 'property.public'>,
 		declaration_member_property_public$Slots
@@ -174704,16 +173810,16 @@ const declaration_member_property_public$499 = (
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_public$499_attributes),
-		name: declaration_member_property_public$499_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_property_public$499_type(input.type),
-		value: input.value === undefined ? undefined : declaration_member_property_public$499_value(input.value),
+		attributes: (input.attributes ?? []).map(declaration_member_property_public$500_attributes),
+		name: declaration_member_property_public$500_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_property_public$500_type(input.type),
+		value: input.value === undefined ? undefined : declaration_member_property_public$500_value(input.value),
 		accessibilityModifier: 52,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_signature_abstract$499 = (
+const declaration_member_property_signature_abstract$500 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract', 'property.signature.abstract'>,
 		declaration_member_property_signature_abstract$Slots
@@ -174726,17 +173832,17 @@ const declaration_member_property_signature_abstract$499 = (
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract$499_attributes),
-		name: declaration_member_property_signature_abstract$499_name(input.name),
-		type: input.type === undefined ? undefined : declaration_member_property_signature_abstract$499_type(input.type),
+		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract$500_attributes),
+		name: declaration_member_property_signature_abstract$500_name(input.name),
+		type: input.type === undefined ? undefined : declaration_member_property_signature_abstract$500_type(input.type),
 		value:
-			input.value === undefined ? undefined : declaration_member_property_signature_abstract$499_value(input.value),
+			input.value === undefined ? undefined : declaration_member_property_signature_abstract$500_value(input.value),
 		abstract: true,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_signature_abstract_private$499 = (
+const declaration_member_property_signature_abstract_private$500 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -174753,23 +173859,23 @@ const declaration_member_property_signature_abstract_private$499 = (
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_private$499_attributes),
-		name: declaration_member_property_signature_abstract_private$499_name(input.name),
+		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_private$500_attributes),
+		name: declaration_member_property_signature_abstract_private$500_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
-				: declaration_member_property_signature_abstract_private$499_type(input.type),
+				: declaration_member_property_signature_abstract_private$500_type(input.type),
 		value:
 			input.value === undefined
 				? undefined
-				: declaration_member_property_signature_abstract_private$499_value(input.value),
+				: declaration_member_property_signature_abstract_private$500_value(input.value),
 		abstract: true,
 		accessibilityModifier: 53,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_signature_abstract_protected$499 = (
+const declaration_member_property_signature_abstract_protected$500 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -174786,23 +173892,23 @@ const declaration_member_property_signature_abstract_protected$499 = (
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_protected$499_attributes),
-		name: declaration_member_property_signature_abstract_protected$499_name(input.name),
+		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_protected$500_attributes),
+		name: declaration_member_property_signature_abstract_protected$500_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
-				: declaration_member_property_signature_abstract_protected$499_type(input.type),
+				: declaration_member_property_signature_abstract_protected$500_type(input.type),
 		value:
 			input.value === undefined
 				? undefined
-				: declaration_member_property_signature_abstract_protected$499_value(input.value),
+				: declaration_member_property_signature_abstract_protected$500_value(input.value),
 		abstract: true,
 		accessibilityModifier: 54,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
-const declaration_member_property_signature_abstract_public$499 = (
+const declaration_member_property_signature_abstract_public$500 = (
 	input: ArmInput<
 		PathInput<
 			TypeScriptMap,
@@ -174819,14 +173925,14 @@ const declaration_member_property_signature_abstract_public$499 = (
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
-		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_public$499_attributes),
-		name: declaration_member_property_signature_abstract_public$499_name(input.name),
+		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_public$500_attributes),
+		name: declaration_member_property_signature_abstract_public$500_name(input.name),
 		type:
-			input.type === undefined ? undefined : declaration_member_property_signature_abstract_public$499_type(input.type),
+			input.type === undefined ? undefined : declaration_member_property_signature_abstract_public$500_type(input.type),
 		value:
 			input.value === undefined
 				? undefined
-				: declaration_member_property_signature_abstract_public$499_value(input.value),
+				: declaration_member_property_signature_abstract_public$500_value(input.value),
 		abstract: true,
 		accessibilityModifier: 52,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -175443,7 +174549,7 @@ const declaration_parameter_public$480 = (
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_parameter_receiver$516 = (
+const declaration_parameter_receiver$517 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	refuseUnheld(
@@ -175455,9 +174561,9 @@ const declaration_parameter_receiver$516 = (
 		declaration_parameter_receiver$lacked
 	);
 	return b.receiverParameterDeclaration({
-		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$516_attributes),
-		type: input.type === undefined ? undefined : declaration_parameter_receiver$516_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_receiver$516_default(input.default),
+		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$517_attributes),
+		type: input.type === undefined ? undefined : declaration_parameter_receiver$517_type(input.type),
+		value: input.default === undefined ? undefined : declaration_parameter_receiver$517_default(input.default),
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
@@ -178189,7 +177295,7 @@ const statement_export$434 = (
 		input.name === undefined ? missing('statement.export.name') : statement_export$434_name(input.name)
 	);
 };
-const statement_export$503 = (
+const statement_export$504 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationNamed> => {
 	refuseUnheld('statement.export', input, ['names'], ['typeOnly']);
@@ -178200,12 +177306,12 @@ const statement_export$503 = (
 		exportClause: b.exportClause(
 			holdsNone('statement.export.names', names$first, input.names ?? [])
 				? undefined
-				: b.exportSpecifiers(statement_export$503_names(names$first), ...names$rest.map(statement_export$503_names))
+				: b.exportSpecifiers(statement_export$504_names(names$first), ...names$rest.map(statement_export$504_names))
 		),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
-const statement_export$504 = (
+const statement_export$505 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationFrom> => {
 	refuseUnheld('statement.export', input, ['attributes', 'module', 'names'], ['typeOnly']);
@@ -178215,42 +177321,42 @@ const statement_export$504 = (
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.exportDeclarationFrom({
-		source: input.module === undefined ? missing('statement.export.module') : statement_export$504_module(input.module),
+		source: input.module === undefined ? missing('statement.export.module') : statement_export$505_module(input.module),
 		exportClause: b.reexportClause(
 			holdsNone('statement.export.names', names$first, input.names ?? [])
 				? undefined
-				: b.reexportSpecifiers(statement_export$504_names(names$first), ...names$rest.map(statement_export$504_names))
+				: b.reexportSpecifiers(statement_export$505_names(names$first), ...names$rest.map(statement_export$505_names))
 		),
 		attributes: holdsNone('statement.export.attributes', attributes$first, input.attributes ?? [])
 			? undefined
 			: b.importAttribute(
 					b.importAttributeElements(
-						statement_export$504_attributes(attributes$first),
-						...attributes$rest.map(statement_export$504_attributes)
+						statement_export$505_attributes(attributes$first),
+						...attributes$rest.map(statement_export$505_attributes)
 					)
 				),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
-const statement_export$505 = (
+const statement_export$506 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationNamespace> => {
 	refuseUnheld('statement.export', input, ['attributes', 'module', 'names'], ['typeOnly']);
 	if (input.names === undefined) return missing('statement.export.names');
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
-	const names$only = statement_export$505_names$only(input.names);
+	const names$only = statement_export$506_names$only(input.names);
 	if (names$only !== undefined)
 		return b.exportDeclarationNamespace({
 			names: names$only,
 			source:
-				input.module === undefined ? missing('statement.export.module') : statement_export$505_module(input.module),
+				input.module === undefined ? missing('statement.export.module') : statement_export$506_module(input.module),
 			attributes: holdsNone('statement.export.attributes', attributes$first, input.attributes ?? [])
 				? undefined
 				: b.importAttribute(
 						b.importAttributeElements(
-							statement_export$505_attributes(attributes$first),
-							...attributes$rest.map(statement_export$505_attributes)
+							statement_export$506_attributes(attributes$first),
+							...attributes$rest.map(statement_export$506_attributes)
 						)
 					),
 			typeOnly: (input.$modifiers ?? []).includes('typeOnly')
@@ -178259,47 +177365,35 @@ const statement_export$505 = (
 		throw new Error('statement.export.names holds one value, not ' + (input.names ?? []).length);
 	throw noFormBuildsError('typescript', 'statement.export', input, []);
 };
-const statement_export$506 = (
+const statement_export$507 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationAll> => {
 	refuseUnheld('statement.export', input, ['attributes', 'module'], ['typeOnly']);
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.exportDeclarationAll({
-		source: input.module === undefined ? missing('statement.export.module') : statement_export$506_module(input.module),
+		source: input.module === undefined ? missing('statement.export.module') : statement_export$507_module(input.module),
 		attributes: holdsNone('statement.export.attributes', attributes$first, input.attributes ?? [])
 			? undefined
 			: b.importAttribute(
 					b.importAttributeElements(
-						statement_export$506_attributes(attributes$first),
-						...attributes$rest.map(statement_export$506_attributes)
+						statement_export$507_attributes(attributes$first),
+						...attributes$rest.map(statement_export$507_attributes)
 					)
 				),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
-const statement_export$509 = (
+const statement_export$510 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportedDeclarationPlain> => {
 	refuseUnheld('statement.export', input, ['attributes', 'declaration']);
 	return b.exportedDeclarationPlain({
-		attributes: (input.attributes ?? []).map(statement_export$509_attributes),
+		attributes: (input.attributes ?? []).map(statement_export$510_attributes),
 		declaration:
 			input.declaration === undefined
 				? missing('statement.export.declaration')
-				: statement_export$509_declaration(input.declaration)
-	});
-};
-const statement_export_assignment$507 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'statement.export.assignment', 'export.assignment'>,
-		statement_export_assignment$Slots
-	>
-): ReturnType<typeof b.exportAssignmentDefault> => {
-	refuseUnheld('statement.export.assignment', input, ['attributes', 'value']);
-	return b.exportAssignmentDefault({
-		attributes: (input.attributes ?? []).map(statement_export_assignment$507_attributes),
-		value: statement_export_assignment$507_value(input.value)
+				: statement_export$510_declaration(input.declaration)
 	});
 };
 const statement_export_assignment$508 = (
@@ -178307,11 +177401,23 @@ const statement_export_assignment$508 = (
 		PathInput<TypeScriptMap, 'statement.export.assignment', 'export.assignment'>,
 		statement_export_assignment$Slots
 	>
+): ReturnType<typeof b.exportAssignmentDefault> => {
+	refuseUnheld('statement.export.assignment', input, ['attributes', 'value']);
+	return b.exportAssignmentDefault({
+		attributes: (input.attributes ?? []).map(statement_export_assignment$508_attributes),
+		value: statement_export_assignment$508_value(input.value)
+	});
+};
+const statement_export_assignment$509 = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'statement.export.assignment', 'export.assignment'>,
+		statement_export_assignment$Slots
+	>
 ): ReturnType<typeof b.exportAssignmentEquals> => {
 	refuseUnheld('statement.export.assignment', input, ['value'], ['equals']);
-	return b.exportAssignmentEquals(statement_export_assignment$508_value(input.value));
+	return b.exportAssignmentEquals(statement_export_assignment$509_value(input.value));
 };
-const statement_export_default$510 = (
+const statement_export_default$511 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export.default', 'default'>, statement_export_default$Slots>
 ): ReturnType<typeof b.exportedDeclarationDefault> => {
 	refuseUnheld(
@@ -178323,11 +177429,11 @@ const statement_export_default$510 = (
 		statement_export_default$lacked
 	);
 	return b.exportedDeclarationDefault({
-		attributes: (input.attributes ?? []).map(statement_export_default$510_attributes),
+		attributes: (input.attributes ?? []).map(statement_export_default$511_attributes),
 		declaration:
 			input.declaration === undefined
 				? missing('statement.export.default.declaration')
-				: statement_export_default$510_declaration(input.declaration)
+				: statement_export_default$511_declaration(input.declaration)
 	});
 };
 const statement_if$218 = (
@@ -179323,9 +178429,9 @@ const type_primitive_void$39 = (input: PathInput<TypeScriptMap, 'type.primitive.
 	refuseUnheld('type.primitive.void', input);
 	return 39;
 };
-const type_receiver$553 = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
+const type_receiver$554 = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
 	refuseUnheld('type.receiver', input);
-	return 553;
+	return 554;
 };
 const type_template$344 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
@@ -179458,14 +178564,14 @@ function declaration_import_alias<const I>(
 function declaration_import_alias(input: PathInput<TypeScriptMap, 'declaration.import.alias'>) {
 	refuseOtherPath('declaration.import.alias', input);
 	if (input.name !== undefined && input.path !== undefined && input.module === undefined) {
-		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$493(input);
+		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(input);
 		if ((input.$modifiers ?? []).includes('ambient'))
-			return b.ambientDeclaration(declaration_import_alias$493(withoutFlags(input, ['ambient'])));
+			return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(input, ['ambient'])));
 		throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
 	}
-	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(input);
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$495(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_import_alias$494(withoutFlags(input, ['ambient'])));
+		return b.ambientDeclaration(declaration_import_alias$495(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
 }
 
@@ -179660,7 +178766,7 @@ const declaration_member_accessor_getter_signature_abstract = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract', input);
-	return declaration_member_accessor_getter_signature_abstract$496(input);
+	return declaration_member_accessor_getter_signature_abstract$497(input);
 };
 counted(declaration_member_accessor_getter_signature_abstract, 1);
 const declaration_member_accessor_getter_signature_abstract_private = (
@@ -179670,7 +178776,7 @@ const declaration_member_accessor_getter_signature_abstract_private = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract.private', input);
-	return declaration_member_accessor_getter_signature_abstract_private$496(input);
+	return declaration_member_accessor_getter_signature_abstract_private$497(input);
 };
 counted(declaration_member_accessor_getter_signature_abstract_private, 1);
 const declaration_member_accessor_getter_signature_abstract_protected = (
@@ -179680,7 +178786,7 @@ const declaration_member_accessor_getter_signature_abstract_protected = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract.protected', input);
-	return declaration_member_accessor_getter_signature_abstract_protected$496(input);
+	return declaration_member_accessor_getter_signature_abstract_protected$497(input);
 };
 counted(declaration_member_accessor_getter_signature_abstract_protected, 1);
 const declaration_member_accessor_getter_signature_abstract_public = (
@@ -179690,7 +178796,7 @@ const declaration_member_accessor_getter_signature_abstract_public = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract.public', input);
-	return declaration_member_accessor_getter_signature_abstract_public$496(input);
+	return declaration_member_accessor_getter_signature_abstract_public$497(input);
 };
 counted(declaration_member_accessor_getter_signature_abstract_public, 1);
 const declaration_member_accessor_getter_signature_private = (
@@ -179902,7 +179008,7 @@ const declaration_member_accessor_setter_signature_abstract = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract', input);
-	return declaration_member_accessor_setter_signature_abstract$497(input);
+	return declaration_member_accessor_setter_signature_abstract$498(input);
 };
 counted(declaration_member_accessor_setter_signature_abstract, 1);
 const declaration_member_accessor_setter_signature_abstract_private = (
@@ -179912,7 +179018,7 @@ const declaration_member_accessor_setter_signature_abstract_private = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract.private', input);
-	return declaration_member_accessor_setter_signature_abstract_private$497(input);
+	return declaration_member_accessor_setter_signature_abstract_private$498(input);
 };
 counted(declaration_member_accessor_setter_signature_abstract_private, 1);
 const declaration_member_accessor_setter_signature_abstract_protected = (
@@ -179922,7 +179028,7 @@ const declaration_member_accessor_setter_signature_abstract_protected = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract.protected', input);
-	return declaration_member_accessor_setter_signature_abstract_protected$497(input);
+	return declaration_member_accessor_setter_signature_abstract_protected$498(input);
 };
 counted(declaration_member_accessor_setter_signature_abstract_protected, 1);
 const declaration_member_accessor_setter_signature_abstract_public = (
@@ -179932,7 +179038,7 @@ const declaration_member_accessor_setter_signature_abstract_public = (
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract.public', input);
-	return declaration_member_accessor_setter_signature_abstract_public$497(input);
+	return declaration_member_accessor_setter_signature_abstract_public$498(input);
 };
 counted(declaration_member_accessor_setter_signature_abstract_public, 1);
 const declaration_member_accessor_setter_signature_private = (
@@ -180064,7 +179170,7 @@ const declaration_member_field = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field', input);
-	return declaration_member_field$498(input);
+	return declaration_member_field$499(input);
 };
 counted(declaration_member_field, 1);
 const declaration_member_field_definite = (
@@ -180074,7 +179180,7 @@ const declaration_member_field_definite = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite', input);
-	return declaration_member_field_definite$498(input);
+	return declaration_member_field_definite$499(input);
 };
 counted(declaration_member_field_definite, 1);
 const declaration_member_field_definite_private = (
@@ -180084,7 +179190,7 @@ const declaration_member_field_definite_private = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.private', input);
-	return declaration_member_field_definite_private$498(input);
+	return declaration_member_field_definite_private$499(input);
 };
 counted(declaration_member_field_definite_private, 1);
 const declaration_member_field_definite_private_name = (
@@ -180094,7 +179200,7 @@ const declaration_member_field_definite_private_name = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.private_name', input);
-	return declaration_member_field_definite_private_name$498(input);
+	return declaration_member_field_definite_private_name$499(input);
 };
 counted(declaration_member_field_definite_private_name, 1);
 const declaration_member_field_definite_protected = (
@@ -180104,7 +179210,7 @@ const declaration_member_field_definite_protected = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.protected', input);
-	return declaration_member_field_definite_protected$498(input);
+	return declaration_member_field_definite_protected$499(input);
 };
 counted(declaration_member_field_definite_protected, 1);
 const declaration_member_field_definite_public = (
@@ -180114,7 +179220,7 @@ const declaration_member_field_definite_public = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.public', input);
-	return declaration_member_field_definite_public$498(input);
+	return declaration_member_field_definite_public$499(input);
 };
 counted(declaration_member_field_definite_public, 1);
 const declaration_member_field_optional = (
@@ -180124,7 +179230,7 @@ const declaration_member_field_optional = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional', input);
-	return declaration_member_field_optional$498(input);
+	return declaration_member_field_optional$499(input);
 };
 counted(declaration_member_field_optional, 1);
 const declaration_member_field_optional_private = (
@@ -180134,7 +179240,7 @@ const declaration_member_field_optional_private = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.private', input);
-	return declaration_member_field_optional_private$498(input);
+	return declaration_member_field_optional_private$499(input);
 };
 counted(declaration_member_field_optional_private, 1);
 const declaration_member_field_optional_private_name = (
@@ -180144,7 +179250,7 @@ const declaration_member_field_optional_private_name = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.private_name', input);
-	return declaration_member_field_optional_private_name$498(input);
+	return declaration_member_field_optional_private_name$499(input);
 };
 counted(declaration_member_field_optional_private_name, 1);
 const declaration_member_field_optional_protected = (
@@ -180154,7 +179260,7 @@ const declaration_member_field_optional_protected = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.protected', input);
-	return declaration_member_field_optional_protected$498(input);
+	return declaration_member_field_optional_protected$499(input);
 };
 counted(declaration_member_field_optional_protected, 1);
 const declaration_member_field_optional_public = (
@@ -180164,14 +179270,14 @@ const declaration_member_field_optional_public = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.public', input);
-	return declaration_member_field_optional_public$498(input);
+	return declaration_member_field_optional_public$499(input);
 };
 counted(declaration_member_field_optional_public, 1);
 const declaration_member_field_private = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.private', input);
-	return declaration_member_field_private$498(input);
+	return declaration_member_field_private$499(input);
 };
 counted(declaration_member_field_private, 1);
 const declaration_member_field_private_name = (
@@ -180181,7 +179287,7 @@ const declaration_member_field_private_name = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.private_name', input);
-	return declaration_member_field_private_name$498(input);
+	return declaration_member_field_private_name$499(input);
 };
 counted(declaration_member_field_private_name, 1);
 const declaration_member_field_protected = (
@@ -180191,14 +179297,14 @@ const declaration_member_field_protected = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.protected', input);
-	return declaration_member_field_protected$498(input);
+	return declaration_member_field_protected$499(input);
 };
 counted(declaration_member_field_protected, 1);
 const declaration_member_field_public = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.public', input);
-	return declaration_member_field_public$498(input);
+	return declaration_member_field_public$499(input);
 };
 counted(declaration_member_field_public, 1);
 const declaration_member_field_signature = (
@@ -180405,7 +179511,7 @@ const declaration_member_method_signature_abstract = (
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract', input);
-	return declaration_member_method_signature_abstract$495(input);
+	return declaration_member_method_signature_abstract$496(input);
 };
 counted(declaration_member_method_signature_abstract, 1);
 const declaration_member_method_signature_abstract_private = (
@@ -180415,7 +179521,7 @@ const declaration_member_method_signature_abstract_private = (
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract.private', input);
-	return declaration_member_method_signature_abstract_private$495(input);
+	return declaration_member_method_signature_abstract_private$496(input);
 };
 counted(declaration_member_method_signature_abstract_private, 1);
 const declaration_member_method_signature_abstract_protected = (
@@ -180425,7 +179531,7 @@ const declaration_member_method_signature_abstract_protected = (
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract.protected', input);
-	return declaration_member_method_signature_abstract_protected$495(input);
+	return declaration_member_method_signature_abstract_protected$496(input);
 };
 counted(declaration_member_method_signature_abstract_protected, 1);
 const declaration_member_method_signature_abstract_public = (
@@ -180435,7 +179541,7 @@ const declaration_member_method_signature_abstract_public = (
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract.public', input);
-	return declaration_member_method_signature_abstract_public$495(input);
+	return declaration_member_method_signature_abstract_public$496(input);
 };
 counted(declaration_member_method_signature_abstract_public, 1);
 const declaration_member_method_signature_private = (
@@ -180681,7 +179787,7 @@ const declaration_member_property = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.property'>, declaration_member_property$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property', input);
-	return declaration_member_property$499(input);
+	return declaration_member_property$500(input);
 };
 counted(declaration_member_property, 1);
 const declaration_member_property_definite = (
@@ -180691,7 +179797,7 @@ const declaration_member_property_definite = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite', input);
-	return declaration_member_property_definite$500(input);
+	return declaration_member_property_definite$501(input);
 };
 counted(declaration_member_property_definite, 1);
 const declaration_member_property_definite_private = (
@@ -180701,7 +179807,7 @@ const declaration_member_property_definite_private = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.private', input);
-	return declaration_member_property_definite_private$500(input);
+	return declaration_member_property_definite_private$501(input);
 };
 counted(declaration_member_property_definite_private, 1);
 const declaration_member_property_definite_private_name = (
@@ -180711,7 +179817,7 @@ const declaration_member_property_definite_private_name = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.private_name', input);
-	return declaration_member_property_definite_private_name$500(input);
+	return declaration_member_property_definite_private_name$501(input);
 };
 counted(declaration_member_property_definite_private_name, 1);
 const declaration_member_property_definite_protected = (
@@ -180721,7 +179827,7 @@ const declaration_member_property_definite_protected = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.protected', input);
-	return declaration_member_property_definite_protected$500(input);
+	return declaration_member_property_definite_protected$501(input);
 };
 counted(declaration_member_property_definite_protected, 1);
 const declaration_member_property_definite_public = (
@@ -180731,7 +179837,7 @@ const declaration_member_property_definite_public = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.public', input);
-	return declaration_member_property_definite_public$500(input);
+	return declaration_member_property_definite_public$501(input);
 };
 counted(declaration_member_property_definite_public, 1);
 const declaration_member_property_private = (
@@ -180741,7 +179847,7 @@ const declaration_member_property_private = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.private', input);
-	return declaration_member_property_private$499(input);
+	return declaration_member_property_private$500(input);
 };
 counted(declaration_member_property_private, 1);
 const declaration_member_property_private_name = (
@@ -180751,7 +179857,7 @@ const declaration_member_property_private_name = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.private_name', input);
-	return declaration_member_property_private_name$499(input);
+	return declaration_member_property_private_name$500(input);
 };
 counted(declaration_member_property_private_name, 1);
 const declaration_member_property_protected = (
@@ -180761,7 +179867,7 @@ const declaration_member_property_protected = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.protected', input);
-	return declaration_member_property_protected$499(input);
+	return declaration_member_property_protected$500(input);
 };
 counted(declaration_member_property_protected, 1);
 const declaration_member_property_public = (
@@ -180771,7 +179877,7 @@ const declaration_member_property_public = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.public', input);
-	return declaration_member_property_public$499(input);
+	return declaration_member_property_public$500(input);
 };
 counted(declaration_member_property_public, 1);
 const declaration_member_property_signature_abstract = (
@@ -180781,7 +179887,7 @@ const declaration_member_property_signature_abstract = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract', input);
-	return declaration_member_property_signature_abstract$499(input);
+	return declaration_member_property_signature_abstract$500(input);
 };
 counted(declaration_member_property_signature_abstract, 1);
 const declaration_member_property_signature_abstract_private = (
@@ -180791,7 +179897,7 @@ const declaration_member_property_signature_abstract_private = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract.private', input);
-	return declaration_member_property_signature_abstract_private$499(input);
+	return declaration_member_property_signature_abstract_private$500(input);
 };
 counted(declaration_member_property_signature_abstract_private, 1);
 const declaration_member_property_signature_abstract_protected = (
@@ -180801,7 +179907,7 @@ const declaration_member_property_signature_abstract_protected = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract.protected', input);
-	return declaration_member_property_signature_abstract_protected$499(input);
+	return declaration_member_property_signature_abstract_protected$500(input);
 };
 counted(declaration_member_property_signature_abstract_protected, 1);
 const declaration_member_property_signature_abstract_public = (
@@ -180811,7 +179917,7 @@ const declaration_member_property_signature_abstract_public = (
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract.public', input);
-	return declaration_member_property_signature_abstract_public$499(input);
+	return declaration_member_property_signature_abstract_public$500(input);
 };
 counted(declaration_member_property_signature_abstract_public, 1);
 const declaration_member_signature_call = (
@@ -180907,7 +180013,7 @@ const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	refuseOtherPath('declaration.parameter.receiver', input);
-	return declaration_parameter_receiver$516(input);
+	return declaration_parameter_receiver$517(input);
 };
 counted(declaration_parameter_receiver, 1);
 function declaration_type_alias<const I>(
@@ -182042,7 +181148,7 @@ const statement_export = (
 		input.module === undefined &&
 		input.name === undefined
 	)
-		return statement_export$503(input);
+		return statement_export$504(input);
 	if (
 		input.name !== undefined &&
 		input.attributes === undefined &&
@@ -182057,41 +181163,41 @@ const statement_export = (
 		input.name === undefined &&
 		input.names === undefined
 	)
-		return statement_export$506(input);
+		return statement_export$507(input);
 	if (
 		input.declaration !== undefined &&
 		input.module === undefined &&
 		input.name === undefined &&
 		input.names === undefined
 	)
-		return statement_export$509(input);
+		return statement_export$510(input);
 	if (
-		(input.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1)) &&
-		input.module !== undefined &&
-		input.names !== undefined &&
-		input.declaration === undefined &&
-		input.name === undefined
-	)
-		return statement_export$504(input);
-	if (
-		(input.names ?? []).length > 0 &&
-		(input.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1)) &&
+		(input.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1)) &&
 		input.module !== undefined &&
 		input.names !== undefined &&
 		input.declaration === undefined &&
 		input.name === undefined
 	)
 		return statement_export$505(input);
+	if (
+		(input.names ?? []).length > 0 &&
+		(input.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
+		input.module !== undefined &&
+		input.names !== undefined &&
+		input.declaration === undefined &&
+		input.name === undefined
+	)
+		return statement_export$506(input);
 	throw noFormBuildsError('typescript', 'statement.export', input, [
 		{ absent: ['attributes', 'declaration', 'module', 'name'], required: ['names'] },
 		{ absent: ['attributes', 'declaration', 'module', 'names'], required: ['name'] },
 		{ absent: ['declaration', 'name', 'names'], required: ['module'] },
 		{ absent: ['module', 'name', 'names'], required: ['declaration'] },
-		...((input.names ?? []).every((item) => [394].includes(statement_export$504_names$kind(item) ?? -1))
+		...((input.names ?? []).every((item) => [394].includes(statement_export$505_names$kind(item) ?? -1))
 			? [{ absent: ['declaration', 'name'], required: ['module', 'names'] }]
 			: []),
 		...((input.names ?? []).length > 0 &&
-		(input.names ?? []).every((item) => [197].includes(statement_export$505_names$kind(item) ?? -1))
+		(input.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1))
 			? [{ absent: ['declaration', 'name'], required: ['module', 'names'] }]
 			: [])
 	]);
@@ -182102,15 +181208,15 @@ const statement_export_assignment = (
 ): ReturnType<typeof b.exportAssignmentEquals> | ReturnType<typeof b.exportAssignmentDefault> => {
 	refuseOtherPath('statement.export.assignment', input);
 	if ((input.$modifiers ?? []).includes('equals') && input.value !== undefined && input.attributes === undefined)
-		return statement_export_assignment$508(input);
-	return statement_export_assignment$507(input);
+		return statement_export_assignment$509(input);
+	return statement_export_assignment$508(input);
 };
 counted(statement_export_assignment, 1);
 const statement_export_default = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export.default'>, statement_export_default$Slots>
 ): ReturnType<typeof b.exportedDeclarationDefault> => {
 	refuseOtherPath('statement.export.default', input);
-	return statement_export_default$510(input);
+	return statement_export_default$511(input);
 };
 counted(statement_export_default, 1);
 const statement_if = (
@@ -182595,7 +181701,7 @@ const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.voi
 counted(type_primitive_void, 1);
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
 	refuseOtherPath('type.receiver', input, ['this']);
-	return type_receiver$553(input);
+	return type_receiver$554(input);
 };
 counted(type_receiver, 1);
 const type_template = (

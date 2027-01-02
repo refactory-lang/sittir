@@ -11051,8 +11051,8 @@ declare module './declaration.ts' {
 				>;
 				readonly arguments?: gate.In<
 					G,
-					features.CsharpDeclarations,
-					csharpDeclarations.Declaration.Type.Class<G, K>['arguments']
+					features.PrimaryConstructors,
+					primaryConstructors.Declaration.Type.Class<G, K>['arguments']
 				>;
 				readonly attributes?: gate.In<
 					G,
@@ -29835,7 +29835,6 @@ declare module './contract.ts' {
 			| 'parametric-polymorphism'
 			| 'pattern-variables'
 			| 'post-test-loops'
-			| 'primary-constructors'
 			| 'primitive-character-types'
 			| 'primitive-integer-types'
 			| 'primitive-sized-number-types'

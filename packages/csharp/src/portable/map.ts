@@ -71025,14 +71025,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71046,7 +71039,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71064,9 +71056,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.enum.private': {
@@ -71082,14 +71072,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71103,7 +71086,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71121,9 +71103,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.enum.private.file': {
@@ -71139,14 +71119,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71160,7 +71133,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71178,9 +71150,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.enum.private.protected': {
@@ -71196,14 +71166,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71217,7 +71180,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71235,9 +71197,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.enum.protected': {
@@ -71253,14 +71213,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71274,7 +71227,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71292,9 +71244,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.enum.protected.internal': {
@@ -71310,14 +71260,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71331,7 +71274,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71349,9 +71291,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.enum.public': {
@@ -71367,14 +71307,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71388,7 +71321,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71406,9 +71338,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.enum.public.internal': {
@@ -71424,14 +71354,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
-				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
-				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
-				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
-				| V.Read<CsharpMap, 'type.expression.reference'>
-				| V.Read<CsharpMap, 'type.expression.reference.raw'>
-				| V.Text<CsharpMap, 'type.inferred'>
 				| V.Text<CsharpMap, 'type.primitive.boolean'>
 				| V.Text<CsharpMap, 'type.primitive.character'>
 				| V.Text<CsharpMap, 'type.primitive.decimal'>
@@ -71445,7 +71368,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Text<CsharpMap, 'type.primitive.object'>
 				| V.Text<CsharpMap, 'type.primitive.string'>
 				| V.Text<CsharpMap, 'type.primitive.void'>
-				| V.Read<CsharpMap, 'type.scoped'>
 				| 'bool'
 				| 'byte'
 				| 'char'
@@ -71463,9 +71385,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'uint'
 				| 'ulong'
 				| 'ushort'
-				| 'var'
-				| 'void'
-				| T.FunctionPointerType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.interface': {
@@ -88815,7 +88735,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
 				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
 				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
 				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation', 'generic_name'>
@@ -160936,14 +160855,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.enum.private': {
@@ -160953,14 +160865,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.enum.private.file': {
@@ -160970,14 +160875,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.enum.private.protected': {
@@ -160987,14 +160885,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.enum.protected': {
@@ -161004,14 +160895,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.enum.protected.internal': {
@@ -161021,14 +160905,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.enum.public': {
@@ -161038,14 +160915,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.enum.public.internal': {
@@ -161055,14 +160925,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'declaration.type.interface': {
@@ -176152,7 +176015,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
 				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';

@@ -3157,7 +3157,32 @@ export function buildInterfaceBase$data(
 	return { _types } as unknown as Pick<T.InterfaceBase, '_types'>;
 }
 
-export function buildEnumBase$data(value: Admit<T.Type>): Pick<T.EnumBase, '_type'> {
+export function buildEnumBase$data(
+	value: Admit<
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+	>
+): Pick<T.EnumBase, '_type'> {
 	const _type = kindIdStorage<NonNullable<T.EnumBase['_type']>>(value);
 	return { _type } as unknown as Pick<T.EnumBase, '_type'>;
 }

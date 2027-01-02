@@ -10812,8 +10812,45 @@
             "type": "FIELD",
             "name": "callee",
             "content": {
-              "type": "SYMBOL",
-              "name": "type"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "implicit_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_name"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "nullable_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "pointer_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "function_pointer_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "predefined_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "tuple_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "ref_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "scoped_type"
+                }
+              ]
             },
             "annotations": {
               "fieldSource": "override"
@@ -16300,8 +16337,17 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "SYMBOL",
-            "name": "type"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "predefined_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_name"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -19018,8 +19064,22 @@
                 "name": "_class_type"
               },
               {
-                "type": "SYMBOL",
-                "name": "predefined_type"
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "object"
+                },
+                "named": true,
+                "value": "predefined_type"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "string"
+                },
+                "named": true,
+                "value": "predefined_type"
               },
               {
                 "type": "SYMBOL",
@@ -20697,6 +20757,10 @@
   ],
   "conflicts": [
     [
+      "_array_base_type",
+      "object_creation_expression"
+    ],
+    [
       "_class_identifier",
       "modifiers"
     ],
@@ -20719,6 +20783,10 @@
     [
       "_parenthesized_pattern_with_designation",
       "parenthesized_pattern"
+    ],
+    [
+      "_pointer_base_type",
+      "object_creation_expression"
     ],
     [
       "_simple_name",
@@ -20863,6 +20931,10 @@
       "_unary_operand"
     ],
     [
+      "nullable_type",
+      "array_creation_expression"
+    ],
+    [
       "object_creation_expression",
       "array_creation_expression",
       "implicit_object_creation_expression",
@@ -20958,15 +21030,6 @@
     [
       "type",
       "_scoped_base_type"
-    ],
-    [
-      "type",
-      "array_creation_expression"
-    ],
-    [
-      "type",
-      "nullable_type",
-      "array_creation_expression"
     ],
     [
       "type",

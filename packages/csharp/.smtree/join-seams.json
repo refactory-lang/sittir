@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "1d81c3288af46e2301fcf4e7c0adefaa3d745ae13eeb37678714ec52106c8595",
-		"wasm": "b6739bf927fdb93e0c0677b1f47725700081215655d8ade21447f8be9830143b"
+		"source": "ea499066bd2ab6ba68187df9a27c47f25bf0e031334029c9353d8ea277ac9d5e",
+		"wasm": "255e4167ac42113aa22d0af7e2bf34ac4e76a2553bf7137866f805435f844d2f"
 	},
 	"inputs": "5b1e244c48817724ead789d8c99bcf8c46dbc4990e863472b5bb438551ec36a7",
 	"seams": [
@@ -235,7 +235,6 @@
 		"_array_base_type",
 		"_called_expression",
 		"_class_declaration_initializer",
-		"_enum_declaration_initializer",
 		"_expression_statement_expression",
 		"_interface_declaration_initializer",
 		"_join_body",
@@ -270,7 +269,6 @@
 		"conditional_expression",
 		"constant_pattern",
 		"dash",
-		"enum_base",
 		"enum_member_declaration",
 		"enum_member_declaration_list_elements",
 		"expression",
