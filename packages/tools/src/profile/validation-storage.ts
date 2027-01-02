@@ -18,6 +18,7 @@ export interface ValidationStorageRun {
 	pid: number;
 	corpus: ReturnType<typeof corpusFingerprint>;
 	buckets: ValidationBucketSample[];
+	renders?: readonly string[];
 	memory?: {
 		baseline: NodeJS.MemoryUsage;
 		after: NodeJS.MemoryUsage;

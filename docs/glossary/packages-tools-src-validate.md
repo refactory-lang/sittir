@@ -1452,7 +1452,7 @@ Adds an ordered candidate identity from entry name, source digest, canonical kin
 
 ### `packages/tools/src/validate/roundtrip-profile.ts::RoundtripProfile::output`
 
-Fingerprints primary rendered outputs in order, including their source and target kind, and records UTF-8 byte and output counts. Hashing occurs outside the render-phase timer.
+Fingerprints primary rendered outputs in order, including their source and target kind, records UTF-8 byte and output counts, and lists each output as its candidate and digest (`listed`), so a caller can name the renders that differ between two runs. Hashing occurs outside the render-phase timer.
 
 ### `packages/tools/src/validate/roundtrip-profile.ts::RoundtripProfile::finish`
 

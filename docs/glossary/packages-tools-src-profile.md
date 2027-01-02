@@ -34,7 +34,7 @@ The corpus-entry count, UTF-8 byte count and SHA-256 of ordered names and source
 
 ### `packages/tools/src/profile/validation-storage-worker.ts::ValidationStorageOptions`
 
-One fresh worker's grammar, explicit parsed-node storage, warmup count and measured iteration count. It always exercises the full corpus and deep read validation.
+One fresh worker's grammar, explicit parsed-node storage, warmup count, measured iteration count and, with `listRenders`, whether the sample lists every render of the first iteration. It always exercises the full corpus and deep read validation.
 
 ### `packages/tools/src/profile/validation-storage-worker.ts::sampleValidationStorage`
 
@@ -58,7 +58,7 @@ One canonical validator bucket's counts, semantic-result digest, ordered candida
 
 ### `packages/tools/src/profile/validation-storage.ts::ValidationStorageRun`
 
-One fresh process's grammar, selected storage, PID, full ordered corpus fingerprint, all three validation bucket samples, GC-settled baseline/after memory snapshots and peak RSS in bytes. Memory is optional for historical samples recorded before this instrumentation.
+One fresh process's grammar, selected storage, PID, full ordered corpus fingerprint, all three validation bucket samples, every render by bucket and candidate where asked for (`renders`), GC-settled baseline/after memory snapshots and peak RSS in bytes. Memory is optional for historical samples recorded before this instrumentation.
 
 ### `packages/tools/src/profile/validation-storage.ts::bucketFingerprint`
 

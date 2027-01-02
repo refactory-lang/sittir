@@ -18,6 +18,8 @@ export class RoundtripProfile {
 	private caseCount = 0;
 	private renderCount = 0;
 	private renderBytes = 0;
+	private at = '';
+	readonly listed: string[] = [];
 
 	constructor(private readonly clock: () => number = () => performance.now()) {}
 
@@ -42,6 +44,7 @@ export class RoundtripProfile {
 			this.sourceIds.set(source, sourceId);
 		}
 		this.cases.update(JSON.stringify([entry, sourceId, kind, start, end]));
+		this.at = `${entry} | ${kind} ${start}:${end}`;
 		this.caseCount++;
 	}
 
@@ -49,6 +52,7 @@ export class RoundtripProfile {
 		this.outputs.update(JSON.stringify([kind, target, text]));
 		this.renderCount++;
 		this.renderBytes += Buffer.byteLength(text);
+		this.listed.push(`${this.at}\t${createHash('sha256').update(text).digest('hex')}`);
 	}
 
 	finish() {
