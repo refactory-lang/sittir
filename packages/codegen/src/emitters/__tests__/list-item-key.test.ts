@@ -55,6 +55,11 @@ describe('a list of several item kinds, one of them a group, which a config with
 		await expect(coercers(pairOf(key), SEVERAL, GROUP)).rejects.toThrow(shared(key));
 	});
 
+	it('is refused for the group of a list that holds its own kind as well', async () => {
+		const own = ITEM.replace('choice(', 'choice($.items, ');
+		await expect(coercers(pairOf('items'), `seq('(', ${own}, repeat(seq(',', ${own})), ')')`, GROUP)).rejects.toThrow(shared('items'));
+	});
+
 	it('is generated when the list has no such option', async () => {
 		expect(await coercers(pairOf('delimiter'), PLAIN, GROUP)).toContain('export function coerceToItems');
 	});

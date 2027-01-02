@@ -863,16 +863,16 @@ type KeyRefusals<V, Shapes, Path extends string> = [Shapes] extends [never]
 	: `an unknown key: ${Step<Path, KeyText<Exclude<keyof V, KeysOfUnion<Shapes> | '$type'>>>}`;
 
 type MixedRefusals<V, Shapes, Path extends string> = [Exclude<keyof V, KeysOfUnion<Shapes> | '$type'>] extends [never]
-	? [Extract<V, PartlyNaming<V, Shapes>>] extends [never]
+	? [LackedKeys<V, Shapes>] extends [never]
 		? never
 		: V extends Naming<V, Shapes>
 			? never
-			: AtPath<'no one config takes this value', Path>
+			: `${[Naming<V, Shapes>] extends [never] ? 'a key of another config' : 'a value its config does not take'}: ${Step<Path, KeyText<LackedKeys<V, Shapes>>>}`
 	: never;
 
-type Naming<V, Shapes> = Shapes extends unknown ? ([Exclude<keyof V, keyof Shapes | '$type'>] extends [never] ? Shapes : never) : never;
+type LackedKeys<V, Shapes> = Shapes extends unknown ? ([Exclude<keyof V, keyof Shapes | '$type'>] extends [never] ? never : V extends Shapes ? Exclude<keyof V, keyof Shapes | '$type'> : never) : never;
 
-type PartlyNaming<V, Shapes> = Shapes extends unknown ? ([Exclude<keyof V, keyof Shapes | '$type'>] extends [never] ? never : Shapes) : never;
+type Naming<V, Shapes> = Shapes extends unknown ? ([Exclude<keyof V, keyof Shapes | '$type'>] extends [never] ? Shapes : never) : never;
 
 type KeyText<K> = K extends string | number ? `${K}` : '[symbol]';
 
@@ -914,7 +914,8 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  * @typeParam Signed - `true` when one of the grammar's numeric literals spells its own sign, so a negative number can
  *   build one.
  * @returns `unknown` when `V` holds nothing refused, otherwise `{ readonly refused: … }`, which no argument carries,
- *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`, `no one config takes this value: <path>`,
+ *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`,
+ *   `a key of another config: <path>` and `a value its config does not take: <path>` where several configs may stand,
  *   `a part of a draft goes only to the build of its own callback: <path>`,
  *   `a negative number is a unary minus applied to a positive literal: <path>`,
  *   `'<text>' is a word this slot refuses: <path>` for a leaf whose literal text its position's {@link RefusesWords}

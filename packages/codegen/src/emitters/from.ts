@@ -656,12 +656,12 @@ function untaggedItemsOf(node: AssembledNode, slot: AssembledNonterminal, nodeMa
 	const { branchKinds } = slotResolverKinds(slot, nodeMap);
 	const only = branchKinds.length === 1 ? nodeMap.nodes.get(branchKinds[0]!) : undefined;
 	const groups = emittedElementsSeats(node, nodeMap, kindEntries).filter((seat) => seat.slot.propertyName === slot.propertyName);
-	return only === undefined ? groups.map((seat) => seat.group) : [only];
+	return only === undefined || holdsOwnKind(node, nodeMap) ? groups.map((seat) => seat.group) : [only];
 }
 
 function assertItemConfigApart(kind: string, slot: AssembledNonterminal, optionKeys: readonly string[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
 	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || holdsOwnKind(node, nodeMap)) return;
+	if (node === undefined) return;
 	for (const item of untaggedItemsOf(node, slot, nodeMap, kindEntries)) {
 		const shared = configKeysOf(item).find((key) => key === slot.propertyName || optionKeys.includes(key));
 		if (shared === undefined) continue;

@@ -613,7 +613,7 @@ The refusal sits on the config rather than on each field because of how TypeScri
 
 ### `packages/types/src/node-surface.ts::Refusals`
 
-What `RefuseUndeclared` refuses in a value, as a union of reasons: `an untyped node has no language`, `an unknown key: <path>`, `no one config takes this value: <path>`, `a value typed any: <path>`, or `an input nested too deep to check: <path>`, the path being the keys and tuple indices from the parameter down, dotted (`Step`). It walks the value beside `Declared`, the declared shape at the same place, so a nested config's keys are checked against the configs its field declares; with no declared shape only untyped nodes and values typed `any` are found. A value typed `any` proves nothing, so it is refused where the walk meets it, at any depth; `RefuseUndeclared` and `FormsHolding` let one through that is the whole value (`WholeRefusals`). A config's `$type` is exempt from the walk, but not when it is typed `any`. A value identical to its declared shape, or to one of its members (`IsOneOf`), holds nothing undeclared by construction, and a builder's type parameter read at its constraint (`ArgsOf`, `Parameters`) is exactly that value, so reading a signature from outside costs no walk; a nested value typed by a generated loose config stops there too, one level below where it enters. Otherwise it distributes over a union value.
+What `RefuseUndeclared` refuses in a value, as a union of reasons: `an untyped node has no language`, `an unknown key: <path>`, `a key of another config: <path>`, `a value its config does not take: <path>`, `a value typed any: <path>`, or `an input nested too deep to check: <path>`, the path being the keys and tuple indices from the parameter down, dotted (`Step`). It walks the value beside `Declared`, the declared shape at the same place, so a nested config's keys are checked against the configs its field declares; with no declared shape only untyped nodes and values typed `any` are found. A value typed `any` proves nothing, so it is refused where the walk meets it, at any depth; `RefuseUndeclared` and `FormsHolding` let one through that is the whole value (`WholeRefusals`). A config's `$type` is exempt from the walk, but not when it is typed `any`. A value identical to its declared shape, or to one of its members (`IsOneOf`), holds nothing undeclared by construction, and a builder's type parameter read at its constraint (`ArgsOf`, `Parameters`) is exactly that value, so reading a signature from outside costs no walk; a nested value typed by a generated loose config stops there too, one level below where it enters. Otherwise it distributes over a union value.
 
 The walk has one termination rule: it opens at most `WalkDepth` lists and configs on a path (`Depth`), and refuses what lies deeper by name rather than admitting it unread. Loose configs nest without a bound, since a kind's named loose config restarts the widening's own depth, so a cut-off that admitted would admit an untyped node or a misspelled key below it. The walk does not stop at a type it has already opened. That test would rest on TypeScript's identity relation, which stops comparing after about three nested levels of one tuple or array target and calls the two types identical, so a literal would match one of its own ancestors and leave its subtree unread; a finite literal never contains itself, so any such match is false. A user-declared recursive type, and a type that expands as it recurses, are refused at the bound instead.
 
@@ -647,17 +647,19 @@ The keys of a config that none of its declared configs names, each as `an unknow
 
 ### `packages/types/src/node-surface.ts::MixedRefusals`
 
-A config whose keys are all declared, but by no one config that takes the value. TypeScript admits a value to a union when it fits one member, and lets its other keys through when another member declares them: `{ terminator: null, statements: program }` fits a list's options by `terminator`, and `statements` is known from the list's own config, which would refuse the program. So where the value fits a declared config that lacks one of its keys (`PartlyNaming`), it also has to fit one that names them all (`Naming`). Where no such config is, the constraint of the parameter has compared the value with the right one already, and nothing is compared twice.
+A config whose keys are all declared, but by no one config that takes the value. TypeScript admits a value to a union when it fits one member, and lets its other keys through when another member declares them: `{ terminator: null, statements: program }` fits a list's options by `terminator`, and `statements` is known from the list's own config, which would refuse the program. So where the value fits a declared config that lacks some of its keys (`LackedKeys`), it also has to fit one that names them all (`Naming`). Where the value fits no such config, the parameter's constraint has compared it with the right one already, and nothing is compared twice. A signature that passes only a slot's words, as a setter's, names no configs, so it checks neither this nor the keys (`KeyRefusals`). A key that the value's type holds as optional counts as held, as in `KeyRefusals`.
+
+The refusal names each lacked key: `a key of another config` when no declared config names all the keys, as an option beside an item's key, and `a value its config does not take` when one does and refuses what they hold.
 
 It reads one config at a time, so it does not see that a list builder given its own config takes nothing after it: `statementBlock({ terminator: null, statements: [a] }, b)` compiles, and the builder throws.
+
+### `packages/types/src/node-surface.ts::LackedKeys`
+
+The keys of the value, `$type` aside, that a declared config lacks although the value fits it.
 
 ### `packages/types/src/node-surface.ts::Naming`
 
 The declared configs that name every key of the value, `$type` aside.
-
-### `packages/types/src/node-surface.ts::PartlyNaming`
-
-The declared configs that lack a key of the value: the other half of `Naming`.
 
 ### `packages/types/src/node-surface.ts::FieldRefusals`
 
