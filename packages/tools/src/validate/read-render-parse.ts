@@ -68,7 +68,8 @@ import {
 	type DelimiterSpelling,
 	type FlagTokens,
 	readRoot,
-	validationStorage
+	validationStorage,
+	disposeBuilt
 } from './common.ts';
 import { deriveReparseHosts } from './reparse-derive.ts';
 import { requireGrammarModule } from '../grammar-internals.ts';
@@ -825,9 +826,12 @@ export function renderReparse(
 	dumpLabel?: string,
 	printReparsed = false
 ): RenderReparseOutcome {
+	let copy: AnyUntypedNode | undefined;
+	using _releasesCopy = { [Symbol.dispose]: () => disposeBuilt(copy) };
 	const rendered = measureRoundtrip(ctx.profile, 'render', () => {
 		if (typeof data === 'function') return data();
-		data = candidateData(data, ctx.triviaOf);
+		const candidate = candidateData(data, ctx.triviaOf);
+		if (candidate !== data) data = copy = candidate;
 		return ctx.render(data);
 	});
 	ctx.profile?.output(renderedKind, targetKind, rendered);

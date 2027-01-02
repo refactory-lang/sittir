@@ -8,10 +8,9 @@
 // alone writes detached as well.
 import { afterAll, describe, expect, it } from 'vitest';
 import { detachCoordinate, detachCoordinates } from '@semmetree/common';
-import { readStored, TREE, treeTokenOf, type TreeToken } from '@semmetree/common/utils';
+import { isDataKey, readStored, TREE, treeTokenOf, type TreeToken } from '@semmetree/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import {
-	buildReadHandle,
 	disposeNativeEngines,
 	holdingTreeOf,
 	loadCorpusEntries,
@@ -21,7 +20,6 @@ import {
 	materializeDetached,
 	materializeHoldingTree,
 	materializeShallow,
-	readNodeOf,
 	useValidationNodeStorage,
 	walkWrappedTree,
 	type SlotAccessorOf,
@@ -32,12 +30,20 @@ useValidationNodeStorage('arena');
 
 afterAll(disposeNativeEngines);
 
+const carried = (key: string): boolean => !key.startsWith('$') || isDataKey(key);
+const dataOnly = (value: unknown): unknown => {
+	if (Array.isArray(value)) return value.map(dataOnly);
+	if (value === null || typeof value !== 'object') return value;
+	return Object.fromEntries(Object.entries(value).flatMap(([key, entry]) => (carried(key) && typeof entry !== 'function' ? [[key, dataOnly(entry)]] : [])));
+};
+const written = (value: unknown): string => JSON.stringify(dataOnly(value));
+
 function holds(value: unknown, token: TreeToken, path = '', out: string[] = []): string[] {
 	if (Array.isArray(value)) value.forEach((entry, at) => holds(entry, token, `${path}[${at}]`, out));
 	else if (value !== null && typeof value === 'object') {
 		const own = (value as { readonly [TREE]?: TreeToken | null })[TREE];
 		out.push(`${path} ${own == null ? '-' : own === token ? 'root' : 'other'}`);
-		for (const [key, entry] of Object.entries(value)) holds(entry, token, `${path}.${key}`, out);
+		for (const [key, entry] of Object.entries(value)) if (carried(key)) holds(entry, token, `${path}.${key}`, out);
 	}
 	return out;
 }
@@ -68,14 +74,13 @@ function withoutPlacesOfTemplates<T>(value: T, accessorOf: SlotAccessorOf): T {
 
 describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, read as records', (grammar) => {
 	const corpus = async () => {
-		await loadNativeEngine(grammar);
+		const engine = await loadNativeEngine(grammar);
 		const accessorOf = await loadSlotAccessorOf(grammar);
-		const readNode = await readNodeOf(grammar);
 		return {
 			accessorOf,
 			roots: async function* () {
 				for (const entry of loadCorpusEntries(grammar)) {
-					const root = readNode(await buildReadHandle(grammar, entry.source)) as TypedNode;
+					const root = engine.parse(entry.source) as unknown as TypedNode;
 					const token = treeTokenOf(root);
 					if (token === undefined) throw new Error(`${entry.name}: the read root holds no tree`);
 					yield { name: entry.name, root, token };
@@ -126,7 +131,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 			for await (const { name, root, token } of roots()) {
 				const made = materializeDetached(root, accessorOf);
 				const walked = holdingTreeOf(root, withoutPlacesOfTemplates(detachCoordinates(readStored(() => materialize(root, accessorOf))), accessorOf));
-				expect(JSON.stringify(made), name).toBe(JSON.stringify(walked));
+				expect(written(made), name).toBe(written(walked));
 				const madeHolds = holds(made, token);
 				expect(madeHolds, name).toEqual(holds(walked, token));
 				held += madeHolds.filter((line) => line.endsWith(' root')).length;

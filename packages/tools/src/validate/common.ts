@@ -1045,7 +1045,9 @@ function materializeValue(
 		if (resolved !== undefined || empty) materialized[storageKey] = slotValue(resolved);
 	}
 	if (coordinateOf(value) !== undefined) {
-		const layout = { ...layoutOf(value), ...(materialized.$_layout as NodeLayout | undefined) };
+		const read = layoutOf(value);
+		if (token !== undefined && read?.trivia !== undefined) holdTree(Object.values(read.trivia as object), token);
+		const layout = { ...read, ...(materialized.$_layout as NodeLayout | undefined) };
 		if (Object.keys(layout).length > 0) materialized.$_layout = layout;
 	}
 	if (detached && (nullary || holdsSlots(materialized))) detachCoordinate(materialized);
