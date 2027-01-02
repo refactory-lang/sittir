@@ -371,7 +371,7 @@ model's registration is `model/site-preferences.ts::registerOptions`.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::reservedMemberDiagnostics`
 
-One `reserved-member-not-literal` warning per reserved-wordset member that `reservedWordset` cannot read as literal text. The word builder's reserved guard cannot reject a word it cannot spell, so the member is named for the author to rewrite as a string or a single-literal symbol.
+One `reserved-member-not-literal` warning per reserved-wordset member that `reservedWordset` cannot read as literal text and that names no token with a pattern (`hasPattern`). No builder can refuse a text it can neither spell nor match, so the member is named for the author to rewrite.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::triviaLineEndDiagnostics`
 
@@ -926,10 +926,16 @@ Whether a rule shows a kind of this name by a named alias, at any depth. The par
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::restatesUpstreamSet`
 
-Whether a bare reserved set restates upstream's: its words equal upstream's set of that name, in any order, or it is
+Whether a bare reserved set restates upstream's: its words equal upstream's set of that name, in any order (`sameWords`), or it is
 empty and upstream declares no set of that name. Such a set changes nothing the word reads, so it needs no
-declaration; `diagnoseRuleCauses` reports any other bare set as `rule-cause-missing`, and a set that narrows what the
+declaration. A bare set other than `global` whose words equal the grammar's own `global` needs none either: what it
+refuses `global` refuses already, under its own declaration, and a token it lists besides only says which of two slots
+reads a name. `diagnoseRuleCauses` reports any other bare set as `rule-cause-missing`, and a set that narrows what the
 word reads is declared `reauthored('accepts-invalid-syntax', witnesses, list)`.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::sameWords`
+
+Whether two reserved sets hold the same words, in any order. A set that is not declared equals none.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::rejects`
 

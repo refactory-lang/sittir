@@ -2875,7 +2875,15 @@ The slots whose seats place a node of a kind inside a container, by that kind.
 
 ### `packages/model/src/portable-table.ts::RefusedWords`
 
-One distinct list of words a slot refuses, each with why, under the name of the function that tests for them.
+One distinct list of what a slot refuses, each with why (`Refusal`), under the name of the function that tests for them. A word stands under its text, a token's pattern under the token's name.
+
+### `packages/model/src/portable-table.ts::Refusal`
+
+Why a slot refuses a text: the reason alone for the one text it stands under, or a `RefusedPattern` for every text a token matches.
+
+### `packages/model/src/portable-table.ts::RefusedPattern`
+
+Every text a token matches, refused for one reason.
 
 ### `packages/model/src/portable-table.ts::refusedWordsOf`
 

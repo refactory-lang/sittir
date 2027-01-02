@@ -1106,57 +1106,6 @@ function objectNamedExpression$view(
 	return node;
 }
 
-export function buildNamedExpressionLhs<IdentifierSlot extends T.NamedExpressionLhs.Config['identifier']>(
-	config: RefusingConfig<T.NamedExpressionLhs.Config, { identifier: IdentifierSlot }, T.NamedExpressionLhs>
-): T.NamedExpressionLhs.Bound;
-export function buildNamedExpressionLhs(config: T.NamedExpressionLhs.Config): T.NamedExpressionLhs.Bound {
-	currentHandle()?.admit?.(TSKindId.NamedExpressionLhs, [config]);
-	const { _identifier } = D.buildNamedExpressionLhs$data(config);
-	const handle = currentHandle();
-	const start = startOf(handle);
-	return objectNamedExpressionLhs$view(
-		{
-			$type: TSKindId.NamedExpressionLhs as const,
-			_identifier: placeSlot(handle, '_named_expression_lhs', 'identifier', start, '_identifier', _identifier),
-			$_layout: undefined
-		},
-		handle,
-		start
-	) as unknown as T.NamedExpressionLhs.Bound;
-}
-
-function objectNamedExpressionLhs$identifier(this: Held): unknown {
-	return objectSlot(this, '_identifier', viewNode);
-}
-function objectNamedExpressionLhs$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
-	const node = {
-		$type: TSKindId.NamedExpressionLhs as const,
-		$link: route,
-		$with: undefined as unknown as object,
-		identifier: objectNamedExpressionLhs$identifier,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
-		$update: handleUpdate,
-		$withEdits: handleWithEdits,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[Symbol.dispose]: objectDispose
-	};
-	node.$with = { identifier: $with$identifier, [RECEIVER]: node };
-	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	if (data.$_layout?.at !== undefined) showPosition(node);
-	return node;
-}
-
 export function buildReturnStatement<V extends Admit<T.Expression | T.ExpressionList>>(
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ReturnStatement, 'expressions'>>
 ): T.ReturnStatement.Bound;
@@ -2945,18 +2894,18 @@ function objectTypeAliasStatement$view(
 export function buildClassDefinition<
 	NameSlot extends T.ClassDefinition.Config['name'],
 	TypeParametersSlot extends T.ClassDefinition.Config['typeParameters'],
-	BasesSlot extends T.ClassDefinition.Config['bases'],
+	SuperclassesSlot extends T.ClassDefinition.Config['superclasses'],
 	BodySlot extends T.ClassDefinition.Config['body']
 >(
 	config: RefusingConfig<
 		T.ClassDefinition.Config,
-		{ name: NameSlot; typeParameters: TypeParametersSlot; bases: BasesSlot; body: BodySlot },
+		{ name: NameSlot; typeParameters: TypeParametersSlot; superclasses: SuperclassesSlot; body: BodySlot },
 		T.ClassDefinition
 	>
 ): T.ClassDefinition.Bound;
 export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDefinition, [config]);
-	const { _name, _type_parameters, _bases, _body } = D.buildClassDefinition$data(
+	const { _name, _type_parameters, _superclasses, _body } = D.buildClassDefinition$data(
 		config,
 		buildTypeParams,
 		buildTypeParamsItems
@@ -2975,7 +2924,7 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 				'_type_parameters',
 				_type_parameters
 			),
-			_bases: placeSlot(handle, 'class_definition', 'bases', start, '_bases', _bases),
+			_superclasses: placeSlot(handle, 'class_definition', 'superclasses', start, '_superclasses', _superclasses),
 			_body: placeSlot(handle, 'class_definition', 'body', start, '_body', _body),
 			$_layout: undefined
 		},
@@ -2996,8 +2945,8 @@ function objectClassDefinition$typeParameters(this: Held): unknown {
 		true
 	);
 }
-function objectClassDefinition$bases(this: Held): unknown {
-	return objectSlot(this, '_bases', viewNode);
+function objectClassDefinition$superclasses(this: Held): unknown {
+	return objectSlot(this, '_superclasses', viewNode);
 }
 function objectClassDefinition$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -3013,7 +2962,7 @@ function objectClassDefinition$view(
 		$with: undefined as unknown as object,
 		name: objectClassDefinition$name,
 		typeParameters: objectClassDefinition$typeParameters,
-		bases: objectClassDefinition$bases,
+		superclasses: objectClassDefinition$superclasses,
 		body: objectClassDefinition$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -3031,7 +2980,7 @@ function objectClassDefinition$view(
 	node.$with = {
 		name: $with$name,
 		typeParameters: $with$typeParameters,
-		bases: $with$bases,
+		superclasses: $with$superclasses,
 		body: $with$body,
 		[RECEIVER]: node
 	};
@@ -15155,7 +15104,6 @@ export type FluentKindMap = {
 	assert_statement: T.AssertStatement.Bound;
 	expression_statement: T.ExpressionStatement.Bound;
 	named_expression: T.NamedExpression.Bound;
-	_named_expression_lhs: T.NamedExpressionLhs.Bound;
 	return_statement: T.ReturnStatement.Bound;
 	delete_statement: T.DeleteStatement.Bound;
 	raise_statement: T.RaiseStatement.Bound;
@@ -15374,9 +15322,6 @@ export function $with$async(this: WithMembers, ...args: unknown[]): unknown {
 }
 export function $with$baseType(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'baseType', args);
-}
-export function $with$bases(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'bases', args);
 }
 export function $with$block(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'block', args);
@@ -15627,6 +15572,9 @@ export function $with$strings(this: WithMembers, ...args: unknown[]): unknown {
 export function $with$subject(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'subject', args);
 }
+export function $with$superclasses(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'superclasses', args);
+}
 export function $with$target(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'target', args);
 }
@@ -15686,8 +15634,6 @@ export function viewNode(
 			return objectExpressionStatement$view(data, handle, route);
 		case 151 /* NamedExpression */:
 			return objectNamedExpression$view(data, handle, route);
-		case 152 /* NamedExpressionLhs */:
-			return objectNamedExpressionLhs$view(data, handle, route);
 		case 153 /* ReturnStatement */:
 			return objectReturnStatement$view(data, handle, route);
 		case 154 /* DeleteStatement */:

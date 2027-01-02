@@ -8,7 +8,7 @@ const CARRIED_CEILING = {
 	java: 0,
 	python: 6,
 	rust: 0,
-	typescript: 13
+	typescript: 0
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
@@ -27,7 +27,7 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 		'string readOnly'
 	],
 	rust: [],
-	typescript: ['extends_clause_single unclaimed']
+	typescript: []
 };
 
 const PARSE_ERRORS: Record<keyof typeof CARRIED_CEILING, number> = {
@@ -36,7 +36,7 @@ const PARSE_ERRORS: Record<keyof typeof CARRIED_CEILING, number> = {
 	java: 32,
 	python: 3,
 	rust: 4,
-	typescript: 11
+	typescript: 12
 };
 
 describe('the portable round trip', () => {

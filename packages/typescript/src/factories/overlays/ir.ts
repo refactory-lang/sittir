@@ -88,7 +88,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly satisfiesExpression: Builders['buildSatisfiesExpression'];
 	readonly instantiationExpression: Builders['buildInstantiationExpression'];
 	readonly extendsClause: Builders['buildExtendsClause'];
-	readonly extendsClauseSingle: Builders['buildExtendsClauseSingle'];
 	readonly implementsClause: Builders['buildImplementsClause'];
 	readonly ambientDeclaration: Overlay.Routes<Builders>['ambientDeclaration'];
 	readonly abstractClassDeclaration: Builders['buildAbstractClassDeclaration'];
@@ -1250,7 +1249,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		satisfiesExpression: $at('buildSatisfiesExpression'),
 		instantiationExpression: $at('buildInstantiationExpression'),
 		extendsClause: $at('buildExtendsClause'),
-		extendsClauseSingle: $at('buildExtendsClauseSingle'),
 		implementsClause: $at('buildImplementsClause'),
 		ambientDeclaration: namedRoot(ambientDeclaration, 'ambient_declaration'),
 		abstractClassDeclaration: $at('buildAbstractClassDeclaration'),

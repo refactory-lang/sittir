@@ -111,21 +111,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly string: Builders['string$seated'];
 	readonly subscript: Builders['subscript$seated'];
 	readonly comparisonOperator: Builders['comparisonOperator$seated'];
-	readonly namedExpression$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['buildNamedExpression']>[0], 'left'> & {
-			left: ArgsOf<Builders['buildIdentifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildNamedExpression']>[0], 'left'> & { left: ArgsOf<Builders['buildIdentifier']> }
-			>,
-		options?: OptionsArg<Builders['buildNamedExpression']>
-	) => ReturnType<Builders['buildNamedExpression']>;
-	readonly namedExpression: Builders['buildNamedExpression'] & {
-		readonly identifier: Overlay.Routes<Builders>['namedExpression$identifier'];
-	};
 	readonly exceptClauseException$named: Seat<
 		ArgsOf<Builders['buildExceptClauseExceptionNamed']>,
 		ReturnType<typeof F.buildExceptClauseException>
@@ -2146,10 +2131,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
-		ReturnType<typeof F.buildYieldFromClause>
-	>;
 	readonly yieldFromClause: {
 		readonly comparison: Overlay.Routes<Builders>['yieldFromClause$comparison'];
 		readonly not: Overlay.Routes<Builders>['yieldFromClause$not'];
@@ -2178,9 +2159,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly generator: Overlay.Routes<Builders>['yieldFromClause$primary$generator'];
 		};
 		readonly conditional: Overlay.Routes<Builders>['yieldFromClause$conditional'];
-		readonly named: Overlay.Routes<Builders>['yieldFromClause$named'] & {
-			readonly identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'];
-		};
+		readonly named: Overlay.Routes<Builders>['yieldFromClause$named'];
 	};
 	readonly yield_$fromClause: Seat<
 		ArgsOf<Builders['buildYieldFromClause']>,
@@ -2263,11 +2242,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$named: Seat<
-		ArgsOf<
-			Overlay.Routes<Builders>['yieldFromClause$named'] & {
-				readonly identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'];
-			}
-		>,
+		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$named']>,
 		ReturnType<typeof F.buildYield>,
 		false,
 		undefined,
@@ -2455,15 +2430,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		never,
 		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
-	readonly yield_$fromClause$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$named$identifier']>,
-		ReturnType<typeof F.buildYield>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.YieldFromClause, 'expression'>
-	>;
 	readonly yield_$primary$await: Seat<ArgsOf<Builders['buildAwait']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$binary: Seat<ArgsOf<Builders['buildBinaryOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildYield>>;
@@ -2505,10 +2471,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
-		ReturnType<typeof F.buildYield>
-	>;
 	readonly yield_: Builders['buildYield'] & {
 		readonly fromClause: Overlay.Routes<Builders>['yield_$fromClause'] & {
 			readonly comparison: Overlay.Routes<Builders>['yield_$fromClause$comparison'];
@@ -2538,9 +2500,7 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly generator: Overlay.Routes<Builders>['yield_$fromClause$primary$generator'];
 			};
 			readonly conditional: Overlay.Routes<Builders>['yield_$fromClause$conditional'];
-			readonly named: Overlay.Routes<Builders>['yield_$fromClause$named'] & {
-				readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'];
-			};
+			readonly named: Overlay.Routes<Builders>['yield_$fromClause$named'];
 		};
 		readonly comparison: Overlay.Routes<Builders>['yield_$comparison'];
 		readonly not: Overlay.Routes<Builders>['yield_$not'];
@@ -2569,9 +2529,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly generator: Overlay.Routes<Builders>['yield_$primary$generator'];
 		};
 		readonly conditional: Overlay.Routes<Builders>['yield_$conditional'];
-		readonly named: Overlay.Routes<Builders>['yield_$named'] & {
-			readonly identifier: Overlay.Routes<Builders>['yield_$named$identifier'];
-		};
+		readonly named: Overlay.Routes<Builders>['yield_$named'];
 		readonly expressionList: Overlay.Routes<Builders>['yield_$expressionList'];
 	};
 	readonly expressionStatement$comparison: Seat<
@@ -2717,10 +2675,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
-		ReturnType<typeof F.buildExpressionStatement>
-	>;
 	readonly expressionStatement$yield$fromClause: Seat<
 		ArgsOf<
 			Overlay.Routes<Builders>['yield_$fromClause'] & {
@@ -2751,9 +2705,7 @@ export interface Routes<Builders extends AnyBuilders> {
 					readonly generator: Overlay.Routes<Builders>['yield_$fromClause$primary$generator'];
 				};
 				readonly conditional: Overlay.Routes<Builders>['yield_$fromClause$conditional'];
-				readonly named: Overlay.Routes<Builders>['yield_$fromClause$named'] & {
-					readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'];
-				};
+				readonly named: Overlay.Routes<Builders>['yield_$fromClause$named'];
 			}
 		>,
 		ReturnType<typeof F.buildExpressionStatement>,
@@ -2809,11 +2761,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$named: Seat<
-		ArgsOf<
-			Overlay.Routes<Builders>['yield_$named'] & {
-				readonly identifier: Overlay.Routes<Builders>['yield_$named$identifier'];
-			}
-		>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$named']>,
 		ReturnType<typeof F.buildExpressionStatement>,
 		false,
 		undefined,
@@ -2876,11 +2824,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$named: Seat<
-		ArgsOf<
-			Overlay.Routes<Builders>['yield_$fromClause$named'] & {
-				readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'];
-			}
-		>,
+		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$named']>,
 		ReturnType<typeof F.buildExpressionStatement>,
 		false,
 		undefined,
@@ -3068,15 +3012,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		never,
 		ShadowedTextsAt<T.Yield, 'content'>
 	>;
-	readonly expressionStatement$yield$fromClause$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$named$identifier']>,
-		ReturnType<typeof F.buildExpressionStatement>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.Yield, 'content'>
-	>;
 	readonly expressionStatement$yield$primary$await: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$await']>,
 		ReturnType<typeof F.buildExpressionStatement>,
@@ -3257,15 +3192,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		never,
 		ShadowedTextsAt<T.Yield, 'content'>
 	>;
-	readonly expressionStatement$yield$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['yield_$named$identifier']>,
-		ReturnType<typeof F.buildExpressionStatement>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.Yield, 'content'>
-	>;
 	readonly expressionStatement: Builders['buildExpressionStatement'] & {
 		readonly comparison: Overlay.Routes<Builders>['expressionStatement$comparison'];
 		readonly not: Overlay.Routes<Builders>['expressionStatement$not'];
@@ -3294,9 +3220,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly generator: Overlay.Routes<Builders>['expressionStatement$primary$generator'];
 		};
 		readonly conditional: Overlay.Routes<Builders>['expressionStatement$conditional'];
-		readonly named: Overlay.Routes<Builders>['expressionStatement$named'] & {
-			readonly identifier: Overlay.Routes<Builders>['expressionStatement$named$identifier'];
-		};
+		readonly named: Overlay.Routes<Builders>['expressionStatement$named'];
 		readonly tuple: Overlay.Routes<Builders>['expressionStatement$tuple'];
 		readonly untyped: Overlay.Routes<Builders>['expressionStatement$untyped'];
 		readonly uninitialized: Overlay.Routes<Builders>['expressionStatement$uninitialized'];
@@ -3331,9 +3255,7 @@ export interface Routes<Builders extends AnyBuilders> {
 					readonly generator: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$generator'];
 				};
 				readonly conditional: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$conditional'];
-				readonly named: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named'] & {
-					readonly identifier: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named$identifier'];
-				};
+				readonly named: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named'];
 			};
 			readonly comparison: Overlay.Routes<Builders>['expressionStatement$yield$comparison'];
 			readonly not: Overlay.Routes<Builders>['expressionStatement$yield$not'];
@@ -3362,9 +3284,7 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly generator: Overlay.Routes<Builders>['expressionStatement$yield$primary$generator'];
 			};
 			readonly conditional: Overlay.Routes<Builders>['expressionStatement$yield$conditional'];
-			readonly named: Overlay.Routes<Builders>['expressionStatement$yield$named'] & {
-				readonly identifier: Overlay.Routes<Builders>['expressionStatement$yield$named$identifier'];
-			};
+			readonly named: Overlay.Routes<Builders>['expressionStatement$yield$named'];
 			readonly expressionList: Overlay.Routes<Builders>['expressionStatement$yield$expressionList'];
 		};
 	};
@@ -3474,10 +3394,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
-		ReturnType<typeof F.buildReturnStatement>
-	>;
 	readonly returnStatement: Builders['buildReturnStatement'] & {
 		readonly comparison: Overlay.Routes<Builders>['returnStatement$comparison'];
 		readonly not: Overlay.Routes<Builders>['returnStatement$not'];
@@ -3506,9 +3422,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly generator: Overlay.Routes<Builders>['returnStatement$primary$generator'];
 		};
 		readonly conditional: Overlay.Routes<Builders>['returnStatement$conditional'];
-		readonly named: Overlay.Routes<Builders>['returnStatement$named'] & {
-			readonly identifier: Overlay.Routes<Builders>['returnStatement$named$identifier'];
-		};
+		readonly named: Overlay.Routes<Builders>['returnStatement$named'];
 		readonly expressionList: Overlay.Routes<Builders>['returnStatement$expressionList'];
 	};
 	readonly deleteStatement$comparison: Seat<
@@ -3617,10 +3531,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildGeneratorExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
-		ReturnType<typeof F.buildDeleteStatement>
-	>;
 	readonly deleteStatement: Builders['buildDeleteStatement'] & {
 		readonly comparison: Overlay.Routes<Builders>['deleteStatement$comparison'];
 		readonly not: Overlay.Routes<Builders>['deleteStatement$not'];
@@ -3649,9 +3559,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly generator: Overlay.Routes<Builders>['deleteStatement$primary$generator'];
 		};
 		readonly conditional: Overlay.Routes<Builders>['deleteStatement$conditional'];
-		readonly named: Overlay.Routes<Builders>['deleteStatement$named'] & {
-			readonly identifier: Overlay.Routes<Builders>['deleteStatement$named$identifier'];
-		};
+		readonly named: Overlay.Routes<Builders>['deleteStatement$named'];
 		readonly expressionList: Overlay.Routes<Builders>['deleteStatement$expressionList'];
 	};
 	readonly raiseStatement$comparison: <
@@ -4022,20 +3930,6 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildRaiseStatement']>
 	) => ReturnType<Builders['buildRaiseStatement']>;
-	readonly raiseStatement$named$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
-			expressions: ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> & {
-					expressions: ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildRaiseStatement']>
-	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement: Builders['buildRaiseStatement'] & {
 		readonly comparison: Overlay.Routes<Builders>['raiseStatement$comparison'];
 		readonly not: Overlay.Routes<Builders>['raiseStatement$not'];
@@ -4064,9 +3958,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly generator: Overlay.Routes<Builders>['raiseStatement$primary$generator'];
 		};
 		readonly conditional: Overlay.Routes<Builders>['raiseStatement$conditional'];
-		readonly named: Overlay.Routes<Builders>['raiseStatement$named'] & {
-			readonly identifier: Overlay.Routes<Builders>['raiseStatement$named$identifier'];
-		};
+		readonly named: Overlay.Routes<Builders>['raiseStatement$named'];
 		readonly expressionList: Overlay.Routes<Builders>['raiseStatement$expressionList'];
 	};
 	readonly type$comparison: Seat<
@@ -4212,14 +4104,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildGeneratorExpression']>,
 		FoldBuilt<{ readonly content: ReturnType<Builders['buildGeneratorExpression']> }, TSKindId.Type, T.FoldFacts>
 	>;
-	readonly type$named$identifier: Seat<
-		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
-		FoldBuilt<
-			{ readonly content: ReturnType<Overlay.Routes<Builders>['namedExpression$identifier']> },
-			TSKindId.Type,
-			T.FoldFacts
-		>
-	>;
 	readonly type: Builders['buildType'] & {
 		readonly comparison: Overlay.Routes<Builders>['type$comparison'];
 		readonly not: Overlay.Routes<Builders>['type$not'];
@@ -4248,9 +4132,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly generator: Overlay.Routes<Builders>['type$primary$generator'];
 		};
 		readonly conditional: Overlay.Routes<Builders>['type$conditional'];
-		readonly named: Overlay.Routes<Builders>['type$named'] & {
-			readonly identifier: Overlay.Routes<Builders>['type$named$identifier'];
-		};
+		readonly named: Overlay.Routes<Builders>['type$named'];
 		readonly splatType: Overlay.Routes<Builders>['type$splatType'];
 		readonly genericType: Overlay.Routes<Builders>['type$genericType'];
 		readonly unionType: Overlay.Routes<Builders>['type$unionType'];
@@ -4282,7 +4164,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly lambda: Builders['buildLambda'];
 		readonly primary: Overlay.Routes<Builders>['primaryExpression'];
 		readonly conditional: Builders['buildConditionalExpression'];
-		readonly named: Overlay.Routes<Builders>['namedExpression'];
+		readonly named: Builders['buildNamedExpression'];
 	};
 }
 
@@ -4468,21 +4350,6 @@ export const comparisonOperator$comparators = <
 		);
 	}, 1);
 };
-
-export const namedExpression$identifier = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'left'> & { left: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { left: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, left: _c(child)(...seated) } as never, options as never);
-		},
-		1
-	);
 
 export const exceptClauseException$named = <
 	PF extends (value: never) => unknown,
@@ -6712,14 +6579,6 @@ export const yieldFromClause$primary$generator = <
 	child: CF
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const yieldFromClause$named$identifier = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
 export const yield_$fromClause = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
@@ -6962,14 +6821,6 @@ export const yield_$fromClause$primary$generator = <
 	child: CF
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const yield_$fromClause$named$identifier = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
 export const yield_$primary$await = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
@@ -7096,11 +6947,6 @@ export const yield_$primary$generator = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown
 >(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
-export const yield_$named$identifier = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
@@ -7351,14 +7197,6 @@ export const expressionStatement$primary$parenthesized = <
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const expressionStatement$primary$generator = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
-export const expressionStatement$named$identifier = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown
 >(
@@ -7638,14 +7476,6 @@ export const expressionStatement$yield$fromClause$primary$generator = <
 	child: CF
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const expressionStatement$yield$fromClause$named$identifier = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
 export const expressionStatement$yield$primary$await = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -7799,14 +7629,6 @@ export const expressionStatement$yield$primary$parenthesized = <
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const expressionStatement$yield$primary$generator = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
-export const expressionStatement$yield$named$identifier = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown
 >(
@@ -8018,14 +7840,6 @@ export const returnStatement$primary$generator = <
 	child: CF
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const returnStatement$named$identifier = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
 export const deleteStatement$comparison = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -8223,14 +8037,6 @@ export const deleteStatement$primary$parenthesized = <
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const deleteStatement$primary$generator = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
-export const deleteStatement$named$identifier = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown
 >(
@@ -8737,24 +8543,6 @@ export const raiseStatement$primary$generator = <
 		1
 	);
 
-export const raiseStatement$named$identifier = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	counted(
-		(
-			config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
-			options?: OptionsArg<PF>
-		): ReturnType<PF> => {
-			const { expressions: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
-		},
-		1
-	);
-
 export const type$comparison = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown,
@@ -9026,15 +8814,6 @@ export const type$primary$parenthesized = <
 ) => countedLike((...args: ArgsOf<CF>): R => _p<R>(parent)(_c(child)(...args)), child);
 
 export const type$primary$generator = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown,
-	R = ReturnType<PF>
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): R => _p<R>(parent)(_c(child)(...args)), child);
-
-export const type$named$identifier = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown,
 	R = ReturnType<PF>

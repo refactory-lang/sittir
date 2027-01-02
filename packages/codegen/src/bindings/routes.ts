@@ -1312,7 +1312,8 @@ function slotsOf(
 		const whole = new Set(share.captures.flatMap((m) => (m.modifier !== true && m.kind !== null ? [m.kind] : [])));
 		const barred = barredKinds(input.model, slots, entry.claim, slot);
 		const taken = (k: string): boolean => gone.has(k) || barred.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
-		const form = (k: string): boolean => gone.has(k) || entered.get(`${slot.name} ${k}`)?.has(named) === true;
+		const passed = share.captures.length === 0 && concreteKinds(input.model, slot.kinds).every((k) => gone.has(k) || entered.has(`${slot.name} ${k}`));
+		const form = (k: string): boolean => passed || gone.has(k) || entered.get(`${slot.name} ${k}`)?.has(named) === true;
 		const below = concreteKinds(input.model, slot.kinds).some((k) => form(k) && !slot.kinds.includes(k));
 		const keptBelow = new Set(concreteKinds(input.model, [...kept]));
 		const out = (k: string): boolean => form(k) || !keptBelow.has(k);
@@ -2443,7 +2444,7 @@ function unreadBy(input: GrammarInput, kind: string, entry: ReadEntry, entries: 
 		const dropped = droppedAt(input, kind, path.at(-1)!.owner, slot);
 		const tested = testedTokens.get(pathText(path));
 		const told = (text: string): boolean => tokens.has(text) || dropped.tokens.has(text) || tested?.has(text) === true;
-		const members = held.flatMap((one) => (dropped.kinds.has(one) || holdsLayoutAlone(input, one) ? [] : fixedMembersOf(model, one))).filter((member) => !taken.has(member.kind));
+		const members = held.flatMap((one) => (dropped.kinds.has(one) || taken.has(one) || holdsLayoutAlone(input, one) ? [] : fixedMembersOf(model, one))).filter((member) => !taken.has(member.kind));
 		const unread = [...new Set([...slot.terminals, ...members.map(({ text }) => text)])].filter((text) => !told(text)).sort();
 		return unread.length === 0 ? [] : [{ at: path, tokens: unread, routed: whole }];
 	});

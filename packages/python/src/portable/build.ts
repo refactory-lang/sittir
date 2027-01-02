@@ -3501,6 +3501,396 @@ type _I19 =
 	| ArmInput<TailInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
 	| PythonMap['nodes']['pattern.element.spread.map'];
 type _I20 =
+	| Text<PythonMap, 'identifier.simple'>
+	| Text<PythonMap, 'literal.number.integer'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
+	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
+	| PythonMap['nodes']['element.spread']
+	| ArmInput<BuildInput<PythonMap, 'element.spread.parenthesized'>, element_spread_parenthesized$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'element.spread.parenthesized', 'spread.parenthesized'>,
+			element_spread_parenthesized$Slots
+	  >
+	| PythonMap['nodes']['element.spread.parenthesized']
+	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| PythonMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
+	| PythonMap['nodes']['expression.await']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
+	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
+			expression_binary_arithmetic_floor_divide$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
+			expression_binary_comparison_chain$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
+	| PythonMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<
+			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
+			expression_binary_comparison_not_equal_legacy$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
+			expression_binary_comparison_not_equal_legacy$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
+	| PythonMap['nodes']['expression.binary.identity.is']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
+			expression_binary_identity_is_not$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| PythonMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| PythonMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
+			expression_binary_matrix_multiply$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+	| PythonMap['nodes']['expression.binary.membership.in']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
+			expression_binary_membership_not_in$Slots
+	  >
+	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| PythonMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| PythonMap['nodes']['expression.binary.shift.right']
+	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
+	| PythonMap['nodes']['expression.call']
+	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| PythonMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
+	| PythonMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
+	| PythonMap['nodes']['expression.collection.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
+	| PythonMap['nodes']['expression.collection.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
+	| PythonMap['nodes']['expression.collection.tuple']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
+			expression_comprehension_generator$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.generator']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
+			expression_comprehension_list$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.list']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
+			expression_comprehension_map$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.map']
+	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
+			expression_comprehension_set$Slots
+	  >
+	| PythonMap['nodes']['expression.comprehension.set']
+	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| PythonMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| PythonMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
+	| PythonMap['nodes']['expression.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| PythonMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| PythonMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| PythonMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| PythonMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| PythonMap['nodes']['expression.unary.plus']
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
+	| PythonMap['nodes']['identifier.simple']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.ellipsis'>
+	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
+	| PythonMap['nodes']['literal.ellipsis']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
+			literal_string_interpolated_deferred$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
+			literal_string_interpolated_deferred_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
+			literal_string_interpolated_deferred_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
+			literal_string_interpolated_deferred_raw_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
+			literal_string_interpolated_deferred_raw_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
+			literal_string_interpolated_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
+			literal_string_interpolated_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+			literal_string_interpolated_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
+			literal_string_interpolated_raw_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
+			literal_string_interpolated_raw_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode'];
+type _I21 =
+	| ArmInput<BuildInput<PythonMap, 'argument.named'>, argument_named$Slots>
+	| ArmInput<TailInput<PythonMap, 'argument.named', 'named'>, argument_named$Slots>
+	| PythonMap['nodes']['argument.named']
+	| ArmInput<BuildInput<PythonMap, 'element.spread.map'>, element_spread_map$Slots>
+	| ArmInput<TailInput<PythonMap, 'element.spread.map', 'map'>, element_spread_map$Slots>
+	| PythonMap['nodes']['element.spread.map'];
+type _I22 =
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -4156,7 +4546,7 @@ type _I20 =
 	| ArmInput<BuildInput<PythonMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
 	| PythonMap['nodes']['statement.try'];
-type _I21 =
+type _I23 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -4438,14 +4828,14 @@ type _I21 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I22 =
+type _I24 =
 	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
 	| PythonMap['nodes']['element.spread']
 	| ArmInput<BuildInput<PythonMap, 'element.spread.parenthesized'>, element_spread_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread.parenthesized', 'parenthesized'>, element_spread_parenthesized$Slots>
 	| PythonMap['nodes']['element.spread.parenthesized'];
-type _I23 =
+type _I25 =
 	| ArmInput<BuildInput<PythonMap, 'element.comparator.comparison.equal'>, element_comparator_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'element.comparator.comparison.equal', 'equal'>,
@@ -4521,7 +4911,7 @@ type _I23 =
 			element_comparator_membership_not_in$Slots
 	  >
 	| PythonMap['nodes']['element.comparator.membership.not_in'];
-type _I24 =
+type _I26 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -4801,10 +5191,10 @@ type _I24 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I25 =
+type _I27 =
 	| ArmInput<PathInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| PythonMap['nodes']['expression.member'];
-type _I26 =
+type _I28 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -5193,14 +5583,14 @@ type _I26 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I27 =
+type _I29 =
 	| ArmInput<BuildInput<PythonMap, 'element.pair'>, element_pair$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.pair', 'pair'>, element_pair$Slots>
 	| PythonMap['nodes']['element.pair']
 	| ArmInput<BuildInput<PythonMap, 'element.spread.map'>, element_spread_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread.map', 'map'>, element_spread_map$Slots>
 	| PythonMap['nodes']['element.spread.map'];
-type _I28 =
+type _I30 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -5578,7 +5968,7 @@ type _I28 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I29 =
+type _I31 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -5959,25 +6349,25 @@ type _I29 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I30 =
+type _I32 =
 	| ArmInput<BuildInput<PythonMap, 'clause.comprehension.for'>, clause_comprehension_for$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
 	| PythonMap['nodes']['clause.comprehension.for']
 	| ArmInput<BuildInput<PythonMap, 'clause.comprehension.if'>, clause_comprehension_if$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.comprehension.if', 'if'>, clause_comprehension_if$Slots>
 	| PythonMap['nodes']['clause.comprehension.if'];
-type _I31 =
+type _I33 =
 	| Text<PythonMap, 'expression.interpolation.conversion'>
 	| BuildInput<PythonMap, 'expression.interpolation.conversion'>
 	| PythonMap['nodes']['expression.interpolation.conversion'];
-type _I32 =
+type _I34 =
 	| ArmInput<PathInput<PythonMap, 'expression.interpolation.format'>, expression_interpolation_format$Slots>
 	| PythonMap['nodes']['expression.interpolation.format'];
-type _I33 =
+type _I35 =
 	| string
 	| ArmInput<PathInput<PythonMap, 'expression.interpolation'>, expression_interpolation$381$Slots>
 	| PythonMap['nodes']['expression.interpolation'];
-type _I34 =
+type _I36 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -6358,7 +6748,7 @@ type _I34 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I35 =
+type _I37 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -6748,7 +7138,7 @@ type _I35 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I36 =
+type _I38 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -7132,7 +7522,7 @@ type _I36 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I37 =
+type _I39 =
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<
@@ -7154,7 +7544,7 @@ type _I37 =
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| PythonMap['nodes']['identifier.simple'];
-type _I38 =
+type _I40 =
 	| ArmInput<
 			BuildInput<
 				PythonMap,
@@ -7188,7 +7578,7 @@ type _I38 =
 			type_expression_instantiation_nullable$Slots
 	  >
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
-type _I39 =
+type _I41 =
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<
@@ -7227,7 +7617,7 @@ type _I39 =
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| PythonMap['nodes']['identifier.simple'];
-type _I40 =
+type _I42 =
 	| bigint
 	| number
 	| BuildInput<PythonMap, 'literal.number.float'>
@@ -7266,7 +7656,7 @@ type _I40 =
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
 	| PythonMap['nodes']['literal.number.integer.octal'];
-type _I41 =
+type _I43 =
 	| '\\'
 	| Text<PythonMap, 'literal.string.text'>
 	| StructureInput<PythonMap, 'literal.string.escape'>
@@ -7275,7 +7665,7 @@ type _I41 =
 	| BuildInput<PythonMap, 'literal.string.text'>
 	| TailInput<PythonMap, 'literal.string.text', 'text'>
 	| PythonMap['nodes']['literal.string.text'];
-type _I42 =
+type _I44 =
 	| '\\'
 	| ArmInput<PathInput<PythonMap, 'expression.interpolation'>, expression_interpolation$255$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$255$Slots>
@@ -7286,7 +7676,7 @@ type _I42 =
 	| StructureInput<PythonMap, 'literal.string.text'>
 	| TailInput<PythonMap, 'literal.string.text', 'text'>
 	| PythonMap['nodes']['literal.string.text'];
-type _I43 =
+type _I45 =
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
@@ -7488,7 +7878,7 @@ type _I43 =
 			pattern_expression_parenthesized$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
-type _I44 =
+type _I46 =
 	| bigint
 	| false
 	| number
@@ -7642,25 +8032,8 @@ type _I44 =
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract'];
-type _I45 =
-	| '_'
-	| Text<PythonMap, 'identifier.simple'>
-	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
-	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
-	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'identifier.simple'>
-	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
-type _I46 =
-	| '_'
-	| Text<PythonMap, 'identifier.simple'>
-	| BuildInput<PythonMap, 'identifier.simple'>
-	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
 type _I47 =
+	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
@@ -7673,6 +8046,23 @@ type _I47 =
 	| PythonMap['nodes']['identifier.simple'];
 type _I48 =
 	| '_'
+	| Text<PythonMap, 'identifier.simple'>
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
+	| PythonMap['nodes']['identifier.simple'];
+type _I49 =
+	| Text<PythonMap, 'identifier.simple'>
+	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
+	| PythonMap['nodes']['expression.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| PythonMap['nodes']['expression.subscript']
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
+	| PythonMap['nodes']['identifier.simple'];
+type _I50 =
+	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
 	| false
@@ -7867,7 +8257,7 @@ type _I48 =
 			pattern_expression_parenthesized$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
-type _I49 =
+type _I51 =
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
@@ -8066,10 +8456,10 @@ type _I49 =
 			pattern_expression_parenthesized$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
-type _I50 =
+type _I52 =
 	| ArmInput<PathInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| PythonMap['nodes']['pattern.element.struct.field'];
-type _I51 =
+type _I53 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -8159,7 +8549,7 @@ type _I51 =
 			readonly $path: 'big';
 			readonly $value: bigint;
 	  };
-type _I52 =
+type _I54 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -8368,7 +8758,7 @@ type _I52 =
 			pattern_expression_parenthesized$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
-type _I53 =
+type _I55 =
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
 	| PythonMap['nodes']['pattern.element.pair']
@@ -8380,353 +8770,6 @@ type _I53 =
 			TailInput<PythonMap, 'pattern.element.spread.map', 'map', 'splat_pattern_dictionary'>,
 			pattern_element_spread_map$303$Slots
 	  >;
-type _I54 =
-	| '_'
-	| Text<PythonMap, 'identifier.simple'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'pattern.wildcard'>
-	| bigint
-	| false
-	| number
-	| true
-	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
-	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
-	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'identifier.simple'>
-	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$208$Slots
-	  >
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$302$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$208$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$302$Slots
-	  >
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$205$Slots
-	  >
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$323$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$205$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$323$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$204$Slots
-	  >
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$324$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$204$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$324$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
-			pattern_expression_parenthesized$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized']
-	| {
-			readonly $path: 'literal.boolean.false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'false';
-			readonly $value: false;
-	  }
-	| {
-			readonly $path: 'literal.boolean.true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'true';
-			readonly $value: true;
-	  }
-	| {
-			readonly $path: 'literal.number.float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'float';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'integer';
-			readonly $value: number;
-	  }
-	| {
-			readonly $path: 'literal.number.integer.big';
-			readonly $value: bigint;
-	  }
-	| {
-			readonly $path: 'big';
-			readonly $value: bigint;
-	  };
-type _I55 =
-	| '_'
-	| Text<PythonMap, 'identifier.simple'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'pattern.wildcard'>
-	| bigint
-	| false
-	| number
-	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.number.negative'>
-	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
-	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
-	| ArmInput<
-			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
-			literal_string_interpolated_deferred$Slots
-	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| ArmInput<
-			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
-			literal_string_interpolated_deferred_multiline$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
-			literal_string_interpolated_deferred_multiline$Slots
-	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| ArmInput<
-			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
-			literal_string_interpolated_deferred_raw$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
-			literal_string_interpolated_deferred_raw$Slots
-	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| ArmInput<
-			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
-			literal_string_interpolated_deferred_raw_multiline$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
-			literal_string_interpolated_deferred_raw_multiline$Slots
-	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| ArmInput<
-			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
-			literal_string_interpolated_multiline$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
-			literal_string_interpolated_multiline$Slots
-	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
-	| ArmInput<
-			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
-			literal_string_interpolated_raw$Slots
-	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| ArmInput<
-			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
-			literal_string_interpolated_raw_multiline$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
-			literal_string_interpolated_raw_multiline$Slots
-	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| PythonMap['nodes']['pattern.declaration.variable']
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$208$Slots
-	  >
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$302$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$208$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
-			pattern_element_spread$302$Slots
-	  >
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
-	| PythonMap['nodes']['pattern.element.struct.field']
-	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
-	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
-	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
-	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
-			pattern_expression_binary_logical_or$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
-			pattern_expression_call_construct$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$205$Slots
-	  >
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$323$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$205$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
-			pattern_expression_collection_list$323$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$204$Slots
-	  >
-	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$324$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$204$Slots
-	  >
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
-			pattern_expression_collection_tuple$324$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
-	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
-			pattern_expression_parenthesized$Slots
-	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I56 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
@@ -8736,6 +8779,353 @@ type _I56 =
 	| false
 	| number
 	| true
+	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
+	| PythonMap['nodes']['expression.member']
+	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| PythonMap['nodes']['expression.subscript']
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
+	| PythonMap['nodes']['identifier.simple']
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$208$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$302$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$208$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$302$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$205$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$323$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$205$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$323$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.collection.list']
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$204$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$324$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$204$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$324$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+			pattern_expression_parenthesized$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.parenthesized']
+	| {
+			readonly $path: 'literal.boolean.false';
+			readonly $value: false;
+	  }
+	| {
+			readonly $path: 'false';
+			readonly $value: false;
+	  }
+	| {
+			readonly $path: 'literal.boolean.true';
+			readonly $value: true;
+	  }
+	| {
+			readonly $path: 'true';
+			readonly $value: true;
+	  }
+	| {
+			readonly $path: 'literal.number.float';
+			readonly $value: number;
+	  }
+	| {
+			readonly $path: 'float';
+			readonly $value: number;
+	  }
+	| {
+			readonly $path: 'literal.number.integer';
+			readonly $value: number;
+	  }
+	| {
+			readonly $path: 'integer';
+			readonly $value: number;
+	  }
+	| {
+			readonly $path: 'literal.number.integer.big';
+			readonly $value: bigint;
+	  }
+	| {
+			readonly $path: 'big';
+			readonly $value: bigint;
+	  };
+type _I57 =
+	| '_'
+	| Text<PythonMap, 'identifier.simple'>
+	| Text<PythonMap, 'literal.number.integer'>
+	| Text<PythonMap, 'pattern.wildcard'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| PythonMap['nodes']['identifier.qualified']
+	| BuildInput<PythonMap, 'literal.boolean.false'>
+	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
+	| PythonMap['nodes']['literal.boolean.false']
+	| BuildInput<PythonMap, 'literal.boolean.true'>
+	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
+	| PythonMap['nodes']['literal.boolean.true']
+	| BuildInput<PythonMap, 'literal.null'>
+	| TailInput<PythonMap, 'literal.null', 'null'>
+	| PythonMap['nodes']['literal.null']
+	| BuildInput<PythonMap, 'literal.number.float'>
+	| TailInput<PythonMap, 'literal.number.float', 'float'>
+	| PythonMap['nodes']['literal.number.float']
+	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
+	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+	| PythonMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<PythonMap, 'literal.number.float.scientific'>
+	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+	| PythonMap['nodes']['literal.number.float.scientific']
+	| BuildInput<PythonMap, 'literal.number.integer'>
+	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
+	| PythonMap['nodes']['literal.number.integer']
+	| BuildInput<PythonMap, 'literal.number.integer.big'>
+	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
+	| PythonMap['nodes']['literal.number.integer.big']
+	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<PythonMap, 'literal.number.integer.binary'>
+	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+	| PythonMap['nodes']['literal.number.integer.binary']
+	| BuildInput<PythonMap, 'literal.number.integer.hex'>
+	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+	| PythonMap['nodes']['literal.number.integer.hex']
+	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
+	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| BuildInput<PythonMap, 'literal.number.integer.octal'>
+	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+	| PythonMap['nodes']['literal.number.integer.octal']
+	| BuildInput<PythonMap, 'literal.number.negative'>
+	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
+	| PythonMap['nodes']['literal.number.negative']
+	| BuildInput<PythonMap, 'literal.string'>
+	| TailInput<PythonMap, 'literal.string', 'string'>
+	| PythonMap['nodes']['literal.string']
+	| BuildInput<PythonMap, 'literal.string.bytes'>
+	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
+	| PythonMap['nodes']['literal.string.bytes']
+	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| PythonMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
+	| PythonMap['nodes']['literal.string.concatenated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| PythonMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
+			literal_string_interpolated_deferred$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
+			literal_string_interpolated_deferred_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
+			literal_string_interpolated_deferred_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
+			literal_string_interpolated_deferred_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
+			literal_string_interpolated_deferred_raw_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
+			literal_string_interpolated_deferred_raw_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
+			literal_string_interpolated_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
+			literal_string_interpolated_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+			literal_string_interpolated_raw$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| ArmInput<
+			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
+			literal_string_interpolated_raw_multiline$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
+			literal_string_interpolated_raw_multiline$Slots
+	  >
+	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.multiline'>
+	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+	| PythonMap['nodes']['literal.string.multiline']
+	| BuildInput<PythonMap, 'literal.string.raw'>
+	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
+	| PythonMap['nodes']['literal.string.raw']
+	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
+	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+	| PythonMap['nodes']['literal.string.raw.multiline']
+	| BuildInput<PythonMap, 'literal.string.unicode'>
+	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
+	| PythonMap['nodes']['literal.string.unicode']
+	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
+	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
+	| PythonMap['nodes']['pattern.declaration.variable']
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$208$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$302$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$208$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$302$Slots
+	  >
+	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
+	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
+	| PythonMap['nodes']['pattern.element.struct.field']
+	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
+	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
+	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
+	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
+	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
+			pattern_expression_binary_logical_or$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
+			pattern_expression_call_construct$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.call.construct']
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$205$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$323$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$205$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$323$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.collection.list']
+	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
+	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
+	| PythonMap['nodes']['pattern.expression.collection.map']
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$204$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$324$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$204$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
+			pattern_expression_collection_tuple$324$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+			pattern_expression_parenthesized$Slots
+	  >
+	| PythonMap['nodes']['pattern.expression.parenthesized'];
+type _I58 =
+	| '_'
+	| Text<PythonMap, 'identifier.simple'>
+	| Text<PythonMap, 'literal.number.integer'>
+	| Text<PythonMap, 'pattern.wildcard'>
+	| bigint
+	| false
+	| number
+	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
@@ -8944,7 +9334,7 @@ type _I56 =
 			pattern_expression_parenthesized$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
-type _I57 =
+type _I59 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -9042,7 +9432,7 @@ type _I57 =
 			readonly $path: 'big';
 			readonly $value: bigint;
 	  };
-type _I58 =
+type _I60 =
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -9134,7 +9524,7 @@ type _I58 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I59 =
+type _I61 =
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -9718,14 +10108,14 @@ type _I59 =
 	| ArmInput<BuildInput<PythonMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
 	| PythonMap['nodes']['statement.try'];
-type _I60 =
+type _I62 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
 	| PythonMap['nodes']['declaration.import.namespace']
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
-type _I61 =
+type _I63 =
 	| '*'
 	| Text<PythonMap, 'declaration.import.wildcard'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
@@ -9734,21 +10124,21 @@ type _I61 =
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
-type _I62 =
+type _I64 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
-type _I63 =
+type _I65 =
 	| ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
 	| PythonMap['nodes']['clause.case.match'];
-type _I64 =
+type _I66 =
 	| ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
 	| PythonMap['nodes']['element.resource'];
-type _I65 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> | PythonMap['nodes']['clause.catch'];
-type _I66 =
+type _I67 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> | PythonMap['nodes']['clause.catch'];
+type _I68 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -10048,7 +10438,7 @@ type _I66 =
 			type_expression_instantiation_nullable$Slots
 	  >
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
-type _I67 =
+type _I69 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'type.primitive.boolean'>
@@ -10524,8 +10914,9 @@ type declaration_type_alias$Slots = {
 };
 type declaration_type_class$Slots = {
 	readonly attributes: declaration_type_class$182_attributes$Item | declaration_type_class$182_attributes$1$Item;
-	readonly bases: declaration_type_class$182_bases$item$Item;
 	readonly doc: declaration_type_class$182_doc$Item;
+	readonly extends: declaration_type_class$182_extends$Item;
+	readonly keywords: declaration_type_class$182_keywords$Item;
 	readonly members: declaration_type_class$182_members$Item;
 	readonly typeParameters: declaration_type_class$182_typeParameters$item$Item;
 };
@@ -34548,8 +34939,77 @@ const declaration_type_class$182_attributes$1 = (value: declaration_type_class$S
 			return unbuilt('declaration.type.class.attributes', value);
 	}
 };
-type declaration_type_class$182_bases$item$Item = _I3;
-const declaration_type_class$182_bases$item = (value: declaration_type_class$Slots['bases']) => {
+type declaration_type_class$182_doc$Item = _I12;
+const declaration_type_class$182_doc = (value: declaration_type_class$Slots['doc']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.class.doc', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.class.doc', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [253])) return value;
+		return unseated('declaration.type.class.doc', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.doc', value);
+	switch (value.$path) {
+		case 'string':
+		case 'literal.string':
+			return literal_string$253(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$253(value);
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return literal_string_bytes_multiline$253(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$253(value);
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return literal_string_bytes_raw_multiline$253(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$253(value);
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return literal_string_interpolated_deferred$253(value);
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return literal_string_interpolated_deferred_multiline$253(value);
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return literal_string_interpolated_deferred_raw$253(value);
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return literal_string_interpolated_deferred_raw_multiline$253(value);
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return literal_string_interpolated_multiline$253(value);
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return literal_string_interpolated_raw$253(value);
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return literal_string_interpolated_raw_multiline$253(value);
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$253(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$253(value);
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return literal_string_raw_multiline$253(value);
+		case 'unicode':
+		case 'literal.string.unicode':
+			return literal_string_unicode$253(value);
+		default:
+			return unbuilt('declaration.type.class.doc', value);
+	}
+};
+type declaration_type_class$182_extends$Item = _I20;
+const declaration_type_class$182_extends = (value: declaration_type_class$Slots['extends']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'ArgumentListElements.items'));
@@ -34573,26 +35033,19 @@ const declaration_type_class$182_bases$item = (value: declaration_type_class$Slo
 			seated(
 				value,
 				[
-					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
-					213, 214, 215, 216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
-					260, 261, 262, 292, 293, 294, 295, 296
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 213, 214, 215,
+					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 				]
 			)
 		)
 			return value;
-		return unseated('declaration.type.class.bases', value);
+		return unseated('declaration.type.class.extends', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.bases', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.extends', value);
 	switch (value.$path) {
-		case 'named':
-		case 'argument.named':
-			return argument_named$237(value);
 		case 'spread':
 		case 'element.spread':
 			return element_spread$176(value);
-		case 'spread.map':
-		case 'element.spread.map':
-			return element_spread_map$177(value);
 		case 'spread.parenthesized':
 		case 'element.spread.parenthesized':
 			return element_spread_parenthesized$184(value);
@@ -34845,79 +35298,34 @@ const declaration_type_class$182_bases$item = (value: declaration_type_class$Slo
 		case 'literal.string.unicode':
 			return literal_string_unicode$253(value);
 		default:
-			return unbuilt('declaration.type.class.bases', value);
+			return unbuilt('declaration.type.class.extends', value);
 	}
 };
-type declaration_type_class$182_doc$Item = _I12;
-const declaration_type_class$182_doc = (value: declaration_type_class$Slots['doc']) => {
+type declaration_type_class$182_keywords$Item = _I21;
+const declaration_type_class$182_keywords = (value: declaration_type_class$Slots['keywords']) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.class.doc', value);
+		return untexted('declaration.type.class.keywords', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.doc', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('declaration.type.class.keywords', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [253])) return value;
-		return unseated('declaration.type.class.doc', value);
+		if (seated(value, [177, 237])) return value;
+		return unseated('declaration.type.class.keywords', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.doc', value);
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.keywords', value);
 	switch (value.$path) {
-		case 'string':
-		case 'literal.string':
-			return literal_string$253(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$253(value);
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return literal_string_bytes_multiline$253(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return literal_string_bytes_raw$253(value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return literal_string_bytes_raw_multiline$253(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$253(value);
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return literal_string_interpolated_deferred$253(value);
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return literal_string_interpolated_deferred_multiline$253(value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return literal_string_interpolated_deferred_raw$253(value);
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return literal_string_interpolated_deferred_raw_multiline$253(value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return literal_string_interpolated_multiline$253(value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return literal_string_interpolated_raw$253(value);
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return literal_string_interpolated_raw_multiline$253(value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return literal_string_multiline$253(value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return literal_string_raw$253(value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return literal_string_raw_multiline$253(value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return literal_string_unicode$253(value);
+		case 'named':
+		case 'argument.named':
+			return argument_named$237(value);
+		case 'map':
+		case 'element.spread.map':
+			return element_spread_map$177(value);
 		default:
-			return unbuilt('declaration.type.class.doc', value);
+			return unbuilt('declaration.type.class.keywords', value);
 	}
 };
-type declaration_type_class$182_members$Item = _I20 | PythonMap['wrappers']['declaration.type.class']['members'];
+type declaration_type_class$182_members$Item = _I22 | PythonMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$182_members = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -38765,7 +39173,7 @@ const declaration_variable$306_value = (value: declaration_variable$Slots['value
 			return unbuilt('declaration.variable.value', value);
 	}
 };
-type element_comparator_comparison_equal$314_right$Item = _I21;
+type element_comparator_comparison_equal$314_right$Item = _I23;
 const element_comparator_comparison_equal$314_right = (value: element_comparator_comparison_equal$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -39001,7 +39409,7 @@ const element_comparator_comparison_equal$314_right = (value: element_comparator
 			return unbuilt('element.comparator.comparison.equal.right', value);
 	}
 };
-type element_comparator_comparison_greater$314_right$Item = _I21;
+type element_comparator_comparison_greater$314_right$Item = _I23;
 const element_comparator_comparison_greater$314_right = (
 	value: element_comparator_comparison_greater$Slots['right']
 ) => {
@@ -39239,7 +39647,7 @@ const element_comparator_comparison_greater$314_right = (
 			return unbuilt('element.comparator.comparison.greater.right', value);
 	}
 };
-type element_comparator_comparison_greater_equal$314_right$Item = _I21;
+type element_comparator_comparison_greater_equal$314_right$Item = _I23;
 const element_comparator_comparison_greater_equal$314_right = (
 	value: element_comparator_comparison_greater_equal$Slots['right']
 ) => {
@@ -39478,7 +39886,7 @@ const element_comparator_comparison_greater_equal$314_right = (
 			return unbuilt('element.comparator.comparison.greater_equal.right', value);
 	}
 };
-type element_comparator_comparison_less$314_right$Item = _I21;
+type element_comparator_comparison_less$314_right$Item = _I23;
 const element_comparator_comparison_less$314_right = (value: element_comparator_comparison_less$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -39714,7 +40122,7 @@ const element_comparator_comparison_less$314_right = (value: element_comparator_
 			return unbuilt('element.comparator.comparison.less.right', value);
 	}
 };
-type element_comparator_comparison_less_equal$314_right$Item = _I21;
+type element_comparator_comparison_less_equal$314_right$Item = _I23;
 const element_comparator_comparison_less_equal$314_right = (
 	value: element_comparator_comparison_less_equal$Slots['right']
 ) => {
@@ -39953,7 +40361,7 @@ const element_comparator_comparison_less_equal$314_right = (
 			return unbuilt('element.comparator.comparison.less_equal.right', value);
 	}
 };
-type element_comparator_comparison_not_equal$314_right$Item = _I21;
+type element_comparator_comparison_not_equal$314_right$Item = _I23;
 const element_comparator_comparison_not_equal$314_right = (
 	value: element_comparator_comparison_not_equal$Slots['right']
 ) => {
@@ -40192,7 +40600,7 @@ const element_comparator_comparison_not_equal$314_right = (
 			return unbuilt('element.comparator.comparison.not_equal.right', value);
 	}
 };
-type element_comparator_comparison_not_equal_legacy$314_right$Item = _I21;
+type element_comparator_comparison_not_equal_legacy$314_right$Item = _I23;
 const element_comparator_comparison_not_equal_legacy$314_right = (
 	value: element_comparator_comparison_not_equal_legacy$Slots['right']
 ) => {
@@ -40431,7 +40839,7 @@ const element_comparator_comparison_not_equal_legacy$314_right = (
 			return unbuilt('element.comparator.comparison.not_equal.legacy.right', value);
 	}
 };
-type element_comparator_identity_is$314_right$Item = _I21;
+type element_comparator_identity_is$314_right$Item = _I23;
 const element_comparator_identity_is$314_right = (value: element_comparator_identity_is$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -40667,7 +41075,7 @@ const element_comparator_identity_is$314_right = (value: element_comparator_iden
 			return unbuilt('element.comparator.identity.is.right', value);
 	}
 };
-type element_comparator_identity_is_not$314_right$Item = _I21;
+type element_comparator_identity_is_not$314_right$Item = _I23;
 const element_comparator_identity_is_not$314_right = (value: element_comparator_identity_is_not$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -40903,7 +41311,7 @@ const element_comparator_identity_is_not$314_right = (value: element_comparator_
 			return unbuilt('element.comparator.identity.is_not.right', value);
 	}
 };
-type element_comparator_membership_in$314_right$Item = _I21;
+type element_comparator_membership_in$314_right$Item = _I23;
 const element_comparator_membership_in$314_right = (value: element_comparator_membership_in$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -41139,7 +41547,7 @@ const element_comparator_membership_in$314_right = (value: element_comparator_me
 			return unbuilt('element.comparator.membership.in.right', value);
 	}
 };
-type element_comparator_membership_not_in$314_right$Item = _I21;
+type element_comparator_membership_not_in$314_right$Item = _I23;
 const element_comparator_membership_not_in$314_right = (value: element_comparator_membership_not_in$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -43397,7 +43805,7 @@ const element_spread_map$177_expression = (value: element_spread_map$Slots['expr
 			return unbuilt('element.spread.map.expression', value);
 	}
 };
-type element_spread_parenthesized$184_expression$Item = _I22;
+type element_spread_parenthesized$184_expression$Item = _I24;
 const element_spread_parenthesized$184_expression = (value: element_spread_parenthesized$Slots['expression']) => {
 	if (typeof value === 'string') {
 		return untexted('element.spread.parenthesized.expression', value);
@@ -48364,7 +48772,7 @@ const expression_assignment_compound_subtract$222_right = (
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 	}
 };
-type expression_await$262_expression$Item = _I21;
+type expression_await$262_expression$Item = _I23;
 const expression_await$262_expression = (value: expression_await$Slots['expression']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -48598,7 +49006,7 @@ const expression_await$262_expression = (value: expression_await$Slots['expressi
 			return unbuilt('expression.await.expression', value);
 	}
 };
-type expression_binary_arithmetic_add$215_left$Item = _I21;
+type expression_binary_arithmetic_add$215_left$Item = _I23;
 const expression_binary_arithmetic_add$215_left = (value: expression_binary_arithmetic_add$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -48832,7 +49240,7 @@ const expression_binary_arithmetic_add$215_left = (value: expression_binary_arit
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 	}
 };
-type expression_binary_arithmetic_add$215_right$Item = _I21;
+type expression_binary_arithmetic_add$215_right$Item = _I23;
 const expression_binary_arithmetic_add$215_right = (value: expression_binary_arithmetic_add$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -49066,7 +49474,7 @@ const expression_binary_arithmetic_add$215_right = (value: expression_binary_ari
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 	}
 };
-type expression_binary_arithmetic_divide$215_left$Item = _I21;
+type expression_binary_arithmetic_divide$215_left$Item = _I23;
 const expression_binary_arithmetic_divide$215_left = (value: expression_binary_arithmetic_divide$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -49300,7 +49708,7 @@ const expression_binary_arithmetic_divide$215_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 	}
 };
-type expression_binary_arithmetic_divide$215_right$Item = _I21;
+type expression_binary_arithmetic_divide$215_right$Item = _I23;
 const expression_binary_arithmetic_divide$215_right = (value: expression_binary_arithmetic_divide$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -49534,7 +49942,7 @@ const expression_binary_arithmetic_divide$215_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 	}
 };
-type expression_binary_arithmetic_exponent$215_left$Item = _I21;
+type expression_binary_arithmetic_exponent$215_left$Item = _I23;
 const expression_binary_arithmetic_exponent$215_left = (value: expression_binary_arithmetic_exponent$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -49768,7 +50176,7 @@ const expression_binary_arithmetic_exponent$215_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
 	}
 };
-type expression_binary_arithmetic_exponent$215_right$Item = _I21;
+type expression_binary_arithmetic_exponent$215_right$Item = _I23;
 const expression_binary_arithmetic_exponent$215_right = (
 	value: expression_binary_arithmetic_exponent$Slots['right']
 ) => {
@@ -50004,7 +50412,7 @@ const expression_binary_arithmetic_exponent$215_right = (
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
 	}
 };
-type expression_binary_arithmetic_floor_divide$215_left$Item = _I21;
+type expression_binary_arithmetic_floor_divide$215_left$Item = _I23;
 const expression_binary_arithmetic_floor_divide$215_left = (
 	value: expression_binary_arithmetic_floor_divide$Slots['left']
 ) => {
@@ -50241,7 +50649,7 @@ const expression_binary_arithmetic_floor_divide$215_left = (
 			return unbuilt('expression.binary.arithmetic.floor_divide.left', value);
 	}
 };
-type expression_binary_arithmetic_floor_divide$215_right$Item = _I21;
+type expression_binary_arithmetic_floor_divide$215_right$Item = _I23;
 const expression_binary_arithmetic_floor_divide$215_right = (
 	value: expression_binary_arithmetic_floor_divide$Slots['right']
 ) => {
@@ -50478,7 +50886,7 @@ const expression_binary_arithmetic_floor_divide$215_right = (
 			return unbuilt('expression.binary.arithmetic.floor_divide.right', value);
 	}
 };
-type expression_binary_arithmetic_modulo$215_left$Item = _I21;
+type expression_binary_arithmetic_modulo$215_left$Item = _I23;
 const expression_binary_arithmetic_modulo$215_left = (value: expression_binary_arithmetic_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -50712,7 +51120,7 @@ const expression_binary_arithmetic_modulo$215_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 	}
 };
-type expression_binary_arithmetic_modulo$215_right$Item = _I21;
+type expression_binary_arithmetic_modulo$215_right$Item = _I23;
 const expression_binary_arithmetic_modulo$215_right = (value: expression_binary_arithmetic_modulo$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -50946,7 +51354,7 @@ const expression_binary_arithmetic_modulo$215_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 	}
 };
-type expression_binary_arithmetic_multiply$215_left$Item = _I21;
+type expression_binary_arithmetic_multiply$215_left$Item = _I23;
 const expression_binary_arithmetic_multiply$215_left = (value: expression_binary_arithmetic_multiply$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -51180,7 +51588,7 @@ const expression_binary_arithmetic_multiply$215_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 	}
 };
-type expression_binary_arithmetic_multiply$215_right$Item = _I21;
+type expression_binary_arithmetic_multiply$215_right$Item = _I23;
 const expression_binary_arithmetic_multiply$215_right = (
 	value: expression_binary_arithmetic_multiply$Slots['right']
 ) => {
@@ -51416,7 +51824,7 @@ const expression_binary_arithmetic_multiply$215_right = (
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 	}
 };
-type expression_binary_arithmetic_subtract$215_left$Item = _I21;
+type expression_binary_arithmetic_subtract$215_left$Item = _I23;
 const expression_binary_arithmetic_subtract$215_left = (value: expression_binary_arithmetic_subtract$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -51650,7 +52058,7 @@ const expression_binary_arithmetic_subtract$215_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 	}
 };
-type expression_binary_arithmetic_subtract$215_right$Item = _I21;
+type expression_binary_arithmetic_subtract$215_right$Item = _I23;
 const expression_binary_arithmetic_subtract$215_right = (
 	value: expression_binary_arithmetic_subtract$Slots['right']
 ) => {
@@ -51886,7 +52294,7 @@ const expression_binary_arithmetic_subtract$215_right = (
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 	}
 };
-type expression_binary_bitwise_and$215_left$Item = _I21;
+type expression_binary_bitwise_and$215_left$Item = _I23;
 const expression_binary_bitwise_and$215_left = (value: expression_binary_bitwise_and$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -52120,7 +52528,7 @@ const expression_binary_bitwise_and$215_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.and.left', value);
 	}
 };
-type expression_binary_bitwise_and$215_right$Item = _I21;
+type expression_binary_bitwise_and$215_right$Item = _I23;
 const expression_binary_bitwise_and$215_right = (value: expression_binary_bitwise_and$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -52354,7 +52762,7 @@ const expression_binary_bitwise_and$215_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.and.right', value);
 	}
 };
-type expression_binary_bitwise_or$215_left$Item = _I21;
+type expression_binary_bitwise_or$215_left$Item = _I23;
 const expression_binary_bitwise_or$215_left = (value: expression_binary_bitwise_or$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -52588,7 +52996,7 @@ const expression_binary_bitwise_or$215_left = (value: expression_binary_bitwise_
 			return unbuilt('expression.binary.bitwise.or.left', value);
 	}
 };
-type expression_binary_bitwise_or$215_right$Item = _I21;
+type expression_binary_bitwise_or$215_right$Item = _I23;
 const expression_binary_bitwise_or$215_right = (value: expression_binary_bitwise_or$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -52822,7 +53230,7 @@ const expression_binary_bitwise_or$215_right = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.or.right', value);
 	}
 };
-type expression_binary_bitwise_xor$215_left$Item = _I21;
+type expression_binary_bitwise_xor$215_left$Item = _I23;
 const expression_binary_bitwise_xor$215_left = (value: expression_binary_bitwise_xor$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -53056,7 +53464,7 @@ const expression_binary_bitwise_xor$215_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 	}
 };
-type expression_binary_bitwise_xor$215_right$Item = _I21;
+type expression_binary_bitwise_xor$215_right$Item = _I23;
 const expression_binary_bitwise_xor$215_right = (value: expression_binary_bitwise_xor$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -53290,7 +53698,7 @@ const expression_binary_bitwise_xor$215_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 	}
 };
-type expression_binary_comparison_chain$219_comparators$Item = _I23;
+type expression_binary_comparison_chain$219_comparators$Item = _I25;
 const expression_binary_comparison_chain$219_comparators = (
 	value: expression_binary_comparison_chain$Slots['comparators']
 ) => {
@@ -53347,7 +53755,7 @@ const expression_binary_comparison_chain$219_comparators = (
 			return unbuilt('expression.binary.comparison.chain.comparators', value);
 	}
 };
-type expression_binary_comparison_chain$219_left$Item = _I21;
+type expression_binary_comparison_chain$219_left$Item = _I23;
 const expression_binary_comparison_chain$219_left = (value: expression_binary_comparison_chain$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -53581,7 +53989,7 @@ const expression_binary_comparison_chain$219_left = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.chain.left', value);
 	}
 };
-type expression_binary_comparison_equal$219_left$Item = _I21;
+type expression_binary_comparison_equal$219_left$Item = _I23;
 const expression_binary_comparison_equal$219_left = (value: expression_binary_comparison_equal$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -53815,7 +54223,7 @@ const expression_binary_comparison_equal$219_left = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.equal.left', value);
 	}
 };
-type expression_binary_comparison_equal$219_right$Item = _I21;
+type expression_binary_comparison_equal$219_right$Item = _I23;
 const expression_binary_comparison_equal$219_right = (value: expression_binary_comparison_equal$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -54051,7 +54459,7 @@ const expression_binary_comparison_equal$219_right = (value: expression_binary_c
 			return unbuilt('expression.binary.comparison.equal.right', value);
 	}
 };
-type expression_binary_comparison_greater$219_left$Item = _I21;
+type expression_binary_comparison_greater$219_left$Item = _I23;
 const expression_binary_comparison_greater$219_left = (value: expression_binary_comparison_greater$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -54285,7 +54693,7 @@ const expression_binary_comparison_greater$219_left = (value: expression_binary_
 			return unbuilt('expression.binary.comparison.greater.left', value);
 	}
 };
-type expression_binary_comparison_greater$219_right$Item = _I21;
+type expression_binary_comparison_greater$219_right$Item = _I23;
 const expression_binary_comparison_greater$219_right = (value: expression_binary_comparison_greater$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -54521,7 +54929,7 @@ const expression_binary_comparison_greater$219_right = (value: expression_binary
 			return unbuilt('expression.binary.comparison.greater.right', value);
 	}
 };
-type expression_binary_comparison_greater_equal$219_left$Item = _I21;
+type expression_binary_comparison_greater_equal$219_left$Item = _I23;
 const expression_binary_comparison_greater_equal$219_left = (
 	value: expression_binary_comparison_greater_equal$Slots['left']
 ) => {
@@ -54758,7 +55166,7 @@ const expression_binary_comparison_greater_equal$219_left = (
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 	}
 };
-type expression_binary_comparison_greater_equal$219_right$Item = _I21;
+type expression_binary_comparison_greater_equal$219_right$Item = _I23;
 const expression_binary_comparison_greater_equal$219_right = (
 	value: expression_binary_comparison_greater_equal$Slots['right']
 ) => {
@@ -54997,7 +55405,7 @@ const expression_binary_comparison_greater_equal$219_right = (
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 	}
 };
-type expression_binary_comparison_less$219_left$Item = _I21;
+type expression_binary_comparison_less$219_left$Item = _I23;
 const expression_binary_comparison_less$219_left = (value: expression_binary_comparison_less$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -55231,7 +55639,7 @@ const expression_binary_comparison_less$219_left = (value: expression_binary_com
 			return unbuilt('expression.binary.comparison.less.left', value);
 	}
 };
-type expression_binary_comparison_less$219_right$Item = _I21;
+type expression_binary_comparison_less$219_right$Item = _I23;
 const expression_binary_comparison_less$219_right = (value: expression_binary_comparison_less$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -55467,7 +55875,7 @@ const expression_binary_comparison_less$219_right = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.less.right', value);
 	}
 };
-type expression_binary_comparison_less_equal$219_left$Item = _I21;
+type expression_binary_comparison_less_equal$219_left$Item = _I23;
 const expression_binary_comparison_less_equal$219_left = (
 	value: expression_binary_comparison_less_equal$Slots['left']
 ) => {
@@ -55704,7 +56112,7 @@ const expression_binary_comparison_less_equal$219_left = (
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 	}
 };
-type expression_binary_comparison_less_equal$219_right$Item = _I21;
+type expression_binary_comparison_less_equal$219_right$Item = _I23;
 const expression_binary_comparison_less_equal$219_right = (
 	value: expression_binary_comparison_less_equal$Slots['right']
 ) => {
@@ -55943,7 +56351,7 @@ const expression_binary_comparison_less_equal$219_right = (
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 	}
 };
-type expression_binary_comparison_not_equal$219_left$Item = _I21;
+type expression_binary_comparison_not_equal$219_left$Item = _I23;
 const expression_binary_comparison_not_equal$219_left = (
 	value: expression_binary_comparison_not_equal$Slots['left']
 ) => {
@@ -56179,7 +56587,7 @@ const expression_binary_comparison_not_equal$219_left = (
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 	}
 };
-type expression_binary_comparison_not_equal$219_right$Item = _I21;
+type expression_binary_comparison_not_equal$219_right$Item = _I23;
 const expression_binary_comparison_not_equal$219_right = (
 	value: expression_binary_comparison_not_equal$Slots['right']
 ) => {
@@ -56418,7 +56826,7 @@ const expression_binary_comparison_not_equal$219_right = (
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 	}
 };
-type expression_binary_comparison_not_equal_legacy$219_left$Item = _I21;
+type expression_binary_comparison_not_equal_legacy$219_left$Item = _I23;
 const expression_binary_comparison_not_equal_legacy$219_left = (
 	value: expression_binary_comparison_not_equal_legacy$Slots['left']
 ) => {
@@ -56655,7 +57063,7 @@ const expression_binary_comparison_not_equal_legacy$219_left = (
 			return unbuilt('expression.binary.comparison.not_equal.legacy.left', value);
 	}
 };
-type expression_binary_comparison_not_equal_legacy$219_right$Item = _I21;
+type expression_binary_comparison_not_equal_legacy$219_right$Item = _I23;
 const expression_binary_comparison_not_equal_legacy$219_right = (
 	value: expression_binary_comparison_not_equal_legacy$Slots['right']
 ) => {
@@ -56894,7 +57302,7 @@ const expression_binary_comparison_not_equal_legacy$219_right = (
 			return unbuilt('expression.binary.comparison.not_equal.legacy.right', value);
 	}
 };
-type expression_binary_identity_is$219_left$Item = _I21;
+type expression_binary_identity_is$219_left$Item = _I23;
 const expression_binary_identity_is$219_left = (value: expression_binary_identity_is$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -57128,7 +57536,7 @@ const expression_binary_identity_is$219_left = (value: expression_binary_identit
 			return unbuilt('expression.binary.identity.is.left', value);
 	}
 };
-type expression_binary_identity_is$219_right$Item = _I21;
+type expression_binary_identity_is$219_right$Item = _I23;
 const expression_binary_identity_is$219_right = (value: expression_binary_identity_is$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -57364,7 +57772,7 @@ const expression_binary_identity_is$219_right = (value: expression_binary_identi
 			return unbuilt('expression.binary.identity.is.right', value);
 	}
 };
-type expression_binary_identity_is_not$219_left$Item = _I21;
+type expression_binary_identity_is_not$219_left$Item = _I23;
 const expression_binary_identity_is_not$219_left = (value: expression_binary_identity_is_not$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -57598,7 +58006,7 @@ const expression_binary_identity_is_not$219_left = (value: expression_binary_ide
 			return unbuilt('expression.binary.identity.is_not.left', value);
 	}
 };
-type expression_binary_identity_is_not$219_right$Item = _I21;
+type expression_binary_identity_is_not$219_right$Item = _I23;
 const expression_binary_identity_is_not$219_right = (value: expression_binary_identity_is_not$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -58990,7 +59398,7 @@ const expression_binary_logical_or$214_right = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.or.right', value);
 	}
 };
-type expression_binary_matrix_multiply$215_left$Item = _I21;
+type expression_binary_matrix_multiply$215_left$Item = _I23;
 const expression_binary_matrix_multiply$215_left = (value: expression_binary_matrix_multiply$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -59224,7 +59632,7 @@ const expression_binary_matrix_multiply$215_left = (value: expression_binary_mat
 			return unbuilt('expression.binary.matrix_multiply.left', value);
 	}
 };
-type expression_binary_matrix_multiply$215_right$Item = _I21;
+type expression_binary_matrix_multiply$215_right$Item = _I23;
 const expression_binary_matrix_multiply$215_right = (value: expression_binary_matrix_multiply$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -59458,7 +59866,7 @@ const expression_binary_matrix_multiply$215_right = (value: expression_binary_ma
 			return unbuilt('expression.binary.matrix_multiply.right', value);
 	}
 };
-type expression_binary_membership_in$219_left$Item = _I21;
+type expression_binary_membership_in$219_left$Item = _I23;
 const expression_binary_membership_in$219_left = (value: expression_binary_membership_in$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -59692,7 +60100,7 @@ const expression_binary_membership_in$219_left = (value: expression_binary_membe
 			return unbuilt('expression.binary.membership.in.left', value);
 	}
 };
-type expression_binary_membership_in$219_right$Item = _I21;
+type expression_binary_membership_in$219_right$Item = _I23;
 const expression_binary_membership_in$219_right = (value: expression_binary_membership_in$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -59928,7 +60336,7 @@ const expression_binary_membership_in$219_right = (value: expression_binary_memb
 			return unbuilt('expression.binary.membership.in.right', value);
 	}
 };
-type expression_binary_membership_not_in$219_left$Item = _I21;
+type expression_binary_membership_not_in$219_left$Item = _I23;
 const expression_binary_membership_not_in$219_left = (value: expression_binary_membership_not_in$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -60162,7 +60570,7 @@ const expression_binary_membership_not_in$219_left = (value: expression_binary_m
 			return unbuilt('expression.binary.membership.not_in.left', value);
 	}
 };
-type expression_binary_membership_not_in$219_right$Item = _I21;
+type expression_binary_membership_not_in$219_right$Item = _I23;
 const expression_binary_membership_not_in$219_right = (value: expression_binary_membership_not_in$Slots['right']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -60398,7 +60806,7 @@ const expression_binary_membership_not_in$219_right = (value: expression_binary_
 			return unbuilt('expression.binary.membership.not_in.right', value);
 	}
 };
-type expression_binary_shift_left$215_count$Item = _I21;
+type expression_binary_shift_left$215_count$Item = _I23;
 const expression_binary_shift_left$215_count = (value: expression_binary_shift_left$Slots['count']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -60632,7 +61040,7 @@ const expression_binary_shift_left$215_count = (value: expression_binary_shift_l
 			return unbuilt('expression.binary.shift.left.count', value);
 	}
 };
-type expression_binary_shift_left$215_operand$Item = _I21;
+type expression_binary_shift_left$215_operand$Item = _I23;
 const expression_binary_shift_left$215_operand = (value: expression_binary_shift_left$Slots['operand']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -60866,7 +61274,7 @@ const expression_binary_shift_left$215_operand = (value: expression_binary_shift
 			return unbuilt('expression.binary.shift.left.operand', value);
 	}
 };
-type expression_binary_shift_right$215_count$Item = _I21;
+type expression_binary_shift_right$215_count$Item = _I23;
 const expression_binary_shift_right$215_count = (value: expression_binary_shift_right$Slots['count']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -61100,7 +61508,7 @@ const expression_binary_shift_right$215_count = (value: expression_binary_shift_
 			return unbuilt('expression.binary.shift.right.count', value);
 	}
 };
-type expression_binary_shift_right$215_operand$Item = _I21;
+type expression_binary_shift_right$215_operand$Item = _I23;
 const expression_binary_shift_right$215_operand = (value: expression_binary_shift_right$Slots['operand']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -61955,7 +62363,7 @@ const expression_call$229_arguments$item = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$229_callee$Item = _I24;
+type expression_call$229_callee$Item = _I26;
 const expression_call$229_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -62808,7 +63216,7 @@ const expression_call_member$229_arguments$item = (value: expression_call_member
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
-type expression_call_member$229_callee$Item = _I25;
+type expression_call_member$229_callee$Item = _I27;
 const expression_call_member$229_callee = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
@@ -62830,7 +63238,7 @@ const expression_call_member$229_callee = (value: expression_call_member$Slots['
 			return unbuilt('expression.call.member.callee', value);
 	}
 };
-type expression_collection_list$238_elements$item$Item = _I26;
+type expression_collection_list$238_elements$item$Item = _I28;
 const expression_collection_list$238_elements$item = (value: expression_collection_list$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -63130,7 +63538,7 @@ const expression_collection_list$238_elements$item = (value: expression_collecti
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_map$241_elements$item$Item = _I27;
+type expression_collection_map$241_elements$item$Item = _I29;
 const expression_collection_map$241_elements$item = (value: expression_collection_map$Slots['elements']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.collection.map.elements', value);
@@ -63154,7 +63562,7 @@ const expression_collection_map$241_elements$item = (value: expression_collectio
 			return unbuilt('expression.collection.map.elements', value);
 	}
 };
-type expression_collection_set$239_elements$item$Item = _I26;
+type expression_collection_set$239_elements$item$Item = _I28;
 const expression_collection_set$239_elements$item = (value: expression_collection_set$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -63454,7 +63862,7 @@ const expression_collection_set$239_elements$item = (value: expression_collectio
 			return unbuilt('expression.collection.set.elements', value);
 	}
 };
-type expression_collection_tuple$240_elements$item$Item = _I26;
+type expression_collection_tuple$240_elements$item$Item = _I28;
 const expression_collection_tuple$240_elements$item = (value: expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -63754,7 +64162,7 @@ const expression_collection_tuple$240_elements$item = (value: expression_collect
 			return unbuilt('expression.collection.tuple.elements', value);
 	}
 };
-type expression_collection_tuple_bare$189_elements$Item = _I28;
+type expression_collection_tuple_bare$189_elements$Item = _I30;
 const expression_collection_tuple_bare$189_elements = (value: expression_collection_tuple_bare$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -64046,7 +64454,7 @@ const expression_collection_tuple_bare$189_elements = (value: expression_collect
 			return unbuilt('expression.collection.tuple.bare.elements', value);
 	}
 };
-type expression_collection_tuple_bare$271_elements$Item = _I29;
+type expression_collection_tuple_bare$271_elements$Item = _I31;
 const expression_collection_tuple_bare$271_elements = (
 	value: expression_collection_tuple_bare$271$Slots['elements']
 ) => {
@@ -64343,7 +64751,7 @@ const expression_collection_tuple_bare$271_elements = (
 			return unbuilt('expression.collection.tuple.bare.elements', value);
 	}
 };
-type expression_collection_tuple_bare$307$150_elements$Item = _I28;
+type expression_collection_tuple_bare$307$150_elements$Item = _I30;
 const expression_collection_tuple_bare$307$150_elements = (
 	value: expression_collection_tuple_bare$307$150$Slots['elements']
 ) => {
@@ -64637,7 +65045,7 @@ const expression_collection_tuple_bare$307$150_elements = (
 			return unbuilt('expression.collection.tuple.bare.elements', value);
 	}
 };
-type expression_comprehension_generator$246_body$Item = _I28;
+type expression_comprehension_generator$246_body$Item = _I30;
 const expression_comprehension_generator$246_body = (value: expression_comprehension_generator$Slots['body']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -64929,7 +65337,7 @@ const expression_comprehension_generator$246_body = (value: expression_comprehen
 			return unbuilt('expression.comprehension.generator.body', value);
 	}
 };
-type expression_comprehension_generator$246_clauses$item$Item = _I30;
+type expression_comprehension_generator$246_clauses$item$Item = _I32;
 const expression_comprehension_generator$246_clauses$item = (
 	value: expression_comprehension_generator$Slots['clauses']
 ) => {
@@ -64955,7 +65363,7 @@ const expression_comprehension_generator$246_clauses$item = (
 			return unbuilt('expression.comprehension.generator.clauses', value);
 	}
 };
-type expression_comprehension_list$243_body$Item = _I28;
+type expression_comprehension_list$243_body$Item = _I30;
 const expression_comprehension_list$243_body = (value: expression_comprehension_list$Slots['body']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -65247,7 +65655,7 @@ const expression_comprehension_list$243_body = (value: expression_comprehension_
 			return unbuilt('expression.comprehension.list.body', value);
 	}
 };
-type expression_comprehension_list$243_clauses$item$Item = _I30;
+type expression_comprehension_list$243_clauses$item$Item = _I32;
 const expression_comprehension_list$243_clauses$item = (value: expression_comprehension_list$Slots['clauses']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.comprehension.list.clauses', value);
@@ -65271,7 +65679,7 @@ const expression_comprehension_list$243_clauses$item = (value: expression_compre
 			return unbuilt('expression.comprehension.list.clauses', value);
 	}
 };
-type expression_comprehension_map$244_body$Item = _I27;
+type expression_comprehension_map$244_body$Item = _I29;
 const expression_comprehension_map$244_body = (value: expression_comprehension_map$Slots['body']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.comprehension.map.body', value);
@@ -65295,7 +65703,7 @@ const expression_comprehension_map$244_body = (value: expression_comprehension_m
 			return unbuilt('expression.comprehension.map.body', value);
 	}
 };
-type expression_comprehension_map$244_clauses$item$Item = _I30;
+type expression_comprehension_map$244_clauses$item$Item = _I32;
 const expression_comprehension_map$244_clauses$item = (value: expression_comprehension_map$Slots['clauses']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.comprehension.map.clauses', value);
@@ -65319,7 +65727,7 @@ const expression_comprehension_map$244_clauses$item = (value: expression_compreh
 			return unbuilt('expression.comprehension.map.clauses', value);
 	}
 };
-type expression_comprehension_set$245_body$Item = _I28;
+type expression_comprehension_set$245_body$Item = _I30;
 const expression_comprehension_set$245_body = (value: expression_comprehension_set$Slots['body']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -65611,7 +66019,7 @@ const expression_comprehension_set$245_body = (value: expression_comprehension_s
 			return unbuilt('expression.comprehension.set.body', value);
 	}
 };
-type expression_comprehension_set$245_clauses$item$Item = _I30;
+type expression_comprehension_set$245_clauses$item$Item = _I32;
 const expression_comprehension_set$245_clauses$item = (value: expression_comprehension_set$Slots['clauses']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.comprehension.set.clauses', value);
@@ -66502,7 +66910,7 @@ const expression_conditional$251_consequence = (value: expression_conditional$Sl
 			return unbuilt('expression.conditional.consequence', value);
 	}
 };
-type expression_interpolation$255_conversion$Item = _I31;
+type expression_interpolation$255_conversion$Item = _I33;
 const expression_interpolation$255_conversion = (value: expression_interpolation$255_conversion$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:![a-z]))$/u.test(value)) return b.typeConversion(value);
@@ -66824,7 +67232,7 @@ const expression_interpolation$255_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 	}
 };
-type expression_interpolation$255_formatSpec$Item = _I32;
+type expression_interpolation$255_formatSpec$Item = _I34;
 const expression_interpolation$255_formatSpec = (value: expression_interpolation$255$Slots['formatSpec']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.interpolation.formatSpec', value);
@@ -66846,7 +67254,7 @@ const expression_interpolation$255_formatSpec = (value: expression_interpolation
 			return unbuilt('expression.interpolation.formatSpec', value);
 	}
 };
-type expression_interpolation$381_conversion$Item = _I31;
+type expression_interpolation$381_conversion$Item = _I33;
 const expression_interpolation$381_conversion = (value: expression_interpolation$381_conversion$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:![a-z]))$/u.test(value)) return b.typeConversion(value);
@@ -67168,7 +67576,7 @@ const expression_interpolation$381_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 	}
 };
-type expression_interpolation$381_formatSpec$Item = _I32;
+type expression_interpolation$381_formatSpec$Item = _I34;
 const expression_interpolation$381_formatSpec = (value: expression_interpolation$381$Slots['formatSpec']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.interpolation.formatSpec', value);
@@ -67190,7 +67598,7 @@ const expression_interpolation$381_formatSpec = (value: expression_interpolation
 			return unbuilt('expression.interpolation.formatSpec', value);
 	}
 };
-type expression_interpolation_format$259_elements$Item = _I33;
+type expression_interpolation_format$259_elements$Item = _I35;
 const expression_interpolation_format$259_elements = (value: expression_interpolation_format$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^{}]+))$/u.test(value)) return b.formatSpecifierText(value);
@@ -67607,7 +68015,7 @@ const expression_lambda$220_parameters$item = (value: expression_lambda$Slots['p
 			return unbuilt('expression.lambda.parameters', value);
 	}
 };
-type expression_member$226_object$Item = _I21;
+type expression_member$226_object$Item = _I23;
 const expression_member$226_object = (value: expression_member$Slots['object']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -67864,7 +68272,7 @@ const expression_member$226_property = (value: expression_member$226_property$It
 			return unbuilt('expression.member.property', value);
 	}
 };
-type expression_parenthesized$247_expression$Item = _I34;
+type expression_parenthesized$247_expression$Item = _I36;
 const expression_parenthesized$247_expression = (value: expression_parenthesized$Slots['expression']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -69026,7 +69434,7 @@ const expression_slice$228_stop = (value: expression_slice$Slots['stop']) => {
 			return unbuilt('expression.slice.stop', value);
 	}
 };
-type expression_subscript$227_index$Item = _I35;
+type expression_subscript$227_index$Item = _I37;
 const expression_subscript$227_index = (value: expression_subscript$Slots['index']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -69326,7 +69734,7 @@ const expression_subscript$227_index = (value: expression_subscript$Slots['index
 			return unbuilt('expression.subscript.index', value);
 	}
 };
-type expression_subscript$227_object$Item = _I21;
+type expression_subscript$227_object$Item = _I23;
 const expression_subscript$227_object = (value: expression_subscript$Slots['object']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -69560,7 +69968,7 @@ const expression_subscript$227_object = (value: expression_subscript$Slots['obje
 			return unbuilt('expression.subscript.object', value);
 	}
 };
-type expression_unary_bitwise_not$216_argument$Item = _I21;
+type expression_unary_bitwise_not$216_argument$Item = _I23;
 const expression_unary_bitwise_not$216_argument = (value: expression_unary_bitwise_not$Slots['argument']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -69794,7 +70202,7 @@ const expression_unary_bitwise_not$216_argument = (value: expression_unary_bitwi
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 	}
 };
-type expression_unary_negation$216_argument$Item = _I21;
+type expression_unary_negation$216_argument$Item = _I23;
 const expression_unary_negation$216_argument = (value: expression_unary_negation$Slots['argument']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -70317,7 +70725,7 @@ const expression_unary_not$213_argument = (value: expression_unary_not$Slots['ar
 			return unbuilt('expression.unary.not.argument', value);
 	}
 };
-type expression_unary_plus$216_argument$Item = _I21;
+type expression_unary_plus$216_argument$Item = _I23;
 const expression_unary_plus$216_argument = (value: expression_unary_plus$Slots['argument']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -70551,7 +70959,7 @@ const expression_unary_plus$216_argument = (value: expression_unary_plus$Slots['
 			return unbuilt('expression.unary.plus.argument', value);
 	}
 };
-type expression_yield$225_expression$Item = _I36;
+type expression_yield$225_expression$Item = _I38;
 const expression_yield$225_expression = (value: expression_yield$Slots['expression']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -71788,7 +72196,7 @@ const identifier_qualified$190_name = (value: identifier_qualified$190_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$190_qualifier$Item = _I37;
+type identifier_qualified$190_qualifier$Item = _I39;
 const identifier_qualified$190_qualifier = (value: identifier_qualified$Slots['qualifier']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -71837,7 +72245,7 @@ const identifier_qualified$236_name = (value: identifier_qualified$236_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$236_qualifier$Item = _I38;
+type identifier_qualified$236_qualifier$Item = _I40;
 const identifier_qualified$236_qualifier = (value: identifier_qualified$236$Slots['qualifier']) => {
 	if (typeof value === 'string') {
 		return untexted('identifier.qualified.qualifier', value);
@@ -71887,7 +72295,7 @@ const identifier_qualified$316_name = (value: identifier_qualified$316_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$316_qualifier$Item = _I39;
+type identifier_qualified$316_qualifier$Item = _I41;
 const identifier_qualified$316_qualifier = (value: identifier_qualified$316$Slots['qualifier']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -71943,7 +72351,7 @@ const identifier_qualified$317_name = (value: identifier_qualified$317_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$317_qualifier$Item = _I39;
+type identifier_qualified$317_qualifier$Item = _I41;
 const identifier_qualified$317_qualifier = (value: identifier_qualified$317_318$Slots['qualifier']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -71976,7 +72384,7 @@ const identifier_qualified$317_qualifier = (value: identifier_qualified$317_318$
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$317_qualifier$kind$Item = _I39;
+type identifier_qualified$317_qualifier$kind$Item = _I41;
 const identifier_qualified$317_qualifier$kind = (
 	value: identifier_qualified$317_318$Slots['qualifier']
 ): number | undefined => {
@@ -72051,7 +72459,7 @@ const identifier_qualified$327_name = (value: identifier_qualified$327_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$327_qualifier$Item = _I37;
+type identifier_qualified$327_qualifier$Item = _I39;
 const identifier_qualified$327_qualifier = (value: identifier_qualified$327$Slots['qualifier']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -72077,7 +72485,7 @@ const identifier_qualified$327_qualifier = (value: identifier_qualified$327$Slot
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_number_negative$297$192_value$Item = _I40;
+type literal_number_negative$297$192_value$Item = _I42;
 const literal_number_negative$297$192_value = (value: literal_number_negative$297$192_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -72138,7 +72546,7 @@ const literal_number_negative$297$192_value = (value: literal_number_negative$29
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_number_negative$297$196_value$Item = _I40;
+type literal_number_negative$297$196_value$Item = _I42;
 const literal_number_negative$297$196_value = (value: literal_number_negative$297$196_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -72199,7 +72607,7 @@ const literal_number_negative$297$196_value = (value: literal_number_negative$29
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_number_negative$297$197_value$Item = _I40;
+type literal_number_negative$297$197_value$Item = _I42;
 const literal_number_negative$297$197_value = (value: literal_number_negative$297$197_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -72260,7 +72668,7 @@ const literal_number_negative$297$197_value = (value: literal_number_negative$29
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_string$253_elements$Item = _I41;
+type literal_string$253_elements$Item = _I43;
 const literal_string$253_elements = (value: literal_string$253_elements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -72322,7 +72730,7 @@ const literal_string$253_elements = (value: literal_string$253_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_bytes$253_elements$Item = _I41;
+type literal_string_bytes$253_elements$Item = _I43;
 const literal_string_bytes$253_elements = (value: literal_string_bytes$253_elements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -72384,7 +72792,7 @@ const literal_string_bytes$253_elements = (value: literal_string_bytes$253_eleme
 			return unbuilt('literal.string.bytes.elements', value);
 	}
 };
-type literal_string_bytes_multiline$253_elements$Item = _I41;
+type literal_string_bytes_multiline$253_elements$Item = _I43;
 const literal_string_bytes_multiline$253_elements = (value: literal_string_bytes_multiline$253_elements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -72515,7 +72923,7 @@ const literal_string_concatenated$252_strings = (value: literal_string_concatena
 			return unbuilt('literal.string.concatenated.strings', value);
 	}
 };
-type literal_string_interpolated$253_elements$Item = _I42;
+type literal_string_interpolated$253_elements$Item = _I44;
 const literal_string_interpolated$253_elements = (value: literal_string_interpolated$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -72582,7 +72990,7 @@ const literal_string_interpolated$253_elements = (value: literal_string_interpol
 			return unbuilt('literal.string.interpolated.elements', value);
 	}
 };
-type literal_string_interpolated_deferred$253_elements$Item = _I42;
+type literal_string_interpolated_deferred$253_elements$Item = _I44;
 const literal_string_interpolated_deferred$253_elements = (
 	value: literal_string_interpolated_deferred$Slots['elements']
 ) => {
@@ -72655,7 +73063,7 @@ const literal_string_interpolated_deferred$253_elements = (
 			return unbuilt('literal.string.interpolated.deferred.elements', value);
 	}
 };
-type literal_string_interpolated_deferred_multiline$253_elements$Item = _I42;
+type literal_string_interpolated_deferred_multiline$253_elements$Item = _I44;
 const literal_string_interpolated_deferred_multiline$253_elements = (
 	value: literal_string_interpolated_deferred_multiline$Slots['elements']
 ) => {
@@ -72728,7 +73136,7 @@ const literal_string_interpolated_deferred_multiline$253_elements = (
 			return unbuilt('literal.string.interpolated.deferred.multiline.elements', value);
 	}
 };
-type literal_string_interpolated_deferred_raw$253_elements$Item = _I42;
+type literal_string_interpolated_deferred_raw$253_elements$Item = _I44;
 const literal_string_interpolated_deferred_raw$253_elements = (
 	value: literal_string_interpolated_deferred_raw$Slots['elements']
 ) => {
@@ -72801,7 +73209,7 @@ const literal_string_interpolated_deferred_raw$253_elements = (
 			return unbuilt('literal.string.interpolated.deferred.raw.elements', value);
 	}
 };
-type literal_string_interpolated_deferred_raw_multiline$253_elements$Item = _I42;
+type literal_string_interpolated_deferred_raw_multiline$253_elements$Item = _I44;
 const literal_string_interpolated_deferred_raw_multiline$253_elements = (
 	value: literal_string_interpolated_deferred_raw_multiline$Slots['elements']
 ) => {
@@ -72874,7 +73282,7 @@ const literal_string_interpolated_deferred_raw_multiline$253_elements = (
 			return unbuilt('literal.string.interpolated.deferred.raw.multiline.elements', value);
 	}
 };
-type literal_string_interpolated_multiline$253_elements$Item = _I42;
+type literal_string_interpolated_multiline$253_elements$Item = _I44;
 const literal_string_interpolated_multiline$253_elements = (
 	value: literal_string_interpolated_multiline$Slots['elements']
 ) => {
@@ -72947,7 +73355,7 @@ const literal_string_interpolated_multiline$253_elements = (
 			return unbuilt('literal.string.interpolated.multiline.elements', value);
 	}
 };
-type literal_string_interpolated_raw$253_elements$Item = _I42;
+type literal_string_interpolated_raw$253_elements$Item = _I44;
 const literal_string_interpolated_raw$253_elements = (value: literal_string_interpolated_raw$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73014,7 +73422,7 @@ const literal_string_interpolated_raw$253_elements = (value: literal_string_inte
 			return unbuilt('literal.string.interpolated.raw.elements', value);
 	}
 };
-type literal_string_interpolated_raw_multiline$253_elements$Item = _I42;
+type literal_string_interpolated_raw_multiline$253_elements$Item = _I44;
 const literal_string_interpolated_raw_multiline$253_elements = (
 	value: literal_string_interpolated_raw_multiline$Slots['elements']
 ) => {
@@ -73087,7 +73495,7 @@ const literal_string_interpolated_raw_multiline$253_elements = (
 			return unbuilt('literal.string.interpolated.raw.multiline.elements', value);
 	}
 };
-type literal_string_multiline$253_elements$Item = _I41;
+type literal_string_multiline$253_elements$Item = _I43;
 const literal_string_multiline$253_elements = (value: literal_string_multiline$253_elements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73149,7 +73557,7 @@ const literal_string_multiline$253_elements = (value: literal_string_multiline$2
 			return unbuilt('literal.string.multiline.elements', value);
 	}
 };
-type literal_string_unicode$253_elements$Item = _I41;
+type literal_string_unicode$253_elements$Item = _I43;
 const literal_string_unicode$253_elements = (value: literal_string_unicode$253_elements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73234,7 +73642,7 @@ const pattern_declaration_variable$193_name = (value: pattern_declaration_variab
 			return unbuilt('pattern.declaration.variable.name', value);
 	}
 };
-type pattern_declaration_variable$193_pattern$Item = _I43;
+type pattern_declaration_variable$193_pattern$Item = _I45;
 const pattern_declaration_variable$193_pattern = (value: pattern_declaration_variable$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73421,7 +73829,7 @@ const pattern_declaration_variable$193_pattern = (value: pattern_declaration_var
 	}
 };
 type pattern_element_pair$196_key$Item =
-	| _I44
+	| _I46
 	| PythonMap['narrowings']['pattern.element.pair']['key']['identifier.qualified'];
 const pattern_element_pair$196_key = (value: pattern_element_pair$Slots['key']) => {
 	if (typeof value === 'string') {
@@ -73571,7 +73979,7 @@ const pattern_element_pair$196_key = (value: pattern_element_pair$Slots['key']) 
 			return unbuilt('pattern.element.pair.key', value);
 	}
 };
-type pattern_element_pair$196_value$Item = _I43;
+type pattern_element_pair$196_value$Item = _I45;
 const pattern_element_pair$196_value = (value: pattern_element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73757,7 +74165,7 @@ const pattern_element_pair$196_value = (value: pattern_element_pair$Slots['value
 			return unbuilt('pattern.element.pair.value', value);
 	}
 };
-type pattern_element_spread$208_pattern$Item = _I45;
+type pattern_element_spread$208_pattern$Item = _I47;
 const pattern_element_spread$208_pattern = (value: pattern_element_spread$208_302$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -73787,7 +74195,7 @@ const pattern_element_spread$208_pattern = (value: pattern_element_spread$208_30
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
 };
-type pattern_element_spread$302_pattern$Item = _I46;
+type pattern_element_spread$302_pattern$Item = _I48;
 const pattern_element_spread$302_pattern = (value: pattern_element_spread$208_302$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73821,7 +74229,7 @@ const pattern_element_spread$302_pattern = (value: pattern_element_spread$208_30
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
 };
-type pattern_element_spread_map$209_pattern$Item = _I47;
+type pattern_element_spread_map$209_pattern$Item = _I49;
 const pattern_element_spread_map$209_pattern = (value: pattern_element_spread_map$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -73898,7 +74306,7 @@ const pattern_element_struct_field$197_member = (value: pattern_element_struct_f
 			return unbuilt('pattern.element.struct.field.member', value);
 	}
 };
-type pattern_element_struct_field$197_pattern$Item = _I48;
+type pattern_element_struct_field$197_pattern$Item = _I50;
 const pattern_element_struct_field$197_pattern = (value: pattern_element_struct_field$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -74069,7 +74477,7 @@ const pattern_element_struct_field$197_pattern = (value: pattern_element_struct_
 			return unbuilt('pattern.element.struct.field.pattern', value);
 	}
 };
-type pattern_expression_binary_arithmetic_add$199_left$Item = _I40;
+type pattern_expression_binary_arithmetic_add$199_left$Item = _I42;
 const pattern_expression_binary_arithmetic_add$199_left = (
 	value: pattern_expression_binary_arithmetic_add$199_left$Item
 ) => {
@@ -74133,7 +74541,7 @@ const pattern_expression_binary_arithmetic_add$199_left = (
 			return unbuilt('pattern.expression.binary.arithmetic.add.left', value);
 	}
 };
-type pattern_expression_binary_arithmetic_add$199_right$Item = _I40;
+type pattern_expression_binary_arithmetic_add$199_right$Item = _I42;
 const pattern_expression_binary_arithmetic_add$199_right = (
 	value: pattern_expression_binary_arithmetic_add$199_right$Item
 ) => {
@@ -74197,7 +74605,7 @@ const pattern_expression_binary_arithmetic_add$199_right = (
 			return unbuilt('pattern.expression.binary.arithmetic.add.right', value);
 	}
 };
-type pattern_expression_binary_arithmetic_subtract$199_left$Item = _I40;
+type pattern_expression_binary_arithmetic_subtract$199_left$Item = _I42;
 const pattern_expression_binary_arithmetic_subtract$199_left = (
 	value: pattern_expression_binary_arithmetic_subtract$199_left$Item
 ) => {
@@ -74261,7 +74669,7 @@ const pattern_expression_binary_arithmetic_subtract$199_left = (
 			return unbuilt('pattern.expression.binary.arithmetic.subtract.left', value);
 	}
 };
-type pattern_expression_binary_arithmetic_subtract$199_right$Item = _I40;
+type pattern_expression_binary_arithmetic_subtract$199_right$Item = _I42;
 const pattern_expression_binary_arithmetic_subtract$199_right = (
 	value: pattern_expression_binary_arithmetic_subtract$199_right$Item
 ) => {
@@ -74325,7 +74733,7 @@ const pattern_expression_binary_arithmetic_subtract$199_right = (
 			return unbuilt('pattern.expression.binary.arithmetic.subtract.right', value);
 	}
 };
-type pattern_expression_binary_logical_or$194_patterns$Item = _I48;
+type pattern_expression_binary_logical_or$194_patterns$Item = _I50;
 const pattern_expression_binary_logical_or$194_patterns = (
 	value: pattern_expression_binary_logical_or$Slots['patterns']
 ) => {
@@ -74499,7 +74907,7 @@ const pattern_expression_binary_logical_or$194_patterns = (
 			return unbuilt('pattern.expression.binary.logical.or.patterns', value);
 	}
 };
-type pattern_expression_call_construct$198_arguments$Item = _I49;
+type pattern_expression_call_construct$198_arguments$Item = _I51;
 const pattern_expression_call_construct$198_arguments = (
 	value: pattern_expression_call_construct$Slots['arguments']
 ) => {
@@ -74684,7 +75092,7 @@ const pattern_expression_call_construct$198_arguments = (
 			return unbuilt('pattern.expression.call.construct.arguments', value);
 	}
 };
-type pattern_expression_call_construct$198_fields$Item = _I50;
+type pattern_expression_call_construct$198_fields$Item = _I52;
 const pattern_expression_call_construct$198_fields = (value: pattern_expression_call_construct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('pattern.expression.call.construct.fields', value);
@@ -74729,7 +75137,7 @@ const pattern_expression_call_construct$198_type = (value: pattern_expression_ca
 	}
 };
 type pattern_expression_collection_list$205_elements$item$Item =
-	| _I51
+	| _I53
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
 const pattern_expression_collection_list$205_elements$item = (
 	value: pattern_expression_collection_list$205_323$Slots['elements']
@@ -74781,7 +75189,7 @@ const pattern_expression_collection_list$205_elements$item = (
 	}
 };
 type pattern_expression_collection_list$205_elements$kind$Item =
-	| _I51
+	| _I53
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
 const pattern_expression_collection_list$205_elements$kind = (
 	value: pattern_expression_collection_list$205_323$Slots['elements']
@@ -74853,7 +75261,7 @@ const pattern_expression_collection_list$205_elements$kind = (
 	}
 };
 type pattern_expression_collection_list$323_elements$item$Item =
-	| _I52
+	| _I54
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
 const pattern_expression_collection_list$323_elements$item = (
 	value: pattern_expression_collection_list$205_323$Slots['elements']
@@ -75047,7 +75455,7 @@ const pattern_expression_collection_list$323_elements$item = (
 	}
 };
 type pattern_expression_collection_map$195_elements$item$Item =
-	| _I53
+	| _I55
 	| PythonMap['narrowings']['pattern.expression.collection.map']['elements']['pattern.element.spread.map'];
 const pattern_expression_collection_map$195_elements$item = (
 	value: pattern_expression_collection_map$Slots['elements']
@@ -75075,7 +75483,7 @@ const pattern_expression_collection_map$195_elements$item = (
 	}
 };
 type pattern_expression_collection_map$195_elements$last$Item =
-	| _I53
+	| _I55
 	| PythonMap['narrowings']['pattern.expression.collection.map']['elements']['pattern.element.spread.map'];
 const pattern_expression_collection_map$195_elements$last = (
 	value: pattern_expression_collection_map$Slots['elements']
@@ -75103,7 +75511,7 @@ const pattern_expression_collection_map$195_elements$last = (
 	}
 };
 type pattern_expression_collection_tuple$204_elements$item$Item =
-	| _I51
+	| _I53
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
 const pattern_expression_collection_tuple$204_elements$item = (
 	value: pattern_expression_collection_tuple$204_324$Slots['elements']
@@ -75159,7 +75567,7 @@ const pattern_expression_collection_tuple$204_elements$item = (
 	}
 };
 type pattern_expression_collection_tuple$204_elements$kind$Item =
-	| _I51
+	| _I53
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
 const pattern_expression_collection_tuple$204_elements$kind = (
 	value: pattern_expression_collection_tuple$204_324$Slots['elements']
@@ -75231,7 +75639,7 @@ const pattern_expression_collection_tuple$204_elements$kind = (
 	}
 };
 type pattern_expression_collection_tuple$324_elements$item$Item =
-	| _I52
+	| _I54
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
 const pattern_expression_collection_tuple$324_elements$item = (
 	value: pattern_expression_collection_tuple$204_324$Slots['elements']
@@ -75426,7 +75834,7 @@ const pattern_expression_collection_tuple$324_elements$item = (
 	}
 };
 type pattern_expression_collection_tuple_bare$223_elements$Item =
-	| _I54
+	| _I56
 	| PythonMap['narrowings']['pattern.expression.collection.tuple.bare']['elements']['pattern.element.spread'];
 const pattern_expression_collection_tuple_bare$223_elements = (
 	value: pattern_expression_collection_tuple_bare$Slots['elements']
@@ -75482,7 +75890,7 @@ const pattern_expression_collection_tuple_bare$223_elements = (
 	}
 };
 type pattern_expression_collection_tuple_bare$223_elements$kind$Item =
-	| _I54
+	| _I56
 	| PythonMap['narrowings']['pattern.expression.collection.tuple.bare']['elements']['pattern.element.spread'];
 const pattern_expression_collection_tuple_bare$223_elements$kind = (
 	value: pattern_expression_collection_tuple_bare$Slots['elements']
@@ -75554,7 +75962,7 @@ const pattern_expression_collection_tuple_bare$223_elements$kind = (
 	}
 };
 type pattern_expression_collection_tuple_bare$282_elements$Item =
-	| _I55
+	| _I57
 	| PythonMap['narrowings']['pattern.expression.collection.tuple.bare']['elements']['pattern.element.spread'];
 const pattern_expression_collection_tuple_bare$282_elements = (
 	value: pattern_expression_collection_tuple_bare$Slots['elements']
@@ -75748,7 +76156,7 @@ const pattern_expression_collection_tuple_bare$282_elements = (
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
 	}
 };
-type pattern_expression_parenthesized$325_pattern$Item = _I56;
+type pattern_expression_parenthesized$325_pattern$Item = _I58;
 const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_parenthesized$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -75934,7 +76342,7 @@ const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_
 			return unbuilt('pattern.expression.parenthesized.pattern', value);
 	}
 };
-type pattern_expression_parenthesized$336_pattern$Item = _I57;
+type pattern_expression_parenthesized$336_pattern$Item = _I59;
 const pattern_expression_parenthesized$336_pattern = (value: pattern_expression_parenthesized$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -75979,7 +76387,7 @@ const pattern_expression_parenthesized$336_pattern = (value: pattern_expression_
 			return unbuilt('pattern.expression.parenthesized.pattern', value);
 	}
 };
-type pattern_expression_parenthesized$336_pattern$kind$Item = _I57;
+type pattern_expression_parenthesized$336_pattern$kind$Item = _I59;
 const pattern_expression_parenthesized$336_pattern$kind = (
 	value: pattern_expression_parenthesized$Slots['pattern']
 ): number | undefined => {
@@ -76624,7 +77032,7 @@ const statement_assert$149_message = (value: statement_assert$Slots['message']) 
 			return unbuilt('statement.assert.message', value);
 	}
 };
-type statement_delete$154_targets$Item = _I36;
+type statement_delete$154_targets$Item = _I38;
 const statement_delete$154_targets = (value: statement_delete$Slots['targets']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -76916,7 +77324,7 @@ const statement_delete$154_targets = (value: statement_delete$Slots['targets']) 
 			return unbuilt('statement.delete.targets', value);
 	}
 };
-type statement_exec$180_code$Item = _I58;
+type statement_exec$180_code$Item = _I60;
 const statement_exec$180_code = (value: statement_exec$Slots['code']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -77592,7 +78000,7 @@ const statement_global$178_names = (value: statement_global$178_names$Item) => {
 			return unbuilt('statement.global.names', value);
 	}
 };
-type statement_if$159_alternative$1$Item = _I59 | PythonMap['wrappers']['statement.if']['alternative'];
+type statement_if$159_alternative$1$Item = _I61 | PythonMap['wrappers']['statement.if']['alternative'];
 const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -79165,7 +79573,7 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_if$160_alternative$1$Item = _I59 | PythonMap['wrappers']['statement.if']['alternative'];
+type statement_if$160_alternative$1$Item = _I61 | PythonMap['wrappers']['statement.if']['alternative'];
 const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -80738,7 +81146,7 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$139_names$item$Item = _I60;
+type statement_import$139_names$item$Item = _I62;
 const statement_import$139_names$item = (value: statement_import$Slots['names']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.names', value);
@@ -80811,7 +81219,7 @@ const statement_import_from$143_module$1 = (value: statement_import_from$Slots['
 			return unbuilt('statement.import.from.module', value);
 	}
 };
-type statement_import_from$143_names$Item = _I61;
+type statement_import_from$143_names$Item = _I63;
 const statement_import_from$143_names = (value: statement_import_from$Slots['names']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -80840,7 +81248,7 @@ const statement_import_from$143_names = (value: statement_import_from$Slots['nam
 			return unbuilt('statement.import.from.names', value);
 	}
 };
-type statement_import_from$143_names$item$Item = _I61;
+type statement_import_from$143_names$item$Item = _I63;
 const statement_import_from$143_names$item = (value: statement_import_from$Slots['names']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.from.names', value);
@@ -80864,7 +81272,7 @@ const statement_import_from$143_names$item = (value: statement_import_from$Slots
 			return unbuilt('statement.import.from.names', value);
 	}
 };
-type statement_import_future$142_names$item$Item = _I62;
+type statement_import_future$142_names$item$Item = _I64;
 const statement_import_future$142_names$item = (value: statement_import_future$Slots['names']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.future.names', value);
@@ -81523,7 +81931,7 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 			return unbuilt('statement.loop.for_each.alternative', value);
 	}
 };
-type statement_loop_for_each$165_iterable$Item = _I36;
+type statement_loop_for_each$165_iterable$Item = _I38;
 const statement_loop_for_each$165_iterable = (value: statement_loop_for_each$Slots['iterable']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -84051,7 +84459,7 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
-type statement_match$162_arms$item$Item = _I63;
+type statement_match$162_arms$item$Item = _I65;
 const statement_match$162_arms$item = (value: statement_match$Slots['arms']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.match.arms', value);
@@ -84073,7 +84481,7 @@ const statement_match$162_arms$item = (value: statement_match$Slots['arms']) => 
 			return unbuilt('statement.match.arms', value);
 	}
 };
-type statement_match$162_subject$Item = _I36;
+type statement_match$162_subject$Item = _I38;
 const statement_match$162_subject = (value: statement_match$Slots['subject']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -85255,7 +85663,7 @@ const statement_print$288_arguments$item = (value: statement_print$Slots['argume
 			return unbuilt('statement.print.arguments', value);
 	}
 };
-type statement_resource$170_resources$Item = _I64;
+type statement_resource$170_resources$Item = _I66;
 const statement_resource$170_resources = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.resource.resources', value);
@@ -85277,7 +85685,7 @@ const statement_resource$170_resources = (value: statement_resource$Slots['resou
 			return unbuilt('statement.resource.resources', value);
 	}
 };
-type statement_resource$170_resources$item$Item = _I64;
+type statement_resource$170_resources$item$Item = _I66;
 const statement_resource$170_resources$item = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.resource.resources', value);
@@ -85932,7 +86340,7 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 			return unbuilt('statement.resource.statements', value);
 	}
 };
-type statement_return$153_expression$Item = _I36;
+type statement_return$153_expression$Item = _I38;
 const statement_return$153_expression = (value: statement_return$Slots['expression']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -86513,7 +86921,7 @@ const statement_throw$155_cause = (value: statement_throw$Slots['cause']) => {
 			return unbuilt('statement.throw.cause', value);
 	}
 };
-type statement_throw$155_expression$Item = _I36;
+type statement_throw$155_expression$Item = _I38;
 const statement_throw$155_expression = (value: statement_throw$Slots['expression']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -88071,7 +88479,7 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$167_handlers$Item = _I65;
+type statement_try$167_handlers$Item = _I67;
 const statement_try$167_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -89338,7 +89746,7 @@ const type_constrained$235_constraint = (value: type_constrained$Slots['constrai
 			return unbuilt('type.constrained.constraint', value);
 	}
 };
-type type_element_spread$232_type$Item = _I66;
+type type_element_spread$232_type$Item = _I68;
 const type_element_spread$232_type = (value: type_element_spread$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -89581,7 +89989,7 @@ const type_element_spread$232_type = (value: type_element_spread$Slots['type']) 
 			return unbuilt('type.element.spread.type', value);
 	}
 };
-type type_expression_binary_logical_or$234_types$Item = _I67;
+type type_expression_binary_logical_or$234_types$Item = _I69;
 const type_expression_binary_logical_or$234_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -92249,7 +92657,7 @@ const declaration_type_class$182 = (
 	refuseUnheld(
 		'declaration.type.class',
 		input,
-		['attributes', 'bases', 'doc', 'members', 'name', 'typeParameters'],
+		['attributes', 'doc', 'extends', 'keywords', 'members', 'name', 'typeParameters'],
 		[],
 		[],
 		declaration_type_class$lacked
@@ -92257,8 +92665,10 @@ const declaration_type_class$182 = (
 	if (input.members === undefined) return missing('declaration.type.class.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	const bases$first = (input.bases ?? [])[0];
-	const bases$rest = (input.bases ?? []).slice(1);
+	const extends$first = (input.extends ?? [])[0];
+	const extends$rest = (input.extends ?? []).slice(1);
+	const keywords$first = (input.keywords ?? [])[0];
+	const keywords$rest = (input.keywords ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	return b.classDefinition({
@@ -92271,14 +92681,31 @@ const declaration_type_class$182 = (
 						...typeParameters$rest.map(declaration_type_class$182_typeParameters$item)
 					)
 				),
-		bases: holdsNone('declaration.type.class.bases', bases$first, input.bases ?? [])
-			? undefined
-			: b.argumentList(
-					b.argumentListElements(
-						declaration_type_class$182_bases$item(bases$first),
-						...bases$rest.map(declaration_type_class$182_bases$item)
-					)
-				),
+		superclasses:
+			holdsNone('declaration.type.class.extends', extends$first, input.extends ?? []) &&
+			holdsNone('declaration.type.class.keywords', keywords$first, input.keywords ?? [])
+				? undefined
+				: b.argumentList(
+						holdsNone('declaration.type.class.extends', extends$first, input.extends ?? []) &&
+							holdsNone('declaration.type.class.keywords', keywords$first, input.keywords ?? [])
+							? undefined
+							: b.argumentListElements(
+									...atLeast('items', 1, [
+										...(holdsNone('declaration.type.class.extends', extends$first, input.extends ?? [])
+											? []
+											: [
+													declaration_type_class$182_extends(extends$first),
+													...extends$rest.map(declaration_type_class$182_extends)
+												]),
+										...(holdsNone('declaration.type.class.keywords', keywords$first, input.keywords ?? [])
+											? []
+											: [
+													declaration_type_class$182_keywords(keywords$first),
+													...keywords$rest.map(declaration_type_class$182_keywords)
+												])
+									])
+								)
+					),
 		body:
 			input.doc === undefined
 				? holdsNone('declaration.type.class.members', members$first, input.members ?? [])

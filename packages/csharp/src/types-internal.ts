@@ -56,6 +56,8 @@ import type {
 	UnaryExpression,
 	PreprocBinaryExpression,
 	AnonymousObjectMemberDeclaratorArm,
+	PostfixUnaryExpressionUpdate,
+	PrefixUnaryExpressionUpdate,
 	ListAttribute,
 	ImplicitType,
 	PredefinedType,
@@ -136,11 +138,10 @@ export type ScopedBaseType = AliasQualifiedName | QualifiedName | Identifier | G
 export type ExpressionStatementExpression =
 	| AssignmentExpression
 	| InvocationExpression
-	| PostfixUnaryExpression
-	| PrefixUnaryExpression
+	| PostfixUnaryExpressionUpdate
+	| PrefixUnaryExpressionUpdate
 	| AwaitExpression
-	| ObjectCreationExpression
-	| ParenthesizedExpression;
+	| ObjectCreationExpression;
 
 export type QueryClause = FromClause | JoinClause | LetClause | OrderByClause | WhereClause;
 
@@ -164,6 +165,8 @@ export type PreprocExpression =
 	| UnaryExpression
 	| PreprocBinaryExpression
 	| PreprocParenthesizedExpression;
+
+export type ClassType = Identifier | GenericName | QualifiedName | AliasQualifiedName;
 
 export type SimpleNameExpression = Identifier | GenericName;
 
@@ -345,6 +348,10 @@ export namespace PreprocExpression {
 	export type Kind = '_preproc_expression';
 }
 
+export namespace ClassType {
+	export type Kind = '_class_type';
+}
+
 export namespace SimpleNameExpression {
 	export type Kind = '_simple_name_expression';
 }
@@ -369,6 +376,26 @@ export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
+		readonly [TSKindId.AliasQualifiedName]: {
+			readonly qualifier: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.QualifiedName]: {
+			readonly qualifier: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
 		readonly [TSKindId.GenericName]: {
 			readonly type: {
 				readonly texts: {};
@@ -456,6 +483,8 @@ export interface SubBuilderRowKind {
 	attributeList: TSKindId.AttributeListPlain;
 	'attributeList.plain': TSKindId.AttributeListPlain;
 	'attributeList.targeted': TSKindId.ListAttribute;
+	'baseList.class': TSKindId.BaseListClass;
+	'baseList.interfaces': TSKindId.BaseListInterfaces;
 	characterLiteral: TSKindId.CharacterLiteralPlain;
 	'characterLiteral.escaped': TSKindId.CharacterLiteralEscapedSimple;
 	'characterLiteral.escaped.hex': TSKindId.CharacterLiteralEscapedHex;

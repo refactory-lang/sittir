@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '6dfe4d0d7856936ade5b4c6844fe0c758bc5b7f62f556536f6f9c7e7fcf5863f';
+export const hash = 'da3f329d27469f3206905043813bc380e84e32da00dde4776543815cba010a07';
 
 export const renames = {
 	program: 'file',

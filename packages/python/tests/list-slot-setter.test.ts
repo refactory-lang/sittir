@@ -39,8 +39,8 @@ describe.each(['object', 'arena'] as const)("a list slot's setter takes its item
 		using engine = await createEngine(python, { nodeStorage });
 		const cls = engine.parse('class C(a, b):\n    pass\n').statements()[0] as T.ClassDefinition.Parsed;
 		const base = engine.build.identifier('a');
-		expect(cls.$with.bases({ delimiter: Delimiter.Trailing }, base).$render()).toBe('class C(a,):\n    pass');
-		expect(cls.$with.bases({ delimiter: Delimiter.Trailing }, [base]).$render()).toBe('class C(a,):\n    pass');
+		expect(cls.$with.superclasses({ delimiter: Delimiter.Trailing }, base).$render()).toBe('class C(a,):\n    pass');
+		expect(cls.$with.superclasses({ delimiter: Delimiter.Trailing }, [base]).$render()).toBe('class C(a,):\n    pass');
 	});
 
 	it('takes back the value read from the slot, keeping the source', async () => {

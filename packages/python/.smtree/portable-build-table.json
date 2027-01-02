@@ -15619,24 +15619,28 @@
 							]
 						},
 						{
-							"name": "bases",
+							"name": "extends",
 							"steps": [
 								{
-									"key": "bases",
+									"key": "superclasses",
+									"builder": "argumentList",
 									"optional": true
+								},
+								{
+									"key": "arguments",
+									"stored": "_arguments",
+									"builder": "argumentListElements",
+									"optional": true
+								},
+								{
+									"key": "items",
+									"order": 0
 								}
 							],
-							"multiple": false,
+							"multiple": true,
 							"emptiable": true,
 							"list": true,
 							"seats": [
-								{
-									"at": [
-										182,
-										"bases"
-									],
-									"kinds": []
-								},
 								{
 									"at": [
 										268,
@@ -15664,10 +15668,8 @@
 										104,
 										151,
 										176,
-										177,
 										184,
 										211,
-										212,
 										213,
 										214,
 										215,
@@ -15677,7 +15679,6 @@
 										226,
 										227,
 										229,
-										237,
 										238,
 										239,
 										240,
@@ -15690,14 +15691,7 @@
 										251,
 										252,
 										253,
-										260,
-										261,
-										262,
-										292,
-										293,
-										294,
-										295,
-										296
+										262
 									],
 									"leaf": "identifier",
 									"texts": [
@@ -15708,19 +15702,54 @@
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
 									},
-									"within": [
-										{
-											"builder": "argumentList",
-											"key": "arguments",
-											"optional": true
-										},
-										{
-											"builder": "argumentListElements",
-											"key": "items"
-										}
-									],
 									"many": true
 								}
+							],
+							"reads": [
+								1,
+								64,
+								70,
+								71,
+								72,
+								91,
+								92,
+								93,
+								94,
+								95,
+								96,
+								97,
+								98,
+								99,
+								100,
+								101,
+								102,
+								103,
+								104,
+								151,
+								176,
+								184,
+								213,
+								214,
+								215,
+								216,
+								219,
+								220,
+								226,
+								227,
+								229,
+								238,
+								239,
+								240,
+								241,
+								243,
+								244,
+								245,
+								246,
+								247,
+								251,
+								252,
+								253,
+								262
 							],
 							"takers": {
 								"integer": "literal.number.integer",
@@ -15729,6 +15758,46 @@
 								"true": "literal.boolean.true",
 								"false": "literal.boolean.false"
 							}
+						},
+						{
+							"name": "keywords",
+							"steps": [
+								{
+									"key": "superclasses",
+									"builder": "argumentList",
+									"optional": true
+								},
+								{
+									"key": "arguments",
+									"stored": "_arguments",
+									"builder": "argumentListElements",
+									"optional": true
+								},
+								{
+									"key": "items",
+									"order": 43
+								}
+							],
+							"multiple": true,
+							"emptiable": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										268,
+										"items"
+									],
+									"kinds": [
+										177,
+										237
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								177,
+								237
+							]
 						},
 						{
 							"name": "members",
@@ -47081,7 +47150,6 @@
 		"AttributeArguments",
 		"Attributes",
 		"BareTuples",
-		"BaseLists",
 		"BigIntegerRadixes",
 		"BoundedQuantification",
 		"ByteStrings",
@@ -47138,6 +47206,7 @@
 		"Modules",
 		"MultilineByteStrings",
 		"MultilineStrings",
+		"MultipleInheritance",
 		"NamedAccessors",
 		"NamedArguments",
 		"NamedImports",
@@ -47949,14 +48018,6 @@
 					252,
 					253,
 					262
-				]
-			}
-		},
-		"152": {
-			"identifier": {
-				"number": 0,
-				"kinds": [
-					1
 				]
 			}
 		},
@@ -48978,7 +49039,7 @@
 					279
 				]
 			},
-			"bases": {
+			"superclasses": {
 				"number": 2,
 				"kinds": [
 					185

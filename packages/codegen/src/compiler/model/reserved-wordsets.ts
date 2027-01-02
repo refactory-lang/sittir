@@ -1,7 +1,8 @@
 import type { NodeMap } from '../types.ts';
-import { reservedWordsAdmittedIn, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
+import { reservedInEvery, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 
-import { storageNodeOf, storageKindOfRef, aliasesByStorage, isNodeRef, AssembledSupertype, type AssembledNonterminal, type NodeOrTerminal } from './node-map.ts';
+import { storageNodeOf, storageKindOfRef, aliasesByStorage, isNodeRef, AssembledPattern, AssembledSupertype, type AssembledNonterminal, type NodeOrTerminal } from './node-map.ts';
+import { anchoredLeafRegex } from './leaf-pattern.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from './slot-kinds.ts';
 
 export const GLOBAL_WORDSET = 'global';
@@ -28,9 +29,13 @@ function reachedRelaxedKeywords(values: readonly NodeOrTerminal[], nodeMap: Node
 	return texts;
 }
 
-export function relaxedKeywordsOf(nodeMap: NodeMap): readonly string[] {
-	return [...new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => slot.values.flatMap((value) => value.relaxedKeywords ?? []))))];
+function relaxedIn(nodeMap: NodeMap, fact: 'relaxedKeywords' | 'relaxedTokens'): readonly string[] {
+	return [...new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => slot.values.flatMap((value) => value[fact] ?? []))))];
 }
+
+export const relaxedKeywordsOf = (nodeMap: NodeMap): readonly string[] => relaxedIn(nodeMap, 'relaxedKeywords');
+
+export const relaxedTokensOf = (nodeMap: NodeMap): readonly string[] => relaxedIn(nodeMap, 'relaxedTokens');
 
 export function relaxedWordTexts(nodeMap: NodeMap): readonly string[] {
 	const fixed = nodeMap.word === null || nodeMap.word === undefined ? [] : (nodeMap.fixedNameLiterals?.[nodeMap.word] ?? []);
@@ -40,6 +45,11 @@ export function relaxedWordTexts(nodeMap: NodeMap): readonly string[] {
 export function holdsWord(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
 	const leaves = wordLeafKinds(nodeMap);
 	return expandAndDedupeContentTypes(slotKindNames(slot), nodeMap).some((kind) => leaves.includes(kind));
+}
+
+export function reservedPatternOf(nodeMap: Pick<NodeMap, 'nodes'>, token: string): RegExp | undefined {
+	const storage = storageNodeOf(nodeMap.nodes.get(token));
+	return storage instanceof AssembledPattern ? anchoredLeafRegex(token, storage.textPattern) : undefined;
 }
 
 export function stampReservedWordsets(nodeMap: NodeMap, kindEntries: readonly GeneratedKindEntry[]): void {
@@ -53,12 +63,15 @@ export function stampReservedWordsets(nodeMap: NodeMap, kindEntries: readonly Ge
 	}
 	const leafIds = [...holderIds].sort();
 	const relaxed = new Set(relaxedKeywordsOf(nodeMap));
-	nodeMap.wordLeafReserved = reservedWordsAdmittedIn(nodeMap.reserved, leafIds, kindEntries).filter((text) => !relaxed.has(text));
+	nodeMap.wordLeafReserved = reservedInEvery(nodeMap.reserved, leafIds, kindEntries).words.filter((text) => !relaxed.has(text));
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
 			if (!holdsWord(slot, nodeMap)) continue;
 			const admitted = reachedRelaxedKeywords(slot.values, nodeMap);
-			slot.reservedWords = reservedWordsAdmittedIn(nodeMap.reserved, slot.effectiveWordsets!, kindEntries).filter((text) => !admitted.has(text));
+			const { words, nonLiteral } = reservedInEvery(nodeMap.reserved, slot.effectiveWordsets!, kindEntries);
+			slot.reservedWords = words.filter((text) => !admitted.has(text));
+			const tokens = nonLiteral.filter((name) => reservedPatternOf(nodeMap, name) !== undefined);
+			if (tokens.length > 0) slot.reservedTokens = tokens;
 		}
 	}
 }

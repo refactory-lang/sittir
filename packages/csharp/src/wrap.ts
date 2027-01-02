@@ -424,13 +424,7 @@ function viewClassDeclaration$parameters(this: RecordHandle) {
 	return viewSlot<T.ParameterList | undefined>(this, 6);
 }
 function viewClassDeclaration$baseList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.BaseList | undefined>(this, 7),
-		function (this: RecordHandle): unknown {
-			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
-		},
-		true
-	);
+	return viewSlot<T.BaseList | undefined>(this, 7);
 }
 function viewClassDeclaration$bounds(this: RecordHandle) {
 	return viewSlots<T.TypeParameterConstraintsClause>(this, 8, true);
@@ -440,9 +434,6 @@ function viewClassDeclaration$members(this: RecordHandle) {
 }
 function viewClassDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameterList | undefined>(this, 5);
-}
-function viewClassDeclaration$baseList$native(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 7);
 }
 function viewClassDeclaration(data: RecordPosition, tree: TreeHandle): T.ClassDeclaration.Parsed {
 	const node = {
@@ -515,11 +506,11 @@ function viewStructDeclaration$typeParameters(this: RecordHandle) {
 function viewStructDeclaration$parameters(this: RecordHandle) {
 	return viewSlot<T.ParameterList | undefined>(this, 7);
 }
-function viewStructDeclaration$baseList(this: RecordHandle) {
+function viewStructDeclaration$interfaceBase(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.BaseList | undefined>(this, 8),
+		viewSlot<T.InterfaceBase | undefined>(this, 8),
 		function (this: RecordHandle): unknown {
-			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			return viewSlots<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2, true);
 		},
 		true
 	);
@@ -533,8 +524,8 @@ function viewStructDeclaration$members(this: RecordHandle) {
 function viewStructDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameterList | undefined>(this, 6);
 }
-function viewStructDeclaration$baseList$native(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 8);
+function viewStructDeclaration$interfaceBase$native(this: RecordHandle) {
+	return viewSlot<T.InterfaceBase | undefined>(this, 8);
 }
 function viewStructDeclaration(data: RecordPosition, tree: TreeHandle): T.StructDeclaration.Parsed {
 	const node = {
@@ -553,7 +544,7 @@ function viewStructDeclaration(data: RecordPosition, tree: TreeHandle): T.Struct
 		name: viewStructDeclaration$name,
 		typeParameters: viewStructDeclaration$typeParameters,
 		parameters: viewStructDeclaration$parameters,
-		baseList: viewStructDeclaration$baseList,
+		interfaceBase: viewStructDeclaration$interfaceBase,
 		bounds: viewStructDeclaration$bounds,
 		members: viewStructDeclaration$members,
 		$with: undefined as unknown as object,
@@ -576,7 +567,7 @@ function viewStructDeclaration(data: RecordPosition, tree: TreeHandle): T.Struct
 		name: O.$with$name,
 		typeParameters: O.$with$typeParameters,
 		parameters: O.$with$parameters,
-		baseList: O.$with$baseList,
+		interfaceBase: O.$with$interfaceBase,
 		bounds: O.$with$bounds,
 		members: O.$with$members,
 		[RECEIVER]: node
@@ -731,11 +722,11 @@ function viewInterfaceDeclaration$typeParameters(this: RecordHandle) {
 		true
 	);
 }
-function viewInterfaceDeclaration$baseList(this: RecordHandle) {
+function viewInterfaceDeclaration$interfaceBase(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.BaseList | undefined>(this, 6),
+		viewSlot<T.InterfaceBase | undefined>(this, 6),
 		function (this: RecordHandle): unknown {
-			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			return viewSlots<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2, true);
 		},
 		true
 	);
@@ -749,8 +740,8 @@ function viewInterfaceDeclaration$members(this: RecordHandle) {
 function viewInterfaceDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameterList | undefined>(this, 5);
 }
-function viewInterfaceDeclaration$baseList$native(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 6);
+function viewInterfaceDeclaration$interfaceBase$native(this: RecordHandle) {
+	return viewSlot<T.InterfaceBase | undefined>(this, 6);
 }
 function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.InterfaceDeclaration.Parsed {
 	const node = {
@@ -767,7 +758,7 @@ function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Int
 		modifiers: viewInterfaceDeclaration$modifiers,
 		name: viewInterfaceDeclaration$name,
 		typeParameters: viewInterfaceDeclaration$typeParameters,
-		baseList: viewInterfaceDeclaration$baseList,
+		interfaceBase: viewInterfaceDeclaration$interfaceBase,
 		bounds: viewInterfaceDeclaration$bounds,
 		members: viewInterfaceDeclaration$members,
 		$with: undefined as unknown as object,
@@ -788,7 +779,7 @@ function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Int
 		modifiers: O.$with$modifiers,
 		name: O.$with$name,
 		typeParameters: O.$with$typeParameters,
-		baseList: O.$with$baseList,
+		interfaceBase: O.$with$interfaceBase,
 		bounds: O.$with$bounds,
 		members: O.$with$members,
 		[RECEIVER]: node
@@ -881,7 +872,7 @@ function viewDelegateDeclaration(data: RecordPosition, tree: TreeHandle): T.Dele
 	return node as unknown as T.DelegateDeclaration.Parsed;
 }
 
-function viewPrimaryConstructorBaseType$callee(this: RecordHandle) {
+function viewPrimaryConstructorBaseType$type(this: RecordHandle) {
 	return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
 }
 function viewPrimaryConstructorBaseType$argumentList(this: RecordHandle) {
@@ -907,7 +898,7 @@ function viewPrimaryConstructorBaseType(data: RecordPosition, tree: TreeHandle):
 		$allocation: positionAllocation(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		callee: viewPrimaryConstructorBaseType$callee,
+		type: viewPrimaryConstructorBaseType$type,
 		argumentList: viewPrimaryConstructorBaseType$argumentList,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -922,7 +913,7 @@ function viewPrimaryConstructorBaseType(data: RecordPosition, tree: TreeHandle):
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { callee: O.$with$callee, argumentList: O.$with$argumentList, [RECEIVER]: node };
+	node.$with = { type: O.$with$type, argumentList: O.$with$argumentList, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.PrimaryConstructorBaseType.Parsed;
 }
@@ -1009,39 +1000,6 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TypeParameter.Parsed;
-}
-
-function viewBaseList$types(this: RecordHandle) {
-	return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
-}
-function viewBaseList(data: RecordPosition, tree: TreeHandle): T.BaseList.Parsed {
-	const node = {
-		$type: TSKindId.BaseList as const,
-		$tree: tree,
-		$at: data.$at,
-		$link: data.$link,
-		$cellWord: data.$cellWord,
-		$item: data.$item,
-		$allocation: positionAllocation(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		types: viewBaseList$types,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		$update: handleUpdate,
-		$withEdits: handleWithEdits,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { types: O.$with$types, [RECEIVER]: node };
-	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	return node as unknown as T.BaseList.Parsed;
 }
 
 function viewTypeParameterConstraintsClause$bounded(this: RecordHandle) {
@@ -1368,7 +1326,7 @@ function viewConstructorDeclaration$parameters(this: RecordHandle) {
 		true
 	);
 }
-function viewConstructorDeclaration$initializer(this: RecordHandle) {
+function viewConstructorDeclaration$constructorInitializer(this: RecordHandle) {
 	return viewSlot<T.ConstructorInitializer | undefined>(this, 6);
 }
 function viewConstructorDeclaration$body(this: RecordHandle) {
@@ -1392,7 +1350,7 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 		modifiers: viewConstructorDeclaration$modifiers,
 		name: viewConstructorDeclaration$name,
 		parameters: viewConstructorDeclaration$parameters,
-		initializer: viewConstructorDeclaration$initializer,
+		constructorInitializer: viewConstructorDeclaration$constructorInitializer,
 		body: viewConstructorDeclaration$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -1412,7 +1370,7 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 		modifiers: O.$with$modifiers,
 		name: O.$with$name,
 		parameters: O.$with$parameters,
-		initializer: O.$with$initializer,
+		constructorInitializer: O.$with$constructorInitializer,
 		body: O.$with$body,
 		[RECEIVER]: node
 	};
@@ -3386,11 +3344,10 @@ function viewExpressionStatement$expressionStatementExpression(this: RecordHandl
 	return viewSlot<
 		| T.AssignmentExpression
 		| T.InvocationExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
+		| T.PostfixUnaryExpressionUpdate
+		| T.PrefixUnaryExpressionUpdate
 		| T.AwaitExpression
 		| T.ObjectCreationExpression
-		| T.ParenthesizedExpression
 	>(this, 2);
 }
 function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.ExpressionStatement.Parsed {
@@ -3461,16 +3418,32 @@ function viewFixedStatement(data: RecordPosition, tree: TreeHandle): T.FixedStat
 }
 
 function viewForStatement$initializers(this: RecordHandle) {
-	return viewSlot<T.VariableDeclaration | T.Expressions | undefined>(this, 2);
+	return viewSlot<T.VariableDeclaration | T.StatementExpressionList | undefined>(this, 2);
 }
 function viewForStatement$condition(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 3);
 }
-function viewForStatement$increments(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 4, true);
+function viewForStatement$update(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.StatementExpressionList | undefined>(this, 4),
+		function (this: RecordHandle): unknown {
+			return viewSlots<
+				| T.AssignmentExpression
+				| T.InvocationExpression
+				| T.PostfixUnaryExpressionUpdate
+				| T.PrefixUnaryExpressionUpdate
+				| T.AwaitExpression
+				| T.ObjectCreationExpression
+			>(this, 2, true);
+		},
+		true
+	);
 }
 function viewForStatement$body(this: RecordHandle) {
 	return viewSlot<T.Statement>(this, 5);
+}
+function viewForStatement$update$native(this: RecordHandle) {
+	return viewSlot<T.StatementExpressionList | undefined>(this, 4);
 }
 function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatement.Parsed {
 	const node = {
@@ -3485,7 +3458,7 @@ function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatemen
 		$_layout: data.$_layout,
 		initializers: viewForStatement$initializers,
 		condition: viewForStatement$condition,
-		increments: viewForStatement$increments,
+		update: viewForStatement$update,
 		body: viewForStatement$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -3503,7 +3476,7 @@ function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatemen
 	node.$with = {
 		initializers: O.$with$initializers,
 		condition: O.$with$condition,
-		increments: O.$with$increments,
+		update: O.$with$update,
 		body: O.$with$body,
 		[RECEIVER]: node
 	};
@@ -6336,7 +6309,37 @@ function viewMemberBindingExpression(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewObjectCreationExpression$callee(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
+	return viewSlot<
+		| TSKindId.ImplicitType
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+		| T.NullableType
+		| T.PointerType
+		| T.FunctionPointerType
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.TupleType
+		| T.RefType
+		| T.ScopedType
+	>(this, 2);
 }
 function viewObjectCreationExpression$arguments(this: RecordHandle) {
 	return viewSlot<T.ArgumentList | undefined>(this, 3);
@@ -10127,6 +10130,135 @@ function viewAnonymousObjectMemberDeclaratorArm(
 	return node as unknown as T.AnonymousObjectMemberDeclaratorArm.Parsed;
 }
 
+function viewStatementExpressionList$items(this: RecordHandle) {
+	return viewSlots<
+		| T.AssignmentExpression
+		| T.InvocationExpression
+		| T.PostfixUnaryExpressionUpdate
+		| T.PrefixUnaryExpressionUpdate
+		| T.AwaitExpression
+		| T.ObjectCreationExpression
+	>(this, 2, true);
+}
+function viewStatementExpressionList(data: RecordPosition, tree: TreeHandle): T.StatementExpressionList.Parsed {
+	const node = {
+		$type: TSKindId.StatementExpressionList as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$allocation: positionAllocation(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewStatementExpressionList$items,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: O.$with$items, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	return node as unknown as T.StatementExpressionList.Parsed;
+}
+
+function viewInterfaceBase$types(this: RecordHandle) {
+	return viewSlots<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2, true);
+}
+function viewInterfaceBase(data: RecordPosition, tree: TreeHandle): T.InterfaceBase.Parsed {
+	const node = {
+		$type: TSKindId.InterfaceBase as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$allocation: positionAllocation(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		types: viewInterfaceBase$types,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { types: O.$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	return node as unknown as T.InterfaceBase.Parsed;
+}
+
+function viewEnumBase$type(this: RecordHandle) {
+	return viewSlot<
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+	>(this, 2);
+}
+function viewEnumBase(data: RecordPosition, tree: TreeHandle): T.EnumBase.Parsed {
+	const node = {
+		$type: TSKindId.EnumBase as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$allocation: positionAllocation(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		type: viewEnumBase$type,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { type: O.$with$type, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	return node as unknown as T.EnumBase.Parsed;
+}
+
 function viewSlicePattern$pattern(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 2);
 }
@@ -11182,6 +11314,100 @@ function viewInterpolatedStringExpressionRaw(
 	return node as unknown as T.InterpolatedStringExpressionRaw.Parsed;
 }
 
+function viewBaseListClass$extends(this: RecordHandle) {
+	return viewSlot<
+		| T.Identifier
+		| T.GenericName
+		| T.QualifiedName
+		| T.AliasQualifiedName
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.PrimaryConstructorBaseType
+	>(this, 2);
+}
+function viewBaseListClass$implements(this: RecordHandle) {
+	return viewSlots<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 3, true);
+}
+function viewBaseListClass(data: RecordPosition, tree: TreeHandle): T.BaseListClass.Parsed {
+	const node = {
+		$type: TSKindId.BaseListClass as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$allocation: positionAllocation(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		extends: viewBaseListClass$extends,
+		implements: viewBaseListClass$implements,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { extends: O.$with$extends, implements: O.$with$implements, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	return node as unknown as T.BaseListClass.Parsed;
+}
+
+function viewBaseListInterfaces$implements(this: RecordHandle) {
+	return viewSlots<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2, true);
+}
+function viewBaseListInterfaces(data: RecordPosition, tree: TreeHandle): T.BaseListInterfaces.Parsed {
+	const node = {
+		$type: TSKindId.BaseListInterfaces as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$allocation: positionAllocation(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		implements: viewBaseListInterfaces$implements,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { implements: O.$with$implements, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	return node as unknown as T.BaseListInterfaces.Parsed;
+}
+
 function viewPostfixUnaryExpressionUpdate$argument(this: RecordHandle) {
 	return viewSlot<
 		| TSKindId.BaseKeyword
@@ -11916,13 +12142,36 @@ function viewEnumDeclarationWithBody$modifiers(this: RecordHandle) {
 function viewEnumDeclarationWithBody$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
-function viewEnumDeclarationWithBody$baseList(this: RecordHandle) {
+function viewEnumDeclarationWithBody$enumBase(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.BaseList | undefined>(this, 5),
+		viewSlot<T.EnumBase | undefined>(this, 5),
 		function (this: RecordHandle): unknown {
-			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			return viewSlot<
+				| TSKindId.BoolKeyword
+				| TSKindId.ByteKeyword
+				| TSKindId.CharKeyword
+				| TSKindId.DecimalKeyword
+				| TSKindId.DoubleKeyword
+				| TSKindId.FloatKeyword
+				| TSKindId.IntKeyword
+				| TSKindId.LongKeyword
+				| TSKindId.ObjectKeyword
+				| TSKindId.SbyteKeyword
+				| TSKindId.ShortKeyword
+				| TSKindId.StringKeyword
+				| TSKindId.UintKeyword
+				| TSKindId.UlongKeyword
+				| TSKindId.UshortKeyword
+				| TSKindId.NintKeyword
+				| TSKindId.NuintKeyword
+				| TSKindId.VoidKeyword
+				| T.AliasQualifiedName
+				| T.QualifiedName
+				| T.Identifier
+				| T.GenericName
+			>(this, 2);
 		},
-		true
+		false
 	);
 }
 function viewEnumDeclarationWithBody$body(this: RecordHandle) {
@@ -11937,8 +12186,8 @@ function viewEnumDeclarationWithBody$body(this: RecordHandle) {
 function viewEnumDeclarationWithBody$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 7));
 }
-function viewEnumDeclarationWithBody$baseList$native(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 5);
+function viewEnumDeclarationWithBody$enumBase$native(this: RecordHandle) {
+	return viewSlot<T.EnumBase | undefined>(this, 5);
 }
 function viewEnumDeclarationWithBody$body$native(this: RecordHandle) {
 	return viewSlot<T.EnumMemberDeclarationList>(this, 6);
@@ -11957,7 +12206,7 @@ function viewEnumDeclarationWithBody(data: RecordPosition, tree: TreeHandle): T.
 		attributes: viewEnumDeclarationWithBody$attributes,
 		modifiers: viewEnumDeclarationWithBody$modifiers,
 		name: viewEnumDeclarationWithBody$name,
-		baseList: viewEnumDeclarationWithBody$baseList,
+		enumBase: viewEnumDeclarationWithBody$enumBase,
 		body: viewEnumDeclarationWithBody$body,
 		terminator: viewEnumDeclarationWithBody$terminator,
 		$with: undefined as unknown as object,
@@ -11977,7 +12226,7 @@ function viewEnumDeclarationWithBody(data: RecordPosition, tree: TreeHandle): T.
 		attributes: O.$with$attributes,
 		modifiers: O.$with$modifiers,
 		name: O.$with$name,
-		baseList: O.$with$baseList,
+		enumBase: O.$with$enumBase,
 		body: O.$with$body,
 		terminator: O.$with$terminator,
 		[RECEIVER]: node
@@ -11995,17 +12244,40 @@ function viewEnumDeclarationWithoutBody$modifiers(this: RecordHandle) {
 function viewEnumDeclarationWithoutBody$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
-function viewEnumDeclarationWithoutBody$baseList(this: RecordHandle) {
+function viewEnumDeclarationWithoutBody$enumBase(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.BaseList | undefined>(this, 5),
+		viewSlot<T.EnumBase | undefined>(this, 5),
 		function (this: RecordHandle): unknown {
-			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			return viewSlot<
+				| TSKindId.BoolKeyword
+				| TSKindId.ByteKeyword
+				| TSKindId.CharKeyword
+				| TSKindId.DecimalKeyword
+				| TSKindId.DoubleKeyword
+				| TSKindId.FloatKeyword
+				| TSKindId.IntKeyword
+				| TSKindId.LongKeyword
+				| TSKindId.ObjectKeyword
+				| TSKindId.SbyteKeyword
+				| TSKindId.ShortKeyword
+				| TSKindId.StringKeyword
+				| TSKindId.UintKeyword
+				| TSKindId.UlongKeyword
+				| TSKindId.UshortKeyword
+				| TSKindId.NintKeyword
+				| TSKindId.NuintKeyword
+				| TSKindId.VoidKeyword
+				| T.AliasQualifiedName
+				| T.QualifiedName
+				| T.Identifier
+				| T.GenericName
+			>(this, 2);
 		},
-		true
+		false
 	);
 }
-function viewEnumDeclarationWithoutBody$baseList$native(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 5);
+function viewEnumDeclarationWithoutBody$enumBase$native(this: RecordHandle) {
+	return viewSlot<T.EnumBase | undefined>(this, 5);
 }
 function viewEnumDeclarationWithoutBody(data: RecordPosition, tree: TreeHandle): T.EnumDeclarationWithoutBody.Parsed {
 	const node = {
@@ -12021,7 +12293,7 @@ function viewEnumDeclarationWithoutBody(data: RecordPosition, tree: TreeHandle):
 		attributes: viewEnumDeclarationWithoutBody$attributes,
 		modifiers: viewEnumDeclarationWithoutBody$modifiers,
 		name: viewEnumDeclarationWithoutBody$name,
-		baseList: viewEnumDeclarationWithoutBody$baseList,
+		enumBase: viewEnumDeclarationWithoutBody$enumBase,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12039,7 +12311,7 @@ function viewEnumDeclarationWithoutBody(data: RecordPosition, tree: TreeHandle):
 		attributes: O.$with$attributes,
 		modifiers: O.$with$modifiers,
 		name: O.$with$name,
-		baseList: O.$with$baseList,
+		enumBase: O.$with$enumBase,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -12117,13 +12389,7 @@ function viewRecordDeclarationClass$parameters(this: RecordHandle) {
 	return viewSlot<T.ParameterList | undefined>(this, 7);
 }
 function viewRecordDeclarationClass$baseList(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.BaseList | undefined>(this, 8),
-		function (this: RecordHandle): unknown {
-			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
-		},
-		true
-	);
+	return viewSlot<T.BaseList | undefined>(this, 8);
 }
 function viewRecordDeclarationClass$bounds(this: RecordHandle) {
 	return viewSlots<T.TypeParameterConstraintsClause>(this, 9, true);
@@ -12133,9 +12399,6 @@ function viewRecordDeclarationClass$members(this: RecordHandle) {
 }
 function viewRecordDeclarationClass$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameterList | undefined>(this, 6);
-}
-function viewRecordDeclarationClass$baseList$native(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 8);
 }
 function viewRecordDeclarationClass(data: RecordPosition, tree: TreeHandle): T.RecordDeclarationClass.Parsed {
 	const node = {
@@ -12207,11 +12470,11 @@ function viewRecordDeclarationStruct$typeParameters(this: RecordHandle) {
 function viewRecordDeclarationStruct$parameters(this: RecordHandle) {
 	return viewSlot<T.ParameterList | undefined>(this, 6);
 }
-function viewRecordDeclarationStruct$baseList(this: RecordHandle) {
+function viewRecordDeclarationStruct$interfaceBase(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.BaseList | undefined>(this, 7),
+		viewSlot<T.InterfaceBase | undefined>(this, 7),
 		function (this: RecordHandle): unknown {
-			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+			return viewSlots<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2, true);
 		},
 		true
 	);
@@ -12225,8 +12488,8 @@ function viewRecordDeclarationStruct$members(this: RecordHandle) {
 function viewRecordDeclarationStruct$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameterList | undefined>(this, 5);
 }
-function viewRecordDeclarationStruct$baseList$native(this: RecordHandle) {
-	return viewSlot<T.BaseList | undefined>(this, 7);
+function viewRecordDeclarationStruct$interfaceBase$native(this: RecordHandle) {
+	return viewSlot<T.InterfaceBase | undefined>(this, 7);
 }
 function viewRecordDeclarationStruct(data: RecordPosition, tree: TreeHandle): T.RecordDeclarationStruct.Parsed {
 	const node = {
@@ -12244,7 +12507,7 @@ function viewRecordDeclarationStruct(data: RecordPosition, tree: TreeHandle): T.
 		name: viewRecordDeclarationStruct$name,
 		typeParameters: viewRecordDeclarationStruct$typeParameters,
 		parameters: viewRecordDeclarationStruct$parameters,
-		baseList: viewRecordDeclarationStruct$baseList,
+		interfaceBase: viewRecordDeclarationStruct$interfaceBase,
 		bounds: viewRecordDeclarationStruct$bounds,
 		members: viewRecordDeclarationStruct$members,
 		$with: undefined as unknown as object,
@@ -12266,7 +12529,7 @@ function viewRecordDeclarationStruct(data: RecordPosition, tree: TreeHandle): T.
 		name: O.$with$name,
 		typeParameters: O.$with$typeParameters,
 		parameters: O.$with$parameters,
-		baseList: O.$with$baseList,
+		interfaceBase: O.$with$interfaceBase,
 		bounds: O.$with$bounds,
 		members: O.$with$members,
 		[RECEIVER]: node
@@ -12998,387 +13261,391 @@ function viewInterpolationQuote(data: RecordPosition, tree: TreeHandle): T.Inter
 
 function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {
 	switch (data.$type) {
-		case 256 /* CompilationUnit */:
+		case 257 /* CompilationUnit */:
 			return viewCompilationUnit(data, tree);
-		case 258 /* GlobalStatement */:
+		case 259 /* GlobalStatement */:
 			return viewGlobalStatement(data, tree);
-		case 259 /* ExternAliasDirective */:
+		case 260 /* ExternAliasDirective */:
 			return viewExternAliasDirective(data, tree);
-		case 260 /* UsingDirective */:
+		case 261 /* UsingDirective */:
 			return viewUsingDirective(data, tree);
-		case 262 /* Attribute */:
+		case 263 /* Attribute */:
 			return viewAttribute(data, tree);
-		case 263 /* AttributeArgumentList */:
+		case 264 /* AttributeArgumentList */:
 			return viewAttributeArgumentList(data, tree);
-		case 267 /* NamespaceDeclaration */:
+		case 268 /* NamespaceDeclaration */:
 			return viewNamespaceDeclaration(data, tree);
-		case 268 /* FileScopedNamespaceDeclaration */:
+		case 269 /* FileScopedNamespaceDeclaration */:
 			return viewFileScopedNamespaceDeclaration(data, tree);
-		case 270 /* ClassDeclaration */:
+		case 271 /* ClassDeclaration */:
 			return viewClassDeclaration(data, tree);
-		case 272 /* StructDeclaration */:
+		case 273 /* StructDeclaration */:
 			return viewStructDeclaration(data, tree);
-		case 276 /* EnumMemberDeclarationList */:
+		case 277 /* EnumMemberDeclarationList */:
 			return viewEnumMemberDeclarationList(data, tree);
-		case 277 /* EnumMemberDeclaration */:
+		case 278 /* EnumMemberDeclaration */:
 			return viewEnumMemberDeclaration(data, tree);
-		case 278 /* InterfaceDeclaration */:
+		case 279 /* InterfaceDeclaration */:
 			return viewInterfaceDeclaration(data, tree);
-		case 280 /* DelegateDeclaration */:
+		case 281 /* DelegateDeclaration */:
 			return viewDelegateDeclaration(data, tree);
-		case 285 /* PrimaryConstructorBaseType */:
+		case 286 /* PrimaryConstructorBaseType */:
 			return viewPrimaryConstructorBaseType(data, tree);
-		case 286 /* TypeParameterList */:
+		case 287 /* TypeParameterList */:
 			return viewTypeParameterList(data, tree);
-		case 287 /* TypeParameter */:
+		case 288 /* TypeParameter */:
 			return viewTypeParameter(data, tree);
-		case 288 /* BaseList */:
-			return viewBaseList(data, tree);
-		case 289 /* TypeParameterConstraintsClause */:
+		case 290 /* TypeParameterConstraintsClause */:
 			return viewTypeParameterConstraintsClause(data, tree);
-		case 292 /* OperatorDeclaration */:
+		case 293 /* OperatorDeclaration */:
 			return viewOperatorDeclaration(data, tree);
-		case 293 /* ConversionOperatorDeclaration */:
+		case 294 /* ConversionOperatorDeclaration */:
 			return viewConversionOperatorDeclaration(data, tree);
-		case 294 /* DeclarationList */:
+		case 295 /* DeclarationList */:
 			return viewDeclarationList(data, tree);
-		case 296 /* FieldDeclaration */:
+		case 297 /* FieldDeclaration */:
 			return viewFieldDeclaration(data, tree);
-		case 297 /* ConstructorDeclaration */:
+		case 298 /* ConstructorDeclaration */:
 			return viewConstructorDeclaration(data, tree);
-		case 299 /* DestructorDeclaration */:
+		case 300 /* DestructorDeclaration */:
 			return viewDestructorDeclaration(data, tree);
-		case 300 /* MethodDeclaration */:
+		case 301 /* MethodDeclaration */:
 			return viewMethodDeclaration(data, tree);
-		case 301 /* EventDeclaration */:
+		case 302 /* EventDeclaration */:
 			return viewEventDeclaration(data, tree);
-		case 302 /* EventFieldDeclaration */:
+		case 303 /* EventFieldDeclaration */:
 			return viewEventFieldDeclaration(data, tree);
-		case 303 /* AccessorList */:
+		case 304 /* AccessorList */:
 			return viewAccessorList(data, tree);
-		case 304 /* AccessorDeclaration */:
+		case 305 /* AccessorDeclaration */:
 			return viewAccessorDeclaration(data, tree);
-		case 305 /* IndexerDeclaration */:
+		case 306 /* IndexerDeclaration */:
 			return viewIndexerDeclaration(data, tree);
-		case 306 /* BracketedParameterList */:
+		case 307 /* BracketedParameterList */:
 			return viewBracketedParameterList(data, tree);
-		case 307 /* PropertyDeclaration */:
+		case 308 /* PropertyDeclaration */:
 			return viewPropertyDeclaration(data, tree);
-		case 308 /* ExplicitInterfaceSpecifier */:
+		case 309 /* ExplicitInterfaceSpecifier */:
 			return viewExplicitInterfaceSpecifier(data, tree);
-		case 309 /* ParameterList */:
+		case 310 /* ParameterList */:
 			return viewParameterList(data, tree);
-		case 310 /* Parameter */:
+		case 311 /* Parameter */:
 			return viewParameter(data, tree);
-		case 311 /* ParameterArray */:
+		case 312 /* ParameterArray */:
 			return viewParameterArray(data, tree);
-		case 312 /* ConstructorInitializer */:
+		case 313 /* ConstructorInitializer */:
 			return viewConstructorInitializer(data, tree);
-		case 313 /* ArgumentList */:
+		case 314 /* ArgumentList */:
 			return viewArgumentList(data, tree);
-		case 314 /* TuplePattern */:
+		case 315 /* TuplePattern */:
 			return viewTuplePattern(data, tree);
-		case 316 /* Block */:
+		case 317 /* Block */:
 			return viewBlock(data, tree);
-		case 317 /* ArrowExpressionClause */:
+		case 318 /* ArrowExpressionClause */:
 			return viewArrowExpressionClause(data, tree);
-		case 319 /* VariableDeclaration */:
+		case 320 /* VariableDeclaration */:
 			return viewVariableDeclaration(data, tree);
-		case 320 /* UsingVariableDeclaration */:
+		case 321 /* UsingVariableDeclaration */:
 			return viewUsingVariableDeclaration(data, tree);
-		case 321 /* VariableDeclarator */:
+		case 322 /* VariableDeclarator */:
 			return viewVariableDeclarator(data, tree);
-		case 322 /* UsingVariableDeclarator */:
+		case 323 /* UsingVariableDeclarator */:
 			return viewUsingVariableDeclarator(data, tree);
-		case 323 /* BracketedArgumentList */:
+		case 324 /* BracketedArgumentList */:
 			return viewBracketedArgumentList(data, tree);
-		case 325 /* AliasQualifiedName */:
+		case 326 /* AliasQualifiedName */:
 			return viewAliasQualifiedName(data, tree);
-		case 327 /* QualifiedName */:
+		case 595 /* AliasQualifiedName */:
+			return viewAliasQualifiedName(data, tree);
+		case 328 /* QualifiedName */:
 			return viewQualifiedName(data, tree);
-		case 328 /* GenericName */:
+		case 594 /* QualifiedName */:
+			return viewQualifiedName(data, tree);
+		case 329 /* GenericName */:
 			return viewGenericName(data, tree);
-		case 586 /* GenericName */:
+		case 597 /* GenericName */:
 			return viewGenericName(data, tree);
-		case 329 /* TypeArgumentList */:
+		case 593 /* GenericName */:
+			return viewGenericName(data, tree);
+		case 330 /* TypeArgumentList */:
 			return viewTypeArgumentList(data, tree);
-		case 585 /* TypeArgumentList */:
+		case 596 /* TypeArgumentList */:
 			return viewTypeArgumentList(data, tree);
-		case 332 /* ArrayType */:
+		case 333 /* ArrayType */:
 			return viewArrayType(data, tree);
-		case 334 /* ArrayRankSpecifier */:
+		case 335 /* ArrayRankSpecifier */:
 			return viewArrayRankSpecifier(data, tree);
-		case 335 /* NullableType */:
+		case 336 /* NullableType */:
 			return viewNullableType(data, tree);
-		case 336 /* PointerType */:
+		case 337 /* PointerType */:
 			return viewPointerType(data, tree);
-		case 338 /* FunctionPointerType */:
+		case 339 /* FunctionPointerType */:
 			return viewFunctionPointerType(data, tree);
-		case 339 /* CallingConvention */:
+		case 340 /* CallingConvention */:
 			return viewCallingConvention(data, tree);
-		case 340 /* FunctionPointerParameter */:
+		case 341 /* FunctionPointerParameter */:
 			return viewFunctionPointerParameter(data, tree);
-		case 342 /* RefType */:
+		case 343 /* RefType */:
 			return viewRefType(data, tree);
-		case 344 /* ScopedType */:
+		case 345 /* ScopedType */:
 			return viewScopedType(data, tree);
-		case 346 /* TupleType */:
+		case 347 /* TupleType */:
 			return viewTupleType(data, tree);
-		case 347 /* TupleElement */:
+		case 348 /* TupleElement */:
 			return viewTupleElement(data, tree);
-		case 350 /* CheckedStatement */:
+		case 351 /* CheckedStatement */:
 			return viewCheckedStatement(data, tree);
-		case 352 /* DoStatement */:
+		case 353 /* DoStatement */:
 			return viewDoStatement(data, tree);
-		case 354 /* ExpressionStatement */:
+		case 355 /* ExpressionStatement */:
 			return viewExpressionStatement(data, tree);
-		case 355 /* FixedStatement */:
+		case 356 /* FixedStatement */:
 			return viewFixedStatement(data, tree);
-		case 356 /* ForStatement */:
+		case 357 /* ForStatement */:
 			return viewForStatement(data, tree);
-		case 358 /* ReturnStatement */:
+		case 359 /* ReturnStatement */:
 			return viewReturnStatement(data, tree);
-		case 359 /* LockStatement */:
+		case 360 /* LockStatement */:
 			return viewLockStatement(data, tree);
-		case 362 /* SwitchBody */:
+		case 363 /* SwitchBody */:
 			return viewSwitchBody(data, tree);
-		case 364 /* ThrowStatement */:
+		case 365 /* ThrowStatement */:
 			return viewThrowStatement(data, tree);
-		case 365 /* TryStatement */:
+		case 366 /* TryStatement */:
 			return viewTryStatement(data, tree);
-		case 366 /* CatchClause */:
+		case 367 /* CatchClause */:
 			return viewCatchClause(data, tree);
-		case 367 /* CatchDeclaration */:
+		case 368 /* CatchDeclaration */:
 			return viewCatchDeclaration(data, tree);
-		case 368 /* CatchFilterClause */:
+		case 369 /* CatchFilterClause */:
 			return viewCatchFilterClause(data, tree);
-		case 369 /* FinallyClause */:
+		case 370 /* FinallyClause */:
 			return viewFinallyClause(data, tree);
-		case 370 /* UnsafeStatement */:
+		case 371 /* UnsafeStatement */:
 			return viewUnsafeStatement(data, tree);
-		case 371 /* UsingStatement */:
+		case 372 /* UsingStatement */:
 			return viewUsingStatement(data, tree);
-		case 372 /* ForeachStatement */:
+		case 373 /* ForeachStatement */:
 			return viewForeachStatement(data, tree);
-		case 375 /* LabeledStatement */:
+		case 376 /* LabeledStatement */:
 			return viewLabeledStatement(data, tree);
-		case 376 /* IfStatement */:
+		case 377 /* IfStatement */:
 			return viewIfStatement(data, tree);
-		case 377 /* WhileStatement */:
+		case 378 /* WhileStatement */:
 			return viewWhileStatement(data, tree);
-		case 378 /* LocalDeclarationStatement */:
+		case 379 /* LocalDeclarationStatement */:
 			return viewLocalDeclarationStatement(data, tree);
-		case 379 /* LocalFunctionStatement */:
+		case 380 /* LocalFunctionStatement */:
 			return viewLocalFunctionStatement(data, tree);
-		case 382 /* ParenthesizedPatternWithDesignation */:
+		case 383 /* ParenthesizedPatternWithDesignation */:
 			return viewParenthesizedPatternWithDesignation(data, tree);
-		case 383 /* ConstantPattern */:
+		case 384 /* ConstantPattern */:
 			return viewConstantPattern(data, tree);
-		case 384 /* ParenthesizedPattern */:
+		case 385 /* ParenthesizedPattern */:
 			return viewParenthesizedPattern(data, tree);
-		case 385 /* VarPattern */:
+		case 386 /* VarPattern */:
 			return viewVarPattern(data, tree);
-		case 386 /* TypePattern */:
+		case 387 /* TypePattern */:
 			return viewTypePattern(data, tree);
-		case 387 /* ListPattern */:
+		case 388 /* ListPattern */:
 			return viewListPattern(data, tree);
-		case 388 /* RecursivePattern */:
+		case 389 /* RecursivePattern */:
 			return viewRecursivePattern(data, tree);
-		case 389 /* PositionalPatternClause */:
+		case 390 /* PositionalPatternClause */:
 			return viewPositionalPatternClause(data, tree);
-		case 390 /* PropertyPatternClause */:
+		case 391 /* PropertyPatternClause */:
 			return viewPropertyPatternClause(data, tree);
-		case 391 /* Subpattern */:
+		case 392 /* Subpattern */:
 			return viewSubpattern(data, tree);
-		case 392 /* RelationalPattern */:
+		case 393 /* RelationalPattern */:
 			return viewRelationalPattern(data, tree);
-		case 393 /* NegatedPattern */:
+		case 394 /* NegatedPattern */:
 			return viewNegatedPattern(data, tree);
-		case 394 /* AndPattern */:
+		case 395 /* AndPattern */:
 			return viewAndPattern(data, tree);
-		case 395 /* OrPattern */:
+		case 396 /* OrPattern */:
 			return viewOrPattern(data, tree);
-		case 396 /* DeclarationPattern */:
+		case 397 /* DeclarationPattern */:
 			return viewDeclarationPattern(data, tree);
-		case 397 /* VariableDesignation */:
+		case 398 /* VariableDesignation */:
 			return viewVariableDesignation(data, tree);
-		case 398 /* ParenthesizedVariableDesignation */:
+		case 399 /* ParenthesizedVariableDesignation */:
 			return viewParenthesizedVariableDesignation(data, tree);
-		case 403 /* AssignmentExpression */:
+		case 404 /* AssignmentExpression */:
 			return viewAssignmentExpression(data, tree);
-		case 404 /* BinaryExpression */:
+		case 405 /* BinaryExpression */:
 			return viewBinaryExpression(data, tree);
-		case 407 /* PointerIndirectionExpression */:
+		case 408 /* PointerIndirectionExpression */:
 			return viewPointerIndirectionExpression(data, tree);
-		case 408 /* QueryExpression */:
+		case 409 /* QueryExpression */:
 			return viewQueryExpression(data, tree);
-		case 409 /* FromClause */:
+		case 410 /* FromClause */:
 			return viewFromClause(data, tree);
-		case 411 /* JoinClause */:
+		case 412 /* JoinClause */:
 			return viewJoinClause(data, tree);
-		case 414 /* JoinIntoClause */:
+		case 415 /* JoinIntoClause */:
 			return viewJoinIntoClause(data, tree);
-		case 415 /* LetClause */:
+		case 416 /* LetClause */:
 			return viewLetClause(data, tree);
-		case 416 /* OrderByClause */:
+		case 417 /* OrderByClause */:
 			return viewOrderByClause(data, tree);
-		case 417 /* WhereClause */:
+		case 418 /* WhereClause */:
 			return viewWhereClause(data, tree);
-		case 419 /* GroupClause */:
+		case 420 /* GroupClause */:
 			return viewGroupClause(data, tree);
-		case 420 /* SelectClause */:
+		case 421 /* SelectClause */:
 			return viewSelectClause(data, tree);
-		case 421 /* ConditionalExpression */:
+		case 422 /* ConditionalExpression */:
 			return viewConditionalExpression(data, tree);
-		case 423 /* AsExpression */:
+		case 424 /* AsExpression */:
 			return viewAsExpression(data, tree);
-		case 424 /* IsExpression */:
+		case 425 /* IsExpression */:
 			return viewIsExpression(data, tree);
-		case 425 /* CastExpression */:
+		case 426 /* CastExpression */:
 			return viewCastExpression(data, tree);
-		case 426 /* CheckedExpression */:
+		case 427 /* CheckedExpression */:
 			return viewCheckedExpression(data, tree);
-		case 427 /* InvocationExpression */:
+		case 428 /* InvocationExpression */:
 			return viewInvocationExpression(data, tree);
-		case 428 /* SwitchExpression */:
+		case 429 /* SwitchExpression */:
 			return viewSwitchExpression(data, tree);
-		case 430 /* SwitchExpressionArm */:
+		case 431 /* SwitchExpressionArm */:
 			return viewSwitchExpressionArm(data, tree);
-		case 431 /* WhenClause */:
+		case 432 /* WhenClause */:
 			return viewWhenClause(data, tree);
-		case 432 /* AwaitExpression */:
+		case 433 /* AwaitExpression */:
 			return viewAwaitExpression(data, tree);
-		case 433 /* ThrowExpression */:
+		case 434 /* ThrowExpression */:
 			return viewThrowExpression(data, tree);
-		case 434 /* ElementAccessExpression */:
+		case 435 /* ElementAccessExpression */:
 			return viewElementAccessExpression(data, tree);
-		case 439 /* Interpolation */:
+		case 440 /* Interpolation */:
 			return viewInterpolation(data, tree);
-		case 440 /* InterpolationAlignmentClause */:
+		case 441 /* InterpolationAlignmentClause */:
 			return viewInterpolationAlignmentClause(data, tree);
-		case 441 /* InterpolationFormatClause */:
+		case 442 /* InterpolationFormatClause */:
 			return viewInterpolationFormatClause(data, tree);
-		case 442 /* MemberAccessExpression */:
+		case 443 /* MemberAccessExpression */:
 			return viewMemberAccessExpression(data, tree);
-		case 443 /* MemberBindingExpression */:
+		case 444 /* MemberBindingExpression */:
 			return viewMemberBindingExpression(data, tree);
-		case 444 /* ObjectCreationExpression */:
+		case 445 /* ObjectCreationExpression */:
 			return viewObjectCreationExpression(data, tree);
-		case 445 /* ParenthesizedExpression */:
+		case 446 /* ParenthesizedExpression */:
 			return viewParenthesizedExpression(data, tree);
-		case 446 /* ParenthesizedLvalueExpression */:
+		case 447 /* ParenthesizedLvalueExpression */:
 			return viewParenthesizedLvalueExpression(data, tree);
-		case 447 /* LambdaExpression */:
+		case 448 /* LambdaExpression */:
 			return viewLambdaExpression(data, tree);
-		case 450 /* ArrayCreationExpression */:
+		case 451 /* ArrayCreationExpression */:
 			return viewArrayCreationExpression(data, tree);
-		case 451 /* AnonymousMethodExpression */:
+		case 452 /* AnonymousMethodExpression */:
 			return viewAnonymousMethodExpression(data, tree);
-		case 452 /* AnonymousObjectCreationExpression */:
+		case 453 /* AnonymousObjectCreationExpression */:
 			return viewAnonymousObjectCreationExpression(data, tree);
-		case 454 /* ImplicitArrayCreationExpression */:
+		case 455 /* ImplicitArrayCreationExpression */:
 			return viewImplicitArrayCreationExpression(data, tree);
-		case 455 /* ImplicitObjectCreationExpression */:
+		case 456 /* ImplicitObjectCreationExpression */:
 			return viewImplicitObjectCreationExpression(data, tree);
-		case 456 /* ImplicitStackallocExpression */:
+		case 457 /* ImplicitStackallocExpression */:
 			return viewImplicitStackallocExpression(data, tree);
-		case 457 /* CollectionExpression */:
+		case 458 /* CollectionExpression */:
 			return viewCollectionExpression(data, tree);
-		case 458 /* CollectionElement */:
+		case 459 /* CollectionElement */:
 			return viewCollectionElement(data, tree);
-		case 459 /* ExpressionElement */:
+		case 460 /* ExpressionElement */:
 			return viewExpressionElement(data, tree);
-		case 460 /* SpreadElement */:
+		case 461 /* SpreadElement */:
 			return viewSpreadElement(data, tree);
-		case 461 /* InitializerExpression */:
+		case 462 /* InitializerExpression */:
 			return viewInitializerExpression(data, tree);
-		case 462 /* DeclarationExpression */:
+		case 463 /* DeclarationExpression */:
 			return viewDeclarationExpression(data, tree);
-		case 463 /* DefaultExpression */:
+		case 464 /* DefaultExpression */:
 			return viewDefaultExpression(data, tree);
-		case 464 /* WithExpression */:
+		case 465 /* WithExpression */:
 			return viewWithExpression(data, tree);
-		case 466 /* WithInitializer */:
+		case 467 /* WithInitializer */:
 			return viewWithInitializer(data, tree);
-		case 467 /* SizeofExpression */:
+		case 468 /* SizeofExpression */:
 			return viewSizeofExpression(data, tree);
-		case 468 /* TypeofExpression */:
+		case 469 /* TypeofExpression */:
 			return viewTypeofExpression(data, tree);
-		case 469 /* MakerefExpression */:
+		case 470 /* MakerefExpression */:
 			return viewMakerefExpression(data, tree);
-		case 470 /* RefExpression */:
+		case 471 /* RefExpression */:
 			return viewRefExpression(data, tree);
-		case 471 /* ReftypeExpression */:
+		case 472 /* ReftypeExpression */:
 			return viewReftypeExpression(data, tree);
-		case 472 /* RefvalueExpression */:
+		case 473 /* RefvalueExpression */:
 			return viewRefvalueExpression(data, tree);
-		case 473 /* StackallocExpression */:
+		case 474 /* StackallocExpression */:
 			return viewStackallocExpression(data, tree);
-		case 474 /* RangeExpression */:
+		case 475 /* RangeExpression */:
 			return viewRangeExpression(data, tree);
-		case 475 /* TupleExpression */:
+		case 476 /* TupleExpression */:
 			return viewTupleExpression(data, tree);
-		case 480 /* StringLiteral */:
+		case 481 /* StringLiteral */:
 			return viewStringLiteral(data, tree);
 		case 138 /* StringLiteralEncoding */:
 			return viewStringLiteralEncoding(data, tree);
-		case 483 /* RawStringLiteral */:
+		case 484 /* RawStringLiteral */:
 			return viewRawStringLiteral(data, tree);
 		case 139 /* RawStringLiteralText */:
 			return viewRawStringLiteralText(data, tree);
-		case 485 /* PreprocIf */:
+		case 486 /* PreprocIf */:
 			return viewPreprocIf(data, tree);
-		case 486 /* PreprocElse */:
+		case 487 /* PreprocElse */:
 			return viewPreprocElse(data, tree);
-		case 487 /* PreprocElif */:
+		case 488 /* PreprocElif */:
 			return viewPreprocElif(data, tree);
-		case 488 /* PreprocIfInTopLevel */:
+		case 489 /* PreprocIfInTopLevel */:
 			return viewPreprocIfInTopLevel(data, tree);
-		case 489 /* PreprocElseInTopLevel */:
+		case 490 /* PreprocElseInTopLevel */:
 			return viewPreprocElseInTopLevel(data, tree);
-		case 490 /* PreprocElifInTopLevel */:
+		case 491 /* PreprocElifInTopLevel */:
 			return viewPreprocElifInTopLevel(data, tree);
-		case 491 /* PreprocIfInExpression */:
+		case 492 /* PreprocIfInExpression */:
 			return viewPreprocIfInExpression(data, tree);
-		case 492 /* PreprocElseInExpression */:
+		case 493 /* PreprocElseInExpression */:
 			return viewPreprocElseInExpression(data, tree);
-		case 493 /* PreprocElifInExpression */:
+		case 494 /* PreprocElifInExpression */:
 			return viewPreprocElifInExpression(data, tree);
-		case 494 /* PreprocIfInEnumMemberDeclaration */:
+		case 495 /* PreprocIfInEnumMemberDeclaration */:
 			return viewPreprocIfInEnumMemberDeclaration(data, tree);
-		case 495 /* PreprocElseInEnumMemberDeclaration */:
+		case 496 /* PreprocElseInEnumMemberDeclaration */:
 			return viewPreprocElseInEnumMemberDeclaration(data, tree);
-		case 496 /* PreprocElifInEnumMemberDeclaration */:
+		case 497 /* PreprocElifInEnumMemberDeclaration */:
 			return viewPreprocElifInEnumMemberDeclaration(data, tree);
-		case 497 /* PreprocIfInAttributeList */:
+		case 498 /* PreprocIfInAttributeList */:
 			return viewPreprocIfInAttributeList(data, tree);
-		case 498 /* PreprocElseInAttributeList */:
+		case 499 /* PreprocElseInAttributeList */:
 			return viewPreprocElseInAttributeList(data, tree);
-		case 499 /* PreprocElifInAttributeList */:
+		case 500 /* PreprocElifInAttributeList */:
 			return viewPreprocElifInAttributeList(data, tree);
-		case 501 /* PreprocParenthesizedExpression */:
+		case 502 /* PreprocParenthesizedExpression */:
 			return viewPreprocParenthesizedExpression(data, tree);
-		case 502 /* UnaryExpression */:
+		case 503 /* UnaryExpression */:
 			return viewUnaryExpression(data, tree);
-		case 503 /* PreprocBinaryExpression */:
+		case 504 /* PreprocBinaryExpression */:
 			return viewPreprocBinaryExpression(data, tree);
-		case 504 /* PreprocRegion */:
+		case 505 /* PreprocRegion */:
 			return viewPreprocRegion(data, tree);
-		case 505 /* PreprocEndregion */:
+		case 506 /* PreprocEndregion */:
 			return viewPreprocEndregion(data, tree);
-		case 506 /* PreprocLine */:
+		case 507 /* PreprocLine */:
 			return viewPreprocLine(data, tree);
-		case 507 /* PreprocPragma */:
+		case 508 /* PreprocPragma */:
 			return viewPreprocPragma(data, tree);
-		case 508 /* PreprocNullable */:
+		case 509 /* PreprocNullable */:
 			return viewPreprocNullable(data, tree);
-		case 509 /* PreprocError */:
+		case 510 /* PreprocError */:
 			return viewPreprocError(data, tree);
-		case 510 /* PreprocWarning */:
+		case 511 /* PreprocWarning */:
 			return viewPreprocWarning(data, tree);
-		case 511 /* PreprocDefine */:
+		case 512 /* PreprocDefine */:
 			return viewPreprocDefine(data, tree);
-		case 512 /* PreprocUndef */:
+		case 513 /* PreprocUndef */:
 			return viewPreprocUndef(data, tree);
 		case 164 /* ShebangDirective */:
 			return viewShebangDirective(data, tree);
@@ -13386,169 +13653,179 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewCommentArm1(data, tree);
 		case 168 /* CommentArm2 */:
 			return viewCommentArm2(data, tree);
-		case 513 /* EnumMemberDeclarationListElements */:
+		case 514 /* EnumMemberDeclarationListElements */:
 			return viewEnumMemberDeclarationListElements(data, tree);
-		case 515 /* Arguments */:
+		case 516 /* Arguments */:
 			return viewArguments(data, tree);
-		case 516 /* ListPatternElements */:
+		case 517 /* ListPatternElements */:
 			return viewListPatternElements(data, tree);
-		case 517 /* Subpatterns */:
+		case 518 /* Subpatterns */:
 			return viewSubpatterns(data, tree);
-		case 518 /* SwitchExpressionArms */:
+		case 519 /* SwitchExpressionArms */:
 			return viewSwitchExpressionArms(data, tree);
-		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* AnonymousObjectMemberDeclarators */:
 			return viewAnonymousObjectMemberDeclarators(data, tree);
-		case 520 /* CollectionElements */:
+		case 521 /* CollectionElements */:
 			return viewCollectionElements(data, tree);
-		case 521 /* Expressions */:
+		case 522 /* Expressions */:
 			return viewExpressions(data, tree);
-		case 522 /* WithInitializers */:
+		case 523 /* WithInitializers */:
 			return viewWithInitializers(data, tree);
-		case 523 /* PreprocLineArm1 */:
+		case 524 /* PreprocLineArm1 */:
 			return viewPreprocLineArm1(data, tree);
-		case 524 /* PreprocLineArm2 */:
+		case 525 /* PreprocLineArm2 */:
 			return viewPreprocLineArm2(data, tree);
-		case 525 /* PreprocPragmaArm1 */:
+		case 526 /* PreprocPragmaArm1 */:
 			return viewPreprocPragmaArm1(data, tree);
-		case 526 /* PreprocPragmaArm2 */:
+		case 527 /* PreprocPragmaArm2 */:
 			return viewPreprocPragmaArm2(data, tree);
-		case 527 /* PropertyDeclarationArm */:
+		case 528 /* PropertyDeclarationArm */:
 			return viewPropertyDeclarationArm(data, tree);
-		case 528 /* CallingConventionArm */:
+		case 529 /* CallingConventionArm */:
 			return viewCallingConventionArm(data, tree);
-		case 529 /* AnonymousObjectMemberDeclaratorArm */:
+		case 530 /* AnonymousObjectMemberDeclaratorArm */:
 			return viewAnonymousObjectMemberDeclaratorArm(data, tree);
-		case 537 /* SlicePattern */:
+		case 532 /* StatementExpressionList */:
+			return viewStatementExpressionList(data, tree);
+		case 533 /* InterfaceBase */:
+			return viewInterfaceBase(data, tree);
+		case 534 /* EnumBase */:
+			return viewEnumBase(data, tree);
+		case 542 /* SlicePattern */:
 			return viewSlicePattern(data, tree);
-		case 540 /* NamedArgument */:
+		case 545 /* NamedArgument */:
 			return viewNamedArgument(data, tree);
-		case 541 /* ReferenceArgument */:
+		case 546 /* ReferenceArgument */:
 			return viewReferenceArgument(data, tree);
-		case 542 /* NamedAttributeArgument */:
+		case 547 /* NamedAttributeArgument */:
 			return viewNamedAttributeArgument(data, tree);
-		case 543 /* PositionalAttributeArgument */:
+		case 548 /* PositionalAttributeArgument */:
 			return viewPositionalAttributeArgument(data, tree);
-		case 545 /* Modifiers */:
+		case 551 /* Modifiers */:
 			return viewModifiers(data, tree);
-		case 546 /* QueryContinuation */:
+		case 552 /* QueryContinuation */:
 			return viewQueryContinuation(data, tree);
-		case 547 /* ForeachVariableDeclaration */:
+		case 553 /* ForeachVariableDeclaration */:
 			return viewForeachVariableDeclaration(data, tree);
-		case 548 /* UsingDirectiveAlias */:
+		case 554 /* UsingDirectiveAlias */:
 			return viewUsingDirectiveAlias(data, tree);
-		case 549 /* UsingDirectiveNamespace */:
+		case 555 /* UsingDirectiveNamespace */:
 			return viewUsingDirectiveNamespace(data, tree);
-		case 551 /* Ordering */:
+		case 557 /* Ordering */:
 			return viewOrdering(data, tree);
-		case 552 /* SwitchStatementParenthesized */:
+		case 558 /* SwitchStatementParenthesized */:
 			return viewSwitchStatementParenthesized(data, tree);
-		case 553 /* SwitchStatementTuple */:
+		case 559 /* SwitchStatementTuple */:
 			return viewSwitchStatementTuple(data, tree);
-		case 554 /* TypeParameterConstraintClass */:
+		case 560 /* TypeParameterConstraintClass */:
 			return viewTypeParameterConstraintClass(data, tree);
-		case 558 /* TypeParameterConstraintDefault */:
+		case 564 /* TypeParameterConstraintDefault */:
 			return viewTypeParameterConstraintDefault(data, tree);
-		case 210 /* IntegerLiteralDecimal */:
+		case 211 /* IntegerLiteralDecimal */:
 			return viewIntegerLiteralDecimal(data, tree);
-		case 211 /* IntegerLiteralHex */:
+		case 212 /* IntegerLiteralHex */:
 			return viewIntegerLiteralHex(data, tree);
-		case 212 /* IntegerLiteralBinary */:
+		case 213 /* IntegerLiteralBinary */:
 			return viewIntegerLiteralBinary(data, tree);
-		case 213 /* RealLiteralPoint */:
+		case 214 /* RealLiteralPoint */:
 			return viewRealLiteralPoint(data, tree);
-		case 214 /* RealLiteralLeadingPoint */:
+		case 215 /* RealLiteralLeadingPoint */:
 			return viewRealLiteralLeadingPoint(data, tree);
-		case 215 /* RealLiteralScientific */:
+		case 216 /* RealLiteralScientific */:
 			return viewRealLiteralScientific(data, tree);
-		case 216 /* RealLiteralSuffixed */:
+		case 217 /* RealLiteralSuffixed */:
 			return viewRealLiteralSuffixed(data, tree);
-		case 559 /* InterpolatedStringExpressionRegular */:
+		case 565 /* InterpolatedStringExpressionRegular */:
 			return viewInterpolatedStringExpressionRegular(data, tree);
-		case 560 /* InterpolatedStringExpressionVerbatim */:
+		case 566 /* InterpolatedStringExpressionVerbatim */:
 			return viewInterpolatedStringExpressionVerbatim(data, tree);
-		case 561 /* InterpolatedStringExpressionRaw */:
+		case 567 /* InterpolatedStringExpressionRaw */:
 			return viewInterpolatedStringExpressionRaw(data, tree);
-		case 562 /* PostfixUnaryExpressionUpdate */:
+		case 568 /* BaseListClass */:
+			return viewBaseListClass(data, tree);
+		case 569 /* BaseListInterfaces */:
+			return viewBaseListInterfaces(data, tree);
+		case 570 /* PostfixUnaryExpressionUpdate */:
 			return viewPostfixUnaryExpressionUpdate(data, tree);
-		case 563 /* PostfixUnaryExpressionNonNull */:
+		case 571 /* PostfixUnaryExpressionNonNull */:
 			return viewPostfixUnaryExpressionNonNull(data, tree);
-		case 564 /* PrefixUnaryExpressionOperator */:
+		case 572 /* PrefixUnaryExpressionOperator */:
 			return viewPrefixUnaryExpressionOperator(data, tree);
-		case 565 /* PrefixUnaryExpressionUpdate */:
+		case 573 /* PrefixUnaryExpressionUpdate */:
 			return viewPrefixUnaryExpressionUpdate(data, tree);
-		case 566 /* PrefixUnaryExpressionReference */:
+		case 574 /* PrefixUnaryExpressionReference */:
 			return viewPrefixUnaryExpressionReference(data, tree);
-		case 567 /* AttributeListPlain */:
+		case 575 /* AttributeListPlain */:
 			return viewAttributeListPlain(data, tree);
-		case 569 /* YieldStatementReturn */:
+		case 577 /* YieldStatementReturn */:
 			return viewYieldStatementReturn(data, tree);
-		case 223 /* CharacterLiteralPlain */:
+		case 224 /* CharacterLiteralPlain */:
 			return viewCharacterLiteralPlain(data, tree);
-		case 224 /* CharacterLiteralEscapedSimple */:
+		case 225 /* CharacterLiteralEscapedSimple */:
 			return viewCharacterLiteralEscapedSimple(data, tree);
-		case 225 /* CharacterLiteralEscapedHex */:
+		case 226 /* CharacterLiteralEscapedHex */:
 			return viewCharacterLiteralEscapedHex(data, tree);
-		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+		case 227 /* CharacterLiteralEscapedUnicodeFixed */:
 			return viewCharacterLiteralEscapedUnicodeFixed(data, tree);
-		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+		case 228 /* CharacterLiteralEscapedUnicodeWide */:
 			return viewCharacterLiteralEscapedUnicodeWide(data, tree);
-		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceSimple */:
 			return viewEscapeSequenceSimple(data, tree);
-		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceHex */:
 			return viewEscapeSequenceHex(data, tree);
-		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeFixed */:
 			return viewEscapeSequenceUnicodeFixed(data, tree);
-		case 231 /* EscapeSequenceUnicodeWide */:
+		case 232 /* EscapeSequenceUnicodeWide */:
 			return viewEscapeSequenceUnicodeWide(data, tree);
-		case 232 /* VerbatimStringLiteralText */:
+		case 233 /* VerbatimStringLiteralText */:
 			return viewVerbatimStringLiteralText(data, tree);
-		case 233 /* VerbatimStringLiteralBytes */:
+		case 234 /* VerbatimStringLiteralBytes */:
 			return viewVerbatimStringLiteralBytes(data, tree);
-		case 572 /* EnumDeclarationWithBody */:
+		case 580 /* EnumDeclarationWithBody */:
 			return viewEnumDeclarationWithBody(data, tree);
-		case 573 /* EnumDeclarationWithoutBody */:
+		case 581 /* EnumDeclarationWithoutBody */:
 			return viewEnumDeclarationWithoutBody(data, tree);
-		case 574 /* DeclarationListBodyWithBody */:
+		case 582 /* DeclarationListBodyWithBody */:
 			return viewDeclarationListBodyWithBody(data, tree);
-		case 576 /* RecordDeclarationClass */:
+		case 584 /* RecordDeclarationClass */:
 			return viewRecordDeclarationClass(data, tree);
-		case 577 /* RecordDeclarationStruct */:
+		case 585 /* RecordDeclarationStruct */:
 			return viewRecordDeclarationStruct(data, tree);
-		case 578 /* ConditionalAccessExpressionMember */:
+		case 586 /* ConditionalAccessExpressionMember */:
 			return viewConditionalAccessExpressionMember(data, tree);
-		case 579 /* ConditionalAccessExpressionSubscript */:
+		case 587 /* ConditionalAccessExpressionSubscript */:
 			return viewConditionalAccessExpressionSubscript(data, tree);
-		case 580 /* SwitchSectionCase */:
+		case 588 /* SwitchSectionCase */:
 			return viewSwitchSectionCase(data, tree);
-		case 581 /* SwitchSectionDefault */:
+		case 589 /* SwitchSectionDefault */:
 			return viewSwitchSectionDefault(data, tree);
-		case 582 /* GotoStatementLabel */:
+		case 590 /* GotoStatementLabel */:
 			return viewGotoStatementLabel(data, tree);
-		case 583 /* GotoStatementCase */:
+		case 591 /* GotoStatementCase */:
 			return viewGotoStatementCase(data, tree);
-		case 238 /* InterpolationVerbatimStart */:
+		case 239 /* InterpolationVerbatimStart */:
 			return viewInterpolationVerbatimStart(data, tree);
-		case 239 /* InterpolationRawStart */:
+		case 240 /* InterpolationRawStart */:
 			return viewInterpolationRawStart(data, tree);
-		case 240 /* InterpolationStartQuote */:
+		case 241 /* InterpolationStartQuote */:
 			return viewInterpolationStartQuote(data, tree);
-		case 241 /* InterpolationEndQuote */:
+		case 242 /* InterpolationEndQuote */:
 			return viewInterpolationEndQuote(data, tree);
-		case 242 /* InterpolationOpenBrace */:
+		case 243 /* InterpolationOpenBrace */:
 			return viewInterpolationOpenBrace(data, tree);
-		case 243 /* InterpolationCloseBrace */:
+		case 244 /* InterpolationCloseBrace */:
 			return viewInterpolationCloseBrace(data, tree);
-		case 245 /* RawStringStart */:
+		case 246 /* RawStringStart */:
 			return viewRawStringStart(data, tree);
-		case 246 /* RawStringEnd */:
+		case 247 /* RawStringEnd */:
 			return viewRawStringEnd(data, tree);
-		case 261 /* ListAttribute */:
+		case 262 /* ListAttribute */:
 			return viewListAttribute(data, tree);
-		case 568 /* ListAttribute */:
+		case 576 /* ListAttribute */:
 			return viewListAttribute(data, tree);
-		case 637 /* ElementBindingExpression */:
+		case 649 /* ElementBindingExpression */:
 			return viewElementBindingExpression(data, tree);
-		case 638 /* InterpolationQuote */:
+		case 650 /* InterpolationQuote */:
 			return viewInterpolationQuote(data, tree);
 	}
 	return undefined;
@@ -13563,17 +13840,14 @@ export const nativeSlots: NativeSlots = Object.freeze({
 	[TSKindId.ClassDeclaration]: Object.freeze({
 		typeParameters(this: object) {
 			return viewClassDeclaration$typeParameters$native.call(this as RecordHandle);
-		},
-		baseList(this: object) {
-			return viewClassDeclaration$baseList$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.StructDeclaration]: Object.freeze({
 		typeParameters(this: object) {
 			return viewStructDeclaration$typeParameters$native.call(this as RecordHandle);
 		},
-		baseList(this: object) {
-			return viewStructDeclaration$baseList$native.call(this as RecordHandle);
+		interfaceBase(this: object) {
+			return viewStructDeclaration$interfaceBase$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.EnumMemberDeclarationList]: Object.freeze({
@@ -13585,8 +13859,8 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		typeParameters(this: object) {
 			return viewInterfaceDeclaration$typeParameters$native.call(this as RecordHandle);
 		},
-		baseList(this: object) {
-			return viewInterfaceDeclaration$baseList$native.call(this as RecordHandle);
+		interfaceBase(this: object) {
+			return viewInterfaceDeclaration$interfaceBase$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.DelegateDeclaration]: Object.freeze({
@@ -13683,7 +13957,12 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewGenericName$typeArgumentList$native.call(this as RecordHandle);
 		}
 	}),
-	[586]: Object.freeze({
+	[597]: Object.freeze({
+		typeArgumentList(this: object) {
+			return viewGenericName$typeArgumentList$native.call(this as RecordHandle);
+		}
+	}),
+	[593]: Object.freeze({
 		typeArgumentList(this: object) {
 			return viewGenericName$typeArgumentList$native.call(this as RecordHandle);
 		}
@@ -13696,6 +13975,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 	[TSKindId.CheckedStatement]: Object.freeze({
 		block(this: object) {
 			return viewCheckedStatement$block$native.call(this as RecordHandle);
+		}
+	}),
+	[TSKindId.ForStatement]: Object.freeze({
+		update(this: object) {
+			return viewForStatement$update$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.TryStatement]: Object.freeze({
@@ -13831,16 +14115,16 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.EnumDeclarationWithBody]: Object.freeze({
-		baseList(this: object) {
-			return viewEnumDeclarationWithBody$baseList$native.call(this as RecordHandle);
+		enumBase(this: object) {
+			return viewEnumDeclarationWithBody$enumBase$native.call(this as RecordHandle);
 		},
 		body(this: object) {
 			return viewEnumDeclarationWithBody$body$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.EnumDeclarationWithoutBody]: Object.freeze({
-		baseList(this: object) {
-			return viewEnumDeclarationWithoutBody$baseList$native.call(this as RecordHandle);
+		enumBase(this: object) {
+			return viewEnumDeclarationWithoutBody$enumBase$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.DeclarationListBodyWithBody]: Object.freeze({
@@ -13851,17 +14135,14 @@ export const nativeSlots: NativeSlots = Object.freeze({
 	[TSKindId.RecordDeclarationClass]: Object.freeze({
 		typeParameters(this: object) {
 			return viewRecordDeclarationClass$typeParameters$native.call(this as RecordHandle);
-		},
-		baseList(this: object) {
-			return viewRecordDeclarationClass$baseList$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.RecordDeclarationStruct]: Object.freeze({
 		typeParameters(this: object) {
 			return viewRecordDeclarationStruct$typeParameters$native.call(this as RecordHandle);
 		},
-		baseList(this: object) {
-			return viewRecordDeclarationStruct$baseList$native.call(this as RecordHandle);
+		interfaceBase(this: object) {
+			return viewRecordDeclarationStruct$interfaceBase$native.call(this as RecordHandle);
 		}
 	}),
 	[TSKindId.ConditionalAccessExpressionMember]: Object.freeze({

@@ -656,25 +656,25 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 		const classOf = (bases: string): any => py.parse(`class C(${bases}):\n    pass\n`).statements()[0];
 
 		it.each([
-			['a setter of the parsed node that holds the list', (node: unknown) => classOf('a, b').$with.bases({ delimiter: Trailing }, node)],
-			['a setter of a parsed node with no list', (node: unknown) => py.parse('class C:\n    pass\n').statements()[0].$with.bases({ delimiter: Trailing }, node)],
-			['a builder in a draft', (node: unknown) => edited(classOf('a, b'), (draft, builders) => void (draft.bases = builders.argumentList({ delimiter: Trailing }, node)))]
+			['a setter of the parsed node that holds the list', (node: unknown) => classOf('a, b').$with.superclasses({ delimiter: Trailing }, node)],
+			['a setter of a parsed node with no list', (node: unknown) => py.parse('class C:\n    pass\n').statements()[0].$with.superclasses({ delimiter: Trailing }, node)],
+			['a builder in a draft', (node: unknown) => edited(classOf('a, b'), (draft, builders) => void (draft.superclasses = builders.argumentList({ delimiter: Trailing }, node)))]
 		] as const)('moves there, with what was read from it before: %s', (_, holding) => {
 			const node = attribute();
 			const object = node.object();
 			const made = holding(node);
-			expect([flat(made), isAt(node, made.bases()[0]), isAt(object, made.bases()[0].object())]).toEqual(['class C(m.n,): pass', [true, true], [true, true]]);
+			expect([flat(made), isAt(node, made.superclasses()[0]), isAt(object, made.superclasses()[0].object())]).toEqual(['class C(m.n,): pass', [true, true], [true, true]]);
 			update(node, (draft, builders) => void (draft.property = builders.identifier('z')));
 			expect(flat(made)).toBe('class C(m.z,): pass');
 		});
 
 		it.each([
-			['outside a draft', (list: unknown) => classOf('a').$with.bases(py.build.argumentList(py.build.argumentListElements({ delimiter: Trailing }, list)))],
-			['in one', (list: unknown) => edited(classOf('a'), (draft, builders) => void (draft.bases = builders.argumentList(builders.argumentListElements({ delimiter: Trailing }, list))))]
+			['outside a draft', (list: unknown) => classOf('a').$with.superclasses(py.build.argumentList(py.build.argumentListElements({ delimiter: Trailing }, list)))],
+			['in one', (list: unknown) => edited(classOf('a'), (draft, builders) => void (draft.superclasses = builders.argumentList(builders.argumentListElements({ delimiter: Trailing }, list))))]
 		] as const)('is another list than the one its builder was given with them, %s', (_, holding) => {
 			const list = py.build.argumentListElements(attribute());
 			const made = holding(list);
-			expect([flat(made), flat(list), isAt(list[0], made.bases()[0])]).toEqual(['class C(m.n,): pass', 'm.n', [false, false]]);
+			expect([flat(made), flat(list), isAt(list[0], made.superclasses()[0])]).toEqual(['class C(m.n,): pass', 'm.n', [false, false]]);
 			update(list, (draft, builders) => void draft.push(builders.identifier('q')));
 			expect([flat(made), flat(list)]).toEqual(['class C(m.n,): pass', 'm.n, q']);
 		});
@@ -690,7 +690,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 
 			it('is refused when the callback changes the list afterwards', () =>
 				changedWith((draft, builders, list, change) => {
-					draft.bases = builders.argumentList(builders.argumentListElements({ delimiter: Trailing }, list));
+					draft.superclasses = builders.argumentList(builders.argumentListElements({ delimiter: Trailing }, list));
 					change();
 				}));
 
@@ -698,7 +698,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 				changedWith((draft, builders, list, change) => {
 					const trailing = builders.argumentListElements({ delimiter: Trailing }, list);
 					change();
-					draft.bases = builders.argumentList(builders.argumentListElements({ delimiter: Delimiter.None }, trailing));
+					draft.superclasses = builders.argumentList(builders.argumentListElements({ delimiter: Delimiter.None }, trailing));
 				}));
 		});
 	});

@@ -150,11 +150,6 @@ export function buildNamedExpression(config: T.NamedExpression.Config): T.NamedE
 	return stageNode(TSKindId.NamedExpression as const, { _left, _right }) as unknown as T.NamedExpression.Bound;
 }
 
-export function buildNamedExpressionLhs(config: T.NamedExpressionLhs.Config): T.NamedExpressionLhs.Bound {
-	const { _identifier } = D.buildNamedExpressionLhs$data(config);
-	return stageNode(TSKindId.NamedExpressionLhs as const, { _identifier }) as unknown as T.NamedExpressionLhs.Bound;
-}
-
 export function buildReturnStatement(value?: Admit<T.Expression | T.ExpressionList>): T.ReturnStatement.Bound {
 	const { _expressions } = D.buildReturnStatement$data(value);
 	return stageNode(TSKindId.ReturnStatement as const, { _expressions }) as unknown as T.ReturnStatement.Bound;
@@ -398,7 +393,7 @@ export function buildTypeAliasStatement(config: T.TypeAliasStatement.Config): T.
 }
 
 export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
-	const { _name, _type_parameters, _bases, _body } = D.buildClassDefinition$data(
+	const { _name, _type_parameters, _superclasses, _body } = D.buildClassDefinition$data(
 		config,
 		buildTypeParams,
 		buildTypeParamsItems
@@ -406,7 +401,7 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 	return stageNode(TSKindId.ClassDefinition as const, {
 		_name,
 		_type_parameters,
-		_bases,
+		_superclasses,
 		_body
 	}) as unknown as T.ClassDefinition.Bound;
 }
@@ -2646,8 +2641,6 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildExpressionStatement(slots._content as never);
 		case 151 /* NamedExpression */:
 			return R.buildNamedExpression({ left: slots._left, right: slots._right } as never);
-		case 152 /* NamedExpressionLhs */:
-			return R.buildNamedExpressionLhs({ identifier: slots._identifier } as never);
 		case 153 /* ReturnStatement */:
 			return R.buildReturnStatement(slots._expressions as never);
 		case 154 /* DeleteStatement */:
@@ -2738,7 +2731,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildClassDefinition({
 				name: slots._name,
 				typeParameters: slots._type_parameters,
-				bases: slots._bases,
+				superclasses: slots._superclasses,
 				body: slots._body
 			} as never);
 		case 183 /* TypeParameter */:
@@ -3186,7 +3179,6 @@ export function hasDraft(kind: number): boolean {
 		case 149 /* AssertStatement */:
 		case 150 /* ExpressionStatement */:
 		case 151 /* NamedExpression */:
-		case 152 /* NamedExpressionLhs */:
 		case 153 /* ReturnStatement */:
 		case 154 /* DeleteStatement */:
 		case 155 /* RaiseStatement */:
@@ -3789,7 +3781,7 @@ export function listAt(kind: number, slot: string): number | undefined {
 		case 170 /* WithStatement */:
 			return slot === 'resources' ? 308 /* WithClauseBare */ : undefined;
 		case 182 /* ClassDefinition */:
-			return slot === 'bases' ? 185 /* ArgumentList */ : undefined;
+			return slot === 'superclasses' ? 185 /* ArgumentList */ : undefined;
 		case 206 /* DefaultParameter */:
 			return slot === 'name' ? 204 /* TuplePattern */ : undefined;
 		case 229 /* Call */:

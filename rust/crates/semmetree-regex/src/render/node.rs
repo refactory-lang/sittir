@@ -746,7 +746,7 @@ impl ::semmetree_core::render::Render for LookaheadAssertionOperatorNodeSlot {
 pub enum CharacterClassClassAtomsNodeSlot {
     #[kind(kind::CLASS_CHARACTER, kind::DASH)]
     ClassCharacter(ClassCharacterNode),
-    #[kind(kind::BSLASH_DASH, kind::IDENTITY_ESCAPE)]
+    #[kind(kind::IDENTITY_ESCAPE, kind::BSLASH_DASH)]
     IdentityEscape(IdentityEscapeNode),
     #[kind(kind::CHARACTER_CLASS_ESCAPE)]
     CharacterClassEscape(CharacterClassEscapeNode),

@@ -2979,49 +2979,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "+-"
-			}
+			"name": "value"
 		},
 		{
 			"kind": "seam",
 			"field": "extends_clause_after"
-		}
-	],
-	"extends_clause_single": [
-		{
-			"kind": "seam",
-			"field": "extends_clause_single_before"
-		},
-		{
-			"kind": "slot",
-			"name": "value"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "type_arguments",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "type_arguments",
-							"join": {
-								"previous": false,
-								"next": true,
-								"ends": "<"
-							}
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "extends_clause_single_after"
 		}
 	],
 	"extends_type_clause": [
@@ -9781,8 +9743,7 @@
 			"name": "types",
 			"join": {
 				"previous": true,
-				"next": true,
-				"ends": "-"
+				"next": false
 			}
 		},
 		{

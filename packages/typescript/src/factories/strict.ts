@@ -103,7 +103,6 @@ export {
 	buildSatisfiesExpression,
 	buildInstantiationExpression,
 	buildExtendsClause,
-	buildExtendsClauseSingle,
 	buildImplementsClause,
 	buildAmbientDeclaration,
 	buildAbstractClassDeclaration,

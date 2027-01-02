@@ -200,9 +200,9 @@ describe('exactSetsOf, typescript', () => {
 	});
 
 	it('puts an unclaimed kind in unmapped and never in raw', () => {
-		const set = setIn(typescript, 'clause.extends', 'types');
-		expect(set.unmapped).toContain('typescript:extends_clause_single');
-		expect(set.raw.map((arm) => arm.kind)).not.toContain('extends_clause_single');
+		const set = setIn(typescript, 'type.expression.unary.typeof', 'expression');
+		expect(set.unmapped).toContain('typescript:type_query_subscript_expression');
+		expect(set.raw.map((arm) => arm.kind)).not.toContain('type_query_subscript_expression');
 	});
 
 	it("leaves a private name unmapped where no seat reads it by its content: beside in, where a member's name is one", () => {

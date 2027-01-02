@@ -1,4 +1,3 @@
-export type * from './declaration.ts';
 export type * from './expression.ts';
 
 import type { Classes } from '../index.ts';

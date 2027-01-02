@@ -1024,10 +1024,10 @@
               "members": [
                 {
                   "type": "FIELD",
-                  "name": "base_list",
+                  "name": "interface_base",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "base_list"
+                    "name": "interface_base"
                   },
                   "annotations": {
                     "fieldSource": "override"
@@ -1129,8 +1129,15 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "base_list"
+              "type": "FIELD",
+              "name": "enum_base",
+              "content": {
+                "type": "SYMBOL",
+                "name": "enum_base"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
             },
             {
               "type": "BLANK"
@@ -1304,8 +1311,15 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "base_list"
+              "type": "FIELD",
+              "name": "interface_base",
+              "content": {
+                "type": "SYMBOL",
+                "name": "interface_base"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
             },
             {
               "type": "BLANK"
@@ -1704,13 +1718,10 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "callee",
+          "name": "type",
           "content": {
             "type": "SYMBOL",
             "name": "_name"
-          },
-          "annotations": {
-            "fieldSource": "override"
           }
         },
         {
@@ -2014,62 +2025,22 @@
       ]
     },
     "base_list": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "STRING",
-          "value": ":"
-        },
-        {
-          "type": "FIELD",
-          "name": "type",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "primary_constructor_base_type"
-              }
-            ]
-          },
+          "type": "SYMBOL",
+          "name": "base_list_class",
           "annotations": {
-            "fieldSource": "override"
+            "variant": "class",
+            "variantOf": "base_list"
           }
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "FIELD",
-                "name": "type",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "type"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "primary_constructor_base_type"
-                    }
-                  ]
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              }
-            ]
+          "type": "SYMBOL",
+          "name": "base_list_interfaces",
+          "annotations": {
+            "variant": "interfaces",
+            "variantOf": "base_list"
           }
         }
       ]
@@ -2766,15 +2737,8 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
-              "name": "initializer",
-              "content": {
-                "type": "SYMBOL",
-                "name": "constructor_initializer"
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
+              "type": "SYMBOL",
+              "name": "constructor_initializer"
             },
             {
               "type": "BLANK"
@@ -4417,8 +4381,22 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "SYMBOL",
-            "name": "_identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_interface_identifier"
+                },
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_class_identifier"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -5949,7 +5927,7 @@
                   },
                   {
                     "type": "SYMBOL",
-                    "name": "expressions"
+                    "name": "statement_expression_list"
                   }
                 ]
               },
@@ -5988,16 +5966,13 @@
         },
         {
           "type": "FIELD",
-          "name": "increments",
+          "name": "update",
           "content": {
             "type": "CHOICE",
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "__for_statement_conditions_optional1",
-                "annotations": {
-                  "symbolSource": "group-lift"
-                }
+                "name": "statement_expression_list"
               },
               {
                 "type": "BLANK"
@@ -8142,13 +8117,72 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "_expression_statement_expression",
-          "annotations": {
-            "variant": "statement",
-            "variantOf": "non_lvalue_expression",
-            "definedBy": "enrich"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "assignment_expression",
+              "annotations": {
+                "variant": "assignment",
+                "variantOf": "non_lvalue_expression",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "invocation_expression",
+              "annotations": {
+                "variant": "invocation",
+                "variantOf": "non_lvalue_expression",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "postfix_unary_expression",
+              "annotations": {
+                "variant": "postfix_unary",
+                "variantOf": "non_lvalue_expression",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "prefix_unary_expression",
+              "annotations": {
+                "variant": "prefix_unary",
+                "variantOf": "non_lvalue_expression",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "await_expression",
+              "annotations": {
+                "variant": "await",
+                "variantOf": "non_lvalue_expression",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "object_creation_expression",
+              "annotations": {
+                "variant": "object_creation",
+                "variantOf": "non_lvalue_expression",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "parenthesized_expression",
+              "annotations": {
+                "variant": "parenthesized",
+                "variantOf": "non_lvalue_expression",
+                "definedBy": "enrich"
+              }
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -8495,18 +8529,18 @@
         },
         {
           "type": "SYMBOL",
-          "name": "postfix_unary_expression",
+          "name": "postfix_unary_expression_update",
           "annotations": {
-            "variant": "postfix_unary",
+            "variant": "postfix_unary_update",
             "variantOf": "_expression_statement_expression",
             "definedBy": "enrich"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "prefix_unary_expression",
+          "name": "prefix_unary_expression_update",
           "annotations": {
-            "variant": "prefix_unary",
+            "variant": "prefix_unary_update",
             "variantOf": "_expression_statement_expression",
             "definedBy": "enrich"
           }
@@ -8525,15 +8559,6 @@
           "name": "object_creation_expression",
           "annotations": {
             "variant": "object_creation",
-            "variantOf": "_expression_statement_expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "parenthesized_expression",
-          "annotations": {
-            "variant": "parenthesized",
             "variantOf": "_expression_statement_expression",
             "definedBy": "enrich"
           }
@@ -10787,8 +10812,45 @@
             "type": "FIELD",
             "name": "callee",
             "content": {
-              "type": "SYMBOL",
-              "name": "type"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "implicit_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_name"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "nullable_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "pointer_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "function_pointer_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "predefined_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "tuple_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "ref_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "scoped_type"
+                }
+              ]
             },
             "annotations": {
               "fieldSource": "override"
@@ -14723,34 +14785,6 @@
         "hoisted": true
       }
     },
-    "__for_statement_conditions_optional1": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "expression"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "SYMBOL",
-                "name": "expression"
-              }
-            ]
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "_if_statement_optional1": {
       "type": "SEQ",
       "members": [
@@ -15926,6 +15960,401 @@
         }
       ]
     },
+    "_interface_identifier": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "I\\p{Lu}([\\p{Ll}\\p{Lt}\\p{Nl}\\p{Mn}\\p{Mc}\\p{Nd}\\p{Pc}](\\p{XID_Continue}|\\\\u[0-9A-Fa-f]{4}|\\\\U[0-9A-Fa-f]{8})*)?"
+        }
+      }
+    },
+    "_class_type": {
+      "type": "PREC",
+      "value": 19,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "RESERVED",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier",
+              "annotations": {
+                "variant": "identifier",
+                "variantOf": "_class_type",
+                "definedBy": "enrich"
+              }
+            },
+            "context_name": "class_name"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "alias"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "ascending"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "by"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "descending"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "equals"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "file"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "from"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "global"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "group"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "into"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "join"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "let"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "notnull"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "on"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "orderby"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "scoped"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "select"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "unmanaged"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "PREC_DYNAMIC",
+            "value": -22,
+            "content": {
+              "type": "ALIAS",
+              "content": {
+                "type": "STRING",
+                "value": "var"
+              },
+              "named": true,
+              "value": "identifier"
+            }
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "when"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "where"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "yield"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "nameof"
+            },
+            "named": true,
+            "value": "identifier"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_class_generic_name",
+              "annotations": {
+                "variant": "generic_name",
+                "variantOf": "_class_type",
+                "definedBy": "enrich"
+              }
+            },
+            "named": true,
+            "value": "generic_name"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_class_qualified_name",
+              "annotations": {
+                "variant": "qualified_name",
+                "variantOf": "_class_type",
+                "definedBy": "enrich"
+              }
+            },
+            "named": true,
+            "value": "qualified_name"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_class_alias_qualified_name",
+              "annotations": {
+                "variant": "alias_qualified_name",
+                "variantOf": "_class_type",
+                "definedBy": "enrich"
+              }
+            },
+            "named": true,
+            "value": "alias_qualified_name"
+          }
+        ]
+      }
+    },
+    "statement_expression_list": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "item",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression_statement_expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "FIELD",
+                "name": "item",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expression_statement_expression"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "interface_base": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "FIELD",
+          "name": "types",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_name"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_name"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ]
+    },
+    "enum_base": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "predefined_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_name"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ]
+    },
     "_record_struct_declaration_initializer": {
       "type": "SEQ",
       "members": [
@@ -16024,10 +16453,10 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "base_list",
+              "name": "interface_base",
               "content": {
                 "type": "SYMBOL",
-                "name": "base_list"
+                "name": "interface_base"
               },
               "annotations": {
                 "fieldSource": "override"
@@ -17007,7 +17436,7 @@
         ]
       }
     },
-    "_identifier": {
+    "_class_identifier": {
       "type": "CHOICE",
       "members": [
         {
@@ -17015,7 +17444,7 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_identifier",
+            "variantOf": "_class_identifier",
             "definedBy": "enrich"
           }
         },
@@ -17226,6 +17655,34 @@
           "content": {
             "type": "STRING",
             "value": "nameof"
+          },
+          "named": true,
+          "value": "identifier"
+        }
+      ]
+    },
+    "_identifier": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_class_identifier",
+          "annotations": {
+            "variant": "class",
+            "variantOf": "_identifier",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_interface_identifier",
+            "annotations": {
+              "variant": "identifier",
+              "variantOf": "_identifier",
+              "definedBy": "enrich"
+            }
           },
           "named": true,
           "value": "identifier"
@@ -18589,6 +19046,123 @@
         "hoisted": true
       }
     },
+    "base_list_class": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "FIELD",
+          "name": "extends",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_class_type"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "object"
+                },
+                "named": true,
+                "value": "predefined_type"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "string"
+                },
+                "named": true,
+                "value": "predefined_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "primary_constructor_base_type"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "FIELD",
+                "name": "implements",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_name"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "base_list_interfaces": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "FIELD",
+          "name": "implements",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_name"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_name"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
     "postfix_unary_expression_update": {
       "type": "SEQ",
       "members": [
@@ -19797,6 +20371,135 @@
         "hoisted": true
       }
     },
+    "_class_generic_name": {
+      "type": "PREC",
+      "value": 19,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "type",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_class_identifier"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "type_argument_list",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type_argument_list"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      }
+    },
+    "_class_qualified_name": {
+      "type": "PREC",
+      "value": 19,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "qualifier",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_name"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "."
+          },
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_class_identifier"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_class_generic_name"
+                  },
+                  "named": true,
+                  "value": "generic_name"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      }
+    },
+    "_class_alias_qualified_name": {
+      "type": "PREC",
+      "value": 19,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "qualifier",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_identifier"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "::"
+          },
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_class_identifier"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_class_generic_name"
+                  },
+                  "named": true,
+                  "value": "generic_name"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      }
+    },
     "_bound_type_argument_list": {
       "type": "SEQ",
       "members": [
@@ -19849,8 +20552,22 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "SYMBOL",
-            "name": "_identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_interface_identifier"
+                },
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_class_identifier"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -20040,28 +20757,24 @@
   ],
   "conflicts": [
     [
-      "_constructor_declaration_initializer",
-      "_simple_name"
+      "_array_base_type",
+      "object_creation_expression"
     ],
     [
-      "_expression_statement_expression",
-      "_primary_expression"
-    ],
-    [
-      "_expression_statement_expression",
-      "_unary_operand"
-    ],
-    [
-      "_identifier",
+      "_class_identifier",
       "modifiers"
     ],
     [
-      "_identifier",
+      "_class_identifier",
       "type_parameter_constraint_notnull"
     ],
     [
-      "_identifier",
+      "_class_identifier",
       "type_parameter_constraint_unmanaged"
+    ],
+    [
+      "_constructor_declaration_initializer",
+      "_simple_name"
     ],
     [
       "_name",
@@ -20070,6 +20783,10 @@
     [
       "_parenthesized_pattern_with_designation",
       "parenthesized_pattern"
+    ],
+    [
+      "_pointer_base_type",
+      "object_creation_expression"
     ],
     [
       "_simple_name",
@@ -20092,16 +20809,6 @@
       "_simple_name",
       "element_access_expression",
       "_simple_name_expression"
-    ],
-    [
-      "_simple_name",
-      "generic_name",
-      "_simple_name_expression",
-      "_bound_generic_name"
-    ],
-    [
-      "_simple_name",
-      "generic_name"
     ],
     [
       "_subpattern_optional1",
@@ -20168,25 +20875,25 @@
     ],
     [
       "from_clause",
-      "_identifier"
+      "_class_identifier"
     ],
     [
       "generic_name",
-      "_simple_name_expression",
+      "_identifier",
       "_bound_generic_name"
     ],
     [
       "generic_name",
-      "_simple_name_expression"
+      "_identifier"
     ],
     [
       "implicit_type",
-      "_identifier"
+      "_class_identifier"
     ],
     [
       "implicit_type",
       "var_pattern",
-      "_identifier"
+      "_class_identifier"
     ],
     [
       "invocation_expression",
@@ -20194,7 +20901,7 @@
     ],
     [
       "invocation_expression",
-      "_identifier"
+      "_class_identifier"
     ],
     [
       "list_pattern",
@@ -20224,6 +20931,10 @@
       "_unary_operand"
     ],
     [
+      "nullable_type",
+      "array_creation_expression"
+    ],
+    [
       "object_creation_expression",
       "array_creation_expression",
       "implicit_object_creation_expression",
@@ -20244,7 +20955,7 @@
     ],
     [
       "parameter",
-      "_identifier"
+      "_class_identifier"
     ],
     [
       "parameter",
@@ -20274,7 +20985,7 @@
     [
       "parameter",
       "scoped_type",
-      "_identifier"
+      "_class_identifier"
     ],
     [
       "parameter",
@@ -20294,7 +21005,7 @@
     ],
     [
       "scoped_type",
-      "_identifier"
+      "_class_identifier"
     ],
     [
       "tuple_element",
@@ -20322,15 +21033,6 @@
     ],
     [
       "type",
-      "array_creation_expression"
-    ],
-    [
-      "type",
-      "nullable_type",
-      "array_creation_expression"
-    ],
-    [
-      "type",
       "nullable_type"
     ],
     [
@@ -20341,10 +21043,6 @@
     [
       "type_argument_list",
       "_bound_type_argument_list"
-    ],
-    [
-      "type_parameter",
-      "_simple_name"
     ],
     [
       "using_variable_declarator",
@@ -20486,7 +21184,6 @@
     "_parameter_optional1",
     "_argument_list_optional1",
     "_calling_convention_optional1",
-    "__for_statement_conditions_optional1",
     "_if_statement_optional1",
     "_parenthesized_variable_designation_optional1",
     "_default_expression_optional1",
@@ -20534,6 +21231,7 @@
     "attribute_argument",
     "character_literal_escaped",
     "_declaration_list_body",
+    "base_list",
     "conditional_access_expression",
     "postfix_unary_expression",
     "prefix_unary_expression",
@@ -20857,6 +21555,320 @@
       {
         "type": "STRING",
         "value": "while"
+      }
+    ],
+    "class_name": [
+      {
+        "type": "STRING",
+        "value": "abstract"
+      },
+      {
+        "type": "STRING",
+        "value": "as"
+      },
+      {
+        "type": "STRING",
+        "value": "base"
+      },
+      {
+        "type": "STRING",
+        "value": "bool"
+      },
+      {
+        "type": "STRING",
+        "value": "break"
+      },
+      {
+        "type": "STRING",
+        "value": "byte"
+      },
+      {
+        "type": "STRING",
+        "value": "case"
+      },
+      {
+        "type": "STRING",
+        "value": "catch"
+      },
+      {
+        "type": "STRING",
+        "value": "char"
+      },
+      {
+        "type": "STRING",
+        "value": "checked"
+      },
+      {
+        "type": "STRING",
+        "value": "class"
+      },
+      {
+        "type": "STRING",
+        "value": "const"
+      },
+      {
+        "type": "STRING",
+        "value": "continue"
+      },
+      {
+        "type": "STRING",
+        "value": "decimal"
+      },
+      {
+        "type": "STRING",
+        "value": "default"
+      },
+      {
+        "type": "STRING",
+        "value": "delegate"
+      },
+      {
+        "type": "STRING",
+        "value": "do"
+      },
+      {
+        "type": "STRING",
+        "value": "double"
+      },
+      {
+        "type": "STRING",
+        "value": "else"
+      },
+      {
+        "type": "STRING",
+        "value": "enum"
+      },
+      {
+        "type": "STRING",
+        "value": "event"
+      },
+      {
+        "type": "STRING",
+        "value": "explicit"
+      },
+      {
+        "type": "STRING",
+        "value": "extern"
+      },
+      {
+        "type": "STRING",
+        "value": "false"
+      },
+      {
+        "type": "STRING",
+        "value": "finally"
+      },
+      {
+        "type": "STRING",
+        "value": "fixed"
+      },
+      {
+        "type": "STRING",
+        "value": "float"
+      },
+      {
+        "type": "STRING",
+        "value": "for"
+      },
+      {
+        "type": "STRING",
+        "value": "foreach"
+      },
+      {
+        "type": "STRING",
+        "value": "goto"
+      },
+      {
+        "type": "STRING",
+        "value": "if"
+      },
+      {
+        "type": "STRING",
+        "value": "implicit"
+      },
+      {
+        "type": "STRING",
+        "value": "in"
+      },
+      {
+        "type": "STRING",
+        "value": "int"
+      },
+      {
+        "type": "STRING",
+        "value": "interface"
+      },
+      {
+        "type": "STRING",
+        "value": "internal"
+      },
+      {
+        "type": "STRING",
+        "value": "is"
+      },
+      {
+        "type": "STRING",
+        "value": "lock"
+      },
+      {
+        "type": "STRING",
+        "value": "long"
+      },
+      {
+        "type": "STRING",
+        "value": "namespace"
+      },
+      {
+        "type": "STRING",
+        "value": "new"
+      },
+      {
+        "type": "STRING",
+        "value": "null"
+      },
+      {
+        "type": "STRING",
+        "value": "object"
+      },
+      {
+        "type": "STRING",
+        "value": "operator"
+      },
+      {
+        "type": "STRING",
+        "value": "out"
+      },
+      {
+        "type": "STRING",
+        "value": "override"
+      },
+      {
+        "type": "STRING",
+        "value": "params"
+      },
+      {
+        "type": "STRING",
+        "value": "private"
+      },
+      {
+        "type": "STRING",
+        "value": "protected"
+      },
+      {
+        "type": "STRING",
+        "value": "public"
+      },
+      {
+        "type": "STRING",
+        "value": "readonly"
+      },
+      {
+        "type": "STRING",
+        "value": "ref"
+      },
+      {
+        "type": "STRING",
+        "value": "return"
+      },
+      {
+        "type": "STRING",
+        "value": "sbyte"
+      },
+      {
+        "type": "STRING",
+        "value": "sealed"
+      },
+      {
+        "type": "STRING",
+        "value": "short"
+      },
+      {
+        "type": "STRING",
+        "value": "sizeof"
+      },
+      {
+        "type": "STRING",
+        "value": "stackalloc"
+      },
+      {
+        "type": "STRING",
+        "value": "static"
+      },
+      {
+        "type": "STRING",
+        "value": "string"
+      },
+      {
+        "type": "STRING",
+        "value": "struct"
+      },
+      {
+        "type": "STRING",
+        "value": "switch"
+      },
+      {
+        "type": "STRING",
+        "value": "this"
+      },
+      {
+        "type": "STRING",
+        "value": "throw"
+      },
+      {
+        "type": "STRING",
+        "value": "true"
+      },
+      {
+        "type": "STRING",
+        "value": "try"
+      },
+      {
+        "type": "STRING",
+        "value": "typeof"
+      },
+      {
+        "type": "STRING",
+        "value": "uint"
+      },
+      {
+        "type": "STRING",
+        "value": "ulong"
+      },
+      {
+        "type": "STRING",
+        "value": "unchecked"
+      },
+      {
+        "type": "STRING",
+        "value": "unsafe"
+      },
+      {
+        "type": "STRING",
+        "value": "ushort"
+      },
+      {
+        "type": "STRING",
+        "value": "using"
+      },
+      {
+        "type": "STRING",
+        "value": "virtual"
+      },
+      {
+        "type": "STRING",
+        "value": "void"
+      },
+      {
+        "type": "STRING",
+        "value": "volatile"
+      },
+      {
+        "type": "STRING",
+        "value": "while"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_interface_identifier"
       }
     ]
   }

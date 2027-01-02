@@ -86,6 +86,20 @@
     ]
   },
   {
+    "type": "base_list",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "base_list_class",
+        "named": true
+      },
+      {
+        "type": "base_list_interfaces",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "character_literal",
     "named": true,
     "subtypes": [
@@ -1598,19 +1612,89 @@
     }
   },
   {
-    "type": "base_list",
+    "type": "base_list_class",
     "named": true,
     "fields": {
-      "type": {
-        "multiple": true,
+      "extends": {
+        "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "predefined_type",
+            "named": true
+          },
           {
             "type": "primary_constructor_base_type",
             "named": true
           },
           {
-            "type": "type",
+            "type": "qualified_name",
+            "named": true
+          }
+        ]
+      },
+      "implements": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "base_list_interfaces",
+    "named": true,
+    "fields": {
+      "implements": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
             "named": true
           }
         ]
@@ -2578,16 +2662,6 @@
           }
         ]
       },
-      "initializer": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "constructor_initializer",
-            "named": true
-          }
-        ]
-      },
       "modifiers": {
         "multiple": false,
         "required": false,
@@ -2618,6 +2692,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "constructor_initializer",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3218,6 +3302,38 @@
     "fields": {}
   },
   {
+    "type": "enum_base",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "predefined_type",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "enum_declaration_with_body",
     "named": true,
     "fields": {
@@ -3241,6 +3357,16 @@
         "types": [
           {
             "type": "enum_member_declaration_list",
+            "named": true
+          }
+        ]
+      },
+      "enum_base": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "enum_base",
             "named": true
           }
         ]
@@ -3275,16 +3401,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "base_list",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3301,6 +3417,16 @@
           },
           {
             "type": "preproc_if_in_attribute_list",
+            "named": true
+          }
+        ]
+      },
+      "enum_base": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "enum_base",
             "named": true
           }
         ]
@@ -3325,16 +3451,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "base_list",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3590,15 +3706,11 @@
           "named": true
         },
         {
-          "type": "parenthesized_expression",
+          "type": "postfix_unary_expression_update",
           "named": true
         },
         {
-          "type": "postfix_unary_expression",
-          "named": true
-        },
-        {
-          "type": "prefix_unary_expression",
+          "type": "prefix_unary_expression_update",
           "named": true
         }
       ]
@@ -3770,30 +3882,26 @@
           }
         ]
       },
-      "increments": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
       "initializers": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "expressions",
+            "type": "statement_expression_list",
             "named": true
           },
           {
             "type": "variable_declaration",
+            "named": true
+          }
+        ]
+      },
+      "update": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "statement_expression_list",
             "named": true
           }
         ]
@@ -4317,6 +4425,38 @@
     }
   },
   {
+    "type": "interface_base",
+    "named": true,
+    "fields": {
+      "types": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "interface_declaration",
     "named": true,
     "fields": {
@@ -4340,6 +4480,16 @@
         "types": [
           {
             "type": "type_parameter_constraints_clause",
+            "named": true
+          }
+        ]
+      },
+      "interface_base": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "interface_base",
             "named": true
           }
         ]
@@ -4384,16 +4534,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "base_list",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -5827,7 +5967,51 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "alias_qualified_name",
+            "named": true
+          },
+          {
+            "type": "function_pointer_type",
+            "named": true
+          },
+          {
+            "type": "generic_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "implicit_type",
+            "named": true
+          },
+          {
+            "type": "nullable_type",
+            "named": true
+          },
+          {
+            "type": "pointer_type",
+            "named": true
+          },
+          {
+            "type": "predefined_type",
+            "named": true
+          },
+          {
+            "type": "qualified_name",
+            "named": true
+          },
+          {
+            "type": "ref_type",
+            "named": true
+          },
+          {
+            "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "tuple_type",
             "named": true
           }
         ]
@@ -8402,7 +8586,7 @@
           }
         ]
       },
-      "callee": {
+      "type": {
         "multiple": false,
         "required": true,
         "types": [
@@ -9023,22 +9207,22 @@
           }
         ]
       },
-      "base_list": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "base_list",
-            "named": true
-          }
-        ]
-      },
       "bounds": {
         "multiple": true,
         "required": false,
         "types": [
           {
             "type": "type_parameter_constraints_clause",
+            "named": true
+          }
+        ]
+      },
+      "interface_base": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "interface_base",
             "named": true
           }
         ]
@@ -9463,6 +9647,42 @@
     }
   },
   {
+    "type": "statement_expression_list",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "invocation_expression",
+            "named": true
+          },
+          {
+            "type": "object_creation_expression",
+            "named": true
+          },
+          {
+            "type": "postfix_unary_expression_update",
+            "named": true
+          },
+          {
+            "type": "prefix_unary_expression_update",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "string_literal",
     "named": true,
     "fields": {
@@ -9510,16 +9730,6 @@
           }
         ]
       },
-      "base_list": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "base_list",
-            "named": true
-          }
-        ]
-      },
       "bounds": {
         "multiple": true,
         "required": false,
@@ -9537,6 +9747,16 @@
           {
             "type": "ref",
             "named": false
+          }
+        ]
+      },
+      "interface_base": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "interface_base",
+            "named": true
           }
         ]
       },

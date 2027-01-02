@@ -967,58 +967,6 @@ function withNamedExpression(node: object, setter: string, args: readonly unknow
 	throw new Error(`named_expression has no $with.${setter}`);
 }
 
-function buildNamedExpressionLhs$patch(
-	source: object,
-	config: T.NamedExpressionLhs.Config
-): T.NamedExpressionLhs.Bound {
-	currentHandle()?.admit?.(TSKindId.NamedExpressionLhs, [config]);
-	const { _identifier } = D.buildNamedExpressionLhs$data(config);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_named_expression_lhs', { identifier: _identifier });
-	handle?.verifyStored?.(TSKindId.NamedExpressionLhs as const, { _identifier });
-	const node = setSlots(source, TSKindId.NamedExpressionLhs as const, [
-		{ at: 0, key: '_identifier', value: _identifier }
-	]);
-	return node as unknown as T.NamedExpressionLhs.Bound;
-}
-function buildNamedExpressionLhs$set(
-	source: object,
-	...[slot, input]: ['identifier', Partial<T.NamedExpressionLhs.Config>]
-): T.NamedExpressionLhs.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'identifier':
-				return buildNamedExpressionLhs$patch(source, { ...(inputs.config as T.NamedExpressionLhs.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'identifier': {
-			const config = input;
-			const _identifier = config.identifier;
-			return setSlot(
-				source,
-				TSKindId.NamedExpressionLhs as const,
-				'_named_expression_lhs',
-				0,
-				'identifier',
-				'_identifier',
-				_identifier
-			) as unknown as T.NamedExpressionLhs.Bound;
-		}
-	}
-}
-function withNamedExpressionLhs(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'identifier':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildNamedExpressionLhs$set(node, 'identifier', { identifier: value }))
-			);
-	}
-	throw new Error(`_named_expression_lhs has no $with.${setter}`);
-}
-
 function buildReturnStatement$patch(
 	source: object,
 	value?: Admit<T.Expression | T.ExpressionList>
@@ -3362,7 +3310,7 @@ function withTypeAliasStatement(node: object, setter: string, args: readonly unk
 
 function buildClassDefinition$patch(source: object, config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDefinition, [config]);
-	const { _name, _type_parameters, _bases, _body } = D.buildClassDefinition$data(
+	const { _name, _type_parameters, _superclasses, _body } = D.buildClassDefinition$data(
 		config,
 		buildTypeParams,
 		buildTypeParamsItems
@@ -3372,14 +3320,14 @@ function buildClassDefinition$patch(source: object, config: T.ClassDefinition.Co
 		admitChildren(handle, 'class_definition', {
 			name: _name,
 			typeParameters: _type_parameters,
-			bases: _bases,
+			superclasses: _superclasses,
 			body: _body
 		});
-	handle?.verifyStored?.(TSKindId.ClassDefinition as const, { _name, _type_parameters, _bases, _body });
+	handle?.verifyStored?.(TSKindId.ClassDefinition as const, { _name, _type_parameters, _superclasses, _body });
 	const node = setSlots(source, TSKindId.ClassDefinition as const, [
 		{ at: 0, key: '_name', value: _name },
 		{ at: 1, key: '_type_parameters', value: _type_parameters },
-		{ at: 2, key: '_bases', value: _bases },
+		{ at: 2, key: '_superclasses', value: _superclasses },
 		{ at: 3, key: '_body', value: _body }
 	]);
 	return node as unknown as T.ClassDefinition.Bound;
@@ -3389,7 +3337,7 @@ function buildClassDefinition$set(
 	...[slot, input]:
 		| ['name', Partial<T.ClassDefinition.Config>]
 		| ['typeParameters', Partial<T.ClassDefinition.Config>]
-		| ['bases', Partial<T.ClassDefinition.Config>]
+		| ['superclasses', Partial<T.ClassDefinition.Config>]
 		| ['body', Partial<T.ClassDefinition.Config>]
 ): T.ClassDefinition.Bound {
 	if (!patchesByCopy(source)) {
@@ -3397,7 +3345,7 @@ function buildClassDefinition$set(
 		switch (slot) {
 			case 'name':
 			case 'typeParameters':
-			case 'bases':
+			case 'superclasses':
 			case 'body':
 				return buildClassDefinition$patch(source, { ...(inputs.config as T.ClassDefinition.Config), ...input });
 		}
@@ -3440,17 +3388,17 @@ function buildClassDefinition$set(
 				_type_parameters
 			) as unknown as T.ClassDefinition.Bound;
 		}
-		case 'bases': {
+		case 'superclasses': {
 			const config = input;
-			const _bases = config.bases;
+			const _superclasses = config.superclasses;
 			return setSlot(
 				source,
 				TSKindId.ClassDefinition as const,
 				'class_definition',
 				2,
-				'bases',
-				'_bases',
-				_bases
+				'superclasses',
+				'_superclasses',
+				_superclasses
 			) as unknown as T.ClassDefinition.Bound;
 		}
 		case 'body': {
@@ -3522,14 +3470,14 @@ function withClassDefinition(node: object, setter: string, args: readonly unknow
 				(kind) => kind === TSKindId.TypeParams,
 				(kind) => kind === TSKindId.TypeParamsItems
 			);
-		case 'bases':
+		case 'superclasses':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						node,
 						args,
 						{
-							slot: 'bases',
+							slot: 'superclasses',
 							kind: TSKindId.ArgumentList as const,
 							items: 'arguments',
 							optional: true,
@@ -3538,7 +3486,8 @@ function withClassDefinition(node: object, setter: string, args: readonly unknow
 							inner: TSKindId.ArgumentListElements,
 							alone: (kind) => kind === TSKindId.ArgumentListElements
 						},
-						(value?: Admit<T.ArgumentList>) => buildClassDefinition$set(node, 'bases', { bases: place20(value) })
+						(value?: Admit<T.ArgumentList>) =>
+							buildClassDefinition$set(node, 'superclasses', { superclasses: place20(value) })
 					)
 				)
 			);
@@ -15008,8 +14957,6 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withExpressionStatement(node, setter, args);
 		case 151 /* NamedExpression */:
 			return withNamedExpression(node, setter, args);
-		case 152 /* NamedExpressionLhs */:
-			return withNamedExpressionLhs(node, setter, args);
 		case 153 /* ReturnStatement */:
 			return withReturnStatement(node, setter, args);
 		case 154 /* DeleteStatement */:
@@ -15398,8 +15345,6 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 			return setter === 'content' ? 1 : undefined;
 		case 151 /* NamedExpression */:
 			return setter === 'left' || setter === 'right' ? 1 : undefined;
-		case 152 /* NamedExpressionLhs */:
-			return setter === 'identifier' ? 1 : undefined;
 		case 153 /* ReturnStatement */:
 			return setter === 'expressions' ? 1 : undefined;
 		case 154 /* DeleteStatement */:

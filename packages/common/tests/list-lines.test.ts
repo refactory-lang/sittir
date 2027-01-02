@@ -331,32 +331,31 @@ describe.each(['object', 'arena'] as const)('items of an edited list, in %s stor
 	});
 
 	describe('beside a token of the node that holds them', () => {
-		const LOOP = 'for ( /* 1 */; /* 2 */; /* 3 */ a, /* 4 */ b) { }\n';
-		const loopOf = (root: any): any => root.statements()[0].statement();
+		const POINTER = 'delegate /* 1 */ * /* 2 */ < /* 3 */ A, /* 4 */ B, R> x;\n';
+		const pointerOf = (root: any): any => root.statements()[0].statement().variableDeclaration().type();
 
 		it('leave it there when a comment on each side of it goes with one', async () => {
-			using parsed = await open(LOOP, 'csharp');
+			using parsed = await open(POINTER, 'csharp');
 			const { engine, root } = parsed;
-			const loop = loopOf(root);
-			const [a, b] = loop.increments();
-			const x = engine.build.identifier('x');
-			const header = (text: unknown): string => String(text).split(')')[0]!;
-			expect(header(loop.$with.increments(x, b))).toBe('for ( ; ; x, /* 4 */ b');
-			expect(header(loop.$with.increments(b))).toBe('for (;; /* 4 */ b');
-			expect(header(loop.$with.increments(x, a, b))).toBe('for (;; x, /* 1 */ /* 2 */ /* 3 */ a, /* 4 */ b');
-			expect(header(loop.$with.increments(a, x))).toBe('for ( /* 1 */; /* 2 */; /* 3 */ a, x');
+			const pointer = pointerOf(root);
+			const [a, b] = pointer.parameters();
+			const x = engine.build.functionPointerParameter({ type: 'X' });
+			expect(String(pointer.$with.parameters(x, b))).toBe('delegate  *  < X, /* 4 */ B, R>');
+			expect(String(pointer.$with.parameters(b))).toBe('delegate*< /* 4 */ B, R>');
+			expect(String(pointer.$with.parameters(x, a, b))).toBe('delegate*<X, /* 1 */ /* 2 */ /* 3 */ A, /* 4 */ B, R>');
+			expect(String(pointer.$with.parameters(a, x))).toBe('delegate /* 1 */ * /* 2 */ < /* 3 */ A, X, R>');
 		});
 
 		it('leave it there when the comments of one are written, also after an edit inside it', async () => {
-			using parsed = await open(LOOP.replace('a,', 'a(1),'), 'csharp');
+			using parsed = await open(POINTER.replace('A,', 'A<int>,'), 'csharp');
 			const { engine, root } = parsed;
 			const update = (edit: (item: any) => void): string => {
-				loopOf(root).increments()[0].$update(edit);
+				pointerOf(root).parameters()[0].$update(edit);
 				return String(root).split('\n')[0]!;
 			};
-			expect(update((item) => void (item.function = engine.build.identifier('c')))).toBe('for ( /* 1 */; /* 2 */; /* 3 */ c(1), /* 4 */ b) { }');
-			expect(update((item) => void (item.$trivia.leading = ['/* n */']))).toBe('for ( ; ; /* n */ c(1), /* 4 */ b) { }');
-			expect(update((item) => void (item.$trivia.leading = []))).toBe('for ( ; ; c(1), /* 4 */ b) { }');
+			expect(update((item) => void (item.type = engine.build.identifier('C')))).toBe('delegate /* 1 */ * /* 2 */ < /* 3 */ C, /* 4 */ B, R> x;');
+			expect(update((item) => void (item.$trivia.leading = ['/* n */']))).toBe('delegate  *  < /* n */ C, /* 4 */ B, R> x;');
+			expect(update((item) => void (item.$trivia.leading = []))).toBe('delegate  *  < C, /* 4 */ B, R> x;');
 		});
 
 		it('end the line of a line comment no node holds before one that brings its own', async () => {

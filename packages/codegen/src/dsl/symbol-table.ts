@@ -637,14 +637,14 @@ export function reservedWordset(
 	return { words, nonLiteral };
 }
 
-export function reservedWordsAdmittedIn(
+export function reservedInEvery(
 	reserved: ReservedWordsets | undefined,
 	contexts: readonly string[],
 	entries: readonly KindEntryLike[]
-): readonly string[] {
-	const [first, ...rest] = contexts.map((context) => new Set(reservedWordset(reserved, context, entries).words));
-	if (first === undefined) return [];
-	return [...first].filter((word) => rest.every((set) => set.has(word)));
+): ReservedWordset {
+	const sets = contexts.map((context) => reservedWordset(reserved, context, entries));
+	const inEvery = (key: keyof ReservedWordset): readonly string[] => [...new Set(sets[0]?.[key])].filter((member) => sets.every((set) => set[key].includes(member)));
+	return { words: inEvery('words'), nonLiteral: inEvery('nonLiteral') };
 }
 
 export function parserHiddenOf(entry: KindEntryLike | undefined, kind: string): boolean {

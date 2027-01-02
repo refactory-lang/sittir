@@ -1,4 +1,4 @@
-import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableNameParts, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@semmetree/model/portable-table';
+import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableNameParts, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, type Refusal, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@semmetree/model/portable-table';
 import { QUALIFIED, QUALIFIED_SLOTS, SIMPLE, defaultNameParts } from '../../../compiler/model/name-text.ts';
 import { asciiJson } from '../../../util/generated-source.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
@@ -566,7 +566,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	): Seat[] => {
 		const split = final ? undefined : finalSeatOf(slot);
 		if (split !== undefined) return [...seatsOf(holder, key, owner, split.rest, within, entered, many, false, only), ...seatsOf(holder, key, owner, split.last, within, entered, many, true, only)];
-		const admitted = (kind: string): boolean => only === undefined || only.has(kind);
+		const admitted = (kind: string): boolean => only === undefined || only.has(kind) || only.has(sourceName(kind));
 		const kinds = new Set<string>();
 		const refined = new Set<string>();
 		const nested: Seat[] = [];
@@ -655,7 +655,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	const holes = new Map<string, HoledSeat>();
 	const presenceDiagnostics = new Map<string, PickDiagnostic>();
 	const textChoices: Record<string, readonly string[]> = {};
-	const slotWords: Readonly<Record<string, string | number>>[] = [];
+	const slotWords: Readonly<Record<string, Refusal | number>>[] = [];
 	const wordSites: { readonly site: string; readonly words: number }[] = [];
 	const listIndex = new Map<string, number>();
 	const siteIndex = new Map<string, number>();
@@ -669,7 +669,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	const wordSiteAt = (seat: Seat, leafKind: string): number | undefined => {
 		const refused = wordKinds.has(leafKind) ? wordSiteOf(seat.slot, nodeMap, kindEntries) : undefined;
 		if (refused === undefined) return undefined;
-		const words: Record<string, string | number> = Object.fromEntries(refused);
+		const words: Record<string, Refusal | number> = Object.fromEntries(refused);
 		for (const { text, discriminant } of takenKeywordEntries(seat.slot, nodeMap, kindEntries)) {
 			const id = kindIdOfExpr.get(discriminant);
 			if (id !== undefined) words[text] = id;

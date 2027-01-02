@@ -12,13 +12,13 @@
 (generator_function_declaration "*" @generator)
 (class_declaration) @declaration.type.class
 (class_declaration body: (class_body members: (_) @members))
-(class_declaration (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
+(class_declaration (class_heritage (class_heritage_extends_clause (extends_clause value: (_) @extends))))
 (class_declaration (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (class_declaration (class_heritage (implements_clause type: (_) @implements)))
 (abstract_class_declaration) @declaration.type.class
 (abstract_class_declaration body: (class_body members: (_) @members))
 (abstract_class_declaration "abstract" @abstract)
-(abstract_class_declaration (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
+(abstract_class_declaration (class_heritage (class_heritage_extends_clause (extends_clause value: (_) @extends))))
 (abstract_class_declaration (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (abstract_class_declaration (class_heritage (implements_clause type: (_) @implements)))
 (interface_declaration) @declaration.type.interface
@@ -310,9 +310,6 @@
 (switch_default labels: (default_case_label) @labels)
 (switch_case body: (_) @statements)
 (switch_default body: (_) @statements)
-(extends_clause) @clause.extends
-(extends_type_clause) @clause.extends.type
-(implements_clause) @clause.implements
 (import_clause) @declaration.import.clause
 (import_clause [(namespace_import) (named_imports)] @specifiers)
 (import_clause (import_clause_default_import (identifier) @name))
@@ -448,7 +445,7 @@
 (instantiation_expression expression: (_) @function)
 (meta_property) @expression.meta
 (class) @expression.class
-(class (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
+(class (class_heritage (class_heritage_extends_clause (extends_clause value: (_) @extends))))
 (class (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (class (class_heritage (implements_clause type: (_) @implements)))
 

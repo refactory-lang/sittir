@@ -23,7 +23,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly primaryConstructorBaseType: Builders['buildPrimaryConstructorBaseType'];
 	readonly typeParameterList: Builders['buildTypeParameterList'];
 	readonly typeParameter: Builders['buildTypeParameter'];
-	readonly baseList: Builders['buildBaseList'];
 	readonly typeParameterConstraintsClause: Builders['buildTypeParameterConstraintsClause'];
 	readonly operatorDeclaration: Builders['buildOperatorDeclaration'];
 	readonly conversionOperatorDeclaration: Overlay.Routes<Builders>['conversionOperatorDeclaration'];
@@ -205,6 +204,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly expressions: Builders['buildExpressions'];
 	readonly withInitializers: Builders['buildWithInitializers'];
 	readonly anonymousObjectMemberDeclaratorArm: Builders['buildAnonymousObjectMemberDeclaratorArm'];
+	readonly statementExpressionList: Builders['buildStatementExpressionList'];
+	readonly interfaceBase: Builders['buildInterfaceBase'];
+	readonly enumBase: Builders['buildEnumBase'];
 	readonly slicePattern: Builders['buildSlicePattern'];
 	readonly namedArgument: Builders['buildNamedArgument'];
 	readonly referenceArgument: Builders['buildReferenceArgument'];
@@ -230,6 +232,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly interpolatedStringExpressionRegular: Builders['buildInterpolatedStringExpressionRegular'];
 	readonly interpolatedStringExpressionVerbatim: Builders['buildInterpolatedStringExpressionVerbatim'];
 	readonly interpolatedStringExpressionRaw: Overlay.Routes<Builders>['interpolatedStringExpressionRaw'];
+	readonly baseListClass: Builders['buildBaseListClass'];
+	readonly baseListInterfaces: Builders['buildBaseListInterfaces'];
 	readonly postfixUnaryExpressionUpdate: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'];
 	readonly postfixUnaryExpressionNonNull: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull'];
 	readonly prefixUnaryExpressionOperator: Overlay.Routes<Builders>['prefixUnaryExpressionOperator'];
@@ -259,6 +263,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly enumDeclaration: Overlay.Routes<Builders>['enumDeclaration'];
 	readonly recordDeclaration: Overlay.Routes<Builders>['recordDeclaration'];
 	readonly declarationListBody: Overlay.Routes<Builders>['declarationListBody'];
+	readonly baseList: Overlay.Routes<Builders>['baseList'];
 	readonly typeParameterConstraint: Overlay.Routes<Builders>['typeParameterConstraint'];
 	readonly declaration: Overlay.Routes<Builders>['declaration'];
 	readonly yieldStatement: Overlay.Routes<Builders>['yieldStatement'];
@@ -313,6 +318,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly identifier: Builders['buildIdentifier'];
 	readonly preprocIfText2: typeof F.buildPreprocIfText2;
 	readonly preprocArg: typeof F.buildPreprocArg;
+	readonly interfaceIdentifier: typeof F.buildInterfaceIdentifier;
 	readonly stringContent: typeof F.buildStringContent;
 	readonly rawStringContent: typeof F.buildRawStringContent;
 	readonly attributeArgument: Overlay.Group<Builders, 'attributeArgument'>;
@@ -1171,6 +1177,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		withBody: $at('buildDeclarationListBodyWithBody'),
 		withoutBody: F.buildDeclarationListBodyWithoutBody
 	} as const);
+	const baseList: Overlay.Routes<Builders>['baseList'] = Object.freeze({
+		class: $at('buildBaseListClass'),
+		interfaces: $at('buildBaseListInterfaces')
+	} as const);
 	const typeParameterConstraint: Overlay.Routes<Builders>['typeParameterConstraint'] = Object.freeze(
 		Object.assign(
 			choiceBuilder(typeParameterConstraintDefault, $loose, (kind: number) => {
@@ -1674,7 +1684,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		primaryConstructorBaseType: $at('buildPrimaryConstructorBaseType'),
 		typeParameterList: $at('buildTypeParameterList'),
 		typeParameter: $at('buildTypeParameter'),
-		baseList: $at('buildBaseList'),
 		typeParameterConstraintsClause: $at('buildTypeParameterConstraintsClause'),
 		operatorDeclaration: $at('buildOperatorDeclaration'),
 		conversionOperatorDeclaration: namedRoot(conversionOperatorDeclaration, 'conversion_operator_declaration'),
@@ -1865,6 +1874,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		expressions: $at('buildExpressions'),
 		withInitializers: $at('buildWithInitializers'),
 		anonymousObjectMemberDeclaratorArm: $at('buildAnonymousObjectMemberDeclaratorArm'),
+		statementExpressionList: $at('buildStatementExpressionList'),
+		interfaceBase: $at('buildInterfaceBase'),
+		enumBase: $at('buildEnumBase'),
 		slicePattern: $at('buildSlicePattern'),
 		namedArgument: $at('buildNamedArgument'),
 		referenceArgument: $at('buildReferenceArgument'),
@@ -1890,6 +1902,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		interpolatedStringExpressionRegular: $at('buildInterpolatedStringExpressionRegular'),
 		interpolatedStringExpressionVerbatim: $at('buildInterpolatedStringExpressionVerbatim'),
 		interpolatedStringExpressionRaw: namedRoot(interpolatedStringExpressionRaw, 'interpolated_string_expression_raw'),
+		baseListClass: $at('buildBaseListClass'),
+		baseListInterfaces: $at('buildBaseListInterfaces'),
 		postfixUnaryExpressionUpdate: namedRoot(postfixUnaryExpressionUpdate, 'postfix_unary_expression_update'),
 		postfixUnaryExpressionNonNull: namedRoot(postfixUnaryExpressionNonNull, 'postfix_unary_expression_non_null'),
 		prefixUnaryExpressionOperator: namedRoot(prefixUnaryExpressionOperator, 'prefix_unary_expression_operator'),
@@ -1925,6 +1939,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		enumDeclaration: namedRoot(enumDeclaration, 'enum_declaration'),
 		recordDeclaration: namedRoot(recordDeclaration, 'record_declaration'),
 		declarationListBody: namedRoot(declarationListBody, '_declaration_list_body'),
+		baseList: namedRoot(baseList, 'base_list'),
 		typeParameterConstraint: namedRoot(typeParameterConstraint, 'type_parameter_constraint'),
 		declaration: namedRoot(declaration, 'declaration'),
 		yieldStatement: namedRoot(yieldStatement, 'yield_statement'),
@@ -1979,6 +1994,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		identifier: $at('buildIdentifier'),
 		preprocIfText2: F.buildPreprocIfText2,
 		preprocArg: F.buildPreprocArg,
+		interfaceIdentifier: F.buildInterfaceIdentifier,
 		stringContent: F.buildStringContent,
 		rawStringContent: F.buildRawStringContent,
 		attributeArgument: namedRoot(

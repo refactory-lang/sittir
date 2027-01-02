@@ -222,7 +222,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const typeElem: Overlay.Routes<Builders>['typeElem'] = Object.freeze(
 		Object.assign(delegate($at('buildTypeElem')), {
 			union: typeElem$union,
-			simple: Object.freeze({} as const),
 			parenthesized: typeElem$parenthesized
 		} as const)
 	);
@@ -270,7 +269,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const typeConstraint: Overlay.Routes<Builders>['typeConstraint'] = Object.freeze(
 		Object.assign(delegate($at('buildTypeConstraint')), {
 			union: typeConstraint$union,
-			simple: Object.freeze({} as const),
 			parenthesized: typeConstraint$parenthesized
 		} as const)
 	);

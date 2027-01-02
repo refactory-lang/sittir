@@ -118,9 +118,22 @@ describe('the portable read', () => {
 	});
 
 	it('reads the implemented interfaces beside the extended class, and without one', () => {
-		expect(firstOf('class C extends B implements I {}')).toMatchObject({ extends: { $path: 'clause.extends' }, implements: ['I'] });
+		expect(firstOf('class C extends B implements I {}')).toMatchObject({ extends: 'B', implements: ['I'] });
 		expect(firstOf('class C implements I, J {}')).toMatchObject({ implements: ['I', 'J'] });
 		for (const source of ['class C extends B implements I {}', 'class C implements I, J {}']) expect(roundTrip(source)).toBe(`${source}\n`);
+	});
+
+	it('reads the one class a class extends: a name, a type with its arguments, or an expression', () => {
+		const extended = (source: string) => (firstOf(source) as { readonly extends?: unknown }).extends;
+		expect(extended('class C extends B<T> {}')).toMatchObject({ $path: 'type.expression.instantiation', type: 'B', typeArguments: ['T'] });
+		expect(extended('class C extends ns.B<T, U[]> implements I<T> {}')).toMatchObject({ $path: 'type.expression.instantiation', typeArguments: ['T', { $path: 'type.expression.collection.list' }] });
+		expect(extended('class C extends f<T>() {}')).toMatchObject({ $path: 'expression.call', callee: 'f' });
+		expect(extended('class C extends f()<T> {}')).toMatchObject({ $path: 'expression.instantiation' });
+		expect(extended('class C extends ns.B {}')).toMatchObject({ $path: 'expression.member' });
+		expect(extended('class C {}')).toBeUndefined();
+		for (const source of ['class C extends B<T> {}', 'class C extends ns.B<T, U[]> implements I<T> {}', 'class C extends f<T>() {}', 'class C extends f()<T> {}', 'class C extends ns.B {}', 'abstract class C extends (a as any)<T> {}']) expect(roundTrip(source)).toBe(`${source}\n`);
+		expect(firstOf('x = class extends B<T> {};')).toMatchObject({ right: { $path: 'expression.class', extends: { $path: 'type.expression.instantiation', type: 'B' } } });
+		expect(extended('interface I extends A, B<T> {}')).toMatchObject(['A', { $path: 'type.expression.instantiation', type: 'B' }]);
 	});
 
 	it("reads an interface body as its members, empty or not, and builds the braces back", () => {

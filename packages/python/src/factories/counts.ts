@@ -16,7 +16,6 @@ counted(F.buildChevron, 1, TSKindId.Chevron);
 counted(F.buildAssertStatement, 1, TSKindId.AssertStatement);
 counted(F.buildExpressionStatement, 1, TSKindId.ExpressionStatement);
 counted(F.buildNamedExpression, 1, TSKindId.NamedExpression);
-counted(F.buildNamedExpressionLhs, 1, TSKindId.NamedExpressionLhs);
 counted(F.buildReturnStatement, 1, TSKindId.ReturnStatement);
 counted(F.buildDeleteStatement, 1, TSKindId.DeleteStatement);
 counted(F.buildRaiseStatement, 1, TSKindId.RaiseStatement);

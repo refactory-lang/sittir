@@ -57,7 +57,6 @@ export const buildTypeParameterList = /* @__PURE__ */ dispatched(
 export const buildTypeParameter = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParameter ?? O.buildTypeParameter
 );
-export const buildBaseList = /* @__PURE__ */ dispatched(() => records()?.buildBaseList ?? O.buildBaseList);
 export const buildTypeParameterConstraintsClause = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParameterConstraintsClause ?? O.buildTypeParameterConstraintsClause
 );
@@ -559,6 +558,16 @@ export const buildCallingConventionArm = /* @__PURE__ */ dispatched(
 export const buildAnonymousObjectMemberDeclaratorArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildAnonymousObjectMemberDeclaratorArm ?? O.buildAnonymousObjectMemberDeclaratorArm
 );
+export const buildInterfaceIdentifier = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterfaceIdentifier ?? O.buildInterfaceIdentifier
+);
+export const buildStatementExpressionList = /* @__PURE__ */ dispatched(
+	() => records()?.buildStatementExpressionList ?? O.buildStatementExpressionList
+);
+export const buildInterfaceBase = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterfaceBase ?? O.buildInterfaceBase
+);
+export const buildEnumBase = /* @__PURE__ */ dispatched(() => records()?.buildEnumBase ?? O.buildEnumBase);
 export const buildDefaultSwitchLabel = O.buildDefaultSwitchLabel;
 export const buildSlicePattern = /* @__PURE__ */ dispatched(() => records()?.buildSlicePattern ?? O.buildSlicePattern);
 export const buildNamedArgument = /* @__PURE__ */ dispatched(
@@ -632,6 +641,12 @@ export const buildInterpolatedStringExpressionVerbatim = /* @__PURE__ */ dispatc
 );
 export const buildInterpolatedStringExpressionRaw = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterpolatedStringExpressionRaw ?? O.buildInterpolatedStringExpressionRaw
+);
+export const buildBaseListClass = /* @__PURE__ */ dispatched(
+	() => records()?.buildBaseListClass ?? O.buildBaseListClass
+);
+export const buildBaseListInterfaces = /* @__PURE__ */ dispatched(
+	() => records()?.buildBaseListInterfaces ?? O.buildBaseListInterfaces
 );
 export const buildPostfixUnaryExpressionUpdate = /* @__PURE__ */ dispatched(
 	() => records()?.buildPostfixUnaryExpressionUpdate ?? O.buildPostfixUnaryExpressionUpdate
@@ -822,14 +837,10 @@ export function place0<T>(value: T): T {
 		case TSKindId.InvocationExpression:
 		case TSKindId.AwaitExpression:
 		case TSKindId.ObjectCreationExpression:
-		case TSKindId.ParenthesizedExpression:
 		case TSKindId.SwitchStatementParenthesized:
 		case TSKindId.SwitchStatementTuple:
 		case TSKindId.PostfixUnaryExpressionUpdate:
-		case TSKindId.PostfixUnaryExpressionNonNull:
-		case TSKindId.PrefixUnaryExpressionOperator:
 		case TSKindId.PrefixUnaryExpressionUpdate:
-		case TSKindId.PrefixUnaryExpressionReference:
 		case TSKindId.YieldStatementReturn:
 		case TSKindId.YieldStatementBreak:
 		case TSKindId.GotoStatementLabel:
@@ -847,12 +858,8 @@ export function placeStatement<T>(value: T): T {
 		case TSKindId.InvocationExpression:
 		case TSKindId.AwaitExpression:
 		case TSKindId.ObjectCreationExpression:
-		case TSKindId.ParenthesizedExpression:
 		case TSKindId.PostfixUnaryExpressionUpdate:
-		case TSKindId.PostfixUnaryExpressionNonNull:
-		case TSKindId.PrefixUnaryExpressionOperator:
 		case TSKindId.PrefixUnaryExpressionUpdate:
-		case TSKindId.PrefixUnaryExpressionReference:
 			return buildExpressionStatement(value as never) as T;
 		default:
 			return value;
@@ -1075,47 +1082,6 @@ export function place8<T>(value: T): T {
 	}
 }
 
-export function place9<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.BaseList:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.BoolKeyword:
-		case TSKindId.ByteKeyword:
-		case TSKindId.CharKeyword:
-		case TSKindId.DecimalKeyword:
-		case TSKindId.DoubleKeyword:
-		case TSKindId.FloatKeyword:
-		case TSKindId.IntKeyword:
-		case TSKindId.LongKeyword:
-		case TSKindId.ObjectKeyword:
-		case TSKindId.SbyteKeyword:
-		case TSKindId.ShortKeyword:
-		case TSKindId.StringKeyword:
-		case TSKindId.UintKeyword:
-		case TSKindId.UlongKeyword:
-		case TSKindId.UshortKeyword:
-		case TSKindId.NintKeyword:
-		case TSKindId.NuintKeyword:
-		case TSKindId.VoidKeyword:
-		case TSKindId.PrimaryConstructorBaseType:
-		case TSKindId.AliasQualifiedName:
-		case TSKindId.QualifiedName:
-		case TSKindId.GenericName:
-		case TSKindId.ImplicitType:
-		case TSKindId.ArrayType:
-		case TSKindId.NullableType:
-		case TSKindId.PointerType:
-		case TSKindId.FunctionPointerType:
-		case TSKindId.RefType:
-		case TSKindId.ScopedType:
-		case TSKindId.TupleType:
-			return buildBaseList(value as never) as T;
-		default:
-			return value;
-	}
-}
-
 export function placeDeclarationListBody<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.DeclarationListBodyWithBody:
@@ -1144,6 +1110,20 @@ export function placeDeclarationListBody<T>(value: T): T {
 		case TSKindId.RecordDeclarationClass:
 		case TSKindId.RecordDeclarationStruct:
 			return buildDeclarationListBodyWithBody(place4(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place9<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.InterfaceBase:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.AliasQualifiedName:
+		case TSKindId.QualifiedName:
+		case TSKindId.GenericName:
+			return buildInterfaceBase(value as never) as T;
 		default:
 			return value;
 	}
@@ -2058,15 +2038,11 @@ export function place31<T>(value: T): T {
 		case TSKindId.InvocationExpression:
 		case TSKindId.AwaitExpression:
 		case TSKindId.ObjectCreationExpression:
-		case TSKindId.ParenthesizedExpression:
 		case TSKindId.PreprocIfInTopLevel:
 		case TSKindId.SwitchStatementParenthesized:
 		case TSKindId.SwitchStatementTuple:
 		case TSKindId.PostfixUnaryExpressionUpdate:
-		case TSKindId.PostfixUnaryExpressionNonNull:
-		case TSKindId.PrefixUnaryExpressionOperator:
 		case TSKindId.PrefixUnaryExpressionUpdate:
-		case TSKindId.PrefixUnaryExpressionReference:
 		case TSKindId.YieldStatementReturn:
 		case TSKindId.YieldStatementBreak:
 		case TSKindId.GotoStatementLabel:
@@ -2080,82 +2056,15 @@ export function place31<T>(value: T): T {
 
 export function place32<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.VariableDeclaration:
-		case TSKindId.Expressions:
+		case TSKindId.StatementExpressionList:
 			return value;
-		case TSKindId.Identifier:
-		case TSKindId.ThisKeyword:
-		case TSKindId.BaseKeyword:
-		case TSKindId.NullLiteral:
-		case TSKindId.TrueKeyword:
-		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralDecimal:
-		case TSKindId.IntegerLiteralHex:
-		case TSKindId.IntegerLiteralBinary:
-		case TSKindId.RealLiteralPoint:
-		case TSKindId.RealLiteralLeadingPoint:
-		case TSKindId.RealLiteralScientific:
-		case TSKindId.RealLiteralSuffixed:
-		case TSKindId.CharacterLiteralPlain:
-		case TSKindId.CharacterLiteralEscapedSimple:
-		case TSKindId.CharacterLiteralEscapedHex:
-		case TSKindId.CharacterLiteralEscapedUnicodeFixed:
-		case TSKindId.CharacterLiteralEscapedUnicodeWide:
-		case TSKindId.VerbatimStringLiteralText:
-		case TSKindId.VerbatimStringLiteralBytes:
-		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
-		case TSKindId.BinaryExpression:
-		case TSKindId.PointerIndirectionExpression:
-		case TSKindId.QueryExpression:
-		case TSKindId.ConditionalExpression:
-		case TSKindId.AsExpression:
-		case TSKindId.IsExpression:
-		case TSKindId.CastExpression:
-		case TSKindId.CheckedExpression:
 		case TSKindId.InvocationExpression:
-		case TSKindId.SwitchExpression:
 		case TSKindId.AwaitExpression:
-		case TSKindId.ThrowExpression:
-		case TSKindId.ElementAccessExpression:
-		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
-		case TSKindId.ParenthesizedExpression:
-		case TSKindId.ParenthesizedLvalueExpression:
-		case TSKindId.LambdaExpression:
-		case TSKindId.ArrayCreationExpression:
-		case TSKindId.AnonymousMethodExpression:
-		case TSKindId.AnonymousObjectCreationExpression:
-		case TSKindId.ImplicitArrayCreationExpression:
-		case TSKindId.ImplicitObjectCreationExpression:
-		case TSKindId.ImplicitStackallocExpression:
-		case TSKindId.CollectionExpression:
-		case TSKindId.InitializerExpression:
-		case TSKindId.DefaultExpression:
-		case TSKindId.WithExpression:
-		case TSKindId.SizeofExpression:
-		case TSKindId.TypeofExpression:
-		case TSKindId.MakerefExpression:
-		case TSKindId.RefExpression:
-		case TSKindId.ReftypeExpression:
-		case TSKindId.RefvalueExpression:
-		case TSKindId.StackallocExpression:
-		case TSKindId.RangeExpression:
-		case TSKindId.TupleExpression:
-		case TSKindId.StringLiteral:
-		case TSKindId.RawStringLiteral:
-		case TSKindId.PreprocIfInExpression:
-		case TSKindId.InterpolatedStringExpressionRegular:
-		case TSKindId.InterpolatedStringExpressionVerbatim:
-		case TSKindId.InterpolatedStringExpressionRaw:
 		case TSKindId.PostfixUnaryExpressionUpdate:
-		case TSKindId.PostfixUnaryExpressionNonNull:
-		case TSKindId.PrefixUnaryExpressionOperator:
 		case TSKindId.PrefixUnaryExpressionUpdate:
-		case TSKindId.PrefixUnaryExpressionReference:
-		case TSKindId.ConditionalAccessExpressionMember:
-		case TSKindId.ConditionalAccessExpressionSubscript:
-			return buildExpressions(value as never) as T;
+			return buildStatementExpressionList(value as never) as T;
 		default:
 			return value;
 	}
@@ -2190,15 +2099,11 @@ export function place33<T>(value: T): T {
 		case TSKindId.InvocationExpression:
 		case TSKindId.AwaitExpression:
 		case TSKindId.ObjectCreationExpression:
-		case TSKindId.ParenthesizedExpression:
 		case TSKindId.PreprocIfInTopLevel:
 		case TSKindId.SwitchStatementParenthesized:
 		case TSKindId.SwitchStatementTuple:
 		case TSKindId.PostfixUnaryExpressionUpdate:
-		case TSKindId.PostfixUnaryExpressionNonNull:
-		case TSKindId.PrefixUnaryExpressionOperator:
 		case TSKindId.PrefixUnaryExpressionUpdate:
-		case TSKindId.PrefixUnaryExpressionReference:
 		case TSKindId.YieldStatementReturn:
 		case TSKindId.YieldStatementBreak:
 		case TSKindId.GotoStatementLabel:
@@ -4021,12 +3926,8 @@ export function place60<T>(value: T): T {
 		case TSKindId.InvocationExpression:
 		case TSKindId.AwaitExpression:
 		case TSKindId.ObjectCreationExpression:
-		case TSKindId.ParenthesizedExpression:
 		case TSKindId.PostfixUnaryExpressionUpdate:
-		case TSKindId.PostfixUnaryExpressionNonNull:
-		case TSKindId.PrefixUnaryExpressionOperator:
 		case TSKindId.PrefixUnaryExpressionUpdate:
-		case TSKindId.PrefixUnaryExpressionReference:
 			return buildExpressionStatement(value as never) as T;
 		default:
 			return value;
@@ -4387,6 +4288,38 @@ export function place67<T>(value: T): T {
 
 export function place68<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumBase:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.BoolKeyword:
+		case TSKindId.ByteKeyword:
+		case TSKindId.CharKeyword:
+		case TSKindId.DecimalKeyword:
+		case TSKindId.DoubleKeyword:
+		case TSKindId.FloatKeyword:
+		case TSKindId.IntKeyword:
+		case TSKindId.LongKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.SbyteKeyword:
+		case TSKindId.ShortKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.UintKeyword:
+		case TSKindId.UlongKeyword:
+		case TSKindId.UshortKeyword:
+		case TSKindId.NintKeyword:
+		case TSKindId.NuintKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AliasQualifiedName:
+		case TSKindId.QualifiedName:
+		case TSKindId.GenericName:
+			return buildEnumBase(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place69<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.EnumMemberDeclarationList:
 			return value;
 		case TSKindId.Identifier:
@@ -4399,7 +4332,7 @@ export function place68<T>(value: T): T {
 	}
 }
 
-export function place69<T>(value: T): T {
+export function place70<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.MemberBindingExpression:
 			return value;
@@ -4411,7 +4344,7 @@ export function place69<T>(value: T): T {
 	}
 }
 
-export function place70<T>(value: T): T {
+export function place71<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ElementBindingExpression:
 			return value;
@@ -4497,7 +4430,7 @@ export function place70<T>(value: T): T {
 	}
 }
 
-export function place71<T>(value: T): T {
+export function place72<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TypeArgumentList:
 			return value;

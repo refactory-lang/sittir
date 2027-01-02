@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { collectGeneratedKindEntries, predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
-import { kindIdsEmitInput, relaxedWordTokenIds } from '../kind-id-rust.ts';
+import { decidedKindOf, kindIdsEmitInput, relaxedWordTokenIds } from '../kind-id-rust.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { relaxedKeywordsOf } from '../../compiler/model/reserved-wordsets.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
@@ -52,6 +52,21 @@ describe('facts the wrap layer owns', () => {
 			expect(relaxedWordTokenIds(nodeMap, [other, terminal])).toEqual([5]);
 			expect(relaxedWordTokenIds(nodeMap, [other])).toEqual([]);
 			expect(relaxedWordTokenIds(nodeMap, [])).toEqual([]);
+		},
+		FULL_PIPELINE_TIMEOUT
+	);
+
+	it(
+		'decides a token shown as the word as the word, and nothing else shown as it',
+		async () => {
+			const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('csharp') });
+			const entries = collectKindEntries(nodeMap, generatedIdTables);
+			const idOf = (kind: string): number => entries.find((entry) => entry.kind === kind)!.id;
+			const decided = decidedKindOf(nodeMap, { entries, folds: generatedIdTables!.folds });
+			const [word, token] = [idOf('identifier'), idOf('_interface_identifier')];
+			expect(decided.of(token, word)).toBe(word);
+			expect(decided.of(token, token)).toBe(token);
+			expect(decided.of(idOf('predefined_type'), word)).toBe(idOf('predefined_type'));
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

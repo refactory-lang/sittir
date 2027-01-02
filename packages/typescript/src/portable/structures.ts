@@ -25,10 +25,6 @@ export const portableStructures = (is: any, kinds: any) =>
 					select: unreadGuard(pathsUnder('clause.case.select'))
 				}),
 				catch: structureGuard(is.clause.catch, pathsUnder('clause.catch')),
-				extends: structureGuard(is.clause.extends, pathsUnder('clause.extends'), {
-					type: structureGuard(is.clause.extends.type, pathsUnder('clause.extends.type'))
-				}),
-				implements: structureGuard(is.clause.implements, pathsUnder('clause.implements')),
 				bounds: unreadGuard(pathsUnder('clause.bounds'), {
 					constructor: unreadGuard(pathsUnder('clause.bounds.constructor')),
 					higher_ranked: unreadGuard(pathsUnder('clause.bounds.higher_ranked')),
