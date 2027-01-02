@@ -21,7 +21,7 @@ import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from '.
 import type { DescendantBatch, StartsBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type SideOwners, type WritableWords } from './built-arena.ts';
 import { mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
 import type { LeafHandle } from './handle.ts';
@@ -186,6 +186,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	 * @throws as {@link triviaSide} does.
 	 */
 	slotSeparator(treeId: number, index: number): number | null;
+	/** The byte spans, as `[start, end, …]` ordered by start, of the nodes of tree `treeId` that hold a comment or `ERROR` on a side; empty for a source that holds none. */
+	sideOwners(treeId: number): SideOwners;
 	/**
 	 * The text `span` covers in the source of tree `treeId`: one string of that span's characters, so the source itself never crosses.
 	 *
@@ -243,6 +245,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaSlotLayouts?(node: number, read: ReadIdentity | undefined): SlotLayoutWire[];
 	/** `slotSeparator` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
 	arenaSlotSeparator?(node: number, read: ReadIdentity | undefined): number | null;
+	/** `sideOwners` for the node the key `node` names in the read `read`, and every node under it. Present when the addon carries the record codec. */
+	arenaSideOwners?(node: number, read: ReadIdentity | undefined): SideOwners;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
 	arenaMemory?(builders: Float64Array): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
@@ -347,6 +351,7 @@ const TREE_FUNCTIONS = [
 	'slotLayouts',
 	'nodeLayout',
 	'slotSeparator',
+	'sideOwners',
 	'text',
 	'storedLayout',
 	'layoutWork',
@@ -381,6 +386,7 @@ const ENGINE_FUNCTIONS = [
 	'arenaSnapshotLayouts',
 	'arenaSlotLayouts',
 	'arenaSlotSeparator',
+	'arenaSideOwners',
 	'arenaMemory'
 ] as const satisfies readonly (keyof NativeEngineLike)[];
 
@@ -778,6 +784,7 @@ export function createNativeEngine<
 		const discardTree = (parsed: NativeParseResult) => status.native.disposeTree(parsed.treeId);
 		const treeOn = (token: TreeToken, errors: TreeHandle['errors']): TreeHandle => {
 			const { treeId } = token;
+			let owners: SideOwners | undefined;
 			const readObjectAt = (index: number, depth: number): WireNode<ReadOutput> => {
 				const node = engine.read(treeId, index, depth);
 				if (typeof node === 'object') holdParsedTree(node, token);
@@ -802,6 +809,7 @@ export function createNativeEngine<
 					};
 				},
 				slotSeparator: (index) => engine.slotSeparator(treeId, index) ?? undefined,
+				sideOwners: () => (owners ??= engine.sideOwners(treeId)),
 				query: { ...queryOver(engine.descendants, engine.planHolds), descendantsOfEach: walkOver(engine.descendantsOfEach) },
 				copied: (copy) => {
 					const other = treeOn(copy, errors);
@@ -981,7 +989,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaDescendantsOfEach, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
+	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaDescendantsOfEach, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator, arenaSideOwners } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
 	if (
@@ -1005,7 +1013,8 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaPlanHolds === undefined ||
 		arenaSnapshotLayouts === undefined ||
 		arenaSlotLayouts === undefined ||
-		arenaSlotSeparator === undefined
+		arenaSlotSeparator === undefined ||
+		arenaSideOwners === undefined
 	)
 		throw new Error(ARENA_FEATURE_REFUSED);
 	const discardRead = ({ root, read }: ParsedRecords) => {
@@ -1037,7 +1046,8 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			query: { ...queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)), descendantsOfEach: walkOver(arenaDescendantsOfEach.bind(engine)) },
 			snapshotLayouts: (node, read, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte, read),
 			slotLayouts: (node, read) => arenaSlotLayouts.call(engine, node, read),
-			slotSeparator: (node, read) => arenaSlotSeparator.call(engine, node, read) ?? undefined
+			slotSeparator: (node, read) => arenaSlotSeparator.call(engine, node, read) ?? undefined,
+			sideOwners: (node, read) => arenaSideOwners.call(engine, node, read)
 		},
 		arenaBytes
 	);

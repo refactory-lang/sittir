@@ -35,7 +35,7 @@ describe.each(['arena', 'object'] as const)('a keyword over the forms of an expo
 	using engine = await createEngine(typescript, { nodeStorage });
 	const root = engine.parse('export type * from "a";\nexport * from "b";\nexport default c;\n');
 	const forms = [...root.$query().statements] as readonly { readonly $type: number }[];
-	const subject = slotSubjects(hooks.querySlots);
+	const subject = slotSubjects(hooks.slots);
 	const typeOnly = subject(ts.kinds.ExportDeclarationAll, 'typeOnly');
 	const set: QueryPlan = { op: 'present', ...typeOnly };
 	const plans: readonly QueryPlan[] = [set, { op: 'absent', ...typeOnly }, { op: 'not', of: set }];
@@ -46,7 +46,7 @@ describe.each(['arena', 'object'] as const)('a keyword over the forms of an expo
 	] as const;
 	const read = forms.map((node) => ({
 		native: plans.map((plan) => treeOf(node)!.query!.planHolds([nodeAddressOf(node as never)!], plan, routeReadOf(node))[0]),
-		javascript: plans.map((plan) => conditionReads(readRowsOf('typescript', hooks.querySlots), node, { up: 0, via: [], plan }))
+		javascript: plans.map((plan) => conditionReads(readRowsOf('typescript', hooks.slots), node, { up: 0, via: [], plan }))
 	}));
 
 	it.each(answers)('%s: eq(true), eq(false) and eq(true).not() answer %j', (label, expected) => {

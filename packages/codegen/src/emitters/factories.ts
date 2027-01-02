@@ -4474,7 +4474,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (module === 'objectViews') lines.push(...this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews)), '');
 		if (module === 'records') lines.push(...this.#views.tableLines(), '');
 		if (module === 'setters') lines.push(...this.#views.withNodeLines(), '');
-		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), '', ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), '', ...refusedCommentsLines(this.#ctx.commentSides ?? new Map(), new Set([...whitespaceTriviaKinds(this.#ctx.nodeMap), ...depthTriviaKinds(this.#ctx.nodeMap)]), this.#kindEntries), '');
+		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), ...refusedCommentsLines(this.#ctx.commentSides ?? new Map(), new Set([...whitespaceTriviaKinds(this.#ctx.nodeMap), ...depthTriviaKinds(this.#ctx.nodeMap)]), this.#kindEntries));
 		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'stageLeaf', 'stageNode', ...SMTREE_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...optionSlotNames(this.#ctx.nodeMap, this.#kindEntries), ...this.#shared.names.map(importLocalName)]).join('\n');
 	}
 

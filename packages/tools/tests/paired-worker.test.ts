@@ -131,6 +131,14 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(arena.signature).toBe(object.signature);
 	});
 
+	it('times each way to write the last slot of a method, the same prints in both node storages', () => {
+		const object = run({ kind: 'last-slot', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'last-slot', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(Object.keys(arena.rows).sort()).toEqual(['last-slot.2000 written methods.draftMs', 'last-slot.2000 written methods.setMs']);
+		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
+		expect(arena.signature).toBe(object.signature);
+	});
+
 	it('times the plain names of each builder, the same texts in both node storages', () => {
 		const object = run({ kind: 'names', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		const arena = run({ kind: 'names', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });

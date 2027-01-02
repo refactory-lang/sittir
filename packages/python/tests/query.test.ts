@@ -168,7 +168,7 @@ describe('traversal', () => {
 type NameRecorder = { readonly name: { eq(text: string): never; match(pattern: RegExp): never } };
 type Combinable = { and(other: unknown): never; not(): never };
 
-const slotOf = slotSubjects(hooks.querySlots);
+const slotOf = slotSubjects(hooks.slots);
 
 describe('where', () => {
 	const NAME = slotOf(K.FunctionDefinition, 'name');
@@ -213,7 +213,7 @@ describe('where', () => {
 		];
 		const natively = plans.map(([plan]) => treeOf(prefix!)!.query!.planHolds([nodeAddressOf(prefix!)!], plan, routeReadOf(prefix!))[0]);
 		expect(natively).toEqual(plans.map(([, expected]) => expected));
-		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.querySlots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
+		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.slots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
 	});
 
 	it.each(['arena', 'object'] as const)('views a repeated keyword as its keywords, one by one, each by its kind id, in %s storage', async (nodeStorage) => {

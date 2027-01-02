@@ -24,6 +24,11 @@ describe('the worker kinds', () => {
 		expect(rowName('update', 'update.6400 updated items.renameAfterPrintMs')).toBe('update:renameAfterPrintMs');
 	});
 
+	it('time a write to the last slot only when named, each way to write it a row of its own', () => {
+		expect(selectedKinds(undefined, true)).not.toContain('last-slot');
+		expect(rowName('last-slot', 'last-slot.2000 written methods.draftMs')).toBe('last-slot:draftMs');
+	});
+
 	it('time the plain names only when named, each builder a row of its own', () => {
 		expect(selectedKinds(undefined, true)).not.toContain('names');
 		expect(rowName('names', 'names.20000 plain names.portableMs')).toBe('names:portableMs');

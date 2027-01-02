@@ -54,6 +54,15 @@ describe.each(STORAGES)('the steps of a typescript method, in %s storage', (stor
 		expect(read(method.async({ ...given, $modifiers: ['async'] })).$modifiers).toEqual(['async']);
 	});
 
+	it('place the comments a structure carries as the path does', () => {
+		const line = { $path: 'comment.line', $value: ' n' };
+		const argument = { $path: 'identifier.simple', $value: 'x', $trivia: { trailing: [line] } };
+		const commented = { ...given, statements: [{ $path: 'expression.update.increment', argument }], $trivia: { leading: [line] } };
+		const text = printed(method.async.private(commented));
+		expect(text).toBe(printed(method.private({ ...commented, $modifiers: ['async'] })));
+		expect(text).toMatch(/^\/\/ n\nprivate async m\(\) \{\n\s*\/\/ n\n\s*x\+\+;\n\}$/);
+	});
+
 	it('refuse two values of one fact by their names', () => {
 		expect(() => method.private.public(given)).toThrow('declaration.member.method takes private or public, not both');
 		expect(() => method.private.static.async.public(given)).toThrow('declaration.member.method takes private or public, not both');
@@ -112,19 +121,44 @@ function* orders<T>(items: readonly T[]): Iterable<readonly T[]> {
 describe.each(LANGUAGES)('the steps of %s', (grammar) => {
 	const every = kindModifiersOf(vocabulary.composedAs(compositionOf(grammar)), modifiersByPath(generatedTable<PortableBuildTable>(grammar, PORTABLE_TABLE_FILE)));
 	const { build } = engines.get(`${grammar} object`);
-	const kinds = [...every].filter(([kind]) => typeof at(build, kind) === 'function');
+	const builds = (path: string): boolean => typeof at(build, path) === 'function';
+	const kinds = [...every].filter(([, { values, listed, cases }]) => (values.length > 1 || listed.length > 0) && cases.some(({ path }) => builds(path)));
 	const inOrder = (order: KindModifiers['values']): boolean => order.every(({ fact, beneath }, i) => beneath === undefined || order.slice(0, i).some((value) => value.fact === fact && value.segment === beneath));
+	const through = (kind: string, names: readonly string[]): any => names.reduce((from: any, name) => from?.[name], at(build, kind));
 
 	it('lead to every path of a kind, in every order of its values', () => {
 		for (const [kind, { values, cases }] of kinds)
 			for (const { held, path } of cases) {
 				const own = at(build, path);
 				if (own === undefined) continue;
-				for (const order of orders(held.map((place) => values[place]!))) if (inOrder(order)) expect(order.reduce((from: any, { segment }) => from[segment], at(build, kind)), `${kind}: ${order.map(({ segment }) => segment).join('.')}`).toBe(own);
+				for (const order of orders(held.map((place) => values[place]!))) if (inOrder(order)) expect(through(kind, order.map(({ segment }) => segment)), `${kind}: ${order.map(({ segment }) => segment).join('.')}`).toBe(own);
 			}
 	});
 
-	it('offer every name a path lists', () => {
-		for (const [kind, { listed }] of kinds) for (const name of listed) expect(typeof at(build, kind)[name], `${kind}.${name}`).toBe('function');
+	it('take the names a kind lists on every path that builds, in every order of two', () => {
+		for (const [kind, { values, cases, listed }] of kinds)
+			for (const { held, path } of cases) {
+				if (!builds(path)) continue;
+				const own = held.map((place) => values[place]!.segment);
+				for (const name of listed)
+					for (let place = 0; place <= own.length; place++) {
+						const names = own.toSpliced(place, 0, name);
+						expect(typeof through(kind, names), `${kind}: ${names.join('.')}`).toBe('function');
+					}
+				for (const [name, other] of listed.flatMap((one) => listed.filter((two) => two !== one).map((two) => [one, two] as const))) expect(typeof through(kind, [name, ...own, other]), `${kind}: ${[name, ...own, other].join('.')}`).toBe('function');
+			}
+	});
+});
+
+describe.each(STORAGES)('the steps of a kind that builds only beneath, in %s storage', (storage) => {
+	const { build, render } = engines.get(`java ${storage}`);
+	const { signature } = build.declaration.member.method;
+	const given = { attributes: [], returnType: 'int', name: 'm', parameters: [] };
+
+	it('stand on the kind itself', () => {
+		expect(typeof signature).toBe('object');
+		expect(String(render(signature.public.extern(given)))).toBe('public native int m();');
+		expect(signature.extern.public).toBe(signature.public.extern);
+		expect(signature.abstract.public).toBeUndefined();
 	});
 });

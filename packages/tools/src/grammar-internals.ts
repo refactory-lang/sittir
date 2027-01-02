@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { grammarPackageDir, isGrammar } from '@semmetree/codegen/grammars';
 import type { BackendStatusLike } from '@semmetree/common/engine';
 import type { TreeHandle, ViewNode } from '@semmetree/common/utils';
-import type { QuerySlots, TriviaFacts } from '@semmetree/types';
+import type { LanguageSlots, TriviaFacts } from '@semmetree/types';
 import { runsBuilt } from './built.ts';
 
 export type FactoryEntry = ((...args: any[]) => unknown) | number | object;
@@ -23,7 +23,8 @@ export interface GrammarModules {
 	'records/views.ts': { viewNode(data: unknown, tree: TreeHandle): unknown };
 	'objects/views.ts': { readonly viewNode: ViewNode };
 	'ir-strict.ts': { readonly ir: Record<string, unknown> };
-	'utils.ts': { readonly triviaFacts: TriviaFacts; readonly querySlots: QuerySlots };
+	'utils.ts': { readonly triviaFacts: TriviaFacts };
+	'slots.ts': LanguageSlots;
 	'backend.ts': { getActiveBackend(): BackendStatusLike };
 	'portable/paths.ts': Readonly<Record<string, (node: unknown) => string | undefined>>;
 }
@@ -36,7 +37,8 @@ const DECLARED_EXPORTS = {
 	'records/views.ts': ['viewNode'],
 	'objects/views.ts': ['viewNode'],
 	'ir-strict.ts': ['ir'],
-	'utils.ts': ['triviaFacts', 'querySlots'],
+	'utils.ts': ['triviaFacts'],
+	'slots.ts': ['visitSlots', 'slotNamed', 'slotKey', 'slotKeyword', 'slotKeywordKind', 'slotHasBlank', 'slotMember', 'isSlotName', 'slotNames'],
 	'backend.ts': ['getActiveBackend'],
 	'portable/paths.ts': ['fixedText']
 } as const satisfies { readonly [K in keyof GrammarModules]: readonly (keyof GrammarModules[K] & string)[] };

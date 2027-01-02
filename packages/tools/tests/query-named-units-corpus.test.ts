@@ -13,6 +13,7 @@ import { compileGrammarOf } from '../src/codegen-surface.ts';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 const isHolder = (item: unknown): item is { readonly $type: number; $query(): { readonly $children: Iterable<unknown>; readonly $descendants: Iterable<unknown> } } =>
 	typeof item === 'object' && item !== null && '$query' in item;
@@ -29,16 +30,16 @@ it.each(allGrammars())('%s: each slot names the words the native walk returns fr
 		}
 	}
 	using engine = await createEngine(await languageByName(grammar));
-	const { querySlots } = await requireGrammarModule(grammar, 'utils.ts');
+	const language = await requireGrammarModule(grammar, 'slots.ts');
 	const differing: string[] = [];
 	let words = 0;
 	for (const { name, source } of loadCorpusEntries(grammar)) {
 		const root: unknown = engine.parse(source);
 		if (!isHolder(root)) continue;
-		const labelled = new Labelled({ kinds: engine.kinds as Readonly<Record<string, number>>, querySlots, root });
+		const labelled = new Labelled({ kinds: engine.kinds as Readonly<Record<string, number>>, slots: language, root });
 		for (const holder of [root, ...root.$query().$descendants].filter(isHolder)) {
 			const walked = Array.from(holder.$query().$children).filter((child) => typeof child === 'number');
-			const expected = (querySlots[holder.$type] ?? []).flatMap(([slot]) => {
+			const expected = slotRowsOf(language, holder.$type).flatMap(([slot]) => {
 				const units = labelled.valuesIn(holder, slot).filter((value) => typeof value === 'number');
 				words += units.length;
 				return units.filter((unit) => named.get(`${holder.$type}.${slot}`)?.has(unit));

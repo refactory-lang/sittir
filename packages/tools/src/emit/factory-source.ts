@@ -1036,8 +1036,8 @@ export async function emitFactorySourceText(
 	const memberOf = (table: Record<number, string | number>, id: number): string | undefined =>
 		typeof table[id] === 'string' ? (table[id] as string) : undefined;
 	const catalog = catalogEntriesOf(await invoke('generatedMetadata', 'loadGeneratedIdTables', grammar));
-	const { triviaFacts, querySlots } = await requireGrammarModule(grammar, 'utils.ts');
-	const accessorOf = slotAccessorOf(querySlots, model, (id) => types.KIND_NAMES.get(id));
+	const { triviaFacts } = await requireGrammarModule(grammar, 'utils.ts');
+	const accessorOf = slotAccessorOf(await requireGrammarModule(grammar, 'slots.ts'), model, (id) => types.KIND_NAMES.get(id));
 	const root = materialize(readNode(handle), accessorOf) as ReadNodeLike;
 	seatTableSides(root, triviaFacts?.layout ?? new Set(), blankRunKinds(triviaFacts?.whitespace?.kindIdByText));
 	seatFormTree(root, { kindNameFromId, seats: model.seats });

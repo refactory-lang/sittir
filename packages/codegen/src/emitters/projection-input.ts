@@ -9,7 +9,7 @@ import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
 import type { NodeModelRecord } from '@semmetree/model/node-model';
 import { slotClaimsOf } from '@semmetree/model/portable-unread';
 import type { PortableReadTable } from '@semmetree/model/portable-read-table';
-import type { QuerySlots } from '@semmetree/types';
+import type { LanguageSlots } from '@semmetree/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import type { PathsEmitInput, PortableReadInput, ProjectionEmitInput } from './inputs/portable-project.ts';
 import type { PortableIsEmitInput } from './inputs/portable-is.ts';
@@ -18,6 +18,7 @@ import type { PortableStructuresEmitInput } from './inputs/portable-structures.t
 import { readsStating, structurePathsAt } from './overlays/portable/namespaces.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
+import { slotTableOf, type SlotTable } from '@semmetree/model/slot-rows';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 
@@ -53,7 +54,7 @@ const slotNumbersIn = (value: unknown, kind: number): ReadonlySet<number> => {
 	return found;
 };
 
-const testedSlots = ({ entries: claims, modifiers }: PortableReadTable, querySlots: QuerySlots, path: string, kind: number): ProjectionEmitInput['arms'][number]['tested'] => {
+const testedSlots = ({ entries: claims, modifiers }: PortableReadTable, querySlots: SlotTable, path: string, kind: number): ProjectionEmitInput['arms'][number]['tested'] => {
 	const entries = claims[kind] ?? [];
 	const testsOf = (keep: (at: string) => boolean): ReadonlySet<number> => slotNumbersIn(entries.filter((entry) => keep(entry.path)).map((entry) => entry.test), kind);
 	const accessorsOf = (numbers: ReadonlySet<number>): readonly string[] => (querySlots[kind] ?? []).flatMap(([accessor, number]) => (numbers.has(number) ? [accessor] : []));
@@ -65,7 +66,7 @@ const testedSlots = ({ entries: claims, modifiers }: PortableReadTable, querySlo
 	};
 };
 
-const armsOf = (read: PortableReadTable, querySlots: QuerySlots, table: PortableBuildTable): ProjectionEmitInput['arms'] => {
+const armsOf = (read: PortableReadTable, querySlots: SlotTable, table: PortableBuildTable): ProjectionEmitInput['arms'] => {
 	return Object.entries(table.paths).flatMap(([path, { arms: found, heldSlots = [] }]) => {
 		const arms = [...Map.groupBy(found, (arm) => JSON.stringify([arm.kind, textPickOf(arm) ?? null])).values()].map(readTogether).map(readForm);
 		return arms.map((arm) => ({
@@ -77,6 +78,7 @@ const armsOf = (read: PortableReadTable, querySlots: QuerySlots, table: Portable
 			modifiers: Object.fromEntries(Object.entries(read.modifiers[arm.kind] ?? {}).flatMap(([modifier, plan]) => (plan === null ? [] : [[modifier, plan]]))),
 			facts: read.facts[arm.kind] ?? [],
 			textBuilt: textBuilt(table, arm),
+			...(table.commentTexts?.[path]?.[arm.kind] === undefined ? {} : { commentText: table.commentTexts[path]![arm.kind]! }),
 			heldSlots,
 			tested: testedSlots(read, querySlots, path, arm.kind)
 		}));
@@ -87,7 +89,7 @@ const seatKey = (seat: PortableSeat): string => JSON.stringify({ ...seat, at: un
 
 const distinctSeats = (seats: readonly PortableSeat[]): readonly PortableSeat[] => [...new Map(seats.map((seat) => [seatKey(seat), seat] as const)).values()];
 
-const containersOf = (querySlots: QuerySlots, table: PortableBuildTable): ProjectionEmitInput['containers'] => {
+const containersOf = (querySlots: SlotTable, table: PortableBuildTable): ProjectionEmitInput['containers'] => {
 	const found = new Map<number, ProjectionEmitInput['containers'][number]>();
 	const unwrapping = containerSlots(table);
 	for (const { arms } of Object.values(table.paths))
@@ -111,7 +113,7 @@ const containersOf = (querySlots: QuerySlots, table: PortableBuildTable): Projec
 
 const slotFactsOf = async (grammar: string, outDir: string, semmetreeDir: string): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'querySlots' | 'root' | 'kindNames'>> => {
 	const { nativeSlot } = (await importFresh(join(outDir, 'objects', 'read.ts'))) as { nativeSlot: (kind: number, accessor: string) => unknown };
-	const { querySlots } = (await importFresh(join(outDir, 'utils.ts'))) as { querySlots: QuerySlots };
+	const querySlots = slotTableOf((await importFresh(join(outDir, 'slots.ts'))) as LanguageSlots);
 	const record = JSON.parse(readFileSync(join(semmetreeDir, NODE_MODEL_FILE), 'utf8')) as NodeModelRecord;
 	const root = resolvedModelNodes(record.nodes).find((node) => node.kind === record.root)?.kindId;
 	if (root === undefined) throw new Error(`portable projection: the root kind ${record.root} of ${grammar} has no kind id`);
@@ -173,7 +175,7 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, se
 	};
 };
 
-const tableInput = (read: PortableReadTable, querySlots: QuerySlots, table: PortableBuildTable): Pick<ProjectionEmitInput, 'admitsOnlyWhitespace' | 'arms' | 'containers' | 'folds' | 'meaning' | 'tokens' | 'readOnly' | 'contentTokens'> => ({
+const tableInput = (read: PortableReadTable, querySlots: SlotTable, table: PortableBuildTable): Pick<ProjectionEmitInput, 'admitsOnlyWhitespace' | 'arms' | 'containers' | 'folds' | 'meaning' | 'tokens' | 'readOnly' | 'contentTokens'> => ({
 	arms: armsOf(read, querySlots, table),
 	containers: containersOf(querySlots, table),
 	folds: table.folds ?? {},

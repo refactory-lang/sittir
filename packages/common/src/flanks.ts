@@ -3,6 +3,7 @@ import { arenaRefOf } from './built-ref.ts';
 import type { DraftPlace } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { dataOf, INPUT, isObjectNode } from './handle.ts';
+import { slotsOf } from './language-slots.ts';
 import { arenaOf, isSameItem } from './node-data.ts';
 import type { SlotChange } from './object-storage.ts';
 import { storedNodeOf } from './stored-node.ts';
@@ -34,8 +35,9 @@ export function flanksBeside(flanks: number, stood: readonly unknown[], stands: 
 }
 
 export function flanksLeft(flanks: number, root: object, changes: readonly SlotChange[]): number | undefined {
-	const stored = storedNodeOf(root);
-	const slots = slotTablesOf(root)!.querySlots[stored.kind]!.map((row) => ({ row, length: stored.length(row), given: givenEnds(changes, row[3]) }));
+	const language = slotTablesOf(root)!.slots;
+	const stored = storedNodeOf(root, language);
+	const slots = slotsOf(language, stored.kind).map(([accessor, key]) => ({ accessor, length: stored.length(accessor), given: givenEnds(changes, key) }));
 	const kept = (end: 0 | 1): boolean => {
 		const order = end === 0 ? slots : slots.toReversed();
 		const original = ({ length }: (typeof slots)[number]): number => (end === 0 ? 0 : length - 1);
@@ -44,7 +46,7 @@ export function flanksLeft(flanks: number, root: object, changes: readonly SlotC
 		if (stood === undefined || stands === undefined) return stood === stands;
 		const place = stands.given?.[end] ?? { original: original(stands), value: undefined };
 		if (stands === stood && place.original === original(stood)) return true;
-		return stays(stored.keptItem(stood.row, original(stood), undefined), place.original === undefined ? place.value : stored.keptItem(stands.row, place.original, undefined), arenaOf(root));
+		return stays(stored.keptItem(stood.accessor, original(stood), undefined), place.original === undefined ? place.value : stored.keptItem(stands.accessor, place.original, undefined), arenaOf(root));
 	};
 	return flanksKept(flanks, kept(0), kept(1));
 }

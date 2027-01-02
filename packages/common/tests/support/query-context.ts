@@ -1,6 +1,8 @@
-import type { QueryPlan, QuerySlots, SlotModifierRefusal, SlotModifierTest } from '@semmetree/types';
+import type { SlotTable } from '@semmetree/model/slot-rows';
+import type { QueryPlan, SlotModifierRefusal, SlotModifierTest } from '@semmetree/types';
 import { queryFacet, type DescendantWalk, type QueryHooks } from '../../src/query.ts';
 import { holdTreeOn, mintTreeToken, registerTree } from '../../src/tree-token.ts';
+import { languageSlotsOf } from './language-slots.ts';
 import { holdsKinds } from '../../src/language.ts';
 
 export const IDENTITY: QueryHooks['membership'] = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
@@ -22,7 +24,7 @@ const modifierHooks = ({ kinds = {}, slots = {} }: DeclaredModifiers): Pick<Quer
 });
 
 /** The descendants view of a node on an empty synthetic tree that records each walk, with kinds named `kind_<id>`; a walk of it ends after `calls` calls. */
-export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY, modifiers: DeclaredModifiers = {}, calls = 1) {
+export function queryContext<View>(rows: SlotTable, membership = IDENTITY, modifiers: DeclaredModifiers = {}, calls = 1) {
 	const walks: DescendantWalk[] = [];
 	const node = { $type: 0, $_layout: { at: { $treeHandle: 1, $span: { start: 0, end: 0 }, $type: 0 } } } as const;
 	const token = mintTreeToken(1);
@@ -37,7 +39,7 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 	});
 	holdTreeOn(node, token);
 	const hooks: QueryHooks = {
-		querySlots,
+		slots: languageSlotsOf(rows),
 		querySlotPaths: () => undefined,
 		querySlotKinds: () => [],
 		visitStored: () => true,

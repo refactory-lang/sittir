@@ -53,6 +53,11 @@ describe.each(Object.entries(engines))("java's access levels, in %s storage", (_
 		const { build } = await portableOn(engine);
 		const field = (level: string) => String(build({ $path: `declaration.member.field${level}`, attributes: [], type: 'int', declarators: [{ $path: 'declaration.variable', name: 'x', dimensions: [] }] } as never));
 		expect(squeezed(field('.protected.internal'))).toBe('protected int x;');
-		for (const level of ['.protected', '.private.protected', '.public.internal']) expect(() => field(level), level).toThrow(level);
+		for (const [level, refused] of [
+			['.protected', 'java builds no declaration.member.field.protected'],
+			['.private.protected', 'declaration.member.field takes private or protected, not both'],
+			['.public.internal', 'declaration.member.field takes internal only after protected']
+		] as const)
+			expect(() => field(level), level).toThrow(refused);
 	});
 });

@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, QuerySlotEntry, StructureRow, UnitSidesWire } from '@semmetree/types';
+import type { AnyUntypedNode, StructureRow, UnitSidesWire } from '@semmetree/types';
 import { checkArms } from './arm-check.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { arenaRefOf } from './built-ref.ts';
@@ -8,8 +8,9 @@ import type { DraftFunctions, DraftStep } from './draft-kinds.ts';
 import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, type DraftArrayFace, type DraftItems, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
-import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
+import { admitEngines, commentOncePlaced, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, whileEditing, type RouteStep } from './handle.ts';
+import { accessorStoredAs, slotsOf } from './language-slots.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
 import { addRun, type ItemRun } from './list-runs.ts';
@@ -18,12 +19,12 @@ import { objectsOf } from './object-storage.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
 import { NODE_BRAND } from './node-brand.ts';
-import { spelledMember } from './spelled.ts';
+import { memberOf } from './spelled.ts';
 import { storedNodeOf, StoredNode } from './stored-node.ts';
 import { refusePartOfOpaque, storedSlotRead } from './stored-slot.ts';
 import { isTriviaSide, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { refuseInnerSide, refuseNoExtra, triviaEntryOf } from './trivia-entry.ts';
-import { setSides, sideRead, unitSideRead, writeUnitSides } from './sides.ts';
+import { refuseInnerSide, refuseNoExtra, refuseUnreadableComments, triviaEntryOf } from './trivia-entry.ts';
+import { setSides, sideRead, unitSideRead, writePlacedSides, writeUnitSides } from './sides.ts';
 import { isNode, isNodeValue, rebuilt, refuseLoneDelimiter, setSlots, withOptions, type SlotChange } from './utils.ts';
 import { checkFilled } from './verify-structure.ts';
 
@@ -217,10 +218,6 @@ function viewClassOf(names: ReadonlySet<string>): new (token: DraftToken) => Dra
 	return KindView;
 }
 
-function storedOf(base: HolderBase): StoredNode {
-	return base.form === 'node' ? base.stored : storedNodeOf(base.node);
-}
-
 const isUnit = (value: unknown): value is DraftItem & { readonly base: Extract<DraftBase, { readonly form: 'unit' }> } => value instanceof DraftItem && value.base.form === 'unit';
 
 const sideEntryOf = (entry: unknown, given?: number): unknown => (typeof entry === 'number' || entry instanceof SideEntry ? entry : new SideEntry(entry, given));
@@ -260,7 +257,7 @@ export class DraftEdit implements PartEdit {
 		this.#kinds = session.kinds;
 		this.#copies = copies ? new CopyTokens() : undefined;
 		this.#isExpired = copies && isExpiredView(root);
-		const stored = root instanceof StoredNode ? root : storedNodeOf(root);
+		const stored = root instanceof StoredNode ? root : storedNodeOf(root, handle.slots);
 		this.#root = new DraftItem(stored.kind, { form: 'node', stored });
 		this.#receiver = steps.reduce((item, step) => this.#reached(item, step), this.#root);
 	}
@@ -362,7 +359,7 @@ export class DraftEdit implements PartEdit {
 		if (!given.every((entry) => typeof entry === 'string' || this.#isOutside(entry))) return undefined;
 		this.#refuseSides(item);
 		if (side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
-		for (const entry of given) if (typeof entry !== 'string') triviaEntryOf(entry, this.#handle.current);
+		for (const entry of given) if (typeof entry !== 'string') triviaEntryOf(entry, this.#handle);
 		return given;
 	}
 
@@ -384,7 +381,7 @@ export class DraftEdit implements PartEdit {
 	#reached(holder: DraftItem, step: RouteStep): DraftItem {
 		if (isTriviaSide(step.key)) return this.#entryAt(holder, step.key, step.item);
 		const { kind } = holder;
-		const slot = this.#rows(kind).find(([, , , key]) => key === step.key)?.[0];
+		const slot = accessorStoredAs(this.#handle.slots, kind, step.key);
 		if (slot === undefined || !this.#kinds.hasDraft(kind)) throw new TypeError(`${this.#kindName(kind)} has no builder, so nothing it holds can be updated`);
 		const held = this.#cell(holder, slot);
 		const reached = held instanceof DraftList ? held.at(Math.max(step.item, 0)) : held;
@@ -403,7 +400,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#isLeaf({ kind }: DraftItem): boolean {
-		return kind !== ERROR_KIND_ID && this.#rows(kind).length === 0 && !this.#kinds.hasDraft(kind);
+		return kind !== ERROR_KIND_ID && !this.#hasSlots(kind) && !this.#kinds.hasDraft(kind);
 	}
 
 	#sideList(item: DraftItem, side: TriviaSideName): DraftList {
@@ -442,16 +439,15 @@ export class DraftEdit implements PartEdit {
 
 	#refuseBeside(item: DraftItem, side: TriviaSideName, value: unknown): void {
 		const comment = this.#kindOfValue(value);
-		if (comment === undefined || !this.#refusedBeside(item, side).includes(comment)) return;
-		const place = side === 'leading' ? 'before' : 'after';
-		throw new TypeError(`trivia: ${this.#kindName(item.kind)} holds no comment of the kind ${this.#kindName(comment)} ${place} it: there the text would not be read as a comment. Set it beside a node further out instead`);
+		if (comment === undefined || side === 'inner') return;
+		refuseUnreadableComments(this.#handle.current.trivia, this.#refusedBeside(item, side), item.kind, side, [comment]);
 	}
 
 	#entryTaken(item: DraftItem, side: TriviaSideName, value: unknown): unknown {
 		this.#refuseSides(item);
 		const { current } = this.#handle;
 		if (typeof value === 'string') {
-			const staged = this.#session.build(triviaEntryOf, undefined, [value, current]);
+			const staged = this.#session.build(triviaEntryOf, undefined, [value, this.#handle]);
 			this.#refuseBeside(item, side, staged);
 			return typeof staged === 'number' ? staged : new SideEntry(value, undefined, staged);
 		}
@@ -463,7 +459,7 @@ export class DraftEdit implements PartEdit {
 			return own instanceof DraftNode ? new SideEntry(own) : own;
 		}
 		if (value instanceof DraftView) throw new TypeError(`${this.#kindName(item.kind)}: a side takes no part of another draft`);
-		const entry = triviaEntryOf(value, current);
+		const entry = triviaEntryOf(value, this.#handle);
 		this.#refuseBeside(item, side, entry);
 		return sideEntryOf(entry, changeCount());
 	}
@@ -504,7 +500,7 @@ export class DraftEdit implements PartEdit {
 
 	#storedSide(item: DraftItem, side: TriviaSideName): readonly unknown[] {
 		const { base } = item;
-		if (base.form === 'node' || base.form === 'options') return sideRead(storedOf(base).node, this.#handle, side);
+		if (base.form === 'node' || base.form === 'options') return sideRead(this.#storedOf(base).node, this.#handle, side);
 		if (base.form === 'slots') return (base.sides?.[side] ?? []).map((entry) => sideEntryOf(entry, base.given));
 		if (base.form !== 'unit' || base.site === undefined) return [];
 		const { holder, slot, item: at } = base.site;
@@ -513,18 +509,26 @@ export class DraftEdit implements PartEdit {
 		return unitSideRead(from, this.#handle, this.#keyOf(holder.kind, slot), at, side);
 	}
 
+	#storedOf(base: HolderBase): StoredNode {
+		return base.form === 'node' ? base.stored : storedNodeOf(base.node, this.#handle.slots);
+	}
+
 	#storedHolder({ base }: DraftItem): AnyUntypedNode | undefined {
-		return base.form === 'node' || base.form === 'options' ? storedOf(base).node : undefined;
+		return base.form === 'node' || base.form === 'options' ? this.#storedOf(base).node : undefined;
 	}
 
-	#rows(kind: number): readonly QuerySlotEntry[] {
-		return this.#handle.querySlots[kind] ?? [];
+	#hasSlots(kind: number): boolean {
+		return !this.#handle.slots.visitSlots(kind, () => false);
 	}
 
-	#row(kind: number, slot: string): QuerySlotEntry {
-		const row = this.#rows(kind).find(([accessor]) => accessor === slot);
-		if (row === undefined) throw new Error(`${this.#label(kind, slot)} is no slot`);
-		return row;
+	#slot(kind: number, accessor: string): number {
+		const slot = this.#handle.slots.slotNamed(kind, accessor);
+		if (slot === undefined) throw new Error(`${this.#label(kind, accessor)} is no slot`);
+		return slot;
+	}
+
+	#slotKey(kind: number, accessor: string): string {
+		return this.#handle.slots.slotKey(kind, this.#slot(kind, accessor))!;
 	}
 
 	#shape(kind: number): StructureRow | undefined {
@@ -532,7 +536,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#keyOf(kind: number, slot: string): string {
-		return this.#kinds.settingKey(kind, slot) ?? this.#row(kind, slot)[3];
+		return this.#kinds.settingKey(kind, slot) ?? this.#slotKey(kind, slot);
 	}
 
 	#wrapping(kind: number, slot: string): DraftStep | undefined {
@@ -574,7 +578,7 @@ export class DraftEdit implements PartEdit {
 
 	#through(item: DraftItem, slot: string, next: string): DraftItem | undefined {
 		const held = this.#cell(item, slot);
-		if (!(held instanceof DraftItem) || !this.#rows(held.kind).some(([accessor]) => accessor === next)) return undefined;
+		if (!(held instanceof DraftItem) || this.#handle.slots.slotNamed(held.kind, next) === undefined) return undefined;
 		held.hopped = true;
 		return held;
 	}
@@ -707,7 +711,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#takesBlank(kind: number, slot: string): boolean {
-		return this.#kinds.settingKey(kind, slot) === undefined && this.#row(kind, slot)[5] === true;
+		return this.#kinds.settingKey(kind, slot) === undefined && this.#handle.slots.slotHasBlank(kind, this.#slot(kind, slot));
 	}
 
 	#placesList(kind: number, name: string, list: DraftItem): boolean {
@@ -754,7 +758,7 @@ export class DraftEdit implements PartEdit {
 	#unchangedNode(held: unknown): unknown {
 		if (!(held instanceof DraftItem)) return held;
 		if (held.base.form === 'unit') return held.kind;
-		return held.base.form === 'node' && !this.#changed(held) ? storedOf(held.base).node : held;
+		return held.base.form === 'node' && !this.#changed(held) ? this.#storedOf(held.base).node : held;
 	}
 
 	#isOutside(value: unknown): boolean {
@@ -872,27 +876,27 @@ export class DraftEdit implements PartEdit {
 		const setting = this.#kinds.settingKey(kind, slot);
 		if (setting !== undefined) {
 			if (base.form === 'slots') return base.slots[setting];
-			const { node } = storedOf(base);
+			const { node } = this.#storedOf(base);
 			const member = (node as unknown as Readonly<Record<string, unknown>>)[slot];
 			return typeof member === 'function' ? (member as () => unknown).call(node) : member;
 		}
-		const row = this.#row(kind, slot);
-		const value = base.form === 'slots' ? base.slots[row[3]] : storedOf(base).slot(row);
-		return row[5] === true && value === BLANK_KIND_ID ? null : spelledMember(value, row[6]);
+		const { slots } = this.#handle;
+		const at = this.#slot(kind, slot);
+		const value = base.form === 'slots' ? base.slots[slots.slotKey(kind, at)!] : this.#storedOf(base).slot(slot);
+		if (value === BLANK_KIND_ID && slots.slotHasBlank(kind, at)) return null;
+		return typeof value === 'string' ? memberOf(slots, kind, at, value) : value;
 	}
 
 	#storedLength(item: DraftItem, slot: string): number {
 		const { base } = item;
 		if (base.form === 'leaf' || base.form === 'unit') return 0;
-		const row = this.#row(item.kind, slot);
-		return base.form === 'slots' ? ((base.slots[row[3]] as readonly unknown[] | undefined)?.length ?? 0) : storedOf(base).length(row);
+		return base.form === 'slots' ? ((base.slots[this.#slotKey(item.kind, slot)] as readonly unknown[] | undefined)?.length ?? 0) : this.#storedOf(base).length(slot);
 	}
 
 	#storedItem(item: DraftItem, slot: string, at: number): unknown {
 		const { base } = item;
 		if (base.form === 'leaf' || base.form === 'unit') return undefined;
-		const row = this.#row(item.kind, slot);
-		return base.form === 'slots' ? (base.slots[row[3]] as readonly unknown[])[at] : storedOf(base).item(row, at);
+		return base.form === 'slots' ? (base.slots[this.#slotKey(item.kind, slot)] as readonly unknown[])[at] : this.#storedOf(base).item(slot, at);
 	}
 
 	#list(item: DraftItem, slot: string): DraftList {
@@ -922,9 +926,16 @@ export class DraftEdit implements PartEdit {
 		if (value instanceof DraftNode) {
 			const data = this.#session.dataOf(value);
 			const wrapper = this.#wrapped(value)?.envelope;
-			return wrapper?.kind === data.kind ? wrapper : new DraftItem(data.kind, data);
+			const { sides } = data;
+			if (sides === undefined) return wrapper?.kind === data.kind ? wrapper : new DraftItem(data.kind, data);
+			const item = new DraftItem(data.kind, data);
+			for (const side of TRIVIA_SIDES) {
+				const entries = sides[side];
+				if (entries !== undefined) this.#assignSide(item, side, entries, (entry) => this.#entryTaken(item, side, entry));
+			}
+			return item;
 		}
-		const stored = value instanceof StoredNode ? value : isNodeValue(value) ? storedNodeOf(hydrateStored(value) as object, this.#handle) : undefined;
+		const stored = value instanceof StoredNode ? value : isNodeValue(value) ? storedNodeOf(hydrateStored(value) as object, this.#handle.slots, this.#handle) : undefined;
 		return stored === undefined ? value : new DraftItem(stored.kind, { form: 'node', stored, given });
 	}
 
@@ -969,12 +980,11 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#plainView(item: DraftItem): DraftView {
-		const rows = this.#rows(item.kind);
-		if (rows.length === 0) return Object.preventExtensions(this.#isLeaf(item) && !isUnit(item) ? new DraftLeafView(this.#token) : new DraftView(this.#token));
-		const table = this.#handle.querySlots;
-		const classes = viewClasses.get(table) ?? new Map<number, new (token: DraftToken) => DraftView>();
-		viewClasses.set(table, classes);
-		const View = classes.get(item.kind) ?? viewClassOf(new Set([...rows.map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]));
+		const { slots } = this.#handle;
+		if (!this.#hasSlots(item.kind)) return Object.preventExtensions(this.#isLeaf(item) && !isUnit(item) ? new DraftLeafView(this.#token) : new DraftView(this.#token));
+		const classes = viewClasses.get(slots) ?? new Map<number, new (token: DraftToken) => DraftView>();
+		viewClasses.set(slots, classes);
+		const View = classes.get(item.kind) ?? viewClassOf(new Set([...slotsOf(slots, item.kind).map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]));
 		classes.set(item.kind, View);
 		return Object.preventExtensions(new View(this.#token));
 	}
@@ -1109,7 +1119,7 @@ export class DraftEdit implements PartEdit {
 		if (base.form === 'options') return [base.node, ...Object.values(base.options)];
 		if (base.form !== 'slots') return [];
 		const entries = TRIVIA_SIDES.flatMap((side) => (item.sides?.[side] === undefined ? (base.sides?.[side] ?? []) : []));
-		return [...entries, ...this.#rows(kind).flatMap(([slot, , , key]) => {
+		return [...entries, ...slotsOf(this.#handle.slots, kind).flatMap(([slot, key]) => {
 			const held = cells.get(slot);
 			if (held instanceof DraftList) return Array.from(held.places()).flatMap((place) => (place?.value === UNREAD ? [this.#storedItem(item, slot, place.original!)] : []));
 			return cells.has(slot) ? [] : [base.slots[key]];
@@ -1162,7 +1172,7 @@ export class DraftEdit implements PartEdit {
 		const { base, kind } = item;
 		if (base.form !== 'slots') return [];
 		const isPart = (value: unknown): boolean => this.#session.partOf(value) !== undefined;
-		return this.#rows(kind).flatMap(([slot, , , key]) => {
+		return slotsOf(this.#handle.slots, kind).flatMap(([slot, key]) => {
 			const value = base.slots[key];
 			const places = Array.isArray(value) && !isPart(value) ? value.flatMap((entry, at) => (isPart(entry) ? [at] : [])) : [];
 			if (places.length === 0 && !isPart(value)) return [];
@@ -1214,13 +1224,18 @@ export class DraftEdit implements PartEdit {
 
 	#unread(item: DraftItem, slot: string, at: number, copies: CopyTokens | undefined): unknown {
 		const { base } = item;
-		return base.form === 'node' ? base.stored.keptItem(this.#row(item.kind, slot), at, copies) : this.#settled(this.#storedItem(item, slot, at), givenOf(base));
+		return base.form === 'node' ? base.stored.keptItem(slot, at, copies) : this.#settled(this.#storedItem(item, slot, at), givenOf(base));
 	}
 
 	#written(item: DraftItem, changes: ReadonlyMap<string, unknown>, copies: CopyTokens | undefined): unknown {
 		const { base, kind } = item;
 		if (base.form === 'unit') return kind;
-		if (base.form === 'leaf') return this.#session.literal(item.text === undefined ? base : { ...base, text: item.text }, this.#handle);
+		if (base.form === 'leaf') {
+			const leaf = this.#session.literal(item.text === undefined ? base : { ...base, text: item.text }, this.#handle);
+			const sides = this.#sidesMade(item);
+			if (sides !== undefined) inEngine(this.#handle, () => commentOncePlaced(leaf, sides));
+			return leaf;
+		}
 		if (base.form !== 'slots') {
 			const sided = this.#changesSides(item);
 			if (base.form === 'node' && base.given === undefined && item !== this.#root && !sided && item.text === undefined && changes.size === 0) return base.stored.kept(copies);
@@ -1375,8 +1390,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#unitEntries(sides: TriviaSides<unknown>): Partial<UnitSidesWire> {
-		const { current } = this.#handle;
-		return inEngine(this.#handle, () => mapTriviaEntries(sides, (entries) => entries.map((entry) => triviaEntryOf(entry, current)))) as Partial<UnitSidesWire>;
+		return inEngine(this.#handle, () => mapTriviaEntries(sides, (entries) => entries.map((entry) => triviaEntryOf(entry, this.#handle)))) as Partial<UnitSidesWire>;
 	}
 
 	#keyed(kind: number, changes: Iterable<readonly [slot: string, value: unknown]>): Slots {
@@ -1463,14 +1477,14 @@ export class DraftEdit implements PartEdit {
 		if (row === undefined) return;
 		checkFilled(stored, row, (key) => key in stored && !(stored[key] instanceof ListChange));
 		if (row.arms === undefined) return;
-		const unread = this.#rows(item.kind).filter(([, , , key]) => !(key in stored) && row.arms!.some(([holds]) => holds.some(([held]) => held === key)));
+		const unread = slotsOf(this.#handle.slots, item.kind).filter(([, key]) => !(key in stored) && row.arms!.some(([holds]) => holds.some(([held]) => held === key)));
 		const lengths = Object.entries(stored).map(([key, value]) => [key, value instanceof ListChange ? value.length : value] as const);
-		checkArms({ ...Object.fromEntries(unread.map(([slot, , , key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot)])), ...Object.fromEntries(lengths) }, row);
+		checkArms({ ...Object.fromEntries(unread.map(([slot, key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot)])), ...Object.fromEntries(lengths) }, row);
 	}
 
 	#storedSlots(item: DraftItem): Slots {
 		const items = (slot: string): unknown[] => Array.from({ length: this.#storedLength(item, slot) }, (_, at) => this.#settled(this.#storedItem(item, slot, at)));
-		return Object.fromEntries(this.#rows(item.kind).map(([slot, , , key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? items(slot) : this.#settled(this.#stored(item, slot))]));
+		return Object.fromEntries(slotsOf(this.#handle.slots, item.kind).map(([slot, key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? items(slot) : this.#settled(this.#stored(item, slot))]));
 	}
 
 	#ends(item: DraftItem, slot: string, value: unknown): readonly [first: DraftPlace | undefined, last: DraftPlace | undefined] {
@@ -1491,7 +1505,7 @@ export class DraftEdit implements PartEdit {
 		const settings: Record<string, unknown> = {};
 		const changes: SlotChange[] = [];
 		for (const [accessor, value] of stored) {
-			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value, ends: () => this.#ends(item, accessor, value), known: () => this.#knownItems(item, accessor) });
+			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#slot(kind, accessor), key: this.#keyOf(kind, accessor), value, ends: () => this.#ends(item, accessor, value), known: () => this.#knownItems(item, accessor) });
 			else {
 				this.#kinds.checkSetting(kind, accessor, value);
 				settings[accessor] = value;
@@ -1615,6 +1629,15 @@ export function draftUpdate(open: OpenDraft, node: object, callback: unknown): v
 	storage.refuseUpdateInBuild();
 	if (isLeafLiteral(node)) updateLeaf(open, storage, node, callback);
 	else updateTree(open, heldTree(storage, node as AnyUntypedNode), callback);
+}
+
+export function commentPlacedLeaves(pending: readonly (readonly [leaf: object, sides: TriviaSides<unknown>])[]): void {
+	for (const [held, sides] of pending) {
+		const leaf = held as LeafLiteral;
+		const place = placeOf(leaf);
+		if (place === undefined) leaf.$update((draft: Part) => draft.$engine().setSides(draft, sides));
+		else writePlacedSides(leaf, place, sides);
+	}
 }
 
 function updateLeaf(open: OpenDraft, storage: TreeStorage, leaf: LeafLiteral, callback: unknown): void {

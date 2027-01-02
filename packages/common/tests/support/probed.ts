@@ -1,7 +1,7 @@
 import { readPortableReadTable } from '@semmetree/codegen/grammars';
 import type { PortableCondition, PortableReadEntry, PortableReadTable } from '@semmetree/model/portable-read-table';
 import type { GrammarName } from '@semmetree/model/grammars';
-import type { QuerySlots } from '@semmetree/types';
+import type { LanguageSlots } from '@semmetree/types';
 import { tableReader } from './table-reader.ts';
 
 const PROBE = 'probe';
@@ -11,14 +11,14 @@ export const probeOf = (condition: PortableCondition): PortableReadEntry => ({ p
 
 export const isProbe = (path: string | undefined): boolean => path === PROBE;
 
-/** What a grammar's nodes are read by in JavaScript: its read table and its query slots. */
+/** What a grammar's nodes are read by in JavaScript: its read table and the slots of its kinds. */
 export interface ReadRows {
 	readonly table: PortableReadTable;
-	readonly querySlots: QuerySlots;
+	readonly slots: LanguageSlots;
 }
 
-export const readRowsOf = (grammar: GrammarName, querySlots: QuerySlots): ReadRows => ({ table: readPortableReadTable(grammar)!, querySlots });
+export const readRowsOf = (grammar: GrammarName, slots: LanguageSlots): ReadRows => ({ table: readPortableReadTable(grammar)!, slots });
 
 /** Whether a condition holds on a node as JavaScript reads it, through the grammar's own rows. */
-export const conditionReads = ({ table, querySlots }: ReadRows, node: { readonly $type: number }, condition: PortableCondition): boolean =>
-	isProbe(tableReader({ ...table, entries: { [node.$type]: [probeOf(condition)] } }, querySlots)(node));
+export const conditionReads = ({ table, slots }: ReadRows, node: { readonly $type: number }, condition: PortableCondition): boolean =>
+	isProbe(tableReader({ ...table, entries: { [node.$type]: [probeOf(condition)] } }, slots)(node));

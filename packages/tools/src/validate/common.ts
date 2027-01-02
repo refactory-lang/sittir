@@ -58,7 +58,7 @@ import {
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@semmetree/types';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, LanguageSlots, TriviaEntry } from '@semmetree/types';
 import type { TriviaSides } from '@semmetree/common';
 import { currentHandle, hydrateWith, inTreeEngine, isRecordPosition, type NodeData, type TreeHandle, type ViewNode } from '@semmetree/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
@@ -1052,11 +1052,11 @@ export function slotValuesOf(
 	onAccessorThrow?: (rec: AccessorThrowRecord) => void
 ): [storageKey: string, value: unknown][] {
 	const storesNone = (key: string): boolean => Object.hasOwn(node, key) && (node as unknown as Record<string, unknown>)[key] === undefined;
-	return readSlotValues(node, accessorOf(node.$type).slots, accessorThrown(node, onAccessorThrow)).map(([key, value]) => [key, Array.isArray(value) && value.length === 0 && storesNone(key) ? undefined : value]);
+	return readSlotValues(node, accessorOf.slots, accessorThrown(node, onAccessorThrow)).map(([key, value]) => [key, Array.isArray(value) && value.length === 0 && storesNone(key) ? undefined : value]);
 }
 
 export function storedSlotValues(node: object, accessorOf: SlotAccessorOf): [storageKey: string, value: unknown][] {
-	return readStoredSlotValues(node, (kind) => accessorOf(kind).slots, hasNumericType(node) ? accessorThrown(node) : undefined);
+	return readStoredSlotValues(node, accessorOf.slots, hasNumericType(node) ? accessorThrown(node) : undefined);
 }
 
 function accessorThrown(node: TypedNode, onAccessorThrow?: (rec: AccessorThrowRecord) => void): (slot: RefusedSlot) => void {
@@ -1068,32 +1068,32 @@ function accessorThrown(node: TypedNode, onAccessorThrow?: (rec: AccessorThrowRe
 
 export interface KindSlots {
 	readonly kind: string;
-	readonly slots: readonly QuerySlotEntry[];
 	readonly accessors: Readonly<Record<string, string>>;
 	readonly separator: boolean;
 	readonly nullary: boolean;
 }
 
-/** A kind's slots, by the node's stamped kind id. */
-export type SlotAccessorOf = (typeId: number) => KindSlots;
+/** A kind's slots, by the node's stamped kind id, and what the language answers about any kind's. */
+export type SlotAccessorOf = ((typeId: number) => KindSlots) & { readonly slots: LanguageSlots };
 
 export function slotAccessorOf(
-	table: QuerySlots,
+	slots: LanguageSlots,
 	model: Pick<LoadedNodeModel, 'factoryShapes' | 'listSeparators'>,
 	kindNameFromId: (id: number) => string | undefined
 ): SlotAccessorOf {
 	const known = new Map<number, KindSlots>();
-	return (typeId) => {
+	const accessorOf = (typeId: number): KindSlots => {
 		const held = known.get(typeId);
 		if (held !== undefined) return held;
 		const kind = kindNameFromId(typeId);
 		if (kind === undefined) throw new Error(`slotAccessorOf: kind id ${typeId} is not in the node model`);
-		const slots = table[typeId] ?? [];
-		const accessors = Object.fromEntries(slots.map(([accessor, , , storageKey]) => [storageKey, accessor]));
-		const read: KindSlots = { kind, slots, accessors, separator: model.listSeparators[kind] !== undefined, nullary: model.factoryShapes[kind] === 'nullary' };
+		const accessors: Record<string, string> = {};
+		slots.visitSlots(typeId, (accessor, storageKey) => (accessors[storageKey] = accessor) !== undefined);
+		const read: KindSlots = { kind, accessors, separator: model.listSeparators[kind] !== undefined, nullary: model.factoryShapes[kind] === 'nullary' };
 		known.set(typeId, read);
 		return read;
 	};
+	return Object.assign(accessorOf, { slots });
 }
 
 /** A kind's slot name as a config builds it and its accessor reads it, from the model's slot name. */
@@ -1106,8 +1106,7 @@ export function slotNameOf(model: Pick<LoadedNodeModel, 'slotAccessors'>): (kind
 }
 
 export async function loadSlotAccessorOf(grammar: string): Promise<SlotAccessorOf> {
-	const { querySlots } = await requireGrammarModule(grammar, 'utils.ts');
-	return slotAccessorOf(querySlots as QuerySlots, await loadNodeModel(grammar), await loadStorageKindNameFromId(grammar));
+	return slotAccessorOf(await requireGrammarModule(grammar, 'slots.ts'), await loadNodeModel(grammar), await loadStorageKindNameFromId(grammar));
 }
 
 export interface TypedNode {
