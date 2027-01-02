@@ -18,6 +18,7 @@ import type { PortableStructuresEmitInput } from './inputs/portable-structures.t
 import { readsStating, structurePathsAt } from './overlays/portable/namespaces.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
+import { listedModifiersOf, steppedGuardsOf, steppedKindsOf } from './overlays/portable/stepped-kinds.ts';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 
@@ -155,18 +156,21 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, se
 	);
 	const paths = guardedPathsOf(read, claimedTextsOf(build));
 	const vocabulary = await readVocabulary(VOCABULARY_DIR);
-	const { aliases } = vocabulary.composedAs(compositionOf(grammar));
+	const composed = vocabulary.composedAs(compositionOf(grammar));
+	const { aliases } = composed;
+	const stepped = steppedGuardsOf(steppedKindsOf(composed, build));
 	const kinds = [...vocabulary.kinds.keys()];
 	const unread = contractTreePaths(vocabulary)
 		.filter((path) => !Object.hasOwn(read.paths, path))
 		.map((path) => ({ path, namespace: !vocabulary.kinds.has(path), structure: structurePathsAt(path, aliases, kinds), through: readsStating(path, aliases, Object.keys(read.paths)) }));
 	return {
 		paths: { ...slots, imports: { values: GUARD_VALUES_MODULE }, fixedText, entries },
-		is: { imports: { values: GUARD_VALUES_MODULE, paths: imports.paths }, paths, texts: textKindsOf(read) },
+		is: { ...slots, imports: { values: GUARD_VALUES_MODULE, paths: imports.paths }, paths, texts: textKindsOf(read), stepped, listed: listedModifiersOf(read, stepped) },
 		structures: {
 			imports: { values: GUARD_VALUES_MODULE },
 			paths: Object.entries(read.paths).map(([path, { structurePaths }]) => ({ path, structure: structurePaths })),
-			unread
+			unread,
+			stepped
 		},
 		query: { imports: { is: imports.is, types: '@semmetree/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
 		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }

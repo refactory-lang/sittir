@@ -2974,9 +2974,13 @@ What the generator states about a language's guards, in one place for both of it
 
 A path's guard from what the language states at it. The kinds the path's test has to look into (`tested`) get the path's mark (`ReadsAs`), and the others stay as they are, so a guard that the kind alone decides still rules its kinds out. The marks are made here and not in the ids, because a query reads the ids too, as the kinds to look for.
 
+### `packages/types/src/portable.ts::PortableGuardSteps`
+
+The type of a kind's guard with its modifiers as steps, one type for every state of a chain as `ModifierSteps` is for the builders. A value the path keeps leads to the guard of the path that holds it too, so both orders have the same type. A listed name adds its mark: to a node's kind id, to a text, and to a structure's `$modifiers`. The mark keeps two things right that a list with at least one item would not. A structure that failed `async` may still be asked for `override`, and one that passed `async` may still fail `override`.
+
 ### `packages/types/src/portable.ts::PortableSurfaceGuards`
 
-The type of a portable surface's `is`: the language's guard tree with each guard also taking structures. It is a mapped type over the interfaces the language's own guards already have, so it is instantiated only where a surface's `is` is read.
+The type of a portable surface's `is`: the language's guard tree with each guard also taking structures. A kind with modifier steps gets them from `PortableGuardSteps`, and only the kinds beneath it are walked further (`StepsAt` names its steps). It is a mapped type over the interfaces the language's own guards already have, so it is instantiated only where a surface's `is` is read.
 
 ### `packages/types/src/vocabulary/contract.ts::FeatureOf`
 

@@ -8,7 +8,7 @@ import type { PinnedKinds } from './engine.ts';
 import { modifierFormOf } from '@semmetree/model/portable-forms';
 import { buildsOnlyItem, holdsList, containersKey, kindsWithWrappers, modifierSeatsOf, mountHolderOf, readsWhole, seatsOfBuilt, setsOn } from '@semmetree/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
-import type { KindModifiers, PathValue } from '../../bindings/kind-modifiers.ts';
+import { leadsOf, type KindModifiers, type PathValue } from '@semmetree/model/kind-modifiers';
 import type { EmitBuilt } from './index.ts';
 
 type Presence = Extract<PortablePickTest, { readonly absent: readonly string[] }>;
@@ -2598,19 +2598,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const byPath = (name: string, rows: readonly (readonly [path: string, type: TypeNode])[]) =>
 		t.interfaceDeclaration({ name, body: t.interfaceBody.curly({ members: rows.map(([path, type]) => t.propertySignature({ readonly: true, name: str(path), type: t.typeAnnotation(type) })) }) });
 	const stepTypes = () => {
-		const rows = steppedKinds.flatMap(([, { values, cases: built, unbuilt }]) => [...built, ...unbuilt].filter(({ path }) => stepped.has(path)).map((at, _, cases) => ({ ...at, values, cases })));
+		const rows = steppedKinds.flatMap(([, modifiers]) => [...leadsOf(modifiers, (path) => stepped.has(path))]);
 		const wrapped = (path: string): readonly (readonly [string, TypeNode])[] => {
 			const byModifier = Map.groupBy(wraps.get(path) ?? [], ([modifier]) => modifier);
 			return byModifier.size === 0 ? [] : [[path, objectTypeOf(sorted(byModifier, ([modifier]) => modifier).map(([modifier, held]) => [modifier, union([...new Map(held.map(([, wrapper]) => [String(wrapper), wrapper])).values()])]))]];
 		};
-		const leads = ({ held, values, cases }: (typeof rows)[number]): TypeNode => {
-			const next = cases.flatMap((other) => {
-				const added = other.held.filter((value) => !held.includes(value));
-				return stepped.has(other.path) && added.length === 1 && other.held.length === held.length + 1 ? [[values[added[0]!]!.segment, t.literalType(str(other.path))] as const] : [];
-			});
-			return next.length === 0 ? t.objectType() : objectTypeOf(sorted(next, ([segment]) => segment));
-		};
-		return [byPath('Builds', rows.filter(({ path }) => roots.includes(identifierOf(path))).map(({ path }) => [path, builtTypeOf(path) ?? t.typeQuery(id(identifierOf(path)))])), byPath('Leads', rows.map((row) => [row.path, leads(row)])), byPath('Wraps', rows.flatMap(({ path }) => wrapped(path)))];
+		const leads = (next: (typeof rows)[number][1]): TypeNode => (next.length === 0 ? t.objectType() : objectTypeOf(sorted(next, ([segment]) => segment).map(([segment, path]) => [segment, t.literalType(str(path))] as const)));
+		return [byPath('Builds', rows.filter(([path]) => roots.includes(identifierOf(path))).map(([path]) => [path, builtTypeOf(path) ?? t.typeQuery(id(identifierOf(path)))])), byPath('Leads', rows.map(([path, next]) => [path, leads(next)])), byPath('Wraps', rows.flatMap(([path]) => wrapped(path)))];
 	};
 	const beneath = (path: string, segment: string): string => (path === '' ? segment : `${path}.${segment}`);
 	const members = (path: string, children: Iterable<readonly [string, Trie]>) => obj(sorted(children, ([segment]) => segment).map(([segment, child]) => [segment, surface(child, beneath(path, segment))] as const));

@@ -36,6 +36,13 @@ py.is.statement.loop.while(loop); // true
 
 The engine takes the options every engine takes. An `intercept` hook sees the language's own nodes: `parse` gets the root before it is projected, and `render` gets the node a builder made. Queries and edits belong to the grammar-specific engine.
 
-A guard reads a node by itself. What stands around it, such as the decorators of a Python method, doesn't count.
+A kind's modifiers are steps behind its guard and behind its build function, in any order:
+
+```ts
+ts.build.declaration.member.method.async.private({ name: 'm', parameters: [], statements: [] }); // private async m() {}
+ts.is.declaration.member.method.private.async(method); // a private method that is async
+```
+
+A guard reads a node by itself. What stands around it, such as the decorators of a Python method, doesn't count. Some modifiers are written by a node around the declaration, and a guard doesn't find them on any node: `is.declaration.type.class.ambient` is false for every class node, since TypeScript's `declare` stands outside it, until the grammar makes them one node. The same holds for Python's `@override`. The `;` of Rust's `m!();` belongs to the statement around the call, so no call node is `terminated`. A structure from `parse` or `project` lists such a modifier, so the same guard works on it.
 
 See the [usage guide](../../docs/use-cases-and-examples.md), [architecture](../../.claude/architecture.md), and [development guide](../../DEVELOPMENT.md).

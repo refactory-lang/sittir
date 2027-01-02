@@ -31,6 +31,8 @@ const emit = async (scm: string, changed: Partial<PortableSurfaceConfig> = {}) =
 	const { readEntries } = resolveRoutes(await input(scm));
 	return emitPortableSurface({
 		nodeType: 'TestNode',
+		map: 'TestMap',
+		stepped: {},
 		namespaces: new Set(),
 		aliases: [],
 		root: namespaceTree(readEntries, [], []),
@@ -96,8 +98,28 @@ describe('emitPortableSurface', () => {
 
 	it('types a surface\'s guards as the language\'s own and by the structures they hold for', async () => {
 		const text = await emit(SCM);
-		expect(text).toContain('\treadonly tested: PortableTested;\n\treadonly texts: PortableTexts;\n\treadonly structures: {};\n\treadonly node: TestNode;\n\treadonly kind: TSKindId;\n}');
+		expect(text).toContain('\treadonly tested: PortableTested;\n\treadonly texts: PortableTexts;\n\treadonly structures: {};\n\treadonly modifiers: TestMap[\'modifiers\'];\n\treadonly leads: PortableLeads;\n\treadonly node: TestNode;\n\treadonly kind: TSKindId;\n}');
 		expect(text).toContain('export interface SurfaceGuardTypes extends NodeGuardTypes {\n\treadonly structures: PortableStructurePaths;\n}');
+	});
+
+	it('types a kind with modifiers, and each path that keeps a value of them, by its steps, and keeps the kinds beneath as they are', async () => {
+		const scm = '(call) @expression.call\n(assign) @expression.call.static\n(block) @expression.call.static.private\n(binary) @expression.call.nested';
+		const stepped = {
+			'expression.call': {
+				values: [{ segment: 'private', fact: 'access' }, { segment: 'static', fact: 'receiver' }],
+				cases: [{ path: 'expression.call', held: [] }, { path: 'expression.call.static', held: [1] }, { path: 'expression.call.static.private', held: [1, 0] }],
+				unbuilt: [],
+				listed: ['async']
+			}
+		};
+		const text = await emit(scm, { stepped });
+		expect(text).toContain("import type { PortableGuardAt, PortableGuardSteps } from '@semmetree/types';");
+		expect(text).toContain(
+			['export interface PortableLeads {', '\t"expression.call": { readonly "static": "expression.call.static" };', '\t"expression.call.static": { readonly "private": "expression.call.static.private" };', '\t"expression.call.static.private": {};', '}'].join('\n')
+		);
+		expect(text).toContain('\t"expression.call": PortableGuardSteps<NodeGuardTypes, "expression.call"> & { readonly "nested": PortableIsAt["expression.call.nested"] };');
+		expect(text).toContain('\t"expression.call.static": PortableGuardSteps<NodeGuardTypes, "expression.call.static"> & {};');
+		expect(text).toContain('\t"expression.call.nested": PortableGuardAt<NodeGuardTypes, "expression.call.nested"> & {};');
 	});
 
 	it('types a path by the fixed texts of the kinds read at or under it, but not by a literal kind\'s', async () => {

@@ -2146,22 +2146,6 @@ A path without its last segment, or the empty text for a top path.
 
 The modifiers of each kind that has some, from the paths a language builds: what its paths keep and what they list in `$modifiers`. A path belongs to the nearest kind above it that is no value of a fact, so `declaration.member.method.static.private` belongs to `declaration.member.method` and `…signature.private` to `…signature`. A name that a kind both keeps and lists is refused, since a step has one name.
 
-### `packages/codegen/src/bindings/kind-modifiers.ts::KindModifiers`
-
-A kind's modifiers: the values its paths keep, by fact and then by name; the paths, each with the values it holds (`cases`); the wider values that no path has on its own and a narrower one needs (`unbuilt`, java's `protected` above `protected.internal`); and the names any path lists in `$modifiers` (`listed`).
-
-### `packages/codegen/src/bindings/kind-modifiers.ts::PathValue`
-
-A value a path keeps: its segment, its fact, and the wider value of that fact it stands beneath, as `restricted` beneath `public`.
-
-### `packages/codegen/src/bindings/kind-modifiers.ts::PathCase`
-
-One path of a kind with the values it holds, as their places in the kind's list, in the path's order. They are places and not the values themselves, because the pinned emitter gets them as JSON.
-
-### `packages/codegen/src/bindings/kind-modifiers.ts::needsSteps`
-
-Whether a kind's modifiers need steps of their own: it lists names, or its paths keep values of two facts. A kind with one fact alone (an enum's access level) has a single order, which its paths already give.
-
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularySlot`
 
 A member of a vocabulary kind.

@@ -49,6 +49,7 @@ export type {
 	ModifierSteps,
 	PortableGuard,
 	PortableGuardAt,
+	PortableGuardSteps,
 	PortableGuardTypes,
 	PortableSurfaceGuards,
 	ReadsAs,

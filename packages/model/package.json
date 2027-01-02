@@ -93,6 +93,11 @@
 			"import": "./src/join-seams.ts",
 			"default": "./src/join-seams.ts"
 		},
+		"./kind-modifiers": {
+			"types": "./src/kind-modifiers.ts",
+			"import": "./src/kind-modifiers.ts",
+			"default": "./src/kind-modifiers.ts"
+		},
 		"./layout-kinds": {
 			"types": "./src/layout-kinds.ts",
 			"import": "./src/layout-kinds.ts",

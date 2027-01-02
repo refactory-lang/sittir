@@ -588,6 +588,38 @@ The key list of a delimiter preference's written form: the opening slot, the tok
 
 A compile-time proof that the two value variants' key lists together hold every member of `ValueShape`: a member added to the shape and listed in neither fails to compile here.
 
+### `packages/model/src/kind-modifiers.ts::KindModifiers`
+
+A kind's modifiers: the values its paths keep, by fact and then by name; the paths, each with the values it holds (`cases`); the wider values that no path has on its own and a narrower one needs (`unbuilt`, java's `protected` above `protected.internal`); and the names any path lists in `$modifiers` (`listed`).
+
+### `packages/model/src/kind-modifiers.ts::PathValue`
+
+A value a path keeps: its segment, its fact, and the wider value of that fact it stands beneath, as `restricted` beneath `public`.
+
+### `packages/model/src/kind-modifiers.ts::PathCase`
+
+One path of a kind with the values it holds, as their places in the kind's list, in the path's order. They are places and not the values themselves, because the pinned emitter gets them as JSON.
+
+### `packages/model/src/kind-modifiers.ts::needsSteps`
+
+Whether a kind's modifiers need steps of their own: it lists names, or its paths keep values of two facts. A kind with one fact alone (an enum's access level) has a single order, which its paths already give.
+
+### `packages/model/src/kind-modifiers.ts::Leads`
+
+For each path of a kind, the values that can be added to it, each with the path that then holds them all.
+
+### `packages/model/src/kind-modifiers.ts::leadsOf`
+
+Where each value leads from each path of a kind: to the path that holds one value more. Two values of one fact stand in no path together, so after a first access level no second one leads anywhere. The builders' types and the guards' are both written from it. The builders offer fewer paths (`isOffered`), since a language may read a path that it can't build.
+
+### `packages/model/src/kind-modifiers.ts::keptValuesOf`
+
+A kind's values as its guard's steps need them (`guardSteps`), one entry per fact: each value that stands directly beneath the kind, with the names of its narrower ones.
+
+### `packages/model/src/kind-modifiers.ts::KeptValues`
+
+One entry per fact of a kind: its values, each with its narrower ones.
+
 ### `packages/model/src/portable-seats.ts::readsWhole`
 
 Whether a route that reads only the kinds `reads` lists keeps a seat's values whole. It does at a seat inside a container whose outer container the route reads, or whose outer container's kind isn't stamped (a hidden kind, or a container passed `through`), since the read can't tell that container apart. The read keeps a walked item when the route reads its own kind or the kind seated in it, and at a container seat the walked item is the outer container. The build's emitter asks it: it leaves such a seat whole and narrows every other seat to the kinds the route reads. Python's `statement.if` reads only `elif_clause` on one route of `alternative`, so that route's `else_clause` seats narrow away and a block given there is refused. Typescript's `clause.import.names` reads `named_imports`, its specifiers seat's outer container, so that seat stays whole.

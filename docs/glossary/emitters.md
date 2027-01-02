@@ -13761,7 +13761,15 @@ The modules a bound grammar's descriptor imports its portable guards and kinds f
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::PortableIsEmitInput`
 
-What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, and the kinds each token text spells.
+What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, the kinds each token text spells, the kinds with modifier steps (`stepped`) and the modifiers they list, each with its tests (`listed`). The tests read slots, so it holds the slot facts a path function is written from (`PortableReadInput`).
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::ListedModifier`
+
+A modifier by its name, and for each grammar kind that can have it the plan that tests a node for it.
+
+### `packages/codegen/src/emitters/inputs/portable-is.ts::SteppedGuard`
+
+A kind whose guard has modifier steps: the values its paths keep, each with its narrower ones, and the names it lists in `$modifiers`.
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedPath`
 
@@ -13769,7 +13777,7 @@ One path a guard is written for: the kinds that decide it, those of which only s
 
 ### `packages/codegen/src/emitters/inputs/portable-structures.ts::PortableStructuresEmitInput`
 
-What a grammar's structures module (`portable/structures.ts`) is emitted from: the paths the language reads, and `unread`, the other paths of the contract's tree, each with the `$path`s its guard holds for, whether it is a namespace, and the read paths that state its facts (`readsStating`).
+What a grammar's structures module (`portable/structures.ts`) is emitted from: the paths the language reads, and `unread`, the other paths of the contract's tree, each with the `$path`s its guard holds for, whether it is a namespace, and the read paths that state its facts (`readsStating`). `stepped` are the kinds with modifier steps, as in the guards module.
 
 ### `packages/codegen/src/emitters/inputs/portable-structures.ts::StructuredPath`
 
@@ -13777,7 +13785,7 @@ A path and the `$path`s of the structures its guard holds for.
 
 ### `packages/codegen/src/emitters/pinned/portable-structures.ts::emitPortableStructures`
 
-Writes a grammar's structures module through the pinned builders: `portableStructures(is, kinds)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure with a `$path` of that path (`structureGuard`). A path's test is `pathsUnder` of the path, or, where an alias or facts in another order add to it, an arrow that tests each root and listed `$path`. A path of the contract's tree that the language has no spelling of gets, in place of a language guard, its guards at the read paths that state the path's facts, or `unreadGuard` where none does, and in the surface's `kinds` a `pathKind` or `namespaceKind`, so both trees of a contract are whole on every language. `kinds` rewrites only the branches that hold such a path and spreads the rest from the language's. It is a module of its own so that only a program that makes a portable surface loads it.
+Writes a grammar's structures module through the pinned builders: `portableStructures(is, kinds)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure with a `$path` of that path (`structureGuard`). A path's test is `pathsUnder` of the path, or, where an alias or facts in another order add to it, an arrow that tests each root and listed `$path`. A path of the contract's tree that the language has no spelling of gets, in place of a language guard, its guards at the read paths that state the path's facts, or `unreadGuard` where none does, and in the surface's `kinds` a `pathKind` or `namespaceKind`, so both trees of a contract are whole on every language. `kinds` rewrites only the branches that hold such a path and spreads the rest from the language's. A kind with modifiers gets them as steps (`guardSteps`), where a listed one is asked of a structure's `$modifiers` and of anything else through the language's own guard (`listedGuards`). It is a module of its own so that only a program that makes a portable surface loads it.
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
 
@@ -13801,7 +13809,7 @@ The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge
 
 ### `packages/codegen/src/emitters/pinned/portable-is.ts::emitPortableIs`
 
-Writes a grammar's guards module through the pinned builders: the paths nested by segment as one function (`PathTree`), each with its test (`PathTest`), and the grammar's `portableKinds` and `portableGuards`, both made from that function. A test compares the kind id with the kinds that decide the path, and for the others compares the path the kind's path function returns with the paths that hold, each listed: no path is tested by its beginning. Where only one path of a kind fails, it compares with that one. A set of paths or of more than three kinds is one shared function. A test that reads the node is a constant of its own, exported for the query module and shared by the paths that have the same one (`GuardedPath.test`); a test of the kind alone stands where it is used. A path a claim reads texts at has a test of those texts beside it (`guards.ts::TextTest`), one function for the paths that list the same ones. A descriptor loads the module before any engine exists, so its size counts.
+Writes a grammar's guards module through the pinned builders: the paths nested by segment as one function (`PathTree`), each with its test (`PathTest`), and the grammar's `portableKinds` and `portableGuards`, both made from that function. A test compares the kind id with the kinds that decide the path, and for the others compares the path the kind's path function returns with the paths that hold, each listed: no path is tested by its beginning. Where only one path of a kind fails, it compares with that one. A set of paths or of more than three kinds is one shared function. A test that reads the node is a constant of its own, exported for the query module and shared by the paths that have the same one (`GuardedPath.test`); a test of the kind alone stands where it is used. A path a claim reads texts at has a test of those texts beside it (`guards.ts::TextTest`), one function for the paths that list the same ones. A kind with modifiers is made by the tree's third function (`PathTree`), with the values its paths keep and, for each name it lists, a test written from the read table: a `switch` on the kind, which answers at once for a kind that always has the modifier and looks into the node for the others. There is one test per name, whatever the kinds that list it. A descriptor loads the module before any engine exists, so its size counts.
 
 ### `packages/codegen/src/emitters/pinned/portable-query.ts::emitPortableQuery`
 

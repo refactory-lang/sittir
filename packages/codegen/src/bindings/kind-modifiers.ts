@@ -1,22 +1,5 @@
+import type { KindModifiers, PathCase, PathValue } from '@semmetree/model/kind-modifiers';
 import { byCodepoint, pathAbove, type Vocabulary } from './vocabulary.ts';
-
-export interface PathValue {
-	readonly segment: string;
-	readonly fact: string;
-	readonly beneath?: string;
-}
-
-export interface PathCase {
-	readonly held: readonly number[];
-	readonly path: string;
-}
-
-export interface KindModifiers {
-	readonly values: readonly PathValue[];
-	readonly cases: readonly PathCase[];
-	readonly unbuilt: readonly PathCase[];
-	readonly listed: readonly string[];
-}
 
 interface KeptPath {
 	readonly kind: string;
@@ -38,8 +21,6 @@ function keptBy({ kinds }: Pick<Vocabulary, 'kinds'>, path: string): KeptPath {
 const keyOf = ({ segment, fact, beneath = '' }: PathValue): string => `${fact} ${beneath} ${segment}`;
 
 const nameOf = ({ segment, beneath }: PathValue): string => (beneath === undefined ? segment : `${beneath}.${segment}`);
-
-export const needsSteps = ({ values, listed }: KindModifiers): boolean => listed.length > 0 || new Set(values.map(({ fact }) => fact)).size > 1;
 
 export function kindModifiersOf(vocabulary: Pick<Vocabulary, 'kinds'>, modifiers: ReadonlyMap<string, readonly string[]>): ReadonlyMap<string, KindModifiers> {
 	const byKind = Map.groupBy(

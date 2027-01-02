@@ -2575,7 +2575,7 @@ Whether a text reads at or under one path though no kind is fixed to it: the who
 
 ### `packages/common/src/portable/guards.ts::PathTree`
 
-A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's. The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
+A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's, and of what adds a kind's modifiers to its entry (`guardSteps`; the kinds have none, since a path names one kind for a query). The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
 
 ### `packages/common/src/portable/guards.ts::pathKind`
 
@@ -2596,6 +2596,24 @@ Whether a `$path` is a path or lies under it, by whole segments: `statement.retu
 ### `packages/common/src/portable/guards.ts::pathsUnder`
 
 The test of a `$path` that is one path or lies under it, which is what most guards of a portable surface hold for. One call each, since a surface has a guard at every path of the contract's tree.
+
+### `packages/common/src/portable/guards.ts::frozenGuards`
+
+Freezes a finished tree of guards. The guards aren't frozen one by one as they are made, because a kind's steps are added to guards that stand beneath it already.
+
+### `packages/common/src/portable/guards.ts::KeptValues`
+
+The values a kind's paths keep, as the generator writes them for `guardSteps`: one entry per fact, with each value that stands directly beneath the kind and the names of its narrower ones.
+
+### `packages/common/src/portable/guards.ts::guardSteps`
+
+Adds a kind's modifiers to its guard as steps. A step's guard asks the guard before it and then the modifier's own, so no order of the steps needs code of its own. The steps stand on objects that the kind's guard and the guards of its values have as their prototype, one for each set of facts a chain has chosen: a grammar package makes all its guards when it is imported, and c# alone has 3,800 pairs of a guard and a step. A step is made when it is first read, and kept.
+
+What a name means can depend on the steps before it. In c#, `protected` is an access level, and behind `private` the narrower `private.protected`. Each guard therefore remembers the narrower values its chain has opened (`chosen`), and has those as members of its own, which come before the shared ones.
+
+### `packages/common/src/portable/guards.ts::listedGuards`
+
+The guards of a kind's listed modifiers on a portable surface, for `guardSteps`. The language's own step is read when a node first asks for it, so loading the surface makes none of them.
 
 ### `packages/common/src/portable/guards.ts::structureGuard`
 

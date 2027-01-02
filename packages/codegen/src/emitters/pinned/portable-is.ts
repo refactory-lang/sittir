@@ -1,4 +1,4 @@
-import type { GuardedPath, PortableIsEmitInput } from '../inputs/portable-is.ts';
+import type { GuardedPath, ListedModifier, PortableIsEmitInput, SteppedGuard } from '../inputs/portable-is.ts';
 import type { B, Expression, Operand, Statement } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
@@ -6,13 +6,12 @@ import { readKitOf } from './portable-read-kit.ts';
 
 interface PathNode {
 	path?: GuardedPath;
+	stepped?: SteppedGuard;
 	readonly children: Map<string, PathNode>;
 }
 
-const NO_SLOTS = { hoisted: {}, querySlots: {}, slots: {} };
-
 export function emitPortableIs(builders: B, input: PortableIsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
-	const { t, id, call, str, num, binary, paren, ret, block, constant, lambda, or, and, value, fromPaths, kindIn, kindTest, kindSetFunctions, numbers, object, pair, moduleOf } = readKitOf(builders, NO_SLOTS, input.imports, pin, kinds);
+	const { t, id, call, str, num, binary, paren, ret, block, constant, constantOf, lambda, or, and, value, fromPaths, planOf, strings, kindIn, kindTest, kindSetFunctions, numbers, object, pair, moduleOf } = readKitOf(builders, input, input.imports, pin, kinds);
 	const exported = (name: string, held: Expression) => t.exportStatementDefaultDeclaration({ content: constant(name, held) });
 
 	const namedTests = (base: string, parameter: string) => {
@@ -44,18 +43,35 @@ export function emitPortableIs(builders: B, input: PortableIsEmitInput, pin: str
 		return lambda(or([...(always.length === 0 ? [] : [kindIn(id('kind'), always)]), ...cases]), 'kind', 'node');
 	};
 
+	const listedTests = new Map(input.listed.map(({ name }, i) => [name, `lists${i}`]));
+	const listedFunctions = input.listed.map(({ name, tests: held }: ListedModifier): Statement => {
+		const answers = held.map(({ kind, plan }) => {
+			const test = planOf(plan, { node: 'node', kind });
+			return { kind, answer: constantOf(test) === true ? t.true : and([binary(id('node'), '!==', id('undefined')), test]) };
+		});
+		const cases = [...Map.groupBy(answers, ({ answer }) => String(answer)).values()].flatMap((alike) => alike.map(({ kind, answer }, i) => t.switchCase({ labels: num(kind), statements: i < alike.length - 1 ? [] : [ret(answer)] })));
+		return constant(
+			listedTests.get(name)!,
+			cases.length === 0 ? t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: t.false }) : lambda(block(t.switchStatement({ value: paren(id('kind')), body: t.switchBody(...cases, t.switchDefault({ statements: [ret(t.false)] })) })), 'kind', 'node')
+		);
+	});
+
 	const root: PathNode = { children: new Map() };
 	for (const held of input.paths) {
 		let at = root;
 		for (const segment of held.path.split('.')) at = at.children.get(segment) ?? at.children.set(segment, { children: new Map() }).get(segment)!;
 		at.path = held;
 	}
+	for (const held of input.stepped) held.path.split('.').reduce((at, segment) => at.children.get(segment)!, root).stepped = held;
 	const nested = ({ children }: PathNode): Expression =>
 		object(
 			...[...children].map(([segment, node]) => {
 				const { path, namespace, kinds: always, test, texts } = node.path!;
 				const beneath = node.children.size === 0 && texts === undefined ? [] : [nested(node)];
-				return pair(segment, call(id(namespace ? 'namespace' : 'path'), str(path), test === undefined ? kindTest(always) : id(test), ...beneath, ...(texts === undefined ? [] : [textTests.testFor(texts)])));
+				const guard = call(id(namespace ? 'namespace' : 'path'), str(path), test === undefined ? kindTest(always) : id(test), ...beneath, ...(texts === undefined ? [] : [textTests.testFor(texts)]));
+				if (node.stepped === undefined) return pair(segment, guard);
+				const { values, listed } = node.stepped;
+				return pair(segment, call(id('stepped'), guard, t.array(...values.map((fact) => object(...Object.entries(fact).map(([name, narrower]) => pair(name, strings(narrower)))))), object(...listed.map((name) => pair(name, id(listedTests.get(name)!))))));
 			})
 		);
 
@@ -72,8 +88,8 @@ export function emitPortableIs(builders: B, input: PortableIsEmitInput, pin: str
 			'text'
 		)
 	);
-	const tree = constant('tree', lambda(paren(nested(root)), 'path', 'namespace'));
+	const tree = constant('tree', lambda(paren(nested(root)), 'path', 'namespace', ...(input.stepped.length === 0 ? [] : ['stepped'])));
 	const portableKinds = exported('portableKinds', call(value('pathKinds'), id('tree')));
 	const portableGuards = exported('portableGuards', lambda(call(value('pathGuards'), id('tree'), id('kindsOfText'), id('language')), 'language'));
-	return { root: moduleOf([...kindSetFunctions, ...pathTests.functions, ...textTests.functions, ...tests, kindsOfText, tree, portableKinds, portableGuards]), diagnostics: [] };
+	return { root: moduleOf([...kindSetFunctions, ...pathTests.functions, ...textTests.functions, ...listedFunctions, ...tests, kindsOfText, tree, portableKinds, portableGuards]), diagnostics: [] };
 }

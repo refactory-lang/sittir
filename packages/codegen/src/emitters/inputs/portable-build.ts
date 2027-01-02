@@ -1,5 +1,5 @@
 import type { PortableValueBuild } from '@semmetree/model/portable-table';
-import type { KindModifiers } from '../../bindings/kind-modifiers.ts';
+import type { KindModifiers } from '@semmetree/model/kind-modifiers';
 
 export interface PortableEmitSlot {
 	readonly paths: readonly string[];

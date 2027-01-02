@@ -17,7 +17,29 @@ const input: PortableIsEmitInput = {
 		{ path: 'declaration.function.public', namespace: false, kinds: [], tested: [{ kind: FUNCTION, byId: false, holds: ['declaration.function.public'], fails: ['declaration.function', null] }], test: 'reads0' },
 		{ path: 'expression', namespace: false, kinds: [CALL], tested: [{ kind: METHOD, byId: true, holds: ['expression.call', 'expression.call.member'], fails: ['declaration.function'] }], test: 'reads1' }
 	],
-	texts: [['+', [CALL, METHOD]]]
+	texts: [['+', [CALL, METHOD]]],
+	hoisted: {},
+	querySlots: {},
+	slots: {},
+	stepped: [],
+	listed: []
+};
+
+const withSteps: PortableIsEmitInput = {
+	...input,
+	querySlots: { [FUNCTION]: [['async', 0]], [METHOD]: [['async', 1]] },
+	stepped: [{ path: 'declaration.function', values: [{ public: ['restricted'] }, { static: [] }], listed: ['ambient', 'async'] }],
+	listed: [
+		{ name: 'ambient', tests: [] },
+		{
+			name: 'async',
+			tests: [
+				{ kind: CALL, plan: { op: 'and', of: [] } },
+				{ kind: METHOD, plan: { op: 'present', slots: { [METHOD]: 1 } } },
+				{ kind: FUNCTION, plan: { op: 'present', slots: { [FUNCTION]: 0 } } }
+			]
+		}
+	]
 };
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module', () => {
@@ -40,6 +62,20 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module', () => {
 
 	it('takes a bare kind id where its own read holds the path, and compares with the one path that fails where there is one', () => {
 		expect(text).toContain("export const reads1 = (kind: number, node: any) => kind === 1 || (kind === 2 && (node === undefined || pathOf2(node) !== 'declaration.function'));");
+	});
+
+	it('gives a kind its modifiers: those its paths keep, each with its narrower ones, and those it lists, each with its test', () => {
+		const stepped = laidOut(emitThroughPin('src/portable/is.ts', withSteps).text!);
+		expect(stepped).toContain("function: stepped(path('declaration.function', (kind: number) => kind === 3, {");
+		expect(stepped).toContain("[{ public: ['restricted'] }, { static: [] }], { ambient: lists0, async: lists1 })");
+		expect(stepped).toContain('const tree = (path: any, namespace: any, stepped: any) =>');
+		expect(text).toContain('const tree = (path: any, namespace: any) =>');
+	});
+
+	it('tests a listed modifier by the kind where it always has it, else by the node, once for the kinds that hold it alike', () => {
+		const stepped = laidOut(emitThroughPin('src/portable/is.ts', withSteps).text!);
+		expect(stepped).toContain('const lists0 = () => false;');
+		expect(stepped).toContain('const lists1 = (kind: number, node: any): any => { switch (kind) { case 1: return true; case 2: case 3: return node !== undefined && (presentItems(node.async())).some(');
 	});
 
 	it('imports only the path functions a guard calls, and lists the kinds each text spells', () => {
