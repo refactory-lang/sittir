@@ -340,9 +340,9 @@ fn a_union_s_operator_after_a_line_comment_and_a_blank_line_starts_its_own_line_
 #[test]
 fn a_comma_after_a_line_comment_and_a_blank_line_comes_before_the_blank_line_in_both_storages() {
     let typescript = typescript();
-    renders_as(&typescript, "x = [a // c\n\n  , b];\n", "array", "[a // c\n\n  , b]", &["[a // c\n\n  , b]", "[a // c\n,\n\nb]"]);
-    renders_as(&typescript, "x = [a // c\n\n  , // d\n\n  b];\n", "array", "[a // c\n\n  , // d\n\n  b]", &["[a // c\n\n  , // d\n\n  b]", "[a // c\n,\n\n// d\n\nb]"]);
-    renders_as(&rust(), "fn f(a: A // c\n\n    , b: B) {}\n", "parameters", "(a: A // c\n\n    , b: B)", &["(a: A // c\n\n    , b: B)", "(a: A // c\n,\n\nb: B)"]);
+    renders_as(&typescript, "x = [a // c\n\n  , b];\n", "array", "[a // c\n\n  , b]", &["[a // c\n\n  , b]", "[a, // c\n\nb]"]);
+    renders_as(&typescript, "x = [a // c\n\n  , // d\n\n  b];\n", "array", "[a // c\n\n  , // d\n\n  b]", &["[a // c\n\n  , // d\n\n  b]", "[a, // c\n\n// d\n\nb]"]);
+    renders_as(&rust(), "fn f(a: A // c\n\n    , b: B) {}\n", "parameters", "(a: A // c\n\n    , b: B)", &["(a: A // c\n\n    , b: B)", "(a: A, // c\n\nb: B)"]);
     renders_as(&python(), "x = [a # c\n\n  , b]\n", "list", "[a # c\n\n  , b]", &["[a # c\n\n  , b]", "[a # c\n,\n\nb]"]);
 }
 

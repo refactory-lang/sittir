@@ -17,12 +17,14 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 		return String(root.$render());
 	};
 
-	it.each([
-		['package p\n\nfunc g() {\n\tf(x, y)\n}\n', 'x', 'package p\n\nfunc g() {\n\tf(x, // c\n\ty)\n}\n'],
-		['package p\n\nfunc g() {\n\tf(x, y)\n}\n', 'y', 'package p\n\nfunc g() {\n\tf(x, y // c\n\t)\n}\n']
-	])('goes past a `,` and no `)`, in %j on %s', (source, name, expected) => {
-		const out = commented(source, name);
-		expect(out).toBe(expected);
+	it('goes past a `,`, behind which a line may end', () => {
+		const out = commented('package p\n\nfunc g() {\n\tf(x, y)\n}\n', 'x');
+		expect(out).toBe('package p\n\nfunc g() {\n\tf(x, // c\n\ty)\n}\n');
+		expect(go.parse(out).$errors).toEqual([]);
+	});
+
+	it.fails('keeps Go valid behind the last argument (not yet: Go ends no line before the `)`, and the side still takes the comment)', () => {
+		const out = commented('package p\n\nfunc g() {\n\tf(x, y)\n}\n', 'y');
 		expect(go.parse(out).$errors).toEqual([]);
 	});
 
