@@ -601,6 +601,36 @@ expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toTh
 - [ ] **Step 4:** Python's corpus and the validation counts. If an upstream example has a `:=` that CPython refuses, it is listed as a local exception. The trial didn't run the corpus.
 - [ ] **Step 5:** The API rows of the pull request: `assignment.untyped({ name, value })` becomes `({ left, right })`; python's `x = a`, `self.x = a`, `a[i] = b` and `x = y = a` change their path; `ofType` on `declaration.variable` finds only the typed ones; `MAX = 1;` from another language is refused in python; a node that `build.expression.assignment(…)` built by itself is a statement's, so a call refuses it as an argument, while the structure gives `f(x := a)`.
 
+### Task 15: A word is a structure and carries its comment
+
+**Status:** not started. Executor: smtree-tooling. It answers [issue 1895](https://github.com/refactory-lang/sittir/issues/1895) for every language and comes after the pull request that carries comments through the portable read and build. Reviewer: smtree-design. Spec: [section 3, Texts](../specs/2026-12-25-portable-api-design.md#3-what-a-structure-holds).
+
+**Today** a comment beside a word leaves it: `f(node, /*isFlags*/ false, /*other*/ undefined)` is built from its read as `/*isFlags*/ /*other*/ f(node, false, undefined)`. In typescript's own compiler 4,424 of 5,425 comments in front of an argument or another name stand before `null`, `true`, `false`, `undefined` or `this`.
+
+**Files:**
+- Modify: `packages/codegen/src/emitters/pinned/portable-project.ts` (what a seat makes of a word), `packages/codegen/src/emitters/pinned/portable-build.ts` (each slot that takes a word takes its structure), `packages/codegen/src/emitters/overlays/portable/exact.ts` and `grammar-map.ts` (the read and input types), `packages/common/src/portable/project-values.ts` (`takeUnitComments`) and `structures.ts` (`attachGiven`)
+- Test: `packages/tools/tests/portable/comments.test.ts` and `packages/tools/tests/portable/words.test.ts`
+
+- [ ] **Step 1: Failing tests.** Each source reads as given and is built as it stands:
+
+| language | source | the word reads |
+|---|---|---|
+| typescript | `f(a, /* c */ null);` `f(a, /* c */ true, this);` | `{ $path: 'literal.null', $trivia: { leading: [c] } }` |
+| typescript | `f(/* c */ this);` `let x: /* c */ string;` | `identifier.receiver`, `type.primitive.string`, each with `$trivia` |
+| typescript | `f(this);` `let x: string;` `x = new.target;` | the same paths without `$trivia`; `{ $path: 'expression.meta', $value: 'new.target' }` |
+| typescript | `class A { m(): this { return this; } }` | `returnType: { $path: 'type.receiver' }` and `expression: { $path: 'identifier.receiver' }` |
+| rust | `g(/* c */ true);` `fn f(a: /* c */ u8) {}` `fn f() -> /* c */ () {}` | `literal.boolean.true`, `type.primitive.integral.int8.unsigned`, `type.expression.unit` |
+| java, c#, go | `Object b = /* c */ null;` `F(a, /* c */ null)` `[]any{a, /* c */ true}` | |
+| java | `private /* c */ static int b;` | the field has the comment in `inner`, as today |
+| python | `if x:⏎    break  # c⏎else:⏎    g()` `def f():⏎    # d⏎    pass` | `statement.break` with `trailing`, `statement.empty` with `leading` |
+
+	And between languages: a parameter `let x: string` read from typescript is built in rust with `str`, where today it is a type named `string`.
+- [ ] **Step 2: The read.** A seat returns the structure of a word that has a path. A comment beside the word goes to that structure and no longer to its holder. The stand-ins that turn a `pass` without a comment back into text (`lined`, `standIns`, `bareWords` on `feat/bare-statement-comments`) go: the word is a structure either way.
+- [ ] **Step 3: The build.** Every slot that takes the word takes its structure, with or without `$trivia`, and the text as today. A word is stored as a kind id, which has nothing to hang a comment on. So with a comment the arm returns a leaf of that kind that holds its sides until it is placed, as a name's leaf does (`commentOncePlaced`), and the engine writes them at the word's place, as a draft does. *Not tried: that a builder takes such a leaf for a word in both storages.* Without a comment the arm returns the kind id as today, so nothing is added there.
+- [ ] **Step 4: The types.** In the read types a slot's words need no text arm any more. If one arm per word costs too many types, a slot has one for all its words: `{ readonly $path: 'type.primitive.string' | 'type.primitive.void' | …; readonly $trivia?: … }`. The count is a finding for the report, not a reason to loosen a type.
+- [ ] **Step 5: Measure** a paired run on ARM64, reading and building files without comments: a file such as `with-draft.ts` gets 15 % more objects (1,109 words beside 7,411 structures), python's `argparse.py` 2 %.
+- [ ] **Step 6: API rows.** What reads change from text to a structure, per language: `identifier.receiver`, `identifier.super`, `pattern.wildcard`, `statement.empty`, `statement.break`, `statement.continue`, the unit `()`, every `type.primitive` path, and the single ones such as c#'s `type.inferred`. Code that compares a read with `'this'` or `'string'` changes.
+
 ## Follow-ups
 
 - **Aliasing a lift that an `options:` key addresses fails enrich.** When the grammar bindings alias an enrich lift and the grammar's `options:` block addresses that lift by name, evaluating the layer throws `resolveLiftNames: '<lift>' carries a variant name but is not a rule enrich minted`. No grammar hits this today, because the bindings keep the two kinds apart. The case: python's `integer_legacy_octal_long` has `{ 'marker:': preference('L') }`. Derive python's bindings with `sameShapeAs` not counting options, and the bindings alias it into `octal_big_integer_number_literal` (`integer_legacy_octal: { "-2": alias(…), "-1": alias(…) }`). `bindings-inventory --write` then fails evaluating the layer it wrote. The fix belongs in the enrich/wire layer: an alias at a lift should carry the lift's options with it, or refuse with the options key named.

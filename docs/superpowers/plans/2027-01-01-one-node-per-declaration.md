@@ -4,13 +4,23 @@
 
 **Goal:** A declaration and what is written in front of it, its decorators, attributes or `declare`, are one node, so a guard, a query and a builder mean the same node.
 
-**Architecture:** The grammar layers of python, typescript and rust move the decorators, the attributes and `declare` into the rule of the declaration, and the rule that stood around it goes. The bindings then claim one kind and read its own fields. No generator rule looks through a surrounding node.
+**Architecture:** The grammar layers of python, typescript and rust move the decorators, the attributes and `declare` into the rule of the declaration, and the rule that stood around it goes. The bindings then claim one kind and read its own fields. No generator rule looks through a surrounding node, and the one that lets a surrounding node say something about the node it holds goes.
 
 **Tech Stack:** the grammar layers and `bindings.scm` of python, rust and typescript, the vocabulary, the validators, vitest.
 
 **Spec:** [Shared grammar rules](../specs/2026-12-25-grammar-rules-design.md), section 1 ("A declaration is one node"). [Bindings](../specs/2026-09-13-bindings-and-vocabulary-design.md), Decided.
 
-**Status:** not started. Reviewer: smtree-design. It answers [issue 1980](https://github.com/refactory-lang/sittir/issues/1980). Two pull requests: Tasks 1 to 4 together, then Task 5.
+**Status:** not started. Reviewer: smtree-design. It answers [issue 1980](https://github.com/refactory-lang/sittir/issues/1980). Three pull requests: Task 0, then Tasks 1 to 4 together, then Task 5.
+
+**The prototype:** [the grammar layers](../probes/2027-01-01-one-node-per-declaration/README.md) and `bindings.scm` of all three languages, as patches. Start from them.
+
+| task | owner | prototype |
+|---|---|---|
+| 0, the generator | smtree-engine-api | none. Python's patch is its test case. |
+| 1, python | smtree-vocab | grammar and claims are written, every sample and 600 files parse as they should. `gen --all` stops for want of Task 0. |
+| 2 and 4, typescript | smtree-vocab | written, 600 files and typescript's own `.d.ts` parse as they should, `gen --all` runs through. Two faults in what is generated, see Task 4. |
+| 3, rust's fields and variants | smtree-vocab | written, 500 files parse as they should, and the package type-checks. Parameters and type parameters: not tried. |
+| 5, rust's items | smtree-vocab | written, 600 files parse as they should. Eleven paths lack `attributes`. |
 
 ## Global Constraints
 
@@ -31,6 +41,25 @@
 
 ---
 
+### Task 0: A node says something about itself
+
+Before Task 1, in a pull request of its own. Python's `@staticmethod`, `@classmethod`, `@property`, `@x.setter` and `@override` are facts that the surrounding node states about the method it holds (`PortableFact`). No other language has such a fact. When the decorators stand on the method, no container states anything any more, so the container goes from these facts and the node's own slot takes its place.
+
+**Files:**
+- Modify: `packages/types/src/query-plan.ts` (`PortableFact`: no `container`, and `same` compares two places of one node), `packages/codegen/src/emitters/overlays/portable/read-tests.ts` (`comparisonOf`, `readTestOf`, `portableFactOf`), `packages/codegen/src/emitters/overlays/portable/build.ts` (the refusal "compares … with texts beside a test a build of … cannot make"), `packages/codegen/src/emitters/pinned/portable-build.ts` (where a build writes the facts), and the query's refusal "depends on the node's context" in `packages/common/src/query.ts`, if nothing else reaches it
+- Test: `packages/codegen/src/emitters/overlays/portable/__tests__/read-table.test.ts` and the build's tests beside it
+
+**Interfaces:**
+- Produces: a claim such as the setter's, tested on the node alone:
+
+```scheme
+((method_declaration attributes: (decorator_plain path: (dotted_name qualifier: (dotted_name !qualifier name: (identifier) @_object) name: (identifier) @_fact)) name: (identifier) @name …) @declaration.member.accessor.setter (#eq? @_object @name) (#eq? @_fact "setter"))
+```
+
+- [ ] **Step 1: Failing tests,** with a grammar of the test's own: a fact in the node's own list reads as the path's value and as a modifier; two captures of one node are compared; a build of the path writes the item into the node's own list, in front of the ones given; what a build does today with a given decorator that states another path's fact stays as it is.
+- [ ] **Step 2: The change.** It is finished when python's patch applied to the branch runs through `gen --all` with no claim left out. Python on master still has the surrounding node, so the old way goes in the pull request of Task 1, if both can't be there at once.
+- [ ] **Step 3: Measure** python's reads and builds of methods in a paired run. The test on a method's own list runs for each method that is read, where the container's ran for each decorated one.
+
 ### Task 1: Python's decorators
 
 **Files:**
@@ -38,7 +67,7 @@
 - Test: `packages/python/tests/decorators.test.ts`
 
 - [ ] **Step 1: Failing tests.** For `@d⏎def f(): pass`: the file has one statement, a `function_definition` with `attributes`; `is.declaration.function` holds for it; a query for `kinds.declaration.function` finds it once and its read has the attribute. For `@override⏎def m(self)` in a class: `where((m) => m.is('override'))` finds it. Today that throws "override on method_declaration depends on the node's context".
-- [ ] **Step 2: The grammar.** The list keeps its arm with `_line_start` and `_refused`. Two conflicts are new, `function_definition` and `class_definition` each with itself.
+- [ ] **Step 2: The grammar.** The list keeps its arm with `_line_start` and `_refused`. `decorated_definition` is reached by nothing then, but its entry `{ 0: field('decorators') }` has to stay, or `layer-not-enrich-fixpoint` stops the generator.
 - [ ] **Step 3: The claims.** What a decorator says about a method, its receiver, `override`, a getter or a setter, is a condition on the method's own `attributes`.
 
 ### Task 2: Typescript's `declare`
@@ -48,7 +77,8 @@
 - Test: `packages/typescript/tests/ambient.test.ts`
 
 - [ ] **Step 1: Failing tests.** `declare function f(): void;` is one `function_signature`, `is.declaration.function.signature` holds for it, and a query `where((m) => m.is('ambient'))` finds it. What `build.declaration.function.signature.ambient(…)` returns satisfies `is.declaration.function.signature.ambient`.
-- [ ] **Step 2: The grammar.** `global_module_declaration` was reached only through the surrounding rule, so it joins `declaration`. A bare `global { }` stays refused: there `declare` is not optional. One conflict is new, `declaration` with `module_block`.
+- [ ] **Step 2: The grammar.** `declare` goes into the first member of each rule, so that no position in the layer moves. `global_module_declaration` was reached only through the surrounding rule, so it joins `declaration`. A bare `global { }` outside a module is refused today and parses in the prototype: two copies, one with `declare` and one without, are refused with `alias-envelope-storage-count`. Typescript's own parser takes it, and its checker reports TS2669 or TS2670. If no rule keeps it refused, the pull request says so.
+- [ ] **Step 3: The builder of `var`.** `ir.variableDeclaration(a, b)` takes the declarators as arguments, because they are its only slot. With `declare` it has two slots and takes an object. This is a row for the user.
 
 ### Task 3: Rust's fields, variants, parameters and type parameters
 
@@ -67,7 +97,8 @@
 - Test: `packages/typescript/tests/decorators.test.ts`
 
 - [ ] **Step 1: Failing tests.** `class A { @d m() {} }` has one member, a method with `attributes`, and `is.declaration.member.method` holds for it.
-- [ ] **Step 2: The grammar.** Putting `decorator*` in front of the three method rules isn't enough: `class A { get y() { return 1; } }` and `class A { x = 1; m() { } }` on one line then fail. What stands in the way isn't found. An object literal's method takes no decorator. If no rule works, leave the member as it is, and say in the pull request what stopped it.
+- [ ] **Step 2: The grammar.** `method_definition` takes the decorators, in the first member of each of its three forms. The class body names `method_definition` and no longer the member around it, and the optional `;` after a method goes, as a `;` alone is a member already. An object literal takes `_object_method`, a copy of each form without the decorators, so `({ @d m() {} })` stays refused. The other way round, with the decorators in the copy, `shown-copy-not-narrowing` stops it. The copy can be made only after `method_definition` is, so `_object_method` copies that first.
+- [ ] **Step 3: Two faults of the generator** that the three copies show: `src/factories/overlays/routes.ts` declares `object$items` once per copy, and `src/portable/build.ts` has 98 type errors where an object's properties take a method. They are put right in this pull request, or before it by smtree-tooling.
 
 ### Task 5: Rust's items and statements
 
@@ -78,21 +109,22 @@ A pull request of its own, since rust's parser grows.
 - Test: `packages/rust/tests/attributes.test.ts`
 
 - [ ] **Step 1: Failing tests.** `#[test]⏎fn f() {}` is one statement, a function with one attribute. A query for functions with the attribute `test` finds it. `#![allow(x)]` stays a statement of its own.
-- [ ] **Step 2: The grammar.** `attribute_item` leaves the statement rules. The statements and a block's last expression belong to it: with the items alone, 40 of 400 files don't parse as before.
-- [ ] **Step 3: Measure** load time, a parse of a large file and the parser's size, before the full gate.
+- [ ] **Step 2: The grammar.** `attribute_item` leaves the statement rules, and each item takes the list in its first member. The statements and a block's last expression belong to it: with the items alone, 40 of 400 files don't parse as before. An expression with attributes is an `attributed_element` there too, as in an array: `#[a] x;`, `#[a] if b { }`, `{ #[a] 1 }`. With the list on the statement, every `if` that is a statement would get a node around it. `macro_invocation` as a pattern and as a type takes a copy without the list.
+- [ ] **Step 3: The vocabulary.** Rust composes `ClassAttributes`, `ConstantAttributes`, `FunctionAttributes`, `StructAttributes` and `TypeAttributes`. Eleven paths need the slot: `declaration.extension`, `.import.package`, `.macro`, `.module`, `.module.foreign`, `.type.type_alias`, `.type.type_alias.associated`, `.type.union`, `.variable`, `expression.call.macro` and `statement.import`.
+- [ ] **Step 4: Measure** before the full gate. Measured on the prototype: 7,517 states for 5,139, the compiled parser 2.8 MB for 1.9, and no difference in parsing 20 MB of crates, in a file of 388 kB or in the start.
 
-**Tried** on copies of the generated `grammar.json`, without the generator, the bindings or the validators. Compared with today's parser: the number of each kind of node per file, the surrounding ones aside, and the errors.
+**When another rule is needed:** if parsing crates takes more than 3 % longer in the paired run on ARM64, or the table has more than 9,300 states. Typescript's has 9,262 today and c#'s 9,455, so up to there rust's is no larger than what is shipped already. Between 7,517 and 9,300 the pull request says what the growth is. Above either number it stops and smtree-design looks for a rule that leaves `attribute_item` a statement inside a block and gives the list to items only. That rule isn't tried.
 
-| | states | compared | surrounding nodes gone | files that differ |
+**Compared with today's parser,** every node by its kind and its end, the surrounding ones aside:
+
+| | states | files | surrounding nodes gone | other nodes that differ |
 |---|---|---|---|---|
-| Task 1 | 2,395 → 2,579 | 400 files of the standard library | 1,745 | 0 |
-| Task 2 | 9,262 → 9,430 | 106 of typescript's own `.d.ts` files | 46 | 0 |
-| Task 3, fields and variants | 5,139 → 5,155 | 400 files of crates | 2,011 | 0 |
-| Task 4, the simple rule | 9,262 → 9,250 | 320 files | 347 | 3 |
-| Task 5 | 5,139 → 7,524 | 400 files of crates | none, they are neighbours | 0 |
+| Task 1 | 2,395 → 2,517 | 600 of the standard library | 2,750 | 0 |
+| Tasks 2 and 4 | 9,262 → 9,547 | 106 of typescript's own `.d.ts`, 600 of matter.js | 1,019 | 0 |
+| Task 3, fields and variants | 5,139 → 5,157 | 500 of crates | 4,060 | 0 |
+| Task 5, on top of it | 5,157 → 7,517 | 600 of crates | 4,842 with Task 3's | 0 |
 
-- Rust's compiled parser grows from 1.9 to 2.8 MB with Task 5. 600 files parse in the same time, measured without optimization.
-- Not tried: the parameters and type parameters of Task 3, its Step 3, and all tasks of one language together.
+Not run: the native build, the validators and the unit tests.
 
 ## What this leaves out
 

@@ -1,0 +1,141 @@
+diff --git a/packages/go/bindings.scm b/packages/go/bindings.scm
+index 31bacaf02..cf9ff6572 100644
+--- a/packages/go/bindings.scm
++++ b/packages/go/bindings.scm
+@@ -259,15 +259,16 @@
+ (binary_expression left: (_) @operand operator: ">>" right: (_) @count) @expression.binary.shift.right
+ (binary_expression operator: "&&") @expression.binary.logical.and
+ (binary_expression operator: "||") @expression.binary.logical.or
+-(unary_expression) @expression.unary
+-(unary_expression operand: (_) @argument)
+-(unary_expression operator: "-") @expression.unary.negation
+-(unary_expression operator: "+") @expression.unary.plus
+-(unary_expression operator: "!") @expression.unary.not
+-(unary_expression operator: "^") @expression.unary.bitwise_not
+-(unary_expression operator: "*") @expression.unary.deref
+-(unary_expression operator: "&") @expression.reference
+-(unary_expression operator: "<-") @expression.unary.receive
++(unary_expression_operator) @expression.unary
++(unary_expression_operator operand: (_) @argument)
++(unary_expression_operator operator: "-") @expression.unary.negation
++(unary_expression_operator operator: "+") @expression.unary.plus
++(unary_expression_operator operator: "!") @expression.unary.not
++(unary_expression_operator operator: "^") @expression.unary.bitwise_not
++(unary_expression_deref) @expression.unary.deref
++(unary_expression_deref operand: (_) @argument)
++(unary_expression_operator operator: "&") @expression.reference
++(unary_expression_operator operator: "<-") @expression.unary.receive
+ (assignment_statement_plain) @expression.assignment
+ (assignment_statement_plain targets: (_) @targets)
+ (assignment_statement_plain targets: (expression_list expression: (_) @targets))
+diff --git a/packages/go/grammar.smtree.ts b/packages/go/grammar.smtree.ts
+index 16bd132f9..33ee3c807 100644
+--- a/packages/go/grammar.smtree.ts
++++ b/packages/go/grammar.smtree.ts
+@@ -89,6 +89,20 @@ const variadicResult = (text: string, form: readonly (string | { readonly symbol
+ 
+ const bareResult = (text: string, form: readonly (string | { readonly symbol: string })[], kind: string) => ({ text, form, kind, meaning: RESULT_GAP_MEANING }) as const;
+ 
++// The rank of a unary expression. `*p` has it as a target too, or `*p++` reads `*p` as a value.
++const UNARY = 6;
++const ASSIGNABLE = 'Go spec, Assignment statements and IncDec statements: each left-hand side operand must be addressable, a map index expression, or the blank identifier (cmd/compile: cannot assign to …)';
++const UPDATE_TARGET_WITNESSES = [
++	{ text: 'func f() { f()++ }\n', form: [{ symbol: '_expression' }, '++'], kind: 'inc_statement', production: ASSIGNABLE }
++] as const;
++const DECREMENT_TARGET_WITNESSES = [
++	{ text: 'func f() { f()-- }\n', form: [{ symbol: '_expression' }, '--'], kind: 'dec_statement', production: ASSIGNABLE }
++] as const;
++const ASSIGNMENT_TARGET_WITNESSES = [
++	{ text: 'func f() { a, g() = 1, 2 }\n', form: [{ symbol: 'expression_list' }, '=', { symbol: 'expression_list' }], kind: 'assignment_statement', production: ASSIGNABLE },
++	{ text: 'func f() { -a += 1 }\n', form: [{ symbol: 'expression_list' }, '+=', { symbol: 'expression_list' }], kind: 'assignment_statement', production: ASSIGNABLE }
++] as const;
++
+ const ASSIGNMENT_WITNESSES = [
+ 	{
+ 		text: 'func f() { a, b += 1, 2 }\n',
+@@ -274,6 +288,7 @@ const withResults = ($: Symbols, holder: GrammarRule) =>
+ 
+ export default grammar(enrich(base), wire({
+ 	resolutions,
++	supertypes: ($, previous) => [...(previous ?? []), $._target_expression],
+ 	externals: ($, previous) => [...previous, role($._longest_token, 'sentinel'), role($._ends_line, 'sentinel'), role($._refused, 'sentinel'), $.source_file_text, '==', ':=', '*='],
+ 	options: {
+ 		indent: preference('\t'),
+@@ -284,7 +299,8 @@ export default grammar(enrich(base), wire({
+ 			'":"/before': preference('tight')
+ 		},
+ 		pointer_type: { '"*"/after': preference('tight') },
+-		unary_expression: { 'operator:/after': preference('tight') },
++		unary_expression_deref: { 'operator:/after': preference('tight') },
++		unary_expression_operator: { 'operator:/after': preference('tight') },
+ 		import_spec: { '"."/after': preference('space') },
+ 		field_declarations: { after: preference('tight') },
+ 		package_clause: { 'terminator:': preference('line_break'), after: preference('blankline') },
+@@ -477,15 +493,20 @@ export default grammar(enrich(base), wire({
+ 			)
+ 		),
+ 		unary_expression: reauthored('accepts-invalid-syntax', SPLIT_PREFIX_WITNESSES, ($, original) =>
+-			replace(original, '0', choice(original.content.members[0], seq(choice('++', '--', '&&', '&^'), $._longest_token)))
++			choice(
++				prec(original.value, seq(field('operator', '*'), original.content.members[1])),
++				prec(original.value, seq(choice(field('operator', choice('+', '-', '!', '^', '&', '<-')), seq(choice('++', '--', '&&', '&^'), $._longest_token)), original.content.members[1]))
++			)
+ 		),
+ 		binary_expression: reauthored('accepts-invalid-syntax', SPLIT_OPERATOR_WITNESSES, ($, original) =>
+ 			replace(original, '4/1', choice(field('operator', '||'), seq(choice('++', '--', '<-'), $._longest_token)))
+ 		),
+-		assignment_statement: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($) =>
++		_target_expression: vocabulary(($) => choice(declaredName($), $.selector_expression, $.index_expression, $.parenthesized_expression, prec(UNARY, $.unary_expression_deref))),
++		_target_list: vocabulary(($) => edit(copy('expression_list', { name: '_target_list' }), { 0: field('expression', $._target_expression), '1/0/1': field('expression', $._target_expression) })),
++		assignment_statement: reauthored('accepts-invalid-syntax', [...ASSIGNMENT_WITNESSES, ...ASSIGNMENT_TARGET_WITNESSES], ($) =>
+ 			choice(
+-				seq(field('targets', $.expression_list), '=', field('values', $.expression_list)),
+-				seq(field('left', $._expression), field('operator', choice('*=', '/=', '%=', '<<=', '>>=', '&=', '&^=', '+=', '-=', '|=', '^=')), field('right', $._expression))
++				seq(field('targets', alias($._target_list, $.expression_list)), '=', field('values', $.expression_list)),
++				seq(field('left', $._target_expression), field('operator', choice('*=', '/=', '%=', '<<=', '>>=', '&=', '&^=', '+=', '-=', '|=', '^=')), field('right', $._expression))
+ 			)
+ 		),
+ 		short_var_declaration: reauthored('accepts-invalid-syntax', DECLARED_NAMES_WITNESSES, ($, original) => edit(original, { 'left:': field('names', $.identifier_list) })),
+@@ -493,11 +514,11 @@ export default grammar(enrich(base), wire({
+ 		range_clause: reauthored('accepts-invalid-syntax', RANGE_VARIABLES_WITNESSES, ($) =>
+ 			choice(
+ 				seq('range', field('iterable', $._expression)),
+-				seq(field('key', $._expression), optional($._range_clause_optional1), '=', 'range', field('iterable', $._expression)),
++				seq(field('key', $._target_expression), optional($._range_clause_optional1), '=', 'range', field('iterable', $._expression)),
+ 				seq(field('key', declaredName($)), optional($._range_clause_define_optional1), ':=', 'range', field('iterable', $._expression))
+ 			)
+ 		),
+-		_range_clause_optional1: vocabulary(($) => seq(',', field('value', $._expression))),
++		_range_clause_optional1: vocabulary(($) => seq(',', field('value', $._target_expression))),
+ 		_range_clause_define_optional1: vocabulary(($) => seq(',', field('value', declaredName($)))),
+ 		int_literal: reauthored('semantic-gap', DECIMAL_INTEGER_GAP, () =>
+ 			token(
+@@ -527,7 +548,10 @@ export default grammar(enrich(base), wire({
+ 		rune_literal: reauthored('accepts-invalid-syntax', RUNE_ESCAPE_WITNESSES, ($, original) => replace(original, '0/1/1/1/4/0', choice(...['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'"]))),
+ 		slice_type: reauthored('accepts-invalid-syntax', TYPE_LINE_WITNESSES, ($, original) => choice(original, seq(choice(seq('[', optional($._expression), ']'), seq('map', '[', $._type, ']'), $._type), endsLine($)))),
+ 		implicit_length_array_type: reauthored('accepts-invalid-syntax', IMPLICIT_LENGTH_LINE_WITNESSES, ($, original) => choice(original, seq('[', '...', ']', endsLine($)))),
+-		inc_statement: reauthored('accepts-invalid-syntax', UPDATE_LINE_WITNESSES, ($, original) => choice(original, seq($._expression, choice('++', '--'), endsLine($)))),
++		inc_statement: reauthored('accepts-invalid-syntax', [...UPDATE_LINE_WITNESSES, ...UPDATE_TARGET_WITNESSES], ($, original) =>
++			choice(edit(original, { 0: field('expression', $._target_expression) }), seq($._target_expression, choice('++', '--'), endsLine($)))
++		),
++		dec_statement: reauthored('accepts-invalid-syntax', DECREMENT_TARGET_WITNESSES, ($, original) => edit(original, { 0: field('expression', $._target_expression) })),
+ 		type_switch_statement: reauthored('accepts-invalid-syntax', TYPE_SWITCH_LINE_WITNESSES, ($, original) => choice(original, seq('switch', $._type_switch_header, endsLine($)))),
+ 		type_spec: reauthored('accepts-invalid-syntax', TYPE_SPEC_LINE_WITNESSES, ($, original) => choice(original, seq($._type_identifier, optional($.type_parameter_list), endsLine($)))),
+ 		import_spec: reauthored('accepts-invalid-syntax', IMPORT_LINE_WITNESSES, ($, original) => choice(original, seq(choice($.blank_identifier, $._package_identifier), endsLine($)))),
+@@ -552,6 +576,7 @@ export default grammar(enrich(base), wire({
+ 		variadic_parameter_declaration: { 'name:': orPredeclared },
+ 		parameter_declaration: { 'name:': orPredeclared },
+ 		assignment_statement: { 0: variant('plain', { default: true }), 1: variant('compound') },
++		unary_expression: { 0: variant('deref'), 1: variant('operator', { default: true }) },
+ 		call_expression: { 0: variant('allocation'), 1: variant('call', { default: true }) },
+ 		channel_type: [
+ 			{ '0/1': field('element'), '1/2': field('element'), '2/2': field('element') },
+@@ -628,7 +653,7 @@ export default grammar(enrich(base), wire({
+ 			'.': ($) =>
+ 				choice(
+ 					variant('bare', field('right', $._expression), { default: true }),
+-					variant('assign', seq(field('targets', $.expression_list), '=', field('values', $._expression))),
++					variant('assign', seq(field('targets', alias($._target_list, $.expression_list)), '=', field('values', $._expression))),
+ 					variant('define', seq(field('names', $.identifier_list), ':=', field('values', $._expression)))
+ 				)
+ 		},

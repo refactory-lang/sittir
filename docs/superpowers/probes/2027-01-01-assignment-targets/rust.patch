@@ -1,0 +1,131 @@
+diff --git a/packages/rust/bindings.scm b/packages/rust/bindings.scm
+index fb7733f81..889f7e5b0 100644
+--- a/packages/rust/bindings.scm
++++ b/packages/rust/bindings.scm
+@@ -507,10 +507,10 @@
+ (binary_expression left: (_) @operand operator: ">>" right: (_) @count) @expression.binary.shift.right
+ (binary_expression operator: "&&") @expression.binary.logical.and
+ (binary_expression operator: "||") @expression.binary.logical.or
+-(unary_expression (_) @argument) @expression.unary
+-(unary_expression "-" (_) @argument) @expression.unary.negation
+-(unary_expression "!" (_) @argument) @expression.unary.not
+-(unary_expression "*" (_) @argument) @expression.unary.deref
++(unary_expression_operator (_) @argument) @expression.unary
++(unary_expression_operator "-" (_) @argument) @expression.unary.negation
++(unary_expression_operator "!" (_) @argument) @expression.unary.not
++(unary_expression_deref (_) @argument) @expression.unary.deref
+ (reference_expression value: (_) @argument) @expression.reference
+ (reference_expression_mutable (mutable_specifier) @exclusive)
+ (reference_expression_raw "raw" @raw)
+diff --git a/packages/rust/grammar.smtree.ts b/packages/rust/grammar.smtree.ts
+index 2bc2dffba..c0bb88fdf 100644
+--- a/packages/rust/grammar.smtree.ts
++++ b/packages/rust/grammar.smtree.ts
+@@ -9,7 +9,7 @@
+ /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
+ import base from './base.ts';
+ import resolutions from './.smtree/resolutions.json' with { type: 'json' };
+-import type { SymbolRule } from '@semmetree/model/grammar-json';
++import type { GrammarRule, SymbolRule } from '@semmetree/model/grammar-json';
+ import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
+ 
+ import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
+@@ -487,6 +487,23 @@ const ASSIGNMENT_MISREAD = [
+ 	{ text: 'fn f() { a += b = c; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'b = c' }
+ ] as const;
+ 
++const ASSIGNABLE = 'Rust reference, Assignment expressions: the assignee operand is a place expression or takes one apart (rustc E0070, E0067)';
++const ASSIGNMENT_TARGET_WITNESSES = [
++	{ text: 'fn f() { -a = 1; }\n', form: [{ symbol: '_expression' }, '=', { symbol: '_expression' }], kind: 'assignment_expression', production: ASSIGNABLE },
++	{ text: 'fn f() { a + b = c; }\n', form: [{ symbol: '_expression' }, '=', { symbol: '_expression' }], kind: 'assignment_expression', production: ASSIGNABLE },
++	{ text: 'fn f() { 1 = a; }\n', form: [{ symbol: '_expression' }, '=', { symbol: '_expression' }], kind: 'assignment_expression', production: ASSIGNABLE }
++] as const;
++const DEREFERENCE_GAP = [
++	{ text: 'fn f() { *p = 1; }\n', form: ['*', { symbol: '_expression' }], kind: 'unary_expression', meaning: '`*p` names a place and can be assigned to, `-x` and `!x` are values' }
++] as const;
++const PRIMITIVE_NAMES = ['u8', 'i8', 'u16', 'i16', 'u32', 'i32', 'u64', 'i64', 'u128', 'i128', 'isize', 'usize', 'f32', 'f64', 'bool', 'str', 'char'] as const;
++const last = (rule: GrammarRule) => prec(-1, rule);
++const closedByOperator = ($: Readonly<Record<string, SymbolRule<string>>>) => choice($.unary_expression_operator, $.binary_expression, $.type_cast_expression, $.reference_expression, $.range_expression);
++const COMPOUND_TARGET_WITNESSES = [
++	{ text: 'fn f() { f() += 1; }\n', form: [{ symbol: '_expression' }, '+=', { symbol: '_expression' }], kind: 'compound_assignment_expr', production: ASSIGNABLE },
++	{ text: 'fn f() { (a, b) += t; }\n', form: [{ symbol: '_expression' }, '+=', { symbol: '_expression' }], kind: 'compound_assignment_expr', production: ASSIGNABLE }
++] as const;
++
+ const COMPOUND_ASSIGNMENT_MISREAD = [
+ 	{ text: 'fn f() { a += b -= c; }\n', form: [{ symbol: 'identifier' }, '-=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'b -= c' },
+ 	{ text: 'fn f() { a = b -= c; }\n', form: [{ symbol: 'identifier' }, '-=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'b -= c' }
+@@ -566,7 +583,7 @@ export default grammar(enrich(base), wire({
+ 		global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => [...STRICT_KEYWORDS]),
+ 		tokens: () => []
+ 	},
+-	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt],
++	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt, $._target_expression, $._destructured_expression],
+ 
+ 	groups: {
+ 		attributed_field_declaration: ($) => seq(repeat($.attribute_item), $.field_declaration),
+@@ -590,7 +607,7 @@ export default grammar(enrich(base), wire({
+ 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
+ 	},
+ 	layout: { newline: 'lists' },
+-	externals: ($, previous) => previous.concat([role($._before_operand, 'lookahead')]),
++	externals: ($, previous) => previous.concat([role($._before_operand, 'lookahead'), role($._refused, 'sentinel')]),
+ 	options: {
+ 		indent: preference('    '),
+ 		body: { before: preference('indent'), after: preference('dedent') },
+@@ -724,7 +741,8 @@ export default grammar(enrich(base), wire({
+ 		range_expression_upper_bounded: { '".."/before': preference('space'), '"..="/before': preference('space'), 'operator:/after': preference('tight') },
+ 		range_expression_lower_bounded: { 'operator:/before': preference('tight') },
+ 		range_pattern_upper_bounded: { '".."/before': preference('space'), '"..="/before': preference('space') },
+-		unary_expression: { 'operator:/after': preference('tight') },
++		unary_expression_deref: { 'operator:/after': preference('tight') },
++		unary_expression_operator: { 'operator:/after': preference('tight') },
+ 		token_tree_punctuation: {
+ 			'"!"/before': preference('tight'),
+ 			'"?"/before': preference('tight'),
+@@ -1004,10 +1022,7 @@ export default grammar(enrich(base), wire({
+ 			7: field('trailing_where_clause')
+ 		},
+ 
+-		unary_expression: {
+-			0: field('operator'),
+-			1: field('operand')
+-		},
++		unary_expression: [{ '0/0': field('operator'), '0/1': field('operand'), '1/0': field('operator'), '1/1': field('operand') }, { 0: variant('deref'), 1: variant('operator', { default: true }) }],
+ 
+ 		extern_modifier: { '1/0': field('abi') },
+ 		lifetime: [{ 1: field('name') }, { 'name:': orKeyword('static') }],
+@@ -1456,8 +1471,20 @@ export default grammar(enrich(base), wire({
+ 		binary_expression: reauthored('rejects-valid-syntax', CAST_COMPARISON_WITNESSES, ($, original) => edit(original, { '5/operator:/3': atMost() })),
+ 		// An assignment groups to the right, and what `return` and `yield` give
+ 		// back takes one whole.
+-		assignment_expression: reauthored('misreads-valid-syntax', ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
+-		compound_assignment_expr: reauthored('misreads-valid-syntax', COMPOUND_ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
++		assignment_expression: reauthored([['misreads-valid-syntax', ASSIGNMENT_MISREAD], ['accepts-invalid-syntax', ASSIGNMENT_TARGET_WITNESSES]], ($, original) =>
++			prec.right(choice(edit(original.content, { 'left:': choice($._target_expression, $._destructured_expression) }), seq(closedByOperator($), '=', $._refused)))
++		),
++		compound_assignment_expr: reauthored([['misreads-valid-syntax', COMPOUND_ASSIGNMENT_MISREAD], ['accepts-invalid-syntax', COMPOUND_TARGET_WITNESSES]], ($, original) =>
++			prec.right(choice(edit(original.content, { 'left:': $._target_expression }), seq(closedByOperator($), choice('+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>='), $._refused)))
++		),
++		unary_expression: reauthored('semantic-gap', DEREFERENCE_GAP, ($, original) => {
++			const [, operand] = original.content.members;
++			return choice(prec(original.value, seq('*', operand)), prec(original.value, seq(choice('-', '!'), operand)));
++		}),
++		_target_expression: vocabulary(($) =>
++			choice(...[$.identifier, $._reserved_identifier, ...PRIMITIVE_NAMES.map((name) => alias(name, $.identifier)), alias('safe', $.identifier), $.self, $.scoped_identifier, $.field_expression, $.index_expression, $.parenthesized_expression, $.unary_expression_deref].map(last))
++		),
++		_destructured_expression: vocabulary(($) => choice(...[$.tuple_expression, $.array_expression, $.struct_expression, $.call_expression].map(last))),
+ 		return_expression: reauthored('misreads-valid-syntax', RETURN_OPERAND_MISREAD, ($) =>
+ 			choice(prec.right(seq('return', field('expression', operand($)))), prec(-1, 'return'))
+ 		),
+diff --git a/packages/rust/tests/strict-row-own-node.test-d.ts b/packages/rust/tests/strict-row-own-node.test-d.ts
+index fab026108..516fd4045 100644
+--- a/packages/rust/tests/strict-row-own-node.test-d.ts
++++ b/packages/rust/tests/strict-row-own-node.test-d.ts
+@@ -41,6 +41,7 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
+ 		| 'tupleExpression'
+ 		| 'tuplePattern'
+ 		| 'tupleType'
++		| 'unaryExpressionDeref'
+ 		| 'useList'
+ 		| 'yieldExpression'
+ 	>
