@@ -282,6 +282,12 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     /// goes past the closing texts that come next (`past_closers`),
     /// whichever node writes them, and is written ahead of anything else.
     held: Vec<DeferredRun>,
+    /// The deepest the lines were indented where a held comment was set.
+    held_levels: usize,
+    /// The least the line being written is indented.
+    indent_floor: usize,
+    /// Whether the text written last is a leaf's.
+    after_leaf: bool,
     /// The brackets open in the output, counted where a line may end only
     /// inside them (`ResolvedOptions::newline_outside`).
     brackets: u32,
@@ -739,6 +745,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             swallow_cr: false,
             deferred: Vec::new(),
             held: Vec::new(),
+            held_levels: 0,
+            indent_floor: 0,
+            after_leaf: false,
             brackets: 0,
             line_end_held: None,
             leaf_trailing: None,
@@ -915,7 +924,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// The levels the next line indents: the template's depth and the
     /// trivia's excess, never below none.
     fn levels(&mut self) -> usize {
-        self.depth.levels(self.sources).depth().saturating_add_signed(isize::try_from(self.excess).unwrap_or(0))
+        self.depth.levels(self.sources).depth().saturating_add_signed(isize::try_from(self.excess).unwrap_or(0)).max(self.indent_floor)
     }
 
     /// A slice's text moved to the column the writer puts it at: each
@@ -1369,6 +1378,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if self.line_end_held == Some(crate::render::LineHold::Terminated) && !self.at_line_start() {
             let text = self.payload_text(Payload { set: LayoutKinds::NEWLINE, pick: LayoutKinds::NEWLINE });
             self.write_text(text.as_bytes());
+            self.indent_pending |= self.deferred.first().is_some_and(|run| run.held);
             self.line_end_held = None;
             crate::render::RenderSink::hold_line_end(self, crate::render::LineHold::Break);
         }
@@ -1387,7 +1397,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                 self.write_as(space.as_bytes(), if run.held { Write::Unmeasured } else { Write::Layout });
             }
             let how = if run.held && run.exact.is_empty() { Write::Unmeasured } else { Write::Spans(&run.exact, from) };
+            // A held comment that starts a line stands at the deeper of the
+            // depth it was set at and the depth here.
+            self.indent_floor = if run.held { self.held_levels } else { 0 };
             self.write_as(text, how);
+            self.indent_floor = 0;
             self.tail.clone_from(&run.tail);
             last = Some(run);
         }
@@ -1949,6 +1963,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             }
         }
         let join = std::mem::take(&mut self.join_pending);
+        self.after_leaf = false;
         self.tight |= self.glued.take().is_some_and(|glued| glued != Glued::Replaced);
         if self.deferring.is_some() {
             self.glued_open.get_or_insert(false);
@@ -2065,9 +2080,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     }
 
     /// Whether a comment written now would share its line with what is
-    /// before it, no line break being asked for between them.
+    /// before it, no line break being asked for between them, nor standing in
+    /// the gap a splice has yet to write (`meet_run_gap`).
     fn behind_code(&self) -> bool {
-        self.deferring.is_none() && !self.at_line_start() && !self.held_breaks()
+        let gap_breaks = self.tail.as_deref().is_some_and(|gap| gap.contains(&b'\n'));
+        self.deferring.is_none() && !self.at_line_start() && !self.held_breaks() && !gap_breaks
     }
 
     /// The closing texts a held comment goes past
@@ -2077,13 +2094,20 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     }
 
     /// The side's last comment as a run to hold, where it follows code and
-    /// ends its line.
+    /// ends its line. One behind an opening bracket follows no value: it is
+    /// the bracket's content and stays inside it. A leaf whose text ends in
+    /// a bracket is a value.
     fn comment_to_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<Option<DeferredRun>, crate::render::RenderError> {
         let holds = if self.lines_end_in_brackets_only() { self.brackets == 0 } else { !self.closing().is_empty() };
-        if !holds || !self.behind_code() {
+        if !holds || !self.behind_code() || (!self.after_leaf && matches!(self.last, Some('(' | '[' | '{'))) {
             return Ok(None);
         }
-        Ok(self.render_apart(&mut |w| render(w, crate::render::SideEntries::Last))?.filter(DeferredRun::ends_line))
+        let comment = self.render_apart(&mut |w| render(w, crate::render::SideEntries::Last))?.filter(DeferredRun::ends_line);
+        if comment.is_some() {
+            let levels = self.levels();
+            self.held_levels = if self.held.is_empty() { levels } else { self.held_levels.max(levels) };
+        }
+        Ok(comment)
     }
 
     /// Renders `render` on its own, from the state the writer is in, into a
@@ -2133,6 +2157,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// (`RenderSink::text_bytes`, `RenderSink::layout_text_bytes`).
     fn leaf_text(&mut self, s: &[u8], how: Write<'_>) {
         self.write_chunk(s, how);
+        self.after_leaf = self.leaf_open;
         self.count_bracket(s);
         if !s.is_empty() {
             self.own_gap = false;

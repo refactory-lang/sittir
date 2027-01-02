@@ -46,6 +46,11 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 		expect(commented(source, name, side, ...comments)).toBe(expected);
 	});
 
+	it('stays inside empty brackets, which it is all that holds', () => {
+		const empty = py.build.argumentList().$trivia.with({ inner: ['# c'] as never });
+		expect(String(py.build.call({ callee: py.build.identifier('f'), arguments: empty as never }).$render())).toBe('f(# c\n)');
+	});
+
 	it('stands behind the `:` of a built block, whose lines stay its own', () => {
 		const body = py.build.suiteBlock(py.build.identifier('foo'), py.build.identifier('bar')).$trivia.with({ leading: ['# c'] as never });
 		expect(String(py.build.ifStatement({ condition: py.build.identifier('x'), consequence: body as never }).$render())).toBe('if x: # c\n    foo\n    bar\n');

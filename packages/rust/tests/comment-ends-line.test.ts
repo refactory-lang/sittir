@@ -21,9 +21,9 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 		expect(after(build.lineComment.extraSlashes('// d'))).toBe('f(a, b()) //// d\n');
 	});
 
-	it('goes past the `)` of an empty argument list it stands inside', () => {
+	it('stays inside an empty argument list, which it is all that holds', () => {
 		const empty = build.arguments({ elements: [] as never }).$trivia.with({ inner: ['// c'] } as never);
-		expect(printed(build.callExpression({ function: build.identifier('f'), arguments: empty } as never))).toBe('f() // c\n');
+		expect(printed(build.callExpression({ function: build.identifier('f'), arguments: empty } as never))).toBe('f(// c\n)');
 	});
 
 	it('stays where it is as a doc comment, which documents what follows it', () => {
