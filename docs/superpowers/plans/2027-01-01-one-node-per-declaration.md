@@ -67,7 +67,7 @@
 - Test: `packages/typescript/tests/decorators.test.ts`
 
 - [ ] **Step 1: Failing tests.** `class A { @d m() {} }` has one member, a method with `attributes`, and `is.declaration.member.method` holds for it.
-- [ ] **Step 2: The grammar.** Putting `decorator*` in front of the three method rules isn't enough: `class A { get y() { return 1; } }` and `class A { x = 1; m() { } }` on one line then fail. What stands in the way isn't found. An object literal's method takes no decorator. If no rule without an error is found in a day, leave the member as it is, and say in the pull request what stopped it.
+- [ ] **Step 2: The grammar.** Putting `decorator*` in front of the three method rules isn't enough: `class A { get y() { return 1; } }` and `class A { x = 1; m() { } }` on one line then fail. What stands in the way isn't found. An object literal's method takes no decorator. If no rule works, leave the member as it is, and say in the pull request what stopped it.
 
 ### Task 5: Rust's items and statements
 
@@ -78,7 +78,7 @@ A pull request of its own, since rust's parser grows.
 - Test: `packages/rust/tests/attributes.test.ts`
 
 - [ ] **Step 1: Failing tests.** `#[test]⏎fn f() {}` is one statement, a function with one attribute. A query for functions with the attribute `test` finds it. `#![allow(x)]` stays a statement of its own.
-- [ ] **Step 2: The grammar.** `attribute_item` leaves the statement rules. Without the statements and the last expression of a block, 35 of 400 files don't parse as before.
+- [ ] **Step 2: The grammar.** `attribute_item` leaves the statement rules. The statements and a block's last expression belong to it: with the items alone, 40 of 400 files don't parse as before.
 - [ ] **Step 3: Measure** load time, a parse of a large file and the parser's size, before the full gate.
 
 **Tried** on copies of the generated `grammar.json`, without the generator, the bindings or the validators. Compared with today's parser: the number of each kind of node per file, the surrounding ones aside, and the errors.
