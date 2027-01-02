@@ -276,7 +276,7 @@ A type alias named `AnyWith…` is a shared union (`shared`): neither a kind nor
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredSlot`
 
-A property member, with facts stamped from its parse tree: its name; whether it is optional; whether it is a modifier, its type being the marker `Modifier` (`MODIFIER`; a `boolean` member is data); whether it says that the kind takes a fact its path keeps, its marker naming values (`fact`); the `V.`-qualified generic types it references (`references`, which the planner's direct-reference check reads); and its type as written in the source. Two declarations of a member have the same type when that text is equal, so the planner's restatement check is formatting-sensitive: the engine's query facet exposes no anonymous tokens and no structural rendering of a parsed node, so a type cannot yet be compared by its tokens.
+A property member, with facts stamped from its parse tree: its name; whether it is optional; whether it is a modifier, its type being the marker `Modifier` (`MODIFIER`; a `boolean` member is data); whether it says that the kind takes a fact its path keeps, its marker naming values (`fact`); the kind in whose slots alone the modifier or the fact's values stand, where its marker names one (`holder`); the `V.`-qualified generic types it references (`references`, which the planner's direct-reference check reads); and its type as written in the source. Two declarations of a member have the same type when that text is equal, so the planner's restatement check is formatting-sensitive: the engine's query facet exposes no anonymous tokens and no structural rendering of a parsed node, so a type cannot yet be compared by its tokens.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::MODIFIER`
 
@@ -306,6 +306,10 @@ The name of a level's union, `Any`. In a line that takes a fact it means every v
 
 TypeScript's `never`: a member that a kind leaves out, or a fact that a kind beneath takes no value of.
 
+### `packages/codegen/src/bindings/vocabulary.ts::standsIn`
+
+Whether something that names its holder stands in the slots of a path: where it names none, or names the kind whose claims write the path (`writtenPath`). So a typescript parameter's `private`, held by `declaration.member.constructor`, stands in `declaration.member.constructor.public` too, and not in `declaration.member.constructor.signature`, which is a kind of its own and has no body.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::writtenPath`
 
 The path whose claims write a path: the kind that takes the value for a derived path, and the path itself otherwise. A claim's modifiers and its facts of a decorator resolve against it, so `declaration.member.method.static.private_name` is read as a `static` method.
@@ -332,11 +336,11 @@ One value of a fact a path keeps: the segments it adds to a path (`Public.Intern
 
 ### `packages/codegen/src/bindings/path-facts.ts::FactLine`
 
-What one kind says about a fact: that it takes values, all of them or the ones named, or that it takes none; and the feature that says so.
+What one kind says about a fact: that it takes values, all of them or the ones named, or that it takes none; and the feature that says so. Where the line names the kind in whose slots alone its values stand, that is its `holder`.
 
 ### `packages/codegen/src/bindings/path-facts.ts::DerivedKind`
 
-A path that a fact gives: a kind like a declared one, with the kind that takes the value (`owner`), the value, the line that takes it (`line`), and the feature that declares the value.
+A path that a fact gives: a kind like a declared one, with the kind that takes the value (`owner`), the value, the line that takes it (`line`), the feature that declares the value, and the `holder` in whose slots alone the path stands. A path that keeps two facts has the holder of either, and two facts that name two holders are refused, since no slot could take the path.
 
 ### `packages/codegen/src/bindings/path-facts.ts::PathFacts`
 
@@ -2131,11 +2135,11 @@ The vocabulary file that states `Vocabulary::emptyListsKeptApart`. `tool vocabul
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind`
 
-The kind of a vocabulary entry.
+The kind of a vocabulary entry. A path derived from a fact's value has the `holder` its line names, if it names one.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularySlot`
 
-A member of a vocabulary kind.
+A member of a vocabulary kind. A modifier that stands only in one kind's slots has that kind as its `holder`.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularySource`
 
@@ -2655,11 +2659,11 @@ One portable emit diagnostic: its code, the path it is about, the slot when it i
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput`
 
-What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@semmetree/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
+What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@semmetree/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits. `pathHolders` gives, for each path some slot leaves out, the kind whose slots alone take it, and `modifierHolders` the same for each modifier of a path. Both serve the message of a refusal only. They are two tables, since a level is no modifier: `$modifiers: ['private']` is refused as a modifier that doesn't exist, in a constructor too.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitSlot`
 
-One slot of one path as its generated slot function types the value: the paths it takes, the token texts it takes, the unclaimed kinds it holds, whether it takes bare text, the bare scalars it takes (the scalar inputs of its paths: the types of a number, and `true` or `false` where a path's literal arms read that value), whether it is optional, whether a list in it takes `null` for a hole (`ExactSet::holes`), the path a bare text stands for where it has no text of its own (`ExactSet::textPath`), whether what it holds always reads as a structure (`ExactSet::structured`), and, for each path it takes only some arms of, the names of those arms (`GrammarMapOutput::slotArms`).
+One slot of one path as its generated slot function types the value: the paths it takes, the token texts it takes, the unclaimed kinds it holds, whether it takes bare text, the bare scalars it takes (the scalar inputs of its paths: the types of a number, and `true` or `false` where a path's literal arms read that value), whether it is optional, whether a list in it takes `null` for a hole (`ExactSet::holes`), the path a bare text stands for where it has no text of its own (`ExactSet::textPath`), whether what it holds always reads as a structure (`ExactSet::structured`), and, for each path it takes only some arms of, the names of those arms (`GrammarMapOutput::slotArms`). `apart` says that the slot leaves out a path that stands in another kind's slots only, and `withheld` gives, for each path it takes, the modifiers that don't stand in it (`ExactSet`).
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableOwnTextClaim`
 

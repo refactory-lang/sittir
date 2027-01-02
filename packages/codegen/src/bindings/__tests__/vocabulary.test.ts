@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, headOf, modifierSegment, readVocabulary, resolveModifiers } from '../index.ts';
+import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, headOf, modifierSegment, readVocabulary, resolveModifiers, standsIn } from '../index.ts';
 
 const vocabularyIn = async (...lines: readonly string[]) => {
 	const dir = mkdtempSync(join(tmpdir(), 'vocabulary-'));
@@ -226,6 +226,41 @@ describe('readVocabulary', () => {
 			['wide', true]
 		]);
 		expect(modifierSegment(vocabulary, 'type.primitive.unchecked.unsigned')).toEqual({ parent: 'type.primitive.unchecked', modifier: 'unsigned' });
+	});
+
+	describe('a modifier that names where it stands', () => {
+		const parameter = (...members: readonly string[]) =>
+			vocabularyIn(
+				"export interface Declaration<G, K = 'declaration'> { readonly $path: K; }",
+				'export namespace Declaration {',
+				"\texport interface Constructor<G, K = 'declaration.constructor'> extends SubKindOf<V.Declaration<G>> { readonly $path: K; }",
+				"\texport interface Function<G, K = 'declaration.function'> extends SubKindOf<V.Declaration<G>> { readonly $path: K; }",
+				"\texport interface Parameter<G, K = 'declaration.parameter'> extends SubKindOf<V.Declaration<G>> {",
+				'\t\treadonly $path: K;',
+				...members.map((member) => `\t\treadonly ${member};`),
+				'\t}',
+				'}'
+			);
+
+		it('is a modifier like any other, with its holder', async () => {
+			const vocabulary = await parameter('optional?: Modifier', "readonly?: Modifier<true, 'declaration.constructor'>");
+			expect([...vocabulary.slots('declaration.parameter')].map(([name, { modifier, holder }]) => [name, modifier, holder])).toEqual([
+				['optional', true, undefined],
+				['readonly', true, 'declaration.constructor']
+			]);
+		});
+
+		it('stands in the slots of the holder it names, and one that names none stands in every slot', async () => {
+			const vocabulary = await parameter();
+			const standing = (holder: string | undefined) => ['declaration.constructor', 'declaration.function'].filter((path) => standsIn(vocabulary, path, holder));
+			expect(standing('declaration.constructor')).toEqual(['declaration.constructor']);
+			expect(standing(undefined)).toEqual(['declaration.constructor', 'declaration.function']);
+		});
+
+		it('is refused where its holder is no kind, or no text', async () => {
+			await expect(parameter("readonly?: Modifier<true, 'declaration.initializer'>")).rejects.toThrow('vocabulary: declaration.parameter.readonly stands in declaration.initializer, which is no kind');
+			await expect(parameter('readonly?: Modifier<true, V.Declaration>')).rejects.toThrow('vocabulary: readonly names the holder of its Modifier as a string literal');
+		});
 	});
 
 	it('refuses a name spelled with an escape, which a syntactic reader would read as a different name', async () => {

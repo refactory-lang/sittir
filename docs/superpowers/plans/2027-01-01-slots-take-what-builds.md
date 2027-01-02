@@ -142,7 +142,7 @@ export type WithoutModifiers<T, F extends string> = T extends { readonly $modifi
 	: T;
 ```
 
-- [ ] **Step 1: The types, failing tests first.** `In<P>` is the element list of `parameters` at the path `P`.
+- [x] **Step 1: The types, failing tests first.** `In<P>` is the element list of `parameters` at the path `P`.
 
 ```ts
 export const optional: In<'declaration.function'> = [{ $path: 'declaration.parameter', name: 'a', $modifiers: ['optional'] }];
@@ -156,8 +156,8 @@ export const signature: In<'declaration.member.constructor.signature'> = [{ $pat
 ```
 
 	The same refusals for a method, a setter, a lambda, a function expression and a function type.
-- [ ] **Step 2:** The five modifiers of `Declaration.Parameter` in `typescript-declarations` name `'declaration.member.constructor'` as their holder. The generator reads the second argument and, in every other slot that takes the parameter, leaves out the level paths and writes `V.WithoutModifiers<…, 'override' | 'readonly'>`. A constructor with a level of its own (`declaration.member.constructor.private`) is the same holder.
-- [ ] **Step 3:** Regenerate typescript. No other language's map changes. Commit.
+- [x] **Step 2:** The five modifiers of `Declaration.Parameter` in `typescript-declarations` name `'declaration.member.constructor'` as their holder. The generator reads the second argument and, in every other slot that takes the parameter, leaves out the level paths and writes `V.WithoutModifiers<…, 'override' | 'readonly'>`. A constructor with a level of its own (`declaration.member.constructor.private`) is the same holder.
+- [x] **Step 3:** Regenerate typescript. No other language's map changes. Commit.
 
 Tried in a throwaway clone: the five cases but the signature, with the map of `declaration.function` changed by hand; all type tests passed. Not tried: the generator's part. A claim placed in the constructor was tried and is refused (`portable-claim-unread`).
 

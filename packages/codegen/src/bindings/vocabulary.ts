@@ -42,6 +42,7 @@ export interface DeclaredSlot {
 	readonly slotted?: true;
 	readonly admitsNull?: true;
 	readonly fact?: true;
+	readonly holder?: string;
 }
 
 export interface Declared {
@@ -129,6 +130,7 @@ export interface VocabularySlot {
 	readonly scalar?: VocabularyScalar;
 	readonly text?: true;
 	readonly admitsNull?: true;
+	readonly holder?: string;
 }
 
 export type VocabularyScalar = 'number' | 'bigint';
@@ -149,6 +151,7 @@ export interface VocabularyKind {
 	readonly defaultForm?: DefaultForm;
 	readonly feature?: string;
 	readonly owner?: string;
+	readonly holder?: string;
 }
 
 export interface Vocabulary {
@@ -483,7 +486,8 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 			...scalarOf(m.type),
 			...textOf(m),
 			...(m.admitsNull === true || held?.admitsNull === true ? { admitsNull: true as const } : {}),
-			...(m.type === NEVER ? { excluded: true as const } : {})
+			...(m.type === NEVER ? { excluded: true as const } : {}),
+			...(m.holder === undefined ? {} : { holder: m.holder })
 		};
 	};
 	const own = new Map<string, Map<string, VocabularySlot>>(declared.map((d) => [d.qname, new Map(d.slots.map((m) => [m.name, slotOf(m)]))]));
@@ -503,12 +507,19 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const kinds = new Map<string, VocabularyKind>();
 	const pathOf = (qname: string | undefined): string | undefined => (qname === undefined ? undefined : pathByName.get(qname));
 	const ownerOf = new Map(source.facts.derived.map(({ path, owner }) => [path, owner]));
+	const holderOf = new Map(source.facts.derived.map(({ path, holder }) => [path, holder]));
 	for (const d of declared) {
 		const feature = featureOf.get(d.qname);
 		const owner = ownerOf.get(d.path);
+		const holder = holderOf.get(d.path);
 		const defaultForm = source.defaultForms.get(d.path);
-		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(defaultForm === undefined ? {} : { defaultForm }), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
+		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(defaultForm === undefined ? {} : { defaultForm }), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }), ...(holder === undefined ? {} : { holder }) });
 	}
+	const checkHolder = (at: string, holder: string | undefined): void => {
+		if (holder !== undefined && !kinds.has(holder)) throw new Error(`vocabulary: ${at} stands in ${holder}, which is no kind`);
+	};
+	for (const { path, fact, holder } of source.facts.lines) checkHolder(`${path}.${fact}`, holder);
+	for (const [path, kind] of kinds) for (const [name, slot] of kind.own) checkHolder(`${path}.${name}`, slot.holder);
 	const textFamilies = new Set([...kinds].flatMap(([path, kind]) => (kind.own.get('$value')?.text === true ? (headOf({ kinds }, path) ?? []) : [])));
 	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {
 		const all = new Map<string, VocabularySlot>();
@@ -559,6 +570,8 @@ export const contractTreePaths = ({ kinds, aliases }: Pick<Vocabulary, 'kinds' |
 	].sort(byCodepoint);
 
 export const writtenPath = (vocabulary: Pick<Vocabulary, 'kinds'>, path: string): string => vocabulary.kinds.get(path)?.owner ?? path;
+
+export const standsIn = (vocabulary: Pick<Vocabulary, 'kinds'>, path: string, holder: string | undefined): boolean => holder === undefined || holder === writtenPath(vocabulary, path);
 
 export function leavesOut(vocabulary: Pick<Vocabulary, 'kinds'>, path: string, name: string): boolean {
 	const at = lineageOf(path, (line) => vocabulary.kinds.get(line)).find((line) => vocabulary.kinds.get(line)!.own.has(name));

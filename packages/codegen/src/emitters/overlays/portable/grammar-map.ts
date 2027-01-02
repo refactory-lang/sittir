@@ -162,8 +162,13 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 		held.set(read, { path, kinds });
 		return read;
 	};
-	const pathArms = (path: string, readers: readonly string[] = [], structured = false): readonly string[] => [
-		...(viewed.has(path) ? [readOf(path, readers, structured)] : []),
+	const listed = new Map(mapModifiersOf(mapInput));
+	const withholding = (path: string, type: string, withheld: readonly string[] = []): string => {
+		const flags = withheld.filter((flag) => listed.get(path)?.includes(flag) === true);
+		return flags.length === 0 ? type : `V.WithoutModifiers<${type}, ${flags.map(q).join(' | ')}>`;
+	};
+	const pathArms = (path: string, readers: readonly string[] = [], structured = false, withheld?: readonly string[]): readonly string[] => [
+		...(viewed.has(path) ? [withholding(path, readOf(path, readers, structured), withheld)] : []),
 		...(texts.has(path) && !(structured && built.has(path)) ? [`V.Text<${map}, ${q(path)}>`] : [])
 	];
 	const { typeOf, rawOf } = mapFoldNarrowingsOf(mapInput);
@@ -176,7 +181,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 	};
 	const armsOf = (set: ExactSet): readonly string[] => [
 		...new Set([
-			...set.kinds.flatMap((path) => pathArms(path, set.readers[path], set.structured)),
+			...set.kinds.flatMap((path) => pathArms(path, set.readers[path], set.structured, set.withheld[path])),
 			...set.texts.map(q),
 			...set.scalars,
 			...(set.holes ? ['null'] : []),
@@ -263,6 +268,8 @@ export function mapFormsOf(
 			raw: set.raw.filter((arm) => names.has(arm.kind)),
 			narrowings: set.narrowings,
 			holes: set.holes,
+			apart: set.apart,
+			withheld: set.withheld,
 			readers,
 			...(set.structured === undefined ? {} : { structured: set.structured })
 		};

@@ -118,12 +118,12 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 		const [first, second, ...rest] = types.flatMap((type) => armsOf(kinds.AndTypeExpression, type)) as UnionArm[];
 		return second === undefined ? first! : t.andTypeExpression(first!, second, ...rest);
 	};
-	const arrow = (name: string, type: TypeNode, body: Built<B['statementBlock']>, returns?: TypeNode, more: readonly (readonly [string, TypeNode])[] = []) =>
+	const arrow = (name: string, type: TypeNode, body: Built<B['statementBlock']>, returns?: TypeNode, more: readonly (readonly [name: string, type: TypeNode, optional?: true])[] = []) =>
 		t.arrowFunction.callSignature({
 			parameters: t.formalParameters(
 				t.formalParametersElements(
 					t.requiredParameter({ name, type: t.typeAnnotation(type) }),
-					...more.map(([parameter, annotated]) => t.requiredParameter({ name: parameter, type: t.typeAnnotation(annotated) }))
+					...more.map(([parameter, annotated, optional]) => (optional === true ? t.optionalParameter : t.requiredParameter)({ name: parameter, type: t.typeAnnotation(annotated) }))
 				)
 			),
 			...(returns === undefined ? {} : { returnType: t.typeAnnotation(returns) }),

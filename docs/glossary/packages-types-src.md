@@ -552,7 +552,11 @@ A builder's own public overloads are generic, and a generic parameter gives no c
 
 ### `packages/types/src/vocabulary/utils.ts::Modifier`
 
-Marks a modifier. `readonly async?: Modifier` declares one that a node's `$modifiers` lists; a guard tests it (`is`), and a builder step or a structure's `$modifiers` sets it. It is never a member of a structure. A `boolean` member is data, as the `sign` of a python complex pattern is.
+Marks a modifier. `readonly async?: Modifier` declares one that a node's `$modifiers` lists; a guard tests it (`is`), and a builder step or a structure's `$modifiers` sets it. It is never a member of a structure. A `boolean` member is data, as the `sign` of a python complex pattern is. The second argument names the one kind in whose slots the modifier stands: typescript declares a field by a parameter's level, `readonly` or `override` in a constructor with a body and nowhere else, so these five name `declaration.member.constructor`. The generator reads it (`vocabulary.ts::standsIn`); the parameter's own type doesn't show it, since it is the slot that refuses.
+
+### `packages/types/src/vocabulary/utils.ts::WithoutModifiers`
+
+What a slot holds, without the modifiers that don't stand there. The grammar map writes it around a slot's `V.Read` where a modifier of the path names another holder. A level that doesn't stand there needs none: its path is left out of the slot.
 
 `readonly accessLevel?: Modifier<Values>` says instead that a kind takes a fact its path keeps (`PathFacts`): the kind, and every kind beneath it, has a path for each of the values. `Modifier<V.AccessLevel.Any<G>>` takes every value and `Modifier<V.AccessLevel.PrivateName<G>>` that one. `never` in its place says that a kind beneath takes none.
 
