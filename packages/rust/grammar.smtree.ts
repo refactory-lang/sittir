@@ -589,7 +589,7 @@ export default grammar(enrich(base), wire({
 
 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
 	},
-	layout: { newline: 'lists' },
+	layout: { newline: 'lists', lineMayEndAfter: [';', ',', ')', ']'] },
 	externals: ($, previous) => previous.concat([role($._before_operand, 'lookahead')]),
 	options: {
 		indent: preference('    '),

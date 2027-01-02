@@ -309,6 +309,7 @@ const decoratorName = (name: string, body: any) => replace(copy('dotted_name', {
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'python',
+	layout: { newline: { outside: '\\', within: '' } },
 	reserved: {
 		global: ($, previous) => previous ?? [],
 		pattern_capture_target: reauthored('accepts-invalid-syntax', DOUBLE_STAR_WILDCARD_WITNESSES, () => [...upstreamGrammar.reserved.global.map(({ value }) => value), '_'])

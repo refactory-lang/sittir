@@ -184004,7 +184004,7 @@ const commentNodes = placingAbove(
 	),
 	layoutOf,
 	endsLine,
-	{ frontOnly: false, bracketsJoinLines: false, startsLine: startsLine }
+	{ frontOnly: false, startsLine: startsLine }
 );
 export const portableBuild = placingBuilds({
 	attribute: attribute as StatedBuild<typeof attribute, TypeScriptMap, 'attribute'>,

@@ -586,6 +586,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	supertypes: ($, previous) => [...(previous ?? []), $._statement_expression, $.switch_label, $.catch_type],
 	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_WORD_WITNESSES, () => [...RESERVED_WORDS]) },
+	layout: { lineMayEndAfter: [';', ',', ')', ']'] },
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },

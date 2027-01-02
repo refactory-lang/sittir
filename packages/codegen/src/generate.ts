@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
@@ -17,6 +18,8 @@ import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
 import { bindingsPathIn, claimsRoot, VOCABULARY_DIR } from './bindings/facts.ts';
+import { readBindings } from './bindings/read.ts';
+import { docOpeningsOf } from './bindings/doc-openings.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { stampClaims } from './bindings/stamp-claims.ts';
@@ -50,7 +53,7 @@ import type { EmittedTemplates } from './emitters/templates.ts';
 import type { DroppedTokens } from './compiler/diagnostics/grammar-diagnostics.ts';
 import type { GeneratedIdTables } from './dsl/symbol-table.ts';
 import type { SlotGroupingDiagnostic } from './compiler/diagnostics/slot-grouping.ts';
-import { triviaKinds } from './compiler/model/trivia.ts';
+import { lineTerminated, triviaKinds } from './compiler/model/trivia.ts';
 import { JOIN_SEAMS_FILE, printJoinSeams, readJoinSeams, settleJoinSeams } from './compiler/model/join-seams/file.ts';
 import { deriveJoinSeams, joinFactsOf, joinSeamInputOf, joinStampOf } from './compiler/model/join-seams/index.ts';
 import { defaultTriviaForm } from './compiler/model/spelled-trivia.ts';
@@ -183,10 +186,12 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			compilation.diagnostics.fail({ code: 'join-seam-unmapped', message: `${cfg.grammar}: join seam ${unmapped}` });
 		}
 
+		const bindingsFile = bindingsPathIn(pkg.dir);
+		const claims = existsSync(bindingsFile) ? (await readBindings(readFileSync(bindingsFile, 'utf8'))).claims : [];
 		const nodeModelData = buildNodeModel(nodeMap, generatedIdTables);
 		const nodeModel = printNodeModel(nodeModelData);
 		const vocabulary = await readVocabulary(VOCABULARY_DIR);
-		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
+		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsFile, vocabulary);
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		if (routesInput !== undefined) stampClaims(nodeMap, routesInput);
@@ -208,6 +213,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			layout: raw.layout,
 			renderAs: raw.renderAs,
 			joins,
+			docComments: docOpeningsOf(claims, nodeMap, (kind) => lineTerminated(nodeMap, kind) === true),
 			diagnostics: compilation.diagnostics
 		});
 

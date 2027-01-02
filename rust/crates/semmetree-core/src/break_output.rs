@@ -47,6 +47,8 @@ enum Event {
     /// A token's bytes, as they are (`Output::exact`).
     Exact(Vec<u8>),
     Gap(Gap),
+    /// Layout that takes no columns (`Output::unmeasured`).
+    Unmeasured(Vec<u8>),
     Indent(usize),
     Open(usize),
     Close(usize),
@@ -178,7 +180,7 @@ impl<'o> BreakOutput<'o> {
                     column += columns(&gap.text);
                 }
                 Event::Close(other) => closed |= *other == list,
-                Event::Indent(_) | Event::Open(_) | Event::Trailing { .. } => {}
+                Event::Unmeasured(_) | Event::Indent(_) | Event::Open(_) | Event::Trailing { .. } => {}
             }
         }
         column
@@ -237,6 +239,12 @@ impl<'o> BreakOutput<'o> {
                 self.write_bytes(text, layout);
             }
             Event::Gap(gap) => self.write_gap(gap),
+            Event::Unmeasured(text) => {
+                let column = self.column;
+                self.write_bytes(text, true);
+                self.column = column;
+                self.blank_line = false;
+            }
             &Event::Indent(depth) => {
                 for place in std::mem::take(&mut self.after_break) {
                     let list = &mut self.lists[place.list];
@@ -342,6 +350,11 @@ impl Output for BreakOutput<'_> {
             }
         }
         self.push(Event::Gap(Gap { text: text.to_vec(), explicit: facts.explicit, places, between_items_of }));
+    }
+
+    fn unmeasured(&mut self, s: &[u8]) {
+        self.settle_places();
+        self.push(Event::Unmeasured(s.to_vec()));
     }
 
     fn indent(&mut self, _: &str, depth: usize) {

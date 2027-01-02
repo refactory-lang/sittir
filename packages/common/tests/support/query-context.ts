@@ -47,7 +47,6 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 		kindTest: holdsKinds,
 		queryPaths: undefined,
 		kindName: (kind) => `kind_${kind}`,
-		viewRead: (data) => data,
 		view: (data) => data
 	};
 	const facet = queryFacet(node, hooks) as { readonly $descendants: View };

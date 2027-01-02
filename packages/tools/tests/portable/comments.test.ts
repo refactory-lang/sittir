@@ -765,12 +765,12 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	it('keeps a comment in front of a fixed token behind an item a comma lists it with', () => {
 		const rust = engines.get('rust');
 		const source = 'fn f() {\n    match x {\n        D {\n            f: g,\n            // c\n            ..\n        } => g,\n    }\n}\n';
-		expect(String(rust.render(rust.build.file(rust.parse(source))))).toBe('fn f() {\n    match x {\n        D { f: g // c\n        , .. } => g\n    }\n}\n');
+		expect(String(rust.render(rust.build.file(rust.parse(source))))).toBe('fn f() {\n    match x {\n        D { f: g, // c\n        .. } => g\n    }\n}\n');
 	});
 
 	it.each([
 		['python', 'def f():\n    g("中中中")\n    # a, b\n    pass\n', '# a, b\ndef f():\n    g("中中中")\n    pass\n'],
-		['rust', 'fn f() {\n    match x {\n        D {\n            f: "中中中中中中中中",\n            // c\n            ..\n        } => g,\n    }\n}\n', 'fn f() {\n    match x {\n        D { f: "中中中中中中中中" // c\n        , .. } => g\n    }\n}\n'],
+		['rust', 'fn f() {\n    match x {\n        D {\n            f: "中中中中中中中中",\n            // c\n            ..\n        } => g,\n    }\n}\n', 'fn f() {\n    match x {\n        D { f: "中中中中中中中中", // c\n        .. } => g\n    }\n}\n'],
 		['python', 'try:  # 中中中中中中中中\n    # 中中中中中中中中\n    g()\nfinally:\n    h()\n', 'try:\n    # 中中中中中中中中\n    # 中中中中中中中中\n    g()\nfinally:\n    h()\n']
 	])('places a comment the same when the text before it is wider in bytes than in characters, in %s: %j', (grammar, source, written) => {
 		const engine = engines.get(grammar);
@@ -780,13 +780,22 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	it.each([
 		['python', 'class A:\n    x = 1\n\n    @property  # type: ignore[misc]\n    def f(self):\n        return 1\n', 'class A:\n    x = 1\n    # type: ignore[misc]\n    @property\n    def f(self):\n        return 1\n'],
 		['python', 'class A:\n    @staticmethod  # one\n    def f():\n        return 1\n', 'class A:\n    # one\n    @staticmethod\n    def f():\n        return 1\n'],
-		['python', 'class A:\n    @a  # one\n    # between\n    @b  # two\n    def f(self):\n        return 1\n', 'class A:\n    # one\n    # between\n    # two\n    @a\n    @b\n    def f(self):\n        return 1\n'],
-		['python', 'g()\n\n@a  # one\n# between\n@b  # two\ndef f():\n    return 1\n', 'g()\n# one\n# between\n# two\n@a\n@b\ndef f():\n    return 1\n'],
+		['python', 'class A:\n    @a  # one\n    # between\n    @b  # two\n    def f(self):\n        return 1\n', 'class A:\n    @a # one\n    # between\n    @b # two\n    def f(self):\n        return 1\n'],
+		['python', 'g()\n\n@a  # one\n# between\n@b  # two\ndef f():\n    return 1\n', 'g()\n@a # one\n# between\n@b # two\ndef f():\n    return 1\n'],
 		['typescript', 'class A {\n    @a // one\n    @b // two\n    f() {\n        return 1;\n    }\n}\n', 'class A {\n  // one\n  // two\n  @a\n  @b\n  f() {\n    return 1;\n  }\n}\n'],
 		['rust', '#[inline] // one\n#[cold] // two\nfn f() {}\n', '#[inline] // one\n#[cold] // two\nfn f() {}\n'],
 		['java', 'class A {\n    @Override // one\n    public void f() {}\n}\n', 'class A {\n    @Override // one\n    public void f() {}\n}\n'],
-		['csharp', 'class A\n{\n    [Obsolete] // one\n    void F() {}\n}\n', 'class A\n{\n    [Obsolete // one\n    ] void F()\n    {}\n}\n']
+		['csharp', 'class A\n{\n    [Obsolete] // one\n    void F() {}\n}\n', 'class A\n{\n    [Obsolete] // one\n    void F()\n    {}\n}\n']
 	])('keeps the comment of a decorator or an attribute with the definition it is on, in %s: %j', (grammar, source, written) => {
+		const engine = engines.get(grammar);
+		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
+	});
+
+	it.each([
+		['rust', 'fn f() {\n    (0, // b\n    ); // c\n}\n', 'fn f() {\n    (0 // b\n    ,); // c\n}\n'],
+		['csharp', 'class C { void F() {\n    var x = [y, // b\n    ]; // c\n} }\n', 'class C\n{\n    void F()\n    {\n        var x = [y] // b\n        ; // c\n    }\n}\n'],
+		['java', 'class C { void f() {\n    g(0 // b\n    ); // c\n} }\n', 'class C {\n    void f() {\n        g(0 // b\n        ); // c\n    }\n}\n']
+	])('carries no comment past a closing text in a statement a comment trails, in %s: %j', (grammar, source, written) => {
 		const engine = engines.get(grammar);
 		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
 	});

@@ -37,8 +37,11 @@ impl RenderSink for Recorder {
     fn ends_line(&self) -> bool {
         false
     }
-    fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        render(self)
+    fn hold_line_comment(&mut self, render: &mut semmetree_core::render::SideRender<'_>) -> semmetree_core::render::RenderResult {
+        render(self, semmetree_core::render::SideEntries::All)
+    }
+    fn defer_trailing(&mut self, render: &mut semmetree_core::render::SideRender<'_>) -> Result<bool, semmetree_core::render::RenderError> {
+        render(self, semmetree_core::render::SideEntries::All).map(|()| false)
     }
     fn seat_trailing(&mut self) -> RenderResult {
         Ok(())

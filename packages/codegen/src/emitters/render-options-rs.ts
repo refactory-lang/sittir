@@ -42,6 +42,7 @@ import { carriageReturnKinds, isLineBreakText, layoutBreakKinds, lineBreakTermin
 import { PREFERRED_NEWLINE, indentChars, indentUnitOf, newlineArms } from '../compiler/model/layout-kinds.ts';
 import type { JoinFacts } from '@semmetree/model/join-seams';
 import { armIdOf, idOf, type IdEntry } from '../compiler/model/render-options-rs.ts';
+import type { DocOpening } from '@semmetree/model/portable-table';
 
 export type SeamStrength = 'Fallback' | 'Cascade' | 'Declared';
 
@@ -119,6 +120,9 @@ export interface RenderOptionsPlan {
 	readonly indentId: number;
 	readonly dedentId: number;
 	readonly whitespaceText: readonly { readonly id: number; readonly text: string }[];
+	readonly docComments?: readonly DocOpening[];
+	readonly lineMayEndAfter?: readonly string[];
+	readonly newlineOutside?: string;
 	readonly kindFlags: readonly { readonly id: number; readonly flags: number }[];
 	readonly rootFlanks: readonly SeparatorSide[];
 	readonly leafEdges: readonly { readonly id: number; readonly flags: number }[];
@@ -872,6 +876,9 @@ export function renderOptionsInput(
 		})),
 		edgeSites,
 		edgeRows: denseOf('EDGE_ROWS', new Map(kinds.map((kind, row) => [kind, fitsId('EdgeRow', row)]))),
+		docComments: plan.docComments ?? [],
+		lineMayEndAfter: plan.lineMayEndAfter ?? [],
+		newlineOutside: plan.newlineOutside ?? '',
 		kindFlags: denseFlagsOf('KIND_FLAGS', plan.kindFlags),
 		leafEdges: denseFlagsOf('LEAF_EDGES', plan.leafEdges),
 		indentId: plan.indentId,

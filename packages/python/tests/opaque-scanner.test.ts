@@ -97,7 +97,7 @@ describe.each([
 		expect(String(edited(string, (draft) => COMMENTED(draft.stringStart)))).toBe('# c\nbf"a"');
 		expect(String(edited(edited(start, COMMENTED), (draft) => void (draft.$trivia.leading = [])))).toBe('bf"');
 		start.$update(COMMENTED as never);
-		expect(String(engine.render(root))).toBe('x = # c\nbf"a"\n');
+		expect(String(engine.render(root))).toBe('x = bf"a" # c\n');
 	});
 
 	it('keeps its text through copies, a second placement and the release of its source', async () => {

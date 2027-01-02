@@ -188,6 +188,7 @@ export default grammar(enrich(base), wire({
 		return previous;
 	},
 	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => RESERVED_KEYWORDS) },
+	layout: { lineMayEndAfter: [';', ',', ')', ']'] },
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },

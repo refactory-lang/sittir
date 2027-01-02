@@ -275,6 +275,7 @@ const withResults = ($: Symbols, holder: GrammarRule) =>
 export default grammar(enrich(base), wire({
 	resolutions,
 	externals: ($, previous) => [...previous, role($._longest_token, 'sentinel'), role($._ends_line, 'sentinel'), role($._refused, 'sentinel'), $.source_file_text, '==', ':=', '*='],
+	layout: { lineMayEndAfter: [';', ','] },
 	options: {
 		indent: preference('\t'),
 		body: { before: preference('indent'), after: preference('dedent') },

@@ -226,7 +226,8 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// fill after them: the slice doesn't end with a node in one.
     trailing: usize,
     line_end: LineEnd,
-    /// The levels the template opened while it was dropped.
+    /// The levels the template opened while it was dropped that the writer has
+    /// not taken on (`hand_levels`).
     levels: Levels,
     /// The writer's levels when the slice began.
     opened_at: usize,
@@ -260,6 +261,10 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// While the template is only asked about its lists (`indents_added`):
     /// whether a level is open in the node at one that items are added to.
     asked: Option<bool>,
+    /// Whether an edit changed a side in what the slice holds. Only then can
+    /// a node be passed over whose bytes close a level the template of its
+    /// holder opened (`pass_depth`), so no other edit asks.
+    sides: bool,
 }
 
 /// Where the blank line after an item goes.
@@ -289,6 +294,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// template.
     pub(super) fn write(w: &'s mut SpacingWriter<'a, O>, sources: &'a dyn SourceTable, (at, source, span): (NodeIdOrOwnedCoordinate, &'a [u8], Span), rows: &ReplacedRows, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let mut splice = Splice::over(w, sources, (at, source, span), starts_replaced(rows, span));
+        splice.sides = rows.changes_sides();
         body(&mut splice)?;
         splice.leave(rows)
     }
@@ -327,6 +333,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             parted: None,
             blank: None,
             asked: None,
+            sides: false,
         }
     }
 
@@ -371,6 +378,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// dropped, where the token passes with the bytes that are copied, save
     /// one of no text, which leaves all as it is, and none past the slice.
     fn token(&mut self, text: &[u8]) -> Option<&mut SpacingWriter<'a, O>> {
+        // A token that passes with the copied bytes is in the output too.
+        if self.is_past() || self.drops() {
+            self.w.count_bracket(text);
+        }
         if self.is_past() {
             return None;
         }
@@ -584,8 +595,24 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             self.w.meet_run_gap(&mut run, opens_a_line);
         } else {
             on_own_line = false;
+            // A gap that broke the line and is still waiting here stood before
+            // a range that wrote nothing. Its indentation went with that
+            // range: an added item breaks the line at its own.
+            if self.added.is_some() && self.w.glued == Some(super::Glued::Replaced) && self.w.tail.as_ref().is_some_and(|gap| gap.contains(&b'\n')) {
+                self.w.glued = None;
+                self.w.tail = None;
+                self.w.break_line();
+            }
         }
         self.indent_fill(&run, line, 0);
+        // The template closes its levels through the writer from here on, by
+        // a dedent or a site's arm. The range's lines indent as they did.
+        let levels = self.w.levels();
+        self.hand_levels();
+        let handed = self.w.levels() - levels;
+        if let Some((_, from)) = &mut self.w.fill_indent {
+            *from += handed;
+        }
         if on_own_line {
             self.w.break_line();
             if let Phase::Fill { breaks, .. } = &mut self.phase {
@@ -712,13 +739,16 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
     }
 
+    /// The writer takes on the levels the template opened while it was dropped.
+    fn hand_levels(&mut self) {
+        self.levels.hand_to(self.w.depth.levels(Some(self.sources)));
+    }
+
     /// The slice is written to its end: the writer takes on the levels its
     /// bytes leave open.
     fn end(&mut self) {
         self.w.fill_indent.clone_from(&self.indent);
-        for _ in 0..std::mem::take(&mut self.levels).depth() {
-            self.w.indent();
-        }
+        self.hand_levels();
         self.w.depth.levels(Some(self.sources)).arm(false);
         self.phase = Phase::End;
     }
@@ -773,6 +803,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// lies in it, `body` its template.
     fn join(&mut self, base: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let BaseSlice { at, span, rows, .. } = base;
+        self.sides |= rows.changes_sides();
         let at = NodeIdOrOwnedCoordinate::from(at);
         if self.gap.as_ref().is_some_and(|&(side, _)| side == Side::Before) && !self.continues_at(span) {
             self.gap = None;
@@ -979,6 +1010,20 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
     }
 
+    /// The levels the node `coord` opens or closes net
+    /// (`SourceTable::depth_move`), made where its bytes are copied: no
+    /// template of it runs to make them.
+    fn pass_depth(&mut self, coord: NodeIdOrCoordinate<'_>) {
+        let moved = self.sources.depth_move(coord);
+        for _ in 0..moved.unsigned_abs() {
+            if moved > 0 {
+                self.indent();
+            } else {
+                self.dedent(LayoutKinds::NONE);
+            }
+        }
+    }
+
     /// `pass_seam` for the arm the options give `site`.
     fn pass_site(&mut self, site: SiteId) {
         if let Some(options) = self.w.options {
@@ -1114,6 +1159,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         Ok(())
     }
     fn splice_sides(&mut self, base: BaseSlice<'_>) {
+        self.sides |= base.rows.changes_sides();
         let Some(value) = self.value.as_mut().filter(|value| value.frames == 0 && !value.in_side && value.parts == Parts::default()) else { return };
         value.joins = true;
         value.whole = base.rows.whole;
@@ -1207,10 +1253,13 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if self.drops() && self.joins.is_none() {
             self.leaf_edges = self.w.kind_of(coord).and_then(|kind| self.edges_of(kind));
         }
-        match self.part() {
-            Some(w) => w.slice(coord),
-            None => Ok(()),
+        if let Some(w) = self.part() {
+            return w.slice(coord);
         }
+        if self.sides {
+            self.pass_depth(coord);
+        }
+        Ok(())
     }
 
     #[cfg(feature = "arena")]
@@ -1543,10 +1592,30 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         }
     }
 
-    fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+    fn trailing_follows(&mut self, follows: bool) {
+        if let Some(w) = self.live() {
+            w.trailing_follows(follows);
+        }
+    }
+
+    fn hold_leading_comments(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, RenderError> {
+        match self.live() {
+            Some(w) => w.hold_leading_comments(render),
+            None => Ok(false),
+        }
+    }
+
+    fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> RenderResult {
+        match self.live() {
+            Some(w) => w.hold_line_comment(render),
+            None => render(self, crate::render::SideEntries::All),
+        }
+    }
+
+    fn defer_trailing(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, RenderError> {
         match self.live() {
             Some(w) => w.defer_trailing(render),
-            None => render(self),
+            None => render(self, crate::render::SideEntries::All).map(|()| false),
         }
     }
 

@@ -1,3 +1,4 @@
+import type { DocOpening } from '@semmetree/model/portable-table';
 import type { LayoutKindsRef } from '../../compiler/model/layout-kinds.ts';
 import type { BoundaryArm } from '../boundary-arms.ts';
 
@@ -94,6 +95,9 @@ export interface RenderOptionsEmitInput {
 	readonly indentChars: string;
 	readonly newlineArms: readonly string[];
 	readonly width: boolean;
+	readonly docComments: readonly DocOpening[];
+	readonly lineMayEndAfter: readonly string[];
+	readonly newlineOutside: string;
 	readonly addresses: readonly AddressNodeInput[];
 	readonly tests: ResolveTestsInput;
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listsMayBreak, readOptionsBlock, runDeclarationsOf } from '../wire/options-block.ts';
+import { lineMayEndAfter, listsMayBreak, newlineOutside, readOptionsBlock, runDeclarationsOf } from '../wire/options-block.ts';
 import { preference } from '../primitives/preference.ts';
 
 const KINDS = new Set(['block', 'keyword_argument', 'object_type']);
@@ -90,6 +90,20 @@ describe('readOptionsBlock', () => {
 	});
 });
 
+describe('lineMayEndAfter', () => {
+	it('reads the closing texts the layout names, and none where it names none', () => {
+		expect(lineMayEndAfter({ newline: 'lists', lineMayEndAfter: [';', ','] })).toEqual([';', ',']);
+		expect(lineMayEndAfter({ lineMayEndAfter: [')'] })).toEqual([')']);
+		expect(lineMayEndAfter({ newline: 'lists' })).toEqual([]);
+		expect(lineMayEndAfter(undefined)).toEqual([]);
+	});
+
+	it('refuses a text a comment can’t go past', () => {
+		expect(() => lineMayEndAfter({ lineMayEndAfter: ['}'] })).toThrow(/layout takes/);
+		expect(() => lineMayEndAfter({ lineMayEndAfter: ';' })).toThrow(/layout takes/);
+	});
+});
+
 describe('listsMayBreak', () => {
 	it('reads a layout block that puts a newline in lists', () => {
 		expect(listsMayBreak({ newline: 'lists' })).toBe(true);
@@ -100,5 +114,22 @@ describe('listsMayBreak', () => {
 		expect(() => listsMayBreak({ newline: 'everywhere' })).toThrow(/layout takes \{ newline: 'lists' \}/);
 		expect(() => listsMayBreak({ width: 80 })).toThrow(/layout takes/);
 		expect(() => listsMayBreak('lists')).toThrow(/layout takes/);
+	});
+});
+
+describe('newlineOutside', () => {
+	const bracketed = { newline: { outside: '\\', within: '' } };
+
+	it('reads what a line break outside brackets takes before it', () => {
+		expect(newlineOutside(bracketed)).toBe('\\');
+		expect(newlineOutside({ newline: 'lists' })).toBe('');
+		expect(newlineOutside(undefined)).toBe('');
+		expect(listsMayBreak(bracketed)).toBe(false);
+	});
+
+	it('refuses a newline that says only part of it', () => {
+		expect(() => newlineOutside({ newline: { outside: '\\' } })).toThrow(/layout takes/);
+		expect(() => newlineOutside({ newline: { outside: '\\', within: '', else: '' } })).toThrow(/layout takes/);
+		expect(() => newlineOutside({ newline: { outside: 1, within: '' } })).toThrow(/layout takes/);
 	});
 });

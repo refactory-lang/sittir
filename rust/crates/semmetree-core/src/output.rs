@@ -34,6 +34,11 @@ pub trait Output {
     fn exact(&mut self, s: &[u8]);
     /// A resolved gap, layout as `text` is.
     fn gap(&mut self, text: &[u8], facts: GapFacts);
+    /// A held comment and the space before it, layout as `text` is: they end
+    /// their line and take no columns toward a width.
+    fn unmeasured(&mut self, s: &[u8]) {
+        self.text(s);
+    }
     fn indent(&mut self, unit: &str, depth: usize);
     fn list_open(&mut self);
     /// The next gap is the open list's `place`, whose site takes a line break

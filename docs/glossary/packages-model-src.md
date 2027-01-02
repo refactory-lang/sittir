@@ -3223,11 +3223,11 @@ What a comment kind's content holds beside the comment's text, under one comment
 
 ### `packages/model/src/portable-table.ts::DocOpening`
 
-One way a doc comment starts: with `opens`, and with none of `unless`. The openings of a kind are whole comments (`///`, not `////`); as `PortableCommentText.docStarts` they are what follows the kind's own mark (`/`, not `//`).
+One way a doc comment starts: with `opens`, and with none of `unless`. The openings of a kind are whole comments (`///`, not `////`); as `PortableCommentText.docStarts` they are what follows the kind's own mark (`/`, not `//`). The render options carry the test of a grammar's openings as code (`doc_comment`), which the writer asks of a comment that would otherwise go past a `;`, a `,` or a closing bracket.
 
 ### `packages/model/src/portable-table.ts::PortableSlotLayouts`
 
-What a language's portable build moves carried comments by: the slot names written one item per line, those between the holder's brackets and those whose values bring their own, on every path, the ones that differ by path with the path labels that settle them, whether a line comment is taken only in front of an item, whether a line end between brackets means nothing, and the kinds that start a line wherever they are placed.
+What a language's portable build moves carried comments by: the slot names written one item per line, those between the holder's brackets and those whose values bring their own, on every path, the ones that differ by path with the path labels that settle them, whether a line comment is taken only in front of an item, and the kinds that start a line wherever they are placed.
 
 ### `packages/model/src/plan-holds.ts::holds`
 

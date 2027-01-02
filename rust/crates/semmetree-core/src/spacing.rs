@@ -278,6 +278,21 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     deferring_exact: Vec<std::ops::Range<usize>>,
     swallow_cr: bool,
     deferred: Vec<DeferredRun>,
+    /// The runs of a comment that ends its line, written behind code: each
+    /// goes past the closing texts that come next (`past_closers`),
+    /// whichever node writes them, and is written ahead of anything else.
+    held: Vec<DeferredRun>,
+    /// The deepest the lines were indented where a held comment was set.
+    held_levels: usize,
+    /// The least the line being written is indented.
+    indent_floor: usize,
+    /// Whether the text written last is a leaf's.
+    after_leaf: bool,
+    /// The nodes being rendered that a comment trails (`trailing_follows`).
+    trailed: u32,
+    /// The brackets open in the output, counted where a line may end only
+    /// inside them (`ResolvedOptions::newline_outside`).
+    brackets: u32,
     line_end_held: Option<crate::render::LineHold>,
     leaf_trailing: Option<LayoutKinds>,
     leaf_lexed: bool,
@@ -446,6 +461,19 @@ struct DeferredRun {
     /// output as it is (`Write::Spans`): kept only where the output spells
     /// layout otherwise than a token's bytes may be spelled.
     exact: Vec<std::ops::Range<usize>>,
+    /// Whether the run is written as a held comment, which takes no columns.
+    held: bool,
+    /// Whether a space parts the run from text it is written behind: every
+    /// trailing run, and an inner comment that went past something or
+    /// whose place already had one.
+    spaced: bool,
+}
+
+impl DeferredRun {
+    /// Whether the run ends in a comment that runs to the end of its line.
+    fn ends_line(&self) -> bool {
+        self.line_end == Some(crate::render::LineHold::Terminated)
+    }
 }
 
 /// How a write reaches the output (`SpacingWriter::write_as`): layout, its
@@ -461,6 +489,8 @@ enum Write<'r> {
     Gap(GapFacts),
     Exact,
     Spans(&'r [std::ops::Range<usize>], usize),
+    /// A held comment's layout (`Output::unmeasured`).
+    Unmeasured,
 }
 
 impl<'r> Write<'r> {
@@ -469,11 +499,33 @@ impl<'r> Write<'r> {
     fn of(exact: Option<&'r [std::ops::Range<usize>]>) -> Self {
         exact.map_or(Self::Exact, |exact| Self::Spans(exact, 0))
     }
+
+    /// The same way of writing, for the bytes of the text from `at` on.
+    fn offset(self, at: usize) -> Self {
+        match self {
+            Self::Spans(ranges, from) => Self::Spans(ranges, from + at),
+            how => how,
+        }
+    }
 }
 
 /// Whether `s` starts with a line break.
 fn starts_with_break(s: &[u8]) -> bool {
     s.starts_with(b"\n") || s.starts_with(b"\r\n")
+}
+
+/// How far into `text` a held line comment goes: past the last of the closing
+/// texts `closing` that only blank space parts from the start.
+fn past_closers(text: &[u8], closing: &[u8]) -> usize {
+    let mut past = 0;
+    for (at, byte) in text.iter().enumerate() {
+        match byte {
+            b' ' | b'\t' => {}
+            byte if closing.contains(byte) => past = at + 1,
+            _ => break,
+        }
+    }
+    past
 }
 
 /// The writer's spacing state, set aside while a deferred run renders on its
@@ -592,6 +644,8 @@ struct Run<'t> {
     inside: Vec<u32>,
     breaks: Vec<u32>,
     kind: Option<crate::types::KindId>,
+    /// The node the run copies, which says where its tokens' breaks lie.
+    coord: crate::slot::NodeIdOrOwnedCoordinate,
     /// Whether the seams before its first bytes are placed.
     opened: bool,
     /// What the range filled last was filled with, until bytes follow it.
@@ -692,6 +746,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             deferring_exact: Vec::new(),
             swallow_cr: false,
             deferred: Vec::new(),
+            held: Vec::new(),
+            held_levels: 0,
+            indent_floor: 0,
+            after_leaf: false,
+            trailed: 0,
+            brackets: 0,
             line_end_held: None,
             leaf_trailing: None,
             open_lists: Vec::new(),
@@ -867,7 +927,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// The levels the next line indents: the template's depth and the
     /// trivia's excess, never below none.
     fn levels(&mut self) -> usize {
-        self.depth.levels(self.sources).depth().saturating_add_signed(isize::try_from(self.excess).unwrap_or(0))
+        self.depth.levels(self.sources).depth().saturating_add_signed(isize::try_from(self.excess).unwrap_or(0)).max(self.indent_floor)
     }
 
     /// A slice's text moved to the column the writer puts it at: each
@@ -959,7 +1019,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     fn copied<'t>(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>, (source, span): (&'t [u8], crate::types::Span), sources: &dyn crate::render::SourceTable) -> crate::line_endings::Taken<'t> {
         let range = self.at_whole_breaks(coord, (source, span), sources);
         let text = &source[range.clone()];
-        if !self.splits(sources.breaks_spelled(coord), text) {
+        if !self.splits(sources.breaks_spelled(coord), text) && !self.holds_to_line_end() {
             return (self.reindented(coord, (source, span), range, sources), None);
         }
         let breaks = Self::token_breaks(coord, span, sources);
@@ -1016,7 +1076,19 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let split = self.splits(sources.breaks_spelled(coord), &source[start..end]);
         let inside = Self::kept_lines(coord, span, shift.as_ref(), sources);
         let breaks = if split { Self::token_breaks(coord, span, sources) } else { Vec::new() };
-        Run { source, span, at: start, end, shift, split, inside, breaks, kind: crate::render::RenderSink::kind_of(self, coord), opened: false, filled: None, gap: None }
+        Run { source, span, at: start, end, shift, split, inside, breaks, kind: crate::render::RenderSink::kind_of(self, coord), coord: coord.into(), opened: false, filled: None, gap: None }
+    }
+
+    /// Splits what `run` has left along its tokens where a comment is held
+    /// to the next line break (`holds_to_line_end`).
+    fn split_to_line_end(&self, run: &mut Run<'_>) {
+        if run.split || !self.holds_to_line_end() {
+            return;
+        }
+        if let Some(sources) = self.sources {
+            run.breaks = Self::token_breaks(run.coord.at(), run.span, sources);
+            run.split = true;
+        }
     }
 
     /// Writes `run` up to `until`, less the whitespace it ends in there: that
@@ -1026,6 +1098,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// one too, for a range that starts where the token before it ends: what
     /// fills it touches that token as well.
     fn copy_run(&mut self, run: &mut Run<'_>, until: u32, glue: bool) {
+        self.split_to_line_end(run);
         let (text, exact) = run.text(run.edge(until).max(run.at));
         let from = self.enter_run(run, &text);
         let text = &text[from..];
@@ -1035,7 +1108,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.trailing_accepts = LayoutKinds::ALL;
         }
         if body.len() < text.len() || (glue && !text.is_empty()) {
-            let gap = crate::line_endings::to_internal(&text[body.len()..]).into_owned();
+            let mut gap = crate::line_endings::to_internal(&text[body.len()..]).into_owned();
+            // The copy indents the lines it writes (`Shift::move_into`), so one
+            // it stops at the start of has none yet: the gap carries it to what
+            // fills the range.
+            if gap.ends_with(b"\n") && run.shift.is_some() {
+                gap.extend(Shift::line_indent(run.shift.as_ref(), run.source, run.at));
+            }
             run.gap = Some((gap, body.is_empty()));
         }
     }
@@ -1109,6 +1188,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Writes what is left of `run`, as a source token's bytes end
     /// (`close_leaf`).
     fn close_run(&mut self, mut run: Run<'_>) {
+        self.split_to_line_end(&mut run);
         let (text, exact) = run.text(run.end.max(run.at));
         let from = self.enter_run(&mut run, &text);
         self.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from));
@@ -1212,6 +1292,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             Write::Layout => self.emit(s),
             Write::Gap(facts) => self.emit_gap(s, facts),
             Write::Exact => self.emit_exact(s),
+            Write::Unmeasured => match self.deferring.as_mut() {
+                Some(buffer) => buffer.extend_from_slice(s),
+                None => self.inner.unmeasured(s),
+            },
             Write::Spans(ranges, from) => {
                 let mut at = 0;
                 for range in ranges {
@@ -1322,6 +1406,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if self.line_end_held == Some(crate::render::LineHold::Terminated) && !self.at_line_start() {
             let text = self.payload_text(Payload { set: LayoutKinds::NEWLINE, pick: LayoutKinds::NEWLINE });
             self.write_text(text.as_bytes());
+            self.indent_pending |= self.deferred.first().is_some_and(|run| run.held);
             self.line_end_held = None;
             crate::render::RenderSink::hold_line_end(self, crate::render::LineHold::Break);
         }
@@ -1335,10 +1420,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                     text = &text[run.open_before..];
                     from = run.open_before;
                 }
-            } else if self.tail.is_none() && !self.at_line_start() && !matches!(text.first(), Some(b' ' | b'\t')) {
-                self.write_text(self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE }).as_bytes());
+            } else if run.spaced && self.tail.is_none() && !self.at_line_start() && !matches!(self.last, Some(' ' | '\t')) && !matches!(text.first(), Some(b' ' | b'\t')) {
+                let space = self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE });
+                self.write_as(space.as_bytes(), if run.held { Write::Unmeasured } else { Write::Layout });
             }
-            self.write_as(text, Write::Spans(&run.exact, from));
+            let how = if run.held && run.exact.is_empty() { Write::Unmeasured } else { Write::Spans(&run.exact, from) };
+            // A held comment that starts a line stands at the deeper of the
+            // depth it was set at and the depth here.
+            self.indent_floor = if run.held { self.held_levels } else { 0 };
+            self.write_as(text, how);
+            self.indent_floor = 0;
             self.tail.clone_from(&run.tail);
             last = Some(run);
         }
@@ -1666,6 +1757,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// is unknown.
     fn close_leaf(&mut self, kind: Option<crate::types::KindId>, text: &[u8], how: Write<'_>) {
         self.write_chunk(text, how);
+        self.count_bracket(text);
         if !text.is_empty() {
             use crate::render::TokenEnds;
             self.joins_next = match kind {
@@ -1880,7 +1972,33 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if s.is_empty() {
             return;
         }
+        // A copied gap that breaks the line and is yet to be written ends the
+        // line the held comments wait for: they go before it.
+        if !self.held.is_empty() && self.deferring.is_none() && self.tail.as_ref().is_some_and(|gap| gap.contains(&b'\n')) {
+            let gap = self.tail.take();
+            self.release_held();
+            self.tail = gap;
+        }
+        if !self.held.is_empty() && self.deferring.is_none() {
+            if self.lines_end_in_brackets_only() {
+                if self.write_to_line_end(s, how) {
+                    return;
+                }
+            } else {
+                let past = if self.held_breaks() { 0 } else { past_closers(s, self.closing()) };
+                let past = if past > 0 && self.holds_doc_comment() { 0 } else { past };
+                if past > 0 {
+                    for run in &mut self.held {
+                        run.spaced = true;
+                    }
+                }
+                if !s[past..].iter().all(|&byte| byte == b' ' || byte == b'\t') {
+                    return self.write_past_held(s, past, how);
+                }
+            }
+        }
         let join = std::mem::take(&mut self.join_pending);
+        self.after_leaf = false;
         self.tight |= self.glued.take().is_some_and(|glued| glued != Glued::Replaced);
         if self.deferring.is_some() {
             self.glued_open.get_or_insert(false);
@@ -1903,10 +2021,183 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.flushed_template = None;
     }
 
+    /// Writes `s`, in which the held comments stop at `past`: what they go
+    /// past, then the comments, then the rest, on the line after them.
+    fn write_past_held(&mut self, s: &[u8], past: usize, how: Write<'_>) {
+        self.write_chunk(&s[..past], how);
+        self.release_held();
+        let from = past + indent_run(&s[past..]).len();
+        self.write_chunk(&s[from..], how.offset(from));
+    }
+
+    fn lines_end_in_brackets_only(&self) -> bool {
+        !self.newline_outside().is_empty()
+    }
+
+    /// What joins a line to the next (`ResolvedOptions::newline_outside`).
+    fn newline_outside(&self) -> &'static [u8] {
+        self.options.map_or(&[], |options| options.newline_outside)
+    }
+
+    /// Where a line may end only inside brackets, meets the held comments
+    /// with `s`, about to be written as `how` says: they are released where
+    /// the line ends, and other text passes them. Answers whether it wrote
+    /// `s`, which it does where the line ends inside of it.
+    fn write_to_line_end(&mut self, s: &[u8], how: Write<'_>) -> bool {
+        let ends_at = if self.held_breaks() && !self.held_seam_dropped() { Some(0) } else { self.line_end_in(s, how) };
+        match ends_at {
+            Some(0) => self.release_held(),
+            Some(at) => {
+                self.write_chunk(&s[..at], how);
+                self.release_held();
+                self.write_chunk(&s[at..], how.offset(at));
+                return true;
+            }
+            None if !s.iter().all(|&byte| byte == b' ' || byte == b'\t') => {
+                for run in &mut self.held {
+                    run.spaced = true;
+                }
+            }
+            None => {}
+        }
+        false
+    }
+
+    /// Where `s`, written as `how` says, ends a line between two tokens: at
+    /// a line break that is no byte of a token's text and that nothing joins
+    /// to the next line (`newline_outside`). A text written whole is one
+    /// token, which ends a line only where it starts with a break.
+    fn line_end_in(&self, s: &[u8], how: Write<'_>) -> Option<usize> {
+        let joined = |at: usize| match &s[..at] {
+            [] => self.last.is_some_and(|last| self.newline_outside().ends_with(last.encode_utf8(&mut [0; 4]).as_bytes())),
+            before => before.ends_with(self.newline_outside()),
+        };
+        let Write::Spans(exact, from) = how else {
+            return (!self.leaf_open && starts_with_break(s) && !joined(0)).then_some(0);
+        };
+        crate::line_endings::breaks(s).find(|&(at, len)| !exact.iter().any(|range| range.contains(&(from + at + len - 1))) && !joined(at)).map(|(at, _)| at)
+    }
+
+    /// Whether a comment is held to the next line break between two tokens:
+    /// what is copied then has to say which of its breaks those are.
+    fn holds_to_line_end(&self) -> bool {
+        !self.held.is_empty() && self.lines_end_in_brackets_only()
+    }
+
+    /// Counts `s`, a token's text just written, where it is a bracket.
+    fn count_bracket(&mut self, s: &[u8]) {
+        if self.leaf_open || self.deferring.is_some() || !self.lines_end_in_brackets_only() {
+            return;
+        }
+        match s {
+            b"(" | b"[" | b"{" => self.brackets += 1,
+            b")" | b"]" | b"}" => self.brackets = self.brackets.saturating_sub(1),
+            _ => {}
+        }
+    }
+
+    /// Whether a held comment is a doc comment, which documents what follows
+    /// where it was set, so it goes past nothing.
+    fn holds_doc_comment(&self) -> bool {
+        let Some(doc_comment) = self.options.and_then(|options| options.doc_comment) else {
+            return false;
+        };
+        self.held.iter().any(|run| doc_comment(run.text.trim_ascii_start()))
+    }
+
+    /// Writes the held comments where the output stands, each ending its line,
+    /// so a further one starts the next.
+    fn release_held(&mut self) {
+        for run in std::mem::take(&mut self.held) {
+            self.deferred.push(DeferredRun { held: true, ..run });
+            self.write_deferred(true);
+        }
+    }
+
+    /// Whether a comment written now would share its line with what is
+    /// before it, no line break being asked for between them, nor standing in
+    /// the gap a splice has yet to write (`meet_run_gap`).
+    fn behind_code(&self) -> bool {
+        let gap_breaks = self.tail.as_deref().is_some_and(|gap| gap.contains(&b'\n'));
+        self.deferring.is_none() && !self.at_line_start() && !self.held_breaks() && !gap_breaks
+    }
+
+    /// The closing texts a held comment goes past
+    /// (`ResolvedOptions::line_may_end_after`).
+    fn closing(&self) -> &'static [u8] {
+        self.options.map_or(&[], |options| options.line_may_end_after)
+    }
+
+    /// The side's last comment as a run to hold, where it follows code and
+    /// ends its line. One behind an opening bracket follows no value: it is
+    /// the bracket's content and stays inside it. A leaf whose text ends in
+    /// a bracket is a value.
+    fn comment_to_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<Option<DeferredRun>, crate::render::RenderError> {
+        let holds = if self.lines_end_in_brackets_only() { self.brackets == 0 } else { !self.closing().is_empty() && self.trailed == 0 };
+        if !holds || !self.behind_code() || (!self.after_leaf && matches!(self.last, Some('(' | '[' | '{'))) {
+            return Ok(None);
+        }
+        let comment = self.render_apart(&mut |w| render(w, crate::render::SideEntries::Last))?.filter(DeferredRun::ends_line);
+        if comment.is_some() {
+            let levels = self.levels();
+            self.held_levels = if self.held.is_empty() { levels } else { self.held_levels.max(levels) };
+        }
+        Ok(comment)
+    }
+
+    /// Renders `render` on its own, from the state the writer is in, into a
+    /// run the writer can place later; none when it writes no text.
+    fn render_apart(&mut self, render: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> Result<Option<DeferredRun>, crate::render::RenderError> {
+        let held = self.hold_context();
+        self.deferring = Some(Vec::new());
+        self.glued_open = None;
+        self.open_before = 0;
+        let result = render(self);
+        let text = self.deferring.take().unwrap_or_default();
+        let exact = std::mem::take(&mut self.deferring_exact);
+        let end = self.seam.map(|_| (self.seam_strength, self.held_payload(), self.holds_entry() && !self.held_breaks()));
+        let line_end = self.line_end_held.filter(|_| end.is_some());
+        let glued = (self.glued_open.take() == Some(true), std::mem::take(&mut self.glued));
+        let tail = self.tail.take();
+        let open_before = std::mem::take(&mut self.open_before);
+        self.restore_context(held);
+        result?;
+        Ok((!text.is_empty()).then_some(DeferredRun { text, end, line_end, glued, open_before, tail, exact, held: false, spaced: true }))
+    }
+
+    /// Holds the entries `render` writes where the last of them is a comment
+    /// that would end a line here (`comment_to_hold`), writing the ones
+    /// before it where they stand unless they end their lines too; answers
+    /// whether it held one, and writes nothing where it does not.
+    fn try_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
+        use crate::render::SideEntries;
+        // A held comment stands a space from the code before it, save where
+        // the seam waiting there writes none. With no seam waiting, as behind
+        // copied source, it asks for one of its own, which a blank already
+        // written there answers (`write_deferred`).
+        let spaced = self.seam.is_none() || !self.payload_text(self.held_payload()).is_empty();
+        let Some(mut comment) = self.comment_to_hold(render)? else {
+            return Ok(false);
+        };
+        comment.spaced = spaced;
+        match self.render_apart(&mut |w| render(w, SideEntries::BeforeLast))? {
+            Some(run) if run.ends_line() => self.held.push(DeferredRun { spaced, ..run }),
+            Some(_) => {
+                render(self, SideEntries::BeforeLast)?;
+                comment.spaced = true;
+            }
+            None => {}
+        }
+        self.held.push(comment);
+        Ok(true)
+    }
+
     /// Writes a leaf's text `s` as `how` says, and ends the leaf
     /// (`RenderSink::text_bytes`, `RenderSink::layout_text_bytes`).
     fn leaf_text(&mut self, s: &[u8], how: Write<'_>) {
         self.write_chunk(s, how);
+        self.after_leaf = self.leaf_open;
+        self.count_bracket(s);
         if !s.is_empty() {
             self.own_gap = false;
         }
@@ -1945,6 +2236,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// fragment's output may be followed by more, while a document's is not.
     /// The root render calls this once, after the last `write_str`.
     pub fn finish(&mut self) -> std::fmt::Result {
+        self.release_held();
         self.write_deferred(false);
         let held_terminated = self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks();
         if self.seam_token.is_some() || self.seam_is_root || (held_terminated && !self.document) {
@@ -2484,29 +2776,40 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.seam_is_root |= held.root && self.seam.is_some();
     }
 
-    fn defer_trailing(
-        &mut self,
-        render: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult,
-    ) -> crate::render::RenderResult {
+    fn defer_trailing(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
+        use crate::render::SideEntries;
         if self.deferring.is_some() {
-            return render(self);
+            render(self, SideEntries::All)?;
+            return Ok(false);
         }
-        let held = self.hold_context();
-        self.deferring = Some(Vec::new());
-        self.glued_open = None;
-        self.open_before = 0;
-        let result = render(self);
-        let run = self.deferring.take().unwrap_or_default();
-        let exact = std::mem::take(&mut self.deferring_exact);
-        let end = self.seam.map(|_| (self.seam_strength, self.held_payload(), self.holds_entry() && !self.held_breaks()));
-        let line_end = self.line_end_held.filter(|_| end.is_some());
-        let glued = (self.glued_open.take() == Some(true), std::mem::take(&mut self.glued));
-        let tail = self.tail.take();
-        let open_before = std::mem::take(&mut self.open_before);
-        self.restore_context(held);
-        result?;
-        if !run.is_empty() {
-            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact });
+        let comment = self.comment_to_hold(render)?;
+        let entries = if comment.is_some() { SideEntries::BeforeLast } else { SideEntries::All };
+        if let Some(run) = self.render_apart(&mut |w| render(w, entries))? {
+            if comment.is_some() && run.ends_line() {
+                self.held.push(run);
+            } else {
+                self.deferred.push(run);
+            }
+        }
+        let held = comment.is_some();
+        self.held.extend(comment);
+        Ok(held)
+    }
+
+    fn trailing_follows(&mut self, follows: bool) {
+        self.trailed = if follows { self.trailed + 1 } else { self.trailed.saturating_sub(1) };
+    }
+
+    fn hold_leading_comments(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
+        if !self.lines_end_in_brackets_only() {
+            return Ok(false);
+        }
+        self.try_hold(render)
+    }
+
+    fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> crate::render::RenderResult {
+        if !self.try_hold(render)? {
+            render(self, crate::render::SideEntries::All)?;
         }
         Ok(())
     }
@@ -2535,6 +2838,11 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
 mod word_matcher_tests {
     use super::*;
     use crate::render::RenderSink;
+
+    /// A side of one entry, which `write` writes.
+    fn one_entry(mut write: impl FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> impl FnMut(&mut dyn crate::render::RenderSink, crate::render::SideEntries) -> crate::render::RenderResult {
+        move |w, asked| if asked == crate::render::SideEntries::BeforeLast { Ok(()) } else { write(w) }
+    }
 
     fn spaced(parts: &[&str]) -> String {
         let mut out = Vec::new();
@@ -2659,7 +2967,7 @@ mod word_matcher_tests {
             if arm_first {
                 w.join_arm(JoinArm::PREVIOUS);
             }
-            w.defer_trailing(&mut |w| w.text("/*c*/")).unwrap();
+            w.defer_trailing(&mut one_entry(|w| w.text("/*c*/"))).unwrap();
             if !arm_first {
                 w.join_arm(JoinArm::PREVIOUS);
             }
@@ -2773,6 +3081,11 @@ mod sink_tests {
     use crate::types::KindId;
     use super::*;
     use crate::render::{RenderSink, WhitespaceTable};
+
+    /// A side of one entry, which `write` writes.
+    fn one_entry(mut write: impl FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> impl FnMut(&mut dyn crate::render::RenderSink, crate::render::SideEntries) -> crate::render::RenderResult {
+        move |w, asked| if asked == crate::render::SideEntries::BeforeLast { Ok(()) } else { write(w) }
+    }
 
     const TIGHT: KindId = KindId(1);
     const SPACE: KindId = KindId(2);
@@ -3158,20 +3471,20 @@ mod sink_tests {
                 w.restore_seam(gap);
             }),
             ("a trailing run's line end", &|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("/// c\n")?;
                     w.hold_line_end(held);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.seat_trailing().unwrap();
             }),
             ("a trailing run's gap", &|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("/// c\n")?;
                     w.trivia_seam(K::NEWLINE);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.seat_trailing().unwrap();
             }),
@@ -3641,6 +3954,110 @@ mod sink_tests {
         assert_eq!(seen, [true, true, false, false], "an envelope's content, a node of no known kind, a copy of the node, another node");
     }
 
+    /// A render where a line may end only inside brackets.
+    fn bracketed(f: impl FnOnce(&mut SpacingWriter<'_>)) -> String {
+        let options = crate::options::ResolvedOptions { newline_outside: b"\\", ..crate::options::ResolvedOptions::default() };
+        let mut out = Vec::new();
+        let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ").with_options(&options);
+        f(&mut w);
+        w.finish().unwrap();
+        String::from_utf8(out).unwrap()
+    }
+
+    fn hold_comment(w: &mut SpacingWriter<'_>, text: &'static str) {
+        use crate::render::RenderSink;
+        w.hold_line_comment(&mut one_entry(move |w| {
+            w.text_bytes(text.as_bytes())?;
+            w.hold_line_end(crate::render::LineHold::Terminated);
+            Ok(())
+        }))
+        .unwrap();
+    }
+
+    fn texts(w: &mut SpacingWriter<'_>, parts: &[&str]) {
+        for part in parts {
+            w.text(part).unwrap();
+        }
+    }
+
+    #[test]
+    fn a_comment_outside_brackets_is_written_at_the_next_line_break() {
+        let written = bracketed(|w| {
+            texts(w, &["return"]);
+            hold_comment(w, "# c");
+            texts(w, &["y", "\n", "z"]);
+        });
+        assert_eq!(written, "return y # c\nz");
+    }
+
+    #[test]
+    fn a_line_break_a_mark_asks_for_releases_a_held_comment() {
+        use crate::layout_kinds::LayoutKinds;
+        let written = bracketed(|w| {
+            texts(w, &["while"]);
+            hold_comment(w, "# c");
+            texts(w, &["c", ":"]);
+            w.indent();
+            w.seam(LayoutKinds::NEWLINE);
+            texts(w, &["g"]);
+            w.dedent(LayoutKinds::NONE);
+        });
+        assert_eq!(written, "while c: # c\n  g");
+    }
+
+    #[test]
+    fn a_comment_inside_brackets_ends_its_line_where_it_is() {
+        let written = bracketed(|w| {
+            texts(w, &["f", "(", "a", ","]);
+            hold_comment(w, "# c");
+            texts(w, &["b", ")"]);
+        });
+        assert_eq!(written, "f(a,# c\nb)");
+    }
+
+    #[test]
+    fn a_comment_after_brackets_close_is_held_again() {
+        let written = bracketed(|w| {
+            texts(w, &["g", "(", "[", "]", ")"]);
+            hold_comment(w, "# c");
+            texts(w, &[".", "h"]);
+        });
+        assert_eq!(written, "g([]).h # c\n");
+    }
+
+    #[test]
+    fn a_bracket_in_a_leaf_s_text_is_no_bracket() {
+        use crate::render::RenderSink;
+        let written = bracketed(|w| {
+            w.leaf_kind(LEXED);
+            texts(w, &["("]);
+            hold_comment(w, "# c");
+            texts(w, &[".", "h"]);
+        });
+        assert_eq!(written, "(.h # c\n");
+    }
+
+    #[test]
+    fn further_held_comments_take_the_lines_below() {
+        let written = bracketed(|w| {
+            texts(w, &["a"]);
+            hold_comment(w, "# c1");
+            hold_comment(w, "# c2");
+            texts(w, &["+", "b", "\n", "d"]);
+        });
+        assert_eq!(written, "a+b # c1\n# c2\nd");
+    }
+
+    #[test]
+    fn a_line_break_inside_a_token_releases_no_held_comment() {
+        let written = bracketed(|w| {
+            texts(w, &["a"]);
+            hold_comment(w, "# c");
+            texts(w, &["+", "'x\ny'", "\n", "d"]);
+        });
+        assert_eq!(written, "a+'x\ny' # c\nd");
+    }
+
     #[test]
     fn a_root_slice_s_depth_move_is_found_only_when_something_reads_the_depth() {
         assert_eq!(moving(1, |w, at| w.slice((&at(ROOT, HEAD)).into()).unwrap()), ("a {".to_owned(), 0));
@@ -3734,7 +4151,7 @@ mod sink_tests {
         };
         let deferred = |w: &mut SpacingWriter<'_>| {
             w.text(")").unwrap();
-            w.defer_trailing(&mut |w| w.text("a)")).unwrap();
+            w.defer_trailing(&mut one_entry(|w| w.text("a)"))).unwrap();
             w.seat_trailing().unwrap();
         };
         let broken = |w: &mut SpacingWriter<'_>| {
@@ -3831,7 +4248,7 @@ mod sink_tests {
         for (newline, width, expected) in [("\n", None, "f() /* a\nb */\ng()"), ("\r\n", None, "f() /* a\nb */\r\ng()"), ("\r\n", Some(80), "f() /* a\nb */\r\ng()")] {
             let out = written_in(newline, width, None, &mut |w| {
                 w.text_bytes(b"f()").unwrap();
-                w.defer_trailing(&mut |w| w.text_bytes(b"/* a\nb */")).unwrap();
+                w.defer_trailing(&mut one_entry(|w| w.text_bytes(b"/* a\nb */"))).unwrap();
                 w.seam(LayoutKinds::NEWLINE);
                 w.text_bytes(b"g()").unwrap();
             });
@@ -3866,6 +4283,38 @@ mod sink_tests {
         let before = scans();
         let out = written_in(newline, width, Some(&tokens), &mut |w| w.slice((&coord).into()).unwrap());
         (out, scans() - before)
+    }
+
+    /// What a render where a line may end only inside brackets writes: a
+    /// word, a held comment, then a copied slice of the whole of `source`,
+    /// whose tokens hold the breaks that end at `inside`.
+    fn held_before_a_slice(source: &'static str, inside: &[u32]) -> String {
+        let tokens = Tokens { source, facts: crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Lf, inside) };
+        let coord = crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex::ROOT, crate::types::NodeIndex(1), crate::types::Span { start: 0, end: crate::types::narrow(source.len()) });
+        let options = crate::options::ResolvedOptions { newline_outside: b"\\", ..crate::options::ResolvedOptions::default() };
+        let mut out = Vec::new();
+        let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_options(&options).with_sources(&tokens);
+        texts(&mut w, &["return"]);
+        hold_comment(&mut w, "# c");
+        w.slice((&coord).into()).unwrap();
+        w.finish().unwrap();
+        String::from_utf8(out).unwrap()
+    }
+
+    #[test]
+    fn a_held_comment_is_written_at_the_first_break_between_tokens_of_a_copied_slice() {
+        assert_eq!(held_before_a_slice("{\n  a\n}", &[]), "return{ # c\n  a\n}");
+        assert_eq!(held_before_a_slice("ab", &[]), "return ab # c\n");
+    }
+
+    #[test]
+    fn a_break_behind_what_joins_lines_releases_no_held_comment() {
+        assert_eq!(held_before_a_slice("a \\\nb\nc", &[]), "return a \\\nb # c\nc");
+    }
+
+    #[test]
+    fn a_break_inside_a_token_of_a_copied_slice_releases_no_held_comment() {
+        assert_eq!(held_before_a_slice("'a\nb'\nz", &[2]), "return'a\nb' # c\nz");
     }
 
     #[test]
@@ -4014,6 +4463,11 @@ mod strength_tests {
     use super::*;
     use crate::render::{RenderSink, WhitespaceTable};
 
+    /// A side of one entry, which `write` writes.
+    fn one_entry(mut write: impl FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> impl FnMut(&mut dyn crate::render::RenderSink, crate::render::SideEntries) -> crate::render::RenderResult {
+        move |w, asked| if asked == crate::render::SideEntries::BeforeLast { Ok(()) } else { write(w) }
+    }
+
     fn text_of(kind: KindId) -> &'static str {
         match kind {
             KindId(1) => "",
@@ -4099,11 +4553,11 @@ mod strength_tests {
                 w.text("b").unwrap();
             }),
             render(|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("/// c\n")?;
                     w.trivia_seam(gap);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.seat_trailing().unwrap();
                 w.text("b").unwrap();
@@ -4167,7 +4621,7 @@ mod strength_tests {
                 let seated = render(|w| {
                     w.text("a").unwrap();
                     w.seam(gap);
-                    w.defer_trailing(&mut |w| run(w)).unwrap();
+                    w.defer_trailing(&mut one_entry(|w| run(w))).unwrap();
                     w.seat_trailing().unwrap();
                     w.text("b").unwrap();
                 });
@@ -4200,12 +4654,12 @@ mod strength_tests {
     fn a_line_break_the_text_after_a_deferred_run_opens_with_counts_once_toward_its_gap() {
         let deferred = |gap: LayoutKinds| {
             render(|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("// c")?;
                     w.hold_line_end(crate::render::LineHold::Terminated);
                     w.trivia_seam(gap);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.text("\nb").unwrap();
             })
@@ -4287,7 +4741,7 @@ mod strength_tests {
             w.hold_line_end(crate::render::LineHold::Terminated);
             w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared, None);
             if more {
-                w.defer_trailing(&mut |w| w.text("/* d */")).unwrap();
+                w.defer_trailing(&mut one_entry(|w| w.text("/* d */"))).unwrap();
             }
             w.finish().unwrap();
             String::from_utf8(out).unwrap()

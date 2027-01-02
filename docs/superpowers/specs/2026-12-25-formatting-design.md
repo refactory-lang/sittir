@@ -201,6 +201,8 @@ Question 1 is for a comment that follows something. One that stands alone betwee
 
 A comment that already ends a line of a copied piece counts as the further one, and goes below in the same way.
 
+**A comment doesn't push another off its line.** In typescript, go, rust, java and c#, where a comment trails a node on its own line, no comment inside that node is held past a closing text: it would have to stand ahead of that one, or behind it, and either moves one of the two. Both are written where they were set, so `(0, // b⏎); // c` in rust prints `(0 // b⏎,); // c`. A node says that a comment trails it before it is rendered, so only a node that has trivia asks.
+
 **What comes with it.** A held comment stands after a space, as any comment behind code does. The line breaks it brought, its own and those the caller put beside it, leave the gap with it, and the gap is weighed as if it had never been there. Its text doesn't count towards the [line width](#9-line-width).
 
 **Whether a line may end at a gap** is one fact, and the options and the line width need the same one ([section 7](#7-what-an-option-may-not-do)). It is never written by hand for the sake of comments. There are two kinds:

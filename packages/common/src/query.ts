@@ -26,7 +26,7 @@ import type {
 	TriviaSetter,
 	NodeCoordinate
 } from '@semmetree/types';
-import { inTreeEngine, isLive, treeEngineHandle, type EngineHandle, type ViewNode } from './engine-scope.ts';
+import { handleOf, hydrateOn, inTreeEngine, isLive, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import type { CellSite } from './record-cell.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
@@ -37,7 +37,7 @@ import { sourceTextOf } from './node-data.ts';
 import { treeOf } from './tree-token.ts';
 import { holds, planSubjects, type PlanItems } from '@semmetree/model/plan-holds';
 import { handleArenaOf } from './built-ref.ts';
-import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
+import { coordinateAddress, nodeAddressOf, type NodeAddress } from './utils.ts';
 import { linkUnder, routeReadOf } from './record-view.ts';
 import { nodeEquals } from './equals.ts';
 import { delimiterIn, leafIn, recordIn, RecordWalk, storedRecordOf, valuesIn, type RecordHit, type StoredRecord } from './record-walk.ts';
@@ -119,7 +119,6 @@ export interface QueryHooks {
 	readonly membership: KindMembership;
 	readonly kindTest: KindTest;
 	readonly kindName: (kind: number) => string | undefined;
-	readonly viewRead: (data: object, tree: TreeHandle) => unknown;
 	readonly view: ViewNode;
 }
 
@@ -129,7 +128,13 @@ const LARGEST_BATCH = 65_536;
 const NO_TREE =
 	'query: this node holds no parsed tree (it was built, changed after it was parsed, or copied without its tree); render it, parse the text, and query the root that parse returns';
 
-export function queryFacet(node: object, hooks: QueryHooks): object {
+function viewingAsHolder(node: object, hooks: QueryHooks): QueryHooks {
+	const view = (handleOf(node) as TreeEngineHandle | undefined)?.view;
+	return view === undefined || view === hooks.view ? hooks : { ...hooks, view };
+}
+
+export function queryFacet(node: object, asked: QueryHooks): object {
+	const hooks = viewingAsHolder(node, asked);
 	const tree = treeOf(node) ?? handleArenaOf(node)?.tree;
 	const from = nodeAddressOf(node as AnyUntypedNode);
 	const type = (node as AnyUntypedNode).$type;
@@ -587,7 +592,7 @@ function recordPart(context: Context, start: ArenaStart, hit: RecordHit): ReadPa
 		tree: arena.tree,
 		address: { $node: hit.at },
 		entry: recordEntry(start, hit),
-		under: (hits) => recordEntries(hits, { arena, link: arena.linkTo(hit.link, hit.word, hit.item, hit.at) }, arena.tree, context.hooks)
+		under: (hits) => recordEntries(hits, { arena, link: arena.linkTo(hit.link, hit.word, hit.item, hit.at) }, arena.tree)
 	};
 }
 
@@ -918,7 +923,7 @@ function entryOfItem(item: unknown): Entry {
 function entriesOf(batch: DescendantBatch, context: Context): readonly Entry[] {
 	const { prefixes, routes, items } = batch as Partial<DescendantBatch>;
 	if (prefixes === undefined || routes === undefined || routes.length !== items?.length) throw new Error(NO_ROUTES);
-	return context.start.arena === undefined ? treeEntries(batch, context.start.link, nativeOf(context).tree, context.hooks) : recordEntries(batch, context.start, nativeOf(context).tree, context.hooks);
+	return context.start.arena === undefined ? treeEntries(batch, context.start.link, nativeOf(context).tree, context.hooks) : recordEntries(batch, context.start, nativeOf(context).tree);
 }
 
 const NO_ROUTES = 'a query answered nodes with no route to them';
@@ -948,7 +953,7 @@ function storageKeyOf(slots: QuerySlots, kind: number, slot: number): string {
 	return row[3];
 }
 
-function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
+function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, tree: TreeHandle): readonly Entry[] {
 	if (start === null) throw new Error(NO_ROUTES);
 	const isRead = readOfLink(start) !== undefined;
 	const linkOf = routeLinks(start, prefixes, (link, step) => arena.linkTo(link, prefixes[step + 2]!, prefixes[step + 3]!, prefixes[step + 1]!));
@@ -961,7 +966,7 @@ function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items
 		if (named.$site !== undefined) {
 			const kind = '$textRef' in named ? arena.textRefFields(named.$textRef).kind : named.$type;
 			const link = linkOf(route);
-			if (isRead) return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.viewRead)) };
+			if (isRead) return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateOn(tree, arena.named(named, link))) };
 			if (!('$textRef' in named)) throw new Error(`a part of a changed tree names the node of kind ${kind} at ${node} with no text`);
 			const stored = leafIn(arena, named.$textRef, kind, node, link, ...named.$site);
 			return { kind, address: undefined, node: undefined, stored, hydrate: () => inTreeEngine(tree, stored.view) };

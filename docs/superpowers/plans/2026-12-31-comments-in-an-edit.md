@@ -43,7 +43,7 @@
 
 ### Task 1: Python's half of the writer
 
-**Status:** not started. It starts from `feat/comment-ends-line`, which is parked.
+**Status:** on `feat/python-comment-line-end`: the parked `feat/comment-ends-line` converted to the new names, over PR 1943 and PR 1945. It takes nothing of PR 1824's writer. Steps 1 to 4 and 6 are in, except that a held comment and one already in copied source still share a line. Step 5 runs on the final head.
 
 **Files:**
 - Modify: `rust/crates/semmetree-core/src/spacing.rs`, `rust/crates/semmetree-core/src/spacing/splice.rs`, `rust/crates/semmetree-core/src/options.rs`
@@ -53,7 +53,7 @@
 
 **Interfaces:**
 - Consumes: `SpacingWriter::defer_trailing`, `write_deferred` and `hold_line_end`, and the held comment of the branch
-- Produces: in python, a comment that ends its line outside of brackets is written before the next line break of the output. No other language's output changes
+- Produces: in python, a comment that ends its line outside of brackets is written before the next line break of the output. The parked branch's rule for the other languages came with it, as [formatting section 5](../specs/2026-12-25-formatting-design.md#a-comment-that-ends-its-line) gives it until their fact is derived: rust, java and c# write such a comment past a following `;`, `,`, `)` or `]`, typescript and go past `;` or `,`
 
 - [ ] **Step 1: The failing tests,** each through an edit of parsed code and in both storages:
 
@@ -69,7 +69,7 @@ expect(commented('x = a + b\n', 'b', 'leading', '# c1', '# c2')).toBe('x = a + b
 	One test each for a statement over several lines, a string over several lines, and a line that ends in `\`, with the outputs of section 5, "Where the line ends".
 - [ ] **Step 2:** Run `pnpm exec vitest run packages/python/tests/comment-ends-line.test.ts`; they fail with the comment in its place.
 - [ ] **Step 3:** One test for `listsMayBreak`: `{ newline: 'lists' }` is true, `{ newline: { outside: '\\', within: '' } }` is false, any other shape is refused as today. Then the writer counts the open `(`, `[` and `{` of the tokens it writes and of the source it copies, for a language whose `layout.newline` says so. A comment that ends its line at depth 0 is held until the next line break between two tokens.
-- [ ] **Step 4:** The tests pass. The other languages' `comment-ends-line` tests of the branch are left out here; Task 5 takes them.
+- [ ] **Step 4:** The tests pass. The other languages' `comment-ends-line` tests of the branch came with their rule; Task 5 takes the gaps that need the fact.
 - [ ] **Step 5:** A render without comments in a paired ARM64 run, python and typescript: no slower row.
 - [ ] **Step 6: The interim rule.** If the portable API carries comments on master by then, the same PR takes python out of the rule that puts a carried comment above the statement: `return /* n */ x;` from rust gives `return x # n`.
 - [ ] **Step 7:** Commit, push, draft PR. Its text lists the outputs that change in python.

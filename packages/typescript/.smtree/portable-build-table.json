@@ -105217,7 +105217,6 @@
 			510,
 			511
 		],
-		"frontOnly": false,
-		"bracketsJoinLines": false
+		"frontOnly": false
 	}
 }
