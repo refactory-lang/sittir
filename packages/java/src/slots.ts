@@ -83,7 +83,7 @@ export function visitSlots(
 		case 173 /* InferredParameters */:
 		case 190 /* TypeArguments */:
 		case 199 /* RecordPatternBody */:
-		case 341 /* NonEmptyTypeArguments */:
+		case 341:
 			return visit('elements', '_element', 0, false);
 		case 174 /* TernaryExpression */:
 		case 222 /* IfStatement */:
@@ -260,7 +260,7 @@ export function visitSlots(
 		case 274 /* InterfaceBody */:
 		case 290 /* FormalParameters */:
 		case 334 /* StringLiteralLine */:
-		case 345 /* FormalParametersWithoutReceiver */:
+		case 345:
 		case 348 /* FormalParametersElementsReceiverGroup */:
 			return visit('elements', '_elements', 0, false);
 		case 252 /* TypeParameters */:
@@ -341,7 +341,7 @@ export function visitSlots(
 		case 279 /* ArrayInitializer */:
 			return visit('variableInitializers', '_variable_initializers', 0, false);
 		case 282 /* AnnotatedType */:
-		case 340 /* AnnotatedTypeName */:
+		case 340:
 			return visit('attributes', '_attributes', 0, false) && visit('type', '_type', 1, false);
 		case 284 /* GenericType */:
 			return visit('type', '_type', 0, false) && visit('typeArguments', '_type_arguments', 1, false);
@@ -377,7 +377,7 @@ export function visitSlots(
 		case 302 /* EnumConstants */:
 		case 303 /* VariableInitializers */:
 		case 314 /* FormalParametersElements */:
-		case 346 /* FormalParametersElementsWithoutReceiver */:
+		case 346:
 			return visit('items', '_item', 0, false);
 		case 306 /* SwitchExpressionRule */:
 		case 307 /* SwitchStatementRule */:
@@ -556,8 +556,8 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 274 /* InterfaceBody */:
 		case 290 /* FormalParameters */:
 		case 334 /* StringLiteralLine */:
-		case 341 /* NonEmptyTypeArguments */:
-		case 345 /* FormalParametersWithoutReceiver */:
+		case 341:
+		case 345:
 		case 348 /* FormalParametersElementsReceiverGroup */:
 			return accessor === 'elements' ? 0 : undefined;
 		case 174 /* TernaryExpression */:
@@ -826,7 +826,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 279 /* ArrayInitializer */:
 			return accessor === 'variableInitializers' ? 0 : undefined;
 		case 282 /* AnnotatedType */:
-		case 340 /* AnnotatedTypeName */:
+		case 340:
 			return accessor === 'attributes' ? 0 : accessor === 'type' ? 1 : undefined;
 		case 284 /* GenericType */:
 			return accessor === 'type' ? 0 : accessor === 'typeArguments' ? 1 : undefined;
@@ -869,7 +869,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 302 /* EnumConstants */:
 		case 303 /* VariableInitializers */:
 		case 314 /* FormalParametersElements */:
-		case 346 /* FormalParametersElementsWithoutReceiver */:
+		case 346:
 			return accessor === 'items' ? 0 : undefined;
 		case 306 /* SwitchExpressionRule */:
 		case 307 /* SwitchStatementRule */:
@@ -1044,7 +1044,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 173 /* InferredParameters */:
 		case 190 /* TypeArguments */:
 		case 199 /* RecordPatternBody */:
-		case 341 /* NonEmptyTypeArguments */:
+		case 341:
 			return slot === 0 ? '_element' : undefined;
 		case 174 /* TernaryExpression */:
 		case 222 /* IfStatement */:
@@ -1231,7 +1231,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 274 /* InterfaceBody */:
 		case 290 /* FormalParameters */:
 		case 334 /* StringLiteralLine */:
-		case 345 /* FormalParametersWithoutReceiver */:
+		case 345:
 		case 348 /* FormalParametersElementsReceiverGroup */:
 			return slot === 0 ? '_elements' : undefined;
 		case 252 /* TypeParameters */:
@@ -1311,7 +1311,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 279 /* ArrayInitializer */:
 			return slot === 0 ? '_variable_initializers' : undefined;
 		case 282 /* AnnotatedType */:
-		case 340 /* AnnotatedTypeName */:
+		case 340:
 			return slot === 0 ? '_attributes' : slot === 1 ? '_type' : undefined;
 		case 284 /* GenericType */:
 			return slot === 0 ? '_type' : slot === 1 ? '_type_arguments' : undefined;
@@ -1354,7 +1354,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 302 /* EnumConstants */:
 		case 303 /* VariableInitializers */:
 		case 314 /* FormalParametersElements */:
-		case 346 /* FormalParametersElementsWithoutReceiver */:
+		case 346:
 			return slot === 0 ? '_item' : undefined;
 		case 306 /* SwitchExpressionRule */:
 		case 307 /* SwitchStatementRule */:

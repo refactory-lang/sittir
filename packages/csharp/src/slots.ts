@@ -349,10 +349,10 @@ export function visitSlots(
 		case 327 /* QualifiedName */:
 			return visit('qualifier', '_qualifier', 0, false) && visit('name', '_name', 1, false);
 		case 328 /* GenericName */:
-		case 586 /* BoundGenericName */:
+		case 586:
 			return visit('type', '_type', 0, false) && visit('typeArgumentList', '_type_argument_list', 1, false);
 		case 329 /* TypeArgumentList */:
-		case 585 /* BoundTypeArgumentList */:
+		case 585:
 			return visit('types', '_types', 0, false);
 		case 332 /* ArrayType */:
 			return (
@@ -1033,7 +1033,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 							: undefined;
 		case 288 /* BaseList */:
 		case 329 /* TypeArgumentList */:
-		case 585 /* BoundTypeArgumentList */:
+		case 585:
 			return accessor === 'types' ? 0 : undefined;
 		case 289 /* TypeParameterConstraintsClause */:
 			return accessor === 'bounded' ? 0 : accessor === 'bounds' ? 1 : undefined;
@@ -1252,7 +1252,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 327 /* QualifiedName */:
 			return accessor === 'qualifier' ? 0 : accessor === 'name' ? 1 : undefined;
 		case 328 /* GenericName */:
-		case 586 /* BoundGenericName */:
+		case 586:
 			return accessor === 'type' ? 0 : accessor === 'typeArgumentList' ? 1 : undefined;
 		case 332 /* ArrayType */:
 			return accessor === 'element' ? 0 : accessor === 'rank' ? 1 : accessor === 'dimensions' ? 2 : undefined;
@@ -2155,10 +2155,10 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 327 /* QualifiedName */:
 			return slot === 0 ? '_qualifier' : slot === 1 ? '_name' : undefined;
 		case 328 /* GenericName */:
-		case 586 /* BoundGenericName */:
+		case 586:
 			return slot === 0 ? '_type' : slot === 1 ? '_type_argument_list' : undefined;
 		case 329 /* TypeArgumentList */:
-		case 585 /* BoundTypeArgumentList */:
+		case 585:
 			return slot === 0 ? '_types' : undefined;
 		case 332 /* ArrayType */:
 			return slot === 0 ? '_element' : slot === 1 ? '_rank' : slot === 2 ? '_dimensions' : undefined;

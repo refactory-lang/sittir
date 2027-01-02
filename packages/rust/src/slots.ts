@@ -90,7 +90,7 @@ export function visitSlots(
 		case 280 /* TupleExpression */:
 		case 316 /* TuplePattern */:
 		case 317 /* SlicePattern */:
-		case 447 /* FunctionTypeParameters */:
+		case 447:
 		case 452 /* ArrayExpressionList */:
 		case 462 /* ParametersElementsReceiverGroup */:
 			return visit('elements', '_elements', 0, false);
@@ -436,7 +436,7 @@ export function visitSlots(
 		case 375 /* ArrayExpressionListElements */:
 		case 376 /* TupleExpressionElements */:
 		case 446 /* TuplePatternElements */:
-		case 448 /* FunctionTypeParametersElements */:
+		case 448:
 			return visit('items', '_item', 0, false);
 		case 356 /* UseWildcardGroup */:
 		case 389 /* VisibilityModifierPublicScopePath */:
@@ -446,7 +446,7 @@ export function visitSlots(
 		case 374 /* AttributedElement */:
 			return visit('attributes', '_attributes', 0, false) && visit('expression', '_expression', 1, false);
 		case 377 /* AttributedParameter */:
-		case 449 /* FunctionTypeParameter */:
+		case 449:
 		case 460 /* AttributedParameterReceiver */:
 			return visit('attributes', '_attributes', 0, false) && visit('content', '_content', 1, false);
 		case 380 /* AttributeInput */:
@@ -690,7 +690,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 280 /* TupleExpression */:
 		case 316 /* TuplePattern */:
 		case 317 /* SlicePattern */:
-		case 447 /* FunctionTypeParameters */:
+		case 447:
 		case 452 /* ArrayExpressionList */:
 		case 462 /* ParametersElementsReceiverGroup */:
 			return accessor === 'elements' ? 0 : undefined;
@@ -1052,7 +1052,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 375 /* ArrayExpressionListElements */:
 		case 376 /* TupleExpressionElements */:
 		case 446 /* TuplePatternElements */:
-		case 448 /* FunctionTypeParametersElements */:
+		case 448:
 			return accessor === 'items' ? 0 : undefined;
 		case 356 /* UseWildcardGroup */:
 		case 389 /* VisibilityModifierPublicScopePath */:
@@ -1062,7 +1062,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 374 /* AttributedElement */:
 			return accessor === 'attributes' ? 0 : accessor === 'expression' ? 1 : undefined;
 		case 377 /* AttributedParameter */:
-		case 449 /* FunctionTypeParameter */:
+		case 449:
 		case 460 /* AttributedParameterReceiver */:
 			return accessor === 'attributes' ? 0 : accessor === 'content' ? 1 : undefined;
 		case 380 /* AttributeInput */:
@@ -1311,7 +1311,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 280 /* TupleExpression */:
 		case 316 /* TuplePattern */:
 		case 317 /* SlicePattern */:
-		case 447 /* FunctionTypeParameters */:
+		case 447:
 		case 452 /* ArrayExpressionList */:
 		case 462 /* ParametersElementsReceiverGroup */:
 			return slot === 0 ? '_elements' : undefined;
@@ -1672,7 +1672,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 375 /* ArrayExpressionListElements */:
 		case 376 /* TupleExpressionElements */:
 		case 446 /* TuplePatternElements */:
-		case 448 /* FunctionTypeParametersElements */:
+		case 448:
 			return slot === 0 ? '_item' : undefined;
 		case 356 /* UseWildcardGroup */:
 		case 389 /* VisibilityModifierPublicScopePath */:
@@ -1682,7 +1682,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 374 /* AttributedElement */:
 			return slot === 0 ? '_attributes' : slot === 1 ? '_expression' : undefined;
 		case 377 /* AttributedParameter */:
-		case 449 /* FunctionTypeParameter */:
+		case 449:
 		case 460 /* AttributedParameterReceiver */:
 			return slot === 0 ? '_attributes' : slot === 1 ? '_content' : undefined;
 		case 380 /* AttributeInput */:

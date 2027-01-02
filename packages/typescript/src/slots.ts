@@ -190,14 +190,14 @@ export function visitSlots(
 		case 365 /* TypeParameters */:
 		case 439 /* StringDouble */:
 		case 440 /* StringSingle */:
-		case 479 /* FormalParametersWithoutReceiver */:
+		case 479:
 		case 519 /* FormalParametersElementsReceiverGroup */:
 			return visit('elements', '_elements', 0, false);
 		case 249 /* QualifiedIdentifier */:
 		case 321 /* NestedTypeIdentifier */:
-		case 478 /* ImportTypeNestedIdentifier */:
-		case 485 /* TypeNestedIdentifier */:
-		case 486 /* ImportAliasNestedIdentifier */:
+		case 478:
+		case 485:
+		case 486:
 			return visit('qualifier', '_qualifier', 0, false) && visit('name', '_name', 1, false);
 		case 250 /* Class */:
 		case 316 /* AbstractClassDeclaration */:
@@ -297,7 +297,7 @@ export function visitSlots(
 			return visit('lhsExpression', '_lhs_expression', 0, false);
 		case 298 /* Pair */:
 		case 299 /* PairPattern */:
-		case 476 /* PairImportAttributeElements */:
+		case 476:
 			return visit('key', '_key', 0, false) && visit('value', '_value', 1, false);
 		case 307 /* FunctionSignature */:
 			return (
@@ -351,7 +351,7 @@ export function visitSlots(
 			);
 		case 330 /* RequiredParameter */:
 		case 331 /* OptionalParameter */:
-		case 481 /* RequiredParameterWithoutReceiver */:
+		case 481:
 			return (
 				visit('attributes', '_attributes', 0, false) &&
 				visit('accessibilityModifier', '_accessibility_modifier', 1, false) &&
@@ -406,7 +406,7 @@ export function visitSlots(
 			return visit('objectType', '_object_type', 0, false) && visit('indexType', '_index_type', 1, false);
 		case 363 /* CallSignature */:
 		case 376 /* FunctionType */:
-		case 483 /* CallSignatureWithoutReceiver */:
+		case 483:
 			return (
 				visit('typeParameters', '_type_parameters', 0, false) &&
 				visit('parameters', '_parameters', 1, false) &&
@@ -454,7 +454,7 @@ export function visitSlots(
 		case 394 /* ImportAttributeElements */:
 		case 398 /* ReexportSpecifiers */:
 		case 422 /* ObjectTypeContent */:
-		case 480 /* FormalParametersElementsWithoutReceiver */:
+		case 480:
 		case 502 /* ObjectProperties */:
 		case 503 /* ObjectPatternProperties */:
 			return visit('items', '_item', 0, false);
@@ -928,14 +928,14 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 365 /* TypeParameters */:
 		case 439 /* StringDouble */:
 		case 440 /* StringSingle */:
-		case 479 /* FormalParametersWithoutReceiver */:
+		case 479:
 		case 519 /* FormalParametersElementsReceiverGroup */:
 			return accessor === 'elements' ? 0 : undefined;
 		case 249 /* QualifiedIdentifier */:
 		case 321 /* NestedTypeIdentifier */:
-		case 478 /* ImportTypeNestedIdentifier */:
-		case 485 /* TypeNestedIdentifier */:
-		case 486 /* ImportAliasNestedIdentifier */:
+		case 478:
+		case 485:
+		case 486:
 			return accessor === 'qualifier' ? 0 : accessor === 'name' ? 1 : undefined;
 		case 250 /* Class */:
 		case 316 /* AbstractClassDeclaration */:
@@ -1033,7 +1033,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 			return accessor === 'lhsExpression' ? 0 : undefined;
 		case 298 /* Pair */:
 		case 299 /* PairPattern */:
-		case 476 /* PairImportAttributeElements */:
+		case 476:
 			return accessor === 'key' ? 0 : accessor === 'value' ? 1 : undefined;
 		case 307 /* FunctionSignature */:
 			return accessor === 'async'
@@ -1097,7 +1097,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 							: undefined;
 		case 330 /* RequiredParameter */:
 		case 331 /* OptionalParameter */:
-		case 481 /* RequiredParameterWithoutReceiver */:
+		case 481:
 			return accessor === 'attributes'
 				? 0
 				: accessor === 'accessibilityModifier'
@@ -1164,7 +1164,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 			return accessor === 'objectType' ? 0 : accessor === 'indexType' ? 1 : undefined;
 		case 363 /* CallSignature */:
 		case 376 /* FunctionType */:
-		case 483 /* CallSignatureWithoutReceiver */:
+		case 483:
 			return accessor === 'typeParameters'
 				? 0
 				: accessor === 'parameters'
@@ -1228,7 +1228,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 394 /* ImportAttributeElements */:
 		case 398 /* ReexportSpecifiers */:
 		case 422 /* ObjectTypeContent */:
-		case 480 /* FormalParametersElementsWithoutReceiver */:
+		case 480:
 		case 502 /* ObjectProperties */:
 		case 503 /* ObjectPatternProperties */:
 			return accessor === 'items' ? 0 : undefined;
@@ -1777,14 +1777,14 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 365 /* TypeParameters */:
 		case 439 /* StringDouble */:
 		case 440 /* StringSingle */:
-		case 479 /* FormalParametersWithoutReceiver */:
+		case 479:
 		case 519 /* FormalParametersElementsReceiverGroup */:
 			return slot === 0 ? '_elements' : undefined;
 		case 249 /* QualifiedIdentifier */:
 		case 321 /* NestedTypeIdentifier */:
-		case 478 /* ImportTypeNestedIdentifier */:
-		case 485 /* TypeNestedIdentifier */:
-		case 486 /* ImportAliasNestedIdentifier */:
+		case 478:
+		case 485:
+		case 486:
 			return slot === 0 ? '_qualifier' : slot === 1 ? '_name' : undefined;
 		case 250 /* Class */:
 		case 316 /* AbstractClassDeclaration */:
@@ -1880,7 +1880,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 			return slot === 0 ? '_lhs_expression' : undefined;
 		case 298 /* Pair */:
 		case 299 /* PairPattern */:
-		case 476 /* PairImportAttributeElements */:
+		case 476:
 			return slot === 0 ? '_key' : slot === 1 ? '_value' : undefined;
 		case 307 /* FunctionSignature */:
 			return slot === 0
@@ -1954,7 +1954,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 							: undefined;
 		case 330 /* RequiredParameter */:
 		case 331 /* OptionalParameter */:
-		case 481 /* RequiredParameterWithoutReceiver */:
+		case 481:
 			return slot === 0
 				? '_attributes'
 				: slot === 1
@@ -2011,7 +2011,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 			return slot === 0 ? '_object_type' : slot === 1 ? '_index_type' : undefined;
 		case 363 /* CallSignature */:
 		case 376 /* FunctionType */:
-		case 483 /* CallSignatureWithoutReceiver */:
+		case 483:
 			return slot === 0 ? '_type_parameters' : slot === 1 ? '_parameters' : slot === 2 ? '_return_type' : undefined;
 		case 364 /* PropertySignature */:
 			return slot === 0
@@ -2069,7 +2069,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 394 /* ImportAttributeElements */:
 		case 398 /* ReexportSpecifiers */:
 		case 422 /* ObjectTypeContent */:
-		case 480 /* FormalParametersElementsWithoutReceiver */:
+		case 480:
 		case 502 /* ObjectProperties */:
 		case 503 /* ObjectPatternProperties */:
 			return slot === 0 ? '_item' : undefined;
@@ -2462,7 +2462,7 @@ export function slotKeyword(kind: number, slot: number): string | undefined {
 		case 330 /* RequiredParameter */:
 		case 331 /* OptionalParameter */:
 		case 464 /* SetterParameter */:
-		case 481 /* RequiredParameterWithoutReceiver */:
+		case 481:
 		case 517 /* ReceiverParameterDeclaration */:
 			return slot === 2 ? 'override' : slot === 3 ? 'readonly' : undefined;
 		case 342 /* ConstructorType */:
@@ -2550,7 +2550,7 @@ export function slotKeywordKind(kind: number, slot: number): number | undefined 
 		case 330 /* RequiredParameter */:
 		case 331 /* OptionalParameter */:
 		case 464 /* SetterParameter */:
-		case 481 /* RequiredParameterWithoutReceiver */:
+		case 481:
 		case 517 /* ReceiverParameterDeclaration */:
 			return slot === 2 ? 329 : slot === 3 ? 56 : undefined;
 		case 342 /* ConstructorType */:

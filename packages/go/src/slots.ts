@@ -99,7 +99,7 @@ export function visitSlots(
 		case 226 /* ArgumentList */:
 		case 234 /* LiteralValue */:
 		case 242 /* InterpretedStringLiteral */:
-		case 297 /* ParameterListWithoutVariadic */:
+		case 297:
 		case 300 /* ElidedLiteralValue */:
 			return visit('elements', '_elements', 0, false);
 		case 164 /* ParameterDeclaration */:
@@ -118,8 +118,8 @@ export function visitSlots(
 		case 170 /* ParenthesizedType */:
 		case 174 /* PointerType */:
 		case 179 /* NegatedType */:
-		case 299 /* ResultTypeParameter */:
-		case 305 /* PointerTypeFieldDeclarationEmbedded */:
+		case 299:
+		case 305:
 			return visit('type', '_type', 0, false);
 		case 172 /* GenericType */:
 			return visit('type', '_type', 0, false) && visit('typeArguments', '_type_arguments', 1, false);
@@ -168,7 +168,7 @@ export function visitSlots(
 		case 264 /* ConstSpecs */:
 		case 265 /* VarSpecs */:
 		case 267 /* TypeSpecs */:
-		case 298 /* ParameterListElementsWithoutVariadic */:
+		case 298:
 			return visit('items', '_item', 0, false);
 		case 193 /* ExpressionStatement */:
 		case 222 /* ParenthesizedExpression */:
@@ -447,7 +447,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 226 /* ArgumentList */:
 		case 234 /* LiteralValue */:
 		case 242 /* InterpretedStringLiteral */:
-		case 297 /* ParameterListWithoutVariadic */:
+		case 297:
 		case 300 /* ElidedLiteralValue */:
 			return accessor === 'elements' ? 0 : undefined;
 		case 164 /* ParameterDeclaration */:
@@ -462,8 +462,8 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 170 /* ParenthesizedType */:
 		case 174 /* PointerType */:
 		case 179 /* NegatedType */:
-		case 299 /* ResultTypeParameter */:
-		case 305 /* PointerTypeFieldDeclarationEmbedded */:
+		case 299:
+		case 305:
 			return accessor === 'type' ? 0 : undefined;
 		case 172 /* GenericType */:
 			return accessor === 'type' ? 0 : accessor === 'typeArguments' ? 1 : undefined;
@@ -508,7 +508,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 264 /* ConstSpecs */:
 		case 265 /* VarSpecs */:
 		case 267 /* TypeSpecs */:
-		case 298 /* ParameterListElementsWithoutVariadic */:
+		case 298:
 			return accessor === 'items' ? 0 : undefined;
 		case 193 /* ExpressionStatement */:
 		case 222 /* ParenthesizedExpression */:
@@ -758,7 +758,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 226 /* ArgumentList */:
 		case 234 /* LiteralValue */:
 		case 242 /* InterpretedStringLiteral */:
-		case 297 /* ParameterListWithoutVariadic */:
+		case 297:
 		case 300 /* ElidedLiteralValue */:
 			return slot === 0 ? '_elements' : undefined;
 		case 164 /* ParameterDeclaration */:
@@ -775,8 +775,8 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 170 /* ParenthesizedType */:
 		case 174 /* PointerType */:
 		case 179 /* NegatedType */:
-		case 299 /* ResultTypeParameter */:
-		case 305 /* PointerTypeFieldDeclarationEmbedded */:
+		case 299:
+		case 305:
 			return slot === 0 ? '_type' : undefined;
 		case 172 /* GenericType */:
 			return slot === 0 ? '_type' : slot === 1 ? '_type_arguments' : undefined;
@@ -821,7 +821,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 264 /* ConstSpecs */:
 		case 265 /* VarSpecs */:
 		case 267 /* TypeSpecs */:
-		case 298 /* ParameterListElementsWithoutVariadic */:
+		case 298:
 			return slot === 0 ? '_item' : undefined;
 		case 194 /* SendStatement */:
 			return slot === 0 ? '_channel' : slot === 1 ? '_value' : undefined;
