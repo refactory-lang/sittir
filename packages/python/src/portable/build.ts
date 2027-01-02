@@ -12671,7 +12671,8 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, clause_case_match$164_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -12679,7 +12680,9 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -12687,7 +12690,9 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -12695,6 +12700,7 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -13619,7 +13625,8 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.statements', value);
 	if (standsBeside(value)) return commentedAround(value, clause_catch$168_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -13627,7 +13634,9 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -13635,7 +13644,9 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -13643,6 +13654,7 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -17283,7 +17295,8 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_function$173_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -17291,7 +17304,9 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -17299,7 +17314,9 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -17307,6 +17324,7 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -18433,7 +18451,8 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_function$337_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -18441,7 +18460,9 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -18449,7 +18470,9 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -18457,6 +18480,7 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -19606,7 +19630,8 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_function$382_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -19614,7 +19639,9 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -19622,7 +19649,9 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -19630,6 +19659,7 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -20525,7 +20555,8 @@ const declaration_member_accessor_getter$382_statements = (
 		return unbuilt('declaration.member.accessor.getter.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_accessor_getter$382_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -20533,7 +20564,9 @@ const declaration_member_accessor_getter$382_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -20541,7 +20574,9 @@ const declaration_member_accessor_getter$382_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -20549,6 +20584,7 @@ const declaration_member_accessor_getter$382_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -22031,7 +22067,8 @@ const declaration_member_accessor_setter$382_statements = (
 		return unbuilt('declaration.member.accessor.setter.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_accessor_setter$382_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -22039,7 +22076,9 @@ const declaration_member_accessor_setter$382_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -22047,7 +22086,9 @@ const declaration_member_accessor_setter$382_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -22055,6 +22096,7 @@ const declaration_member_accessor_setter$382_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -23190,7 +23232,8 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_constructor$337_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -23198,7 +23241,9 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -23206,7 +23251,9 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -23214,6 +23261,7 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -24372,7 +24420,8 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method$382_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -24380,7 +24429,9 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -24388,7 +24439,9 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -24396,6 +24449,7 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -25550,7 +25604,8 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.class.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_class$382_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -25558,7 +25613,9 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -25566,7 +25623,9 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -25574,6 +25633,7 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -26767,7 +26827,8 @@ const declaration_member_method_class_private_name$382_statements = (
 			commentNodes,
 			isStructure
 		);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -26775,7 +26836,9 @@ const declaration_member_method_class_private_name$382_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -26783,7 +26846,9 @@ const declaration_member_method_class_private_name$382_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -26791,6 +26856,7 @@ const declaration_member_method_class_private_name$382_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -27974,7 +28040,8 @@ const declaration_member_method_private_name$382_statements = (
 			commentNodes,
 			isStructure
 		);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -27982,7 +28049,9 @@ const declaration_member_method_private_name$382_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -27990,7 +28059,9 @@ const declaration_member_method_private_name$382_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -27998,6 +28069,7 @@ const declaration_member_method_private_name$382_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -29174,7 +29246,8 @@ const declaration_member_method_special$382$1_statements = (
 		return unbuilt('declaration.member.method.special.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_special$382$1_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -29182,7 +29255,9 @@ const declaration_member_method_special$382$1_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -29190,7 +29265,9 @@ const declaration_member_method_special$382$1_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -29198,6 +29275,7 @@ const declaration_member_method_special$382$1_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -30374,7 +30452,8 @@ const declaration_member_method_special$382_statements = (
 		return unbuilt('declaration.member.method.special.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_special$382_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -30382,7 +30461,9 @@ const declaration_member_method_special$382_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -30390,7 +30471,9 @@ const declaration_member_method_special$382_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -30398,6 +30481,7 @@ const declaration_member_method_special$382_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -31564,7 +31648,8 @@ const declaration_member_method_static$382_statements = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_static$382_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -31572,7 +31657,9 @@ const declaration_member_method_static$382_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -31580,7 +31667,9 @@ const declaration_member_method_static$382_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -31588,6 +31677,7 @@ const declaration_member_method_static$382_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -32781,7 +32871,8 @@ const declaration_member_method_static_private_name$382_statements = (
 			commentNodes,
 			isStructure
 		);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -32789,7 +32880,9 @@ const declaration_member_method_static_private_name$382_statements = (
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -32797,7 +32890,9 @@ const declaration_member_method_static_private_name$382_statements = (
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -32805,6 +32900,7 @@ const declaration_member_method_static_private_name$382_statements = (
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -35195,7 +35291,8 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.members', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_type_class$182_members$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -35203,7 +35300,9 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -35211,7 +35310,9 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -35219,6 +35320,7 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -71794,7 +71896,8 @@ const file$136_statements = (value: file$Slots['statements']) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('file.statements', value);
 	if (standsBeside(value)) return commentedAround(value, file$136_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -71802,7 +71905,9 @@ const file$136_statements = (value: file$Slots['statements']) => {
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -71810,7 +71915,9 @@ const file$136_statements = (value: file$Slots['statements']) => {
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -71818,6 +71925,7 @@ const file$136_statements = (value: file$Slots['statements']) => {
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -78281,7 +78389,8 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_if$159_alternative$1$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -78289,7 +78398,9 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -78297,7 +78408,9 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -78305,6 +78418,7 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -79247,7 +79361,8 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
 	if (standsBeside(value)) return commentedAround(value, statement_if$159_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -79255,7 +79370,9 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -79263,7 +79380,9 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -79271,6 +79390,7 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -79907,7 +80027,8 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_if$160_alternative$1$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -79915,7 +80036,9 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -79923,7 +80046,9 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -79931,6 +80056,7 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -80873,7 +80999,8 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
 	if (standsBeside(value)) return commentedAround(value, statement_if$160_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -80881,7 +81008,9 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -80889,7 +81018,9 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -80897,6 +81028,7 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -81660,7 +81792,8 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_for_each$165_alternative$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -81668,7 +81801,9 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -81676,7 +81811,9 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -81684,6 +81821,7 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -82613,7 +82751,8 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_for_each$165_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -82621,7 +82760,9 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -82629,7 +82770,9 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -82637,6 +82780,7 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -83322,7 +83466,8 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_while$166_alternative$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -83330,7 +83475,9 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -83338,7 +83485,9 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -83346,6 +83495,7 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -84271,7 +84421,8 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_while$166_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -84279,7 +84430,9 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -84287,7 +84440,9 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -84295,6 +84450,7 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -86179,7 +86335,8 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 	if (value === null || typeof value !== 'object') return unbuilt('statement.resource.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_resource$170_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -86187,7 +86344,9 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -86195,7 +86354,9 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -86203,6 +86364,7 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -87712,7 +87874,8 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_try$167_alternative$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -87720,7 +87883,9 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -87728,7 +87893,9 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -87736,6 +87903,7 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -88371,7 +88539,8 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.finalizer', value);
 	if (standsBeside(value)) return commentedAround(value, statement_try$167_finalizer$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -88379,7 +88548,9 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -88387,7 +88558,9 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -88395,6 +88568,7 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -89052,7 +89226,8 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.statements', value);
 	if (standsBeside(value)) return commentedAround(value, statement_try$167_statements$again, commentNodes, isStructure);
-	if (value.$path === 'statement.break')
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(157)),
 			value,
@@ -89060,7 +89235,9 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 			isStructure,
 			'statement.break'
 		);
-	if (value.$path === 'statement.continue')
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(158)),
 			value,
@@ -89068,7 +89245,9 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 			isStructure,
 			'statement.continue'
 		);
-	if (value.$path === 'statement.empty')
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
 		return commentedBuild(
 			b.simpleStatements(b.simpleStatementsElements(156)),
 			value,
@@ -89076,6 +89255,7 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 			isStructure,
 			'statement.empty'
 		);
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':

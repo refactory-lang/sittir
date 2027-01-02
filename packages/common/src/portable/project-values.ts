@@ -436,13 +436,13 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 				const undone: (() => void)[] = [];
 				if (comments.leading !== undefined) {
 					const first = edgeShown(item, 0);
-					const [to, side, outside] = first !== undefined ? ([first, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
+					const [to, side, outside] = first !== undefined ? ([first, 'leading', !standIns.has(first)] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
 					undone.push(attach(to, side, comments.leading.map(read), outside));
 				}
 				if (comments.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), false));
 				if (comments.trailing !== undefined) {
 					const last = edgeShown(item, -1);
-					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, atEnd ? 'trailing' : 'leading', false] as const);
+					const [to, side, outside] = last !== undefined ? ([last, 'trailing', standIns.has(last)] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, atEnd ? 'trailing' : 'leading', false] as const);
 					undone.push(attach(to, side, comments.trailing.map(read), outside));
 				}
 				takenFrom.set(item, undone);

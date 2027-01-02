@@ -332,6 +332,21 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(rebuilt(other, source)).toBe(source.replace(/(\S)  #/g, '$1 #'));
 	});
 
+	it.each([
+		['if x:\n    pass  # noqa\n    # last\ny\n', 'if x:\n    pass # noqa\n    # last\ny\n'],
+		['if x: a; pass  # noqa\nelse: pass\n', 'if x:\n    a\n    pass # noqa\nelse:\n    pass\n'],
+		['if x: pass  # noqa\n', 'if x:\n    pass # noqa\n'],
+		['def f():  # type: ignore\n    pass\n', 'def f():\n    # type: ignore\n    pass\n']
+	])('writes a comment on a python word in its place, and the same again, from %j', (source, written) => {
+		const once = rebuilt(other, source);
+		expect(once).toBe(written);
+		expect(rebuilt(other, once)).toBe(written);
+	});
+
+	it.each([{ $value: 'x' }, { bogus: 1 }])('refuses %j on a python word in a list of statements, as on the word alone', (extra) => {
+		expect(() => other.build.file({ $path: 'file', statements: [{ $path: 'statement.empty', ...extra }] })).toThrow(`statement.empty has no slot ${Object.keys(extra)[0]}`);
+	});
+
 	it('keeps a comment on the word it trails on a line of two python statements', () => {
 		expect(rebuilt(other, 'x = 1; pass  # c\n')).toBe('x = 1\npass # c\n');
 	});

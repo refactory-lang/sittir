@@ -3478,10 +3478,6 @@ const seat4 = (item: any) => mapped(openedOr(item, open2), (held: any) => leafTe
 const seat5 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat6 = (item: any) => mapped(openedOr(item, open4), (held: any) => spelledToken(held, 289, '_'));
 const seat7 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat8 = (item: any) =>
-	mapped(openedOr(item, open8), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 157, 'break'), 158, 'continue'), 156, 'pass'), [1], isComment)
-	);
 const wordPath0 = (kind: number) =>
 	kind === 1
 		? 'identifier.simple'
@@ -3492,6 +3488,18 @@ const wordPath0 = (kind: number) =>
 				: kind === 158
 					? 'statement.continue'
 					: undefined;
+const seat8 = (item: any) =>
+	lined(
+		item,
+		mapped(openedOr(item, open8), (held: any) =>
+			leafText(
+				spelledToken(spelledToken(spelledToken(held, 157, 'break'), 158, 'continue'), 156, 'pass'),
+				[1],
+				isComment
+			)
+		),
+		wordPath0
+	);
 const seat9 = (item: any) =>
 	lined(
 		item,

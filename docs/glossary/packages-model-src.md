@@ -3229,9 +3229,9 @@ One way a doc comment starts: with `opens`, and with none of `unless`. The openi
 
 What a language's portable build moves carried comments by: the slot names written one item per line, those between the holder's brackets and those whose values bring their own, on every path, the ones that differ by path with the path labels that settle them, whether a line comment is taken only in front of an item, whether a line end between brackets means nothing, and the kinds that start a line wherever they are placed.
 
-### `packages/model/src/portable-table.ts::seatsLineList`
+### `packages/model/src/portable-table.ts::lineListSeats`
 
-Whether a seat puts a list on a terminated line, as python's `pass; break` does. A statement that holds one value and writes its own `;` does not. The portable read, its read types and the build ask it for the words that have a long form with comments.
+Given every seat of a grammar, a test for whether a seat puts a list on a line, as python's `pass; break` does. A line is found by a list seat inside a terminated container; the container that holds that list then counts wherever it stands, as in python's inline suite `if x: a; pass`, which ends no line of its own. A statement that holds one value and writes its own `;` does not count. The portable read and its read types ask it for the words that have a long form with comments.
 
 ### `packages/model/src/plan-holds.ts::holds`
 

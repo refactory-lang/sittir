@@ -1378,7 +1378,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		wordPathsOf(slot, skip).map(({ path, kind, seat }) => {
 			const written = wrapOne((seat.within ?? []).slice(skip), num(kind));
 			const built = carriesComments && !owner.startsWith('comment.') ? call(id(uses('commentedBuild')), written, value, id(uses('commentNodes')), id('isStructure'), str(path)) : written;
-			return when(binary(dot(value, '$path'), '===', str(path)), ret(built));
+			return when(binary(dot(value, '$path'), '===', str(path)), block(t.expressionStatement(call(id(uses('refuseUnheld')), str(path), value)), ret(built)));
 		});
 
 	const slotFunctionOf = (name: string, owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, every: readonly PortableSeat[]): string => {

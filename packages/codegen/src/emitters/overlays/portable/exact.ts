@@ -1,4 +1,4 @@
-import { type PortableBuildArm, type PortableSlotRoute, holeTakerOf, nullaryBuilt, readableModifiers, seatsLineList, tableSeats, textBuilt } from '@semmetree/model/portable-table';
+import { type PortableBuildArm, type PortableSlotRoute, holeTakerOf, nullaryBuilt, readableModifiers, lineListSeats, tableSeats, textBuilt } from '@semmetree/model/portable-table';
 import { seatReadsOf, slotFactsOf } from '@semmetree/model/portable-unread';
 import type { PortableCarry } from '@semmetree/types';
 import { type ModelNode } from '../../../bindings/facts.ts';
@@ -403,6 +403,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 			return reasons.length === 0 ? [] : [{ kind, reasons }];
 		});
 	const claimed = new Set([...routes.readEntries.values()].flatMap((list) => list.map((entry) => entry.vocab)));
+	const seatsLineList = lineListSeats(tableSeats(table));
 	const seatsText = ({ seats }: PortableSlotRoute): boolean => seats.some((seat) => seat.leaf !== undefined || seat.text === true);
 	const textPathOf = (paths: readonly string[], built: readonly PortableSlotRoute[]): string | undefined => {
 		if (!paths.every((path) => textKind(vocabulary, path) || textValued(vocabulary, path))) return undefined;

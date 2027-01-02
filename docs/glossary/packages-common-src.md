@@ -3584,9 +3584,9 @@ A comment's text as it stands between its marks: without the doc mark its kind's
 
 ### `packages/common/src/portable/project-values.ts::lined`
 
-Gives each bare word and bare name of a line of statements a long form that the line's comments can attach to: `{ $path }` for a word, `{ $path: 'identifier.simple', $value }` for a name. A generated seat calls it where a slot puts a list on a terminated line (`seatsLineList`), with what the seat returns and the path of each kind that can stand there bare. A bare word shows no structure, so without this a comment on python's `pass` would move to the statement beside it.
+Gives each bare word and bare name of a line of statements a long form that the line's comments can attach to: `{ $path }` for a word, `{ $path: 'identifier.simple', $value }` for a name. A generated seat calls it where a slot puts a list on a line (`lineListSeats`), with what the seat returns and the path of each kind that can stand there bare. A bare word shows no structure, so without this a comment on python's `pass` would move to the statement beside it.
 
-The comment of such a line stands on the line, on its list of items or on the block around it, never on the word, so the long form is recorded for the node that holds the items (`holderOf`), by position, and `edgeShown` finds it there. `withRead` puts the bare text back wherever no comment arrived. Source with no comments makes none.
+The comment of such a line stands on the line, on its list of items or on the block around it, never on the word, so the long form is recorded for the node that holds the items (`holderOf`), by position, and `edgeShown` finds it there. A long form has no comments of its own and receives them from the nodes around it, the outermost first, so `takeConsumed` fills its sides from the outside in: what an inner node leads goes after an outer one's, and what it trails before. `withRead` puts the bare text back wherever no comment arrived. Source with no comments makes none.
 
 ### `packages/common/src/portable/project-values.ts::holderOf`
 

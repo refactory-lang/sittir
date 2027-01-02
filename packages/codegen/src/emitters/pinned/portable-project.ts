@@ -1,4 +1,4 @@
-import { foldedKindsOf, keptApart, leftOutWhenEmpty, readsList, seatsLineList, type PortableSlotRoute, type PortableTemplate } from '@semmetree/model/portable-table';
+import { foldedKindsOf, keptApart, leftOutWhenEmpty, readsList, lineListSeats, type PortableSlotRoute, type PortableTemplate } from '@semmetree/model/portable-table';
 import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@semmetree/model/portable-unread';
 import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@semmetree/types/query-plan';
 import type { ProjectionArm, ProjectionEmitInput } from '../inputs/portable-project.ts';
@@ -194,6 +194,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	};
 	const { displaysOf } = foldedKindsOf(input.folds);
 	const admittedKinds = (kinds: readonly number[]): readonly number[] => [...new Set([...kinds, ...displaysOf(kinds)])];
+	const seatsLineList = lineListSeats([...input.arms.flatMap(({ arm }) => arm.slots), ...input.containers.flatMap((container) => container.held)].flatMap((route) => route.seats));
 	const seatedBy = (route: Seated, possible: readonly number[]): Expression => {
 		const pending = pendingSeatsOf(route.seats);
 		const opener = seatKeysOf(pending).length === 0 ? undefined : openerOf(pending, possible);
