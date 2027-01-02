@@ -1,3 +1,5 @@
+import type { NumberBeside } from './index.ts';
+
 /**
  * BooleanKeyword<TText> — brands boolean storage for a keyword-presence
  * position. UntypedNode stores `boolean`; the brand preserves the keyword's
@@ -15,12 +17,13 @@ export type IsBooleanKeyword<T> = T extends { readonly __booleanKeyword__?: unkn
 export type BooleanKeywordText<T> = T extends { readonly __booleanKeyword__?: infer V } ? V : never;
 
 /**
- * CountedKeyword<TText> — brands number storage for a keyword the grammar
+ * CountedKeyword<TText, Ids> — brands number storage for a keyword the grammar
  * repeats: how many times it occurs. UntypedNode stores `number`; the brand
  * keeps the keyword's literal text and tells ConfigOf / LooseConfigOf that
- * the number is a count, not a bare kind id.
+ * the number is a count, not a bare kind id. `Ids` are the grammar's kind ids,
+ * which a count refuses.
  */
-export type CountedKeyword<TText extends string = never> = number & {
+export type CountedKeyword<TText extends string = never, Ids extends number = never> = NumberBeside<Ids> & {
 	readonly __countedKeyword__?: TText;
 };
 

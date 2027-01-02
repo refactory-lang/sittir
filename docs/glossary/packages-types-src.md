@@ -572,7 +572,7 @@ The brand on a keyword-presence slot's boolean storage, carrying the keyword's t
 
 ### `packages/types/src/keyword-presence.ts::CountedKeyword`
 
-The brand on a count slot's input hint, carrying the keyword's text: the slot holds how many times a keyword the grammar repeats occurs. The type level reads a plain `number` in a hint as a bare kind id, so without the brand a count's loose input widens to `unknown`. `WidenBrandMembers` reads it as a number, and `BareKindId` leaves it out.
+The brand on a count slot's input hint, carrying the keyword's text: the slot holds how many times a keyword the grammar repeats occurs. The type level reads a plain `number` in a hint as a bare kind id, so without the brand a count's loose input widens to `unknown`. `BareKindId` leaves it out, and a config and a loose input take the branded number as it is, which any plain number fits. It is a `NumberBeside` over the grammar's kind ids, so the default builder, the strict one and the setter each refuse a kind id given for the count.
 
 ### `packages/types/src/keyword-presence.ts::IsCountedKeyword`
 
@@ -609,7 +609,7 @@ The rest form of `AdmitsOne`: generic over the argument tuple, checked item by i
 
 ### `packages/types/src/node-surface.ts::RefusingConfig`
 
-The refusal sits on the config rather than on each field because of how TypeScript infers a field's parameter. An optional field typed `S & RefuseUndeclared<S>` reads as the union `(S & RefuseUndeclared<S>) | undefined`, and against a union target TypeScript infers `S` from each member of a union value separately and keeps the first. A value that may be a built or a parsed node, `{ $type } & (HoldsTree | { $render })`, then infers as its held-tree member alone and fails. A field typed by the bare parameter infers whole. The mapped config also keeps TypeScript's excess-property check, which an intersection with the config, or one parameter over the whole config, loses. The refusal walks the inferred slots key by key against node `N`'s words (`RefusedWordsAt<N, K>`), not against `Config`, so a refused word names its key and the signature instantiates nothing of the config.
+The refusal sits on the config rather than on each field because of how TypeScript infers a field's parameter. An optional field typed `S & RefuseUndeclared<S>` reads as the union `(S & RefuseUndeclared<S>) | undefined`, and against a union target TypeScript infers `S` from each member of a union value separately and keeps the first. A value that may be a built or a parsed node, `{ $type } & (HoldsTree | { $render })`, then infers as its held-tree member alone and fails. A field typed by the bare parameter infers whole. The mapped config also keeps TypeScript's excess-property check, which an intersection with the config, or one parameter over the whole config, loses. The refusal walks the inferred slots key by key against node `N`'s words (`RefusedWordsAt<N, K>`), not against `Config`, so a refused word names its key and the signature instantiates nothing of the config but a count's own type (`CountAt`), which a kind id is refused against.
 
 ### `packages/types/src/node-surface.ts::Refusals`
 
@@ -748,7 +748,7 @@ What the members of a text slot and of a keyword slot share: `count()`.
 
 ### `packages/types/src/engine-api.ts::StructureRow`
 
-One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text), `folds` (a node of a fold the slot stores fits one of the grammar kinds the slot holds, read through the fold's own `narrowings`, whose read may in turn name the folds whose nodes it holds) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
+One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node or the id of a word it stores, never bare text, and of no kind but those the row names), `folds` (a node of a fold the slot stores fits one of the grammar kinds the slot holds, read through the fold's own `narrowings`, whose read may in turn name the folds whose nodes it holds) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
 
 ### `packages/types/src/engine-api.ts::NodeMethods::$render`
 
@@ -2892,6 +2892,8 @@ The lists of inputs in a slot type `V`: its list members, less those that hold o
 
 The parameter type of a portable build function: `T`, with the argument's own type inferred as `I`. TypeScript infers into both branches of a conditional type before it evaluates it, so `I` takes the argument's type and the parameter then is `T` itself. An argument is therefore checked against `T` alone, and its errors read as those of a builder that takes `T`. An intersection with `I` would let an unknown member through, and a type parameter that extends `T` would too.
 
+The walk also refuses a kind id of the language (`GrammarMap['kinds']`) wherever it stands. A portable build takes none, and one that fits a slot because the slot takes numbers would be written as that number. The caller's own enums are not among those ids, so their members pass. A node given whole is not walked, a list's node included, which is an array as well: its `$type` is such an id.
+
 A reserved word is found by comparing `I` with a mirror of it (`Refusing`) that has the refusal in the word's place and the input's own type in every other. Only when they differ is the mirror the parameter, so the error stands at the word, and an input without one pays for the comparison alone. The comparison goes property by property, so it has no depth limit. A type that collected the refusals would count every level towards the compiler's limit on nested types, and refused a valid structure ten calls deep.
 
 `NoInfer` keeps the compiler from inferring `I` from `T` as well, where nothing is to be inferred. It walked all of `T` for that, and `Parameters<typeof build.file>` went over its limit.
@@ -2902,7 +2904,7 @@ What the portable builder of a plain name returns: its leaf, with the text the c
 
 ### `packages/types/src/vocabulary/input.ts::StatedBuild`
 
-A portable build function as its callers see it. The generated module keeps its functions plain and puts this type on them where it exports them, for every path that takes a name somewhere. Nothing changes at run time. A function that is generic already, because its return type depends on the input, writes `StatedInput` itself.
+A portable build function as its callers see it. The generated module keeps its functions plain and puts this type on them where it exports them, for every path that takes a name or a number somewhere. Nothing changes at run time. A function that is generic already, because its return type depends on the input, writes `StatedInput` itself.
 
 ### `packages/types/src/vocabulary/input.ts::PathWords`
 

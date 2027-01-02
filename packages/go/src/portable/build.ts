@@ -87562,22 +87562,71 @@ export const portableBuild = placingBuilds({
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character as StatedBuild<typeof literal_character, GoMap, 'literal.character'>,
 		null: literal_null,
-		number: Object.assign(literal_number, {
-			float: Object.assign(literal_number_float, {
-				hex: literal_number_float_hex,
-				leading_point: literal_number_float_leading_point,
-				scientific: literal_number_float_scientific
-			}),
-			integer: Object.assign(literal_number_integer, {
-				binary: literal_number_integer_binary,
-				hex: literal_number_integer_hex,
-				imaginary: Object.assign(literal_number_integer_imaginary, {
-					binary: literal_number_integer_imaginary_binary,
-					hex: literal_number_integer_imaginary_hex,
-					octal: literal_number_integer_imaginary_octal
-				}),
-				octal: literal_number_integer_octal
-			})
+		number: Object.assign(literal_number as StatedBuild<typeof literal_number, GoMap, 'literal.number'>, {
+			float: Object.assign(
+				literal_number_float as StatedBuild<typeof literal_number_float, GoMap, 'literal.number.float'>,
+				{
+					hex: literal_number_float_hex as StatedBuild<
+						typeof literal_number_float_hex,
+						GoMap,
+						'literal.number.float.hex'
+					>,
+					leading_point: literal_number_float_leading_point as StatedBuild<
+						typeof literal_number_float_leading_point,
+						GoMap,
+						'literal.number.float.leading_point'
+					>,
+					scientific: literal_number_float_scientific as StatedBuild<
+						typeof literal_number_float_scientific,
+						GoMap,
+						'literal.number.float.scientific'
+					>
+				}
+			),
+			integer: Object.assign(
+				literal_number_integer as StatedBuild<typeof literal_number_integer, GoMap, 'literal.number.integer'>,
+				{
+					binary: literal_number_integer_binary as StatedBuild<
+						typeof literal_number_integer_binary,
+						GoMap,
+						'literal.number.integer.binary'
+					>,
+					hex: literal_number_integer_hex as StatedBuild<
+						typeof literal_number_integer_hex,
+						GoMap,
+						'literal.number.integer.hex'
+					>,
+					imaginary: Object.assign(
+						literal_number_integer_imaginary as StatedBuild<
+							typeof literal_number_integer_imaginary,
+							GoMap,
+							'literal.number.integer.imaginary'
+						>,
+						{
+							binary: literal_number_integer_imaginary_binary as StatedBuild<
+								typeof literal_number_integer_imaginary_binary,
+								GoMap,
+								'literal.number.integer.imaginary.binary'
+							>,
+							hex: literal_number_integer_imaginary_hex as StatedBuild<
+								typeof literal_number_integer_imaginary_hex,
+								GoMap,
+								'literal.number.integer.imaginary.hex'
+							>,
+							octal: literal_number_integer_imaginary_octal as StatedBuild<
+								typeof literal_number_integer_imaginary_octal,
+								GoMap,
+								'literal.number.integer.imaginary.octal'
+							>
+						}
+					),
+					octal: literal_number_integer_octal as StatedBuild<
+						typeof literal_number_integer_octal,
+						GoMap,
+						'literal.number.integer.octal'
+					>
+				}
+			)
 		}),
 		string: Object.assign(literal_string as StatedBuild<typeof literal_string, GoMap, 'literal.string'>, {
 			escape: literal_string_escape,

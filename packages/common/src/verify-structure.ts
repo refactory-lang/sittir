@@ -9,6 +9,7 @@ import { rejectBareText } from './runtime.ts';
 import { isItemConfig, isNodeValue } from './utils.ts';
 import { isArenaNode } from './built-arena.ts';
 import { dataOf } from './handle.ts';
+import { kindOf } from './language.ts';
 import { isTypedNode, opaqueText } from './stored-slot.ts';
 import { treeTokenOf } from './tree-token.ts';
 
@@ -96,8 +97,8 @@ function readMisfit(node: Readonly<Record<string, unknown>>, [accessor, kinds, r
 	if (required && Array.isArray(value) && value.length === 0) return `its ${accessor} is empty`;
 	if (items !== undefined && Array.isArray(value) && value.length > items) return `its ${accessor} holds ${value.length} items, more than ${items}`;
 	for (const item of Array.isArray(value) ? value : [value]) {
-		const type = typeof item === 'number' ? item : (item as { $type?: unknown } | null)?.$type;
-		if (typeof type === 'number' && !kinds.some((kind) => membership.isMember(kind, type))) return `its ${accessor} holds ${membership.nameOf?.(type) ?? `kind id ${type}`}`;
+		const type = kindOf(item);
+		if (type !== undefined && !kinds.some((kind) => membership.isMember(kind, type))) return `its ${accessor} holds ${membership.nameOf?.(type) ?? `kind id ${type}`}`;
 		for (const fold of folds ?? []) {
 			const nested = placementMisfit(item, fold, membership, table);
 			if (nested !== undefined) return `its ${accessor} ${nested}`;
@@ -196,8 +197,8 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 function checkFinal(items: unknown, label: string, rest: readonly number[], last: readonly number[], membership: NamedMembership): void {
 	if (!Array.isArray(items) || items.length === 0) throw new Error(`${label}: ends with a node of kind ${last.join(' / ')}, and holds none`);
 	items.forEach((item, i) => {
-		const type = (item as { $type?: unknown } | null)?.$type;
-		if (typeof type !== 'number') return;
+		const type = kindOf(item);
+		if (type === undefined) return;
 		const final = i === items.length - 1;
 		const kinds = final ? last : rest;
 		if (!kinds.some((kind) => membership.isMember(kind, type)))
@@ -241,10 +242,10 @@ function rejectForeignKind(value: unknown, label: string, expected: string, kind
 		for (const item of value) rejectForeignKind(item, label, expected, kinds, membership);
 		return;
 	}
-	if (typeof value !== 'object' || value === null) return;
-	const type = (value as { $type?: unknown }).$type;
-	if (typeof type === 'number' && !kinds.some((kind) => membership.isMember(kind, type))) {
+	const type = kindOf(value);
+	if (type !== undefined && !kinds.some((kind) => membership.isMember(kind, type))) {
 		const named = (kind: number): string => membership.nameOf?.(kind) ?? String(kind);
-		throw new Error(`${label}: a strict factory takes ${expected}, not a node of kind ${type}${membership.nameOf === undefined ? '' : ` (${named(type)})`}; the slot admits ${kinds.map(named).join(' / ')}`);
+		const given = typeof value === 'number' ? 'the kind id' : 'a node of kind';
+		throw new Error(`${label}: a strict factory takes ${expected}, not ${given} ${type}${membership.nameOf === undefined ? '' : ` (${named(type)})`}; the slot admits ${kinds.map(named).join(' / ')}`);
 	}
 }

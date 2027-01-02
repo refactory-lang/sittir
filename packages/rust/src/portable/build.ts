@@ -219477,7 +219477,7 @@ export const portableBuild = {
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character as StatedBuild<typeof literal_character, RustMap, 'literal.character'>,
-		number: Object.assign(literal_number, {
+		number: Object.assign(literal_number as StatedBuild<typeof literal_number, RustMap, 'literal.number'>, {
 			float: literal_number_float as StatedBuild<typeof literal_number_float, RustMap, 'literal.number.float'>,
 			integer: Object.assign(
 				literal_number_integer as StatedBuild<typeof literal_number_integer, RustMap, 'literal.number.integer'>,

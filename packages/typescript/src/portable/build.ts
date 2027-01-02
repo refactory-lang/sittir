@@ -184963,21 +184963,66 @@ export const portableBuild = placingBuilds({
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		null: Object.assign(literal_null, { undefined: literal_null_undefined }),
-		number: Object.assign(literal_number, {
-			float: Object.assign(literal_number_float, {
-				leading_point: literal_number_float_leading_point,
-				scientific: literal_number_float_scientific
-			}),
-			integer: Object.assign(literal_number_integer, {
-				big: Object.assign(literal_number_integer_big, {
-					binary: literal_number_integer_big_binary,
-					hex: literal_number_integer_big_hex,
-					octal: literal_number_integer_big_octal
-				}),
-				binary: literal_number_integer_binary,
-				hex: literal_number_integer_hex,
-				octal: literal_number_integer_octal
-			}),
+		number: Object.assign(literal_number as StatedBuild<typeof literal_number, TypeScriptMap, 'literal.number'>, {
+			float: Object.assign(
+				literal_number_float as StatedBuild<typeof literal_number_float, TypeScriptMap, 'literal.number.float'>,
+				{
+					leading_point: literal_number_float_leading_point as StatedBuild<
+						typeof literal_number_float_leading_point,
+						TypeScriptMap,
+						'literal.number.float.leading_point'
+					>,
+					scientific: literal_number_float_scientific as StatedBuild<
+						typeof literal_number_float_scientific,
+						TypeScriptMap,
+						'literal.number.float.scientific'
+					>
+				}
+			),
+			integer: Object.assign(
+				literal_number_integer as StatedBuild<typeof literal_number_integer, TypeScriptMap, 'literal.number.integer'>,
+				{
+					big: Object.assign(
+						literal_number_integer_big as StatedBuild<
+							typeof literal_number_integer_big,
+							TypeScriptMap,
+							'literal.number.integer.big'
+						>,
+						{
+							binary: literal_number_integer_big_binary as StatedBuild<
+								typeof literal_number_integer_big_binary,
+								TypeScriptMap,
+								'literal.number.integer.big.binary'
+							>,
+							hex: literal_number_integer_big_hex as StatedBuild<
+								typeof literal_number_integer_big_hex,
+								TypeScriptMap,
+								'literal.number.integer.big.hex'
+							>,
+							octal: literal_number_integer_big_octal as StatedBuild<
+								typeof literal_number_integer_big_octal,
+								TypeScriptMap,
+								'literal.number.integer.big.octal'
+							>
+						}
+					),
+					binary: literal_number_integer_binary as StatedBuild<
+						typeof literal_number_integer_binary,
+						TypeScriptMap,
+						'literal.number.integer.binary'
+					>,
+					hex: literal_number_integer_hex as StatedBuild<
+						typeof literal_number_integer_hex,
+						TypeScriptMap,
+						'literal.number.integer.hex'
+					>,
+					octal: literal_number_integer_octal as StatedBuild<
+						typeof literal_number_integer_octal,
+						TypeScriptMap,
+						'literal.number.integer.octal'
+					>
+				}
+			),
 			negative: literal_number_negative as StatedBuild<
 				typeof literal_number_negative,
 				TypeScriptMap,

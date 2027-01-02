@@ -116,6 +116,7 @@ export type PointerType$305 = {
 };
 
 export interface GoMap extends V.GrammarMap {
+	readonly kinds: TSKindId;
 	readonly features: V.GoFeatures;
 	readonly overrides: {
 		readonly 'clause.case.label.default': {

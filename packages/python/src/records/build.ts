@@ -193,6 +193,9 @@ export function buildImportStatement(config: T.ImportStatement.Config): T.Import
 	});
 }
 
+export function buildImportPrefix<DotsSlot extends T.ImportPrefix.Config['dots']>(
+	config: RefusingConfig<T.ImportPrefix.Config, { dots: DotsSlot }>
+): T.ImportPrefix.Bound;
 export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
 	const { _dot } = D.buildImportPrefix$data(config);

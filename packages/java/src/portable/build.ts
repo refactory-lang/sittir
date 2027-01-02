@@ -95385,7 +95385,7 @@ export const portableBuild = {
 		character: literal_character as StatedBuild<typeof literal_character, JavaMap, 'literal.character'>,
 		class: literal_class as StatedBuild<typeof literal_class, JavaMap, 'literal.class'>,
 		null: literal_null,
-		number: Object.assign(literal_number, {
+		number: Object.assign(literal_number as StatedBuild<typeof literal_number, JavaMap, 'literal.number'>, {
 			float: Object.assign(
 				literal_number_float as StatedBuild<typeof literal_number_float, JavaMap, 'literal.number.float'>,
 				{

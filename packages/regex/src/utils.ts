@@ -573,8 +573,8 @@ export const structure: StructureTable = Object.freeze({
 			['_end', 'ClassRange.end']
 		],
 		nodeOnly: [
-			['_start', 'ClassRange.start', 'buildClassCharacter(\u2026) / buildControlEscape(\u2026)', [20, 73, 76]],
-			['_end', 'ClassRange.end', 'buildClassCharacter(\u2026) / buildControlEscape(\u2026)', [20, 73, 76]]
+			['_start', 'ClassRange.start', 'buildClassCharacter(\u2026) / buildControlEscape(\u2026)', [14, 20, 73, 76]],
+			['_end', 'ClassRange.end', 'buildClassCharacter(\u2026) / buildControlEscape(\u2026)', [14, 20, 73, 76]]
 		],
 		config: ['start', 'end']
 	},

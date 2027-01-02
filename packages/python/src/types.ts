@@ -2238,7 +2238,7 @@ export interface ImportPrefix {
 		readonly _dot: 'dots';
 	};
 	readonly __inputHints__?: {
-		readonly dot: BaseCountedKeyword<'.'>;
+		readonly dot: BaseCountedKeyword<'.', TSKindId>;
 	};
 	readonly __slotHints__?: {
 		readonly dots: SlotHint<NonNullable<T.ImportPrefix.Config>['dots']>;

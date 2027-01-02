@@ -431,6 +431,7 @@ export type GenericName$586 = {
 };
 
 export interface CsharpMap extends V.GrammarMap {
+	readonly kinds: TSKindId;
 	readonly features: V.CsharpFeatures;
 	readonly overrides: {
 		readonly 'argument.input': {

@@ -230,6 +230,7 @@ type Words5 =
 	| 'yield';
 
 export interface RustMap extends V.GrammarMap {
+	readonly kinds: TSKindId;
 	readonly features: V.RustFeatures;
 	readonly overrides: {
 		readonly argument: {

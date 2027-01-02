@@ -4156,7 +4156,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'spread_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'SpreadPattern.pattern']],
-		nodeOnly: [['_pattern', 'SpreadPattern.pattern', 'buildIdentifier(\u2026)', [1, 226, 227]]],
+		nodeOnly: [['_pattern', 'SpreadPattern.pattern', 'buildIdentifier(\u2026)', [1, 47, 226, 227]]],
 		narrowings: [
 			['list_splat_pattern', [['pattern', [1, 226, 227], true]]],
 			['splat_pattern_list', [['pattern', [1, 47], true]]]
@@ -4414,10 +4414,7 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		narrowings: [
-			[
-				'a type whose content is ellipsis / true / false / none / primary_expression / generic_type / member_type',
-				[['content', [64, 70, 71, 72, 212, 233, 236], true]]
-			]
+			['a type whose content is primary_expression / generic_type / member_type', [['content', [212, 233, 236], true]]]
 		],
 		config: ['content']
 	},
@@ -4462,7 +4459,7 @@ export const structure: StructureTable = Object.freeze({
 				'_types',
 				'union_type.children',
 				231,
-				['a type whose content is ellipsis / true / false / none / primary_expression / generic_type / member_type']
+				['a type whose content is primary_expression / generic_type / member_type']
 			]
 		],
 		lists: [['types', false, 0]]

@@ -100,6 +100,11 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		});
 	});
 
+	it('names the word a node slot stores by id beside its node kinds', () => {
+		const ids = ['identifier', 'attribute', 'subscript', 'underscore'].map((kind) => node(kind).kindId!).sort((a, b) => a - b);
+		expect(compoundStructureRow(node('spread_pattern') as never, nodeMap, kindEntries)?.nodeOnly).toEqual([['_pattern', 'SpreadPattern.pattern', expect.any(String), ids]]);
+	});
+
 	it('rows a non-empty separated list by its elements, each held to what its storage takes', () => {
 		const list = node('expression_list');
 		expect(list).toBeInstanceOf(AssembledList);
@@ -115,5 +120,24 @@ describe('the structure table: what a built node of each kind must hold', () => 
 	it('carries the table into the language utils input by kind id', () => {
 		const row = { kind: 'probe', nonEmpty: [['_items', 'probe.items']] } satisfies StructureRow;
 		expect(utilsEmitInput({ grammar: 'python', nodeMap, kindEntries: entriesOf(nodeMap), structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
+	});
+});
+
+describe('the structure table: the words a list stores by id', () => {
+	let nodeMap: NodeMap;
+	let kindEntries: readonly KindEnumEntry[];
+	const idOf = (kind: string): number => nodeMap.nodes.get(kind)!.kindId!;
+
+	beforeAll(async () => {
+		const { nodeMap: compiled, generatedIdTables } = await compileGrammar({ package: grammarPackage('java') });
+		nodeMap = compiled;
+		kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+	}, FULL_PIPELINE_TIMEOUT);
+
+	it('names them beside the node kinds in the row of the list, and where a setter reaches the list through the node around it', () => {
+		const [, , , elements] = compoundStructureRow(nodeMap.nodes.get('modifiers') as never, nodeMap, kindEntries)!.nodeOnly![0]!;
+		expect(elements).toEqual(expect.arrayContaining(['marker_annotation', 'annotation', 'static_keyword', 'final_keyword'].map(idOf)));
+		const body = compoundStructureRow(nodeMap.nodes.get('class_declaration') as never, nodeMap, kindEntries)!.hoisted!.find(([property]) => property === 'body')!;
+		expect(body[3]).toEqual(expect.arrayContaining(['class_body', 'field_declaration', 'empty_statement'].map(idOf)));
 	});
 });

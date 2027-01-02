@@ -4808,7 +4808,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'namespace_export',
 		required: [['_module_export_name', 'moduleExportName']],
 		single: [['_module_export_name', 'NamespaceExport.moduleExportName']],
-		nodeOnly: [['_module_export_name', 'NamespaceExport.moduleExportName', 'buildIdentifier(\u2026)', [1, 278]]],
+		nodeOnly: [['_module_export_name', 'NamespaceExport.moduleExportName', 'buildIdentifier(\u2026)', [1, 7, 278]]],
 		config: ['moduleExportName']
 	},
 	198: {
@@ -4834,8 +4834,8 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ExportSpecifier.name']
 		],
 		nodeOnly: [
-			['_local', 'ExportSpecifier.local', 'buildIdentifier(\u2026)', [1, 278]],
-			['_name', 'ExportSpecifier.name', 'buildIdentifier(\u2026)', [1, 278]]
+			['_local', 'ExportSpecifier.local', 'buildIdentifier(\u2026)', [1, 7, 278]],
+			['_name', 'ExportSpecifier.name', 'buildIdentifier(\u2026)', [1, 7, 278]]
 		],
 		booleans: [['_type_only', 'ExportSpecifier.typeOnly']],
 		config: ['typeOnly', 'local', 'name']
@@ -4895,7 +4895,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ImportSpecifier.name']
 		],
 		nodeOnly: [
-			['_export', 'ImportSpecifier.export', 'buildIdentifier(\u2026)', [1, 278]],
+			['_export', 'ImportSpecifier.export', 'buildIdentifier(\u2026)', [1, 7, 278]],
 			['_name', 'ImportSpecifier.name', 'buildIdentifier(\u2026)', [1]]
 		],
 		booleans: [['_type_only', 'ImportSpecifier.typeOnly']],
@@ -7203,8 +7203,8 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ReexportSpecifier.name']
 		],
 		nodeOnly: [
-			['_export', 'ReexportSpecifier.export', 'buildIdentifier(\u2026)', [1, 278]],
-			['_name', 'ReexportSpecifier.name', 'buildIdentifier(\u2026)', [1, 278]]
+			['_export', 'ReexportSpecifier.export', 'buildIdentifier(\u2026)', [1, 7, 278]],
+			['_name', 'ReexportSpecifier.name', 'buildIdentifier(\u2026)', [1, 7, 278]]
 		],
 		booleans: [['_type_only', 'ReexportSpecifier.typeOnly']],
 		config: ['typeOnly', 'export', 'name']
