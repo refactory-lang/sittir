@@ -553,6 +553,10 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 			).toEqual(found(isT));
 		});
 
+		it('is never made in a view that can hold no kind', () => {
+			expect([...functions.$descendants.ofType(K.FunctionItem!).ofType(K.Block!).where((c) => isT(c) && isAsync(c))]).toEqual([]);
+		});
+
 		it('does not change what is said of a condition that returns none', () => {
 			expect(() => found((c) => void isT(c))).toThrow(/where takes a callback returning a recorded condition/);
 		});

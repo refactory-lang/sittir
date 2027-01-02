@@ -296,7 +296,7 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	 * The elements whose slots satisfy the condition `condition` records, evaluated natively. The callback runs when
 	 * `where` is called, so a variable it reads counts with the value it has then, however often the view is run. Where
 	 * the view's kinds are not known yet, as for a slot's items with no `ofType` before, it runs again when the view
-	 * first meets each kind.
+	 * first meets each kind. A view that can hold no kind, as of a path the language doesn't read, is empty and never runs it.
 	 *
 	 * Every test the callback makes has to be part of what it returns: join tests with `and`, `or` and `not`, and make a test
 	 * that a flag picks in the branch that returns it. JavaScript's own operators can't join them. `a && b` and `a ? b : c`
