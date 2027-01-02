@@ -1003,6 +1003,20 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
     }
 
+    /// The levels the node `coord` opens or closes net
+    /// (`SourceTable::depth_move`), made where its bytes are copied: no
+    /// template of it runs to make them.
+    fn pass_depth(&mut self, coord: NodeIdOrCoordinate<'_>) {
+        let moved = self.sources.depth_move(coord);
+        for _ in 0..moved.unsigned_abs() {
+            if moved > 0 {
+                self.indent();
+            } else {
+                self.dedent(LayoutKinds::NONE);
+            }
+        }
+    }
+
     /// `pass_seam` for the arm the options give `site`.
     fn pass_site(&mut self, site: SiteId) {
         if let Some(options) = self.w.options {
@@ -1231,10 +1245,11 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if self.drops() && self.joins.is_none() {
             self.leaf_edges = self.w.kind_of(coord).and_then(|kind| self.edges_of(kind));
         }
-        match self.part() {
-            Some(w) => w.slice(coord),
-            None => Ok(()),
+        if let Some(w) = self.part() {
+            return w.slice(coord);
         }
+        self.pass_depth(coord);
+        Ok(())
     }
 
     #[cfg(feature = "arena")]

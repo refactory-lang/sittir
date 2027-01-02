@@ -48,3 +48,23 @@ describe.each(engines)('a built statement behind an edited block ($nodeStorage s
 		expect(String(root.$render()).replace(/\n+/g, '\n')).toBe('def a():\n  if q:\n  return p\n  c\nx\n');
 	});
 });
+
+describe.each(engines)('a built statement behind a block whose sides changed ($nodeStorage storage)', ({ engine }) => {
+	const made = () => engine.build.returnStatement('p');
+	const SOURCE = 'if a:\n    x = 1\n    foo()\nb\n';
+
+	/** `edit` made on the block of the first statement, and a built statement put behind that statement. */
+	const printed = (edit: (block: any) => void): string => {
+		const root = engine.parse(SOURCE) as any;
+		edit(root.statements()[0].consequence());
+		root.$update((draft: any) => void draft.statements.splice(1, 0, made()));
+		return String(root.$render());
+	};
+
+	it.each([
+		{ edit: 'adds a leading comment', apply: (block: any) => block.$update((draft: any) => void draft.$trivia.leading.push('# c')), expected: 'if a: # c\n    x = 1\n    foo()\nreturn p\nb\n' },
+		{ edit: 'adds a trailing comment', apply: (block: any) => block.$update((draft: any) => void draft.$trivia.trailing.push('# c')), expected: 'if a:\n    x = 1\n    foo() # c\nreturn p\nb\n' }
+	])('stays in column 0 where the edit $edit', ({ apply, expected }) => {
+		expect(printed(apply)).toBe(expected);
+	});
+});
