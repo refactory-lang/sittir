@@ -44,6 +44,9 @@
 // counted for master and for all other runs together apart, so no branch's
 // bundles push out master's. A release holds 1000 files. When it is full, upload
 // says so and stores no more, without failing the run.
+// A delete that fails is tried three times, since gh can fail to read the answer
+// to a delete that took. A file still there is left with a warning, and a
+// cleaning fails only when it can delete nothing.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -220,16 +223,44 @@ function wholeArgument(value: string | undefined): number {
 	return number;
 }
 
-function deleteAsset(asset: string, name: string): void {
-	try {
-		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
-	} catch (err) {
-		if (!stderrOf(err).includes('HTTP 404')) throw err;
-		console.log(`already deleted ${name}`);
-		return;
-	}
-	console.log(`pruned ${name}`);
+export interface AssetRemover {
+	remove(asset: string): void;
+	wait(ms: number): Promise<unknown>;
 }
+
+const DELETE_TRIES = 3;
+const DELETE_WAIT_MS = 2_000;
+
+async function removed(asset: string, remover: AssetRemover): Promise<'pruned' | 'already deleted'> {
+	for (let tried = 1; ; tried++) {
+		try {
+			remover.remove(asset);
+			return 'pruned';
+		} catch (err) {
+			if (stderrOf(err).includes('HTTP 404')) return tried === 1 ? 'already deleted' : 'pruned';
+			if (tried === DELETE_TRIES) throw err;
+			await remover.wait(DELETE_WAIT_MS);
+		}
+	}
+}
+
+export async function deleteAssets(assets: readonly { readonly asset: string; readonly name: string }[], remover: AssetRemover, say: (line: string) => void): Promise<void> {
+	let gone = 0;
+	for (const { asset, name } of assets) {
+		try {
+			say(`${await removed(asset, remover)} ${name}`);
+			gone++;
+		} catch (err) {
+			say(`::warning::could not delete ${name}: ${stderrOf(err).trim() || String(err)}`);
+		}
+	}
+	if (assets.length > 0 && gone === 0) throw new Error(`none of ${assets.length} files could be deleted`);
+}
+
+const releaseRemover: AssetRemover = {
+	remove: (asset) => void gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]),
+	wait: setTimeout
+};
 
 async function assetResponse(name: string, method: 'GET' | 'HEAD'): Promise<Response | undefined> {
 	const repository = process.env.GITHUB_REPOSITORY;
@@ -360,11 +391,8 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const cutoff = Date.now() - window * DAY_MS;
 		const assets = releaseAssets();
 		const lone = new Set(loneHalves(assets, Date.now() - DAY_MS));
-		for (const row of assets) {
-			const { asset, name, created } = row;
-			if (!lone.has(row) && (keep.has(labelOf(name)) || Date.parse(created) >= cutoff)) continue;
-			deleteAsset(asset, name);
-		}
+		const old = assets.filter((row) => lone.has(row) || (!keep.has(labelOf(row.name)) && Date.parse(row.created) < cutoff));
+		await deleteAssets(old, releaseRemover, console.log);
 	} else if (action === 'cap') {
 		const [count, kept, mode] = args;
 		const perKind = wholeArgument(count);
@@ -372,11 +400,9 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
 		const rows = releaseAssets();
 		const drop = labelsOverCap(rows, perKind, keep);
-		for (const { asset, name } of rows) {
-			if (!drop.has(labelOf(name))) continue;
-			if (mode === '--dry-run') console.log(`would prune ${name}`);
-			else deleteAsset(asset, name);
-		}
+		const over = rows.filter(({ name }) => drop.has(labelOf(name)));
+		if (mode !== '--dry-run') await deleteAssets(over, releaseRemover, console.log);
+		else for (const { name } of over) console.log(`would prune ${name}`);
 	} else {
 		throw new Error(USAGE);
 	}

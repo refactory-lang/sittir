@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { labelsOverCap, loneHalves, readScopes, storeBundle, storeBundles, StoreFull, uploadable, writableLabel, writeScope, type BundleStore, type StoreContext } from './build-store.mts';
+import { deleteAssets, labelsOverCap, loneHalves, readScopes, storeBundle, storeBundles, StoreFull, uploadable, writableLabel, writeScope, type BundleStore, type StoreContext } from './build-store.mts';
 
 const LABEL = 'rust-release-linux-arm64-0123456789abcdef0123456789abcdef';
 const masterPush: StoreContext = { eventName: 'push', ref: 'refs/heads/master', sha: 'a'.repeat(40), pullRequestHead: undefined };
@@ -172,4 +172,45 @@ test("the store refuses the whole lot for one bundle outside its tree's scope, a
 	assert.throws(refused([`${scope('candidate')}${LABEL}.tar.gz`]), /lacks its manifest/);
 	assert.throws(refused([`${scope('candidate')}${LABEL}.manifest.json`]), /lacks its archive/);
 	assert.throws(refused([...bundle(scope('candidate') + LABEL), 'notes.txt']), /notes.txt is no bundle/);
+});
+
+const named = (...names: string[]) => names.map((name) => ({ asset: name, name }));
+const failed = (stderr: string) => Object.assign(new Error('gh failed'), { stderr });
+const cleaned = async (assets: ReturnType<typeof named>, fails: (asset: string, tried: number) => string | undefined) => {
+	const tried: string[] = [];
+	const said: string[] = [];
+	let waits = 0;
+	await deleteAssets(
+		assets,
+		{
+			remove: (asset) => {
+				tried.push(asset);
+				const stderr = fails(asset, tried.filter((each) => each === asset).length);
+				if (stderr !== undefined) throw failed(stderr);
+			},
+			wait: async () => void waits++
+		},
+		(line) => said.push(line)
+	);
+	return { tried, said, waits };
+};
+
+test('a delete whose answer cannot be read is tried again, and a file gone by then counts as pruned', async () => {
+	const run = await cleaned(named('a', 'b'), (asset, tried) => (asset !== 'a' ? undefined : tried === 1 ? 'unexpected end of JSON input' : 'gh: Not Found (HTTP 404)'));
+	assert.deepEqual(run, { tried: ['a', 'a', 'b'], said: ['pruned a', 'pruned b'], waits: 1 });
+});
+
+test('a file another run deleted is said to be gone, with no second try', async () => {
+	const run = await cleaned(named('a'), () => 'gh: Not Found (HTTP 404)');
+	assert.deepEqual(run, { tried: ['a'], said: ['already deleted a'], waits: 0 });
+});
+
+test('a file that three tries cannot delete is left with a warning, and the cleaning goes on', async () => {
+	const run = await cleaned(named('a', 'b'), (asset) => (asset === 'a' ? 'gh: Server Error (HTTP 502)' : undefined));
+	assert.deepEqual(run, { tried: ['a', 'a', 'a', 'b'], said: ['::warning::could not delete a: gh: Server Error (HTTP 502)', 'pruned b'], waits: 2 });
+});
+
+test('a cleaning that can delete nothing fails, and one with nothing to delete does not', async () => {
+	await assert.rejects(cleaned(named('a', 'b'), () => 'gh: Forbidden (HTTP 403)'), /none of 2 files could be deleted/);
+	assert.deepEqual((await cleaned([], () => undefined)).said, []);
 });

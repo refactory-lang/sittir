@@ -73,24 +73,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/paired-refs/build-store.mts ensure
       - name: Restore or build, then store, every build
+        id: build
         shell: bash
         env:
           BUILD_STORE: 'true'
           BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/addons" "$RUNNER_TEMP/trees" master
       # Before the upload: a release holds 1000 files, and a full one takes no
-      # more. The newest ten are counted without what this run adds.
+      # more. The newest ten are counted without what this run adds. A cleaning
+      # that fails stops neither the next one nor the upload.
       - name: Drop bundles older than 14 days that this commit doesn't use
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/paired-refs/build-store.mts prune 14 "$RUNNER_TEMP/addons/store/master"
       - name: Keep the newest 10 bundles per kind, and master's current ones
-        if: github.event_name == 'push'
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/paired-refs/build-store.mts cap 10 "$RUNNER_TEMP/addons/store/master"
       - name: Upload what the build packed
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox" master
