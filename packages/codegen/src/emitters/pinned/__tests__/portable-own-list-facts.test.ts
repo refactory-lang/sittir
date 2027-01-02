@@ -70,7 +70,30 @@ const readInput = (readable: readonly string[]): Parameters<typeof projectThroug
 	imports: { values: '@semmetree/common/portable/utils', paths: './paths.ts' }
 });
 
-type Method = { readonly $path?: string; readonly $modifiers?: readonly string[]; readonly $at?: object; readonly attributes?: readonly object[] };
+const annotations: PortableSlotRoute = { ...attributes, name: 'annotations', steps: [{ key: 'annotations', optional: true }], seats: [{ at: [METHOD, 'annotations'], kinds: [DECORATOR], many: true }] };
+const inTwoLists = (): Parameters<typeof projectThroughPin>[0] => {
+	const input = readInput(['override']);
+	const { path: text, name } = { path: 0, name: 2 };
+	return {
+		...input,
+		arms: input.arms.map((arm) =>
+			arm.kind !== METHOD
+				? arm
+				: {
+						...arm,
+						arm: { ...arm.arm, slots: [attributes, annotations] },
+						facts: [
+							said('static', 'static', { path: PATH }),
+							{ ...said('override', 'override', { modifier: 'override' }), slot: 'annotations', items: { slots: { [METHOD]: 1 } }, test: { op: 'eq', text: 'override', slots: { [DECORATOR]: text } }, own: { op: 'eq', text: 'f', slots: { [METHOD]: name } } }
+						]
+					}
+		),
+		querySlots: { ...input.querySlots, [METHOD]: [['attributes', 0, undefined, '_attributes'], ['annotations', 1, undefined, '_annotations'], ['name', 2, undefined, '_name']] },
+		slots: { ...input.slots, [METHOD]: { attributes: { number: 0, kinds: [DECORATOR] }, annotations: { number: 1, kinds: [DECORATOR] }, name: { number: 2, kinds: [WORD] } } }
+	};
+};
+
+type Method = { readonly $path?: string; readonly $modifiers?: readonly string[]; readonly $at?: object; readonly attributes?: readonly object[]; readonly annotations?: readonly object[] };
 type Written = { readonly attributes: readonly { readonly path: string }[] };
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))("what an item of a node's own list states, in the generated reader and build", () => {
@@ -90,15 +113,16 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))("what an item of a node's own l
 		await load('build', emitThroughPin('src/portable/build.ts', buildInput));
 		await load('reader', projectThroughPin(readInput(['override'])));
 		await load('unlisted', projectThroughPin(readInput([])));
+		await load('apart', projectThroughPin(inTwoLists()));
 	}, 300_000);
 	afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-	const read = (module: 'reader' | 'unlisted', ...decorators: readonly string[]): Method => {
-		const nodes = decorators.map((text) => ({ $type: DECORATOR, path: () => text }));
-		const file = { $type: FILE, members: () => [{ $type: METHOD, attributes: () => nodes }] };
-		const { members } = (emitted.get(module)!.project as (node: object) => { readonly members: readonly Method[] })(file);
-		return members[0]!;
+	const nodes = (decorators: readonly string[]) => decorators.map((text) => ({ $type: DECORATOR, path: () => text }));
+	const readMethod = (module: string, slots: object): Method => {
+		const file = { $type: FILE, members: () => [{ $type: METHOD, ...slots }] };
+		return (emitted.get(module)!.project as (node: object) => { readonly members: readonly Method[] })(file).members[0]!;
 	};
+	const read = (module: 'reader' | 'unlisted', ...decorators: readonly string[]): Method => readMethod(module, { attributes: () => nodes(decorators) });
 	const build = (method: Method): readonly string[] =>
 		(emitted.get('build')!.portableBuild as { readonly declaration: { method(input: Method): Written } }).declaration.method(method).attributes.map(({ path: text }) => text);
 	const attribute = (text: string) => ({ $path: 'attribute', path: text });
@@ -119,6 +143,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))("what an item of a node's own l
 		const method = read('unlisted', 'override', 'static');
 		expect(method).toMatchObject({ $at: { static: { index: 1 } }, attributes: [attribute('override')] });
 		expect(method).not.toHaveProperty('$modifiers');
+	});
+
+	it('counts places in each list apart, and states a modifier only where its claim holds on the node too', () => {
+		const method = (name: string) => readMethod('apart', { attributes: () => nodes(['static']), annotations: () => nodes(['override']), name: () => name });
+		expect(method('f')).toMatchObject({ $modifiers: ['override'], $at: { static: { index: 0 }, override: { index: 0 } }, attributes: [], annotations: [] });
+		expect(method('g')).toMatchObject({ $at: { static: { index: 0 } }, attributes: [], annotations: [attribute('override')] });
+		expect(method('g')).not.toHaveProperty('$modifiers');
 	});
 
 	it('writes the items of its path and modifiers in front of the given ones where no place is stated', () => {

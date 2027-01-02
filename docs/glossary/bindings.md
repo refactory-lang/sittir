@@ -2548,7 +2548,7 @@ The tests a read entry holds because it inherits another claim's route: a route 
 
 ### `packages/codegen/src/bindings/routes.ts::StatedTests`
 
-The tests of a claim on an item of the node's own list: the list, the predicates and the child tests. They all speak of one item, so they stay together: of `@a.setter @x.foo`, no decorator is both dotted with the method's name and called `setter` unless one is both. Which claims have them is read off the claim: it compares a text inside an item of a list of its own kind, and the item is unanchored (`statedByItem`).
+The tests of a claim on an item of the node's own list: the list, the predicates and the child tests. They all speak of one item, so they stay together: of `@a.setter @x.foo`, no decorator is both dotted with the method's name and called `setter` unless one is both. Which claims have them is read off the claim: it compares a text, or matches one, inside an item of a list of its own kind, and the item is unanchored (`statedByItem`). A claim with several tests on one such item and no text among them is refused, since a read test would find each of them on any item.
 
 ### `packages/codegen/src/bindings/routes.ts::guardedOf`
 

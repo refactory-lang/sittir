@@ -35,6 +35,7 @@ const entriesOf = async (...claims: readonly string[]): Promise<readonly ReadEnt
 };
 const entryOf = async (path: string, ...claims: readonly string[]): Promise<ReadEntry> => (await entriesOf(...claims)).find((entry) => entry.vocab === path)!;
 const testOf = (entry: ReadEntry) => readTestOf(entry, MODEL, subjectOf, () => undefined, typeOf);
+const besidesOf = (entry: ReadEntry) => testOf({ ...entry, stated: undefined });
 
 interface Node {
 	readonly kind: string;
@@ -98,6 +99,16 @@ describe("a path that an item of the node's own list states", () => {
 		expect(reads(await entryOf('declaration.method.setter', SETTER), decorated(name, ...decorators))).toBe(expected);
 	});
 
+	it('keeps a test by a pattern and one of the shape on the same item', async () => {
+		const entry = await entryOf('declaration.method.cached', '((method decorators: (decorator !arguments path: (identifier) @_fact)) @declaration.method.cached (#match? @_fact "^cache"))');
+		expect([['cached'], ['cache_all', 'other('], ['cached(', 'other']].map((decorators) => reads(entry, decorated('a', ...decorators)))).toEqual([true, true, false]);
+	});
+
+	it('is refused with several tests on one item that compare no text, which could hold on different ones', async () => {
+		await expect(entriesOf('(method decorators: (decorator !arguments path: (identifier))) @declaration.method.plain')).rejects.toThrow("declaration.method.plain's claim on method has 2 tests on one item of its list");
+		await expect(entriesOf('(method decorators: (decorator !arguments)) @declaration.method.plain')).resolves.toBeDefined();
+	});
+
 	it('stays a test of the node where the item is named by its place', async () => {
 		const entry = await entryOf('declaration.method.first', FIRST);
 		expect(entry.stated).toBeUndefined();
@@ -105,22 +116,34 @@ describe("a path that an item of the node's own list states", () => {
 
 	it('is a fact of the slot that holds the list, with no container, and the read table keeps its entry', async () => {
 		const entry = await entryOf('declaration.method.setter', SETTER);
-		const fact = ownFactOf(entry, entry.stated!, MODEL, subjectOf, typeOf, (_, held) => (held === 'decorators' ? 'attributes' : undefined));
+		const fact = ownFactOf(entry, entry.stated!, besidesOf(entry), MODEL, subjectOf, typeOf, (_, held) => (held === 'decorators' ? 'attributes' : undefined));
 		expect(fact).toMatchObject({ name: 'setter', path: 'declaration.method.setter', slot: 'attributes', items: { slots: { 1: 0 } }, spelled: { slots: { 2: 0 } }, same: { node: [{ slots: { 1: 1 } }] } });
 		expect(fact).not.toHaveProperty('container');
 		expect([...tableReadEntries(new Map([['method', [entry]]]), () => fact, typeOf).values()]).toEqual([[entry]]);
 	});
 
+	it('carries what its claim also tests on the node, which its item alone would not say', async () => {
+		const entry = await entryOf('declaration.method.static', '((method decorators: (decorator !arguments path: (identifier) @_fact) name: (identifier) @_name) @declaration.method.static (#eq? @_fact "static") (#eq? @_name "f"))');
+		const factOf = (stated: ReadEntry) => ownFactOf(stated, stated.stated!, besidesOf(stated), MODEL, subjectOf, typeOf, () => 'attributes');
+		expect(factOf(entry).own).toMatchObject({ op: 'eq', text: 'f', slots: { 1: 1 } });
+		expect(factOf(await entryOf('declaration.method.static', STATIC))).not.toHaveProperty('own');
+	});
+
+	it('is refused by two patterns on one list, which would speak of two items', async () => {
+		const two = '((method decorators: (decorator path: (identifier) @_a) decorators: (decorator path: (identifier) @_b)) @declaration.method.both (#eq? @_a "static") (#eq? @_b "override"))';
+		await expect(entriesOf(two)).rejects.toThrow("method's claim tests 2 nodes of method's slot decorators with their own tests");
+	});
+
 	it('is refused where no slot of its path holds the list', async () => {
 		const entry = await entryOf('declaration.method.static', STATIC);
-		expect(() => ownFactOf(entry, entry.stated!, MODEL, subjectOf, typeOf, () => undefined)).toThrow('no slot of declaration.method.static holds its list decorators');
+		expect(() => ownFactOf(entry, entry.stated!, besidesOf(entry), MODEL, subjectOf, typeOf, () => undefined)).toThrow('no slot of declaration.method.static holds its list decorators');
 	});
 });
 
 describe("a modifier that an item of the node's own list states", () => {
 	it('is a fact, and no entry of the read table', async () => {
 		const entries = await entriesOf(OVERRIDE, STATIC);
-		const fact = (entry: ReadEntry) => (entry.stated === undefined ? undefined : ownFactOf(entry, entry.stated, MODEL, subjectOf, typeOf, () => 'attributes'));
+		const fact = (entry: ReadEntry) => (entry.stated === undefined ? undefined : ownFactOf(entry, entry.stated, besidesOf(entry), MODEL, subjectOf, typeOf, () => 'attributes'));
 		expect(entries.map(fact)).toMatchObject([{ name: 'override', modifier: 'override', slot: 'attributes' }, { name: 'static', path: 'declaration.method.static', slot: 'attributes' }, undefined]);
 		expect([...tableReadEntries(new Map([['method', entries]]), fact, typeOf).values()].map((rows) => rows.map((entry) => [entry.vocab, entry.claim.modifier]))).toEqual([[['declaration.method.static', undefined], ['declaration.method', undefined]]]);
 	});

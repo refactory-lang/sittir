@@ -134,7 +134,7 @@ How a part without `not`, `and` or `or` goes behind the steps is the caller's (`
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::ownFactOf`
 
-The fact an entry states through an item of the node's own list (`ReadEntry.stated`): the list's slot, the test on the item, the slot that spells it and the two texts it compares. `portableFactOf` makes the same record from a list of the node around it. The test is the one the read table's condition for the entry has in its step into the list, so the item a reader takes out is one the condition held on. An entry whose list no slot of its path holds is refused.
+The fact an entry states through an item of the node's own list (`ReadEntry.stated`): the list's slot, the test on the item, the slot that spells it and the two texts it compares. `portableFactOf` makes the same record from a list of the node around it. The test is the one the read table's condition for the entry has in its step into the list, so the item a reader takes out is one the condition held on. What the claim also tests on the node (`besides`) goes into `own`: the modifier of `@override` above a method named `f` alone must not be read above `g`. A reader skips it for the one fact that states the path it has already picked. An entry whose list no slot of its path holds is refused.
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::slotsTestedPresent`
 

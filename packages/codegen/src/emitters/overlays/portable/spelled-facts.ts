@@ -67,7 +67,7 @@ function spelledText(kind: string, spelled: readonly (string | null)[], refuse: 
 
 export function portableSpellingOf(entry: ReadEntry, model: SlotModel, routes: GrammarRoutes, bodyOf: (kind: string) => Body | undefined): PortableSpelling {
 	const refuse = (why: string): never => {
-		throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', ownerKind: entry.kind, message: `${entry.kind} as ${entry.vocab} is a fact its container spells, but ${why}`, details: { vocab: entry.vocab } });
+		throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', ownerKind: entry.kind, message: `${entry.kind} as ${entry.vocab} is a fact ${entry.stated === undefined ? 'its container' : 'an item of its own list'} spells, but ${why}`, details: { vocab: entry.vocab } });
 	};
 	const vocabOf = (kind: string): string => routes.vocabOf.get(kind) ?? refuse(`${kind}, a kind its item holds, reads as no path`);
 	const routesOf = (holder: string): readonly { readonly slot: string; readonly route: SlotRoute }[] =>

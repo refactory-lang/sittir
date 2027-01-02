@@ -331,10 +331,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const [holder, holderKind] = container === undefined ? (['node', kind] as const) : (['container', container] as const);
 		placedNames.set(key, name);
 		const body: Statement[] = [];
+		const statingPath = facts.filter((fact) => fact.path !== undefined);
+		const picked = (fact: Fact): boolean => statesItself(fact) && statingPath.length === 1 && statingPath[0] === fact;
 		scoped(body, () => {
 			const itemLists = new Map<string, string>();
+			const slotOf = (fact: Fact): string => `${fact.slot}:${fact.items.slots[holderKind]}`;
 			facts.forEach((fact, i) => {
-				const slot = `${fact.slot}:${fact.items.slots[holderKind]}`;
+				const slot = slotOf(fact);
 				let items = itemLists.get(slot);
 				if (items === undefined) {
 					items = `${fact.slot}_items`;
@@ -343,12 +346,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				}
 				readingList(items);
 				const item = id('decoration');
-				const free = facts.slice(0, i).map((_, j) => binary(id('position'), '!==', id(`index${j}`)));
+				const free = facts.slice(0, i).flatMap((other, j) => (slotOf(other) === slot ? [binary(id('position'), '!==', id(`index${j}`))] : []));
 				const same = fact.same === undefined ? [] : [call(value('sameText'), call(value('textsOf'), listOf(reachedBy(fact.same.item, undefined, 'decoration')), fixed()), call(value('textsOf'), listOf(reachedBy(fact.same.node, kind)), fixed()))];
 				const holds = and([call(value('isNode'), item), ...free, paren(planOf(fact.test, { node: 'decoration' })), ...same]);
 				const found = call(dot(id(items), 'findIndex'), lambda(holds, 'decoration', 'position'));
 				const earlier = facts.flatMap((other, j) => (j < i && other.name === fact.name ? [binary(id(`index${j}`), '>=', num(0))] : []));
-				const gates = [...(fact.own === undefined ? [] : [paren(planOf(fact.own, { node: 'node', kind }))]), ...(earlier.length === 0 ? [] : [not(paren(or(earlier)))])];
+				const gates = [...(fact.own === undefined || picked(fact) ? [] : [paren(planOf(fact.own, { node: 'node', kind }))]), ...(earlier.length === 0 ? [] : [not(paren(or(earlier)))])];
 				body.push(constant(`index${i}`, gates.length === 0 ? found : ternary(and(gates), found, t.unaryExpression({ operator: '-', argument: num(1) }))));
 				const spelled = fact.spelled === undefined || fact.same !== undefined ? t.array() : call(value('textsOf'), listOf(reachedBy([fact.spelled], undefined, 'decoration')), fixed());
 				body.push(constant(`fact${i}`, call(value('factAt'), id(`index${i}`), lambda(spelled, 'position'))));

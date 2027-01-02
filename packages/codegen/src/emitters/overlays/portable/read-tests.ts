@@ -264,7 +264,7 @@ function statedPlanOf(entry: ReadEntry, { list, predicates, children }: StatedTe
 	const same = sameTextOf(entry, predicates, model, subjectOf);
 	if (typeof refused === 'string' || typeof same === 'string') return typeof refused === 'string' ? refused : (same as string);
 	const of = [...new Map((parts as QueryPlan<QuerySubject>[]).map((part) => [JSON.stringify(part), part])).values()];
-	return { items, of: of.length === 1 ? of[0]! : { op: 'and', of }, ...(same === undefined ? {} : { same }) };
+	return { items, of: allOf(of), ...(same === undefined ? {} : { same }) };
 }
 
 function statedConditionOf(...given: Parameters<typeof statedPlanOf>): PortableCondition | string {
@@ -374,6 +374,10 @@ function spelledIn(test: QueryPlan<QuerySubject>): Pick<PortableFact, 'spelled'>
 	return spelled !== undefined && others.every((other) => sameJson([spelled, other])) ? { spelled } : {};
 }
 
+const allOf = (plans: readonly QueryPlan<QuerySubject>[]): QueryPlan<QuerySubject> => (plans.length === 1 ? plans[0]! : { op: 'and', of: plans });
+
+const ownTestOf = (conditions: readonly PortableCondition[]): Pick<PortableFact, 'own'> => (conditions.length === 0 ? {} : { own: allOf(conditions.map(({ via, plan }) => loweredPlan(via, plan))) });
+
 const statementOf = ({ claim, vocab }: ReadEntry, writtenPath: (path: string) => string): Pick<PortableFact, 'name' | 'path' | 'modifier'> => ({
 	name: claim.modifier ?? writtenPath(vocab).replace(/^.*\./, ''),
 	...(claim.modifier === undefined ? { path: vocab } : { modifier: claim.modifier })
@@ -382,6 +386,7 @@ const statementOf = ({ claim, vocab }: ReadEntry, writtenPath: (path: string) =>
 export function ownFactOf(
 	entry: ReadEntry,
 	stated: StatedTests,
+	besides: readonly PortableCondition[],
 	model: SlotModel,
 	subjectOf: SlotSubjectOf,
 	typeOf: TypeOf,
@@ -393,7 +398,7 @@ export function ownFactOf(
 	const plan = slot === undefined ? `no slot of ${entry.vocab} holds its list ${list}` : statedPlanOf(entry, stated, model, subjectOf, typeOf);
 	if (typeof plan === 'string' || slot === undefined)
 		throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `${entry.kind} as ${entry.vocab} is stated by an item of its own list, but ${plan as string}`, details: { vocab: entry.vocab } });
-	return { ...statementOf(entry, writtenPath), slot, items: plan.items, test: plan.of, ...spelledIn(plan.of), ...(plan.same === undefined ? {} : { same: plan.same }) };
+	return { ...statementOf(entry, writtenPath), slot, items: plan.items, test: plan.of, ...ownTestOf(besides), ...spelledIn(plan.of), ...(plan.same === undefined ? {} : { same: plan.same }) };
 }
 
 export function portableFactOf(
@@ -412,14 +417,13 @@ export function portableFactOf(
 	const [container] = entry.claim.within;
 	if (container === undefined || container === WILDCARD) return refuse('its claim names no container');
 	if (placed.some((condition) => condition.up !== 1)) return refuse('its tests reach past its container');
-	const own = test.filter((condition) => condition.up === 0).map((condition) => loweredPlan(condition.via, condition.plan));
 	if (!sameJson(placed.map((condition) => condition.via[0]))) return refuse('its tests reach more than one slot of its container');
 	const site = entry.claim.predicates.find((predicate) => predicate.subject?.up === 1)?.subject?.down[0];
 	const held = site === undefined ? undefined : heldSteps(model, container, site);
 	const slot = held === undefined ? undefined : slotAt(container, held[0]!.slot.name);
 	if (slot === undefined) return refuse(`no slot of ${container} holds the items it tests`);
 	const plans = placed.map((condition) => loweredPlan(condition.via.slice(1), condition.plan));
-	const tested: QueryPlan<QuerySubject> = plans.length === 1 ? plans[0]! : { op: 'and', of: plans };
+	const tested = allOf(plans);
 	const { compared } = testedFactsOf(entry);
 	if (compared.length > 1) return refuse('it compares more than one pair of captures');
 	const same = compared.map((predicate) => {
@@ -436,7 +440,7 @@ export function portableFactOf(
 		slot,
 		items: { slots: placed[0]!.via[0]!.slots },
 		test: tested,
-		...(own.length === 0 ? {} : { own: own.length === 1 ? own[0]! : { op: 'and', of: own } }),
+		...ownTestOf(test.filter((condition) => condition.up === 0)),
 		...spelledIn(tested),
 		...(same === undefined ? {} : { same })
 	};

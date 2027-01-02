@@ -1668,7 +1668,7 @@ One step of the way from a node to the text a fact compares (`PortableFact::same
 
 ### `packages/types/src/query-plan.ts::PortableFact`
 
-What an item of a list says of a node: a path or a modifier the node reads as when the list has an item the test holds for, with the slot that spells the fact and the two texts that must be the same. The list is that of the node around it (`container`, with a test on the node itself when there is one), or, without a `container`, the node's own. python's `@property` above a method makes it an accessor, and `@x.setter` does only when `x` is the method's name. A reader takes the item out of the slot and keeps its place, and a build writes it back.
+What an item of a list says of a node: a path or a modifier the node reads as when the list has an item the test holds for, with the test on the node itself when there is one (`own`), the slot that spells the fact and the two texts that must be the same. The list is that of the node around it (`container`), or, without a `container`, the node's own. python's `@property` above a method makes it an accessor, and `@x.setter` does only when `x` is the method's name. A reader takes the item out of the slot and keeps its place, and a build writes it back.
 
 ### `packages/types/src/vocabulary/features/static-storage/declaration.ts::Declaration`
 

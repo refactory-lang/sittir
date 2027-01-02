@@ -8,7 +8,7 @@ import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-
 import type { QueryPlan, SlotSubject } from '@semmetree/types';
 import { grammarNodeTypeName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, REFUSED_WORDS_FILE } from '@semmetree/model/grammars';
-import { storageNodeOf, surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
+import { hasOptionalElements, storageNodeOf, surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
 import { isSlotBearingCompound } from '../../../compiler/model/shared.ts';
 import { chainStepsOf } from '../../../compiler/model/wrapper-chain.ts';
 import { membershipKindsOf } from '../../membership.ts';
@@ -86,11 +86,17 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const literals = [...valueTokensOf(routes, new Map(fixedText))].sort();
 	const modifierTest = (entry: ReadEntry) => readTest({ ...entry, guards: undefined });
 	const written = (path: string): string => writtenPath(input.vocabulary, path);
-	const ownSlotAt = (kind: string, slot: string): string | undefined => routes.slots.get(kind)?.find((route) => route.route === 'slot' && route.path.length === 1 && route.path[0]!.slot === slot)?.name;
+	const ownRouteAt = (kind: string, slot: string): string | undefined => routes.slots.get(kind)?.find((route) => route.route === 'slot' && route.path.length === 1 && route.path[0]!.slot === slot)?.name;
+	const ownSlotAt = (kind: string, slot: string): string | undefined => {
+		const node = nodeMap.nodes.get(kind);
+		const held = node === undefined ? undefined : storageNodeOf(node).slots.find(({ name }) => name === slot);
+		if (held !== undefined && hasOptionalElements(held)) throw new Error(`portable: an item of ${kind}'s own list ${slot} states what the node is, but that list can have holes, which an item's place doesn't count`);
+		return ownRouteAt(kind, slot);
+	};
 	const factOf = (entry: ReadEntry) =>
 		entry.stated === undefined
 			? portableFactOf(entry, entry.claim.modifier === undefined ? readTest(entry) : modifierTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name, written)
-			: ownFactOf(entry, entry.stated, input.model, slotSubjectOf(nodeMap), typeOf, ownSlotAt, written);
+			: ownFactOf(entry, entry.stated, readTest({ ...entry, stated: undefined, ...(entry.claim.modifier === undefined ? {} : { guards: undefined }) }), input.model, slotSubjectOf(nodeMap), typeOf, ownSlotAt, written);
 	const typesOf = (kind: string): readonly number[] => [...new Set(membershipKindsOf([kind], nodeMap).flatMap((member) => typeOf(member) ?? []))];
 	const flags = new Map<number, ReadonlyMap<string, QueryPlan | null>>();
 	const plansByKind = new Map<string, ReadonlyMap<string, QueryPlan | null>>();

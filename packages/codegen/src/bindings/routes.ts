@@ -834,20 +834,20 @@ function guardedByBase(input: GrammarInput, kind: string, entries: readonly Read
 }
 
 function statedByItem(model: SlotModel, entry: ReadEntry): ReadEntry {
-	const { claim, kind } = entry;
-	if (claim.within.length > 0) return entry;
-	const inList = (selector: SlotSelector): boolean => {
-		const held = heldSteps(model, kind, selector);
-		return held?.length === 1 && held[0]!.slot.multiple && slotAnchor(model, kind, selector) === null;
+	const { claim, kind, children } = entry;
+	const listOf = (subject: CaptureSite | null): string | undefined => {
+		const [first] = subject?.up === 0 ? subject.down : [];
+		const held = first === undefined ? undefined : heldSteps(model, kind, first);
+		return first !== undefined && held?.length === 1 && held[0]!.slot.multiple && slotAnchor(model, kind, first) === null ? JSON.stringify(first) : undefined;
 	};
-	const list = claim.predicates.flatMap((predicate) => {
-		const [first, ...inside] = predicate.subject?.up === 0 ? predicate.subject.down : [];
-		return first !== undefined && inside.length > 0 && comparedText(predicate) !== undefined && inList(first) ? [first] : [];
-	})[0];
-	if (list === undefined) return entry;
-	const onItem = ({ subject }: { readonly subject: CaptureSite | null }): boolean => subject?.up === 0 && JSON.stringify(subject.down[0]) === JSON.stringify(list);
-	const { true: predicates = [], false: others = [] } = Object.groupBy(claim.predicates, (predicate) => `${onItem(predicate)}`);
-	return { ...entry, claim: { ...claim, predicates: others }, children: entry.children.filter((child) => !onItem(child)), stated: { list, predicates, children: entry.children.filter(onItem) } };
+	const comparing = claim.within.length > 0 ? undefined : claim.predicates.find(({ subject }) => listOf(subject) !== undefined && subject!.down.length > 1);
+	const stating = comparing === undefined ? undefined : listOf(comparing.subject);
+	const [[apart, tests] = [undefined, []]] = [...Map.groupBy([...claim.predicates, ...children], ({ subject }) => listOf(subject))].filter(([list, held]) => list !== undefined && list !== stating && held.length > 1);
+	if (apart !== undefined)
+		throw new Error(`bindings: ${claim.vocab}'s claim on ${kind} has ${tests.length} tests on one item of its list (${apart}) and compares no text inside it; a read test would find them on different items`);
+	if (comparing === undefined) return entry;
+	const { true: predicates = [], false: others = [] } = Object.groupBy(claim.predicates, ({ subject }) => `${listOf(subject) === stating}`);
+	return { ...entry, claim: { ...claim, predicates: others }, children: children.filter(({ subject }) => listOf(subject) !== stating), stated: { list: comparing.subject!.down[0]!, predicates, children: children.filter(({ subject }) => listOf(subject) === stating) } };
 }
 
 type Declares = (path: string, slot: string) => boolean;

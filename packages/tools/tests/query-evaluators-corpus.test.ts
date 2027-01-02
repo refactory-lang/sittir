@@ -81,6 +81,9 @@ function plansOf(slot: SlotSubject, subjects: readonly PlanSubjects[], slotsOf: 
 	];
 }
 
+/** The slots of a node whose texts a plan compares; a place inside a value lies within the value's text. */
+const comparedIn = (plan: QueryPlan, slot: SlotSubject): readonly SlotSubject[] => (plan.op === 'eq' || plan.op === 'match' ? [slot] : plan.op === 'child' && plan.same !== undefined ? [slot, ...plan.same.node] : []);
+
 type Node = any;
 const isHolder = (node: Node): boolean => typeof node === 'object' && typeof node.$query === 'function';
 const holdersOf = (root: Node): readonly Node[] => [root, ...root.$query().$descendants].filter(isHolder);
@@ -111,7 +114,7 @@ async function askingOf(grammar: string, nodeStorage: Storage) {
 					subjects.forEach((held, i) => {
 						asked++;
 						if (holds(plan, held) === native[i]) return;
-						if ((plan.op === 'eq' || plan.op === 'match') && !held.texts(slot).every(textCompared)) return;
+						if (comparedIn(plan, slot).some((subject) => !held.texts(subject).every(textCompared))) return;
 						const { slots: _, ...shown } = plan as any;
 						const key = `${kindNames.get(kind)}.${slotRowsOf(hooks.slots, kind)[at]![0]} ${plan.op}`;
 						if (!differing.has(key)) differing.set(key, `${name}: ${JSON.stringify(shown)}: Rust ${native[i]}, JavaScript holds ${JSON.stringify(held.texts(slot))}`);
