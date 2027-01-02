@@ -1339,9 +1339,13 @@ With leading options (`leadingOptionsOf` for a spread kind, the list's option ke
 
 ### `packages/codegen/src/emitters/from.ts::assertItemConfigApart`
 
-Fails generation (`list-item-shares-key`) when a list's one item kind with a config has a key that is also the list's: the key its items go under, or one of its options. A config without a tag is told apart by its keys. With the list's own key it is the list, with an item's key it is an item, so a key both have would be decided in silence. The message names the list, the item kind and the key.
+Fails generation (`list-item-shares-key`) when an item's config that needs no tag (`untaggedItemsOf`) has a key that is also the list's: the key its items go under, or one of its options. Such a config is told apart by its keys. With the list's own key it is the list, with an item's key it is an item, so a key both have would be decided in silence. With an option's name the builder's type reads `{ delimiter: x }` as options, where a group's seat reads it as the group. The message names the list, the item kind and the key.
 
-A list that holds its own kind is left out. There the two configs always share the key, and the place decides: a config given alone is the list, and one beside other items is an item (csharp's `tuple_pattern`). A list with several item kinds that have a config needs a tag on each, so no key decides anything there.
+A list that holds its own kind is left out. There the two configs always share the key, and the place decides: a config given alone is the list, and one beside other items is an item (csharp's `tuple_pattern`).
+
+### `packages/codegen/src/emitters/from.ts::untaggedItemsOf`
+
+The item kinds of a list whose config may stand among the items without a `$type`: the one item kind with a config when there is only one, otherwise the groups that the list's builder takes as configs (`emittedElementsSeats`), as rust's `attributed_parameter` among the kinds of a parameter. Any other config needs its tag, so its keys decide nothing.
 
 ### `packages/codegen/src/emitters/from.ts::emitRepeatedChildrenFrom`
 

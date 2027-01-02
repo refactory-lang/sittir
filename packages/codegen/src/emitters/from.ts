@@ -34,6 +34,7 @@ import { classifyFactoryShape, resolveSingleFieldFactorySlot, bareTextSlot, clas
 import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, foldSlotsOf, separatedListSurface, spellingTypeOf, listOptionKeys, nameWordTypesOf, reservedWordTypeOf, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
+import { configKeysOf, emittedElementsSeats } from '../compiler/model/sub-factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
 import { AbstractAssembledCompound, AssembledList, AssembledPattern, AssembledEnum, AssembledKeyword, AssembledPunctuation, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { CodegenEmitter } from './emitter.ts';
@@ -651,20 +652,27 @@ function kindDiscriminantCheck(
 	return kindDiscriminantExpr(kind, nodeMap, kindEntries);
 }
 
-function assertItemConfigApart(kind: string, slot: AssembledNonterminal, optionKeys: readonly string[], nodeMap: NodeMap): void {
+function untaggedItemsOf(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly AssembledNode[] {
 	const { branchKinds } = slotResolverKinds(slot, nodeMap);
-	const item = branchKinds.length === 1 ? nodeMap.nodes.get(branchKinds[0]!) : undefined;
-	const itemStorage = item === undefined ? undefined : storageNodeOf(item);
-	if (item === undefined || !(itemStorage instanceof AbstractAssembledCompound) || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) return;
-	const shared = itemStorage.slots.map((held) => held.propertyName).find((key) => key === slot.propertyName || optionKeys.includes(key));
-	if (shared === undefined) return;
-	throw emitShapeFailure({
-		code: 'list-item-shares-key',
-		ownerKind: kind,
-		slotName: slot.propertyName,
-		message: `${kind}: the one item kind with a config, '${item.kind}', has a key '${shared}', which is the list's own; a config with that key could be the list or one item`,
-		proposal: `name the slot '${shared}' of '${item.kind}' otherwise`
-	});
+	const only = branchKinds.length === 1 ? nodeMap.nodes.get(branchKinds[0]!) : undefined;
+	const groups = emittedElementsSeats(node, nodeMap, kindEntries).filter((seat) => seat.slot.propertyName === slot.propertyName);
+	return only === undefined ? groups.map((seat) => seat.group) : [only];
+}
+
+function assertItemConfigApart(kind: string, slot: AssembledNonterminal, optionKeys: readonly string[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
+	const node = nodeMap.nodes.get(kind);
+	if (node === undefined || holdsOwnKind(node, nodeMap)) return;
+	for (const item of untaggedItemsOf(node, slot, nodeMap, kindEntries)) {
+		const shared = configKeysOf(item).find((key) => key === slot.propertyName || optionKeys.includes(key));
+		if (shared === undefined) continue;
+		throw emitShapeFailure({
+			code: 'list-item-shares-key',
+			ownerKind: kind,
+			slotName: slot.propertyName,
+			message: `${kind}: an item may be given as a config of '${item.kind}' without a tag, and '${item.kind}' has a key '${shared}', which is the list's own; a config with that key could be the list or one item`,
+			proposal: `name the slot '${shared}' of '${item.kind}' otherwise`
+		});
+	}
 }
 
 const memberOf = (name: string): string => (quoteKey(name) === name ? `.${name}` : `[${asciiJson(name)}]`);
@@ -785,7 +793,7 @@ function emitRepeatedChildrenFrom(
 ): CoercerBlock {
 	const { nodeMap } = ctx;
 	const items = (given: string): string => childFromInput(nodeMap.nodes.get(kind)!, { slot, multiple: true }, given, functions) ?? `(${given} as unknown as Parameters<typeof ${factory}>)`;
-	assertItemConfigApart(kind, slot, leadingOptions?.keys ?? [], nodeMap);
+	assertItemConfigApart(kind, slot, leadingOptions?.keys ?? [], nodeMap, kindEntries);
 	return emitRestParamFromResolver(
 		fn,
 		factory,
@@ -918,7 +926,7 @@ function emitSeparatedListFrom(
 
 	const leadingOptions: LeadingOptions | undefined =
 		surface.optionsType === undefined ? undefined : { type: surface.optionsType, keys: listOptionKeys(surface) };
-	assertItemConfigApart(node.kind, contentSlot, leadingOptions?.keys ?? [], nodeMap);
+	assertItemConfigApart(node.kind, contentSlot, leadingOptions?.keys ?? [], nodeMap, kindEntries);
 
 	return [emitRestParamFromResolver(
 		fn,
