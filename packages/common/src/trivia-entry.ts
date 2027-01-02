@@ -1,4 +1,5 @@
-import type { EngineIdentity, TriviaEntry, TriviaFacts } from '@semmetree/types';
+import type { TriviaEntry, TriviaFacts } from '@semmetree/types';
+import type { EngineHandle } from './engine-scope.ts';
 import { refuseForeignEntry } from './built-arena.ts';
 import { spelledForm } from './interior.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
@@ -8,13 +9,13 @@ export function refuseInnerSide(facts: TriviaFacts, kind: string): void {
 	if (!facts.innerKinds.has(kind)) throw new Error(`trivia: ${kind} has no inner site; attach to a child with leading/trailing`);
 }
 
-export function triviaEntryOf(item: unknown, holder: EngineIdentity): TriviaEntry {
-	const facts: TriviaFacts = holder.trivia;
+export function triviaEntryOf(item: unknown, handle: EngineHandle): TriviaEntry {
+	const facts: TriviaFacts = handle.trivia ?? handle.current.trivia;
 	if (typeof item === 'string') return textEntryOf(item, facts);
 	if (typeof item !== 'number' && !isNode(item)) {
 		throw new Error(`trivia: an entry is a node, a whitespace kind or a comment's text, not ${JSON.stringify(item)}`);
 	}
-	if (typeof item !== 'number') refuseForeignEntry(item, holder);
+	if (typeof item !== 'number') refuseForeignEntry(item, handle.current);
 	refuseNoExtra(typeof item === 'number' ? item : item.$type, facts);
 	return item as TriviaEntry;
 }

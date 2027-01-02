@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import { portableOn } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 import { buildStringEnd } from '../src/factories/raw.ts';
@@ -67,11 +68,15 @@ describe.each([
 });
 
 describe('a built string end', () => {
-	it.each([['\n'], ['\n\n'], ['\r'], ['a\n'], ['\\\\\n\n']])('refuses the content %j, since the scanner only passes a line break straight after a backslash', (content) => {
-		expect(() => buildStringEnd({}, { content, quote: '"' })).toThrow('string_end.content: text does not match pattern');
+	it.each([['\n'], ['\n\n'], ['\r'], ['a\n'], ['\\\\\n\n']])('refuses the content %j, since the scanner only passes a line break straight after a backslash', async (content) => {
+		using engine = await createEngine(python, { api: 'strict' });
+		const builders = scopeBuilders(engine, { buildStringEnd });
+		expect(() => builders.buildStringEnd({}, { content, quote: '"' })).toThrow('string_end.content: text does not match pattern');
 	});
 
-	it.each([['\\\n'], ['\\\r\n'], ['\\\r'], ['\\\\\n'], ['']])('builds the content %j', (content) => {
-		expect(() => buildStringEnd({}, { content, quote: '"' })).not.toThrow();
+	it.each([['\\\n'], ['\\\r\n'], ['\\\r'], ['\\\\\n'], ['']])('builds the content %j', async (content) => {
+		using engine = await createEngine(python, { api: 'strict' });
+		const builders = scopeBuilders(engine, { buildStringEnd });
+		expect(() => builders.buildStringEnd({}, { content, quote: '"' })).not.toThrow();
 	});
 });

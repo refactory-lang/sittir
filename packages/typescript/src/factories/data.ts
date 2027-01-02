@@ -100,6 +100,61 @@ export const _delimited_buildCommentBlock: DelimitedSpec = {
 	host: '$r'
 };
 
+export const buildImport: TSKindId.Import = TSKindId.Import;
+
+export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
+
+export const buildOptionalChain: TSKindId.OptionalChain = TSKindId.OptionalChain;
+
+export const buildThis: TSKindId.This = TSKindId.This;
+
+export const buildSuper: TSKindId.Super = TSKindId.Super;
+
+export const buildTrue: TSKindId.True = TSKindId.True;
+
+export const buildFalse: TSKindId.False = TSKindId.False;
+
+export const buildNull: TSKindId.Null = TSKindId.Null;
+
+export const buildUndefined: TSKindId.Undefined = TSKindId.Undefined;
+
+export const buildOverrideModifier: TSKindId.OverrideModifier = TSKindId.OverrideModifier;
+
+export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
+
+export const buildEmptyMember: TSKindId.EmptyMember = TSKindId.EmptyMember;
+
+export const buildOptionalChainMarker: TSKindId.OptionalChainMarker = TSKindId.OptionalChainMarker;
+
+export const buildMetaPropertyNewTarget: TSKindId.MetaPropertyNewTarget = TSKindId.MetaPropertyNewTarget;
+
+export const buildMetaPropertyImportMeta: TSKindId.MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
+
+export const buildAutomaticSemicolon: TSKindId.AutomaticSemicolon = TSKindId.AutomaticSemicolon;
+
+export const buildOutModifier: TSKindId.OutModifier = TSKindId.OutModifier;
+
+export const buildFunctionSignatureAutomaticSemicolon: TSKindId.FunctionSignatureAutomaticSemicolon =
+	TSKindId.FunctionSignatureAutomaticSemicolon;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
+export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
+
 export function buildProgram$data(config: Partial<T.Program.Config>): Pick<T.Program, '_shebang' | '_statements'> {
 	const _shebang = config.shebang;
 	const _statements = listStorage<NonNullable<T.Program['_statements']>>(config.statements ?? [], kindIdStorage);
