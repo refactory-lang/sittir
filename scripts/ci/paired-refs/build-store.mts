@@ -36,9 +36,10 @@
 // bundle to it (storeBundle). A run measures with the bundles its own jobs
 // packed, so it needs none of them stored. Each fetched bundle leaves a directory named by its label
 // in <scratch-dir>.
-// prune deletes the assets older than <days> days whose label no directory in
-// <kept-dir> names, and each archive or manifest a day old that lacks its other
-// half, which a run that died while storing leaves.
+// prune deletes the assets of each bundle whose newest one is older than <days>
+// days and whose label no directory in <kept-dir> names, and each archive or
+// manifest a day old that lacks its other half, which a run that died while
+// storing leaves.
 // cap keeps the newest <count> bundles of each kind, and every label <kept-dir>
 // names: a kind is a grammar's addons of one profile or the compiled packages,
 // counted for master and for all other runs together apart, so no branch's
@@ -48,8 +49,8 @@
 // to a delete that took. A bundle's manifest goes first, and its archive stays
 // while the manifest cannot be deleted, so no manifest is left to name an
 // archive that is gone. A file still there is left with a warning. A cleaning
-// gives up after five files in a row, so it leaves the job time to upload, and
-// fails only when it has deleted nothing.
+// gives up once it has left five files, so it leaves the job time to upload,
+// and fails only when it has deleted nothing.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -172,6 +173,13 @@ export function loneHalves<A extends Asset>(assets: readonly A[], before: number
 	return assets.filter(({ name, created }) => halves.get(labelOf(name)) === 1 && Date.parse(created) < before);
 }
 
+export function agedAssets<A extends Asset>(assets: readonly A[], before: number, loneBefore: number, keep: ReadonlySet<string>): A[] {
+	const newest = new Map<string, number>();
+	for (const { name, created } of assets) newest.set(labelOf(name), Math.max(newest.get(labelOf(name)) ?? 0, Date.parse(created)));
+	const lone = new Set(loneHalves(assets, loneBefore));
+	return assets.filter((asset) => lone.has(asset) || (!keep.has(labelOf(asset.name)) && newest.get(labelOf(asset.name))! < before));
+}
+
 export function readScopes(context: StoreContext, tree: string | undefined): ReadScope[] {
 	if (isMasterPush(context) || headOf(context) === undefined) return [{ scope: '', tree: null }];
 	const trees = [...new Set([tree, ...TRUSTED])];
@@ -233,7 +241,7 @@ export interface AssetRemover {
 
 const DELETE_TRIES = 3;
 const DELETE_WAIT_MS = 2_000;
-const GIVE_UP_AFTER = 5;
+const FILES_LEFT_AT_MOST = 5;
 
 async function removed(asset: string, remover: AssetRemover): Promise<'pruned' | 'already deleted'> {
 	for (let tried = 1; ; tried++) {
@@ -252,21 +260,20 @@ export async function deleteAssets(assets: readonly { readonly asset: string; re
 	const bundles = Map.groupBy(assets, ({ name }) => labelOf(name));
 	const order = ({ name }: { readonly name: string }): number => (name.endsWith('.manifest.json') ? 0 : 1);
 	let gone = 0;
-	let failedInARow = 0;
+	let left = 0;
 	for (const files of bundles.values()) {
 		for (const { asset, name } of files.toSorted((a, b) => order(a) - order(b))) {
 			try {
 				say(`${await removed(asset, remover)} ${name}`);
 				gone++;
-				failedInARow = 0;
 			} catch (err) {
 				say(`::warning::could not delete ${name}: ${stderrOf(err).trim() || String(err)}`);
-				failedInARow++;
+				left++;
 				break;
 			}
 		}
-		if (failedInARow === GIVE_UP_AFTER) {
-			say(`::warning::gave up after ${GIVE_UP_AFTER} files in a row could not be deleted`);
+		if (left === FILES_LEFT_AT_MOST) {
+			say(`::warning::gave up: ${left} files could not be deleted`);
 			break;
 		}
 	}
@@ -405,10 +412,7 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const window = wholeArgument(days);
 		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
 		const cutoff = Date.now() - window * DAY_MS;
-		const assets = releaseAssets();
-		const lone = new Set(loneHalves(assets, Date.now() - DAY_MS));
-		const old = assets.filter((row) => lone.has(row) || (!keep.has(labelOf(row.name)) && Date.parse(row.created) < cutoff));
-		await deleteAssets(old, releaseRemover, console.log);
+		await deleteAssets(agedAssets(releaseAssets(), cutoff, Date.now() - DAY_MS, keep), releaseRemover, console.log);
 	} else if (action === 'cap') {
 		const [count, kept, mode] = args;
 		const perKind = wholeArgument(count);

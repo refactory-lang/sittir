@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deleteAssets, labelsOverCap, loneHalves, readScopes, storeBundle, storeBundles, StoreFull, uploadable, writableLabel, writeScope, type BundleStore, type StoreContext } from './build-store.mts';
+import { agedAssets, deleteAssets, labelsOverCap, loneHalves, readScopes, storeBundle, storeBundles, StoreFull, uploadable, writableLabel, writeScope, type BundleStore, type StoreContext } from './build-store.mts';
 
 const LABEL = 'rust-release-linux-arm64-0123456789abcdef0123456789abcdef';
 const masterPush: StoreContext = { eventName: 'push', ref: 'refs/heads/master', sha: 'a'.repeat(40), pullRequestHead: undefined };
@@ -222,9 +222,16 @@ test("a bundle's manifest goes first, and its archive stays while the manifest c
 	assert.deepEqual(run.tried, ['a.manifest.json', 'a.manifest.json', 'a.manifest.json', 'b.manifest.json', 'b.tar.gz']);
 });
 
-test('a cleaning gives up after five files in a row cannot be deleted', async () => {
-	const run = await cleaned(named('ok', 'b', 'c', 'd', 'e', 'f', 'g', 'h'), (asset) => (asset === 'ok' ? undefined : 'gh: Server Error (HTTP 502)'));
-	assert.equal(run.tried.length, 16);
-	assert.equal(run.said.at(-1), '::warning::gave up after 5 files in a row could not be deleted');
+test('a cleaning gives up once it has left five files, however many it deleted between them', async () => {
+	const run = await cleaned(named('b', 'ok1', 'c', 'ok2', 'd', 'e', 'f', 'g'), (asset) => (asset.startsWith('ok') ? undefined : 'gh: Server Error (HTTP 502)'));
+	assert.deepEqual(run.tried.filter((asset, at) => run.tried.indexOf(asset) === at), ['b', 'ok1', 'c', 'ok2', 'd', 'e', 'f']);
+	assert.equal(run.said.at(-1), '::warning::gave up: 5 files could not be deleted');
 	await assert.rejects(cleaned(named('b', 'c', 'd', 'e', 'f', 'g'), () => 'gh: Forbidden (HTTP 403)'), /none of 6 files could be deleted/);
+});
+
+test('a bundle is as old as its newest file, so a cutoff between its two halves takes neither', () => {
+	const at = (name: string, day: number) => ({ name, created: new Date(Date.UTC(2026, 0, day)).toISOString() });
+	const rows = [at('a.tar.gz', 1), at('a.manifest.json', 3), at('old.tar.gz', 1), at('old.manifest.json', 1), at('kept.tar.gz', 1), at('kept.manifest.json', 1), at('lone.tar.gz', 3)];
+	const day = (of: number) => Date.UTC(2026, 0, of);
+	assert.deepEqual(agedAssets(rows, day(2), day(4), new Set(['kept'])).map(({ name }) => name), ['old.tar.gz', 'old.manifest.json', 'lone.tar.gz']);
 });
