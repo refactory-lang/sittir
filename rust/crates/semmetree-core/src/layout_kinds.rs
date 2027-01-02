@@ -38,6 +38,13 @@ impl LayoutKinds {
         self.0 == 0
     }
 
+    /// Whether the set names kinds that break the line and none that keeps it,
+    /// so that a gap it speaks for can't stay on one line.
+    #[must_use]
+    pub const fn only_breaks(self) -> bool {
+        self.0 != 0 && self.0 & (Self::TIGHT.0 | Self::SPACE.0 | Self::TAB.0) == 0
+    }
+
     #[must_use]
     pub const fn is_single(self) -> bool {
         self.0 != 0 && self.0.is_power_of_two()
