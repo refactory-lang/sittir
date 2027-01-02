@@ -15,7 +15,7 @@ export interface KindFunction<Source extends KindSource> {
 
 export const KIND = ['kind', 'number'] as const;
 
-export const kindIdLiteral = ({ id, member }: KindEnumEntry): string => `${id} /* ${member} */`;
+export const kindIdLiteral = ({ id, member, nameless }: KindEnumEntry): string => (nameless === true ? String(id) : `${id} /* ${member} */`);
 
 export const answering = (value: string | undefined): string | undefined => (value === undefined ? undefined : `return ${value};`);
 

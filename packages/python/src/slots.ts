@@ -22,8 +22,8 @@ export function visitSlots(
 		case 225 /* Yield */:
 		case 231 /* Type */:
 		case 300 /* ExceptClauseException */:
-		case 321 /* UnionMember */:
-		case 326 /* SimplePatternKeyValuePattern */:
+		case 321:
+		case 326:
 		case 380 /* AsPatternTarget */:
 			return visit('content', '_content', 0, false);
 		case 91 /* IntegerHexLong */:
@@ -225,9 +225,9 @@ export function visitSlots(
 			return visit('decorators', '_decorators', 0, false) && visit('definition', '_definition', 1, false);
 		case 190 /* DottedName */:
 		case 236 /* MemberType */:
-		case 316 /* DecoratorDottedName */:
-		case 317 /* DecoratorQualifier */:
-		case 327 /* DottedNameKeyValuePattern */:
+		case 316:
+		case 317:
+		case 327:
 			return visit('qualifier', '_qualifier', 0, false) && visit('name', '_name', 1, false);
 		case 193 /* CaseAsPattern */:
 			return visit('casePattern', '_case_pattern', 0, false) && visit('identifier', '_identifier', 1, false);
@@ -377,7 +377,7 @@ export function visitSlots(
 			return visit('module', '_module', 0, false) && visit('name', '_name', 1, false);
 		case 314 /* ComparisonOperatorComparator */:
 			return visit('operators', '_operators', 0, false) && visit('primaryExpression', '_primary_expression', 1, false);
-		case 318 /* DecoratorKeyword */:
+		case 318:
 			return visit('name', '_name', 0, false);
 		case 328 /* DecoratorPlain */:
 			return visit('path', '_path', 0, false);
@@ -422,8 +422,8 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 225 /* Yield */:
 		case 231 /* Type */:
 		case 300 /* ExceptClauseException */:
-		case 321 /* UnionMember */:
-		case 326 /* SimplePatternKeyValuePattern */:
+		case 321:
+		case 326:
 		case 380 /* AsPatternTarget */:
 			return accessor === 'content' ? 0 : undefined;
 		case 91 /* IntegerHexLong */:
@@ -614,9 +614,9 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 			return accessor === 'decorators' ? 0 : accessor === 'definition' ? 1 : undefined;
 		case 190 /* DottedName */:
 		case 236 /* MemberType */:
-		case 316 /* DecoratorDottedName */:
-		case 317 /* DecoratorQualifier */:
-		case 327 /* DottedNameKeyValuePattern */:
+		case 316:
+		case 317:
+		case 327:
 			return accessor === 'qualifier' ? 0 : accessor === 'name' ? 1 : undefined;
 		case 193 /* CaseAsPattern */:
 			return accessor === 'casePattern' ? 0 : accessor === 'identifier' ? 1 : undefined;
@@ -753,7 +753,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 			return accessor === 'module' ? 0 : accessor === 'name' ? 1 : undefined;
 		case 314 /* ComparisonOperatorComparator */:
 			return accessor === 'operators' ? 0 : accessor === 'primaryExpression' ? 1 : undefined;
-		case 318 /* DecoratorKeyword */:
+		case 318:
 			return accessor === 'name' ? 0 : undefined;
 		case 328 /* DecoratorPlain */:
 			return accessor === 'path' ? 0 : undefined;
@@ -799,8 +799,8 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 231 /* Type */:
 		case 291 /* ComprehensionClauses */:
 		case 300 /* ExceptClauseException */:
-		case 321 /* UnionMember */:
-		case 326 /* SimplePatternKeyValuePattern */:
+		case 321:
+		case 326:
 		case 380 /* AsPatternTarget */:
 			return slot === 0 ? '_content' : undefined;
 		case 91 /* IntegerHexLong */:
@@ -861,7 +861,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 143 /* ImportFromStatement */:
 			return slot === 0 ? '_lazy' : slot === 1 ? '_module' : slot === 2 ? '_content' : undefined;
 		case 144 /* ImportList */:
-		case 318 /* DecoratorKeyword */:
+		case 318:
 		case 331 /* Names */:
 			return slot === 0 ? '_name' : undefined;
 		case 145 /* AliasedImport */:
@@ -994,9 +994,9 @@ export function slotKey(kind: number, slot: number): string | undefined {
 			return slot === 0 ? '_decorators' : slot === 1 ? '_definition' : undefined;
 		case 190 /* DottedName */:
 		case 236 /* MemberType */:
-		case 316 /* DecoratorDottedName */:
-		case 317 /* DecoratorQualifier */:
-		case 327 /* DottedNameKeyValuePattern */:
+		case 316:
+		case 317:
+		case 327:
 			return slot === 0 ? '_qualifier' : slot === 1 ? '_name' : undefined;
 		case 193 /* CaseAsPattern */:
 			return slot === 0 ? '_case_pattern' : slot === 1 ? '_identifier' : undefined;

@@ -49,6 +49,13 @@ describe('the functions that answer for the slots of a kind', () => {
 		expect(slotNames()).toEqual(['key', 'value', 'negated']);
 	});
 
+	it('name a kind beside its id, and write a copy that has no name by its id alone', () => {
+		const entries = [{ id: PAIR, kind: 'pair', member: 'Pair' }, { id: TWIN, kind: '_pair_copy', member: 'PairCopy', nameless: true as const }];
+		const text = slotsModule([[PAIR, pair], [TWIN, pair]], entries);
+		expect(text).toContain(`case ${PAIR} /* Pair */:\n    case ${TWIN}:`);
+		expect(text).not.toContain('PairCopy');
+	});
+
 	it('answer for a language without slots', async () => {
 		const { visitSlots, slotMember, isSlotName, slotNames } = await loaded([]);
 		expect([visitSlots(PAIR, () => false), slotMember(PAIR, 0, 'and'), isSlotName('key'), slotNames()]).toEqual([true, 'and', false, []]);

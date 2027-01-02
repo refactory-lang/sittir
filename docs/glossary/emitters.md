@@ -11708,7 +11708,7 @@ The first parameter of every kind function, the one its `switch` reads.
 
 ### `packages/codegen/src/emitters/kind-functions.ts::kindIdLiteral`
 
-A kind id as generated source: the number with the member's name beside it.
+A kind id as generated source: the number with the member's name beside it, or the number alone for a kind without a name (`KindEnumEntry`'s `nameless`), such as a copy that folds into its source. `slots.ts` keeps such a copy's cases, since the generator reads a copy's slots back from there.
 
 ### `packages/codegen/src/emitters/kind-functions.ts::answering`
 
