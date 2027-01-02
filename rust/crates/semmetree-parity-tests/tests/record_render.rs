@@ -429,7 +429,7 @@ fn a_node_s_inside_is_its_own_and_its_first_item_keeps_its_leading_comment() {
     assert_eq!((tree.trivia_side(array, Inner).len(), commented(&tree.trivia_side(item, Leading))), (0, true), "object storage");
     let read = over
         .engine
-        .read_named(over.read, name, |records, at| {
+        .read_named(over.read, name, None, |records, at| {
             let item = first(&mut records.nodes(), at);
             (records.trivia_side(at, Inner).len(), commented(&records.trivia_side(item, Leading)))
         })

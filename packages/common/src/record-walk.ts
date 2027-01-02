@@ -2,7 +2,7 @@ import type { VisitPlaces } from '@semmetree/types';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { recordWordsOf, type Arena } from './built-arena.ts';
 import { arenaRefOf } from './built-ref.ts';
-import { refuseExpiredLink, type Link } from './handle.ts';
+import { refuseExpiredLink, type Link, type Routed } from './handle.ts';
 import type { ChunkWords, RecordWords } from './read.ts';
 import { decodeCell, decodeListCell, kindField, wordMaskOf, wordOf, type RecordCell } from './record-cell.ts';
 import { linkUnder, recordDelimiter } from './record-view.ts';
@@ -21,7 +21,7 @@ export function recordIn(arena: Arena, at: number, kind: number, holder: Link | 
 		arena,
 		kind,
 		at,
-		text: () => arena.standingText(at),
+		text: () => arena.standingText(at, holder, word, item),
 		link: () => (holder === null ? null : arena.linkTo(holder, word, item, at)),
 		view: () => arena.node(at, holder, word, item)
 	};
@@ -32,7 +32,7 @@ export function leafIn(arena: Arena, textRef: number, kind: number, holder: numb
 		arena,
 		kind,
 		at: undefined,
-		text: () => arena.textOf(textRef),
+		text: () => arena.textOf(textRef, link, word, item),
 		link: () => null,
 		view: () => arena.leafAt(kind, textRef, holder, word, item, arena.allocationOf(holder), link)
 	};
@@ -45,7 +45,8 @@ export function storedRecordOf(node: object): StoredRecord | undefined {
 	const kind = (node as { readonly $type: number }).$type;
 	const view = (): unknown => node;
 	if (at === undefined) return { arena, kind, at, text: () => arena.textOfBuilt(text), link: () => null, view };
-	return { arena, kind, at, text: () => arena.standingText(at), link: () => linkUnder(node, arena), view };
+	const { $link: holder, $cellWord: word, $item: item } = node as Routed;
+	return { arena, kind, at, text: () => arena.standingText(at, holder, word, item), link: () => linkUnder(node, arena), view };
 }
 
 export function delimiterIn({ arena, kind, at }: StoredRecord): number | undefined {
@@ -67,7 +68,7 @@ export function valuesIn(record: StoredRecord, number: number, visitPlaces: Visi
 			case 'unit':
 				return cell.kind;
 			case 'text':
-				return arena.textOf(cell.text);
+				return arena.textOf(cell.text, (link ??= record.link()), word, item);
 			case 'leaf':
 				return leafIn(arena, cell.text, cell.kind, at, (link ??= record.link()), word, item);
 			case 'child':

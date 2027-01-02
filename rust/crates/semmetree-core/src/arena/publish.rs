@@ -304,6 +304,14 @@ impl ArenaChunks {
         ByteFacts::of_copies(spelling, parts)
     }
 
+    /// Whether the last print that was kept (`keep_output`) copied some bytes
+    /// of a source to two places, as those of a node that stands twice: only
+    /// the bytes of its holder there tell which place is whose.
+    #[must_use]
+    pub fn output_copies_twice(&self) -> bool {
+        self.output.as_ref().is_some_and(|output| !output.shared.is_empty())
+    }
+
     /// Lets go of what the last print copied (`keep_output`).
     pub fn forget_output(&mut self) {
         self.output = None;
@@ -603,7 +611,7 @@ impl ArenaChunks {
     fn set_apart(&mut self, shape: ReadShape, stood: &[(Kept, Stood)], part: &mut Part) -> Result<(), ArenaError> {
         let Some((&(kept, bytes), others)) = stood.split_first() else { return Ok(()) };
         let entry = bytes.entry;
-        let beside = if let Kept::Record(at) = kept { Some(self.settled_standing(shape, at, false)?) } else { None };
+        let beside = if let Kept::Record(at) = kept { Some(self.settled_standing(shape, at, None, false)?) } else { None };
         let sides = beside.iter().flat_map(|found| std::iter::once(found.written).chain(found.parts.iter().filter(|stands| stands.site.is_none()).map(|stands| stands.span)));
         let spans: Vec<Span> = stood.iter().map(|(_, bytes)| Span { start: bytes.offset, end: bytes.offset + bytes.len }).chain(sides).collect();
         let start = spans.iter().map(|span| span.start).min().unwrap_or(0);
@@ -715,25 +723,26 @@ impl ArenaChunks {
         self.finish_moves(owner, Some(Parts { holders: &[at], ..Parts::default() })).map(|_| ())
     }
 
-    /// `standing` for the record at `at`, once the moves of each subtree it
+    /// `standing` for the record at `at`, which its namer knew to be `own`, once the moves of each subtree it
     /// reads the inside of are finished: the record's own, and those of the
     /// ones it holds that tell where a value beside them stands.
     ///
     /// # Errors
     ///
     /// What `standing` and `finish_moves` refuse.
-    pub fn settled_standing(&mut self, shape: ReadShape, at: Address, values: bool) -> Result<Standing, ArenaError> {
-        self.settled(at, |arena, entered| standing_through(arena, shape, at, values, entered))
+    pub fn settled_standing(&mut self, shape: ReadShape, at: Address, own: Option<super::TextPlace>, values: bool) -> Result<Standing, ArenaError> {
+        self.settled(at, |arena, entered| standing_through(arena, shape, (at, super::Holder::alone(own.into())), values, entered))
     }
 
-    /// `value_reach` for the record at `at`, as `settled_standing` answers
+    /// `value_reach` for the record at `at`, which its namer knew to be
+    /// `own`, as `settled_standing` answers
     /// `standing`.
     ///
     /// # Errors
     ///
     /// What `value_reach` and `finish_moves` refuse.
-    pub fn settled_reach(&mut self, shape: ReadShape, at: Address) -> Result<Span, ArenaError> {
-        self.settled(at, |arena, entered| value_reach(arena, shape, at, entered))
+    pub fn settled_reach(&mut self, shape: ReadShape, at: Address, own: Option<super::TextPlace>) -> Result<Span, ArenaError> {
+        self.settled(at, |arena, entered| value_reach(arena, shape, (at, super::Holder::alone(own.into())), entered))
     }
 
     /// What `read` answers for the record at `at` once no subtree whose inside
@@ -1200,7 +1209,7 @@ mod tests {
     }
 
     fn entry_of(arena: &ArenaChunks, at: Address) -> Address {
-        super::super::side::record_bytes(arena, at).expect("its bytes").entry
+        super::super::side::record_bytes(arena, super::super::Holder::NONE, at).expect("its bytes").entry
     }
 
     /// The records the cells of `left` name.
@@ -1415,7 +1424,7 @@ mod tests {
             let held: Vec<Address> = list.cells(&arena).expect("its items").map(CellWord::address).collect();
             let to = print_onto(&mut arena, copy, source, &format!("xx{TEXT}"), &[(0, 2, 44)], &held);
             move_root(&mut arena, copy, TextRef::Slice { kind: KindId::BLANK, entry: to, offset: 6, len: 20 });
-            let stood = arena.settled_standing(shape_of(&arena), copy, false);
+            let stood = arena.settled_standing(shape_of(&arena), copy, None, false);
             let written = if commented { Span { start: 2, end: 30 } } else { Span { start: 6, end: 26 } };
             assert_eq!(stood.as_ref().map(|found| found.written), Ok(written));
             assert_eq!(held.iter().map(|&at| inside_lies_in(&arena, at, source)).collect::<Vec<_>>(), [!commented, true, !commented], "{commented}");

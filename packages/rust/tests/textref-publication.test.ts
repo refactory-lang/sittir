@@ -104,6 +104,17 @@ describe('a tree whose print was published', () => {
 		}
 	});
 
+	it.each([0, 1])('prints each of two equal items alone as it stands, after the one put at %i was changed', async (at) => {
+		using engine = await opened();
+		const root = engine.parse('type A = B<C>;\n');
+		const items = (): any => fn(root, 0).value().typeArguments();
+		fn(root, 0).value().$update((d: any) => void d.typeArguments.push(d.typeArguments[0]));
+		items()[at].$update((d: any) => void (d.content = engine.build.identifier('X')));
+		const expected = at === 0 ? ['X', 'C'] : ['C', 'X'];
+		expect(String(root)).toBe(`type A = B<${expected.join(', ')}>;\n`);
+		expect(Array.from(items(), String)).toEqual(expected);
+	});
+
 	for (const [first, edit] of Object.entries(FIRST)) {
 		it(`prints the same again and stands in its output after it ${first}`, async () => {
 			using engine = await opened();

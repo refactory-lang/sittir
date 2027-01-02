@@ -288,6 +288,8 @@ The two native query calls a tree handle carries: a batch of a descendant walk, 
 
 The routes from a walk's start to the nodes of one batch, as the native walk writes them (`query::BatchRoutes`), so a hit carries the same route its accessors would give it. `prefixes` holds `PREFIX_LENGTH` numbers for each step, first the entry of the step before it, -1 for the walk's start. In arena storage a step leads to a record: its address, and the word and item of the cell naming it in its holder. In object storage it leads to any node a slot stores: the holder's kind, the slot's number, and the item, -1 in a slot that holds one value. `routes` holds one entry for each item of the batch: its own step, or for an arena's leaf the one of the record that holds it. -2 (`NO_ROUTE`) stands for an item no route leads to: a unit, or a node no slot stores. Every holder is there, those an accessor flattens too.
 
+`offsets` holds one number for each step of a read's walk: the byte of the read's source the step's record starts at, or -1 (`IN_OWN_TEXT`) for a record with a text of its own, which says itself where it starts. The walk read it on its way down, so the link of a holder on a route is made with its start (`Arena.linkTo`) and the holder's record is not read again. Object storage has none, and neither has a walk over the parts of a built or changed tree, where an edit can give a record other bytes. A read's batch that lacks them is refused, as one without routes is.
+
 ### `packages/common/src/query.ts::BATCH_GROWTH`
 
 How many times as many nodes each call of a walk asks for as the call before it, the first asking for one. The first result costs one minimal call, and a terminal that stops early leaves unused at most about three times what it used. Each call lists the children of every node on its resume path again, so under one very long list the calls must be few, and they are only while the batches keep growing.
@@ -1285,7 +1287,7 @@ The side record under `side`'s rows. It answers:
 - 0, for a side record of rows with no NEXT (a record whose own side record is empty), and for 0.
 
 Two groups read a record's word 1 through it, so the rows a native side write leaves stay invisible to them:
-- the readers that want a record's span, edges, sides or delimiter, or its source (`sideOf`, `Arena::recordSpan`, `Arena::sourceOf`);
+- the readers that want a record's span, edges, sides or delimiter, or its source (`sideOf`, `Arena::recordCoordinate`, `Arena::sourceOf`);
 - a copy that shares only the record's own side record.
 
 It reads through `sideRowsHead`: one read of the mask, plus the row fields when rows are there, and none of the sites.
@@ -1434,7 +1436,7 @@ The allocation identity a record position's view keeps (`$allocation`): the one 
 
 ### `packages/common/src/record-view.ts::parsedPosition`
 
-The position a view of a read record starts from: its coordinate names it by its address alone, with the bytes it took in the source of the read its caller supplies (`Arena.recordSpan`) and the kind its header holds. It holds the route its caller passes. The built arena's views of read records are made from it.
+The position a view of a read record starts from: its coordinate (`Arena.recordCoordinate`) names it by its address alone, with the bytes it took in the source of the read its caller supplies and the kind its header holds. It holds the route its caller passes. The built arena's views of read records are made from it.
 
 ### `packages/common/src/built-arena.ts::Arena`
 
@@ -1847,7 +1849,7 @@ What a `TextRef` holds (`TextRefFields`): its kind, its pool entry, and its slic
 
 ### `packages/common/src/built-arena.ts::Arena::leafSpan`
 
-The bytes a leaf took in the source of the read that left it, which its caller supplies, as Rust's `leaf_span` answers them. A leaf's `TextRef` is a slice of the source, and the slice says it. A leaf inside a comment is a slice of the comment's own text, so that the comment keeps none of its source: its `TextRef` names another entry than the source's, and its read's positions say where it stood (`decodePosition`), by the address of its `TextRef`. A leaf the positions don't name is refused.
+The bytes a leaf took in the source of the read that left it, as Rust's `leaf_span` answers them. The read and its source are those of the root of the leaf's route, where the source's entry is kept once asked (`Arena.placed`). A leaf's `TextRef` is a slice of the source, and the slice says it. A leaf inside a comment is a slice of the comment's own text, so that the comment keeps none of its source: its `TextRef` names another entry than the source's, and its read's positions say where it stood (`decodePosition`), by the address of its `TextRef`. A leaf the positions don't name is refused.
 
 ### `packages/common/src/built-arena.ts::Arena::entry`
 
@@ -1885,13 +1887,13 @@ A TextRef chunk as the addon answers it (`NativeEngineLike.readWords`): `refs`, 
 
 The address of the source entry of a read, which the read's own side record names (`decodeSideSource`). The entry names the text and not the read: two reads of one text share it.
 
-### `packages/common/src/built-arena.ts::Arena::recordSpan`
+### `packages/common/src/built-arena.ts::Arena::recordCoordinate`
 
-The bytes a record took in the source of the read that left it, as Rust's `record_span` answers them: the span its side record holds (`decodeSideSpan`), or its position (`decodePosition`) where that span is of another entry than the source's. A comment has a text of its own, which its record and everything inside it are slices of, so a comment that an edit keeps or that is placed elsewhere holds nothing of its input. An opaque token has one as well. A record of a kind with no cells, an `ERROR` and a record of one token still have a span there, since that is where their text is. The caller supplies the read, its route's.
+The coordinate of a read's record: its address, its kind, and the bytes it took in the source of the read that left it, as Rust's `record_span` answers them: the span its side record holds (`decodeSideSpan`), or its position (`decodePosition`) where that span is of another entry than the source's. A comment has a text of its own, which its record and everything inside it are slices of, so a comment that an edit keeps or that is placed elsewhere holds nothing of its input. An opaque token has one as well. A record of a kind with no cells, an `ERROR` and a record of one token still have a span there, since that is where their text is. The caller supplies the read, its route's. A record with another text than the source's keeps where its bytes start in that text beside its position (`OWN_TEXT`), for the link its children get (`Arena.linkOf`).
 
 ### `packages/common/src/handle.ts::readOfLink`
 
-The read a route's records were left by (`Link.read`), `undefined` where the holder is a builder's (`BUILT_OWNER`) or there is no route. It decides whether a node has a parsed tree: only then has it a place in a source, a query, a snapshot of that tree and errors. No record names its read, and none is looked up from an address.
+The read a route's records were left by (`RouteRoot.read`), `undefined` where the holder is a builder's (`BUILT_OWNER`) or there is no route. It decides whether a node has a parsed tree: only then has it a place in a source, a query, a snapshot of that tree and errors. No record names its read, and none is looked up from an address.
 
 ### `packages/common/src/built-arena.ts::Arena::readSide`
 
@@ -2095,17 +2097,17 @@ Whether the record at `at`, in the chunk the allocation identity `allocation` na
 
 ### `packages/common/src/built-arena.ts::Arena::linkOf`
 
-Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity of the chunk it lies in, and what its route is read under and starts at. A root gives its own start (`RouteRoot`). `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers.
+Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity of the chunk it lies in, and what its route starts at. A root gives its own start (`RouteRoot`). A view of a read's record hands on where its own bytes start, which making the view told (`recordCoordinate`): in the source its root is in, or in a text of its own (`OWN_TEXT`). So no record is read again for its children's sake. A built record's link leaves it open, since an edit can write over the record. `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers.
 
 The built roots of one commit scope share a frozen start. A root gets its own when a record is placed in it, a child of it is first read, or when a leaf literal notes its first place in it (`noteLeaf`), so the start of a node that holds only strings and leaves used before costs nothing.
 
 ### `packages/common/src/built-arena.ts::Arena::linkTo`
 
-The link of the record at `at` as a holder, reached under `link` by the cell word and item naming it: with `link`'s read and root, and the allocation identity of the chunk the record lies in. That identity crosses with the chunk's words, so naming a record of a chunk no view has read yet reads the chunk first, and naming a released record is refused; no link holds an identity the arena does not know. `linkOf` makes a record view's own, and a query makes one for each record on its hits' routes (`routeLinks`), where no view of the record exists.
+The link of the record at `at` as a holder, reached under `link` by the cell word and item naming it: with `link`'s root, and the allocation identity of the chunk the record lies in. `text` and `start` say where the record's bytes start, for a caller that knows it, and 0 leaves it to `Arena.placed`. That identity crosses with the chunk's words, so naming a record of a chunk no view has read yet reads the chunk first, and naming a released record is refused; no link holds an identity the arena does not know. `linkOf` makes a record view's own, and a query makes one for each record on its hits' routes (`routeLinks`), where no view of the record exists.
 
 ### `packages/common/src/built-arena.ts::Arena::readOfView`
 
-The read a view is read under, which the native node-key entries take: its link's (`Link.read`), or its coordinate's link's for a parsed leaf. `undefined` for a built owner's (`BUILT_OWNER`). Refuses a view read before an `$update` changed its tree, and one no route reached, rather than let native find a read from its address.
+The read a view is read under, which the native node-key entries take: its link's (`readOfLink`), or its coordinate's link's for a parsed leaf. `undefined` for a built owner's (`BUILT_OWNER`). Refuses a view read before an `$update` changed its tree, and one no route reached, rather than let native find a read from its address.
 
 ### `packages/common/src/built-arena.ts::SideRoute`
 
@@ -3063,11 +3065,15 @@ The member under which a parsed leaf's coordinate holds the last link of its rou
 
 ### `packages/common/src/handle.ts::Link`
 
-One holder on the routes of the children it hydrates: the holder's own last step (`link`, `word`, `item`), its address with its chunk's allocation identity, what its children are read under (`read`: the identity of a read, or `BUILT_OWNER`), and the route's root. A holder makes one at its first child hydration and all its children share it (`holderLink`), so a cached accessor read makes none; a root's is its own start (`RouteRoot`). It holds addresses, never a view, so a child kept past its parent keeps no parent view alive.
+One holder on the routes of the children it hydrates: the holder's own last step (`link`, `word`, `item`), its address with its chunk's allocation identity, and the route's root, which says what its children are read under (`RouteRoot.read`). A holder makes one at its first child hydration and all its children share it (`holderLink`), so a cached accessor read makes none; a root's is its own start (`RouteRoot`). It holds addresses, never a view, so a child kept past its parent keeps no parent view alive. `text` and `start` say where the holder's own bytes lie, the pool entry they are in and the byte they start at there; both are 0 until someone who knows them says them (`Arena.linkTo`) or the arena is asked (`Arena.placed`). A value the holder holds has its text and its start from these two, so neither can be told from the other: one names the text, the other the byte.
+
+### `packages/common/src/handle.ts::TextPlace`
+
+Where a record's bytes start: the pool entry that holds their text and the byte there. A `Link` is one. A record with no bytes, one a builder made of values alone, has the entry 0. A native entry that takes a record by its bare address takes this with it, since the record's own words don't name its holder.
 
 ### `packages/common/src/handle.ts::RouteRoot`
 
-What a route starts at: the link of a root's own record. `root` names itself while the root stands alone. `read` is the read's identity for a parse's root, stamped when `Arena::parse` makes the view, so an old root view never takes the identity of a later read at its address; a built root names `BUILT_OWNER` instead. `scope` is the commit scope the root was made in, 0 outside any.
+What a route starts at: the link of a root's own record. `root` names itself while the root stands alone. `read` is what every record of the route is read under: the read's identity for a parse's root, stamped when `Arena::parse` makes the view, so an old root view never takes the identity of a later read at its address; a built root names `BUILT_OWNER` instead. `scope` is the commit scope the root was made in, 0 outside any.
 
 Placing the root in a holder writes the place into this same object: `link`, `word` and `item` become the step from the holder, and `root` becomes the holder's root. The root's handle and every view read from it before hang on this object, so their routes lead on into the holder's tree, and nothing walks the subtree to say so. An `$update` that writes a staged record over a live one moves the staged record's start to the live address (`at`, and the `allocation` of its chunk) at the commit.
 
@@ -3091,9 +3097,17 @@ A record view's slot cache holds, also as `$link`, the link the view makes for i
 
 A parsed leaf's coordinate as the holder of its route: a parsed leaf is node data with no handle fields, so its link lies in the coordinate its record view stamped (`parsedLeaf`), under `LINK`. Its cell word and item are the coordinate's `$site`.
 
+### `packages/common/src/handle.ts::OWN_TEXT`
+
+The member under which the coordinate of a record with a text of its own, a comment's or an opaque token's, says where its bytes start in that text (`TextPlace`). Its `$span` is its position in the source, which doesn't tell it. A coordinate of any other record has no such member: its `$span` starts where its bytes do. A symbol for the reason `LINK` is one.
+
+### `packages/common/src/handle.ts::RecordCoordinate`
+
+The coordinate of a read's record as its view holds it, with where its bytes start where that is another text than the source (`OWN_TEXT`).
+
 ### `packages/common/src/handle.ts::BUILT_OWNER`
 
-What a link says in place of a read's identity (`Link.read`) when its holder is a builder's record or one an edit made: nothing under it belongs to a read, also a record that stands as its read left it. Such a record has its bytes and its content and no place in a source, so what asks for one, a query, a position or a snapshot of a parsed tree, is refused under this route as it is for a built node. Every other route names its read, a side's among them: a read's side holds only what its own parse placed there.
+What a root says in place of a read's identity (`RouteRoot.read`) when its holder is a builder's record or one an edit made: nothing under it belongs to a read, also a record that stands as its read left it. Such a record has its bytes and its content and no place in a source, so what asks for one, a query, a position or a snapshot of a parsed tree, is refused under this route as it is for a built node. Every other route names its read, a side's among them: a read's side holds only what its own parse placed there.
 
 ### `packages/common/src/handle.ts::RouteStep`
 
@@ -4531,7 +4545,7 @@ The value an edit put into a slot: its kind, whether it is a leaf, and the range
 
 ### `packages/common/src/base-slice.ts::NotedRange`
 
-The range from the first value an edit touched to the last, with their comments. Only a root that lost the blank space at an end of its file needs it (`withoutEnds`), so nothing collects it otherwise.
+The range from the first value an edit touched to the last, with their comments; a list that changed counts from its first item to its last. Only a root that lost the blank space at an end of its file needs it (`withoutEnds`), so nothing collects it otherwise.
 
 ### `packages/common/src/base-slice.ts::ReplacedRow`
 
@@ -4573,7 +4587,7 @@ A value of the same kind over the same range needs no range, changed or not: it 
 
 ### `packages/common/src/base-slice.ts::BaseRows::noteItems`
 
-Notes that the list at a word went from `before` items to `after`, of which `runs` stand where one of the list before stood (`standingRuns`). What an item among them became is noted by itself (`noteValue`), under the item it was. Only the places of the list's two ends and of the items beside a changed place are asked for, so a long list costs what changed of it. The answer is false for a list that keeps no item, was empty, or has an end whose place isn't known or starts with comments that a token of the node divides. A list that is again as it stood has no range.
+Notes that the list at a word went from `before` items to `after`, of which `runs` stand where one of the list before stood (`standingRuns`). What an item among them became is noted by itself (`noteValue`), under the item it was. Only the places of the list's two ends and of the items beside a changed place are asked for, so a long list costs what changed of it. The answer is false for a list that keeps no item, was empty, or has an end whose place isn't known or starts with comments that a token of the node divides. A list that is again as it stood has no range. For a root that lost the blank space at an end of its file, the list's whole range is noted, also where every item keeps its place: one that an earlier edit added there has no place of its own in the slice, and one that is put in place of its equal is no change, so neither tells where the slice ends (`withoutEnds`).
 
 ### `packages/common/src/base-slice.ts::BaseRows::stand`
 
@@ -4805,6 +4819,18 @@ A copy of `length` words from word `at`, which a later write to the chunk does n
 
 Whether a print publishes (`Arena.publish`, `Arena.publishToFile`), and whether an `$update` writes over a record of a parsed tree that stands as its read left it and has one holder; off, an edit gives such a record a copy. The two go together: writing over it is allowed only with publication. Off by default; its own tests turn it on.
 
+### `packages/common/src/built-arena.ts::placement`
+
+Whether the arena checks, at each read of a value's bytes, that the holder its reader came through is the one that holds the value (`checked`): the holder's cell or side at the value's word and item names it, and an entry of a side has a text of its own, an `ERROR` apart. A route to no cell is refused too. It also checks each time a link that says where its record's bytes start is asked, that the record's own words say the same, unless the record's chunk was handed out again: a view of a released record is refused elsewhere. Off by default; a test run turns it on.
+
+### `packages/common/src/built-arena.ts::Arena::placed`
+
+Where the bytes of the record a link names lie (`TextPlace`). A read's link that was made without it keeps the answer, since a read's records never move; a built record's is read each time, since an edit can write over the record.
+
+### `packages/common/src/built-arena.ts::Arena::placeOfView`
+
+`Arena.placed` for the record a view names, its own or a leaf's holder's: what a native entry takes beside the name. `undefined` for a view no route reached.
+
 ### `packages/common/src/built-arena.ts::Arena::publish`
 
 Prints the root `node`, whose record is at `at`, through the native call that also keeps the output as a text of the pool, and has the tree stand in that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so while an edit or a build is under way, which also prints a string it wrote to read it back while the records it changes still share their side records with the tree, for a node that is not the root of its tree, for a root no edit changed, and for a file that holds a comment of its own, whose output holds more than the file's own bytes.
@@ -4865,7 +4891,7 @@ What a published tree is to move onto its output, by address. `records` and `lea
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaPublish`
 
-`arenaRender` for a record of the engine's own arena under the engine's options, which also keeps the output as a text of the pool: `[text, words, slots]`. `words` is empty when nothing is kept, as for a print with a width set or one that wrote a line break inside a token it copied from no source. Else it holds the output's entry, of which one hold is the caller's to give back, how many records follow, the output's length in bytes and the flanks of a file printed there (`Flanks::word`, 0 for none); then three words for each record the print wrote through a frame of its own (its address, and where its own bytes start and end); then five for each value of a changed holder written anew (the holder's address, its slot as an index into `slots`, its item, and where its bytes start and end).
+`arenaRender` for a record of the engine's own arena under the engine's options, which also keeps the output as a text of the pool: `[text, words, slots]`. `words` is empty when nothing is kept, as for a print with a width set or one that wrote a line break inside a token it copied from no source. Else it holds the output's entry, of which one hold is the caller's to give back, how many records follow, the output's length in bytes, the flanks of a file printed there (`Flanks::word`, 0 for none) and what its places leave open, 0 for nothing: 1 where the print wrote bytes of a source in no one piece (`Placed::uncopied`), 2 more where it copied some to two places (`ArenaChunks::output_copies_twice`) and 4 more where a record it wrote through a frame of its own has no place among the words that follow (`Placed::unplaced`); then three words for each record the print wrote through a frame of its own (its address, and where its own bytes start and end); then five for each value of a changed holder written anew (the holder's address, its slot as an index into `slots`, its item, and where its bytes start and end).
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaPublishToFile`
 

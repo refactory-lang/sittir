@@ -284,6 +284,7 @@ export type StringRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 	readonly escape?: string;
 	readonly followedBy?: string;
 	readonly resolvedKindId?: number;
+	readonly storageKindId?: number;
 	readonly aliasedTo?: string;
 	readonly aliasedToId?: number;
 };

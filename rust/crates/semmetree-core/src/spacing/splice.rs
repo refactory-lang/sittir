@@ -261,10 +261,11 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// whether a level is open in the node at one that items are added to.
     asked: Option<bool>,
     /// Which of the writer's copies (`Placed::copies`) hold the bytes of the
-    /// slice copied so far, in their order, while a render asks for where
-    /// nodes land; none once some were written otherwise than they stand in
-    /// the source.
-    copied: Option<Vec<usize>>,
+    /// slice copied so far, in their order, and how many bytes each starts
+    /// with that are none of them, those of another node copied before them;
+    /// while a render asks for where nodes land, and none once some were
+    /// written otherwise than they stand in the source.
+    copied: Option<Vec<(usize, usize)>>,
     /// The changed nodes the slice went on through, each with its bytes in
     /// the source and where what its template wrote itself lies.
     joined: Vec<(NodeId, Span, Fills)>,
@@ -339,15 +340,17 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// Records where each changed node the slice went on through lies
     /// (`place_of`).
     fn place_joined(&mut self) {
-        let (Some(copied), Some(placed)) = (&self.copied, &self.w.copies) else { return };
-        if self.joined.is_empty() {
+        let Some(placed) = self.w.copies.as_mut().filter(|_| !self.joined.is_empty()) else { return };
+        let Some(copied) = &self.copied else {
+            placed.unplaced = true;
             return;
-        }
-        let copied: Vec<_> = copied.iter().map(|&copy| placed.copies[copy]).collect();
+        };
+        let copied: Vec<_> = copied.iter().map(|&(copy, before)| placed.copies[copy].after(before)).collect();
         for (node, span, fills) in self.joined.drain(..) {
             let run = fills.run;
-            if let Some(out) = place_of(&copied, self.source, span, fills) {
-                self.w.place_node(node, out, run);
+            match place_of(&copied, self.source, span, fills) {
+                Some(out) => self.w.place_node(node, out, run),
+                None => self.w.leave_unplaced(),
             }
         }
     }
@@ -363,8 +366,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         if first == placed.copies.len() {
             self.copied.take_if(|_| self.w.last_own != before);
         } else if let Some(copied) = &mut self.copied {
-            copied.pop_if(|copy| *copy == first);
-            copied.extend(first..placed.copies.len());
+            if copied.last().is_none_or(|&(copy, _)| copy != first) {
+                copied.push((first, held.filter(|&(copies, _)| first < copies).map_or(0, |(_, last)| last)));
+            }
+            copied.extend((first + 1..placed.copies.len()).map(|copy| (copy, 0)));
         }
     }
 
@@ -634,6 +639,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         let (span, line, part, mut on_own_line) = (*span, *line, *part, std::mem::take(breaks));
         self.settle_lines();
         let mut run = self.run();
+        let opens_a_line = self.source[span.start as usize..span.end as usize].iter().take_while(|&&byte| is_blank(byte)).any(|&byte| matches!(byte, b'\n' | b'\r'));
         let copies = run.at < run.edge(span.start);
         if copies {
             let follows = matches!(part, ReplacedPart::Trailing | ReplacedPart::Added) && self.added != Some(Added::First);
@@ -659,7 +665,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
                 self.w.widen_line_end(gap);
             }
             on_own_line &= run.gap.take_if(|(gap, _)| on_own_line && !gap.contains(&b'\n')).is_some();
-            self.w.meet_run_gap(&mut run);
+            self.w.meet_run_gap(&mut run, opens_a_line);
         } else {
             on_own_line = false;
         }
@@ -1432,6 +1438,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if self.is_past() {
             self.w.merge_seam(kinds);
         } else if let Some(w) = self.live() {
+            w.break_replaced_gap(kinds);
             w.seam(kinds);
         } else {
             self.hold_gap(|| Gap::Kinds(kinds));
@@ -1442,6 +1449,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if self.is_past() {
             self.seam(kinds);
         } else if let Some(w) = self.live() {
+            w.break_replaced_gap(kinds);
             w.lexeme_seam(kinds);
         }
     }

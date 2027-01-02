@@ -485,7 +485,7 @@ jobs:
       - name: Record arena tests
         run: cargo test --workspace --no-default-features --features semmetree-parity-tests/arena --no-fail-fast
       - name: Typed reader debug diagnostics
-        run: cargo test -p semmetree-parity-tests --no-default-features --test typed_read --features semmetree-core/read-debug-checks
+        run: cargo test -p semmetree-parity-tests --no-default-features --test typed_read --test unrouted_children --features semmetree-core/read-debug-checks
       # Every crate that defines the read-debug-checks feature runs its tests with
       # its features on, read from the manifests. napi-bindings is left out: it
       # links Node symbols, so a standalone test binary cannot link with it.

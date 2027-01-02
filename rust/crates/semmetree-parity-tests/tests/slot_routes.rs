@@ -44,7 +44,7 @@ fn stored_under<G: EngineGrammar>(tree: &ParsedTree<G>, start: NodeIndex) -> Has
 /// many steps and items it has.
 fn check<G: EngineGrammar>(tree: &ParsedTree<G>, batch: &DescendantBatch, start: NodeIndex, under: &HashMap<NodeIndex, Stored>, source: &str) -> (usize, usize) {
     let (mut nodes, ctx) = (tree.nodes(), tree.read_ctx());
-    let steps: Vec<&[i64]> = batch.prefixes.chunks(4).collect();
+    let steps: Vec<&[i64]> = batch.routes.prefixes.chunks(4).collect();
     let mut reached: Vec<NodeIndex> = Vec::with_capacity(steps.len());
     for (at, step) in steps.iter().enumerate() {
         let &[prefix, kind, slot, item] = *step else { panic!("a step of four numbers") };
@@ -57,9 +57,10 @@ fn check<G: EngineGrammar>(tree: &ParsedTree<G>, batch: &DescendantBatch, start:
         reached.push(*under[&holder].get(&(slot, item)).unwrap_or_else(|| panic!("step {at} leads to item {item} of slot {slot}, which stores no node, in {source:?}")));
     }
     assert_eq!(reached.iter().collect::<HashSet<_>>().len(), steps.len(), "one step to each node on the way in {source:?}");
-    assert_eq!(batch.routes.len(), batch.items.len(), "a route for each item of {source:?}");
+    assert!(batch.routes.offsets.is_empty(), "a tree's nodes have their bytes in its source");
+    assert_eq!(batch.routes.routes.len(), batch.items.len(), "a route for each item of {source:?}");
     let held: HashSet<NodeIndex> = under.values().flat_map(HashMap::values).copied().collect();
-    for (item, &route) in batch.items.iter().zip(&batch.routes) {
+    for (item, &route) in batch.items.iter().zip(&batch.routes.routes) {
         match (item, route) {
             (QueryItem::Unit(_), route) => assert_eq!(route, BatchRoutes::NO_ROUTE, "a unit of {source:?} has no route"),
             (QueryItem::Node(node), BatchRoutes::NO_ROUTE) => assert!(!held.contains(&decode_handle(node.handle).1), "a slot holds {node:?} of {source:?}, which has no route"),

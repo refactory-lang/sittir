@@ -17,7 +17,7 @@ fn rendered(source: &str, templates: bool) -> (String, u64) {
     let root = engine.parse_records::<semmetree_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
     let built = engine.built();
     let before = blank_row_scans();
-    let text = engine.render_at(built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
+    let text = engine.render_at(built, root, None, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
     (semmetree_parity_tests::rendered_text(text), blank_row_scans() - before)
 }
 

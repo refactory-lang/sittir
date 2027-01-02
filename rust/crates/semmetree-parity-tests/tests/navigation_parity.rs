@@ -236,7 +236,7 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                     held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if own != Some(CellSite { word: cell.word, item }) => {
                         let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item)) {
                             Ok(NodeSite::Unit(_)) | Err(_) => None,
-                            Ok(kept) => runs.index_at(kept),
+                            Ok(kept) => runs.index_at(kept, semmetree_core::arena::Known::Nothing),
                         };
                         if index.is_none() && matches!(held, Cell::Leaf { .. }) {
                             found.push(format!("{name}: a {}: its slot {} holds a leaf at item {item} and the reader finds no node at its site (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key));

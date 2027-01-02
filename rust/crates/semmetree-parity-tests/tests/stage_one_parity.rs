@@ -480,7 +480,7 @@ fn rendered<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let root = engine.parse_records::<N>(source).expect("a read").root.expect("a root record");
     let (built, options) = (engine.built(), engine.options().clone());
-    semmetree_parity_tests::rendered_text(engine.render_at(built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"))
+    semmetree_parity_tests::rendered_text(engine.render_at(built, root, None, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"))
 }
 
 #[test]

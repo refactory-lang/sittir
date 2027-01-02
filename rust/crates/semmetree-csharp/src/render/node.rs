@@ -41646,7 +41646,7 @@ fn prepare_real_literal_suffixed<N: RealLiteralSuffixedPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::INTERPOLATED_STRING_EXPRESSION_REGULAR, layout = [kind::INTERPOLATION_REGULAR_START, kind::DQUOTE], words = 3, order = [elements], edges =([token(kind::INTERPOLATION_REGULAR_START)], [token(kind::DQUOTE)]), fields = InterpolatedStringExpressionRegularFields, prepare = InterpolatedStringExpressionRegularPrepare, view = InterpolatedStringExpressionRegularNodeRecord, prepare_fn = prepare_interpolated_string_expression_regular)]
+#[node(kind = kind::INTERPOLATED_STRING_EXPRESSION_REGULAR, layout = [kind::INTERPOLATION_REGULAR_START, kind::INTERPOLATION_START_QUOTE, kind::INTERPOLATION_END_QUOTE], words = 3, order = [elements], edges =([token(kind::INTERPOLATION_REGULAR_START)], [token(kind::DQUOTE)]), fields = InterpolatedStringExpressionRegularFields, prepare = InterpolatedStringExpressionRegularPrepare, view = InterpolatedStringExpressionRegularNodeRecord, prepare_fn = prepare_interpolated_string_expression_regular)]
 pub struct InterpolatedStringExpressionRegularNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -41727,7 +41727,7 @@ fn prepare_interpolated_string_expression_regular<N: InterpolatedStringExpressio
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::INTERPOLATED_STRING_EXPRESSION_VERBATIM, layout = [kind::DQUOTE], words = 4, order = [interpolation_verbatim_start, elements], edges =([slot(interpolation_verbatim_start)], [token(kind::DQUOTE)]), fields = InterpolatedStringExpressionVerbatimFields, prepare = InterpolatedStringExpressionVerbatimPrepare, view = InterpolatedStringExpressionVerbatimNodeRecord, prepare_fn = prepare_interpolated_string_expression_verbatim)]
+#[node(kind = kind::INTERPOLATED_STRING_EXPRESSION_VERBATIM, layout = [kind::INTERPOLATION_START_QUOTE, kind::INTERPOLATION_END_QUOTE], words = 4, order = [interpolation_verbatim_start, elements], edges =([slot(interpolation_verbatim_start)], [token(kind::DQUOTE)]), fields = InterpolatedStringExpressionVerbatimFields, prepare = InterpolatedStringExpressionVerbatimPrepare, view = InterpolatedStringExpressionVerbatimNodeRecord, prepare_fn = prepare_interpolated_string_expression_verbatim)]
 pub struct InterpolatedStringExpressionVerbatimNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -63299,7 +63299,7 @@ fn with_record_node<R>(
     body: impl FnOnce(&AnyNodeRecord<'_>) -> Result<R, ::semmetree_core::render::RenderError>,
 ) -> Result<R, ::semmetree_core::render::RenderError> {
     let prepared = ::semmetree_core::arena::prepare_root::<TriviaNode, AnyNode>(reads, built, store, root, ctx)?;
-    let view = ::semmetree_core::arena::RecordCtx::of(root.node, built, reads, ctx.sources, store, &prepared).map_err(::semmetree_core::render::RenderError::Record)?;
+    let view = ::semmetree_core::arena::RecordCtx::of(root.node, root.holder, built, reads, ctx.sources, store, &prepared).map_err(::semmetree_core::render::RenderError::Record)?;
     let node = <AnyNodeRecord<'_> as ::semmetree_core::arena::RecordView<'_, TriviaNode>>::from_cell(view, root.cell, None).map_err(::semmetree_core::render::RenderError::Record)?;
     body(&node)
 }

@@ -210,6 +210,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
         if side.opaque_token {
             admit_opaque(arena, at, record, side.at)?;
         }
+        let holder = super::Holder::of_text(at, side.at)?;
         super::cell::record_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
             match Cell::decode(word, arena)? {
                 Cell::Child { kind, at: child, .. } => {
@@ -219,10 +220,10 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
                 }
                 Cell::Leaf { kind, text, .. } => {
                     shape(kind).ok_or(malformed("built leaf kind", u32::from(kind.0)))?;
-                    arena.resolve_text(text)?;
+                    super::leaf_bytes(arena, holder, text)?.text(arena)?;
                 }
                 Cell::Text { text } => {
-                    arena.resolve_text(text)?;
+                    super::leaf_bytes(arena, holder, text)?.text(arena)?;
                 }
                 _ => {}
             }

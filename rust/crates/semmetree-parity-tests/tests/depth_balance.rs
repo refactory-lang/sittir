@@ -144,7 +144,7 @@ fn a_depth_token_rendered_alone_as_a_built_unit_writes_nothing() {
     let engine = Engine::new(PythonGrammar, options::defaults()).expect("an engine");
     let rendered = depth_nodes_alone(|kind, ctx| {
         let built = engine.built();
-        PythonGrammar.render_record(CellAt { cell: Cell::Unit { kind }, node: None, site: None }, Some(built), built, engine.written(), ctx).expect("a render")
+        PythonGrammar.render_record(CellAt::root(Cell::Unit { kind }), Some(built), built, engine.written(), ctx).expect("a render")
     });
     assert_eq!(rendered, [(kind_ids::_INDENT, String::new()), (kind_ids::_DEDENT, String::new())]);
 }

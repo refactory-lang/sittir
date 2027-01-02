@@ -56,7 +56,7 @@ use crate::types::KindId;
 pub(crate) use batch_routes::RouteWriter;
 pub use admit::{admit, BodySlot, CellShape, EdgePart, RecordCells, RecordShape};
 pub use borrowed::{ArenaRead, BorrowedArena};
-pub(crate) use borrowed::{header_side_mask, kind_of, record_words, rewrite_layout, set_side_of, side_of};
+pub(crate) use borrowed::{header_side_mask, header_side_words, kind_of, record_words, rewrite_layout, set_side_of, side_of};
 pub use built::{render_entry_at, render_record_entry, RecordRoot};
 pub(crate) use built::{named_root, render_named_at};
 pub use built_write::{BuiltWriter, ParsedWriter};
@@ -76,7 +76,7 @@ pub use run_nodes::{slot_into, slots_into, NamedBytes, NodeSite, RunNodes, RunTa
 pub use run_nodes::slot_values_into;
 pub use text_ref::TextRef;
 pub(crate) use side::reads_in_one_text;
-pub use side::{leaf_bytes, read_positions, read_source, record_bytes, read_spans, stands_as_read, Bytes, RowFields, SideRecord, SideSlot};
+pub use side::{leaf_bytes, read_positions, read_source, record_bytes, read_spans, stands_as_read, Bytes, Holder, Known, TextPlace, RowFields, SideRecord, SideSlot};
 
 /// A native node type's view over its records: a struct's is its
 /// `…Record<'a>`, a choice's an enum over its variants' views, chosen by the

@@ -680,6 +680,11 @@ describe('node read facts', () => {
 		expect(args('FunctionItemNode')).toBe('kind = kind::FUNCTION_ITEM, displays = [kind::_METHOD_DECLARATION], layout = [kind::FN_KEYWORD, kind::DASH_GT]');
 	});
 
+	it('lists the token of a hidden rule no alias shows, since the parser gives the token, and the rule itself where one does', () => {
+		expect(args('RangeExpressionUnboundedNode')).toContain('layout = [kind::DOT_DOT]');
+		expect(args('LineCommentDocOuterNode')).toContain('layout = [kind::_OUTER_LINE_DOC_COMMENT_MARKER]');
+	});
+
 	it('reads a layout token from its stamp and refuses one with none', () => {
 		const n = node('UseBoundsNode');
 		expect(() => nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots)).not.toThrow();

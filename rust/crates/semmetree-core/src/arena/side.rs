@@ -6,6 +6,8 @@
 //! rows (`RowFields`) written over it, which names it.
 
 use super::cell::CellWord;
+#[cfg(feature = "read-debug-checks")]
+use super::cell::ListCell;
 use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, RecordSpace, TextRef};
 use crate::options::{EdgeArm, Edges};
@@ -1174,7 +1176,22 @@ impl SideFacts {
 
     /// `text_at`, with the mask in place of what it says of the text.
     fn marked_text_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<(TextRef, u32)>, ArenaError> {
-        let Some((mut fields, _, flags)) = Self::fields_at(arena, at)? else { return Ok(None) };
+        let Some((fields, _, flags)) = Self::fields_at(arena, at)? else { return Ok(None) };
+        Self::marked_text(fields, flags)
+    }
+
+    /// `marked_text_at`, for a reader that has `written`, the words from the
+    /// side record on, where it read them with its record's header
+    /// (`header_side_words`): with no other lookup, unless the side record is
+    /// one of rows, over the one with the text.
+    fn text_in(arena: &dyn ArenaRead, at: Address, written: Option<&[u32]>) -> Result<Option<(TextRef, u32)>, ArenaError> {
+        let Some(written) = written.filter(|words| words.first().is_some_and(|flags| flags & mask::ROWS == 0)) else { return Self::marked_text_at(arena, at) };
+        let mut fields = Fields { arena, at, offset: 0, written };
+        let flags = read_mask(&mut fields)?;
+        Self::marked_text(fields, flags)
+    }
+
+    fn marked_text(mut fields: Fields<'_>, flags: u32) -> Result<Option<(TextRef, u32)>, ArenaError> {
         if flags & mask::AT == 0 {
             return Ok(None);
         }
@@ -1613,40 +1630,191 @@ impl Bytes {
     ///
     /// # Errors
     ///
-    /// What reading the entry refuses, and `ArenaError::Malformed` for a span
-    /// past its text.
+    /// What `ArenaRead::text_of` refuses of a slice.
     pub fn text(self, arena: &dyn ArenaRead) -> Result<&[u8], ArenaError> {
-        arena.entry_text(self.entry)?.get(self.span.range()).ok_or(malformed("a slice past its entry", self.entry.0))
+        let len = self.span.end.checked_sub(self.span.start).ok_or(malformed("a span", self.span.start))?;
+        arena.text_of(TextRef::Slice { kind: KindId::BLANK, entry: self.entry, offset: self.span.start, len })
     }
 }
 
-/// The bytes the record at `at` is, as its side record says: for a changed
-/// record its base slice, a root's less its flanks.
+/// Where the bytes of a record start: `start` of the text of the pool entry
+/// at `entry`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TextPlace {
+    pub entry: Address,
+    pub start: u32,
+}
+
+/// What whoever names a record knows of the bytes that record is: nothing,
+/// where they start, as a caller outside the arena says it, or all of them,
+/// as a reader that came to the record has them, which read no more of it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Known {
+    Nothing,
+    Start(TextPlace),
+    Bytes(Bytes),
+}
+
+impl From<Option<TextPlace>> for Known {
+    fn from(place: Option<TextPlace>) -> Self {
+        place.map_or(Known::Nothing, Known::Start)
+    }
+}
+
+impl From<Option<Bytes>> for Known {
+    fn from(bytes: Option<Bytes>) -> Self {
+        bytes.map_or(Known::Nothing, Known::Bytes)
+    }
+}
+
+/// The record a value is held by, as a reader comes to the value through it,
+/// and the bytes that record is: where the value's own bytes lie is told from
+/// these. A root is held by none, and an entry of a side has a text of its
+/// own, so neither needs its holder (`Holder::NONE`). A node named without
+/// its holder says itself where it starts (`Holder::alone`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Holder {
+    pub at: Address,
+    /// The bytes its side record names: for a changed root all of its base
+    /// slice, its flanks with it. None for a record with no bytes of its own,
+    /// one a builder made of values alone.
+    pub bytes: Option<Bytes>,
+}
+
+impl Holder {
+    pub const NONE: Holder = Holder { at: Address::NONE, bytes: None };
+
+    /// What holds a record that is named alone, by its own address, of whose
+    /// bytes its namer knew `known`: where only their start is, they end where
+    /// they start.
+    #[must_use]
+    pub const fn alone(known: Known) -> Holder {
+        let bytes = match known {
+            Known::Nothing => None,
+            Known::Start(TextPlace { entry, start }) => Some(Bytes { entry, span: Span { start, end: start } }),
+            Known::Bytes(bytes) => Some(bytes),
+        };
+        Holder { at: Address::NONE, bytes }
+    }
+
+    /// The record at `at`, named alone, as the holder of its own values: its
+    /// side record is read only for what `known` leaves open.
+    ///
+    /// # Errors
+    ///
+    /// As `of`.
+    pub fn named(arena: &dyn ArenaRead, at: Address, known: Known) -> Result<Holder, ArenaError> {
+        let Known::Bytes(bytes) = known else { return Self::of(arena, Self::alone(known), at) };
+        let named = Holder { at, bytes: Some(bytes) };
+        #[cfg(feature = "read-debug-checks")]
+        named.check_bytes(Self::of(arena, Self::NONE, at)?);
+        Ok(named)
+    }
+
+    /// Checks that this record's namer knew its bytes as `stored`, the record
+    /// from its own words, has them.
+    #[cfg(feature = "read-debug-checks")]
+    fn check_bytes(self, stored: Holder) {
+        assert_eq!(self, stored, "the record at {:?}, as its namer said it and as it says itself", self.at);
+    }
+
+    /// The record at `at`, whose side record names `text` as its bytes, as
+    /// the holder of its own values.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Malformed` for a text that is no slice.
+    pub(super) fn of_text(at: Address, text: Option<TextRef>) -> Result<Holder, ArenaError> {
+        let bytes = text.map(|text| Ok(Bytes { entry: text.entry(), span: super::text_span(text).ok_or(malformed("parsed record span", at.0))? })).transpose()?;
+        Ok(Holder { at, bytes })
+    }
+
+    /// The record at `at`, which `holder` holds, as the holder of its own
+    /// values.
+    ///
+    /// # Errors
+    ///
+    /// What reading its side record refuses.
+    pub fn of(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<Holder, ArenaError> {
+        let (_, side, written) = super::header_side_words(arena, at)?;
+        Self::of_side(arena, holder, at, (side, written))
+    }
+
+    /// `of`, for a reader that read the record's header: `side` is the side
+    /// record it names, and `written` the words from that one on when it lies
+    /// in the record's chunk (`header_side_words`).
+    ///
+    /// # Errors
+    ///
+    /// As `of`.
+    pub(super) fn of_side(arena: &dyn ArenaRead, holder: Holder, at: Address, (side, written): (Address, Option<&[u32]>)) -> Result<Holder, ArenaError> {
+        let held = SideFacts::text_in(arena, side, written)?;
+        let found = Self::of_text(at, held.map(|(text, _)| text))?;
+        holder.check(arena, at, found.bytes);
+        Ok(found)
+    }
+
+    /// Checks, under `read-debug-checks`, that this record holds
+    /// `value`, the address of a record or a leaf's `TextRef`, whose own words
+    /// say that it is `stored`: a word of it, up to where the next entry of
+    /// its chunk starts, names the value, or an item of a list one names
+    /// does; and for a record named alone, that it starts where its namer
+    /// says.
+    #[cfg_attr(not(feature = "read-debug-checks"), allow(unused_variables, clippy::unused_self, reason = "only the feature compares"))]
+    pub(super) fn check(self, arena: &dyn ArenaRead, value: Address, stored: Option<Bytes>) {
+        #[cfg(feature = "read-debug-checks")]
+        if self.at == Address::NONE {
+            let starts = |bytes: Option<Bytes>| bytes.map(|bytes| (bytes.entry, bytes.span.start));
+            assert!(self.bytes.is_none() || starts(self.bytes) == starts(stored), "the record at {value:?} is {stored:?}, and its namer said {:?}", self.bytes);
+        } else {
+            let names = |word: u32| CellWord(word).address() == value;
+            let in_run = |word: u32| ListCell::of_word(CellWord(word), arena).and_then(|list| Ok(list.cells(arena)?.any(|cell| cell.address() == value))).unwrap_or(false);
+            let words = || (crate::record::HEADER_WORDS..).map_while(|word| self.at.offset(word).filter(|&at| !arena.entry_at(at)).and_then(|at| arena.word(at).ok()));
+            assert!(words().any(names) || words().any(in_run), "the record at {:?} holds no value at {value:?}", self.at);
+        }
+    }
+}
+
+/// The bytes the record at `at`, which `holder` holds, is, as its side record
+/// says: for a changed record its base slice, a root's less its flanks.
 ///
 /// # Errors
 ///
 /// What reading its side record refuses, and `ArenaError::Malformed` for a
 /// record a builder made of values alone, which has none.
-pub fn record_bytes(arena: &dyn ArenaRead, at: Address) -> Result<Bytes, ArenaError> {
-    bytes_and_kept(arena, at).map(|(bytes, _)| bytes)
+pub fn record_bytes(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<Bytes, ArenaError> {
+    stored_bytes(arena, holder, at).map(|stored| stored.own)
 }
 
-/// `record_bytes`, with whether they are the text the record keeps
-/// (`kept_text`), from one read of its side record.
+/// What the side record of a record says of its bytes, from one read of it.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct StoredBytes {
+    /// The bytes as a holder of values is them (`Holder::bytes`).
+    pub whole: Bytes,
+    /// The bytes its node is (`record_bytes`).
+    pub own: Bytes,
+    /// Whether they are the text the record keeps (`kept_text`).
+    pub kept: bool,
+}
+
+/// What the side record of the record at `at`, which `holder` holds, says of
+/// its bytes.
 ///
 /// # Errors
 ///
 /// As `record_bytes`.
-pub(super) fn bytes_and_kept(arena: &dyn ArenaRead, at: Address) -> Result<(Bytes, bool), ArenaError> {
-    let side = super::side_of(arena, at)?;
-    let (text, flags) = SideFacts::marked_text_at(arena, side)?.ok_or(malformed("a record with no bytes", at.0))?;
+pub(super) fn stored_bytes(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<StoredBytes, ArenaError> {
+    let (_, side, written) = super::header_side_words(arena, at)?;
+    let (text, flags) = SideFacts::text_in(arena, side, written)?.ok_or(malformed("a record with no bytes", at.0))?;
     let entry = text.entry();
-    let span = super::text_span(text).ok_or(malformed("parsed record span", at.0))?;
+    let whole = Bytes { entry, span: super::text_span(text).ok_or(malformed("parsed record span", at.0))? };
+    holder.check(arena, at, Some(whole));
     let kept = flags & mask::KEEPS_TEXT != 0;
     if flags & (mask::TABLE | mask::FLANKS) != mask::TABLE | mask::FLANKS {
-        return Ok((Bytes { entry, span }, kept));
+        return Ok(StoredBytes { whole, own: whole, kept });
     }
-    Ok((Bytes { entry, span: SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, entry)?, span) }, kept))
+    let own = Bytes { entry, span: SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, entry)?, whole.span) };
+    Ok(StoredBytes { whole, own, kept })
 }
 
 /// The text the record at `at` of a kind that keeps one
@@ -1661,15 +1829,16 @@ pub(super) fn kept_text(arena: &dyn ArenaRead, at: Address) -> Result<Option<Tex
     Ok(SideFacts::text_at(arena, super::side_of(arena, at)?)?.and_then(|(text, kept)| kept.then_some(text)))
 }
 
-/// The bytes the leaf whose `TextRef` is at `text` is.
+/// The bytes the leaf whose `TextRef` is at `text`, which `holder` holds, is.
 ///
 /// # Errors
 ///
 /// What reading the `TextRef` and its entry refuses.
-pub fn leaf_bytes(arena: &dyn ArenaRead, text: Address) -> Result<Bytes, ArenaError> {
+pub fn leaf_bytes(arena: &dyn ArenaRead, holder: Holder, text: Address) -> Result<Bytes, ArenaError> {
     let named = arena.text_ref_at(text)?;
     let entry = named.entry();
     let span = super::text_span(named).map_or_else(|| arena.entry_text(entry).map(Span::whole), Ok)?;
+    holder.check(arena, text, Some(Bytes { entry, span }));
     Ok(Bytes { entry, span })
 }
 

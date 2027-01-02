@@ -450,7 +450,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, (at, extra): (Address, b
         allocated(tally, side_at, u64::from(len));
         side_words(&side, header_only, extra, kind == KindId::ERROR, tally);
     }
-    let holder_start = semmetree_core::arena::record_bytes(arena, at).map_or(0, |bytes| bytes.span.start);
+    let holder_start = semmetree_core::arena::record_bytes(arena, semmetree_core::arena::Holder::NONE, at).map_or(0, |bytes| bytes.span.start);
     if let Some(shape) = record_shape {
         let record = arena.words(at, shape.words.max(2)).expect("a record");
         let cell_words = u32::try_from(shape.cells.len()).expect("a record's cells fit a word count");
@@ -480,7 +480,7 @@ fn count_cell<G: EngineGrammar>(word: CellWord, shape: semmetree_core::arena::Ce
     let form = match cell {
         Cell::Absent => "absent",
         Cell::Leaf { kind, text, .. } => {
-            let span = semmetree_core::arena::leaf_bytes(arena, text).expect("a read's leaf").span;
+            let span = semmetree_core::arena::leaf_bytes(arena, semmetree_core::arena::Holder::NONE, text).expect("a read's leaf").span;
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(1);
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);

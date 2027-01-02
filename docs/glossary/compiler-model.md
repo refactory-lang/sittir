@@ -6642,7 +6642,7 @@ The kind's template as `InteriorMember`s, recorded when the node is built. It ho
 
 ### `packages/codegen/src/compiler/model/node-map.ts::TemplateToken`
 
-One string or terminal symbol of a compound's template, with its grammar id when link stamped one. `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out. `optional` marks a token the template writes only beside something that may be left out, as the `.` of python's `dotted_name`.
+One string or terminal symbol of a compound's template, with its grammar id when link stamped one. A string an alias shows a token as also has that token's id (`storageKindId`), and a symbol shown under another name has the name (`aliasedTo`). `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out. `optional` marks a token the template writes only beside something that may be left out, as the `.` of python's `dotted_name`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::collectTemplateTokens`
 

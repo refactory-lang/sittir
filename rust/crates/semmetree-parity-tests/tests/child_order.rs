@@ -71,7 +71,7 @@ fn a_java_creation_s_cells_name_its_children_in_source_order_and_its_template_wr
             let starts: Vec<u32> = cell_children(arena, holder, AnyNode::shape).into_iter().map(|child| semmetree_parity_tests::stood(arena, read, child).start).collect();
             assert!(starts.is_sorted(), "a record of {} names children starting at {starts:?} in its cells, in {source:?}", semmetree_java::JavaGrammar::kind_name(header_of(arena.words(holder, 1).expect("a header")[0]).0));
         }
-        let written = engine.render_at(built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(rendered_text).expect("a render from templates");
+        let written = engine.render_at(built, root, None, ChangedEdges::default(), &options, true, |_| Ok(())).map(rendered_text).expect("a render from templates");
         assert_eq!(tokens(&written), tokens(source), "the template writes {written:?}");
     }
 }

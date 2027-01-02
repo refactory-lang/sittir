@@ -112,7 +112,7 @@ fn every_record_of_a_read_is_a_slice_of_its_source_or_of_an_extra_s_own_text() {
     let found = records(&engine, root);
     let built = engine.built();
     assert!(found.len() > 2, "{found:?}");
-    let bytes: Vec<_> = found.iter().map(|&at| semmetree_core::arena::record_bytes(built, at).expect("its bytes")).collect();
+    let bytes: Vec<_> = found.iter().map(|&at| semmetree_core::arena::record_bytes(built, semmetree_core::arena::Holder::NONE, at).expect("its bytes")).collect();
     let (of_source, own): (Vec<_>, Vec<_>) = bytes.into_iter().partition(|bytes| bytes.entry == parse.source);
     assert!(of_source.len() > 2, "{of_source:?}");
     assert!(!own.is_empty(), "the comment's record");
@@ -212,14 +212,14 @@ fn a_released_read_s_name_refuses_even_once_another_read_sits_at_its_address() {
     let one = engine.parse_records::<AnyNode>("fn f() {\n    g(1);\n}\n").expect("a parse");
     let (read, root) = (one.identity(), one.root.expect("a root"));
     let name = NodeId::record(root.0);
-    assert_eq!(engine.read_named(read, name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "live");
+    assert_eq!(engine.read_named(read, name, None, |_, index| index), Ok(Some(NodeIndex::ROOT)), "live");
     release_parsed(&mut engine, &one);
-    assert_eq!(engine.read_named(read, name, |_, index| index), Err(ArenaError::Released(one.read)), "released");
+    assert_eq!(engine.read_named(read, name, None, |_, index| index), Err(ArenaError::Released(one.read)), "released");
     let two = read_until_at(&mut engine, one.read);
     assert_eq!(two.root, Some(root), "the later read's root sits at the released root's address");
     assert_ne!(two.identity(), read, "the later read's directory lies in a new allocation");
-    assert_eq!(engine.read_named(read, name, |_, index| index), Err(ArenaError::Released(one.read)), "released, its addresses taken");
-    assert_eq!(engine.read_named(two.identity(), name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "the later read's own");
+    assert_eq!(engine.read_named(read, name, None, |_, index| index), Err(ArenaError::Released(one.read)), "released, its addresses taken");
+    assert_eq!(engine.read_named(two.identity(), name, None, |_, index| index), Ok(Some(NodeIndex::ROOT)), "the later read's own");
 }
 
 /// A live read reads no name another live read wrote: the name is checked
@@ -229,8 +229,8 @@ fn a_live_read_reads_no_name_another_read_wrote() {
     let mut engine = engine();
     let (one, two) = (engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse"), engine.parse_records::<AnyNode>("fn g() {}\n").expect("a parse"));
     let name = NodeId::record(two.root.expect("a root").0);
-    assert_eq!(engine.read_named(one.identity(), name, |_, index| index), Ok(None), "the first read wrote no record there");
-    assert_eq!(engine.read_named(two.identity(), name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "the second read's own");
+    assert_eq!(engine.read_named(one.identity(), name, None, |_, index| index), Ok(None), "the first read wrote no record there");
+    assert_eq!(engine.read_named(two.identity(), name, None, |_, index| index), Ok(Some(NodeIndex::ROOT)), "the second read's own");
 }
 
 /// Two reads whose directories share a chunk: releasing either, in either
@@ -244,7 +244,7 @@ fn two_reads_in_one_chunk_each_refuse_once_released_in_either_order() {
         let mut engine = engine();
         let reads = [engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse"), engine.parse_records::<AnyNode>("fn g() {}\n").expect("a parse")];
         assert_eq!(reads[0].read.chunk(), reads[1].read.chunk(), "both directories lie in one chunk");
-        let named = |engine: &Engine<RustGrammar>, n: usize| engine.read_named(reads[n].identity(), NodeId::record(reads[n].root.expect("a root").0), |_, index| index);
+        let named = |engine: &Engine<RustGrammar>, n: usize| engine.read_named(reads[n].identity(), NodeId::record(reads[n].root.expect("a root").0), None, |_, index| index);
         let second = 1 - first;
         release_parsed(&mut engine, &reads[first]);
         assert_eq!(named(&engine, first), Err(ArenaError::Released(reads[first].read)), "released first: read {first}");
@@ -275,5 +275,5 @@ fn a_released_read_s_slots_are_not_handed_out_again_while_its_chunk_lives() {
         later += 1;
     }
     assert!(later > 0, "a later read lay in the live chunk");
-    assert_eq!(engine.read_named(held.identity(), NodeId::record(held.root.expect("a root").0), |_, index| index), Ok(Some(NodeIndex::ROOT)), "the read holding the chunk still answers");
+    assert_eq!(engine.read_named(held.identity(), NodeId::record(held.root.expect("a root").0), None, |_, index| index), Ok(Some(NodeIndex::ROOT)), "the read holding the chunk still answers");
 }

@@ -64,7 +64,7 @@ fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRea
                 SlotHit::Hole => (None, None),
                 SlotHit::Node(node) => {
                     let bytes = match node.site {
-                        NodeSite::Record(record) => semmetree_core::arena::record_bytes(arena, record).and_then(|bytes| bytes.text(arena)).ok().map(<[u8]>::to_vec),
+                        NodeSite::Record(record) => semmetree_core::arena::record_bytes(arena, semmetree_core::arena::Holder::NONE, record).and_then(|bytes| bytes.text(arena)).ok().map(<[u8]>::to_vec),
                         NodeSite::Leaf(site) => {
                             let shape = N::shape(arena.header_kind(site.holder).expect("a header")).expect("a holder's shape");
                             let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the leaf's cell");

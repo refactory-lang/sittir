@@ -91,7 +91,7 @@ impl<T: Clone> Built<T> {
         let mut link = |_: &semmetree_core::slot::NodeCoordinate| -> Result<Linked, semmetree_core::arena::ArenaError> { Err(semmetree_core::arena::ArenaError::Unwritable("a coordinate in a snapshot")) };
         let word = node.write_cell(&mut RecordSink::built(&mut arena, &store, &mut link)).ok()?;
         let cell = Cell::decode(word, &arena).ok()?;
-        matches!(cell, Cell::Child { .. }).then(|| Self { image: Image::of(&arena), store, root: CellAt { cell, node: None, site: None } })
+        matches!(cell, Cell::Child { .. }).then(|| Self { image: Image::of(&arena), store, root: CellAt::root(cell) })
     }
 
     /// The address of every word of each words chunk up to the word after

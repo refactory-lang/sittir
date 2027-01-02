@@ -11278,7 +11278,7 @@ A value, or a list of values when there are several.
 
 ### `packages/codegen/src/emitters/node-projection.ts::layoutTokens`
 
-The tokens a kind's own rule writes and no slot takes, as the grammar ids the parser gives them: an unfielded string (at an alias site, the symbol under the alias, not the one it is shown as), an unfielded literal symbol, an external, and a fixed-text leaf that no printed slot holds, fielded or not. `nodeArgs` prints each with the raw symbols folded into it (`tokenGroup`). Tokens inside a printed slot's field belong to the slot. The reader skips these tokens where it routes children. Every string reads its stamp: link stamps the public symbol on each string site, duplicates and `token(…)`-wrapped strings included, so there is no lookup by text. A string with no stamp, and a fixed symbol with no kind id, is a diagnostic naming the kind and the token, so nothing drops silently. The indent and dedent render markers are not tokens and are skipped.
+The tokens a kind's own rule writes and no slot takes: an unfielded string, an unfielded literal symbol, an external, and a fixed-text leaf that no printed slot holds, fielded or not. `nodeArgs` prints each with the raw symbols folded into it (`tokenGroup`). Tokens inside a printed slot's field belong to the slot. Each has two ids. `id` is its site's stamp, by which an edge names it. `parsedId` is the grammar id the parser gives the child, and the two differ in two places. At an alias site it is the token under the alias, not the one it is shown as (`storageKindId`): C#'s `$"…"` ends in an `interpolation_end_quote` shown as `"`. At a hidden rule that is only a fixed text and that no alias shows, it is that text's token, since the parser leaves the rule out of its tree: rust's `..` with no bound. The reader skips these tokens where it routes children. Every string reads its stamp: link stamps the public symbol on each string site, duplicates and `token(…)`-wrapped strings included, so there is no lookup by text. A string with no stamp, and a fixed symbol with no kind id, is a diagnostic naming the kind and the token, so nothing drops silently. The indent and dedent render markers are not tokens and are skipped.
 
 ### `packages/codegen/src/emitters/node-projection.ts::listItemSlot`
 
@@ -12068,11 +12068,11 @@ The display ids the facts read.
 
 ### `packages/codegen/src/emitters/node-projection.ts::layoutTokenIds`
 
-The distinct grammar ids of a kind's `layoutTokens`, in the order its rule writes them. `nodeArgs` prints each with the raw symbols folded into it (`tokenGroup`).
+The distinct ids the parser gives a kind's `layoutTokens` (`parsedId`), in the order its rule writes them. `nodeArgs` prints each with the raw symbols folded into it (`tokenGroup`).
 
 ### `packages/codegen/src/emitters/node-projection.ts::LayoutToken`
 
-A fixed token a kind's own rule writes: the grammar id stamped on its site, and the text its render body spells it with, undefined for a token whose symbol carries no fixed text. The text is what ties a body's token part back to the stamped id, within that one kind (`edgeTokenId`).
+A fixed token a kind's own rule writes: the grammar id stamped on its site (`id`), the one the parser gives the child (`parsedId`), and the text its render body spells it with, undefined for a token whose symbol carries no fixed text. The text is what ties a body's token part back to the stamped id, within that one kind (`edgeTokenId`).
 
 ### `packages/codegen/src/emitters/node-projection.ts::literalTokenOf`
 

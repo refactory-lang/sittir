@@ -102,6 +102,15 @@ pub struct CoordinateEdges {
     pub after: Option<SeamArm>,
 }
 
+/// The bytes of a record a name carries: in arena storage the record's own,
+/// in the text they lie in.
+#[cfg(feature = "arena")]
+pub type NamedRecordBytes = crate::arena::Bytes;
+
+/// Without the arena no node is named by an id.
+#[cfg(not(feature = "arena"))]
+pub type NamedRecordBytes = std::convert::Infallible;
+
 /// A parsed node as a source table is asked about it and a render writes it:
 /// in arena storage its `NodeId`, with what its place in its holder gives it,
 /// and in object storage its coordinate. A node's span and kind stay on its
@@ -110,6 +119,9 @@ pub struct CoordinateEdges {
 pub enum NodeIdOrCoordinate<'c> {
     NodeId {
         id: crate::types::NodeId,
+        /// The bytes of the record the id holds the address of, the node's own
+        /// or its holder's, where whoever named the node knew them.
+        bytes: Option<NamedRecordBytes>,
         /// The seams prepare gave the node at its site.
         edges: Option<CoordinateEdges>,
         /// The edges whose neighbour its holder changed.
@@ -124,7 +136,7 @@ pub enum NodeIdOrCoordinate<'c> {
 /// A `NodeIdOrCoordinate` that outlives the borrow it was named by.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum NodeIdOrOwnedCoordinate {
-    NodeId(crate::types::NodeId),
+    NodeId(crate::types::NodeId, Option<NamedRecordBytes>),
     Coordinate(NodeCoordinate),
 }
 
@@ -133,7 +145,7 @@ impl NodeIdOrOwnedCoordinate {
     #[must_use]
     pub fn at(&self) -> NodeIdOrCoordinate<'_> {
         match self {
-            Self::NodeId(id) => NodeIdOrCoordinate::of(*id),
+            Self::NodeId(id, bytes) => NodeIdOrCoordinate::NodeId { id: *id, bytes: *bytes, edges: None, changed: ChangedEdges::default(), facet: None },
             Self::Coordinate(coord) => coord.into(),
         }
     }
@@ -142,7 +154,7 @@ impl NodeIdOrOwnedCoordinate {
 impl From<NodeIdOrCoordinate<'_>> for NodeIdOrOwnedCoordinate {
     fn from(at: NodeIdOrCoordinate<'_>) -> Self {
         match at {
-            NodeIdOrCoordinate::NodeId { id, .. } => Self::NodeId(id),
+            NodeIdOrCoordinate::NodeId { id, bytes, .. } => Self::NodeId(id, bytes),
             NodeIdOrCoordinate::Coordinate(coord) => Self::Coordinate(coord.clone()),
         }
     }
@@ -153,7 +165,7 @@ impl From<NodeIdOrCoordinate<'_>> for NodeIdOrOwnedCoordinate {
 impl<'c> From<&'c NodeCoordinate> for NodeIdOrCoordinate<'c> {
     fn from(coord: &'c NodeCoordinate) -> Self {
         match coord.name() {
-            Some(id) => Self::NodeId { id, edges: coord.edges, changed: coord.changed(), facet: coord.facet() },
+            Some(id) => Self::NodeId { id, bytes: None, edges: coord.edges, changed: coord.changed(), facet: coord.facet() },
             None => Self::Coordinate(coord),
         }
     }
@@ -163,7 +175,7 @@ impl<'c> NodeIdOrCoordinate<'c> {
     /// The node `id` names, with nothing its place would give it.
     #[must_use]
     pub fn of(id: crate::types::NodeId) -> Self {
-        Self::NodeId { id, edges: None, changed: ChangedEdges::default(), facet: None }
+        Self::NodeId { id, bytes: None, edges: None, changed: ChangedEdges::default(), facet: None }
     }
 
     /// The derived facet the node's holder gave it.

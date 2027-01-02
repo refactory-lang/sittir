@@ -474,7 +474,7 @@ pub fn records_of<'a, G: semmetree_core::arena::RecordGrammar>(
     read: semmetree_core::arena::ReadIdentity,
     record: semmetree_core::arena::Address,
 ) -> Result<semmetree_core::engine::Records<'a, G>, semmetree_core::arena::ArenaError> {
-    semmetree_core::engine::Records::in_read(engine, built, read, record).map(|records| records.expect("a record its read left"))
+    semmetree_core::engine::Records::in_read(engine, built, read, record, None).map(|records| records.expect("a record its read left"))
 }
 
 /// The bytes the live read `read` was read from, as a navigation of its
@@ -499,7 +499,7 @@ pub fn source_bytes(arena: &dyn semmetree_core::arena::ArenaRead, read: semmetre
 #[cfg(feature = "arena")]
 #[must_use]
 pub fn stood(arena: &dyn semmetree_core::arena::ArenaRead, read: semmetree_core::arena::ReadIdentity, at: semmetree_core::arena::Address) -> semmetree_core::types::Span {
-    let bytes = semmetree_core::arena::record_bytes(arena, at).expect("a parsed record's bytes");
+    let bytes = semmetree_core::arena::record_bytes(arena, semmetree_core::arena::Holder::NONE, at).expect("a parsed record's bytes");
     source_bytes(arena, read).place(arena, at, bytes).expect("its place").expect("a place in the source")
 }
 
@@ -512,7 +512,7 @@ pub fn stood(arena: &dyn semmetree_core::arena::ArenaRead, read: semmetree_core:
 #[cfg(feature = "arena")]
 #[must_use]
 pub fn leaf_stood(arena: &dyn semmetree_core::arena::ArenaRead, read: semmetree_core::arena::ReadIdentity, text: semmetree_core::arena::Address) -> semmetree_core::types::Span {
-    let bytes = semmetree_core::arena::leaf_bytes(arena, text).expect("a leaf's bytes");
+    let bytes = semmetree_core::arena::leaf_bytes(arena, semmetree_core::arena::Holder::NONE, text).expect("a leaf's bytes");
     source_bytes(arena, read).place(arena, text, bytes).expect("its place").expect("a place in the source")
 }
 
@@ -1212,7 +1212,7 @@ impl<G: semmetree_core::arena::RecordGrammar> OverRead<G> {
     /// What the render refuses.
     pub fn render_at(&self, at: semmetree_core::arena::Address, changed: semmetree_core::slot::ChangedEdges, options: &semmetree_core::options::ResolvedOptions, templates: bool) -> Result<String, semmetree_core::render::RenderError> {
         let built = self.engine.built();
-        self.engine.render_at(built, at, changed, options, templates, |_| Ok(())).map(rendered_text)
+        self.engine.render_at(built, at, None, changed, options, templates, |_| Ok(())).map(rendered_text)
     }
 
     /// `node`, read from the tree, written into the engine's arena, its

@@ -119,7 +119,7 @@ fn edges_are_the_listings<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, g
         let Some((read, root)) = engine.parse_records::<N>(&source).ok().as_ref().and_then(semmetree_parity_tests::rooted) else { continue };
         let built = engine.built();
         let table = RunTable::default();
-        let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+        let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), (root, None), &table, <G as EngineGrammar>::read_shape()).expect("its root");
         for index in met(&mut nodes) {
             let (holder, kids) = (nodes.kid(index), nodes.kids(index));
             let placed: Vec<Kid> = kids.iter().filter(|kid| !nodes.is_unit(kid.index)).copied().collect();
@@ -161,8 +161,8 @@ fn edge_units_are_the_listings<G: EngineGrammar + Copy, N: HydrateNode>(name: &s
         let Some((read, root)) = semmetree_parity_tests::rooted(&engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"))) else { continue };
         let built = engine.built();
         let (listing, edges) = (RunTable::default(), RunTable::default());
-        let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), root, &listing, <G as EngineGrammar>::read_shape()).expect("its root");
-        let mut alone = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), root, &edges, <G as EngineGrammar>::read_shape()).expect("its root");
+        let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), (root, None), &listing, <G as EngineGrammar>::read_shape()).expect("its root");
+        let mut alone = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), (root, None), &edges, <G as EngineGrammar>::read_shape()).expect("its root");
         for index in met(&mut nodes) {
             let Some(NodeSite::Record(at)) = nodes.site(index) else { continue };
             let record = alone.index_of(at).expect("the record");
@@ -203,7 +203,7 @@ fn a_separator_after_a_list_s_last_unit_stands_at_the_edge_in_its_place() {
         let (read, root) = semmetree_parity_tests::rooted(&engine.parse_records::<semmetree_typescript::render::AnyNode>(source).expect("a parse")).expect("a root");
         let built = engine.built();
         let table = RunTable::default();
-        let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), root, &table, <semmetree_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
+        let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), (root, None), &table, <semmetree_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
         let types = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == semmetree_typescript::render::kind_ids::TYPES).expect("the type arguments");
         nodes.edge_unit(&types, Side::After).is_some()
     };
@@ -219,7 +219,7 @@ fn edge_argument_reads(n: usize, side: Side) -> u64 {
     let built = engine.built();
     let counted = Counted { arena: built, reads: Cell::new(0) };
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&counted, semmetree_parity_tests::source_bytes(&counted, read), root, &table, <semmetree_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&counted, semmetree_parity_tests::source_bytes(&counted, read), (root, None), &table, <semmetree_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
     let arguments = met(&mut nodes).into_iter().max_by_key(|&index| nodes.kids(index).len()).expect("a node");
     assert!(nodes.kids(arguments).len() >= n, "the arguments hold every argument");
     let holder = nodes.kid(arguments);
@@ -238,7 +238,7 @@ fn edge_unit_reads(n: usize, side: Side) -> u64 {
     let built = engine.built();
     let counted = Counted { arena: built, reads: Cell::new(0) };
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&counted, semmetree_parity_tests::source_bytes(&counted, read), root, &table, <semmetree_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&counted, semmetree_parity_tests::source_bytes(&counted, read), (root, None), &table, <semmetree_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
     let types = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == semmetree_typescript::render::kind_ids::TYPES).expect("the type arguments");
     let before = counted.reads.get();
     nodes.edge_unit(&types, side).expect("a unit at the edge");
@@ -263,10 +263,10 @@ fn nodes_met_for_an_edge_unit(n: usize, side: Side) -> u32 {
     let built = engine.built();
     let (listing, asked) = (RunTable::default(), RunTable::default());
     let shape = <semmetree_typescript::TypeScriptGrammar as EngineGrammar>::read_shape();
-    let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), root, &listing, shape).expect("its root");
+    let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), (root, None), &listing, shape).expect("its root");
     let types = met(&mut nodes).into_iter().find(|&index| nodes.kid(index).grammar == semmetree_typescript::render::kind_ids::TYPES).and_then(|index| nodes.site(index)).expect("the type arguments");
     let NodeSite::Record(at) = types else { panic!("{types:?} is a record") };
-    let mut alone = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), root, &asked, shape).expect("its root");
+    let mut alone = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), (root, None), &asked, shape).expect("its root");
     let list = alone.index_of(at).expect("the list");
     let holder = alone.kid(list);
     alone.edge_unit(&holder, side).expect("a unit at the edge").index.0
@@ -295,7 +295,7 @@ fn spelled_at_the_end<G: EngineGrammar + Copy, N: HydrateNode>(grammar: G, optio
     let (read, root) = semmetree_parity_tests::rooted(&engine.parse_records::<N>(source).expect("a parse")).expect("a root");
     let built = engine.built();
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, read), (root, None), &table, <G as EngineGrammar>::read_shape()).expect("its root");
     let holder = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == kind).unwrap_or_else(|| panic!("{source:?}: a {}", G::kind_name(kind)));
     let edge = std::iter::successors(nodes.spelled_edge(&holder, Side::After), |kid| if kid.entry() { None } else { nodes.spelled_edge(kid, Side::After) }).last();
     assert_eq!(nodes.refused(), None, "{source:?}");

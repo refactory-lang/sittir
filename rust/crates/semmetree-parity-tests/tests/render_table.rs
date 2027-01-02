@@ -100,7 +100,7 @@ fn rendered(source: &str, templates: bool) -> Rendered {
         let read = ReadSources::over(&trees);
         let through = ThroughTemplates(&read);
         let kind = built.header_kind(root).expect("a kind");
-        let at = CellAt { cell: Cell::Child { kind, at: root, changed: ChangedEdges::default() }, node: Some(NodeId::record(root.0)), site: None };
+        let at = CellAt { node: Some(NodeId::record(root.0)), ..CellAt::root(Cell::Child { kind, at: root, changed: ChangedEdges::default() }) };
         let before = LIVE.with(std::cell::Cell::get);
         HIGHEST.with(|highest| highest.set(before));
         let prepared = prepare_root::<_, semmetree_rust::render::node::AnyNode>(Some(built), built, engine.written(), at, &RenderContext::new(&options, &through)).expect("a prepare");
@@ -110,7 +110,7 @@ fn rendered(source: &str, templates: bool) -> Rendered {
     };
     let (before, facts_read) = (LIVE.with(std::cell::Cell::get), side_facts_read());
     HIGHEST.with(|highest| highest.set(before));
-    let text = engine.render_at(built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
+    let text = engine.render_at(built, root, None, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
     let (peak, facts_read) = (HIGHEST.with(std::cell::Cell::get), side_facts_read() - facts_read);
     assert_eq!(text, source.as_bytes(), "the render is the source");
     Rendered { above_output: peak.saturating_sub(before + text.capacity()), prepare_peak, facts_read, children }
@@ -167,7 +167,7 @@ fn side_facts_a_render_reads(source: &str) -> u64 {
     let root = engine.parse_records::<semmetree_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
     let built = engine.built();
     let before = side_facts_read();
-    let text = engine.render_at(built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render");
+    let text = engine.render_at(built, root, None, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render");
     assert_eq!(text, source.as_bytes(), "the render is the source");
     side_facts_read() - before
 }
@@ -346,7 +346,7 @@ fn facts_read_rebuilding(shape: Rebuilt, items: usize) -> u64 {
     let options = engine.options().clone();
     let built = engine.built();
     let before = side_facts_read();
-    let text = semmetree_parity_tests::rendered_text(engine.render_at(built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"));
+    let text = semmetree_parity_tests::rendered_text(engine.render_at(built, at, None, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"));
     let facts_read = side_facts_read() - before;
     if matches!(shape, Rebuilt::CommentOnEveryItem) {
         assert_eq!(text.matches("/* c */").count(), items, "every item keeps its comment");
@@ -376,7 +376,7 @@ fn a_built_records_prepare_reads_its_words_and_sides_once() {
     let trees = SourceRecords::new(&engine, built, |_| Ok(()));
     let read = ReadSources::over(&trees);
     let kind = chunks_kind(built, at);
-    let root = CellAt { cell: Cell::Child { kind, at, changed: ChangedEdges::default() }, node: None, site: None };
+    let root = CellAt::root(Cell::Child { kind, at, changed: ChangedEdges::default() });
     drop(prepare_root::<_, RustNode>(Some(&counted), &counted, engine.written(), root, &RenderContext::new(&options, &read)).expect("a prepare"));
     let records = u32::try_from(items / 2 + 1).expect("a count");
     let lookups = counted.1.get();

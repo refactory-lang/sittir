@@ -30,7 +30,7 @@ import { inTreeEngine, isLive, treeEngineHandle, type EngineHandle, type ViewNod
 import type { CellSite } from './record-cell.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
-import { dataOf, HANDLE, isLeafLiteral, isObjectNode, isRecordPosition, readOfLink, refuseEditedLink, refuseExpiredLink, rootChanges, type Held, type Link, type ObjectLink } from './handle.ts';
+import { dataOf, HANDLE, isLeafLiteral, isObjectNode, isRecordPosition, readOfLink, refuseEditedLink, refuseExpiredLink, rootChanges, type Held, type Link, type ObjectLink, type TextPlace } from './handle.ts';
 import { childView, linked, linkOf, opaqueText, readChild } from './stored-slot.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { sourceTextOf } from './node-data.ts';
@@ -75,10 +75,12 @@ export interface DescendantBatch extends BatchRoutes {
 export interface BatchRoutes {
 	readonly prefixes: readonly number[];
 	readonly routes: readonly number[];
+	readonly offsets?: readonly number[] | undefined;
 }
 
 export interface StartsWalk {
 	readonly starts: readonly NodeAddress[];
+	readonly places?: number[] | undefined;
 	readonly kinds?: readonly number[] | undefined;
 	readonly plan?: QueryPlan | undefined;
 	readonly resume?: StartsResume | undefined;
@@ -103,8 +105,8 @@ export interface StartsBatch {
 
 export interface TreeQuery {
 	descendantsOfEach?(walk: StartsWalk): StartsBatch;
-	descendants(walk: DescendantWalk, read: ReadIdentity | undefined): DescendantBatch;
-	planHolds(addresses: readonly NodeAddress[], plan: QueryPlan, read: ReadIdentity | undefined): readonly boolean[];
+	descendants(walk: DescendantWalk, read: ReadIdentity | undefined, place?: TextPlace): DescendantBatch;
+	planHolds(addresses: readonly NodeAddress[], plan: QueryPlan, read: ReadIdentity | undefined, places?: number[]): readonly boolean[];
 }
 
 export interface QueryHooks {
@@ -148,6 +150,20 @@ type Start = { readonly arena: undefined; readonly link: ObjectLink | null } | {
 
 function startAt(node: object, arena: Arena | undefined): Start {
 	return arena === undefined ? { arena, link: isObjectNode(node) ? linkOf(node) : null } : { arena, link: linkUnder(node, arena) };
+}
+
+function placeIn(start: Start): TextPlace | undefined {
+	return start.arena === undefined || start.link === null ? undefined : start.arena.placed(start.link);
+}
+
+function placesOf(places: readonly (TextPlace | undefined)[]): number[] | undefined {
+	return places.every((place) => place !== undefined) ? places.flatMap(({ text, start }) => [text, start]) : undefined;
+}
+
+function placeOfEntry({ node, link, step }: Entry, arena: Arena | undefined): TextPlace | undefined {
+	if (arena === undefined) return undefined;
+	if (node !== undefined) return arena.placeOfView(node);
+	return link && arena.placed(step === undefined ? link : arena.linkTo(link, ...step));
 }
 
 function refuseEnded(start: Start): void {
@@ -398,6 +414,8 @@ interface Entry {
 	readonly node: object | undefined;
 	readonly stored?: StoredNode | StoredRecord | undefined;
 	readonly tree?: TreeHandle | undefined;
+	readonly link?: Link | undefined;
+	readonly step?: readonly [word: number, item: number, at: number] | undefined;
 	readonly hydrate: () => unknown;
 }
 
@@ -569,6 +587,7 @@ function* storedEntries(context: Context, from: Held): Iterable<readonly Entry[]
 interface ReadPart {
 	readonly tree: TreeHandle;
 	readonly record: number | undefined;
+	readonly place?: (() => TextPlace) | undefined;
 	readonly address: NodeAddress;
 	readonly entry: Entry;
 	readonly under: (hits: StartHits) => readonly Entry[];
@@ -584,12 +603,15 @@ function recordEntry({ arena }: ArenaStart, { form, kind, at, holder, link, word
 
 function recordPart(context: Context, start: ArenaStart, hit: RecordHit): ReadPart {
 	const { arena } = start;
+	let link: Link | undefined;
+	const linkOfHit = (): Link => (link ??= arena.linkTo(hit.link, hit.word, hit.item, hit.at));
 	return {
 		tree: arena.tree,
 		record: hit.at,
 		address: { $node: hit.at },
 		entry: recordEntry(start, hit),
-		under: (hits) => recordEntries(hits, { arena, link: arena.linkTo(hit.link, hit.word, hit.item, hit.at) }, arena.tree, context.hooks)
+		place: () => arena.placed(linkOfHit()),
+		under: (hits) => recordEntries(hits, { arena, link: linkOfHit() }, arena.tree, context.hooks)
 	};
 }
 
@@ -683,7 +705,7 @@ function* partEntries(context: Context, parts: readonly { readonly part: ReadPar
 			start.arena.finishMovesUnder(start.link!, parts.flatMap(({ part }) => part.record ?? []));
 			settled = start.arena.publications;
 		}
-		const batch = tree.query!.descendantsOfEach!({ starts, kinds: kinds.length > 0 ? kinds : undefined, plan, resume, limit });
+		const batch = tree.query!.descendantsOfEach!({ starts, places: placesOf(parts.map(({ part }) => part.place?.())), kinds: kinds.length > 0 ? kinds : undefined, plan, resume, limit });
 		const entries: Entry[] = [];
 		const showTo = (start: number): void => {
 			for (; shown <= start && shown < parts.length; shown++) entries.push(...parts[shown]!.before);
@@ -851,7 +873,8 @@ function* batches(
 				...(resume === undefined ? {} : { resume }),
 				...(source.depth === undefined ? {} : { depth: source.depth })
 			},
-			read
+			read,
+			placeIn(start)
 		);
 		yield entriesOf(batch, context);
 		if (batch.resume === null) return;
@@ -956,10 +979,16 @@ function storageKeyOf(slots: QuerySlots, kind: number, slot: number): string {
 	return row[3];
 }
 
-function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
+function recordEntries({ items, prefixes, routes, offsets = NO_OFFSETS }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes' | 'offsets'>, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
 	if (start === null) throw new Error(NO_ROUTES);
 	const isRead = readOfLink(start) !== undefined;
-	const linkOf = routeLinks(start, prefixes, (link, step) => arena.linkTo(link, prefixes[step + 2]!, prefixes[step + 3]!, prefixes[step + 1]!));
+	if (isRead && offsets.length * PREFIX_LENGTH !== prefixes.length) throw new Error(NO_ROUTES);
+	const source = isRead ? arena.placed(start.root).text : 0;
+	const linkOf = routeLinks(start, prefixes, (link, step) => {
+		const offset = offsets[step / PREFIX_LENGTH] ?? IN_OWN_TEXT;
+		const inSource = offset !== IN_OWN_TEXT;
+		return arena.linkTo(link, prefixes[step + 2]!, prefixes[step + 3]!, prefixes[step + 1]!, inSource ? source : 0, inSource ? offset : 0);
+	});
 	return items.map((item, index) => {
 		if (typeof item === 'number') return entryOfItem(item);
 		const route = routes[index]!;
@@ -969,7 +998,7 @@ function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items
 		if (named.$site !== undefined) {
 			const kind = '$textRef' in named ? arena.textRefFields(named.$textRef).kind : named.$type;
 			const link = linkOf(route);
-			if (isRead) return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.viewRead)) };
+			if (isRead) return { kind, address, node: undefined, link, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.viewRead)) };
 			if (!('$textRef' in named)) throw new Error(`a part of a changed tree names the node of kind ${kind} at ${node} with no text`);
 			const stored = leafIn(arena, named.$textRef, kind, node, link, ...named.$site);
 			return { kind, address: undefined, node: undefined, stored, hydrate: () => inTreeEngine(tree, stored.view) };
@@ -978,13 +1007,17 @@ function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items
 		const link = linkOf(prefixes[from]!);
 		const word = prefixes[from + 2]!;
 		const place = prefixes[from + 3]!;
-		if (isRead) return { kind: named.$type, address, node: undefined, hydrate: () => inTreeEngine(tree, () => arena.node(node, link, word, place)) };
+		if (isRead) return { kind: named.$type, address, node: undefined, link, step: [word, place, node], hydrate: () => inTreeEngine(tree, () => arena.node(node, link, word, place)) };
 		const stored = recordIn(arena, node, named.$type, link, word, place);
 		return { kind: named.$type, address: undefined, node: undefined, stored, hydrate: () => inTreeEngine(tree, stored.view) };
 	});
 }
 
 const PREFIX_LENGTH = 4;
+
+const NO_OFFSETS: readonly number[] = [];
+
+const IN_OWN_TEXT = -1;
 
 function routeLinks<L>(start: L, prefixes: readonly number[], next: (link: L, step: number) => L): (entry: number) => L {
 	const links: (L | undefined)[] = [];
@@ -1104,7 +1137,8 @@ function whereHolds(batch: readonly Entry[], planFor: PlanFor, context: Context)
 		const holds = query.planHolds(
 			entries.map((entry) => entry.address!),
 			planFor(kind),
-			read
+			read,
+			placesOf(entries.map((entry) => placeOfEntry(entry, context.start.arena)))
 		);
 		entries.forEach((entry, index) => holds[index] && kept.add(entry));
 	}

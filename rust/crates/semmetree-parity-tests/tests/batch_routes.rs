@@ -6,7 +6,7 @@
 //! whichever batch found it and whichever node the walk starts at.
 #![cfg(feature = "arena")]
 
-use semmetree_core::arena::{header_of, stands_as_read, Address, ArenaRead, Cell, HydrateNode, ReadIdentity, RecordCells, RecordGrammar};
+use semmetree_core::arena::{header_of, stands_as_read, Address, ArenaRead, Cell, Holder, HydrateNode, ReadIdentity, RecordCells, RecordGrammar};
 use semmetree_core::engine::{Engine, EngineGrammar};
 use semmetree_core::options::ResolvedOptions;
 use semmetree_core::query::{BatchRoutes, NamedAddress, NamedBatch, NamedItem, StartHits, StartsResume};
@@ -29,7 +29,11 @@ fn named_record<N: RecordCells>(arena: &dyn ArenaRead, holder: Address, word: i6
 /// Checks every route of `batch`, a walk's from `start`, and answers its
 /// record entries and items.
 fn check<N: RecordCells>(arena: &dyn ArenaRead, batch: &NamedBatch, start: Address, source: &str) -> (usize, usize) {
-    let entries: Vec<&[i64]> = batch.prefixes.chunks(4).collect();
+    let BatchRoutes { prefixes, routes, offsets } = &batch.routes;
+    let entries: Vec<&[i64]> = prefixes.chunks(4).collect();
+    assert!(offsets.len() == entries.len() || offsets.is_empty(), "the offset of each record on the way in {source:?}, or of none");
+    let bytes_of = |at| Holder::of(arena, Holder::NONE, at).expect("its side record").bytes.expect("a parsed record's bytes");
+    let text = bytes_of(start).entry;
     let record_of = |entry: i64| match entry {
         BatchRoutes::START => start,
         entry => Address(u32::try_from(entries[usize::try_from(entry).expect("an entry")][1]).expect("an address")),
@@ -37,12 +41,16 @@ fn check<N: RecordCells>(arena: &dyn ArenaRead, batch: &NamedBatch, start: Addre
     for (at, entry) in entries.iter().enumerate() {
         let &[prefix, record, word, item] = *entry else { panic!("an entry of four numbers") };
         assert!(prefix == BatchRoutes::START || (0..i64::try_from(at).expect("few entries")).contains(&prefix), "entry {at}'s prefix {prefix} comes before it in {source:?}");
+        let own = bytes_of(record_of(i64::try_from(at).expect("few entries")));
+        if let Some(&offset) = offsets.get(at) {
+            assert_eq!(offset, if own.entry == text { i64::from(own.span.start) } else { BatchRoutes::OWN_TEXT }, "where the record at {record} of {source:?} starts");
+        }
         assert_eq!(named_record::<N>(arena, record_of(prefix), word, item).map(|at| i64::from(at.0)), Some(record), "the cell at {word}.{item} of {:?} in {source:?}", record_of(prefix));
     }
     let records: std::collections::HashSet<i64> = entries.iter().map(|entry| entry[1]).collect();
     assert_eq!(records.len(), entries.len(), "one entry for each record on the way in {source:?}");
-    assert_eq!(batch.routes.len(), batch.items.len(), "a route for each item of {source:?}");
-    for (item, &route) in batch.items.iter().zip(&batch.routes) {
+    assert_eq!(routes.len(), batch.items.len(), "a route for each item of {source:?}");
+    for (item, &route) in batch.items.iter().zip(routes) {
         let name = match item {
             NamedItem::Record(record) => record.name,
             NamedItem::Node(node) => node.name,
@@ -64,7 +72,7 @@ fn walked<G: RecordGrammar + EngineGrammar, N: RecordCells>(engine: &Engine<G>, 
     let (mut entries, mut items, mut records) = (0, 0, Vec::new());
     let (mut from, mut resume) = (start, None);
     loop {
-        let batch = engine.descendants_of(read, NamedAddress::Own(from), &[], None, resume.as_deref(), limit, None).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}"));
+        let batch = engine.descendants_of(read, (NamedAddress::Own(from), None), &[], None, resume.as_deref(), limit, None).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}"));
         let built = engine.built();
         let counted = check::<N>(built, &batch, Address(start.address()), source);
         entries += counted.0;
@@ -114,19 +122,21 @@ fn names_in(items: &[NamedItem]) -> Vec<Result<NodeId, KindId>> {
 /// What a walk over `starts` finds in batches of `limit`: each start, and
 /// what is under it, every batch's routes checked.
 fn walked_each<G: RecordGrammar + EngineGrammar, N: RecordCells>(engine: &Engine<G>, starts: &[Address], limit: u32, source: &str) -> Vec<Result<NodeId, KindId>> {
+    let named: Vec<_> = starts.iter().map(|&start| (start, None)).collect();
     let mut found = Vec::new();
     let mut resume: Option<StartsResume> = None;
     loop {
         let at = resume.as_ref().map(|resume| (resume.start, resume.path.as_slice()));
-        let batch = engine.descendants_of_each(starts, &[], None, at, limit).unwrap_or_else(|refusal| panic!("a walk over {} starts of {source:?}: {refusal}", starts.len()));
+        let batch = engine.descendants_of_each(&named, &[], None, at, limit).unwrap_or_else(|refusal| panic!("a walk over {} starts of {source:?}: {refusal}", starts.len()));
         assert!(batch.parts.iter().map(|part| part.items.len() + usize::from(part.own)).sum::<usize>() <= limit as usize, "a batch of {source:?} holds at most {limit} items");
-        for StartHits { start, own, items, prefixes, routes } in batch.parts {
+        for StartHits { start, own, items, routes } in batch.parts {
+            assert!(routes.offsets.is_empty(), "no offset where an edit can move a record, in {source:?}");
             let start = starts[start as usize];
             if own {
                 found.push(Ok(NodeId::record(start.0)));
             }
             found.extend(names_in(&items));
-            check::<N>(engine.built(), &NamedBatch { items, resume: None, origin: NodeId::record(start.0), prefixes, routes }, start, source);
+            check::<N>(engine.built(), &NamedBatch { items, resume: None, origin: NodeId::record(start.0), routes }, start, source);
         }
         resume = batch.resume;
         if resume.is_none() {
@@ -141,7 +151,7 @@ fn several_starts_find_what_each_finds<G: RecordGrammar + EngineGrammar + Copy, 
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let parsed = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"));
         let Some(root) = parsed.root else { continue };
-        let under = |from: NodeId, depth| engine.descendants_of(parsed.identity(), NamedAddress::Own(from), &[], None, None, u32::MAX, depth).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}")).items;
+        let under = |from: NodeId, depth| engine.descendants_of(parsed.identity(), (NamedAddress::Own(from), None), &[], None, None, u32::MAX, depth).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}")).items;
         let starts: Vec<Address> = names_in(&under(NodeId::record(root.0), Some(1)))
             .into_iter()
             .filter_map(|name| name.ok().filter(|name| name.site().is_none()).map(|name| Address(name.address())))
