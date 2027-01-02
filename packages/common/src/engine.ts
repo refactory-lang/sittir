@@ -213,7 +213,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** Where what the sides of the record at `at` hold stands in the text its own bytes are of: the first and last byte its template writes, then for each part the word and item of its site, both 0 for the record's own side, 0 for its leading side, 1 for a value and 2 for its trailing side, and its first and last byte. A side that a token of the value's holder divides is one part for each stretch of it, in the order they stand in. A value is there with `values` alone, one that has a text of its own. Last, only where there is such a side, one word for the sides on which a read leaves out of the record's bytes what its first or last value holds there: 1 for the leading and 2 for the trailing side. Present when the addon carries the record codec. */
 	arenaStanding?(at: number, values: boolean, text?: number, start?: number): number[];
 	/** The bytes of the record at `at` from where its first value starts to where its last one ends, in the text its own bytes are of: on a side where a token of the record's own stands past that value, the record's own edge. */
-	arenaReach?(at: number): number[];
+	arenaReach?(at: number, text?: number, start?: number): number[];
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
 	holdSaturated?(address: number): void;
 	/** Releases a count of the entry at `address` of form `held`, a builder's or a read's, whose count the caller already dropped to zero when `held` carries the format's `dropped` tag. The releases cross to native in one call before the next engine function runs, at the end of the microtask, or when the engine is disposed, whichever comes first, and a refusal surfaces on that engine function or on dispose. Present when the addon carries the record codec. */
@@ -232,7 +232,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** All of an entry or the UTF-8 byte span [start, end), optionally extended to a character boundary at or before `limit`. */
 	readEntryText?(entry: number, start?: number, end?: number, limit?: number): string;
 	/** `renderAt` for the node the key `node` names in the read `read`, from the arena alone; with no read, for a node reached from a built owner, the read its record names. Present when the addon carries the record codec. */
-	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options: object | undefined, templates: boolean | undefined, read: ReadIdentity | undefined, text?: number, start?: number): string;
+	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options: object | undefined, templates: boolean | undefined, read: ReadIdentity | undefined, text: number | undefined, start: number | undefined): string;
 	/** `descendants` for a node the read `read` left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`, and the batch answers the route from `from` to each. Present when the addon carries the record codec. */
 	arenaDescendants?(from: string, kinds: number[] | undefined | null, resume: number[] | undefined | null, limit: number, plan: string | undefined, depth: number | undefined, read: ReadIdentity | undefined, text?: number, start?: number): string;
 	/** `descendantsOfEach` for parts of a built or changed tree in the built arena that stand as they were read, each named by its record. Present when the addon carries the record codec. */
@@ -254,7 +254,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaMoveToOutput?(owner: number, to: number, holders: number[], records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): number[] | null;
 	arenaFinishMoves?(owner: number, parts?: number[], holders?: number[]): boolean;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
-	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined, text?: number, start?: number): string;
+	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined, text: number | undefined, start: number | undefined): string;
 	renderBuiltLeaf?(
 		owner: object,
 		kind: number,
@@ -265,7 +265,7 @@ export interface NativeEngineLike<TNode = unknown> {
 		options?: object
 	): string;
 	/** {@link arenaRender}'s text written to `path`, answering whether it wrote. Present when the addon carries the record codec. */
-	arenaRenderToFile?(owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined, read: ReadIdentity | undefined, text?: number, start?: number): boolean;
+	arenaRenderToFile?(owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined, read: ReadIdentity | undefined, text: number | undefined, start: number | undefined): boolean;
 	/** {@link renderBuiltLeaf}'s text written to `path`, answering whether it wrote. Present when the addon carries the record codec. */
 	renderBuiltLeafToFile?(
 		owner: object,
@@ -872,7 +872,7 @@ export function createNativeEngine<
 						return record;
 					};
 					const read = (): ReturnType<typeof built.arena.readOfView> => built.arena.readOfView(node as object);
-					const placed = (): [text?: number, start?: number] => {
+					const placed = (): [text: number | undefined, start: number | undefined] => {
 						const place = built.arena.placeOfView(node as object);
 						return [place?.text, place?.start];
 					};

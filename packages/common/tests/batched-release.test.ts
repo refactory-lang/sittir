@@ -42,8 +42,8 @@ describe('a batched release', () => {
 		const { calls, engine } = recording();
 		engine.holdSaturated!(64);
 		engine.arenaRelease!(64, 0);
-		engine.arenaRender!({}, 8, false, false, undefined, undefined);
-		engine.arenaRender!({}, 8, false, false, undefined, undefined);
+		engine.arenaRender!({}, 8, false, false, undefined, undefined, undefined, undefined);
+		engine.arenaRender!({}, 8, false, false, undefined, undefined, undefined, undefined);
 		expect(calls.map(([name]) => name)).toEqual(['arenaBump', 'arenaRelease', 'arenaRender', 'arenaRender']);
 	});
 
@@ -84,8 +84,8 @@ describe('a batched release', () => {
 		const refusal = new Error('released count');
 		const { engine } = recording(refusal);
 		engine.arenaRelease!(64, 0);
-		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).toThrow(refusal);
-		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).not.toThrow();
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined, undefined, undefined)).toThrow(refusal);
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined, undefined, undefined)).not.toThrow();
 	});
 
 	it('surfaces a refusal from the end of the microtask on the next engine call', async () => {
@@ -93,8 +93,8 @@ describe('a batched release', () => {
 		const { engine } = recording(refusal);
 		engine.arenaRelease!(64, 0);
 		await Promise.resolve();
-		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).toThrow(refusal);
-		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).not.toThrow();
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined, undefined, undefined)).toThrow(refusal);
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined, undefined, undefined)).not.toThrow();
 	});
 
 	it('crosses what waits when the engine is disposed, then disposes it', async () => {
