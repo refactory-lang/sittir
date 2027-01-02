@@ -80,7 +80,10 @@ const withoutCovered = <R>(rows: readonly R[], sizeOf: (row: R) => number, cover
 
 type ChildPlan = Extract<Plan, { readonly op: 'child' }>;
 
-const childOf = (plan: Plan): ChildPlan | undefined => (plan.op === 'child' ? plan : plan.op === 'not' && plan.of.op === 'child' ? plan.of : undefined);
+function childOf(plan: Plan): ChildPlan | undefined {
+	const child = plan.op === 'not' ? plan.of : plan;
+	return child.op === 'child' && child.same === undefined ? child : undefined;
+}
 
 const stepOf = ({ slots, anchor, at }: ChildPlan): string => JSON.stringify([slots, anchor, at]);
 

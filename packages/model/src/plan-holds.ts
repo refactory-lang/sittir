@@ -1,4 +1,4 @@
-import type { ItemPlace, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
+import type { ItemPlace, QueryPlan, QuerySubject, SameText, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
 
 function fail(message: string): never {
 	throw new TypeError(message);
@@ -44,8 +44,11 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 			return delimiters().some((stamped) => (stamped & plan.delimiter) !== 0);
 		case 'is':
 			return types(plan).some((type) => plan.types.includes(type));
-		case 'child':
-			return anchoredValues(plan.anchor === undefined ? children(plan) : children(plan).filter((child) => child !== undefined), plan.anchor).some((child) => child !== undefined && holds(plan.of, child));
+		case 'child': {
+			const { same } = plan;
+			const tested = anchoredValues(plan.anchor === undefined ? children(plan) : children(plan).filter((child) => child !== undefined), plan.anchor);
+			return tested.some((child) => child !== undefined && holds(plan.of, child) && (same === undefined || agree(same, child, subjects)));
+		}
 		case 'not':
 			return !holds(plan.of, subjects);
 		case 'and':
@@ -54,6 +57,15 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 			return plan.of.some((p) => holds(p, subjects));
 	}
 }
+
+function textsAt(subjects: PlanSubjects | undefined, [step, ...rest]: readonly SlotSubject[]): readonly string[] {
+	if (subjects === undefined || step === undefined) return [];
+	return rest.length === 0 ? subjects.texts(step) : (subjects.children ?? NO_CHILDREN)(step).flatMap((child) => textsAt(child, rest));
+}
+
+export const sameText = (a: readonly string[], b: readonly string[]): boolean => a.length === 1 && b.length === 1 && a[0] === b[0];
+
+const agree = ({ item, node }: SameText, held: PlanSubjects, holder: PlanSubjects): boolean => sameText(textsAt(held, item), textsAt(holder, node));
 
 export function anchoredValues<T>(items: readonly T[], anchor: StepAnchor | undefined): readonly T[];
 export function anchoredValues<T>(items: T, anchor: StepAnchor | undefined): T;

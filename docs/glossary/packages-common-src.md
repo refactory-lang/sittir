@@ -3397,15 +3397,6 @@ A slot value, or `undefined` for a null or an empty list, which a read leaves ou
 
 A token of the given kind, as a kind id or a node, as its text; anything else unchanged.
 
-### `packages/common/src/portable/project-values.ts::textsOf`
-
-The texts of the values that have one.
-
-### `packages/common/src/portable/project-values.ts::sameText`
-
-Whether two text lists each hold one text and it is the same.
-
-
 ### `packages/common/src/portable/slot-values.ts::presentItems`
 
 A slot value as its items, without nulls.
@@ -3565,6 +3556,14 @@ The items of a list a container holds for its element, each read, with the posit
 ### `packages/common/src/portable/project-values.ts::withHeld`
 
 A structure with the slots a container holds for its element added, for the paths with a held slot that is no list, such as typescript's `label` of a loop: a missing one adds nothing. Each value keeps the shape it was held in.
+
+### `packages/common/src/portable/project-values.ts::itemsUnstated`
+
+A slot's items without the ones that state the node's path or a modifier (`PortableFact`), by their places. A value that is no list, such as a slot left out, stays as it is.
+
+### `packages/common/src/portable/slot-values.ts::textsOf`
+
+The texts of the values that have one.
 
 ### `packages/common/src/portable/project-values.ts::blockedBy`
 
@@ -5084,4 +5083,3 @@ How the items of a portable slot are written on the path that holds it: each on 
 ### `packages/common/src/portable/placement.ts::startsApart`
 
 Whether a placement moved this comment structure to where it now stands. Comment structures that follow one another can be written as one comment, which a moved one must not join: it stood somewhere else in the source.
-

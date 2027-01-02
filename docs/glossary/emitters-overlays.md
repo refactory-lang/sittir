@@ -132,6 +132,10 @@ A condition's steps and its plan as one plan, each step a `child` around what fo
 
 How a part without `not`, `and` or `or` goes behind the steps is the caller's (`lowers`). A generated reader keeps the steps' anchors, which it reads over all items of a slot; a condition names places (`modifiers.ts::conditionPlanOf`).
 
+### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::ownFactOf`
+
+The fact an entry states through an item of the node's own list (`ReadEntry.stated`): the list's slot, the test on the item, the slot that spells it and the two texts it compares. `portableFactOf` makes the same record from a list of the node around it. The test is the one the read table's condition for the entry has in its step into the list, so the item a reader takes out is one the condition held on. An entry whose list no slot of its path holds is refused.
+
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::slotsTestedPresent`
 
 The slots a read entry's own tests prove to be there, named as a route names them (`camel` of the capture): `#eq?`, `#match?` and `#kind-eq?` on a capture fail where the node lacks it, so the entry never reads such a node. The check on required slots counts such a slot as given, though the grammar makes its field optional.
@@ -1029,4 +1033,3 @@ A route that counts as none of these is still recorded at its path where its nam
 `lineKinds` are the kinds a value may start a line with wherever it is placed: kinds only `statement.` and `declaration.` paths build, that a list written one item per line takes. A parameter, an import's `a as b` or an expression can stand in the middle of a line, and is none.
 
 A slot name that means the same on every path is listed once. One that differs is listed by path instead, with each shortened end of a path whose paths all agree, so a structure that shortens its `$path` reads as the full one; a structure that leaves the `$path` out moves such a comment further up, which never changes the code's meaning.
-

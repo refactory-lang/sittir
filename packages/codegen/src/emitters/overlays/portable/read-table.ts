@@ -40,7 +40,7 @@ export function portableReadTable({ root, namespaces, aliases, routes, readTest,
 	for (const [kind, read] of [...routes.readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
 		for (const { container, ...fact } of [...read].sort((a, b) => a.index - b.index).flatMap((entry) => factOf(entry) ?? [])) {
 			const held = facts.get(idOf(kind)) ?? facts.set(idOf(kind), new Map()).get(idOf(kind))!;
-			const stated = { container: idOf(container), ...fact };
+			const stated = { ...(container === undefined ? {} : { container: idOf(container) }), ...fact };
 			held.set(JSON.stringify(stated), stated);
 		}
 	return {

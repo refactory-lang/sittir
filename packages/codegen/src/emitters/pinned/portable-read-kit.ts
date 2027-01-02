@@ -1,6 +1,6 @@
 import { slotFactsOf } from '@semmetree/model/portable-unread';
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
-import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
+import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SameText, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
 import type { PortableReadInput } from '../inputs/portable-project.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode, type UnionArm } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
@@ -311,7 +311,7 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		const groups = new Map<string, number>();
 		for (const part of parts.flatMap((held) => (held.op === 'and' ? held.of : [held]))) {
 			const one =
-				part.op === 'child' && ((part.anchor !== undefined && part.anchor !== 'rest') || (reached.node !== undefined && Object.entries(part.slots).every(([kind, slot]) => single(Number(kind), input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? ''))));
+				part.op === 'child' && part.same === undefined && ((part.anchor !== undefined && part.anchor !== 'rest') || (reached.node !== undefined && Object.entries(part.slots).every(([kind, slot]) => single(Number(kind), input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? ''))));
 			if (part.op !== 'child' || !one) {
 				out.push(part);
 				continue;
@@ -387,6 +387,12 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 	const countTests = (length: Primary, min: number, below: number | undefined): readonly Operand[] =>
 		below === min + 1 ? [binary(length, '===', num(min))] : [...(min === 0 ? [] : [binary(length, '>=', num(min))]), ...(below === undefined ? [] : [binary(length, '<', num(below))])];
 
+	const spelledAt = (steps: readonly PortableStep[], kind: number | undefined, root: string) => call(value('textsOf'), listOf(reachedBy(steps, kind, root)), fixed());
+	const sameTest = ({ item, node }: SameText, child: string, holder: Reached): Operand => {
+		if (holder.node === undefined) throw new Error('a generated read compares the text of an item with one of the single node that holds it');
+		return call(value('sameText'), spelledAt(item, undefined, child), spelledAt(node, holder.kind, holder.node));
+	};
+
 	const planOf = (plan: Plan, reached: Reached): Operand => {
 		switch (plan.op) {
 			case 'eq': {
@@ -420,14 +426,15 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 			}
 			case 'child': {
 				const child = fresh('child');
-				const nodes = holdsOnNodesAlone(plan.of);
+				const nodes = plan.same !== undefined || holdsOnNodesAlone(plan.of);
 				const held = subjectsOf(reached, plan);
 				const items = anchored(nodes && (reached.node !== undefined || plan.anchor === undefined) ? held : call(dot(held, 'filter'), lambda(binary(valueKind(id('item')), '>=', num(0)), 'item')), plan.anchor);
 				const only = reached.node === undefined || !nodes ? undefined : onlyValue(reached.node, reached.kind, plan);
 				if (only !== undefined) scope!.standsFor.set(child, only);
 				depth++;
 				try {
-					return nodes ? some(call(dot(items, 'filter'), value('isNode')), planOf(plan.of, { node: child }), child) : some(items, planOf(plan.of, { list: t.array(id(child)) }), child);
+					const same = plan.same === undefined ? [] : [sameTest(plan.same, child, reached)];
+					return nodes ? some(call(dot(items, 'filter'), value('isNode')), and([planOf(plan.of, { node: child }), ...same]), child) : some(items, planOf(plan.of, { list: t.array(id(child)) }), child);
 				} finally {
 					depth--;
 					scope?.standsFor.delete(child);

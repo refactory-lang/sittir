@@ -2,7 +2,7 @@ import { inLanguage } from '../language.ts';
 import { hasKind } from './slot-values.ts';
 
 export { storedSlotRead } from '../stored-slot.ts';
-export { anchoredValues, delimitersOf, isNode, keywordItems, presentItems, valueKind, valueText } from './slot-values.ts';
+export { anchoredValues, delimitersOf, isNode, keywordItems, presentItems, sameText, textsOf, valueKind, valueText } from './slot-values.ts';
 
 /** Whether a kind reads as a path; `node` is the node of that kind, absent for a bare kind id. */
 export type PathTest = (kind: number, node?: object) => boolean;

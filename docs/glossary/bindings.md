@@ -1280,7 +1280,7 @@ A kind's container unwrap: a kind the bindings declare with `@element` unwraps t
 
 ### `packages/codegen/src/bindings/routes.ts::specificity`
 
-The order read entries are tried in: a claim both placed (made below enclosing kinds) and tested by a predicate, then a predicate claim, then a placed claim, then a claim that pins a literal or tests the nodes below it (a pin, a token the claimed node holds, or a child test), then the plain claim. `resolveRoutes` breaks a tie first by trying a form's own entry before one a supertype's claim gives it, then by more tests the claim states (`testCount`), then by position in `bindings.scm`. Python's `__init__` inside a class reads as `declaration.member.constructor` (a predicate claim) before `declaration.member.method` (a placed one).
+The order read entries are tried in: a claim both placed (made below enclosing kinds) and tested by a predicate, then a predicate claim, then a placed claim, then a claim that pins a literal or tests the nodes below it (a pin, a token the claimed node holds, or a child test), then the plain claim. A claim stated by an item of the node's own list (`ReadEntry.stated`) ranks with the first group: a decorator written above a method says what the method is, and goes before what its name or its first parameter look like. `resolveRoutes` breaks a tie first by trying a form's own entry before one a supertype's claim gives it, then by more tests the claim states (`testCount`), then by position in `bindings.scm`. Python's `__init__` inside a class reads as `declaration.member.constructor` (a predicate claim) before `declaration.member.method` (a placed one).
 
 ### `packages/codegen/src/bindings/routes.ts::testCount`
 
@@ -2546,6 +2546,10 @@ What `heldStepsDown` gives for a site it holds: `held`, one list of held steps p
 
 The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, and a modifier is tested without them, whether its own node or its container spells it: `@staticmethod @override def f()` sets `override` though its first parameter is no `self`.
 
+### `packages/codegen/src/bindings/routes.ts::StatedTests`
+
+The tests of a claim on an item of the node's own list: the list, the predicates and the child tests. They all speak of one item, so they stay together: of `@a.setter @x.foo`, no decorator is both dotted with the method's name and called `setter` unless one is both. Which claims have them is read off the claim: it compares a text inside an item of a list of its own kind, and the item is unanchored (`statedByItem`).
+
 ### `packages/codegen/src/bindings/routes.ts::guardedOf`
 
 The entry with its guards merged into its claim's predicates and child tests, which is what a test of the entry has to hold.
@@ -2556,7 +2560,7 @@ The facts a read entry's test is lowered from, selected once for every reader (`
 
 ### `packages/codegen/src/bindings/routes.ts::TestedFacts`
 
-What `testedFactsOf` selects from a read entry: the `pins`, `absent` slots and `separated` mark its test checks, the claim `predicates` and child tests (`children`) it compiles, and the capture comparisons (`compared`) that become its container fact instead.
+What `testedFactsOf` selects from a read entry: the `pins`, `absent` slots and `separated` mark its test checks, the claim `predicates` and child tests (`children`) it compiles, and the capture comparisons (`compared`) that become its container fact instead. `stated` are the tests on an item of the node's own list, which it compiles to one step into that list.
 
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry::inherited`
 
@@ -2605,6 +2609,10 @@ Each of a kind's read entries with the paths it refines (`ReadEntry.refines`): t
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry::refines`
 
 The paths of the kind's other read entries this one refines: where both hold, this one reads. Stamped once by `stampRefinements`; every consumer reads it and none re-derives it from the paths: the read table carries it as `PortableReadEntry.refines` for `readableEntries` and `entriesHolding`, and the emitters' exact sets (`refinedBy`), family coverage, build forms, projection guards and the surface's exact check take it from here.
+
+### `packages/codegen/src/bindings/routes.ts::ReadEntry::stated`
+
+The tests on an item of the node's own list that state this entry's path or modifier (`StatedTests`), taken out of the claim's other tests.
 
 ### `packages/codegen/src/bindings/read-entries.ts::reachedBy`
 

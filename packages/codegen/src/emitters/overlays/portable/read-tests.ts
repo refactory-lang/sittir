@@ -1,12 +1,12 @@
 import { asciiJson } from '../../../util/generated-source.ts';
 import { patternRefusal } from '@semmetree/common/engine';
 import type { PortableCondition } from '@semmetree/model/portable-read-table';
-import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@semmetree/types/query-plan';
+import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SameText, SlotSubject } from '@semmetree/types/query-plan';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type ClaimFact, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
 import { openingOfPattern, plainDocStartsOf } from '../../../bindings/doc-openings.ts';
 import { Delimiter } from '@semmetree/model/delimiter';
-import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
+import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry, type StatedTests } from '../../../bindings/routes.ts';
 import { camel } from '../../../bindings/names.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
@@ -31,7 +31,7 @@ export function tableReadEntries<Id>(readEntries: ReadonlyMap<string, readonly R
 	for (const [kind, read] of [...readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
 		const id = idOf(kind);
 		if (id === undefined) continue;
-		const rowed = read.filter((entry) => factOf(entry) === undefined);
+		const rowed = read.filter((entry) => (entry.stated === undefined ? factOf(entry) === undefined : entry.claim.modifier === undefined));
 		if (rowed.length === 0) continue;
 		const other = kindOf.get(id);
 		if (other !== undefined) throw new Error(`portable: ${other} and ${kind} read under one kind id; a read entry stamps only the paths it refines among its own kind's entries`);
@@ -213,15 +213,74 @@ export function distinctReadEntries(entries: readonly ReadEntry[]): ReadEntry[] 
 	return [...kept.values()];
 }
 
+function conditionsOf(entry: ReadEntry, { predicates, children }: Pick<StatedTests, 'predicates' | 'children'>, model: SlotModel, subjectOf: SlotSubjectOf, typeOf: TypeOf): (PortableCondition | string)[] {
+	const counts = children.flatMap((child) => ('exactly' in child ? [countConditionOf(entry, child, model, subjectOf)] : []));
+	const absences = children.flatMap((child) => ('absent' in child ? [absenceConditionOf(entry, child, model, subjectOf)] : []));
+	const compared = [...predicates, ...children.flatMap((child) => ('exactly' in child || 'absent' in child ? [] : [childPredicate(child)]))];
+	return [...counts, ...absences, ...compared.map((p) => (typeof p === 'string' ? p : conditionOf(entry, p, model, subjectOf, typeOf)))];
+}
+
+function onItem(plan: QueryPlan<QuerySubject>): QueryPlan<QuerySubject> | string {
+	if (plan.op === 'not') {
+		const of = onItem(plan.of);
+		return typeof of === 'string' ? of : { op: 'not', of };
+	}
+	if (plan.op !== 'eq' && plan.op !== 'match' && plan.op !== 'is') return `${plan.op} is no test of an item of a list`;
+	if ('self' in plan) return plan;
+	const { slots: _slots, ...tested } = plan;
+	return { ...tested, self: true };
+}
+
+const comparesCapture = (predicate: PredicateFact): boolean => predicate.arguments.some((argument) => 'capture' in argument);
+
+function sameTextOf(entry: ReadEntry, predicates: readonly PredicateFact[], model: SlotModel, subjectOf: SlotSubjectOf): SameText | string | undefined {
+	const [compared, ...more] = predicates.filter(comparesCapture);
+	if (compared === undefined) return undefined;
+	if (more.length > 0) return 'it compares more than one pair of captures';
+	const [argument, ...others] = compared.arguments;
+	if (compared.operator !== 'eq' || compared.subject === null || others.length > 0 || argument === undefined || !('capture' in argument) || argument.site?.up !== 0) return 'it compares a capture with something other than one of the node\'s own';
+	const [item, node] = [stepsOf(entry, compared.subject, model, subjectOf), stepsOf(entry, argument.site, model, subjectOf)];
+	if (typeof item === 'string' || typeof node === 'string') return typeof item === 'string' ? item : (node as string);
+	if (node.steps.length === 0 || item.steps.length < 2 || [...item.steps, ...node.steps].some((step) => step.anchor !== undefined)) return 'a capture it compares is no slot of its item beside one of the node, or is anchored';
+	return { item: item.steps.slice(1), node: node.steps };
+}
+
+interface StatedPlan {
+	readonly items: SlotSubject;
+	readonly of: QueryPlan<QuerySubject>;
+	readonly same?: SameText;
+}
+
+function statedPlanOf(entry: ReadEntry, { list, predicates, children }: StatedTests, model: SlotModel, subjectOf: SlotSubjectOf, typeOf: TypeOf): StatedPlan | string {
+	const held = heldSteps(model, entry.kind, list)?.[0];
+	const items = held === undefined ? undefined : subjectOf(held.holder, held.slot.name);
+	if (items === undefined) return `no number for the list of ${entry.kind} that states it`;
+	const parts = conditionsOf(entry, { predicates: predicates.filter((predicate) => !comparesCapture(predicate)), children }, model, subjectOf, typeOf).map((condition) => {
+		if (typeof condition === 'string') return condition;
+		const plan = condition.via.length === 0 ? onItem(condition.plan) : condition.plan;
+		return typeof plan === 'string' ? plan : loweredPlan(condition.via.slice(1), plan);
+	});
+	const refused = parts.find((part) => typeof part === 'string');
+	const same = sameTextOf(entry, predicates, model, subjectOf);
+	if (typeof refused === 'string' || typeof same === 'string') return typeof refused === 'string' ? refused : (same as string);
+	const of = [...new Map((parts as QueryPlan<QuerySubject>[]).map((part) => [JSON.stringify(part), part])).values()];
+	return { items, of: of.length === 1 ? of[0]! : { op: 'and', of }, ...(same === undefined ? {} : { same }) };
+}
+
+function statedConditionOf(...given: Parameters<typeof statedPlanOf>): PortableCondition | string {
+	const stated = statedPlanOf(...given);
+	if (typeof stated === 'string') return stated;
+	const { items, of, same } = stated;
+	return { up: 0, via: [], plan: { op: 'child', ...items, of, ...(same === undefined ? {} : { same }) } };
+}
+
 export function readTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubjectOf, presenceOf: PresenceKeywordOf, typeOf: TypeOf): PortableCondition[] {
 	const facts = testedFactsOf(entry);
 	const pins = facts.pins.map((pin) => slotConditionOf(entry, model, subjectOf, pin.slot, (holder, slot) => keywordTestOf(holder, slot, pin.text, subjectOf, presenceOf)));
 	const negated = facts.absent.map((field) => slotConditionOf(entry, model, subjectOf, field, (holder, slot) => absenceTestOf(holder, slot, subjectOf)));
-	const counts = facts.children.flatMap((child) => ('exactly' in child ? [countConditionOf(entry, child, model, subjectOf)] : []));
-	const absences = facts.children.flatMap((child) => ('absent' in child ? [absenceConditionOf(entry, child, model, subjectOf)] : []));
-	const predicates = [...facts.predicates, ...facts.children.flatMap((child) => ('exactly' in child || 'absent' in child ? [] : [childPredicate(child)]))];
 	const separated = facts.separated ? [separatedTestOf(entry, model, subjectOf)] : [];
-	const conditions = [...pins, ...negated, ...separated, ...counts, ...absences, ...predicates.map((p) => (typeof p === 'string' ? p : conditionOf(entry, p, model, subjectOf, typeOf)))];
+	const stated = facts.stated === undefined ? [] : [statedConditionOf(entry, facts.stated, model, subjectOf, typeOf)];
+	const conditions = [...pins, ...negated, ...separated, ...conditionsOf(entry, facts, model, subjectOf, typeOf), ...stated];
 	const refused = conditions.filter((c) => typeof c === 'string');
 	if (refused.length > 0) throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `cannot test ${entry.kind} as ${entry.vocab}: ${refused.join('; ')}`, details: { vocab: entry.vocab } });
 	const unique = new Map((conditions as PortableCondition[]).map((condition) => [JSON.stringify(condition), condition]));
@@ -300,7 +359,7 @@ function docMarkOf(kind: string, path: string, tests: readonly PortableCondition
 	return opens.slice(open.length);
 }
 
-export type PortableFactRecord = Omit<PortableFact, 'container'> & { readonly container: string };
+export type PortableFactRecord = Omit<PortableFact, 'container'> & { readonly container?: string };
 
 const sameJson = (values: readonly unknown[]): boolean => values.every((value) => JSON.stringify(value) === JSON.stringify(values[0]));
 
@@ -308,6 +367,36 @@ function enteredSlot(condition: PortableCondition): SlotSubject | undefined {
 	const step = condition.via[1];
 	if (step !== undefined) return { slots: step.slots };
 	return 'slots' in condition.plan && condition.via.length === 1 ? { slots: (condition.plan as SlotSubject).slots } : undefined;
+}
+
+function enteredBy(plan: QueryPlan<QuerySubject>): readonly (SlotSubject | undefined)[] {
+	if (plan.op === 'not') return enteredBy(plan.of);
+	if (plan.op === 'and' || plan.op === 'or') return plan.of.flatMap(enteredBy);
+	return ['slots' in plan ? { slots: plan.slots } : undefined];
+}
+
+const spelledIn = (entered: readonly (SlotSubject | undefined)[]): Pick<PortableFact, 'spelled'> => (entered.every((spelled) => spelled !== undefined) && sameJson(entered) ? { spelled: entered[0]! } : {});
+
+const statementOf = ({ claim, vocab }: ReadEntry, writtenPath: (path: string) => string): Pick<PortableFact, 'name' | 'path' | 'modifier'> => ({
+	name: claim.modifier ?? writtenPath(vocab).replace(/^.*\./, ''),
+	...(claim.modifier === undefined ? { path: vocab } : { modifier: claim.modifier })
+});
+
+export function ownFactOf(
+	entry: ReadEntry,
+	stated: StatedTests,
+	model: SlotModel,
+	subjectOf: SlotSubjectOf,
+	typeOf: TypeOf,
+	slotAt: (holder: string, slot: string) => string | undefined,
+	writtenPath: (path: string) => string = (path) => path
+): PortableFactRecord {
+	const list = heldSteps(model, entry.kind, stated.list)?.[0]?.slot.name;
+	const slot = list === undefined ? undefined : slotAt(entry.kind, list);
+	const plan = slot === undefined ? `no slot of ${entry.vocab} holds its list ${list}` : statedPlanOf(entry, stated, model, subjectOf, typeOf);
+	if (typeof plan === 'string' || slot === undefined)
+		throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `${entry.kind} as ${entry.vocab} is stated by an item of its own list, but ${plan as string}`, details: { vocab: entry.vocab } });
+	return { ...statementOf(entry, writtenPath), slot, items: plan.items, test: plan.of, ...spelledIn(enteredBy(plan.of)), ...(plan.same === undefined ? {} : { same: plan.same }) };
 }
 
 export function portableFactOf(
@@ -345,14 +434,13 @@ export function portableFactOf(
 		return { item: item.steps.slice(1), node: node.steps };
 	})[0];
 	return {
-		name: entry.claim.modifier ?? writtenPath(entry.vocab).replace(/^.*\./, ''),
-		...(entry.claim.modifier === undefined ? { path: entry.vocab } : { modifier: entry.claim.modifier }),
+		...statementOf(entry, writtenPath),
 		container,
 		slot,
 		items: { slots: placed[0]!.via[0]!.slots },
 		test: plans.length === 1 ? plans[0]! : { op: 'and', of: plans },
 		...(own.length === 0 ? {} : { own: own.length === 1 ? own[0]! : { op: 'and', of: own } }),
-		...(entered.every((spelled) => spelled !== undefined) && sameJson(entered) ? { spelled: entered[0]! } : {}),
+		...spelledIn(entered),
 		...(same === undefined ? {} : { same })
 	};
 }

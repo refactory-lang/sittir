@@ -18,7 +18,7 @@ import { emitPortableNodeModel } from './node-model.ts';
 import { familyCoverageOf } from './covered.ts';
 import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@semmetree/model/render-body';
-import { commentTextsOf, ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotsTestedPresent, slotSubjectOf } from './read-tests.ts';
+import { commentTextsOf, ownFactOf, ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotsTestedPresent, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface, fixedTextsOf } from './surface.ts';
 import { claimedTextsOf, guardedPathsOf } from './guarded-paths.ts';
 import { steppedKindsOf } from './stepped-kinds.ts';
@@ -85,8 +85,12 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const fixedText = fixedTextKinds(nodeMap, kindEntries);
 	const literals = [...valueTokensOf(routes, new Map(fixedText))].sort();
 	const modifierTest = (entry: ReadEntry) => readTest({ ...entry, guards: undefined });
+	const written = (path: string): string => writtenPath(input.vocabulary, path);
+	const ownSlotAt = (kind: string, slot: string): string | undefined => routes.slots.get(kind)?.find((route) => route.route === 'slot' && route.path.length === 1 && route.path[0]!.slot === slot)?.name;
 	const factOf = (entry: ReadEntry) =>
-		portableFactOf(entry, entry.claim.modifier === undefined ? readTest(entry) : modifierTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name, (path) => writtenPath(input.vocabulary, path));
+		entry.stated === undefined
+			? portableFactOf(entry, entry.claim.modifier === undefined ? readTest(entry) : modifierTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name, written)
+			: ownFactOf(entry, entry.stated, input.model, slotSubjectOf(nodeMap), typeOf, ownSlotAt, written);
 	const typesOf = (kind: string): readonly number[] => [...new Set(membershipKindsOf([kind], nodeMap).flatMap((member) => typeOf(member) ?? []))];
 	const flags = new Map<number, ReadonlyMap<string, QueryPlan | null>>();
 	const plansByKind = new Map<string, ReadonlyMap<string, QueryPlan | null>>();

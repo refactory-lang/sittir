@@ -3267,7 +3267,7 @@ What a language's portable build moves carried comments by: the slot names writt
 
 ### `packages/model/src/plan-holds.ts::holds`
 
-The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when the slot holds any item, by the caller's `count`, or by its texts for a caller that counts none. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. A hole of a list keeps its place among them, and no condition holds on it; an anchor skips it, as tree-sitter's names a node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
+The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when the slot holds any item, by the caller's `count`, or by its texts for a caller that counts none. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node, and when that child and the node agree in the two texts the step compares, if it does (`SameText`). A hole of a list keeps its place among them, and no condition holds on it; an anchor skips it, as tree-sitter's names a node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
 
 ### `packages/model/src/plan-holds.ts::PlanSubjects`
 
@@ -3300,6 +3300,10 @@ How a caller of `planSubjects` reads the items a plan reaches: which items are n
 ### `packages/model/src/plan-holds.ts::anchoredValues`
 
 A slot's values as an anchored step reads them: the first, the last, every one after the first (`rest`), the one value when it holds exactly one (`only`, none otherwise), or all of them. A unit takes a place as a node does: the bare `/` of `def m(self, /)` is a second parameter, so `self` is not the only one. The portable read tests' `via` steps and the `child` step of `holds` both narrow by it, as the native child step does.
+
+### `packages/model/src/plan-holds.ts::sameText`
+
+Whether two text lists each hold one text and it is the same. The `child` step that compares two texts and the generated readers both use it.
 
 ### `packages/model/src/plan-holds.ts::itemsAt`
 

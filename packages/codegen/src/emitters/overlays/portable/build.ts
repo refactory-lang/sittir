@@ -1318,11 +1318,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		});
 	const reads = (test: TextTest['test'], text: string): boolean => ('text' in test ? test.text === text : new RegExp(test.pattern, 'u').test(text));
 	const holderTestsOf = (entry: ReadEntry): readonly string[] => {
-		const { claim, children } = guardedOf(entry);
-		return [...claim.predicates, ...children].flatMap((test) => ((test.subject?.up ?? 0) > 0 ? [JSON.stringify(test)] : []));
+		const { claim, children, stated } = guardedOf(entry);
+		return [...[...claim.predicates, ...children].filter((test) => (test.subject?.up ?? 0) > 0), ...(stated === undefined ? [] : [stated])].map((test) => JSON.stringify(test));
 	};
 	const sameHolder = (other: ReadEntry, entry: ReadEntry): boolean =>
-		other.claim.within.length === 0 || (other.claim.within.join('/') === entry.claim.within.join('/') && holderTestsOf(other).every((test) => holderTestsOf(entry).includes(test)));
+		(other.claim.within.length === 0 && other.stated === undefined) || (other.claim.within.join('/') === entry.claim.within.join('/') && holderTestsOf(other).every((test) => holderTestsOf(entry).includes(test)));
 	const readTextsOf = (kind: string, entry: ReadEntry, routed: readonly RoutedFill[], guaranteed: Guaranteed): PortableReadTexts | undefined => {
 		const entries = routes.readEntries.get(kind) ?? [];
 		const before = formsReadBefore(kind, entry, entries);

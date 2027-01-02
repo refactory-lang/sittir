@@ -793,11 +793,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const held = input.slots[owner]?.[name];
 		const exact = held === undefined || name !== nameParts?.qualifier || !takingNames.has(arm) ? held : { ...held, paths: [...held.paths, nameParts.plain].sort(), textPath: nameParts.plain };
 		const spelled = factsIn(arm, name).flatMap((fact) => fact.spellings.map((spelling) => spelling.item.$path));
-		if (spelled.length === 0) return exact;
+		if (spelled.length === 0 || arm.slots.some((route) => route.name === name)) return exact;
 		return { paths: [...new Set([...(exact?.paths ?? []), ...spelled])].sort(), texts: exact?.texts ?? [], unmapped: exact?.unmapped ?? [], string: exact?.string ?? false, scalars: exact?.scalars ?? [], optional: true, narrowed: exact?.narrowed ?? [], ...(exact?.wrapped === true ? { wrapped: true as const } : {}) };
 	};
 	const factSeatOf = (arm: PortableBuildArm): readonly PortableSeat[] => {
-		const slots = [...new Set((arm.facts ?? []).map((fact) => fact.slot))];
+		const slots = [...new Set((arm.facts ?? []).map((fact) => fact.slot))].filter((name) => !arm.slots.some((route) => route.name === name));
 		if (slots.length === 0) return [];
 		const chains = new Map<string, PortableSeat>();
 		for (const seat of tableSeats) {
@@ -880,6 +880,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const listed = ({ fact, entry }: (typeof entries)[number]): Expression => (fact.modifier === undefined ? t.array(entry) : ternary(flagged(value, fact.modifier), t.array(entry), t.array()));
 		return entries.length === 1 ? listed(entries[0]!) : t.array(...entries.map((held) => (held.fact.modifier === undefined ? held.entry : t.spreadElement(paren(listed(held))))));
 	};
+	const withFacts = (owner: string, arm: PortableBuildArm, route: PortableSlotRoute, value: Primary, items: Expression): Expression => {
+		const facts = factsIn(arm, route.name);
+		return facts.length === 0 ? items : call(id(uses('withSpelled')), items, factEntriesOf(owner, facts, value, slotFunction(owner, arm, route, 0)));
+	};
 	const filledOf = (owner: string, route: PortableSlotRoute, items: Expression): Expression => (route.minimum === undefined ? items : call(id(uses('atLeast')), str(`${owner}.${route.name}`), num(route.minimum), items));
 	const ownedRoutes = (container: PortableContainer, { owner, arm, value }: Held): readonly Routed[] =>
 		(container.slots ?? []).flatMap((route) => {
@@ -895,8 +899,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (buildsOnlyItem(route)) return [{ steps: route.steps, part: { value: call(item, call(id(uses('onlyOf')), str(`${owner}.${route.name}`), listOf(dot(value, route.name)))), presence: { absent: empty } } }];
 			if (!route.multiple) return [routed(owner, arm, route, value)];
 			const held = stated ? call(dot(listOf(dot(value, route.name)), 'map'), item) : t.array();
-			const spelled = facts.length === 0 ? held : call(id(uses('withSpelled')), held, factEntriesOf(owner, facts, value, slotFunction(owner, arm, route, 0)));
-			return [{ steps: route.steps, part: { items: [{ spread: filledOf(owner, route, spelled) }], ...(container.builder === undefined && facts.length === 0 ? { presence: { absent: empty } } : {}) } }];
+			return [{ steps: route.steps, part: { items: [{ spread: filledOf(owner, route, withFacts(owner, arm, route, value, held)) }], ...(container.builder === undefined && facts.length === 0 ? { presence: { absent: empty } } : {}) } }];
 		});
 	const or = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '||', right)));
 	const not = (operand: Operand): Operand => t.unaryExpression({ operator: '!', argument: operand });
@@ -1590,7 +1593,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const isList = () => call(id(uses('listed')), given);
 		const missing = () => call(id(uses('missing')), where);
 		const fromList = (item: string) => (input.slots[owner]?.[slot.name]?.lists === true ? call(id(item), call(id(uses('onlyOf')), where, given)) : call(id(uses('unlisted')), where));
-		const filled = (items: Expression): Expression => filledOf(owner, route, items);
+		if (factsIn(arm, slot.name).length > 0 && (!slot.multiple || steps.length > 1 || lead !== undefined || taker !== undefined || route.emptyContainer === true)) return fail(`${slot.name} is spelled with facts, but is no plain list of arm ${arm.kind}`);
+		const filled = (items: Expression): Expression => filledOf(owner, route, withFacts(owner, arm, slot, value, items));
 		const placed = (leaves: boolean): Part<Expression, Operand> => {
 			const built = call(id(slotFunction(owner, arm, slot, 0)), given);
 			const value = slot.list === false || eitherArity(slot) || slot.list === true ? built : ternary(isList(), fromList(slotFunction(owner, arm, slot, 0)), built);

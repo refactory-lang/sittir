@@ -72,7 +72,7 @@ export interface ItemPlace {
  * `count` leaf when the node has the slot and it holds at least `min` values and, where it is set, fewer than `below`: on a
  * node without the slot all three fail, a `count` of zero too. A `delimiter` leaf holds when the node is a list whose delimiter flags hold one of `delimiter`'s
  * (`Delimiter`), and a `child` step evaluates its condition on each value its slot holds that its anchor keeps, a node or a
- * unit. The parts of a token are neither.
+ * unit. The parts of a token are neither. With `same`, the value a `child` step finds must also agree with the node itself (`SameText`).
  */
 export type QueryPlan<S extends QuerySubject = SlotSubject> =
 	| ({ readonly op: 'eq'; readonly text: string } & S & ItemPlace)
@@ -80,7 +80,7 @@ export type QueryPlan<S extends QuerySubject = SlotSubject> =
 	| ({ readonly op: 'present' | 'absent' } & SlotSubject)
 	| ({ readonly op: 'count'; readonly min: number; readonly below?: number } & SlotSubject)
 	| { readonly op: 'delimiter'; readonly delimiter: number }
-	| ({ readonly op: 'child'; readonly anchor?: StepAnchor; readonly of: QueryPlan<S> } & SlotSubject & ItemPlace)
+	| ({ readonly op: 'child'; readonly anchor?: StepAnchor; readonly of: QueryPlan<S>; readonly same?: SameText } & SlotSubject & ItemPlace)
 	| ({ readonly op: 'is'; readonly types: readonly number[] } & (S | SelfText))
 	| { readonly op: 'not'; readonly of: QueryPlan<S> }
 	| { readonly op: 'and' | 'or'; readonly of: readonly QueryPlan<S>[] };
@@ -90,11 +90,24 @@ export interface PortableStep extends SlotSubject {
 	readonly anchor?: StepAnchor;
 }
 
+/**
+ * Two places that hold one value each, with the same text: one in a value of a list, the other in the node that has the list. Each is given by
+ * the slots that lead there.
+ */
+export interface SameText {
+	readonly item: readonly SlotSubject[];
+	readonly node: readonly SlotSubject[];
+}
+
+/**
+ * What an item of a list says of a node: the path or the modifier the node reads as. The list is the node's own, or that of the node around
+ * it, its `container`.
+ */
 export interface PortableFact {
 	readonly name: string;
 	readonly path?: string;
 	readonly modifier?: string;
-	readonly container: number;
+	readonly container?: number;
 	readonly slot: string;
 	readonly items: SlotSubject;
 	readonly test: QueryPlan<QuerySubject>;

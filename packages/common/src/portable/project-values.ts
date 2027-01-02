@@ -105,10 +105,6 @@ export const betweenMarks = (text: string | undefined, mark: string, lineEnd: bo
 export const leafText = (item: unknown, kinds: readonly number[], isComment?: (kind: number) => boolean): unknown =>
 	hasKind(item) && kinds.includes(item.$type) && !(isComment !== undefined && holdsComment(item, isComment)) ? (nodeText(item) ?? item) : item;
 
-export const textsOf = (items: readonly unknown[], fixedText: (kind: number) => string | undefined): readonly string[] => items.flatMap((item) => valueText(item, fixedText) ?? []);
-
-export const sameText = (a: readonly string[], b: readonly string[]): boolean => a.length === 1 && b.length === 1 && a[0] === b[0];
-
 export const factAt = (index: number, spelled: (position: number) => readonly string[]): { readonly index: number; readonly spelling?: string } | undefined => {
 	if (index < 0) return undefined;
 	const texts = spelled(index);
@@ -428,6 +424,8 @@ export const heldItems = (held: Held, name: string, taken: Taken, read: (item: u
 	const items = held?.find(([slot]) => slot === name)?.[1];
 	return items === undefined ? [] : itemsLeft(name, items as readonly unknown[], taken, read);
 };
+
+export const itemsUnstated = (items: unknown, name: string, taken: Taken): unknown => (Array.isArray(items) ? itemsLeft(name, items, taken, (item) => item) : items);
 
 export const withHeld = (
 	structure: Readonly<Record<string, unknown>>,

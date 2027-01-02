@@ -95,6 +95,7 @@ function testedOf(conditions: readonly PortableCondition[]): Tested {
 				return plan.of.forEach(visit);
 			case 'child':
 				add(plan);
+				[...(plan.same?.item ?? []), ...(plan.same?.node ?? [])].forEach(add);
 				return visit(plan.of);
 			case 'count':
 				longest = Math.max(longest, plan.min, plan.below ?? 0);

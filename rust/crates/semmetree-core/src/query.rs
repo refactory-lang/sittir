@@ -325,10 +325,21 @@ pub enum PlanSpec {
         #[serde(default)]
         at: Option<i64>,
         of: Box<PlanSpec>,
+        #[serde(default)]
+        same: Option<Box<SameText>>,
     },
     Not { of: Box<PlanSpec> },
     And { of: Vec<PlanSpec> },
     Or { of: Vec<PlanSpec> },
+}
+
+/// Two places that hold one value each, with the same text: `item` in a value
+/// a child step tests, `node` in the node that holds the value. Each is the
+/// slots that lead there.
+#[derive(serde::Deserialize, Debug, Clone)]
+pub struct SameText {
+    pub item: Vec<Slots>,
+    pub node: Vec<Slots>,
 }
 
 /// Which of the nodes and units a child step's slot holds it tests: the
@@ -352,7 +363,7 @@ pub enum Plan {
     Count { slots: Slots, min: u64, below: Option<u64> },
     Delimiter(crate::types::Delimiter),
     Is { subject: Subject, types: Vec<crate::types::KindId> },
-    Child { slots: Slots, anchor: Option<Anchor>, at: Option<i64>, of: Box<Plan> },
+    Child { slots: Slots, anchor: Option<Anchor>, at: Option<i64>, of: Box<Plan>, same: Option<Box<SameText>> },
     Not(Box<Plan>),
     And(Vec<Plan>),
     Or(Vec<Plan>),
@@ -415,7 +426,7 @@ impl Plan {
                 },
                 types,
             },
-            PlanSpec::Child { slots, anchor, at, of } => Plan::Child { slots, anchor, at, of: Box::new(Plan::compile(*of)?) },
+            PlanSpec::Child { slots, anchor, at, of, same } => Plan::Child { slots, anchor, at, of: Box::new(Plan::compile(*of)?), same },
             PlanSpec::Not { of } => Plan::Not(Box::new(Plan::compile(*of)?)),
             PlanSpec::And { of } => Plan::And(of.into_iter().map(Plan::compile).collect::<Result<_, _>>()?),
             PlanSpec::Or { of } => Plan::Or(of.into_iter().map(Plan::compile).collect::<Result<_, _>>()?),
@@ -430,7 +441,8 @@ impl Plan {
     /// leaf when the read stamps one of its delimiters on the node, an `is`
     /// leaf when a node or unit the slot holds (or the node itself) has one of
     /// the types, and a child step when its condition holds on one of the
-    /// slot's nodes and units its place and anchor keep. A hole of a list keeps
+    /// slot's nodes and units its place and anchor keep, and the two places it
+    /// compares, if it does, have the same text (`SameText`). A hole of a list keeps
     /// its place among them, on which no condition holds; an anchor skips it. The kind of a node its
     /// holder's read stores as a unit is that unit's id, which its coordinate
     /// doesn't carry.
@@ -447,7 +459,7 @@ impl Plan {
             Plan::Delimiter(delimiter) => (ctx.delimiter)(nodes, at).is_some_and(|stamped| stamped.has(*delimiter)),
             Plan::Is { subject: Subject::Slots(slots), types } => any_hit(nodes, at, ctx, slots, |hit| hit.node.is_some_and(|(_, kind)| types.contains(&kind))),
             Plan::Is { subject: Subject::Own, types } => types.contains(&kind),
-            Plan::Child { slots, anchor, at: place, of } => {
+            Plan::Child { slots, anchor, at: place, of, same } => {
                 let mut held = Vec::new();
                 let mut take = |hit: Hit<'_>| {
                     if hit.node.is_some() || (hit.text.is_none() && anchor.is_none()) {
@@ -471,7 +483,7 @@ impl Plan {
                 };
                 let found = tested.iter().flatten().any(|&(index, kind)| {
                     let held = nodes.kid(index);
-                    of.holds(nodes, &held, kind, ctx)
+                    of.holds(nodes, &held, kind, ctx) && same.as_ref().is_none_or(|same| same.agrees(nodes, &held, at, ctx))
                 });
                 found
             }
@@ -479,6 +491,40 @@ impl Plan {
             Plan::And(of) => of.iter().all(|p| p.holds(nodes, at, kind, ctx)),
             Plan::Or(of) => of.iter().any(|p| p.holds(nodes, at, kind, ctx)),
         }
+    }
+}
+
+impl SameText {
+    /// Whether the value `item` and its holder `node` each hold one value at
+    /// their place, with the same text.
+    fn agrees(&self, nodes: &mut dyn Nodes<'_>, item: &Kid, node: &Kid, ctx: &QueryCtx<'_>) -> bool {
+        let [mut of_item, mut of_node] = [Vec::new(), Vec::new()];
+        texts_at(nodes, item, ctx, &self.item, &mut of_item);
+        texts_at(nodes, node, ctx, &self.node, &mut of_node);
+        matches!((&of_item[..], &of_node[..]), ([a], [b]) if a == b)
+    }
+}
+
+/// Collects the texts of the values `steps` lead to from the node `at`. A
+/// slot that was not read leads to none (`slot_hits`).
+fn texts_at(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, steps: &[Slots], texts: &mut Vec<Vec<u8>>) {
+    let Some((step, rest)) = steps.split_first() else { return };
+    let mut spelled = Vec::new();
+    let mut held = Vec::new();
+    let read = slot_hits(nodes, at, ctx, step, &mut |hit| {
+        if rest.is_empty() {
+            spelled.extend(hit.text.map(<[u8]>::to_vec));
+        } else {
+            held.extend(hit.node);
+        }
+    });
+    if !read {
+        return;
+    }
+    texts.append(&mut spelled);
+    for (index, _) in held {
+        let held = nodes.kid(index);
+        texts_at(nodes, &held, ctx, rest, texts);
     }
 }
 
@@ -795,6 +841,20 @@ mod tests {
         assert_eq!(eval(&plan(&u8_param), source, "function_item"), [true, false]);
         let one_param = format!(r#"{{"op":"child",{},"anchor":"only","of":{{"op":"and","of":[]}}}}"#, slots(&[("parameters", 0)]));
         assert_eq!(eval(&plan(&one_param), source, "parameters"), [true, true], "the comment before the parameter is not counted");
+    }
+
+    #[test]
+    fn a_child_step_compares_a_text_in_the_value_with_one_in_its_holder() {
+        let source = "fn a(a: u8) {}\nfn b(a: u8, b: u8) {}\nfn c(a: u8) {}\nfn d() {}\n";
+        let step = |of: &[(&str, u16)]| format!("{{{}}}", slots(of));
+        let named = |item: &str, node: &str| format!(r#"{{"op":"child",{},"of":{{"op":"and","of":[]}},"same":{{"item":{item},"node":{node}}}}}"#, slots(&[("function_item", 1)]));
+        let [name, type_, parameter] = [("function_item", 0), ("parameter", 1), ("parameter", 0)].map(|at| step(&[at]));
+        let parameters = step(&[("parameters", 0)]);
+        assert_eq!(eval(&plan(&named(&format!("[{parameters},{parameter}]"), &format!("[{name}]"))), source, "function_item"), [true, false, false, false], "two parameters are two texts, and none is no text");
+        assert_eq!(eval(&plan(&named(&format!("[{parameters},{type_}]"), &format!("[{name}]"))), source, "function_item"), [false; 4]);
+        let absent = step(&[("function_item", 7)]);
+        assert_eq!(eval(&plan(&named(&format!("[{parameters},{parameter}]"), &format!("[{absent}]"))), source, "function_item"), [false; 4], "a slot the kind lacks holds no text");
+        assert_eq!(eval(&plan(&named("[]", "[]")), source, "function_item"), [false; 4]);
     }
 
     #[test]

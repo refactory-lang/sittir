@@ -1,7 +1,7 @@
 import type { PortableSpelledFact, PortableSpelling } from '@semmetree/model/portable-table';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import type { ModelSlot, SlotSelector } from '@semmetree/model/node-model-portable';
-import type { SlotModel } from '../../../bindings/facts.ts';
+import type { CaptureSite, SlotModel } from '../../../bindings/facts.ts';
 import { camel } from '../../../bindings/names.ts';
 import { shownSlots, slotFor, type GrammarRoutes, type ReadEntry, type SlotRoute } from '../../../bindings/routes.ts';
 import { EMPTY, type Body, type IfNode } from '@semmetree/model/render-body';
@@ -79,7 +79,8 @@ export function portableSpellingOf(entry: ReadEntry, model: SlotModel, routes: G
 		const named = routesOf(holder).find((candidate) => candidate.route.route === 'slot' && candidate.slot === slot);
 		return named?.route.name ?? refuse(`${holder}'s ${slot}, a slot its item spells, is no slot of ${holder}'s path`);
 	};
-	const placed = entry.claim.predicates.filter((predicate) => predicate.subject?.up === 1);
+	const ofContainer = <T extends { readonly subject: CaptureSite | null }>(tests: readonly T[]): readonly T[] => tests.filter(({ subject }) => subject?.up === 1);
+	const { predicates: placed, children } = entry.stated ?? { predicates: ofContainer(entry.claim.predicates), children: ofContainer(entry.children) };
 	const [held, element] = placed[0]?.subject?.down ?? [];
 	const wrapper = held?.kind ?? refuse('its tests name no kind of item');
 	const through = !routes.vocabOf.has(wrapper) && element?.kind != null;
@@ -124,8 +125,8 @@ export function portableSpellingOf(entry: ReadEntry, model: SlotModel, routes: G
 			at.slots.set(slot.name, null);
 		}
 	}
-	for (const child of entry.children) {
-		const down = 'absent' in child && child.subject.up === 1 ? child.subject.down.slice(reached) : [];
+	for (const child of children) {
+		const down = 'absent' in child ? child.subject.down.slice(reached) : [];
 		const field = down.at(-1);
 		if (field === undefined) continue;
 		const at = down.slice(0, -1).reduce(enter, spelled);

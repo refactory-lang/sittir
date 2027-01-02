@@ -1,4 +1,4 @@
-export { anchoredValues } from '@semmetree/model/plan-holds';
+export { anchoredValues, sameText } from '@semmetree/model/plan-holds';
 import { engineOf, isLive } from '../engine-scope.ts';
 import { sourceTextOf } from '../node-data.ts';
 import { treeOf } from '../tree-token.ts';
@@ -50,6 +50,8 @@ export const valueText = (item: unknown, fixedText: (kind: number) => string | u
 	if (typeof item === 'number') return fixedText(item);
 	return hasKind(item) ? (sourceTextOf(item) ?? renderedText(item)) : undefined;
 };
+
+export const textsOf = (items: readonly unknown[], fixedText: (kind: number) => string | undefined): readonly string[] => items.flatMap((item) => valueText(item, fixedText) ?? []);
 
 export const NO_KIND = -1;
 
