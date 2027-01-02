@@ -7,6 +7,7 @@ export type WorkerKind =
 	| 'update'
 	| 'last-slot'
 	| 'names'
+	| 'modifiers'
 	| 'render'
 	| 'hydration'
 	| 'memory'
@@ -52,6 +53,7 @@ export const KINDS: Readonly<Record<WorkerKind, KindTraits>> = {
 	update: { ...timed, grammar: 'rust', steps: true, onlyNamed: true },
 	'last-slot': { ...timed, grammar: 'rust', steps: true, onlyNamed: true },
 	names: { ...timed, grammar: 'rust', steps: true, onlyNamed: true },
+	modifiers: { ...timed, grammar: 'rust', steps: true, onlyNamed: true },
 	render: { ...timed, rows: ['fixtureRenderMs'] },
 	hydration: { ...timed, rows: ['recordParseMs', 'recordRenderMs', 'recordPipelineMs'] },
 	memory: { calibrated: false, forcedGc: true, unit: 'bytes', grammar: 'rust' },

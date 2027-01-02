@@ -34,6 +34,11 @@ describe('the worker kinds', () => {
 		expect(rowName('names', 'names.20000 plain names.portableMs')).toBe('names:portableMs');
 	});
 
+	it('time a build with listed modifiers only when named, each way to name them a row of its own', () => {
+		expect(selectedKinds(undefined, true)).not.toContain('modifiers');
+		expect(rowName('modifiers', 'modifiers.4000 functions with modifiers.writtenMs')).toBe('modifiers:writtenMs');
+	});
+
 	it('measure the rust kinds on rust alone, when rust is among the grammars', () => {
 		expect(grammarsOf('construction', ['regex', 'rust'])).toEqual(['rust']);
 		expect(grammarsOf('memory', ['regex'])).toEqual([]);

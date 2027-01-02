@@ -146,6 +146,11 @@ interface PlainNamesModule {
 	plainNames(direct: Engine, portable: Engine): TimedSteps;
 }
 
+interface ModifierStepsModule {
+	readonly steppedFunctionsName: string;
+	steppedFunctions(portable: Engine): TimedSteps;
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -384,6 +389,10 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine, other: (ap
 	if (request.kind === 'names') {
 		const { PLAIN_NAMES, plainNames } = await scriptModule<PlainNamesModule>('scripts/ci/paired-refs/plain-names.mjs');
 		return stepsWorkload(`${PLAIN_NAMES} plain names`, plainNames(engine, await other('portable')));
+	}
+	if (request.kind === 'modifiers') {
+		const { steppedFunctionsName, steppedFunctions } = await scriptModule<ModifierStepsModule>('scripts/ci/paired-refs/modifier-steps.mjs');
+		return stepsWorkload(steppedFunctionsName, steppedFunctions(await other('portable')));
 	}
 	const edit = construction.parsedList(cases);
 	if (request.kind === 'list') {

@@ -147,6 +147,14 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(arena.signature).toBe(object.signature);
 	});
 
+	it('times each way to name the modifiers of a function, the same prints in both node storages', () => {
+		const object = run({ kind: 'modifiers', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'modifiers', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(Object.keys(arena.rows).sort()).toEqual(['heldMs', 'listedMs', 'writtenMs'].map((step) => `modifiers.4000 functions with modifiers.${step}`));
+		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
+		expect(arena.signature).toBe(object.signature);
+	});
+
 	it('takes both engines of the plain names from its caller, which disposes them', async () => {
 		const request = { kind: 'names', grammar: 'rust', storage: 'object', tree: ROOT, gc: false } as const;
 		const asked: (string | undefined)[] = [];
