@@ -42,7 +42,7 @@ import { carriageReturnKinds, isLineBreakText, layoutBreakKinds, lineBreakTermin
 import { PREFERRED_NEWLINE, indentChars, indentUnitOf, newlineArms } from '../compiler/model/layout-kinds.ts';
 import type { JoinFacts } from '@semmetree/model/join-seams';
 import { armIdOf, idOf, type IdEntry } from '../compiler/model/render-options-rs.ts';
-import type { DocOpening } from './inputs/render-options.ts';
+import type { DocOpening } from '@semmetree/model/portable-table';
 
 export type SeamStrength = 'Fallback' | 'Cascade' | 'Declared';
 

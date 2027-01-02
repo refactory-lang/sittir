@@ -1,3 +1,4 @@
+import type { DocOpening } from '@semmetree/model/portable-table';
 import type { LayoutKindsRef } from '../../compiler/model/layout-kinds.ts';
 import type { BoundaryArm } from '../boundary-arms.ts';
 
@@ -70,12 +71,6 @@ export interface ResolveTestsInput {
 	readonly differing?: { readonly json: string; readonly consts: readonly string[]; readonly value: number };
 	readonly refused?: RefusalTestInput;
 	readonly unbalanced?: RefusalTestInput;
-}
-
-/** How a doc comment starts: with `opens`, and with none of `unless`. */
-export interface DocOpening {
-	readonly opens: string;
-	readonly unless: readonly string[];
 }
 
 export interface RenderOptionsEmitInput {

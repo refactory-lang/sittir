@@ -21,7 +21,7 @@ import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { UtilsEmitInput } from './inputs/utils.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { addressTablesFor, optionsEmitInput } from './options.ts';
-import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
+import { collectSitePreferences, type SitePreference } from '../compiler/model/site-preferences.ts';
 import { isEmitInput } from './is.ts';
 import type { IsEmitInput } from './inputs/guards.ts';
 import { nodeTestsEmitInput } from './test.ts';
@@ -38,7 +38,7 @@ import { builderNamespaceFiles, type OverlayModulePath } from './overlays/builde
 import { collectPolymorphWires } from '../compiler/model/polymorphs.ts';
 import { joinsOutsideLists, unreachedJoinSeams } from '../compiler/model/join-seams/index.ts';
 import type { JoinFacts } from '@semmetree/model/join-seams';
-import type { DocOpening } from './inputs/render-options.ts';
+import type { DocOpening } from '@semmetree/model/portable-table';
 
 export interface EmitAllConfig {
 	grammar: string;
@@ -88,6 +88,7 @@ export interface EmitAllResult {
 	renderModule?: RenderModuleDraft;
 	rootTreeTypeName?: string;
 	kindEntries: readonly KindEnumEntry[];
+	sitePreferences: readonly SitePreference[];
 }
 
 type RenderModuleEmission = { tag: 'emit'; validGrammar: GrammarName } | { tag: 'skip' };
@@ -297,7 +298,8 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		utils,
 		renderModule,
 		rootTreeTypeName: wrapEmitter.rootTreeTypeName,
-		kindEntries
+		kindEntries,
+		sitePreferences
 	};
 }
 

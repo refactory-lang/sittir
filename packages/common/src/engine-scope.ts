@@ -1,5 +1,6 @@
 import type { Arena } from './built-arena.ts';
 import type { DraftSession } from './draft.ts';
+import type { DraftFunctions } from './draft-kinds.ts';
 import type {
 	AnyUntypedNode,
 	EngineIdentity,
@@ -17,6 +18,7 @@ import type {
 import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
+import type { TriviaSides } from './trivia.ts';
 import { decodeTree, isCoordinate, type TreeHandle } from './read.ts';
 
 export interface LiveEngine extends EngineIdentity {
@@ -34,6 +36,7 @@ export interface EngineHandle {
 	withNode?: (node: object, setter: string, args: readonly unknown[]) => unknown;
 	editors?: DraftEditors;
 	builders?: object;
+	readonly refusedComments?: DraftFunctions['refusedComments'];
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	readonly admitText?: (kind: number, pattern: RegExp, text: string) => void;
@@ -158,6 +161,60 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 	} finally {
 		active = previous;
 	}
+}
+
+type PendingLeaf = readonly [leaf: object, sides: TriviaSides<unknown>, storage: object];
+
+export const pendingLeaves: PendingLeaf[] = [];
+
+export function commentOncePlaced(leaf: object, sides: TriviaSides<unknown>): void {
+	pendingLeaves.push([leaf, sides, (active!.arena ?? active!.objects)!]);
+}
+
+export function takePendingLeaves(storage: object): readonly (readonly [leaf: object, sides: TriviaSides<unknown>])[] {
+	const own: [leaf: object, sides: TriviaSides<unknown>][] = [];
+	let kept = 0;
+	for (const entry of pendingLeaves) {
+		if (entry[2] === storage) own.push([entry[0], entry[1]]);
+		else pendingLeaves[kept++] = entry;
+	}
+	pendingLeaves.length = kept;
+	return own;
+}
+
+export type Placing = (args: readonly unknown[], ends: ReadonlySet<object>, kind: number | undefined) => readonly unknown[];
+
+export interface PendingPlacing {
+	readonly place: Placing;
+	readonly ends: Set<object>;
+}
+
+const placingTables = new WeakSet<object>();
+
+export function placingBuilds<T extends object>(builds: T): T {
+	placingTables.add(builds);
+	return builds;
+}
+
+export function isPlacingBuilds(builds: object): boolean {
+	return placingTables.has(builds);
+}
+
+let placing: PendingPlacing | undefined;
+
+export function placeOnceBuilt(place: Placing, ends: readonly object[]): void {
+	placing ??= { place, ends: new Set() };
+	for (const entry of ends) placing.ends.add(entry);
+}
+
+export function takePlacing(): PendingPlacing | undefined {
+	const taken = placing;
+	placing = undefined;
+	return taken;
+}
+
+export function restorePlacing(outer: PendingPlacing | undefined): void {
+	placing = outer;
 }
 
 export function currentHandle(): EngineHandle | undefined {

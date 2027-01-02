@@ -7,7 +7,7 @@ import type {
 	RenderOptionsEmitInput,
 	SeatPathInput
 } from '../inputs/render-options.ts';
-import type { DocOpening } from '../inputs/render-options.ts';
+import type { DocOpening } from '@semmetree/model/portable-table';
 import { pinnedGapsOf } from './code.ts';
 import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';

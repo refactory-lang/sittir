@@ -1,9 +1,12 @@
+import type { SideOwners } from '../built-arena.ts';
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@semmetree/types';
 import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
+import { sideHeld, unitSideRead } from '../sides.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
-import { isErrorNode } from '../utils.ts';
+import { owners } from '../side-owners.ts';
+import { handleOf, isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
 import { slotItems } from '../record-view.ts';
 import { asList, Carrying, hasKind, isNode, NO_KIND, presentItems, valueKind, valueText, type ReadNode } from './slot-values.ts';
@@ -32,7 +35,40 @@ export const openedIn = (held: unknown, open: Open, many: boolean): unknown =>
 
 export const openedOr = (item: unknown, open: Open): unknown => {
 	const found = open(item);
-	return found === unfit ? item : found;
+	if (found === unfit) return item;
+	if (owners?.length !== 0 && found !== item && isNode(item)) lend(item, found);
+	return found;
+};
+
+interface Lender {
+	readonly wrapper: { readonly $type: number };
+	readonly mark: boolean;
+	readonly sides: readonly Side[];
+}
+
+let lentTo = new Map<object, readonly Lender[]>();
+let lent = new Map<object, Set<Side>>();
+let whole = new Set<object>();
+let marks: Lender[] | undefined;
+
+const OUTER = ['leading', 'trailing'] as const;
+
+const lend = (wrapper: { readonly $type: number }, found: unknown): void => {
+	const commented = ownsSides(wrapper) && sidesOf(wrapper) !== undefined;
+	if (hasKind(found)) {
+		if (!commented && (marks === undefined || marks.length === 0)) return;
+		lentTo.set(found, [...(marks ?? []), ...(commented ? [{ wrapper, mark: false, sides: OUTER }] : [])]);
+		if (marks !== undefined) marks = [];
+	} else if (!commented) return;
+	else if (typeof found === 'number') marks?.push({ wrapper, mark: true, sides: OUTER });
+	else if (Array.isArray(found)) {
+		lendSide(wrapper, found[0], 'leading');
+		lendSide(wrapper, found.at(-1), 'trailing');
+	}
+};
+
+const lendSide = (wrapper: { readonly $type: number }, found: unknown, side: Side): void => {
+	if (hasKind(found)) lentTo.set(found, [...(lentTo.get(found) ?? []), { wrapper, mark: false, sides: [side] }]);
 };
 
 export const unreadIn = (items: unknown, unreadOf: (item: ReadNode) => string | undefined): string | undefined => {
@@ -60,7 +96,14 @@ export const templated = (structure: Readonly<Record<string, unknown>>, slot: st
 
 export const contentText = (item: unknown, content: unknown): unknown => firstText(content) ?? item;
 
-export const leafText = (item: unknown, kinds: readonly number[]): unknown => (hasKind(item) && kinds.includes(item.$type) ? (nodeText(item) ?? item) : item);
+export const betweenMarks = (text: string | undefined, mark: string, lineEnd: boolean): string | undefined => {
+	if (text === undefined) return undefined;
+	const held = lineEnd ? text.replace(/\r?\n$/u, '') : text;
+	return held.startsWith(mark) ? held.slice(mark.length) : held;
+};
+
+export const leafText = (item: unknown, kinds: readonly number[], isComment?: (kind: number) => boolean): unknown =>
+	hasKind(item) && kinds.includes(item.$type) && !(isComment !== undefined && holdsComment(item, isComment)) ? (nodeText(item) ?? item) : item;
 
 export const textsOf = (items: readonly unknown[], fixedText: (kind: number) => string | undefined): readonly string[] => items.flatMap((item) => valueText(item, fixedText) ?? []);
 
@@ -76,6 +119,7 @@ export const spelledToken = (item: unknown, kind: number, text: string): unknown
 
 export const kept = <T extends { readonly $type: number }>(node: T, carry: PortableCarry, carried: PortableCarried | undefined): T => {
 	carried?.(node, carry);
+	whole.add(node);
 	return handed(node);
 };
 
@@ -126,15 +170,62 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || holdsMissing(node, errors);
 };
 
+const firstFrom = (spans: SideOwners, start: number): number => {
+	let low = 0;
+	let high = spans.length >> 1;
+	while (low < high) {
+		const mid = (low + high) >> 1;
+		if (spans[mid << 1]! < start) low = mid + 1;
+		else high = mid;
+	}
+	return low << 1;
+};
+
+const ownsSides = (node: object): boolean => {
+	if (owners === undefined) return true;
+	const span = coordinateOf(node)?.$span;
+	if (span === undefined) return true;
+	for (let at = firstFrom(owners, span.start); at < owners.length && owners[at] === span.start; at += 2) if (owners[at + 1] === span.end) return true;
+	return false;
+};
+
+const holdsOwner = (node: object): boolean => {
+	if (owners === undefined) return true;
+	const span = coordinateOf(node)?.$span;
+	if (span === undefined) return true;
+	const at = firstFrom(owners, span.start);
+	return at < owners.length && owners[at]! <= span.end;
+};
+
 let handedOn = new Set<object>();
+let takenFrom = new Map<object, readonly (() => void)[]>();
+let shownAs = new Map<object, Structured>();
 
 export const withRead = <T>(read: () => T): T => {
 	const outer = handedOn;
+	const outerTaken = takenFrom;
+	const outerShown = shownAs;
+	const outerLentTo = lentTo;
+	const outerLent = lent;
+	const outerWhole = whole;
+	const outerMarks = marks;
 	handedOn = new Set();
+	takenFrom = new Map();
+	shownAs = new Map();
+	lentTo = new Map();
+	lent = new Map();
+	whole = new Set();
+	marks = undefined;
 	try {
 		return read();
 	} finally {
 		handedOn = outer;
+		takenFrom = outerTaken;
+		shownAs = outerShown;
+		lentTo = outerLentTo;
+		lent = outerLent;
+		whole = outerWhole;
+		marks = outerMarks;
 	}
 };
 
@@ -145,15 +236,185 @@ export const handed = <T extends { readonly $type: number }>(node: T): T => {
 
 type ReadThrough = (kind: number, accessor: string) => boolean;
 
+type SlotRow = NonNullable<ReturnType<typeof slotTablesOf>>['querySlots'][number][number];
+
+export const rowsOf = (node: { readonly $type: number }): readonly SlotRow[] => slotTablesOf(node)?.querySlots[node.$type] ?? [];
+
+export const itemsAt = (node: object, [accessor, , keyword, storage, , blank, spellings]: SlotRow): readonly unknown[] =>
+	keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
+
 const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough | undefined): boolean =>
-	(slotTablesOf(node)?.querySlots[node.$type] ?? []).some(([accessor, , keyword, storage, , blank, spellings]) => {
-		const items = keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
+	rowsOf(node).some((row) => {
+		const [accessor] = row;
+		const items = itemsAt(node, row);
 		const through = items.length === 1 && readThrough?.(node.$type, accessor) === true;
 		return items.some((item) => hasKind(item) && (through || !handedOn.has(item)) && (erred(item) || usedUpErred(item, readThrough)));
 	});
 
 export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough?: ReadThrough): unknown =>
 	result === node || parseErrorsOf(node)?.length === 0 || !usedUpErred(node, readThrough) ? result : kept(node, { reason: 'error' }, carried);
+
+type Side = (typeof TRIVIA_SIDES)[number];
+type Comments = Partial<Record<Side, unknown[]>>;
+interface Structured {
+	readonly $path: string;
+	$trivia?: Comments;
+}
+type CommentReader = (entry: unknown, carried: PortableCarried | undefined, mode: number) => unknown;
+type ReadComment = (entry: unknown) => unknown;
+
+const isStructured = (value: unknown): value is Structured => typeof value === 'object' && value !== null && typeof (value as Structured).$path === 'string';
+
+const commentViews = (entries: readonly unknown[], isComment: (kind: number) => boolean): unknown[] => entries.filter((entry) => hasKind(entry) && isComment(entry.$type));
+
+const commentsOn = (node: object, isComment: (kind: number) => boolean): Comments | undefined => {
+	const own = ownCommentsOn(node, isComment);
+	const lenders = lentTo.get(node);
+	if (lenders === undefined) return own;
+	const leading: unknown[] = [];
+	const trailing: unknown[] = [];
+	const after: unknown[] = [];
+	for (const { wrapper, mark, sides } of lenders) {
+		takeBack(wrapper);
+		const theirs = ownCommentsOn(wrapper, isComment);
+		if (theirs === undefined) continue;
+		const leads = sides.includes('leading') ? (theirs.leading ?? []) : [];
+		const trails = sides.includes('trailing') ? (theirs.trailing ?? []) : [];
+		if (mark) leading.push(...leads, ...trails);
+		else {
+			leading.push(...leads);
+			after.push(...trails);
+		}
+	}
+	leading.push(...(own?.leading ?? []));
+	trailing.push(...(own?.trailing ?? []), ...after);
+	if (leading.length === 0 && trailing.length === 0 && own?.inner === undefined) return own;
+	return { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }), ...(own?.inner !== undefined && { inner: own.inner }) };
+};
+
+const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comments | undefined => {
+	if (!ownsSides(node)) return undefined;
+	const sides = sidesOf(node);
+	if (sides === undefined) return undefined;
+	const handle = handleOf(node);
+	let found: Comments | undefined;
+	for (const side of TRIVIA_SIDES) {
+		if (sides[side] === undefined) continue;
+		const comments = commentViews(sideHeld(node, handle, side), isComment);
+		if (comments.length > 0) (found ??= {})[side] = comments;
+	}
+	return found;
+};
+
+const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): (() => void) => {
+	const trivia = (to.$trivia ??= {});
+	const held = trivia[side] ?? [];
+	trivia[side] = outside ? [...comments, ...held] : [...held, ...comments];
+	return () => {
+		const left = to.$trivia?.[side]?.filter((comment) => !comments.includes(comment)) ?? [];
+		if (left.length > 0) to.$trivia![side] = left;
+		else delete to.$trivia?.[side];
+		if (to.$trivia !== undefined && Object.keys(to.$trivia).length === 0) delete to.$trivia;
+	};
+};
+
+const takeBack = (node: object): void => {
+	for (const undo of takenFrom.get(node) ?? []) undo();
+	takenFrom.delete(node);
+};
+
+const edgeShown = (node: { readonly $type: number }, edge: 0 | -1): Structured | undefined => {
+	const own = shownAs.get(node);
+	if (own !== undefined) return own;
+	const item = rowsOf(node)
+		.flatMap((row) => itemsAt(node, row).filter(hasKind))
+		.at(edge);
+	return item === undefined ? undefined : edgeShown(item, edge);
+};
+
+const UNIT_SIDES = ['leading', 'trailing'] as const;
+
+const takeUnitComments = (node: object, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment): void => {
+	if (!ownsSides(node)) return;
+	for (const unit of unitSidesOf(node) ?? []) {
+		for (const side of UNIT_SIDES) {
+			if (unit[side] === undefined) continue;
+			const comments = commentViews(unitSideRead(node, handleOf(node)!, unit.slot, unit.item, side), isComment);
+			if (comments.length > 0) attach(holder, side, comments.map(read), false);
+		}
+	}
+};
+
+interface Beside {
+	readonly before?: Structured | undefined;
+	readonly after?: Structured | undefined;
+}
+
+const besideOf = (items: readonly unknown[], at: number, around: Beside): Beside => {
+	const previous = items[at - 1];
+	const next = items[at + 1];
+	return {
+		before: at === 0 ? around.before : hasKind(previous) ? edgeShown(previous, -1) : undefined,
+		after: at === items.length - 1 ? around.after : hasKind(next) ? edgeShown(next, 0) : undefined
+	};
+};
+
+const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, around: Beside = {}, ends?: boolean): void => {
+	if (!holdsOwner(node)) return;
+	takeUnitComments(node, holder, isComment, read);
+	const rows = rowsOf(node).map((row) => itemsAt(node, row));
+	const lastPart = rows.findLastIndex((items) => items.some(hasKind));
+	for (const [part, items] of rows.entries()) {
+		const atEnd = ends ?? part === lastPart;
+		for (const [at, item] of items.entries()) {
+			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
+			const beside = items.length > 1 ? besideOf(items, at, around) : around;
+			takeBack(item);
+			const comments = unlent(item, ownCommentsOn(item, isComment));
+			if (comments !== undefined) {
+				const undone: (() => void)[] = [];
+				if (comments.leading !== undefined) {
+					const first = edgeShown(item, 0);
+					const [to, side, outside] = first !== undefined ? ([first, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
+					undone.push(attach(to, side, comments.leading.map(read), outside));
+				}
+				if (comments.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), false));
+				if (comments.trailing !== undefined) {
+					const last = edgeShown(item, -1);
+					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, atEnd ? 'trailing' : 'leading', false] as const);
+					undone.push(attach(to, side, comments.trailing.map(read), outside));
+				}
+				takenFrom.set(item, undone);
+			}
+			takeConsumed(item, holder, isComment, read, beside, atEnd);
+		}
+	}
+};
+
+const unlent = (node: object, comments: Comments | undefined): Comments | undefined => {
+	const taken = lent.get(node);
+	if (taken === undefined || comments === undefined) return comments;
+	return Object.fromEntries(Object.entries(comments).filter(([side]) => !taken.has(side as Side)));
+};
+
+export const commented = <T>(node: { readonly $type: number }, result: T, isComment: (kind: number) => boolean, read: CommentReader, carried: PortableCarried | undefined): T => {
+	if (owners?.length === 0 || (result as unknown) === node || !isStructured(result)) return result;
+	const readComment: ReadComment = (entry) => read(entry, carried, 1);
+	takeConsumed(node, result, isComment, readComment);
+	if (result.$trivia?.leading !== undefined && handleOf(node)?.refusedComments?.(node.$type, 'leading').length) {
+		const { leading, ...rest } = result.$trivia;
+		result.$trivia = { ...rest, inner: [...leading, ...(rest.inner ?? [])] };
+	}
+	takeBack(node);
+	const own = commentsOn(node, isComment);
+	if (own !== undefined) {
+		const taken = lent.get(node);
+		for (const side of TRIVIA_SIDES) if (own[side] !== undefined && taken?.has(side) !== true) attach(result, side, own[side].map(readComment), side === 'leading');
+		for (const { wrapper, sides } of lentTo.get(node) ?? []) lent.set(wrapper, new Set([...(lent.get(wrapper) ?? []), ...sides]));
+	}
+	shownAs.set(node, result);
+	return result;
+};
 
 type Held = readonly (readonly [name: string, value: unknown])[] | undefined;
 type Taken = Readonly<Record<string, readonly number[]>> | undefined;
@@ -182,8 +443,13 @@ export const withHeld = (
 export const unclaimed = <T extends { readonly $type: number }>(node: T, carried: PortableCarried | undefined, spellsText: boolean): unknown =>
 	(spellsText ? nodeText(node) : undefined) ?? kept(node, { reason: 'unclaimed' }, carried);
 
-export const spelledText = <T extends { readonly $type: number }>(node: T, text: string | undefined, mode: number, built: boolean, path: string, carried: PortableCarried | undefined): unknown =>
-	text === undefined ? kept(node, { reason: 'text' }, carried) : mode !== 1 ? text : built ? { $path: path, $value: text } : kept(node, { reason: 'text' }, carried);
+export const spelledText = <T extends { readonly $type: number }>(node: T, text: string | undefined, mode: number, built: boolean, path: string, carried: PortableCarried | undefined, isComment?: (kind: number) => boolean): unknown => {
+	if (text === undefined) return kept(node, { reason: 'text' }, carried);
+	if (mode !== 1) return built && isComment !== undefined && holdsComment(node, isComment) ? { $path: path, $value: text } : text;
+	return built ? { $path: path, $value: text } : kept(node, { reason: 'text' }, carried);
+};
+
+const holdsComment = (node: object, isComment: (kind: number) => boolean): boolean => owners?.length !== 0 && commentsOn(node, isComment) !== undefined;
 
 export { nodeText };
 
@@ -223,7 +489,10 @@ export const slotValue = (value: unknown, seat: (item: unknown) => unknown, list
 		const found = seat(item);
 		return { found, many: seatMany || Array.isArray(found) };
 	};
+	const outer = marks;
+	marks = Array.isArray(value) ? [] : undefined;
 	const parts = Array.isArray(value) ? value.map(one) : [one(value)];
+	marks = outer;
 	const found = Array.isArray(value) ? parts.flatMap((part) => [part.found].flat()) : parts[0]!.found;
 	const many = parts.some((part) => part.many);
 	if (found === undefined) return undefined;

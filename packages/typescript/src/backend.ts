@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { nativeLoadFailure, recordLoadedEngine } from '@semmetree/common/engine';
 import type { JsBackendStatusLike, NativeBackendStatusLike, NativeModuleLike } from '@semmetree/common/engine';
 import { RENDER_MODULE_HASH } from './hash.js';
-const NATIVE_RENDER_NODE_ABI = 28;
+const NATIVE_RENDER_NODE_ABI = 29;
 /** Which backend is currently serving render/read/splice. */
 export type BackendName = 'native' | 'js';
 

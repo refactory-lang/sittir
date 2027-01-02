@@ -6699,6 +6699,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -7852,6 +7853,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -9017,6 +9019,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -10220,6 +10223,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -11403,6 +11407,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -12739,6 +12744,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -14017,6 +14023,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -15183,6 +15190,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -16329,6 +16337,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -17628,6 +17637,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -35339,6 +35349,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -36677,6 +36688,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -37857,6 +37869,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -39075,6 +39088,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -40273,6 +40287,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -41624,6 +41639,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -42917,6 +42933,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -44098,6 +44115,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -45259,6 +45277,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -46573,6 +46592,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -65641,6 +65661,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -66809,6 +66830,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -67989,6 +68011,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -69207,6 +69230,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -70405,6 +70429,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -71756,6 +71781,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -73049,6 +73075,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -74230,6 +74257,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -75391,6 +75419,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -76705,6 +76734,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -107975,6 +108005,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -108550,6 +108581,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -112150,6 +112182,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -125155,6 +125188,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -125531,6 +125565,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -125917,6 +125952,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -126291,6 +126327,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -126676,6 +126713,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -127043,6 +127081,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -127428,6 +127467,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -127795,6 +127835,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -128474,6 +128515,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -129546,6 +129588,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -130199,6 +130242,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -130709,6 +130753,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -145428,5 +145473,63 @@
 			"while": "is a reserved word",
 			"yield": "is a reserved word"
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.line": {
+			"337": {
+				"lineEnd": true,
+				"docStarts": [
+					{
+						"opens": "!",
+						"unless": []
+					},
+					{
+						"opens": "/",
+						"unless": [
+							"//"
+						]
+					}
+				]
+			}
+		},
+		"comment.line.doc": {
+			"337": {
+				"lineEnd": true
+			}
+		},
+		"comment.line.doc.inner": {
+			"337": {
+				"lineEnd": true
+			}
+		},
+		"comment.block": {
+			"340": {
+				"docStarts": [
+					{
+						"opens": "!",
+						"unless": []
+					},
+					{
+						"opens": "*",
+						"unless": [
+							"**",
+							"*/"
+						]
+					}
+				],
+				"close": "*/"
+			}
+		},
+		"comment.text": {
+			"157": {
+				"lineEnd": true
+			},
+			"168": {
+				"lineEnd": true
+			},
+			"408": {
+				"lineEnd": true
+			}
+		}
+	}
 }

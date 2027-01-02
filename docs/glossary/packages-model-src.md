@@ -2629,6 +2629,10 @@ Whether the container's element slot, the one at `key`, may be left out; it says
 
 The mount the container carries.
 
+### `packages/model/src/portable-table.ts::PortableContainer::terminated`
+
+The container's kind writes nothing before its element and always writes something after it, so a comment leading or trailing the element belongs on the container.
+
 ### `packages/model/src/portable-table.ts::PortableSeat`
 
 A seat: the holder and key it sits at, the kinds it takes, its leaf text, and whether it is repeated.
@@ -3212,6 +3216,18 @@ The holder slot whose count divides this route's list slot, decided when the tab
 ### `packages/model/src/portable-table.ts::PortableSeat::part`
 
 The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
+
+### `packages/model/src/portable-table.ts::PortableCommentText`
+
+What a comment kind's content holds beside the comment's text, under one comment path: a doc path's `mark`, which a read strips and a build writes back, `lineEnd` for a kind that ends at a line break, which a read strips, `docStarts`, where a plain comment's text would read as a doc comment of the same kind, and beside them `close`, the mark that ends the kind, which a doc rule reads with the text: `/***/` is no doc comment in Rust or C#, though its text `*` alone would start one.
+
+### `packages/model/src/portable-table.ts::DocOpening`
+
+One way a doc comment starts: with `opens`, and with none of `unless`. The openings of a kind are whole comments (`///`, not `////`); as `PortableCommentText.docStarts` they are what follows the kind's own mark (`/`, not `//`). The render options carry the test of a grammar's openings as code (`doc_comment`), which the writer asks of a comment that would otherwise go past a `;`, a `,` or a closing bracket.
+
+### `packages/model/src/portable-table.ts::PortableSlotLayouts`
+
+What a language's portable build moves carried comments by: the slot names written one item per line, those between the holder's brackets and those whose values bring their own, on every path, the ones that differ by path with the path labels that settle them, whether a line comment is taken only in front of an item, whether a line end between brackets means nothing, and the kinds that start a line wherever they are placed.
 
 ### `packages/model/src/plan-holds.ts::holds`
 

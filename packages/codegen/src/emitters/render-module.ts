@@ -137,7 +137,7 @@ import {
 	type DelimiterSite
 } from './render-options-rs.ts';
 import { displayedKinds } from '../compiler/model/display-name.ts';
-import type { DocOpening } from './inputs/render-options.ts';
+import type { DocOpening } from '@semmetree/model/portable-table';
 import { collectSitePreferences, hasBlankArm, type SitePreference } from '../compiler/model/site-preferences.ts';
 import { readOptionsBlock, type OptionsConfig, listsMayBreak, lineMayEndAfter, newlineOutside } from '../dsl/wire/options-block.ts';
 import { addressTablesFor, EMPTY_ADDRESSES, type AddressTables } from './options.ts';

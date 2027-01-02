@@ -1,4 +1,4 @@
-import type { Arena } from './built-arena.ts';
+import type { Arena, SideOwners } from './built-arena.ts';
 import type { CellFormat, CellSite } from './record-cell.ts';
 import type { ByteSpan, ErrorRegion, NodeCoordinate, SlotLayoutWire, UnitSidesWire, WireNode } from '@semmetree/types';
 import type { TreeQuery } from './query.ts';
@@ -53,6 +53,7 @@ export interface TreeHandle {
 	nodeLayout?(index: number): NodeLayoutWire;
 	/** The separator the list at descendant `index`, reached through `read`, writes between its items: its slot's stored one, else the read-time options'. */
 	slotSeparator?(index: number, read: ReadIdentity | undefined): number | undefined;
+	sideOwners?(): SideOwners;
 	/** The built arena whose records this handle's views read, for the handle a built arena reads through (`Arena.tree`). */
 	arena?: Arena;
 	token?: TreeToken;
