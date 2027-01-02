@@ -640,7 +640,6 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		membership: hooks.membership,
 		kindTest: kindTestOf(language),
 		kindName: (kind) => hooks.trivia.kindName(kind),
-		viewRead: nodes.viewRead,
 		view
 	};
 	const engine: Engine<API, M> = {
