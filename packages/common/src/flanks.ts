@@ -34,22 +34,30 @@ export function flanksBeside(flanks: number, stood: readonly unknown[], stands: 
 }
 
 export function flanksLeft(flanks: number, root: object, changes: readonly SlotChange[]): number | undefined {
-	const stored = storedNodeOf(root);
-	const slots = slotTablesOf(root)!.querySlots[stored.kind]!.map((row) => ({ row, length: stored.length(row), given: givenEnds(changes, row[3]) }));
+	const language = slotTablesOf(root)!.slots;
+	const stored = storedNodeOf(root, language);
+	const slots: HeldSlot[] = [];
+	language.visitSlots(stored.kind, (accessor, key, slot) => slots.push({ accessor, length: stored.lengthAt(accessor, key, slot), given: givenEnds(changes, key) }) > 0);
 	const kept = (end: 0 | 1): boolean => {
 		const order = end === 0 ? slots : slots.toReversed();
-		const original = ({ length }: (typeof slots)[number]): number => (end === 0 ? 0 : length - 1);
+		const original = ({ length }: HeldSlot): number => (end === 0 ? 0 : length - 1);
 		const stood = order.find((slot) => slot.length > 0);
 		const stands = order.find((slot) => (slot.given === undefined ? slot.length > 0 : slot.given[end] !== undefined));
 		if (stood === undefined || stands === undefined) return stood === stands;
 		const place = stands.given?.[end] ?? { original: original(stands), value: undefined };
 		if (stands === stood && place.original === original(stood)) return true;
-		return stays(stored.keptItem(stood.row, original(stood), undefined), place.original === undefined ? place.value : stored.keptItem(stands.row, place.original, undefined), arenaOf(root));
+		return stays(stored.keptItem(stood.accessor, original(stood), undefined), place.original === undefined ? place.value : stored.keptItem(stands.accessor, place.original, undefined), arenaOf(root));
 	};
 	return flanksKept(flanks, kept(0), kept(1));
 }
 
 type SlotEnds = readonly [first: DraftPlace | undefined, last: DraftPlace | undefined];
+
+interface HeldSlot {
+	readonly accessor: string;
+	readonly length: number;
+	readonly given: SlotEnds | undefined;
+}
 
 function givenEnds(changes: readonly SlotChange[], key: string): SlotEnds | undefined {
 	const change = changes.find((each) => each.key === key);

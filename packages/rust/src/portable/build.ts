@@ -41,7 +41,13 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	blockLines,
+	commentLines,
+	commentedAround,
+	commentedBuild,
 	counted,
+	docBlock,
+	firstWritten,
 	holdsNone,
 	literalValueIs,
 	nameOfParts,
@@ -50,13 +56,17 @@ import {
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
+	spacedWhere,
 	spelledValueIs,
+	standsBeside,
 	statedTextOf,
 	statesOnly,
 	textIsOneOf,
 	unbuilt,
+	unmarkedHtml,
 	unrouted
 } from '@semmetree/common/portable/utils';
+import type { SeatAgain } from '@semmetree/common/portable/utils';
 import {
 	refusedWords0,
 	refusedWords1,
@@ -18885,6 +18895,8 @@ const declaration_function$211_statements = (value: declaration_function$Slots['
 		return unseated('declaration.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function$211_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -19523,6 +19535,7 @@ const declaration_function$211_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
+const declaration_function$211_statements$again: SeatAgain = (value) => declaration_function$211_statements(value);
 type declaration_function$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function']['trailingExpression']['identifier.qualified'];
@@ -20579,6 +20592,8 @@ const declaration_function_extern$211_statements = (value: declaration_function_
 		return unseated('declaration.function.extern.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_extern$211_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -21217,6 +21232,8 @@ const declaration_function_extern$211_statements = (value: declaration_function_
 			return unbuilt('declaration.function.extern.statements', value);
 	}
 };
+const declaration_function_extern$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern$211_statements(value);
 type declaration_function_extern$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern']['trailingExpression']['identifier.qualified'];
@@ -22305,6 +22322,8 @@ const declaration_function_extern_private$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_extern_private$211_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -22943,6 +22962,8 @@ const declaration_function_extern_private$211_statements = (
 			return unbuilt('declaration.function.extern.private.statements', value);
 	}
 };
+const declaration_function_extern_private$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_private$211_statements(value);
 type declaration_function_extern_private$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.private']['trailingExpression']['identifier.qualified'];
@@ -24031,6 +24052,8 @@ const declaration_function_extern_public$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_extern_public$211_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -24669,6 +24692,8 @@ const declaration_function_extern_public$211_statements = (
 			return unbuilt('declaration.function.extern.public.statements', value);
 	}
 };
+const declaration_function_extern_public$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_public$211_statements(value);
 type declaration_function_extern_public$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.public']['trailingExpression']['identifier.qualified'];
@@ -25779,6 +25804,13 @@ const declaration_function_extern_public_internal$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_extern_public_internal$211_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -26417,6 +26449,8 @@ const declaration_function_extern_public_internal$211_statements = (
 			return unbuilt('declaration.function.extern.public.internal.statements', value);
 	}
 };
+const declaration_function_extern_public_internal$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_public_internal$211_statements(value);
 type declaration_function_extern_public_internal$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.public.internal']['trailingExpression']['identifier.qualified'];
@@ -27627,6 +27661,13 @@ const declaration_function_extern_public_restricted$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_extern_public_restricted$211_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -28265,6 +28306,8 @@ const declaration_function_extern_public_restricted$211_statements = (
 			return unbuilt('declaration.function.extern.public.restricted.statements', value);
 	}
 };
+const declaration_function_extern_public_restricted$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_public_restricted$211_statements(value);
 type declaration_function_extern_public_restricted$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -29303,6 +29346,8 @@ const declaration_function_private$211_statements = (value: declaration_function
 		return unseated('declaration.function.private.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_private$211_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -29941,6 +29986,8 @@ const declaration_function_private$211_statements = (value: declaration_function
 			return unbuilt('declaration.function.private.statements', value);
 	}
 };
+const declaration_function_private$211_statements$again: SeatAgain = (value) =>
+	declaration_function_private$211_statements(value);
 type declaration_function_private$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.private']['trailingExpression']['identifier.qualified'];
@@ -30975,6 +31022,8 @@ const declaration_function_public$211_statements = (value: declaration_function_
 		return unseated('declaration.function.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_public$211_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -31613,6 +31662,8 @@ const declaration_function_public$211_statements = (value: declaration_function_
 			return unbuilt('declaration.function.public.statements', value);
 	}
 };
+const declaration_function_public$211_statements$again: SeatAgain = (value) =>
+	declaration_function_public$211_statements(value);
 type declaration_function_public$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.public']['trailingExpression']['identifier.qualified'];
@@ -32676,6 +32727,8 @@ const declaration_function_public_internal$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_public_internal$211_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -33314,6 +33367,8 @@ const declaration_function_public_internal$211_statements = (
 			return unbuilt('declaration.function.public.internal.statements', value);
 	}
 };
+const declaration_function_public_internal$211_statements$again: SeatAgain = (value) =>
+	declaration_function_public_internal$211_statements(value);
 type declaration_function_public_internal$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.public.internal']['trailingExpression']['identifier.qualified'];
@@ -34479,6 +34534,13 @@ const declaration_function_public_restricted$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_public_restricted$211_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -35117,6 +35179,8 @@ const declaration_function_public_restricted$211_statements = (
 			return unbuilt('declaration.function.public.restricted.statements', value);
 	}
 };
+const declaration_function_public_restricted$211_statements$again: SeatAgain = (value) =>
+	declaration_function_public_restricted$211_statements(value);
 type declaration_function_public_restricted$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -52552,6 +52616,8 @@ const declaration_member_method$503_statements = (value: declaration_member_meth
 		return unseated('declaration.member.method.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method$503_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -53190,6 +53256,8 @@ const declaration_member_method$503_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
+const declaration_member_method$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method$503_statements(value);
 type declaration_member_method$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method']['trailingExpression']['identifier.qualified'];
@@ -54259,6 +54327,8 @@ const declaration_member_method_extern$503_statements = (
 		return unseated('declaration.member.method.extern.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_extern$503_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -54897,6 +54967,8 @@ const declaration_member_method_extern$503_statements = (
 			return unbuilt('declaration.member.method.extern.statements', value);
 	}
 };
+const declaration_member_method_extern$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern$503_statements(value);
 type declaration_member_method_extern$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern']['trailingExpression']['identifier.qualified'];
@@ -56007,6 +56079,13 @@ const declaration_member_method_extern_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_private$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -56645,6 +56724,8 @@ const declaration_member_method_extern_private$503_statements = (
 			return unbuilt('declaration.member.method.extern.private.statements', value);
 	}
 };
+const declaration_member_method_extern_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_private$503_statements(value);
 type declaration_member_method_extern_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.private']['trailingExpression']['identifier.qualified'];
@@ -57751,6 +57832,13 @@ const declaration_member_method_extern_public$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_public$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -58389,6 +58477,8 @@ const declaration_member_method_extern_public$503_statements = (
 			return unbuilt('declaration.member.method.extern.public.statements', value);
 	}
 };
+const declaration_member_method_extern_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_public$503_statements(value);
 type declaration_member_method_extern_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.public']['trailingExpression']['identifier.qualified'];
@@ -59499,6 +59589,13 @@ const declaration_member_method_extern_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_public_internal$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -60137,6 +60234,8 @@ const declaration_member_method_extern_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.extern.public.internal.statements', value);
 	}
 };
+const declaration_member_method_extern_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_public_internal$503_statements(value);
 type declaration_member_method_extern_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.public.internal']['trailingExpression']['identifier.qualified'];
@@ -61347,6 +61446,13 @@ const declaration_member_method_extern_public_restricted$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_public_restricted$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -61985,6 +62091,8 @@ const declaration_member_method_extern_public_restricted$503_statements = (
 			return unbuilt('declaration.member.method.extern.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_extern_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_public_restricted$503_statements(value);
 type declaration_member_method_extern_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -63044,6 +63152,8 @@ const declaration_member_method_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_private$503_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -63682,6 +63792,8 @@ const declaration_member_method_private$503_statements = (
 			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
+const declaration_member_method_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_private$503_statements(value);
 type declaration_member_method_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.private']['trailingExpression']['identifier.qualified'];
@@ -64728,6 +64840,8 @@ const declaration_member_method_public$503_statements = (
 		return unseated('declaration.member.method.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_public$503_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -65366,6 +65480,8 @@ const declaration_member_method_public$503_statements = (
 			return unbuilt('declaration.member.method.public.statements', value);
 	}
 };
+const declaration_member_method_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public$503_statements(value);
 type declaration_member_method_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.public']['trailingExpression']['identifier.qualified'];
@@ -66443,6 +66559,13 @@ const declaration_member_method_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_public_internal$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -67081,6 +67204,8 @@ const declaration_member_method_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.public.internal.statements', value);
 	}
 };
+const declaration_member_method_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public_internal$503_statements(value);
 type declaration_member_method_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.public.internal']['trailingExpression']['identifier.qualified'];
@@ -68258,6 +68383,13 @@ const declaration_member_method_public_restricted$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_public_restricted$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -68896,6 +69028,8 @@ const declaration_member_method_public_restricted$503_statements = (
 			return unbuilt('declaration.member.method.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public_restricted$503_statements(value);
 type declaration_member_method_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -83334,6 +83468,8 @@ const declaration_member_method_static$503_statements = (
 		return unseated('declaration.member.method.static.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_static$503_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -83972,6 +84108,8 @@ const declaration_member_method_static$503_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
+const declaration_member_method_static$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static$503_statements(value);
 type declaration_member_method_static$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static']['trailingExpression']['identifier.qualified'];
@@ -85078,6 +85216,13 @@ const declaration_member_method_static_extern$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -85716,6 +85861,8 @@ const declaration_member_method_static_extern$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.statements', value);
 	}
 };
+const declaration_member_method_static_extern$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern$503_statements(value);
 type declaration_member_method_static_extern$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern']['trailingExpression']['identifier.qualified'];
@@ -86826,6 +86973,13 @@ const declaration_member_method_static_extern_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_private$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -87464,6 +87618,8 @@ const declaration_member_method_static_extern_private$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.private.statements', value);
 	}
 };
+const declaration_member_method_static_extern_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_private$503_statements(value);
 type declaration_member_method_static_extern_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.private']['trailingExpression']['identifier.qualified'];
@@ -88574,6 +88730,13 @@ const declaration_member_method_static_extern_public$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_public$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -89212,6 +89375,8 @@ const declaration_member_method_static_extern_public$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.public.statements', value);
 	}
 };
+const declaration_member_method_static_extern_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_public$503_statements(value);
 type declaration_member_method_static_extern_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.public']['trailingExpression']['identifier.qualified'];
@@ -90323,6 +90488,13 @@ const declaration_member_method_static_extern_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_public_internal$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -90961,6 +91133,8 @@ const declaration_member_method_static_extern_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.public.internal.statements', value);
 	}
 };
+const declaration_member_method_static_extern_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_public_internal$503_statements(value);
 type declaration_member_method_static_extern_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.internal']['trailingExpression']['identifier.qualified'];
@@ -92172,6 +92346,13 @@ const declaration_member_method_static_extern_public_restricted$503_statements =
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_public_restricted$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -92810,6 +92991,8 @@ const declaration_member_method_static_extern_public_restricted$503_statements =
 			return unbuilt('declaration.member.method.static.extern.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_static_extern_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_public_restricted$503_statements(value);
 type declaration_member_method_static_extern_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -93887,6 +94070,13 @@ const declaration_member_method_static_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_private$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -94525,6 +94715,8 @@ const declaration_member_method_static_private$503_statements = (
 			return unbuilt('declaration.member.method.static.private.statements', value);
 	}
 };
+const declaration_member_method_static_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_private$503_statements(value);
 type declaration_member_method_static_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.private']['trailingExpression']['identifier.qualified'];
@@ -95602,6 +95794,13 @@ const declaration_member_method_static_public$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -96240,6 +96439,8 @@ const declaration_member_method_static_public$503_statements = (
 			return unbuilt('declaration.member.method.static.public.statements', value);
 	}
 };
+const declaration_member_method_static_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public$503_statements(value);
 type declaration_member_method_static_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.public']['trailingExpression']['identifier.qualified'];
@@ -97317,6 +97518,13 @@ const declaration_member_method_static_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public_internal$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -97955,6 +98163,8 @@ const declaration_member_method_static_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.static.public.internal.statements', value);
 	}
 };
+const declaration_member_method_static_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public_internal$503_statements(value);
 type declaration_member_method_static_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.public.internal']['trailingExpression']['identifier.qualified'];
@@ -99132,6 +99342,13 @@ const declaration_member_method_static_public_restricted$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public_restricted$503_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -99770,6 +99987,8 @@ const declaration_member_method_static_public_restricted$503_statements = (
 			return unbuilt('declaration.member.method.static.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_static_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public_restricted$503_statements(value);
 type declaration_member_method_static_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -147843,6 +148062,8 @@ const expression_lambda$381_statements = (value: expression_lambda$Slots['statem
 		return unseated('expression.lambda.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_lambda$381_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -148481,6 +148702,7 @@ const expression_lambda$381_statements = (value: expression_lambda$Slots['statem
 			return unbuilt('expression.lambda.statements', value);
 	}
 };
+const expression_lambda$381_statements$again: SeatAgain = (value) => expression_lambda$381_statements(value);
 type expression_lambda$381_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['expression.lambda']['trailingExpression']['identifier.qualified'];
@@ -149369,6 +149591,8 @@ const expression_lambda$382_statements = (value: expression_lambda$Slots['statem
 		return unseated('expression.lambda.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_lambda$382_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -150007,6 +150231,7 @@ const expression_lambda$382_statements = (value: expression_lambda$Slots['statem
 			return unbuilt('expression.lambda.statements', value);
 	}
 };
+const expression_lambda$382_statements$again: SeatAgain = (value) => expression_lambda$382_statements(value);
 type expression_lambda$382_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['expression.lambda']['trailingExpression']['identifier.qualified'];
@@ -159006,6 +159231,7 @@ const file$179_statements = (value: file$Slots['statements']) => {
 		return unseated('file.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('file.statements', value);
+	if (standsBeside(value)) return commentedAround(value, file$179_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -159644,6 +159870,7 @@ const file$179_statements = (value: file$Slots['statements']) => {
 			return unbuilt('file.statements', value);
 	}
 };
+const file$179_statements$again: SeatAgain = (value) => file$179_statements(value);
 type identifier_label$303_name$Item = _I14;
 const identifier_label$303_name = (value: identifier_label$303_name$Item) => {
 	if (typeof value === 'string') {
@@ -159972,6 +160199,7 @@ type literal_character$149_content$Item = _I55;
 const literal_character$149_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -159987,6 +160215,7 @@ type literal_character$150_content$Item = _I55;
 const literal_character$150_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -160002,6 +160231,7 @@ type literal_character$151_content$Item = _I55;
 const literal_character$151_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -160017,6 +160247,7 @@ type literal_character$152_content$Item = _I55;
 const literal_character$152_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -172578,6 +172809,8 @@ const pattern_statement_block_const$498_statements = (value: pattern_statement_b
 		return unseated('pattern.statement.block.const.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.statement.block.const.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, pattern_statement_block_const$498_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -173216,6 +173449,8 @@ const pattern_statement_block_const$498_statements = (value: pattern_statement_b
 			return unbuilt('pattern.statement.block.const.statements', value);
 	}
 };
+const pattern_statement_block_const$498_statements$again: SeatAgain = (value) =>
+	pattern_statement_block_const$498_statements(value);
 type pattern_statement_block_const$498_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['pattern.statement.block.const']['trailingExpression']['identifier.qualified'];
@@ -173657,6 +173892,8 @@ const statement_block$313_statements = (value: statement_block$Slots['statements
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block$313_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -174295,6 +174532,7 @@ const statement_block$313_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 	}
 };
+const statement_block$313_statements$again: SeatAgain = (value) => statement_block$313_statements(value);
 type statement_block$313_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block']['trailingExpression']['identifier.qualified'];
@@ -174755,6 +174993,8 @@ const statement_block$373_statements = (value: statement_block$Slots['statements
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block$373_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -175393,6 +175633,7 @@ const statement_block$373_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 	}
 };
+const statement_block$373_statements$again: SeatAgain = (value) => statement_block$373_statements(value);
 type statement_block$373_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block']['trailingExpression']['identifier.qualified'];
@@ -175831,6 +176072,8 @@ const statement_block_async$310_statements = (value: statement_block_async$Slots
 		return unseated('statement.block.async.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.async.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_async$310_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -176469,6 +176712,7 @@ const statement_block_async$310_statements = (value: statement_block_async$Slots
 			return unbuilt('statement.block.async.statements', value);
 	}
 };
+const statement_block_async$310_statements$again: SeatAgain = (value) => statement_block_async$310_statements(value);
 type statement_block_async$310_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.async']['trailingExpression']['identifier.qualified'];
@@ -176907,6 +177151,8 @@ const statement_block_const$300_statements = (value: statement_block_const$Slots
 		return unseated('statement.block.const.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.const.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_const$300_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -177545,6 +177791,7 @@ const statement_block_const$300_statements = (value: statement_block_const$Slots
 			return unbuilt('statement.block.const.statements', value);
 	}
 };
+const statement_block_const$300_statements$again: SeatAgain = (value) => statement_block_const$300_statements(value);
 type statement_block_const$300_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.const']['trailingExpression']['identifier.qualified'];
@@ -177983,6 +178230,8 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 		return unseated('statement.block.generator.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.generator.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_generator$311_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -178621,6 +178870,8 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 			return unbuilt('statement.block.generator.statements', value);
 	}
 };
+const statement_block_generator$311_statements$again: SeatAgain = (value) =>
+	statement_block_generator$311_statements(value);
 type statement_block_generator$311_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.generator']['trailingExpression']['identifier.qualified'];
@@ -179062,6 +179313,8 @@ const statement_block_try$312_statements = (value: statement_block_try$Slots['st
 		return unseated('statement.block.try.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.try.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_try$312_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -179700,6 +179953,7 @@ const statement_block_try$312_statements = (value: statement_block_try$Slots['st
 			return unbuilt('statement.block.try.statements', value);
 	}
 };
+const statement_block_try$312_statements$again: SeatAgain = (value) => statement_block_try$312_statements(value);
 type statement_block_try$312_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.try']['trailingExpression']['identifier.qualified'];
@@ -180138,6 +180392,8 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slo
 		return unseated('statement.block.unsafe.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unsafe.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_unsafe$309_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -180776,6 +181032,7 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slo
 			return unbuilt('statement.block.unsafe.statements', value);
 	}
 };
+const statement_block_unsafe$309_statements$again: SeatAgain = (value) => statement_block_unsafe$309_statements(value);
 type statement_block_unsafe$309_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.unsafe']['trailingExpression']['identifier.qualified'];
@@ -182034,6 +182291,7 @@ const statement_if$287_statements = (value: statement_if$Slots['statements']) =>
 		return unseated('statement.if.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
+	if (standsBeside(value)) return commentedAround(value, statement_if$287_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -182672,6 +182930,7 @@ const statement_if$287_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
+const statement_if$287_statements$again: SeatAgain = (value) => statement_if$287_statements(value);
 type statement_if$287_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.if']['trailingExpression']['identifier.qualified'];
@@ -183552,6 +183811,8 @@ const statement_loop$298_statements = (value: statement_loop$Slots['statements']
 		return unseated('statement.loop.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop$298_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -184190,6 +184451,7 @@ const statement_loop$298_statements = (value: statement_loop$Slots['statements']
 			return unbuilt('statement.loop.statements', value);
 	}
 };
+const statement_loop$298_statements$again: SeatAgain = (value) => statement_loop$298_statements(value);
 type statement_loop$298_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.loop']['trailingExpression']['identifier.qualified'];
@@ -185020,6 +185282,8 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$S
 		return unseated('statement.loop.for_each.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_for_each$299_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -185658,6 +185922,8 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
+const statement_loop_for_each$299_statements$again: SeatAgain = (value) =>
+	statement_loop_for_each$299_statements(value);
 type statement_loop_for_each$299_target$Item =
 	| _I9
 	| RustMap['narrowings']['statement.loop.for_each']['target']['identifier.qualified'];
@@ -186679,6 +186945,8 @@ const statement_loop_while$297_statements = (value: statement_loop_while$Slots['
 		return unseated('statement.loop.while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_while$297_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -187317,6 +187585,7 @@ const statement_loop_while$297_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
+const statement_loop_while$297_statements$again: SeatAgain = (value) => statement_loop_while$297_statements(value);
 type statement_loop_while$297_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.loop.while']['trailingExpression']['identifier.qualified'];
@@ -193325,7 +193594,7 @@ const type_expression_function_extern$lacked = (slot: string) => {
 			return undefined;
 	}
 };
-const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
+const argument$433$body = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
 	refuseUnheld('argument', input, ['attributes', 'value']);
 	if (input.attributes === undefined) return missing('argument.attributes');
 	return {
@@ -193333,7 +193602,10 @@ const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$S
 		expression: argument$433_value(input.value)
 	};
 };
-const attribute$195 = (
+const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
+	return commentedBuild(argument$433$body(input), input, commentNodes, isStructure, 'argument');
+};
+const attribute$195$body = (
 	input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.attribute> => {
 	refuseUnheld('attribute', input, ['path', 'tokens', 'value'], [], [], attribute$lacked);
@@ -193353,7 +193625,12 @@ const attribute$195 = (
 				});
 	throw noFormBuildsError('rust', 'attribute', input, []);
 };
-const clause_bounds_higher_ranked$219 = (
+const attribute$195 = (
+	input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>
+): ReturnType<typeof b.attribute> => {
+	return commentedBuild(attribute$195$body(input), input, commentNodes, isStructure);
+};
+const clause_bounds_higher_ranked$219$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
 ): ReturnType<typeof b.higherRankedTraitBound> => {
 	refuseUnheld('clause.bounds.higher_ranked', input, ['type', 'typeParameters']);
@@ -193371,13 +193648,23 @@ const clause_bounds_higher_ranked$219 = (
 		type: clause_bounds_higher_ranked$219_type(input.type)
 	});
 };
-const clause_bounds_removed$220 = (
+const clause_bounds_higher_ranked$219 = (
+	input: ArmInput<PathInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
+): ReturnType<typeof b.higherRankedTraitBound> => {
+	return commentedBuild(clause_bounds_higher_ranked$219$body(input), input, commentNodes, isStructure);
+};
+const clause_bounds_removed$220$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.bounds.removed', 'removed'>, clause_bounds_removed$Slots>
 ): ReturnType<typeof b.removedTraitBound> => {
 	refuseUnheld('clause.bounds.removed', input, ['type']);
 	return b.removedTraitBound(clause_bounds_removed$220_type(input.type));
 };
-const clause_bounds_use$249 = (
+const clause_bounds_removed$220 = (
+	input: ArmInput<PathInput<RustMap, 'clause.bounds.removed', 'removed'>, clause_bounds_removed$Slots>
+): ReturnType<typeof b.removedTraitBound> => {
+	return commentedBuild(clause_bounds_removed$220$body(input), input, commentNodes, isStructure);
+};
+const clause_bounds_use$249$body = (
 	input: PathInput<RustMap, 'clause.bounds.use', 'use'>
 ): ReturnType<typeof b.useBounds> => {
 	refuseUnheld('clause.bounds.use', input, ['bounds']);
@@ -193392,7 +193679,12 @@ const clause_bounds_use$249 = (
 				)
 	);
 };
-const clause_case_match$295 = (
+const clause_bounds_use$249 = (
+	input: PathInput<RustMap, 'clause.bounds.use', 'use'>
+): ReturnType<typeof b.useBounds> => {
+	return commentedBuild(clause_bounds_use$249$body(input), input, commentNodes, isStructure);
+};
+const clause_case_match$295$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
 ): ReturnType<typeof b.lastMatchArm> => {
 	refuseUnheld(
@@ -193414,7 +193706,12 @@ const clause_case_match$295 = (
 		})
 	});
 };
-const clause_case_match$406 = (
+const clause_case_match$295 = (
+	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
+): ReturnType<typeof b.lastMatchArm> => {
+	return commentedBuild(clause_case_match$295$body(input), input, commentNodes, isStructure);
+};
+const clause_case_match$406$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
 ): ReturnType<typeof b.matchArmExpression> => {
 	refuseUnheld(
@@ -193436,7 +193733,12 @@ const clause_case_match$406 = (
 		})
 	});
 };
-const clause_case_match$407 = (
+const clause_case_match$406 = (
+	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
+): ReturnType<typeof b.matchArmExpression> => {
+	return commentedBuild(clause_case_match$406$body(input), input, commentNodes, isStructure);
+};
+const clause_case_match$407$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
 ): ReturnType<typeof b.matchArmBlock> => {
 	refuseUnheld(
@@ -193458,7 +193760,12 @@ const clause_case_match$407 = (
 		})
 	});
 };
-const clause_import_list$229 = (
+const clause_case_match$407 = (
+	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
+): ReturnType<typeof b.matchArmBlock> => {
+	return commentedBuild(clause_case_match$407$body(input), input, commentNodes, isStructure);
+};
+const clause_import_list$229$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
 ): ReturnType<typeof b.useList> => {
 	refuseUnheld('clause.import.list', input, ['items']);
@@ -193470,7 +193777,12 @@ const clause_import_list$229 = (
 			: b.useClauses(clause_import_list$229_items(items$first), ...items$rest.map(clause_import_list$229_items))
 	);
 };
-const clause_import_list_scoped$228 = (
+const clause_import_list$229 = (
+	input: ArmInput<PathInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
+): ReturnType<typeof b.useList> => {
+	return commentedBuild(clause_import_list$229$body(input), input, commentNodes, isStructure);
+};
+const clause_import_list_scoped$228$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.list.scoped', 'scoped'>, clause_import_list_scoped$Slots>
 ): ReturnType<typeof b.scopedUseList> => {
 	refuseUnheld('clause.import.list.scoped', input, ['list', 'path'], [], [], clause_import_list_scoped$lacked);
@@ -193479,13 +193791,23 @@ const clause_import_list_scoped$228 = (
 		list: clause_import_list_scoped$228_list(input.list)
 	});
 };
-const clause_import_wildcard$231 = (
+const clause_import_list_scoped$228 = (
+	input: ArmInput<PathInput<RustMap, 'clause.import.list.scoped', 'scoped'>, clause_import_list_scoped$Slots>
+): ReturnType<typeof b.scopedUseList> => {
+	return commentedBuild(clause_import_list_scoped$228$body(input), input, commentNodes, isStructure);
+};
+const clause_import_wildcard$231$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
 ): ReturnType<typeof b.useWildcard> => {
 	refuseUnheld('clause.import.wildcard', input, ['path']);
 	return input.path === undefined ? b.useWildcard() : b.useWildcard(clause_import_wildcard$231_path(input.path));
 };
-const clause_let$288 = (
+const clause_import_wildcard$231 = (
+	input: ArmInput<PathInput<RustMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
+): ReturnType<typeof b.useWildcard> => {
+	return commentedBuild(clause_import_wildcard$231$body(input), input, commentNodes, isStructure);
+};
+const clause_let$288$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.let', 'let'>, clause_let$Slots>
 ): ReturnType<typeof b.letCondition> => {
 	refuseUnheld('clause.let', input, ['pattern', 'value']);
@@ -193494,7 +193816,12 @@ const clause_let$288 = (
 		value: input.value === undefined ? missing('clause.let.value') : clause_let$288_value(input.value)
 	});
 };
-const clause_let_chain$289 = (
+const clause_let$288 = (
+	input: ArmInput<PathInput<RustMap, 'clause.let', 'let'>, clause_let$Slots>
+): ReturnType<typeof b.letCondition> => {
+	return commentedBuild(clause_let$288$body(input), input, commentNodes, isStructure);
+};
+const clause_let_chain$289$body = (
 	input: ArmInput<PathInput<RustMap, 'clause.let.chain', 'chain'>, clause_let_chain$Slots>
 ): ReturnType<typeof b.letChain> => {
 	refuseUnheld('clause.let.chain', input, ['left', 'rights']);
@@ -193503,9 +193830,14 @@ const clause_let_chain$289 = (
 		rights: (input.rights ?? []).map(clause_let_chain$289_rights)
 	});
 };
+const clause_let_chain$289 = (
+	input: ArmInput<PathInput<RustMap, 'clause.let.chain', 'chain'>, clause_let_chain$Slots>
+): ReturnType<typeof b.letChain> => {
+	return commentedBuild(clause_let_chain$289$body(input), input, commentNodes, isStructure);
+};
 const comment_block$340 = (input: PathInput<RustMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	refuseUnheld('comment.block', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_block);
 	return b.blockComment(text === '' ? undefined : b.blockCommentRegular(text));
 };
 const comment_block_doc$340 = (input: PathInput<RustMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
@@ -193526,7 +193858,7 @@ const comment_line$337 = (input: PathInput<RustMap, 'comment.line'>): ReturnType
 };
 const comment_line$337$1 = (input: PathInput<RustMap, 'comment.line'>): ReturnType<typeof b.lineComment> => {
 	refuseUnheld('comment.line', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_line);
 	return b.lineComment(b.lineCommentRegular(text));
 };
 const comment_line_doc$337 = (input: PathInput<RustMap, 'comment.line.doc'>): ReturnType<typeof b.lineComment> => {
@@ -193541,7 +193873,7 @@ const comment_line_doc_inner$337 = (
 	const text = input.$value;
 	return b.lineComment.docInner(b.docComment(text));
 };
-const declaration_constant$208 = (
+const declaration_constant$208$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.constItem> => {
 	refuseUnheld('declaration.constant', input, ['name', 'type', 'value'], [], [], declaration_constant$lacked);
@@ -193551,7 +193883,12 @@ const declaration_constant$208 = (
 		value: input.value === undefined ? undefined : declaration_constant$208_value(input.value)
 	});
 };
-const declaration_constant_private$208 = (
+const declaration_constant$208 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
+): ReturnType<typeof b.constItem> => {
+	return commentedBuild(declaration_constant$208$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_private$208$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.constant.private', 'constant.private'>,
 		declaration_constant_private$Slots
@@ -193578,7 +193915,15 @@ const declaration_constant_private$208 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_constant_public$208 = (
+const declaration_constant_private$208 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.constant.private', 'constant.private'>,
+		declaration_constant_private$Slots
+	>
+): ReturnType<typeof b.constItem> => {
+	return commentedBuild(declaration_constant_private$208$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_public$208$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.constant.public', 'constant.public'>,
 		declaration_constant_public$Slots
@@ -193605,7 +193950,15 @@ const declaration_constant_public$208 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_constant_public_internal$208 = (
+const declaration_constant_public$208 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.constant.public', 'constant.public'>,
+		declaration_constant_public$Slots
+	>
+): ReturnType<typeof b.constItem> => {
+	return commentedBuild(declaration_constant_public$208$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_public_internal$208$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
 		declaration_constant_public_internal$Slots
@@ -193632,7 +193985,15 @@ const declaration_constant_public_internal$208 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_constant_public_restricted$208 = (
+const declaration_constant_public_internal$208 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
+		declaration_constant_public_internal$Slots
+	>
+): ReturnType<typeof b.constItem> => {
+	return commentedBuild(declaration_constant_public_internal$208$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_public_restricted$208$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>,
 		declaration_constant_public_restricted$Slots
@@ -193693,7 +194054,15 @@ const declaration_constant_public_restricted$208 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.constant.public.restricted', input, []);
 };
-const declaration_extension$215 = (
+const declaration_constant_public_restricted$208 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>,
+		declaration_constant_public_restricted$Slots
+	>
+): ReturnType<typeof b.constItem> => {
+	return commentedBuild(declaration_constant_public_restricted$208$body(input), input, commentNodes, isStructure);
+};
+const declaration_extension$215$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.extension', 'extension'>, declaration_extension$Slots>
 ): ReturnType<typeof b.implItem> => {
 	refuseUnheld(
@@ -193815,7 +194184,12 @@ const declaration_extension$215 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.extension', input, []);
 };
-const declaration_function$211 = (
+const declaration_extension$215 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.extension', 'extension'>, declaration_extension$Slots>
+): ReturnType<typeof b.implItem> => {
+	return commentedBuild(declaration_extension$215$body(input), input, commentNodes, isStructure);
+};
+const declaration_function$211$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionItem> => {
 	refuseUnheld(
@@ -193936,7 +194310,12 @@ const declaration_function$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function', input, []);
 };
-const declaration_function_extern$211 = (
+const declaration_function$211 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.function', 'function'>, declaration_function$Slots>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_extern$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.extern', 'function.extern'>,
 		declaration_function_extern$Slots
@@ -194082,7 +194461,15 @@ const declaration_function_extern$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.extern', input, []);
 };
-const declaration_function_extern_private$211 = (
+const declaration_function_extern$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.extern', 'function.extern'>,
+		declaration_function_extern$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_extern$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_extern_private$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.extern.private', 'function.extern.private'>,
 		declaration_function_extern_private$Slots
@@ -194246,7 +194633,15 @@ const declaration_function_extern_private$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.extern.private', input, []);
 };
-const declaration_function_extern_public$211 = (
+const declaration_function_extern_private$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.extern.private', 'function.extern.private'>,
+		declaration_function_extern_private$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_extern_private$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_extern_public$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.extern.public', 'function.extern.public'>,
 		declaration_function_extern_public$Slots
@@ -194402,7 +194797,15 @@ const declaration_function_extern_public$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.extern.public', input, []);
 };
-const declaration_function_extern_public_internal$211 = (
+const declaration_function_extern_public$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.extern.public', 'function.extern.public'>,
+		declaration_function_extern_public$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_extern_public$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_extern_public_internal$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.extern.public.internal', 'function.extern.public.internal'>,
 		declaration_function_extern_public_internal$Slots
@@ -194566,7 +194969,15 @@ const declaration_function_extern_public_internal$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.extern.public.internal', input, []);
 };
-const declaration_function_extern_public_restricted$211 = (
+const declaration_function_extern_public_internal$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.extern.public.internal', 'function.extern.public.internal'>,
+		declaration_function_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_extern_public_internal$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_extern_public_restricted$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.extern.public.restricted', 'function.extern.public.restricted'>,
 		declaration_function_extern_public_restricted$Slots
@@ -194904,7 +195315,20 @@ const declaration_function_extern_public_restricted$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.extern.public.restricted', input, []);
 };
-const declaration_function_private$211 = (
+const declaration_function_extern_public_restricted$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.extern.public.restricted', 'function.extern.public.restricted'>,
+		declaration_function_extern_public_restricted$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(
+		declaration_function_extern_public_restricted$211$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_function_private$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.private', 'function.private'>,
 		declaration_function_private$Slots
@@ -195040,7 +195464,15 @@ const declaration_function_private$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.private', input, []);
 };
-const declaration_function_public$211 = (
+const declaration_function_private$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.private', 'function.private'>,
+		declaration_function_private$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_private$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_public$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.public', 'function.public'>,
 		declaration_function_public$Slots
@@ -195176,7 +195608,15 @@ const declaration_function_public$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.public', input, []);
 };
-const declaration_function_public_internal$211 = (
+const declaration_function_public$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.public', 'function.public'>,
+		declaration_function_public$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_public$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_public_internal$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.public.internal', 'function.public.internal'>,
 		declaration_function_public_internal$Slots
@@ -195324,7 +195764,15 @@ const declaration_function_public_internal$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.public.internal', input, []);
 };
-const declaration_function_public_restricted$211 = (
+const declaration_function_public_internal$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.public.internal', 'function.public.internal'>,
+		declaration_function_public_internal$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_public_internal$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_public_restricted$211$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.public.restricted', 'function.public.restricted'>,
 		declaration_function_public_restricted$Slots
@@ -195649,7 +196097,15 @@ const declaration_function_public_restricted$211 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.public.restricted', input, []);
 };
-const declaration_function_signature$212 = (
+const declaration_function_public_restricted$211 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.public.restricted', 'function.public.restricted'>,
+		declaration_function_public_restricted$Slots
+	>
+): ReturnType<typeof b.functionItem> => {
+	return commentedBuild(declaration_function_public_restricted$211$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature', 'signature'>,
 		declaration_function_signature$Slots
@@ -195759,7 +196215,15 @@ const declaration_function_signature$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature', input, []);
 };
-const declaration_function_signature_extern$212 = (
+const declaration_function_signature$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature', 'signature'>,
+		declaration_function_signature$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(declaration_function_signature$212$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature_extern$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern', 'signature.extern'>,
 		declaration_function_signature_extern$Slots
@@ -195879,7 +196343,15 @@ const declaration_function_signature_extern$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.extern', input, []);
 };
-const declaration_function_signature_extern_private$212 = (
+const declaration_function_signature_extern$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.extern', 'signature.extern'>,
+		declaration_function_signature_extern$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(declaration_function_signature_extern$212$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature_extern_private$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.private', 'signature.extern.private'>,
 		declaration_function_signature_extern_private$Slots
@@ -196001,7 +196473,20 @@ const declaration_function_signature_extern_private$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.extern.private', input, []);
 };
-const declaration_function_signature_extern_public$212 = (
+const declaration_function_signature_extern_private$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.extern.private', 'signature.extern.private'>,
+		declaration_function_signature_extern_private$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(
+		declaration_function_signature_extern_private$212$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_function_signature_extern_public$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.public', 'signature.extern.public'>,
 		declaration_function_signature_extern_public$Slots
@@ -196123,7 +196608,15 @@ const declaration_function_signature_extern_public$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.extern.public', input, []);
 };
-const declaration_function_signature_extern_public_internal$212 = (
+const declaration_function_signature_extern_public$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.extern.public', 'signature.extern.public'>,
+		declaration_function_signature_extern_public$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(declaration_function_signature_extern_public$212$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature_extern_public_internal$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.public.internal', 'signature.extern.public.internal'>,
 		declaration_function_signature_extern_public_internal$Slots
@@ -196258,7 +196751,20 @@ const declaration_function_signature_extern_public_internal$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.extern.public.internal', input, []);
 };
-const declaration_function_signature_extern_public_restricted$212 = (
+const declaration_function_signature_extern_public_internal$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.extern.public.internal', 'signature.extern.public.internal'>,
+		declaration_function_signature_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(
+		declaration_function_signature_extern_public_internal$212$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_function_signature_extern_public_restricted$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.public.restricted', 'signature.extern.public.restricted'>,
 		declaration_function_signature_extern_public_restricted$Slots
@@ -196556,7 +197062,20 @@ const declaration_function_signature_extern_public_restricted$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.extern.public.restricted', input, []);
 };
-const declaration_function_signature_private$212 = (
+const declaration_function_signature_extern_public_restricted$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.extern.public.restricted', 'signature.extern.public.restricted'>,
+		declaration_function_signature_extern_public_restricted$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(
+		declaration_function_signature_extern_public_restricted$212$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_function_signature_private$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.private', 'signature.private'>,
 		declaration_function_signature_private$Slots
@@ -196672,7 +197191,15 @@ const declaration_function_signature_private$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.private', input, []);
 };
-const declaration_function_signature_public$212 = (
+const declaration_function_signature_private$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.private', 'signature.private'>,
+		declaration_function_signature_private$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(declaration_function_signature_private$212$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature_public$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.public', 'signature.public'>,
 		declaration_function_signature_public$Slots
@@ -196788,7 +197315,15 @@ const declaration_function_signature_public$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.public', input, []);
 };
-const declaration_function_signature_public_internal$212 = (
+const declaration_function_signature_public$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.public', 'signature.public'>,
+		declaration_function_signature_public$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(declaration_function_signature_public$212$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature_public_internal$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.public.internal', 'signature.public.internal'>,
 		declaration_function_signature_public_internal$Slots
@@ -196904,7 +197439,20 @@ const declaration_function_signature_public_internal$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.public.internal', input, []);
 };
-const declaration_function_signature_public_restricted$212 = (
+const declaration_function_signature_public_internal$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.public.internal', 'signature.public.internal'>,
+		declaration_function_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(
+		declaration_function_signature_public_internal$212$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_function_signature_public_restricted$212$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>,
 		declaration_function_signature_public_restricted$Slots
@@ -197181,7 +197729,20 @@ const declaration_function_signature_public_restricted$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.public.restricted', input, []);
 };
-const declaration_import_package$207 = (
+const declaration_function_signature_public_restricted$212 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>,
+		declaration_function_signature_public_restricted$Slots
+	>
+): ReturnType<typeof b.functionSignatureItem> => {
+	return commentedBuild(
+		declaration_function_signature_public_restricted$212$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_import_package$207$body = (
 	input: PathInput<RustMap, 'declaration.import.package', 'package'>
 ): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseUnheld('declaration.import.package', input, ['module', 'name']);
@@ -197190,7 +197751,12 @@ const declaration_import_package$207 = (
 		name: input.name === undefined ? undefined : declaration_import_package$207_name(input.name)
 	});
 };
-const declaration_import_package_private$207 = (
+const declaration_import_package$207 = (
+	input: PathInput<RustMap, 'declaration.import.package', 'package'>
+): ReturnType<typeof b.externCrateDeclaration> => {
+	return commentedBuild(declaration_import_package$207$body(input), input, commentNodes, isStructure);
+};
+const declaration_import_package_private$207$body = (
 	input: PathInput<RustMap, 'declaration.import.package.private', 'package.private'>
 ): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseUnheld('declaration.import.package.private', input, ['module', 'name']);
@@ -197200,7 +197766,12 @@ const declaration_import_package_private$207 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_import_package_public$207 = (
+const declaration_import_package_private$207 = (
+	input: PathInput<RustMap, 'declaration.import.package.private', 'package.private'>
+): ReturnType<typeof b.externCrateDeclaration> => {
+	return commentedBuild(declaration_import_package_private$207$body(input), input, commentNodes, isStructure);
+};
+const declaration_import_package_public$207$body = (
 	input: PathInput<RustMap, 'declaration.import.package.public', 'package.public'>
 ): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseUnheld('declaration.import.package.public', input, ['module', 'name']);
@@ -197210,7 +197781,12 @@ const declaration_import_package_public$207 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_import_package_public_internal$207 = (
+const declaration_import_package_public$207 = (
+	input: PathInput<RustMap, 'declaration.import.package.public', 'package.public'>
+): ReturnType<typeof b.externCrateDeclaration> => {
+	return commentedBuild(declaration_import_package_public$207$body(input), input, commentNodes, isStructure);
+};
+const declaration_import_package_public_internal$207$body = (
 	input: PathInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
 ): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseUnheld('declaration.import.package.public.internal', input, ['module', 'name']);
@@ -197220,7 +197796,12 @@ const declaration_import_package_public_internal$207 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_import_package_public_restricted$207 = (
+const declaration_import_package_public_internal$207 = (
+	input: PathInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+): ReturnType<typeof b.externCrateDeclaration> => {
+	return commentedBuild(declaration_import_package_public_internal$207$body(input), input, commentNodes, isStructure);
+};
+const declaration_import_package_public_restricted$207$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>,
 		declaration_import_package_public_restricted$Slots
@@ -197262,7 +197843,15 @@ const declaration_import_package_public_restricted$207 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.import.package.public.restricted', input, []);
 };
-const declaration_import_specifier$230 = (
+const declaration_import_package_public_restricted$207 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>,
+		declaration_import_package_public_restricted$Slots
+	>
+): ReturnType<typeof b.externCrateDeclaration> => {
+	return commentedBuild(declaration_import_package_public_restricted$207$body(input), input, commentNodes, isStructure);
+};
+const declaration_import_specifier$230$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 ): ReturnType<typeof b.useAsClause> => {
 	refuseUnheld('declaration.import.specifier', input, ['name', 'path']);
@@ -197274,7 +197863,12 @@ const declaration_import_specifier$230 = (
 		name: declaration_import_specifier$230_name(input.name)
 	});
 };
-const declaration_macro$425 = (
+const declaration_import_specifier$230 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+): ReturnType<typeof b.useAsClause> => {
+	return commentedBuild(declaration_import_specifier$230$body(input), input, commentNodes, isStructure);
+};
+const declaration_macro$425$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ): ReturnType<typeof b.macroDefinitionParen> => {
 	refuseUnheld('declaration.macro', input, ['name', 'rules']);
@@ -197287,7 +197881,12 @@ const declaration_macro$425 = (
 			: b.macroRules(declaration_macro$425_rules$item(rules$first), ...rules$rest.map(declaration_macro$425_rules$item))
 	});
 };
-const declaration_macro$426 = (
+const declaration_macro$425 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
+): ReturnType<typeof b.macroDefinitionParen> => {
+	return commentedBuild(declaration_macro$425$body(input), input, commentNodes, isStructure);
+};
+const declaration_macro$426$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ): ReturnType<typeof b.macroDefinitionBracket> => {
 	refuseUnheld('declaration.macro', input, ['name', 'rules']);
@@ -197300,7 +197899,12 @@ const declaration_macro$426 = (
 			: b.macroRules(declaration_macro$426_rules$item(rules$first), ...rules$rest.map(declaration_macro$426_rules$item))
 	});
 };
-const declaration_macro$427 = (
+const declaration_macro$426 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
+): ReturnType<typeof b.macroDefinitionBracket> => {
+	return commentedBuild(declaration_macro$426$body(input), input, commentNodes, isStructure);
+};
+const declaration_macro$427$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ): ReturnType<typeof b.macroDefinitionBrace> => {
 	refuseUnheld('declaration.macro', input, ['name', 'rules']);
@@ -197313,7 +197917,12 @@ const declaration_macro$427 = (
 			: b.macroRules(declaration_macro$427_rules$item(rules$first), ...rules$rest.map(declaration_macro$427_rules$item))
 	});
 };
-const declaration_macro_brace$427 = (
+const declaration_macro$427 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
+): ReturnType<typeof b.macroDefinitionBrace> => {
+	return commentedBuild(declaration_macro$427$body(input), input, commentNodes, isStructure);
+};
+const declaration_macro_brace$427$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 ): ReturnType<typeof b.macroDefinitionBrace> => {
 	refuseUnheld('declaration.macro.brace', input, ['name', 'rules']);
@@ -197329,7 +197938,12 @@ const declaration_macro_brace$427 = (
 				)
 	});
 };
-const declaration_macro_bracket$426 = (
+const declaration_macro_brace$427 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
+): ReturnType<typeof b.macroDefinitionBrace> => {
+	return commentedBuild(declaration_macro_brace$427$body(input), input, commentNodes, isStructure);
+};
+const declaration_macro_bracket$426$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 ): ReturnType<typeof b.macroDefinitionBracket> => {
 	refuseUnheld('declaration.macro.bracket', input, ['name', 'rules']);
@@ -197345,7 +197959,12 @@ const declaration_macro_bracket$426 = (
 				)
 	});
 };
-const declaration_macro_paren$425 = (
+const declaration_macro_bracket$426 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
+): ReturnType<typeof b.macroDefinitionBracket> => {
+	return commentedBuild(declaration_macro_bracket$426$body(input), input, commentNodes, isStructure);
+};
+const declaration_macro_paren$425$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 ): ReturnType<typeof b.macroDefinitionParen> => {
 	refuseUnheld('declaration.macro.paren', input, ['name', 'rules']);
@@ -197361,7 +197980,12 @@ const declaration_macro_paren$425 = (
 				)
 	});
 };
-const declaration_member_enum_member$203 = (
+const declaration_macro_paren$425 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
+): ReturnType<typeof b.macroDefinitionParen> => {
+	return commentedBuild(declaration_macro_paren$425$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member', 'enum_member'>,
 		declaration_member_enum_member$Slots
@@ -197380,7 +198004,15 @@ const declaration_member_enum_member$203 = (
 		value: input.value === undefined ? undefined : declaration_member_enum_member$203_value(input.value)
 	});
 };
-const declaration_member_enum_member_private$203 = (
+const declaration_member_enum_member$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member', 'enum_member'>,
+		declaration_member_enum_member$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_private$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.private', 'enum_member.private'>,
 		declaration_member_enum_member_private$Slots
@@ -197400,7 +198032,15 @@ const declaration_member_enum_member_private$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_member_enum_member_public$203 = (
+const declaration_member_enum_member_private$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.private', 'enum_member.private'>,
+		declaration_member_enum_member_private$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member_private$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_public$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.public', 'enum_member.public'>,
 		declaration_member_enum_member_public$Slots
@@ -197420,7 +198060,15 @@ const declaration_member_enum_member_public$203 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_member_enum_member_public_internal$203 = (
+const declaration_member_enum_member_public$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.public', 'enum_member.public'>,
+		declaration_member_enum_member_public$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member_public$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_public_internal$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.public.internal', 'enum_member.public.internal'>,
 		declaration_member_enum_member_public_internal$Slots
@@ -197441,7 +198089,20 @@ const declaration_member_enum_member_public_internal$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_member_enum_member_public_restricted$203 = (
+const declaration_member_enum_member_public_internal$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.public.internal', 'enum_member.public.internal'>,
+		declaration_member_enum_member_public_internal$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(
+		declaration_member_enum_member_public_internal$203$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_enum_member_public_restricted$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.public.restricted', 'enum_member.public.restricted'>,
 		declaration_member_enum_member_public_restricted$Slots
@@ -197492,7 +198153,20 @@ const declaration_member_enum_member_public_restricted$203 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.enum_member.public.restricted', input, []);
 };
-const declaration_member_enum_member_struct$203 = (
+const declaration_member_enum_member_public_restricted$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.public.restricted', 'enum_member.public.restricted'>,
+		declaration_member_enum_member_public_restricted$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(
+		declaration_member_enum_member_public_restricted$203$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_enum_member_struct$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct', 'struct'>,
 		declaration_member_enum_member_struct$Slots
@@ -197521,7 +198195,15 @@ const declaration_member_enum_member_struct$203 = (
 		)
 	});
 };
-const declaration_member_enum_member_struct_private$203 = (
+const declaration_member_enum_member_struct$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.struct', 'struct'>,
+		declaration_member_enum_member_struct$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member_struct$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_struct_private$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.private', 'struct.private'>,
 		declaration_member_enum_member_struct_private$Slots
@@ -197551,7 +198233,20 @@ const declaration_member_enum_member_struct_private$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_member_enum_member_struct_public$203 = (
+const declaration_member_enum_member_struct_private$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.struct.private', 'struct.private'>,
+		declaration_member_enum_member_struct_private$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(
+		declaration_member_enum_member_struct_private$203$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_enum_member_struct_public$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.public', 'struct.public'>,
 		declaration_member_enum_member_struct_public$Slots
@@ -197581,7 +198276,15 @@ const declaration_member_enum_member_struct_public$203 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_member_enum_member_struct_public_internal$203 = (
+const declaration_member_enum_member_struct_public$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.struct.public', 'struct.public'>,
+		declaration_member_enum_member_struct_public$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member_struct_public$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_struct_public_internal$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.public.internal', 'struct.public.internal'>,
 		declaration_member_enum_member_struct_public_internal$Slots
@@ -197614,7 +198317,20 @@ const declaration_member_enum_member_struct_public_internal$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_member_enum_member_struct_public_restricted$203 = (
+const declaration_member_enum_member_struct_public_internal$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.struct.public.internal', 'struct.public.internal'>,
+		declaration_member_enum_member_struct_public_internal$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(
+		declaration_member_enum_member_struct_public_internal$203$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_enum_member_struct_public_restricted$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.public.restricted', 'struct.public.restricted'>,
 		declaration_member_enum_member_struct_public_restricted$Slots
@@ -197687,7 +198403,20 @@ const declaration_member_enum_member_struct_public_restricted$203 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.enum_member.struct.public.restricted', input, []);
 };
-const declaration_member_enum_member_tuple$203 = (
+const declaration_member_enum_member_struct_public_restricted$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.struct.public.restricted', 'struct.public.restricted'>,
+		declaration_member_enum_member_struct_public_restricted$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(
+		declaration_member_enum_member_struct_public_restricted$203$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_enum_member_tuple$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple', 'tuple'>,
 		declaration_member_enum_member_tuple$Slots
@@ -197716,7 +198445,15 @@ const declaration_member_enum_member_tuple$203 = (
 		)
 	});
 };
-const declaration_member_enum_member_tuple_private$203 = (
+const declaration_member_enum_member_tuple$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.tuple', 'tuple'>,
+		declaration_member_enum_member_tuple$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member_tuple$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_tuple_private$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.private', 'tuple.private'>,
 		declaration_member_enum_member_tuple_private$Slots
@@ -197746,7 +198483,15 @@ const declaration_member_enum_member_tuple_private$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_member_enum_member_tuple_public$203 = (
+const declaration_member_enum_member_tuple_private$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.tuple.private', 'tuple.private'>,
+		declaration_member_enum_member_tuple_private$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member_tuple_private$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_tuple_public$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.public', 'tuple.public'>,
 		declaration_member_enum_member_tuple_public$Slots
@@ -197776,7 +198521,15 @@ const declaration_member_enum_member_tuple_public$203 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_member_enum_member_tuple_public_internal$203 = (
+const declaration_member_enum_member_tuple_public$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.tuple.public', 'tuple.public'>,
+		declaration_member_enum_member_tuple_public$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(declaration_member_enum_member_tuple_public$203$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member_tuple_public_internal$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.public.internal', 'tuple.public.internal'>,
 		declaration_member_enum_member_tuple_public_internal$Slots
@@ -197809,7 +198562,20 @@ const declaration_member_enum_member_tuple_public_internal$203 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_member_enum_member_tuple_public_restricted$203 = (
+const declaration_member_enum_member_tuple_public_internal$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.tuple.public.internal', 'tuple.public.internal'>,
+		declaration_member_enum_member_tuple_public_internal$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(
+		declaration_member_enum_member_tuple_public_internal$203$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_enum_member_tuple_public_restricted$203$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.public.restricted', 'tuple.public.restricted'>,
 		declaration_member_enum_member_tuple_public_restricted$Slots
@@ -197882,7 +198648,20 @@ const declaration_member_enum_member_tuple_public_restricted$203 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.enum_member.tuple.public.restricted', input, []);
 };
-const declaration_member_field$205 = (
+const declaration_member_enum_member_tuple_public_restricted$203 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.enum_member.tuple.public.restricted', 'tuple.public.restricted'>,
+		declaration_member_enum_member_tuple_public_restricted$Slots
+	>
+): ReturnType<typeof b.enumVariant> => {
+	return commentedBuild(
+		declaration_member_enum_member_tuple_public_restricted$203$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field$205$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$205_434$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld(
@@ -197904,7 +198683,12 @@ const declaration_member_field$205 = (
 				: declaration_member_field$205_type(input.type)
 	});
 };
-const declaration_member_field$434 = (
+const declaration_member_field$205 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$205_434$Slots>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field$205$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field$434$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$205_434$Slots>
 ) => {
 	refuseUnheld('declaration.member.field', input, ['attributes', 'type'], [], [], declaration_member_field$lacked);
@@ -197916,7 +198700,18 @@ const declaration_member_field$434 = (
 				: declaration_member_field$434_type(input.type)
 	};
 };
-const declaration_member_field_private$205 = (
+const declaration_member_field$434 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$205_434$Slots>
+) => {
+	return commentedBuild(
+		declaration_member_field$434$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.member.field'
+	);
+};
+const declaration_member_field_private$205$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.private', 'private'>,
 		declaration_member_field_private$205_434$Slots
@@ -197942,7 +198737,15 @@ const declaration_member_field_private$205 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_member_field_private$434 = (
+const declaration_member_field_private$205 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.private', 'private'>,
+		declaration_member_field_private$205_434$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_private$205$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_private$434$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.private', 'private'>,
 		declaration_member_field_private$205_434$Slots
@@ -197965,7 +198768,21 @@ const declaration_member_field_private$434 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	};
 };
-const declaration_member_field_public$205 = (
+const declaration_member_field_private$434 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.private', 'private'>,
+		declaration_member_field_private$205_434$Slots
+	>
+) => {
+	return commentedBuild(
+		declaration_member_field_private$434$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.member.field.private'
+	);
+};
+const declaration_member_field_public$205$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public', 'public'>,
 		declaration_member_field_public$205_434$Slots
@@ -197991,7 +198808,15 @@ const declaration_member_field_public$205 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_member_field_public$434 = (
+const declaration_member_field_public$205 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.public', 'public'>,
+		declaration_member_field_public$205_434$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_public$205$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_public$434$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public', 'public'>,
 		declaration_member_field_public$205_434$Slots
@@ -198014,7 +198839,21 @@ const declaration_member_field_public$434 = (
 		visibilityModifier: b.visibilityModifier.public()
 	};
 };
-const declaration_member_field_public_internal$205 = (
+const declaration_member_field_public$434 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.public', 'public'>,
+		declaration_member_field_public$205_434$Slots
+	>
+) => {
+	return commentedBuild(
+		declaration_member_field_public$434$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.member.field.public'
+	);
+};
+const declaration_member_field_public_internal$205$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
 		declaration_member_field_public_internal$205_434$Slots
@@ -198040,7 +198879,15 @@ const declaration_member_field_public_internal$205 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_member_field_public_internal$434 = (
+const declaration_member_field_public_internal$205 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
+		declaration_member_field_public_internal$205_434$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_public_internal$205$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_public_internal$434$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
 		declaration_member_field_public_internal$205_434$Slots
@@ -198063,7 +198910,21 @@ const declaration_member_field_public_internal$434 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	};
 };
-const declaration_member_field_public_restricted$205 = (
+const declaration_member_field_public_internal$434 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.public.internal', 'internal'>,
+		declaration_member_field_public_internal$205_434$Slots
+	>
+) => {
+	return commentedBuild(
+		declaration_member_field_public_internal$434$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.member.field.public.internal'
+	);
+};
+const declaration_member_field_public_restricted$205$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
 		declaration_member_field_public_restricted$205_434$Slots
@@ -198124,7 +198985,15 @@ const declaration_member_field_public_restricted$205 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.field.public.restricted', input, []);
 };
-const declaration_member_field_public_restricted$434 = (
+const declaration_member_field_public_restricted$205 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
+		declaration_member_field_public_restricted$205_434$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_public_restricted$205$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_public_restricted$434$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
 		declaration_member_field_public_restricted$205_434$Slots
@@ -198179,7 +199048,21 @@ const declaration_member_field_public_restricted$434 = (
 		};
 	throw noFormBuildsError('rust', 'declaration.member.field.public.restricted', input, []);
 };
-const declaration_member_method$503 = (
+const declaration_member_field_public_restricted$434 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.field.public.restricted', 'restricted'>,
+		declaration_member_field_public_restricted$205_434$Slots
+	>
+) => {
+	return commentedBuild(
+		declaration_member_field_public_restricted$434$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.member.field.public.restricted'
+	);
+};
+const declaration_member_method$503$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
@@ -198259,7 +199142,12 @@ const declaration_member_method$503 = (
 		defaultness: (input.$modifiers ?? []).includes('default')
 	});
 };
-const declaration_member_method_extern$503 = (
+const declaration_member_method$503 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_extern$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern', 'method.extern'>,
 		declaration_member_method_extern$Slots
@@ -198411,7 +199299,15 @@ const declaration_member_method_extern$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.extern', input, []);
 };
-const declaration_member_method_extern_private$503 = (
+const declaration_member_method_extern$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.extern', 'method.extern'>,
+		declaration_member_method_extern$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_extern$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_extern_private$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.private', 'method.extern.private'>,
 		declaration_member_method_extern_private$Slots
@@ -198577,7 +199473,15 @@ const declaration_member_method_extern_private$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.extern.private', input, []);
 };
-const declaration_member_method_extern_public$503 = (
+const declaration_member_method_extern_private$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.extern.private', 'method.extern.private'>,
+		declaration_member_method_extern_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_extern_private$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_extern_public$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.public', 'method.extern.public'>,
 		declaration_member_method_extern_public$Slots
@@ -198743,7 +199647,15 @@ const declaration_member_method_extern_public$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.extern.public', input, []);
 };
-const declaration_member_method_extern_public_internal$503 = (
+const declaration_member_method_extern_public$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.extern.public', 'method.extern.public'>,
+		declaration_member_method_extern_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_extern_public$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_extern_public_internal$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.public.internal', 'method.extern.public.internal'>,
 		declaration_member_method_extern_public_internal$Slots
@@ -198921,7 +199833,20 @@ const declaration_member_method_extern_public_internal$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.extern.public.internal', input, []);
 };
-const declaration_member_method_extern_public_restricted$503 = (
+const declaration_member_method_extern_public_internal$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.extern.public.internal', 'method.extern.public.internal'>,
+		declaration_member_method_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_extern_public_internal$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_extern_public_restricted$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.public.restricted', 'method.extern.public.restricted'>,
 		declaration_member_method_extern_public_restricted$Slots
@@ -199287,7 +200212,20 @@ const declaration_member_method_extern_public_restricted$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.extern.public.restricted', input, []);
 };
-const declaration_member_method_private$503 = (
+const declaration_member_method_extern_public_restricted$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.extern.public.restricted', 'method.extern.public.restricted'>,
+		declaration_member_method_extern_public_restricted$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_extern_public_restricted$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_private$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.private', 'method.private'>,
 		declaration_member_method_private$Slots
@@ -199425,7 +200363,15 @@ const declaration_member_method_private$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.private', input, []);
 };
-const declaration_member_method_public$503 = (
+const declaration_member_method_private$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.private', 'method.private'>,
+		declaration_member_method_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_private$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_public$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.public', 'method.public'>,
 		declaration_member_method_public$Slots
@@ -199563,7 +200509,15 @@ const declaration_member_method_public$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.public', input, []);
 };
-const declaration_member_method_public_internal$503 = (
+const declaration_member_method_public$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.public', 'method.public'>,
+		declaration_member_method_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_public$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_public_internal$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.public.internal', 'method.public.internal'>,
 		declaration_member_method_public_internal$Slots
@@ -199713,7 +200667,15 @@ const declaration_member_method_public_internal$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.public.internal', input, []);
 };
-const declaration_member_method_public_restricted$503 = (
+const declaration_member_method_public_internal$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.public.internal', 'method.public.internal'>,
+		declaration_member_method_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_public_internal$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_public_restricted$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.public.restricted', 'method.public.restricted'>,
 		declaration_member_method_public_restricted$Slots
@@ -200042,7 +201004,15 @@ const declaration_member_method_public_restricted$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.public.restricted', input, []);
 };
-const declaration_member_method_signature$505 = (
+const declaration_member_method_public_restricted$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.public.restricted', 'method.public.restricted'>,
+		declaration_member_method_public_restricted$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_public_restricted$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature', 'signature'>,
 		declaration_member_method_signature$Slots
@@ -200158,7 +201128,15 @@ const declaration_member_method_signature$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature', input, []);
 };
-const declaration_member_method_signature_extern$505 = (
+const declaration_member_method_signature$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature', 'signature'>,
+		declaration_member_method_signature$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature$505$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_extern$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern', 'signature.extern'>,
 		declaration_member_method_signature_extern$Slots
@@ -200280,7 +201258,15 @@ const declaration_member_method_signature_extern$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.extern', input, []);
 };
-const declaration_member_method_signature_extern_private$505 = (
+const declaration_member_method_signature_extern$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.extern', 'signature.extern'>,
+		declaration_member_method_signature_extern$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_extern$505$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_extern_private$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern.private', 'signature.extern.private'>,
 		declaration_member_method_signature_extern_private$Slots
@@ -200416,7 +201402,20 @@ const declaration_member_method_signature_extern_private$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.extern.private', input, []);
 };
-const declaration_member_method_signature_extern_public$505 = (
+const declaration_member_method_signature_extern_private$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.extern.private', 'signature.extern.private'>,
+		declaration_member_method_signature_extern_private$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_private$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_public$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern.public', 'signature.extern.public'>,
 		declaration_member_method_signature_extern_public$Slots
@@ -200552,7 +201551,20 @@ const declaration_member_method_signature_extern_public$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.extern.public', input, []);
 };
-const declaration_member_method_signature_extern_public_internal$505 = (
+const declaration_member_method_signature_extern_public$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.extern.public', 'signature.extern.public'>,
+		declaration_member_method_signature_extern_public$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_public$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_public_internal$505$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -200703,7 +201715,24 @@ const declaration_member_method_signature_extern_public_internal$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.extern.public.internal', input, []);
 };
-const declaration_member_method_signature_extern_public_restricted$505 = (
+const declaration_member_method_signature_extern_public_internal$505 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.signature.extern.public.internal',
+			'signature.extern.public.internal'
+		>,
+		declaration_member_method_signature_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_public_internal$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_public_restricted$505$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -201029,7 +202058,24 @@ const declaration_member_method_signature_extern_public_restricted$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.extern.public.restricted', input, []);
 };
-const declaration_member_method_signature_private$505 = (
+const declaration_member_method_signature_extern_public_restricted$505 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.signature.extern.public.restricted',
+			'signature.extern.public.restricted'
+		>,
+		declaration_member_method_signature_extern_public_restricted$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_public_restricted$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_private$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.private', 'signature.private'>,
 		declaration_member_method_signature_private$Slots
@@ -201147,7 +202193,15 @@ const declaration_member_method_signature_private$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.private', input, []);
 };
-const declaration_member_method_signature_public$505 = (
+const declaration_member_method_signature_private$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.private', 'signature.private'>,
+		declaration_member_method_signature_private$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_private$505$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_public$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.public', 'signature.public'>,
 		declaration_member_method_signature_public$Slots
@@ -201265,7 +202319,15 @@ const declaration_member_method_signature_public$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.public', input, []);
 };
-const declaration_member_method_signature_public_internal$505 = (
+const declaration_member_method_signature_public$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.public', 'signature.public'>,
+		declaration_member_method_signature_public$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_public$505$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_public_internal$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.public.internal', 'signature.public.internal'>,
 		declaration_member_method_signature_public_internal$Slots
@@ -201395,7 +202457,20 @@ const declaration_member_method_signature_public_internal$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.internal', input, []);
 };
-const declaration_member_method_signature_public_restricted$505 = (
+const declaration_member_method_signature_public_internal$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.public.internal', 'signature.public.internal'>,
+		declaration_member_method_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_public_internal$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_public_restricted$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.public.restricted', 'signature.public.restricted'>,
 		declaration_member_method_signature_public_restricted$Slots
@@ -201677,7 +202752,20 @@ const declaration_member_method_signature_public_restricted$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.restricted', input, []);
 };
-const declaration_member_method_signature_static$505 = (
+const declaration_member_method_signature_public_restricted$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.public.restricted', 'signature.public.restricted'>,
+		declaration_member_method_signature_public_restricted$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_public_restricted$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static', 'signature.static'>,
 		declaration_member_method_signature_static$Slots
@@ -201793,7 +202881,15 @@ const declaration_member_method_signature_static$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static', input, []);
 };
-const declaration_member_method_signature_static_extern$505 = (
+const declaration_member_method_signature_static$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.static', 'signature.static'>,
+		declaration_member_method_signature_static$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_static$505$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_static_extern$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern', 'signature.static.extern'>,
 		declaration_member_method_signature_static_extern$Slots
@@ -201927,7 +203023,20 @@ const declaration_member_method_signature_static_extern$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.extern', input, []);
 };
-const declaration_member_method_signature_static_extern_private$505 = (
+const declaration_member_method_signature_static_extern$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.static.extern', 'signature.static.extern'>,
+		declaration_member_method_signature_static_extern$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_private$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern.private', 'signature.static.extern.private'>,
 		declaration_member_method_signature_static_extern_private$Slots
@@ -202072,7 +203181,20 @@ const declaration_member_method_signature_static_extern_private$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.extern.private', input, []);
 };
-const declaration_member_method_signature_static_extern_public$505 = (
+const declaration_member_method_signature_static_extern_private$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.static.extern.private', 'signature.static.extern.private'>,
+		declaration_member_method_signature_static_extern_private$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_private$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_public$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern.public', 'signature.static.extern.public'>,
 		declaration_member_method_signature_static_extern_public$Slots
@@ -202217,7 +203339,20 @@ const declaration_member_method_signature_static_extern_public$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.extern.public', input, []);
 };
-const declaration_member_method_signature_static_extern_public_internal$505 = (
+const declaration_member_method_signature_static_extern_public$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.static.extern.public', 'signature.static.extern.public'>,
+		declaration_member_method_signature_static_extern_public$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_public$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_public_internal$505$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -202374,7 +203509,24 @@ const declaration_member_method_signature_static_extern_public_internal$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.extern.public.internal', input, []);
 };
-const declaration_member_method_signature_static_extern_public_restricted$505 = (
+const declaration_member_method_signature_static_extern_public_internal$505 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.signature.static.extern.public.internal',
+			'signature.static.extern.public.internal'
+		>,
+		declaration_member_method_signature_static_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_public_internal$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_public_restricted$505$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -202704,7 +203856,24 @@ const declaration_member_method_signature_static_extern_public_restricted$505 = 
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.extern.public.restricted', input, []);
 };
-const declaration_member_method_signature_static_private$505 = (
+const declaration_member_method_signature_static_extern_public_restricted$505 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.signature.static.extern.public.restricted',
+			'signature.static.extern.public.restricted'
+		>,
+		declaration_member_method_signature_static_extern_public_restricted$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_public_restricted$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_private$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 		declaration_member_method_signature_static_private$Slots
@@ -202834,7 +204003,20 @@ const declaration_member_method_signature_static_private$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.private', input, []);
 };
-const declaration_member_method_signature_static_public$505 = (
+const declaration_member_method_signature_static_private$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
+		declaration_member_method_signature_static_private$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_private$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_public$505$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 		declaration_member_method_signature_static_public$Slots
@@ -202964,7 +204146,20 @@ const declaration_member_method_signature_static_public$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public', input, []);
 };
-const declaration_member_method_signature_static_public_internal$505 = (
+const declaration_member_method_signature_static_public$505 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
+		declaration_member_method_signature_static_public$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_public$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_public_internal$505$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -203105,7 +204300,24 @@ const declaration_member_method_signature_static_public_internal$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.internal', input, []);
 };
-const declaration_member_method_signature_static_public_restricted$505 = (
+const declaration_member_method_signature_static_public_internal$505 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.signature.static.public.internal',
+			'signature.static.public.internal'
+		>,
+		declaration_member_method_signature_static_public_internal$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_public_internal$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_public_restricted$505$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -203411,7 +204623,24 @@ const declaration_member_method_signature_static_public_restricted$505 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.restricted', input, []);
 };
-const declaration_member_method_static$503 = (
+const declaration_member_method_signature_static_public_restricted$505 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.signature.static.public.restricted',
+			'signature.static.public.restricted'
+		>,
+		declaration_member_method_signature_static_public_restricted$Slots
+	>
+): ReturnType<typeof b.signatureMethodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_public_restricted$505$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static', 'method.static' | 'static'>,
 		declaration_member_method_static$Slots
@@ -203547,7 +204776,15 @@ const declaration_member_method_static$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static', input, []);
 };
-const declaration_member_method_static_extern$503 = (
+const declaration_member_method_static$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.static', 'method.static' | 'static'>,
+		declaration_member_method_static$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_extern$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.extern', 'method.static.extern' | 'static.extern'>,
 		declaration_member_method_static_extern$Slots
@@ -203711,7 +204948,15 @@ const declaration_member_method_static_extern$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.extern', input, []);
 };
-const declaration_member_method_static_extern_private$503 = (
+const declaration_member_method_static_extern$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.static.extern', 'method.static.extern' | 'static.extern'>,
+		declaration_member_method_static_extern$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static_extern$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_extern_private$503$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -203885,7 +205130,24 @@ const declaration_member_method_static_extern_private$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.extern.private', input, []);
 };
-const declaration_member_method_static_extern_public$503 = (
+const declaration_member_method_static_extern_private$503 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.static.extern.private',
+			'method.static.extern.private' | 'static.extern.private'
+		>,
+		declaration_member_method_static_extern_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_extern_private$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static_extern_public$503$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -204055,7 +205317,24 @@ const declaration_member_method_static_extern_public$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.extern.public', input, []);
 };
-const declaration_member_method_static_extern_public_internal$503 = (
+const declaration_member_method_static_extern_public$503 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.static.extern.public',
+			'method.static.extern.public' | 'static.extern.public'
+		>,
+		declaration_member_method_static_extern_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_extern_public$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static_extern_public_internal$503$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -204242,7 +205521,24 @@ const declaration_member_method_static_extern_public_internal$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.extern.public.internal', input, []);
 };
-const declaration_member_method_static_extern_public_restricted$503 = (
+const declaration_member_method_static_extern_public_internal$503 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.static.extern.public.internal',
+			'method.static.extern.public.internal' | 'static.extern.public.internal'
+		>,
+		declaration_member_method_static_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_extern_public_internal$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static_extern_public_restricted$503$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -204629,7 +205925,24 @@ const declaration_member_method_static_extern_public_restricted$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.extern.public.restricted', input, []);
 };
-const declaration_member_method_static_private$503 = (
+const declaration_member_method_static_extern_public_restricted$503 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.static.extern.public.restricted',
+			'method.static.extern.public.restricted' | 'static.extern.public.restricted'
+		>,
+		declaration_member_method_static_extern_public_restricted$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_extern_public_restricted$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static_private$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.private', 'method.static.private' | 'static.private'>,
 		declaration_member_method_static_private$Slots
@@ -204779,7 +206092,15 @@ const declaration_member_method_static_private$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.private', input, []);
 };
-const declaration_member_method_static_public$503 = (
+const declaration_member_method_static_private$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.static.private', 'method.static.private' | 'static.private'>,
+		declaration_member_method_static_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static_private$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_public$503$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.public', 'method.static.public' | 'static.public'>,
 		declaration_member_method_static_public$Slots
@@ -204929,7 +206250,15 @@ const declaration_member_method_static_public$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.public', input, []);
 };
-const declaration_member_method_static_public_internal$503 = (
+const declaration_member_method_static_public$503 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.member.method.static.public', 'method.static.public' | 'static.public'>,
+		declaration_member_method_static_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static_public$503$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_public_internal$503$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -205095,7 +206424,24 @@ const declaration_member_method_static_public_internal$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.public.internal', input, []);
 };
-const declaration_member_method_static_public_restricted$503 = (
+const declaration_member_method_static_public_internal$503 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.static.public.internal',
+			'method.static.public.internal' | 'static.public.internal'
+		>,
+		declaration_member_method_static_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_public_internal$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static_public_restricted$503$body = (
 	input: ArmInput<
 		PathInput<
 			RustMap,
@@ -205452,7 +206798,24 @@ const declaration_member_method_static_public_restricted$503 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.public.restricted', input, []);
 };
-const declaration_module$396 = (
+const declaration_member_method_static_public_restricted$503 = (
+	input: ArmInput<
+		PathInput<
+			RustMap,
+			'declaration.member.method.static.public.restricted',
+			'method.static.public.restricted' | 'static.public.restricted'
+		>,
+		declaration_member_method_static_public_restricted$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_public_restricted$503$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_module$396$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.modItemExternal> => {
 	refuseUnheld('declaration.module', input, ['name'], [], [], declaration_module$lacked);
@@ -205460,7 +206823,12 @@ const declaration_module$396 = (
 		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$396_name(input.name)
 	});
 };
-const declaration_module$397 = (
+const declaration_module$396 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
+): ReturnType<typeof b.modItemExternal> => {
+	return commentedBuild(declaration_module$396$body(input), input, commentNodes, isStructure);
+};
+const declaration_module$397$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module', input, ['name', 'statements'], [], [], declaration_module$lacked);
@@ -205477,7 +206845,12 @@ const declaration_module$397 = (
 				)
 	});
 };
-const declaration_module_foreign$197 = (
+const declaration_module$397 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
+): ReturnType<typeof b.modItemInline> => {
+	return commentedBuild(declaration_module$397$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_foreign$197$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
 ): ReturnType<typeof b.foreignModItem> => {
 	refuseUnheld(
@@ -205504,7 +206877,12 @@ const declaration_module_foreign$197 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const declaration_module_private$396 = (
+const declaration_module_foreign$197 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
+): ReturnType<typeof b.foreignModItem> => {
+	return commentedBuild(declaration_module_foreign$197$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_private$396$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
 ): ReturnType<typeof b.modItemExternal> => {
 	refuseUnheld('declaration.module.private', input, ['name'], [], [], declaration_module_private$lacked);
@@ -205516,7 +206894,12 @@ const declaration_module_private$396 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_module_private$397 = (
+const declaration_module_private$396 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
+): ReturnType<typeof b.modItemExternal> => {
+	return commentedBuild(declaration_module_private$396$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_private$397$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.private', input, ['name', 'statements'], [], [], declaration_module_private$lacked);
@@ -205537,7 +206920,12 @@ const declaration_module_private$397 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_module_public$396 = (
+const declaration_module_private$397 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
+): ReturnType<typeof b.modItemInline> => {
+	return commentedBuild(declaration_module_private$397$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_public$396$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
 ): ReturnType<typeof b.modItemExternal> => {
 	refuseUnheld('declaration.module.public', input, ['name'], [], [], declaration_module_public$lacked);
@@ -205549,7 +206937,12 @@ const declaration_module_public$396 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_module_public$397 = (
+const declaration_module_public$396 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
+): ReturnType<typeof b.modItemExternal> => {
+	return commentedBuild(declaration_module_public$396$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_public$397$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
 ): ReturnType<typeof b.modItemInline> => {
 	refuseUnheld('declaration.module.public', input, ['name', 'statements'], [], [], declaration_module_public$lacked);
@@ -205570,7 +206963,12 @@ const declaration_module_public$397 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_module_public_internal$396 = (
+const declaration_module_public$397 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
+): ReturnType<typeof b.modItemInline> => {
+	return commentedBuild(declaration_module_public$397$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_public_internal$396$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
 		declaration_module_public_internal$Slots
@@ -205592,7 +206990,15 @@ const declaration_module_public_internal$396 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_module_public_internal$397 = (
+const declaration_module_public_internal$396 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
+		declaration_module_public_internal$Slots
+	>
+): ReturnType<typeof b.modItemExternal> => {
+	return commentedBuild(declaration_module_public_internal$396$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_public_internal$397$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
 		declaration_module_public_internal$Slots
@@ -205623,7 +207029,15 @@ const declaration_module_public_internal$397 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_module_public_restricted$396 = (
+const declaration_module_public_internal$397 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
+		declaration_module_public_internal$Slots
+	>
+): ReturnType<typeof b.modItemInline> => {
+	return commentedBuild(declaration_module_public_internal$397$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_public_restricted$396$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
 		declaration_module_public_restricted$Slots
@@ -205674,7 +207088,15 @@ const declaration_module_public_restricted$396 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.module.public.restricted', input, []);
 };
-const declaration_module_public_restricted$397 = (
+const declaration_module_public_restricted$396 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
+		declaration_module_public_restricted$Slots
+	>
+): ReturnType<typeof b.modItemExternal> => {
+	return commentedBuild(declaration_module_public_restricted$396$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_public_restricted$397$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
 		declaration_module_public_restricted$Slots
@@ -205740,7 +207162,15 @@ const declaration_module_public_restricted$397 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.module.public.restricted', input, []);
 };
-const declaration_parameter$235 = (
+const declaration_module_public_restricted$397 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
+		declaration_module_public_restricted$Slots
+	>
+): ReturnType<typeof b.modItemInline> => {
+	return commentedBuild(declaration_module_public_restricted$397$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter$235$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
 ): ReturnType<typeof b.parameter> => {
 	refuseUnheld(
@@ -205757,7 +207187,12 @@ const declaration_parameter$235 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
-const declaration_parameter$377 = (
+const declaration_parameter$235 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
+): ReturnType<typeof b.parameter> => {
+	return commentedBuild(declaration_parameter$235$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter$377$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
 ) => {
 	refuseUnheld('declaration.parameter', input, ['attributes', 'type'], [], [], declaration_parameter$lacked);
@@ -205768,7 +207203,18 @@ const declaration_parameter$377 = (
 			input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$377_type(input.type)
 	};
 };
-const declaration_parameter$449 = (
+const declaration_parameter$377 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
+) => {
+	return commentedBuild(
+		declaration_parameter$377$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.parameter'
+	);
+};
+const declaration_parameter$449$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
 ) => {
 	refuseUnheld('declaration.parameter', input, ['attributes', 'type'], [], [], declaration_parameter$lacked);
@@ -205779,13 +207225,35 @@ const declaration_parameter$449 = (
 			input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$449_type(input.type)
 	};
 };
-const declaration_parameter$497 = (
+const declaration_parameter$449 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
+) => {
+	return commentedBuild(
+		declaration_parameter$449$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.parameter'
+	);
+};
+const declaration_parameter$497$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
 ) => {
 	refuseUnheld('declaration.parameter', input, ['name'], [], [], declaration_parameter$lacked);
 	return input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$497_name(input.name);
 };
-const declaration_parameter_receiver$233 = (
+const declaration_parameter$497 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
+) => {
+	return commentedBuild(
+		declaration_parameter$497$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'declaration.parameter'
+	);
+};
+const declaration_parameter_receiver$233$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.selfParameter> => {
 	refuseUnheld(
@@ -205802,7 +207270,12 @@ const declaration_parameter_receiver$233 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
-const declaration_parameter_receiver$459 = (
+const declaration_parameter_receiver$233 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
+): ReturnType<typeof b.selfParameter> => {
+	return commentedBuild(declaration_parameter_receiver$233$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_receiver$459$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	refuseUnheld(
@@ -205821,7 +207294,12 @@ const declaration_parameter_receiver$459 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
-const declaration_parameter_variadic$234 = (
+const declaration_parameter_receiver$459 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
+): ReturnType<typeof b.receiverParameterDeclaration> => {
+	return commentedBuild(declaration_parameter_receiver$459$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_variadic$234$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.parameter.variadic', 'variadic'>,
 		declaration_parameter_variadic$Slots
@@ -205840,7 +207318,15 @@ const declaration_parameter_variadic$234 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
-const declaration_type_enum$201 = (
+const declaration_parameter_variadic$234 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.parameter.variadic', 'variadic'>,
+		declaration_parameter_variadic$Slots
+	>
+): ReturnType<typeof b.variadicParameter> => {
+	return commentedBuild(declaration_parameter_variadic$234$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum$201$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld(
@@ -205886,7 +207372,12 @@ const declaration_type_enum$201 = (
 				)
 	});
 };
-const declaration_type_enum_private$201 = (
+const declaration_type_enum$201 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
+): ReturnType<typeof b.enumItem> => {
+	return commentedBuild(declaration_type_enum$201$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_private$201$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.enum.private', 'enum.private'>,
 		declaration_type_enum_private$Slots
@@ -205940,7 +207431,15 @@ const declaration_type_enum_private$201 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_type_enum_public$201 = (
+const declaration_type_enum_private$201 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.enum.private', 'enum.private'>,
+		declaration_type_enum_private$Slots
+	>
+): ReturnType<typeof b.enumItem> => {
+	return commentedBuild(declaration_type_enum_private$201$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_public$201$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 ): ReturnType<typeof b.enumItem> => {
 	refuseUnheld(
@@ -205991,7 +207490,12 @@ const declaration_type_enum_public$201 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_enum_public_internal$201 = (
+const declaration_type_enum_public$201 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
+): ReturnType<typeof b.enumItem> => {
+	return commentedBuild(declaration_type_enum_public$201$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_public_internal$201$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
 		declaration_type_enum_public_internal$Slots
@@ -206045,7 +207549,15 @@ const declaration_type_enum_public_internal$201 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_enum_public_restricted$201 = (
+const declaration_type_enum_public_internal$201 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
+		declaration_type_enum_public_internal$Slots
+	>
+): ReturnType<typeof b.enumItem> => {
+	return commentedBuild(declaration_type_enum_public_internal$201$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_public_restricted$201$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>,
 		declaration_type_enum_public_restricted$Slots
@@ -206155,7 +207667,15 @@ const declaration_type_enum_public_restricted$201 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.type.enum.public.restricted', input, []);
 };
-const declaration_type_interface_trait$216 = (
+const declaration_type_enum_public_restricted$201 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>,
+		declaration_type_enum_public_restricted$Slots
+	>
+): ReturnType<typeof b.enumItem> => {
+	return commentedBuild(declaration_type_enum_public_restricted$201$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_trait$216$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait', 'trait'>,
 		declaration_type_interface_trait$Slots
@@ -206215,7 +207735,15 @@ const declaration_type_interface_trait$216 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const declaration_type_interface_trait_private$216 = (
+const declaration_type_interface_trait$216 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.interface.trait', 'trait'>,
+		declaration_type_interface_trait$Slots
+	>
+): ReturnType<typeof b.traitItem> => {
+	return commentedBuild(declaration_type_interface_trait$216$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_trait_private$216$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>,
 		declaration_type_interface_trait_private$Slots
@@ -206276,7 +207804,15 @@ const declaration_type_interface_trait_private$216 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const declaration_type_interface_trait_public$216 = (
+const declaration_type_interface_trait_private$216 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>,
+		declaration_type_interface_trait_private$Slots
+	>
+): ReturnType<typeof b.traitItem> => {
+	return commentedBuild(declaration_type_interface_trait_private$216$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_trait_public$216$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>,
 		declaration_type_interface_trait_public$Slots
@@ -206337,7 +207873,15 @@ const declaration_type_interface_trait_public$216 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const declaration_type_interface_trait_public_internal$216 = (
+const declaration_type_interface_trait_public$216 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>,
+		declaration_type_interface_trait_public$Slots
+	>
+): ReturnType<typeof b.traitItem> => {
+	return commentedBuild(declaration_type_interface_trait_public$216$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_trait_public_internal$216$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>,
 		declaration_type_interface_trait_public_internal$Slots
@@ -206398,7 +207942,20 @@ const declaration_type_interface_trait_public_internal$216 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const declaration_type_interface_trait_public_restricted$216 = (
+const declaration_type_interface_trait_public_internal$216 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>,
+		declaration_type_interface_trait_public_internal$Slots
+	>
+): ReturnType<typeof b.traitItem> => {
+	return commentedBuild(
+		declaration_type_interface_trait_public_internal$216$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_interface_trait_public_restricted$216$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>,
 		declaration_type_interface_trait_public_restricted$Slots
@@ -206536,7 +208093,20 @@ const declaration_type_interface_trait_public_restricted$216 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.type.interface.trait.public.restricted', input, []);
 };
-const declaration_type_parameter$223 = (
+const declaration_type_interface_trait_public_restricted$216 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>,
+		declaration_type_interface_trait_public_restricted$Slots
+	>
+): ReturnType<typeof b.traitItem> => {
+	return commentedBuild(
+		declaration_type_interface_trait_public_restricted$216$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_parameter$223$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter', 'type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
 	refuseUnheld(
@@ -206563,7 +208133,12 @@ const declaration_type_parameter$223 = (
 		default: input.default === undefined ? undefined : declaration_type_parameter$223_default(input.default)
 	});
 };
-const declaration_type_parameter_lifetime$224 = (
+const declaration_type_parameter$223 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter', 'type_parameter'>, declaration_type_parameter$Slots>
+): ReturnType<typeof b.typeParameter> => {
+	return commentedBuild(declaration_type_parameter$223$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_parameter_lifetime$224$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type_parameter.lifetime', 'lifetime'>,
 		declaration_type_parameter_lifetime$Slots
@@ -206589,7 +208164,15 @@ const declaration_type_parameter_lifetime$224 = (
 				)
 	});
 };
-const declaration_type_parameter_value$222 = (
+const declaration_type_parameter_lifetime$224 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type_parameter.lifetime', 'lifetime'>,
+		declaration_type_parameter_lifetime$Slots
+	>
+): ReturnType<typeof b.lifetimeParameter> => {
+	return commentedBuild(declaration_type_parameter_lifetime$224$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_parameter_value$222$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type_parameter.value', 'value'>,
 		declaration_type_parameter_value$Slots
@@ -206609,7 +208192,15 @@ const declaration_type_parameter_value$222 = (
 		default: input.default === undefined ? undefined : declaration_type_parameter_value$222_default(input.default)
 	});
 };
-const declaration_type_struct$453 = (
+const declaration_type_parameter_value$222 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type_parameter.value', 'value'>,
+		declaration_type_parameter_value$Slots
+	>
+): ReturnType<typeof b.constParameter> => {
+	return commentedBuild(declaration_type_parameter_value$222$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct$453$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
 		declaration_type_struct$Slots
@@ -206662,7 +208253,15 @@ const declaration_type_struct$453 = (
 				)
 	});
 };
-const declaration_type_struct$454 = (
+const declaration_type_struct$453 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
+		declaration_type_struct$Slots
+	>
+): ReturnType<typeof b.structItemNamed> => {
+	return commentedBuild(declaration_type_struct$453$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct$454$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
 		declaration_type_struct$Slots
@@ -206715,7 +208314,15 @@ const declaration_type_struct$454 = (
 				)
 	});
 };
-const declaration_type_struct$455 = (
+const declaration_type_struct$454 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
+		declaration_type_struct$Slots
+	>
+): ReturnType<typeof b.structItemTuple> => {
+	return commentedBuild(declaration_type_struct$454$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct$455$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
 		declaration_type_struct$Slots
@@ -206757,7 +208364,15 @@ const declaration_type_struct$455 = (
 				)
 	});
 };
-const declaration_type_struct_private$453 = (
+const declaration_type_struct$455 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct', 'struct' | 'type.struct'>,
+		declaration_type_struct$Slots
+	>
+): ReturnType<typeof b.structItemUnit> => {
+	return commentedBuild(declaration_type_struct$455$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_private$453$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.private', 'struct.private'>,
 		declaration_type_struct_private$Slots
@@ -206811,7 +208426,15 @@ const declaration_type_struct_private$453 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_type_struct_public$453 = (
+const declaration_type_struct_private$453 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.private', 'struct.private'>,
+		declaration_type_struct_private$Slots
+	>
+): ReturnType<typeof b.structItemNamed> => {
+	return commentedBuild(declaration_type_struct_private$453$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_public$453$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public', 'struct.public'>,
 		declaration_type_struct_public$Slots
@@ -206865,7 +208488,15 @@ const declaration_type_struct_public$453 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_struct_public_internal$453 = (
+const declaration_type_struct_public$453 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.public', 'struct.public'>,
+		declaration_type_struct_public$Slots
+	>
+): ReturnType<typeof b.structItemNamed> => {
+	return commentedBuild(declaration_type_struct_public$453$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_public_internal$453$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
 		declaration_type_struct_public_internal$Slots
@@ -206919,7 +208550,15 @@ const declaration_type_struct_public_internal$453 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_struct_public_restricted$453 = (
+const declaration_type_struct_public_internal$453 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
+		declaration_type_struct_public_internal$Slots
+	>
+): ReturnType<typeof b.structItemNamed> => {
+	return commentedBuild(declaration_type_struct_public_internal$453$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_public_restricted$453$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>,
 		declaration_type_struct_public_restricted$Slots
@@ -207029,7 +208668,15 @@ const declaration_type_struct_public_restricted$453 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.type.struct.public.restricted', input, []);
 };
-const declaration_type_struct_tuple$454 = (
+const declaration_type_struct_public_restricted$453 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>,
+		declaration_type_struct_public_restricted$Slots
+	>
+): ReturnType<typeof b.structItemNamed> => {
+	return commentedBuild(declaration_type_struct_public_restricted$453$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_tuple$454$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple', 'struct.tuple' | 'tuple'>,
 		declaration_type_struct_tuple$Slots
@@ -207082,7 +208729,15 @@ const declaration_type_struct_tuple$454 = (
 				)
 	});
 };
-const declaration_type_struct_tuple_private$454 = (
+const declaration_type_struct_tuple$454 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.tuple', 'struct.tuple' | 'tuple'>,
+		declaration_type_struct_tuple$Slots
+	>
+): ReturnType<typeof b.structItemTuple> => {
+	return commentedBuild(declaration_type_struct_tuple$454$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_tuple_private$454$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>,
 		declaration_type_struct_tuple_private$Slots
@@ -207136,7 +208791,15 @@ const declaration_type_struct_tuple_private$454 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_type_struct_tuple_public$454 = (
+const declaration_type_struct_tuple_private$454 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>,
+		declaration_type_struct_tuple_private$Slots
+	>
+): ReturnType<typeof b.structItemTuple> => {
+	return commentedBuild(declaration_type_struct_tuple_private$454$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_tuple_public$454$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>,
 		declaration_type_struct_tuple_public$Slots
@@ -207190,7 +208853,15 @@ const declaration_type_struct_tuple_public$454 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_struct_tuple_public_internal$454 = (
+const declaration_type_struct_tuple_public$454 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>,
+		declaration_type_struct_tuple_public$Slots
+	>
+): ReturnType<typeof b.structItemTuple> => {
+	return commentedBuild(declaration_type_struct_tuple_public$454$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_tuple_public_internal$454$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>,
 		declaration_type_struct_tuple_public_internal$Slots
@@ -207244,7 +208915,20 @@ const declaration_type_struct_tuple_public_internal$454 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_struct_tuple_public_restricted$454 = (
+const declaration_type_struct_tuple_public_internal$454 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>,
+		declaration_type_struct_tuple_public_internal$Slots
+	>
+): ReturnType<typeof b.structItemTuple> => {
+	return commentedBuild(
+		declaration_type_struct_tuple_public_internal$454$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_struct_tuple_public_restricted$454$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>,
 		declaration_type_struct_tuple_public_restricted$Slots
@@ -207354,7 +209038,20 @@ const declaration_type_struct_tuple_public_restricted$454 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.type.struct.tuple.public.restricted', input, []);
 };
-const declaration_type_struct_unit$455 = (
+const declaration_type_struct_tuple_public_restricted$454 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>,
+		declaration_type_struct_tuple_public_restricted$Slots
+	>
+): ReturnType<typeof b.structItemTuple> => {
+	return commentedBuild(
+		declaration_type_struct_tuple_public_restricted$454$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_struct_unit$455$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
 ): ReturnType<typeof b.structItemUnit> => {
 	refuseUnheld(
@@ -207393,7 +209090,12 @@ const declaration_type_struct_unit$455 = (
 				)
 	});
 };
-const declaration_type_struct_unit_private$455 = (
+const declaration_type_struct_unit$455 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
+): ReturnType<typeof b.structItemUnit> => {
+	return commentedBuild(declaration_type_struct_unit$455$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_unit_private$455$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>,
 		declaration_type_struct_unit_private$Slots
@@ -207436,7 +209138,15 @@ const declaration_type_struct_unit_private$455 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_type_struct_unit_public$455 = (
+const declaration_type_struct_unit_private$455 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>,
+		declaration_type_struct_unit_private$Slots
+	>
+): ReturnType<typeof b.structItemUnit> => {
+	return commentedBuild(declaration_type_struct_unit_private$455$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_unit_public$455$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>,
 		declaration_type_struct_unit_public$Slots
@@ -207479,7 +209189,15 @@ const declaration_type_struct_unit_public$455 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_struct_unit_public_internal$455 = (
+const declaration_type_struct_unit_public$455 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>,
+		declaration_type_struct_unit_public$Slots
+	>
+): ReturnType<typeof b.structItemUnit> => {
+	return commentedBuild(declaration_type_struct_unit_public$455$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_unit_public_internal$455$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>,
 		declaration_type_struct_unit_public_internal$Slots
@@ -207522,7 +209240,15 @@ const declaration_type_struct_unit_public_internal$455 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_struct_unit_public_restricted$455 = (
+const declaration_type_struct_unit_public_internal$455 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>,
+		declaration_type_struct_unit_public_internal$Slots
+	>
+): ReturnType<typeof b.structItemUnit> => {
+	return commentedBuild(declaration_type_struct_unit_public_internal$455$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_unit_public_restricted$455$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>,
 		declaration_type_struct_unit_public_restricted$Slots
@@ -207613,7 +209339,20 @@ const declaration_type_struct_unit_public_restricted$455 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.type.struct.unit.public.restricted', input, []);
 };
-const declaration_type_type_alias$210 = (
+const declaration_type_struct_unit_public_restricted$455 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>,
+		declaration_type_struct_unit_public_restricted$Slots
+	>
+): ReturnType<typeof b.structItemUnit> => {
+	return commentedBuild(
+		declaration_type_struct_unit_public_restricted$455$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_type_alias$210$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeItem> => {
 	refuseUnheld('declaration.type.type_alias', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
@@ -207667,7 +209406,12 @@ const declaration_type_type_alias$210 = (
 				)
 	});
 };
-const declaration_type_type_alias_associated$217 = (
+const declaration_type_type_alias$210 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
+): ReturnType<typeof b.typeItem> => {
+	return commentedBuild(declaration_type_type_alias$210$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_type_alias_associated$217$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
 		declaration_type_type_alias_associated$Slots
@@ -207735,7 +209479,15 @@ const declaration_type_type_alias_associated$217 = (
 				)
 	});
 };
-const declaration_type_type_alias_private$210 = (
+const declaration_type_type_alias_associated$217 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
+		declaration_type_type_alias_associated$Slots
+	>
+): ReturnType<typeof b.associatedType> => {
+	return commentedBuild(declaration_type_type_alias_associated$217$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_type_alias_private$210$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
 		declaration_type_type_alias_private$Slots
@@ -207797,7 +209549,15 @@ const declaration_type_type_alias_private$210 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_type_type_alias_public$210 = (
+const declaration_type_type_alias_private$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
+		declaration_type_type_alias_private$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	return commentedBuild(declaration_type_type_alias_private$210$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_type_alias_public$210$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
 		declaration_type_type_alias_public$Slots
@@ -207859,7 +209619,15 @@ const declaration_type_type_alias_public$210 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_type_alias_public_internal$210 = (
+const declaration_type_type_alias_public$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
+		declaration_type_type_alias_public$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	return commentedBuild(declaration_type_type_alias_public$210$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_type_alias_public_internal$210$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
 		declaration_type_type_alias_public_internal$Slots
@@ -207931,7 +209699,15 @@ const declaration_type_type_alias_public_internal$210 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_type_alias_public_restricted$210 = (
+const declaration_type_type_alias_public_internal$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
+		declaration_type_type_alias_public_internal$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	return commentedBuild(declaration_type_type_alias_public_internal$210$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_type_alias_public_restricted$210$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
 		declaration_type_type_alias_public_restricted$Slots
@@ -208075,7 +209851,20 @@ const declaration_type_type_alias_public_restricted$210 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.type.type_alias.public.restricted', input, []);
 };
-const declaration_type_union$200 = (
+const declaration_type_type_alias_public_restricted$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
+		declaration_type_type_alias_public_restricted$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	return commentedBuild(
+		declaration_type_type_alias_public_restricted$210$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_union$200$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
 ): ReturnType<typeof b.unionItem> => {
 	refuseUnheld('declaration.type.union', input, ['bounds', 'fields', 'name', 'typeParameters']);
@@ -208114,7 +209903,12 @@ const declaration_type_union$200 = (
 				)
 	});
 };
-const declaration_type_union_private$200 = (
+const declaration_type_union$200 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
+): ReturnType<typeof b.unionItem> => {
+	return commentedBuild(declaration_type_union$200$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_union_private$200$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.union.private', 'union.private'>,
 		declaration_type_union_private$Slots
@@ -208161,7 +209955,15 @@ const declaration_type_union_private$200 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const declaration_type_union_public$200 = (
+const declaration_type_union_private$200 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.union.private', 'union.private'>,
+		declaration_type_union_private$Slots
+	>
+): ReturnType<typeof b.unionItem> => {
+	return commentedBuild(declaration_type_union_private$200$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_union_public$200$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.union.public', 'union.public'>,
 		declaration_type_union_public$Slots
@@ -208208,7 +210010,15 @@ const declaration_type_union_public$200 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const declaration_type_union_public_internal$200 = (
+const declaration_type_union_public$200 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.union.public', 'union.public'>,
+		declaration_type_union_public$Slots
+	>
+): ReturnType<typeof b.unionItem> => {
+	return commentedBuild(declaration_type_union_public$200$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_union_public_internal$200$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>,
 		declaration_type_union_public_internal$Slots
@@ -208255,7 +210065,15 @@ const declaration_type_union_public_internal$200 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const declaration_type_union_public_restricted$200 = (
+const declaration_type_union_public_internal$200 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>,
+		declaration_type_union_public_internal$Slots
+	>
+): ReturnType<typeof b.unionItem> => {
+	return commentedBuild(declaration_type_union_public_internal$200$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_union_public_restricted$200$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>,
 		declaration_type_union_public_restricted$Slots
@@ -208364,7 +210182,15 @@ const declaration_type_union_public_restricted$200 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.type.union.public.restricted', input, []);
 };
-const declaration_variable$209 = (
+const declaration_type_union_public_restricted$200 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>,
+		declaration_type_union_public_restricted$Slots
+	>
+): ReturnType<typeof b.unionItem> => {
+	return commentedBuild(declaration_type_union_public_restricted$200$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable$209$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.staticItem> => {
 	refuseUnheld(
@@ -208385,7 +210211,12 @@ const declaration_variable$209 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
-const declaration_variable$225 = (
+const declaration_variable$209 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
+): ReturnType<typeof b.staticItem> => {
+	return commentedBuild(declaration_variable$209$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable$225$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.letDeclaration> => {
 	refuseUnheld(
@@ -208404,7 +210235,12 @@ const declaration_variable$225 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
-const declaration_variable_private$209 = (
+const declaration_variable$225 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
+): ReturnType<typeof b.letDeclaration> => {
+	return commentedBuild(declaration_variable$225$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable_private$209$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.variable.private', 'variable.private'>,
 		declaration_variable_private$Slots
@@ -208435,7 +210271,15 @@ const declaration_variable_private$209 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
-const declaration_variable_public$209 = (
+const declaration_variable_private$209 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.variable.private', 'variable.private'>,
+		declaration_variable_private$Slots
+	>
+): ReturnType<typeof b.staticItem> => {
+	return commentedBuild(declaration_variable_private$209$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable_public$209$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.variable.public', 'variable.public'>,
 		declaration_variable_public$Slots
@@ -208466,7 +210310,15 @@ const declaration_variable_public$209 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
-const declaration_variable_public_internal$209 = (
+const declaration_variable_public$209 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.variable.public', 'variable.public'>,
+		declaration_variable_public$Slots
+	>
+): ReturnType<typeof b.staticItem> => {
+	return commentedBuild(declaration_variable_public$209$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable_public_internal$209$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>,
 		declaration_variable_public_internal$Slots
@@ -208497,7 +210349,15 @@ const declaration_variable_public_internal$209 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
-const declaration_variable_public_restricted$209 = (
+const declaration_variable_public_internal$209 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>,
+		declaration_variable_public_internal$Slots
+	>
+): ReturnType<typeof b.staticItem> => {
+	return commentedBuild(declaration_variable_public_internal$209$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable_public_restricted$209$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>,
 		declaration_variable_public_restricted$Slots
@@ -208568,7 +210428,15 @@ const declaration_variable_public_restricted$209 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.variable.public.restricted', input, []);
 };
-const element_attributed$374 = (
+const declaration_variable_public_restricted$209 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>,
+		declaration_variable_public_restricted$Slots
+	>
+): ReturnType<typeof b.staticItem> => {
+	return commentedBuild(declaration_variable_public_restricted$209$body(input), input, commentNodes, isStructure);
+};
+const element_attributed$374$body = (
 	input: ArmInput<PathInput<RustMap, 'element.attributed', 'attributed'>, element_attributed$Slots>
 ): ReturnType<typeof b.attributedElement> => {
 	refuseUnheld('element.attributed', input, ['attributes', 'value']);
@@ -208582,7 +210450,12 @@ const element_attributed$374 = (
 		expression: element_attributed$374_value(input.value)
 	});
 };
-const element_predicate$395 = (
+const element_attributed$374 = (
+	input: ArmInput<PathInput<RustMap, 'element.attributed', 'attributed'>, element_attributed$Slots>
+): ReturnType<typeof b.attributedElement> => {
+	return commentedBuild(element_attributed$374$body(input), input, commentNodes, isStructure);
+};
+const element_predicate$395$body = (
 	input: ArmInput<PathInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
 ): ReturnType<typeof b.wherePredicateTypeBound> => {
 	refuseUnheld('element.predicate', input, ['bounded', 'bounds', 'typeParameters']);
@@ -208604,7 +210477,12 @@ const element_predicate$395 = (
 		)
 	});
 };
-const element_predicate_lifetime$394 = (
+const element_predicate$395 = (
+	input: ArmInput<PathInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
+): ReturnType<typeof b.wherePredicateTypeBound> => {
+	return commentedBuild(element_predicate$395$body(input), input, commentNodes, isStructure);
+};
+const element_predicate_lifetime$394$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'element.predicate.lifetime', 'lifetime' | 'predicate.lifetime'>,
 		element_predicate_lifetime$Slots
@@ -208623,13 +210501,26 @@ const element_predicate_lifetime$394 = (
 		)
 	});
 };
-const element_struct_base$286 = (
+const element_predicate_lifetime$394 = (
+	input: ArmInput<
+		PathInput<RustMap, 'element.predicate.lifetime', 'lifetime' | 'predicate.lifetime'>,
+		element_predicate_lifetime$Slots
+	>
+): ReturnType<typeof b.wherePredicateLifetime> => {
+	return commentedBuild(element_predicate_lifetime$394$body(input), input, commentNodes, isStructure);
+};
+const element_struct_base$286$body = (
 	input: ArmInput<PathInput<RustMap, 'element.struct.base', 'base'>, element_struct_base$Slots>
 ): ReturnType<typeof b.baseFieldInitializer> => {
 	refuseUnheld('element.struct.base', input, ['value']);
 	return b.baseFieldInitializer(element_struct_base$286_value(input.value));
 };
-const element_struct_field$284 = (
+const element_struct_base$286 = (
+	input: ArmInput<PathInput<RustMap, 'element.struct.base', 'base'>, element_struct_base$Slots>
+): ReturnType<typeof b.baseFieldInitializer> => {
+	return commentedBuild(element_struct_base$286$body(input), input, commentNodes, isStructure);
+};
+const element_struct_field$284$body = (
 	input: ArmInput<PathInput<RustMap, 'element.struct.field', 'field'>, element_struct_field$Slots>
 ): ReturnType<typeof b.shorthandFieldInitializer> => {
 	refuseUnheld('element.struct.field', input, ['attributes', 'name']);
@@ -208638,7 +210529,12 @@ const element_struct_field$284 = (
 		name: element_struct_field$284_name(input.name)
 	});
 };
-const element_struct_field$285 = (
+const element_struct_field$284 = (
+	input: ArmInput<PathInput<RustMap, 'element.struct.field', 'field'>, element_struct_field$Slots>
+): ReturnType<typeof b.shorthandFieldInitializer> => {
+	return commentedBuild(element_struct_field$284$body(input), input, commentNodes, isStructure);
+};
+const element_struct_field$285$body = (
 	input: ArmInput<PathInput<RustMap, 'element.struct.field', 'field'>, element_struct_field$Slots>
 ): ReturnType<typeof b.fieldInitializer> => {
 	refuseUnheld('element.struct.field', input, ['attributes', 'name', 'value']);
@@ -208649,7 +210545,12 @@ const element_struct_field$285 = (
 			input.value === undefined ? missing('element.struct.field.value') : element_struct_field$285_value(input.value)
 	});
 };
-const element_type_argument$435 = (
+const element_struct_field$285 = (
+	input: ArmInput<PathInput<RustMap, 'element.struct.field', 'field'>, element_struct_field$Slots>
+): ReturnType<typeof b.fieldInitializer> => {
+	return commentedBuild(element_struct_field$285$body(input), input, commentNodes, isStructure);
+};
+const element_type_argument$435$body = (
 	input: ArmInput<PathInput<RustMap, 'element.type_argument'>, element_type_argument$Slots>
 ) => {
 	refuseUnheld('element.type_argument', input, ['argument', 'bounds']);
@@ -208665,7 +210566,18 @@ const element_type_argument$435 = (
 				)
 	};
 };
-const element_type_binding$251 = (
+const element_type_argument$435 = (
+	input: ArmInput<PathInput<RustMap, 'element.type_argument'>, element_type_argument$Slots>
+) => {
+	return commentedBuild(
+		element_type_argument$435$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'element.type_argument'
+	);
+};
+const element_type_binding$251$body = (
 	input: ArmInput<PathInput<RustMap, 'element.type_binding', 'type_binding'>, element_type_binding$Slots>
 ): ReturnType<typeof b.typeBinding> => {
 	refuseUnheld('element.type_binding', input, ['associatedType', 'type', 'typeArguments']);
@@ -208684,7 +210596,12 @@ const element_type_binding$251 = (
 		type: element_type_binding$251_type(input.type)
 	});
 };
-const expression_assignment$271 = (
+const element_type_binding$251 = (
+	input: ArmInput<PathInput<RustMap, 'element.type_binding', 'type_binding'>, element_type_binding$Slots>
+): ReturnType<typeof b.typeBinding> => {
+	return commentedBuild(element_type_binding$251$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment$271$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
 	refuseUnheld('expression.assignment', input, ['left', 'right'], [], [], expression_assignment$lacked);
@@ -208694,7 +210611,12 @@ const expression_assignment$271 = (
 			input.right === undefined ? missing('expression.assignment.right') : expression_assignment$271_right(input.right)
 	});
 };
-const expression_assignment_compound_add$272 = (
+const expression_assignment$271 = (
+	input: ArmInput<PathInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment$271$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_add$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 		expression_assignment_compound_add$Slots
@@ -208714,7 +210636,15 @@ const expression_assignment_compound_add$272 = (
 		operator: 91
 	});
 };
-const expression_assignment_compound_bitwise_and$272 = (
+const expression_assignment_compound_add$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
+		expression_assignment_compound_add$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_add$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_bitwise_and$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
@@ -208734,7 +210664,15 @@ const expression_assignment_compound_bitwise_and$272 = (
 		operator: 96
 	});
 };
-const expression_assignment_compound_bitwise_or$272 = (
+const expression_assignment_compound_bitwise_and$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+		expression_assignment_compound_bitwise_and$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_bitwise_and$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_bitwise_or$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
@@ -208754,7 +210692,15 @@ const expression_assignment_compound_bitwise_or$272 = (
 		operator: 97
 	});
 };
-const expression_assignment_compound_bitwise_xor$272 = (
+const expression_assignment_compound_bitwise_or$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+		expression_assignment_compound_bitwise_or$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_bitwise_or$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_bitwise_xor$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
@@ -208774,7 +210720,15 @@ const expression_assignment_compound_bitwise_xor$272 = (
 		operator: 98
 	});
 };
-const expression_assignment_compound_divide$272 = (
+const expression_assignment_compound_bitwise_xor$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+		expression_assignment_compound_bitwise_xor$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_bitwise_xor$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_divide$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 		expression_assignment_compound_divide$Slots
@@ -208794,7 +210748,15 @@ const expression_assignment_compound_divide$272 = (
 		operator: 94
 	});
 };
-const expression_assignment_compound_modulo$272 = (
+const expression_assignment_compound_divide$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+		expression_assignment_compound_divide$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_divide$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_modulo$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
@@ -208814,7 +210776,15 @@ const expression_assignment_compound_modulo$272 = (
 		operator: 95
 	});
 };
-const expression_assignment_compound_multiply$272 = (
+const expression_assignment_compound_modulo$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+		expression_assignment_compound_modulo$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_modulo$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_multiply$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
@@ -208834,7 +210804,15 @@ const expression_assignment_compound_multiply$272 = (
 		operator: 93
 	});
 };
-const expression_assignment_compound_shift_left$272 = (
+const expression_assignment_compound_multiply$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+		expression_assignment_compound_multiply$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_multiply$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_shift_left$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 		expression_assignment_compound_shift_left$Slots
@@ -208854,7 +210832,15 @@ const expression_assignment_compound_shift_left$272 = (
 		operator: 99
 	});
 };
-const expression_assignment_compound_shift_right$272 = (
+const expression_assignment_compound_shift_left$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+		expression_assignment_compound_shift_left$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_shift_left$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_shift_right$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 		expression_assignment_compound_shift_right$Slots
@@ -208874,7 +210860,15 @@ const expression_assignment_compound_shift_right$272 = (
 		operator: 100
 	});
 };
-const expression_assignment_compound_subtract$272 = (
+const expression_assignment_compound_shift_right$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+		expression_assignment_compound_shift_right$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_shift_right$272$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_subtract$272$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
@@ -208894,13 +210888,26 @@ const expression_assignment_compound_subtract$272 = (
 		operator: 92
 	});
 };
-const expression_await$307 = (
+const expression_assignment_compound_subtract$272 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+		expression_assignment_compound_subtract$Slots
+	>
+): ReturnType<typeof b.compoundAssignmentExpr> => {
+	return commentedBuild(expression_assignment_compound_subtract$272$body(input), input, commentNodes, isStructure);
+};
+const expression_await$307$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
 ): ReturnType<typeof b.awaitExpression> => {
 	refuseUnheld('expression.await', input, ['expression']);
 	return b.awaitExpression(expression_await$307_expression(input.expression));
 };
-const expression_binary_arithmetic_add$270 = (
+const expression_await$307 = (
+	input: ArmInput<PathInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
+): ReturnType<typeof b.awaitExpression> => {
+	return commentedBuild(expression_await$307$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_add$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 		expression_binary_arithmetic_add$Slots
@@ -208919,7 +210926,15 @@ const expression_binary_arithmetic_add$270 = (
 		operator: 8
 	});
 };
-const expression_binary_arithmetic_divide$270 = (
+const expression_binary_arithmetic_add$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+		expression_binary_arithmetic_add$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_add$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_divide$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 		expression_binary_arithmetic_divide$Slots
@@ -208938,7 +210953,15 @@ const expression_binary_arithmetic_divide$270 = (
 		operator: 89
 	});
 };
-const expression_binary_arithmetic_modulo$270 = (
+const expression_binary_arithmetic_divide$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+		expression_binary_arithmetic_divide$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_divide$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_modulo$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 		expression_binary_arithmetic_modulo$Slots
@@ -208957,7 +210980,15 @@ const expression_binary_arithmetic_modulo$270 = (
 		operator: 90
 	});
 };
-const expression_binary_arithmetic_multiply$270 = (
+const expression_binary_arithmetic_modulo$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+		expression_binary_arithmetic_modulo$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_modulo$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_multiply$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
@@ -208976,7 +211007,15 @@ const expression_binary_arithmetic_multiply$270 = (
 		operator: 9
 	});
 };
-const expression_binary_arithmetic_subtract$270 = (
+const expression_binary_arithmetic_multiply$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+		expression_binary_arithmetic_multiply$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_multiply$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_subtract$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
@@ -208995,7 +211034,15 @@ const expression_binary_arithmetic_subtract$270 = (
 		operator: 78
 	});
 };
-const expression_binary_bitwise_and$270 = (
+const expression_binary_arithmetic_subtract$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+		expression_binary_arithmetic_subtract$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_subtract$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_bitwise_and$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 		expression_binary_bitwise_and$Slots
@@ -209014,7 +211061,15 @@ const expression_binary_bitwise_and$270 = (
 		operator: 58
 	});
 };
-const expression_binary_bitwise_or$270 = (
+const expression_binary_bitwise_and$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+		expression_binary_bitwise_and$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_and$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_bitwise_or$270$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.bitwise.or', input, ['left', 'right']);
@@ -209030,7 +211085,12 @@ const expression_binary_bitwise_or$270 = (
 		operator: 81
 	});
 };
-const expression_binary_bitwise_xor$270 = (
+const expression_binary_bitwise_or$270 = (
+	input: ArmInput<PathInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_or$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_bitwise_xor$270$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.bitwise.xor', input, ['left', 'right']);
@@ -209046,7 +211106,12 @@ const expression_binary_bitwise_xor$270 = (
 		operator: 82
 	});
 };
-const expression_binary_comparison_equal$270 = (
+const expression_binary_bitwise_xor$270 = (
+	input: ArmInput<PathInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_xor$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_equal$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 		expression_binary_comparison_equal$Slots
@@ -209065,7 +211130,15 @@ const expression_binary_comparison_equal$270 = (
 		operator: 83
 	});
 };
-const expression_binary_comparison_greater$270 = (
+const expression_binary_comparison_equal$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
+		expression_binary_comparison_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_equal$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_greater$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 		expression_binary_comparison_greater$Slots
@@ -209084,7 +211157,15 @@ const expression_binary_comparison_greater$270 = (
 		operator: 49
 	});
 };
-const expression_binary_comparison_greater_equal$270 = (
+const expression_binary_comparison_greater$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
+		expression_binary_comparison_greater$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_greater$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_greater_equal$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
@@ -209103,7 +211184,15 @@ const expression_binary_comparison_greater_equal$270 = (
 		operator: 86
 	});
 };
-const expression_binary_comparison_less$270 = (
+const expression_binary_comparison_greater_equal$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+		expression_binary_comparison_greater_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_greater_equal$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_less$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.less', 'less'>,
 		expression_binary_comparison_less$Slots
@@ -209122,7 +211211,15 @@ const expression_binary_comparison_less$270 = (
 		operator: 48
 	});
 };
-const expression_binary_comparison_less_equal$270 = (
+const expression_binary_comparison_less$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.comparison.less', 'less'>,
+		expression_binary_comparison_less$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_less$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_less_equal$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 		expression_binary_comparison_less_equal$Slots
@@ -209141,7 +211238,15 @@ const expression_binary_comparison_less_equal$270 = (
 		operator: 85
 	});
 };
-const expression_binary_comparison_not_equal$270 = (
+const expression_binary_comparison_less_equal$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+		expression_binary_comparison_less_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_less_equal$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_not_equal$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 		expression_binary_comparison_not_equal$Slots
@@ -209160,7 +211265,15 @@ const expression_binary_comparison_not_equal$270 = (
 		operator: 84
 	});
 };
-const expression_binary_logical_and$270 = (
+const expression_binary_comparison_not_equal$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+		expression_binary_comparison_not_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_not_equal$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_logical_and$270$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.logical.and', 'logical.and'>,
 		expression_binary_logical_and$Slots
@@ -209179,7 +211292,15 @@ const expression_binary_logical_and$270 = (
 		operator: 79
 	});
 };
-const expression_binary_logical_or$270 = (
+const expression_binary_logical_and$270 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.binary.logical.and', 'logical.and'>,
+		expression_binary_logical_and$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_logical_and$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_logical_or$270$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.logical.or', input, ['left', 'right']);
@@ -209195,7 +211316,12 @@ const expression_binary_logical_or$270 = (
 		operator: 80
 	});
 };
-const expression_binary_shift_left$270 = (
+const expression_binary_logical_or$270 = (
+	input: ArmInput<PathInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_logical_or$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_shift_left$270$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.shift.left', input, ['count', 'operand']);
@@ -209211,7 +211337,12 @@ const expression_binary_shift_left$270 = (
 		operator: 87
 	});
 };
-const expression_binary_shift_right$270 = (
+const expression_binary_shift_left$270 = (
+	input: ArmInput<PathInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_shift_left$270$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_shift_right$270$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.shift.right', input, ['count', 'operand']);
@@ -209227,7 +211358,12 @@ const expression_binary_shift_right$270 = (
 		operator: 88
 	});
 };
-const expression_call$276 = (
+const expression_binary_shift_right$270 = (
+	input: ArmInput<PathInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_shift_right$270$body(input), input, commentNodes, isStructure);
+};
+const expression_call$276$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee', 'typeArguments']);
@@ -209287,7 +211423,12 @@ const expression_call$276 = (
 	}
 	throw noFormBuildsError('rust', 'expression.call', input, []);
 };
-const expression_call_macro$259 = (
+const expression_call$276 = (
+	input: ArmInput<PathInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
+): ReturnType<typeof b.callExpression> => {
+	return commentedBuild(expression_call$276$body(input), input, commentNodes, isStructure);
+};
+const expression_call_macro$259$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
 ): ReturnType<typeof b.macroInvocation> => {
 	refuseUnheld('expression.call.macro', input, ['arguments', 'callee'], [], [], expression_call_macro$lacked);
@@ -209296,7 +211437,12 @@ const expression_call_macro$259 = (
 		arguments: expression_call_macro$259_arguments(input.arguments)
 	});
 };
-const expression_call_member$276 = (
+const expression_call_macro$259 = (
+	input: ArmInput<PathInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
+): ReturnType<typeof b.macroInvocation> => {
+	return commentedBuild(expression_call_macro$259$body(input), input, commentNodes, isStructure);
+};
+const expression_call_member$276$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpression> => {
 	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
@@ -209358,7 +211504,12 @@ const expression_call_member$276 = (
 	}
 	throw noFormBuildsError('rust', 'expression.call.member', input, []);
 };
-const expression_call_qualified$276 = (
+const expression_call_member$276 = (
+	input: ArmInput<PathInput<RustMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
+): ReturnType<typeof b.callExpression> => {
+	return commentedBuild(expression_call_member$276$body(input), input, commentNodes, isStructure);
+};
+const expression_call_qualified$276$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.call.qualified', 'call.qualified' | 'qualified'>,
 		expression_call_qualified$Slots
@@ -209411,7 +211562,15 @@ const expression_call_qualified$276 = (
 	}
 	throw noFormBuildsError('rust', 'expression.call.qualified', input, []);
 };
-const expression_cast_conversion$273 = (
+const expression_call_qualified$276 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.call.qualified', 'call.qualified' | 'qualified'>,
+		expression_call_qualified$Slots
+	>
+): ReturnType<typeof b.callExpression> => {
+	return commentedBuild(expression_call_qualified$276$body(input), input, commentNodes, isStructure);
+};
+const expression_cast_conversion$273$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
 ): ReturnType<typeof b.typeCastExpression> => {
 	refuseUnheld('expression.cast.conversion', input, ['expression', 'type']);
@@ -209420,7 +211579,12 @@ const expression_cast_conversion$273 = (
 		type: expression_cast_conversion$273_type(input.type)
 	});
 };
-const expression_collection_list$452 = (
+const expression_cast_conversion$273 = (
+	input: ArmInput<PathInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
+): ReturnType<typeof b.typeCastExpression> => {
+	return commentedBuild(expression_cast_conversion$273$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list$452$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.arrayExpressionList> => {
 	refuseUnheld('expression.collection.list', input, ['elements'], [], [], expression_collection_list$lacked);
@@ -209435,7 +211599,12 @@ const expression_collection_list$452 = (
 				)
 	);
 };
-const expression_collection_list_repeat$451 = (
+const expression_collection_list$452 = (
+	input: ArmInput<PathInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+): ReturnType<typeof b.arrayExpressionList> => {
+	return commentedBuild(expression_collection_list$452$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list_repeat$451$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.collection.list.repeat', 'repeat'>,
 		expression_collection_list_repeat$Slots
@@ -209454,7 +211623,15 @@ const expression_collection_list_repeat$451 = (
 		length: expression_collection_list_repeat$451_length(input.length)
 	});
 };
-const expression_collection_struct$282 = (
+const expression_collection_list_repeat$451 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.collection.list.repeat', 'repeat'>,
+		expression_collection_list_repeat$Slots
+	>
+): ReturnType<typeof b.arrayExpressionRepeat> => {
+	return commentedBuild(expression_collection_list_repeat$451$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_struct$282$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.collection.struct', 'collection.struct' | 'struct'>,
 		expression_collection_struct$Slots
@@ -209476,7 +211653,15 @@ const expression_collection_struct$282 = (
 		)
 	});
 };
-const expression_collection_tuple$280 = (
+const expression_collection_struct$282 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.collection.struct', 'collection.struct' | 'struct'>,
+		expression_collection_struct$Slots
+	>
+): ReturnType<typeof b.structExpression> => {
+	return commentedBuild(expression_collection_struct$282$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_tuple$280$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.collection.tuple', 'collection.tuple' | 'tuple'>,
 		expression_collection_tuple$Slots
@@ -209494,7 +211679,15 @@ const expression_collection_tuple$280 = (
 		)
 	);
 };
-const expression_instantiation$245 = (
+const expression_collection_tuple$280 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.collection.tuple', 'collection.tuple' | 'tuple'>,
+		expression_collection_tuple$Slots
+	>
+): ReturnType<typeof b.tupleExpression> => {
+	return commentedBuild(expression_collection_tuple$280$body(input), input, commentNodes, isStructure);
+};
+const expression_instantiation$245$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 ): ReturnType<typeof b.genericFunction> => {
 	refuseUnheld('expression.instantiation', input, ['function', 'typeArguments']);
@@ -209513,7 +211706,12 @@ const expression_instantiation$245 = (
 		)
 	});
 };
-const expression_lambda$381 = (
+const expression_instantiation$245 = (
+	input: ArmInput<PathInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+): ReturnType<typeof b.genericFunction> => {
+	return commentedBuild(expression_instantiation$245$body(input), input, commentNodes, isStructure);
+};
+const expression_lambda$381$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.closureExpressionBlock> => {
 	refuseUnheld(
@@ -209561,7 +211759,12 @@ const expression_lambda$381 = (
 		move: (input.$modifiers ?? []).includes('move')
 	});
 };
-const expression_lambda$382 = (
+const expression_lambda$381 = (
+	input: ArmInput<PathInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+): ReturnType<typeof b.closureExpressionBlock> => {
+	return commentedBuild(expression_lambda$381$body(input), input, commentNodes, isStructure);
+};
+const expression_lambda$382$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.closureExpressionExpr> => {
 	refuseUnheld(
@@ -209635,7 +211838,12 @@ const expression_lambda$382 = (
 	}
 	throw noFormBuildsError('rust', 'expression.lambda', input, []);
 };
-const expression_member$308 = (
+const expression_lambda$382 = (
+	input: ArmInput<PathInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+): ReturnType<typeof b.closureExpressionExpr> => {
+	return commentedBuild(expression_lambda$382$body(input), input, commentNodes, isStructure);
+};
+const expression_member$308$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
 ): ReturnType<typeof b.fieldExpression> => {
 	refuseUnheld('expression.member', input, ['object', 'property']);
@@ -209644,19 +211852,34 @@ const expression_member$308 = (
 		property: expression_member$308_property(input.property)
 	});
 };
-const expression_parenthesized$279 = (
+const expression_member$308 = (
+	input: ArmInput<PathInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
+): ReturnType<typeof b.fieldExpression> => {
+	return commentedBuild(expression_member$308$body(input), input, commentNodes, isStructure);
+};
+const expression_parenthesized$279$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
 	refuseUnheld('expression.parenthesized', input, ['expression']);
 	return b.parenthesizedExpression(expression_parenthesized$279_expression(input.expression));
 };
-const expression_propagate$268 = (
+const expression_parenthesized$279 = (
+	input: ArmInput<PathInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+): ReturnType<typeof b.parenthesizedExpression> => {
+	return commentedBuild(expression_parenthesized$279$body(input), input, commentNodes, isStructure);
+};
+const expression_propagate$268$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
 ): ReturnType<typeof b.tryExpression> => {
 	refuseUnheld('expression.propagate', input, ['argument']);
 	return b.tryExpression(expression_propagate$268_argument(input.argument));
 };
-const expression_range$402 = (
+const expression_propagate$268 = (
+	input: ArmInput<PathInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
+): ReturnType<typeof b.tryExpression> => {
+	return commentedBuild(expression_propagate$268$body(input), input, commentNodes, isStructure);
+};
+const expression_range$402$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range'>, expression_range$Slots>
 ): ReturnType<typeof b.rangeExpressionLowerBounded> => {
 	refuseUnheld('expression.range', input, ['start']);
@@ -209664,13 +211887,23 @@ const expression_range$402 = (
 		input.start === undefined ? missing('expression.range.start') : expression_range$402_start(input.start)
 	);
 };
-const expression_range$404 = (
+const expression_range$402 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range'>, expression_range$Slots>
+): ReturnType<typeof b.rangeExpressionLowerBounded> => {
+	return commentedBuild(expression_range$402$body(input), input, commentNodes, isStructure);
+};
+const expression_range$404$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range'>, expression_range$Slots>
 ): ReturnType<typeof b.rangeExpressionUnbounded> => {
 	refuseUnheld('expression.range', input);
 	return b.rangeExpressionUnbounded();
 };
-const expression_range_exclusive$401 = (
+const expression_range$404 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range'>, expression_range$Slots>
+): ReturnType<typeof b.rangeExpressionUnbounded> => {
+	return commentedBuild(expression_range$404$body(input), input, commentNodes, isStructure);
+};
+const expression_range_exclusive$401$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
 ): ReturnType<typeof b.rangeExpressionBounded> => {
 	refuseUnheld('expression.range.exclusive', input, ['end', 'start']);
@@ -209686,7 +211919,12 @@ const expression_range_exclusive$401 = (
 		operator: 103
 	});
 };
-const expression_range_exclusive$402 = (
+const expression_range_exclusive$401 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
+): ReturnType<typeof b.rangeExpressionBounded> => {
+	return commentedBuild(expression_range_exclusive$401$body(input), input, commentNodes, isStructure);
+};
+const expression_range_exclusive$402$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
 ): ReturnType<typeof b.rangeExpressionLowerBounded> => {
 	refuseUnheld('expression.range.exclusive', input, ['start']);
@@ -209696,7 +211934,12 @@ const expression_range_exclusive$402 = (
 			: expression_range_exclusive$402_start(input.start)
 	);
 };
-const expression_range_exclusive$403 = (
+const expression_range_exclusive$402 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
+): ReturnType<typeof b.rangeExpressionLowerBounded> => {
+	return commentedBuild(expression_range_exclusive$402$body(input), input, commentNodes, isStructure);
+};
+const expression_range_exclusive$403$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
 ): ReturnType<typeof b.rangeExpressionUpperBounded> => {
 	refuseUnheld('expression.range.exclusive', input, ['end']);
@@ -209708,13 +211951,23 @@ const expression_range_exclusive$403 = (
 		operator: 103
 	});
 };
-const expression_range_exclusive$404 = (
+const expression_range_exclusive$403 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
+): ReturnType<typeof b.rangeExpressionUpperBounded> => {
+	return commentedBuild(expression_range_exclusive$403$body(input), input, commentNodes, isStructure);
+};
+const expression_range_exclusive$404$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
 ): ReturnType<typeof b.rangeExpressionUnbounded> => {
 	refuseUnheld('expression.range.exclusive', input);
 	return b.rangeExpressionUnbounded();
 };
-const expression_range_inclusive$401 = (
+const expression_range_exclusive$404 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
+): ReturnType<typeof b.rangeExpressionUnbounded> => {
+	return commentedBuild(expression_range_exclusive$404$body(input), input, commentNodes, isStructure);
+};
+const expression_range_inclusive$401$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
 ): ReturnType<typeof b.rangeExpressionBounded> => {
 	refuseUnheld('expression.range.inclusive', input, ['end', 'start']);
@@ -209730,7 +211983,12 @@ const expression_range_inclusive$401 = (
 		operator: 137
 	});
 };
-const expression_range_inclusive$403 = (
+const expression_range_inclusive$401 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
+): ReturnType<typeof b.rangeExpressionBounded> => {
+	return commentedBuild(expression_range_inclusive$401$body(input), input, commentNodes, isStructure);
+};
+const expression_range_inclusive$403$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
 ): ReturnType<typeof b.rangeExpressionUpperBounded> => {
 	refuseUnheld('expression.range.inclusive', input, ['end']);
@@ -209742,7 +212000,12 @@ const expression_range_inclusive$403 = (
 		operator: 137
 	});
 };
-const expression_range_inclusive_legacy$401 = (
+const expression_range_inclusive$403 = (
+	input: ArmInput<PathInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
+): ReturnType<typeof b.rangeExpressionUpperBounded> => {
+	return commentedBuild(expression_range_inclusive$403$body(input), input, commentNodes, isStructure);
+};
+const expression_range_inclusive_legacy$401$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>,
 		expression_range_inclusive_legacy$Slots
@@ -209761,31 +212024,59 @@ const expression_range_inclusive_legacy$401 = (
 		operator: 54
 	});
 };
-const expression_reference$383 = (
+const expression_range_inclusive_legacy$401 = (
+	input: ArmInput<
+		PathInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>,
+		expression_range_inclusive_legacy$Slots
+	>
+): ReturnType<typeof b.rangeExpressionBounded> => {
+	return commentedBuild(expression_range_inclusive_legacy$401$body(input), input, commentNodes, isStructure);
+};
+const expression_reference$383$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.referenceExpressionRaw> => {
 	refuseUnheld('expression.reference', input, ['argument'], ['raw']);
 	return b.referenceExpressionRaw(expression_reference$383_argument(input.argument));
 };
-const expression_reference$384 = (
+const expression_reference$383 = (
+	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+): ReturnType<typeof b.referenceExpressionRaw> => {
+	return commentedBuild(expression_reference$383$body(input), input, commentNodes, isStructure);
+};
+const expression_reference$384$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.referenceExpressionRawMutable> => {
 	refuseUnheld('expression.reference', input, ['argument'], ['raw', 'writable']);
 	return b.referenceExpressionRawMutable(expression_reference$384_argument(input.argument));
 };
-const expression_reference$385 = (
+const expression_reference$384 = (
+	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+): ReturnType<typeof b.referenceExpressionRawMutable> => {
+	return commentedBuild(expression_reference$384$body(input), input, commentNodes, isStructure);
+};
+const expression_reference$385$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.referenceExpressionMutable> => {
 	refuseUnheld('expression.reference', input, ['argument'], ['exclusive']);
 	return b.referenceExpressionMutable(expression_reference$385_argument(input.argument));
 };
-const expression_reference$386 = (
+const expression_reference$385 = (
+	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+): ReturnType<typeof b.referenceExpressionMutable> => {
+	return commentedBuild(expression_reference$385$body(input), input, commentNodes, isStructure);
+};
+const expression_reference$386$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.referenceExpressionBare> => {
 	refuseUnheld('expression.reference', input, ['argument']);
 	return b.referenceExpressionBare(expression_reference$386_argument(input.argument));
 };
-const expression_subscript$306 = (
+const expression_reference$386 = (
+	input: ArmInput<PathInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+): ReturnType<typeof b.referenceExpressionBare> => {
+	return commentedBuild(expression_reference$386$body(input), input, commentNodes, isStructure);
+};
+const expression_subscript$306$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.indexExpression> => {
 	refuseUnheld('expression.subscript', input, ['index', 'object']);
@@ -209795,29 +212086,52 @@ const expression_subscript$306 = (
 			input.index === undefined ? missing('expression.subscript.index') : expression_subscript$306_index(input.index)
 	});
 };
-const expression_unary_deref$267 = (
+const expression_subscript$306 = (
+	input: ArmInput<PathInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+): ReturnType<typeof b.indexExpression> => {
+	return commentedBuild(expression_subscript$306$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_deref$267$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.deref', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_deref$267_argument(input.argument), operator: 9 });
 };
-const expression_unary_negation$267 = (
+const expression_unary_deref$267 = (
+	input: ArmInput<PathInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_deref$267$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_negation$267$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.negation', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_negation$267_argument(input.argument), operator: 78 });
 };
-const expression_unary_not$267 = (
+const expression_unary_negation$267 = (
+	input: ArmInput<PathInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_negation$267$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_not$267$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.not', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_not$267_argument(input.argument), operator: 30 });
 };
-const expression_unit$281 = (input: PathInput<RustMap, 'expression.unit'>) => {
+const expression_unary_not$267 = (
+	input: ArmInput<PathInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_not$267$body(input), input, commentNodes, isStructure);
+};
+const expression_unit$281$body = (input: PathInput<RustMap, 'expression.unit'>) => {
 	refuseUnheld('expression.unit', input);
 	return 281;
 };
-const expression_yield$275 = (
+const expression_unit$281 = (input: PathInput<RustMap, 'expression.unit'>) => {
+	return commentedBuild(expression_unit$281$body(input), input, commentNodes, isStructure, 'expression.unit');
+};
+const expression_yield$275$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
 ): ReturnType<typeof b.yieldExpression> => {
 	refuseUnheld('expression.yield', input, ['expression']);
@@ -209825,24 +212139,40 @@ const expression_yield$275 = (
 		input.expression === undefined ? undefined : expression_yield$275_expression(input.expression)
 	);
 };
-const file$179 = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
+const expression_yield$275 = (
+	input: ArmInput<PathInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+): ReturnType<typeof b.yieldExpression> => {
+	return commentedBuild(expression_yield$275$body(input), input, commentNodes, isStructure);
+};
+const file$179$body = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
 	refuseUnheld('file', input, ['shebang', 'statements']);
 	return b.sourceFile({
 		shebang: input.shebang === undefined ? undefined : b.shebang(file$179_shebang(input.shebang)),
 		statements: (input.statements ?? []).map(file$179_statements)
 	});
 };
-const identifier_label$303 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
+const file$179 = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
+	return commentedBuild(file$179$body(input), input, commentNodes, isStructure);
+};
+const identifier_label$303$body = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	refuseUnheld('identifier.label', input, ['name']);
 	return b.label(input.name === undefined ? missing('identifier.label.name') : identifier_label$303_name(input.name));
 };
-const identifier_lifetime$240 = (
+const identifier_label$303 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
+	return commentedBuild(identifier_label$303$body(input), input, commentNodes, isStructure);
+};
+const identifier_lifetime$240$body = (
 	input: PathInput<RustMap, 'identifier.lifetime', 'lifetime'>
 ): ReturnType<typeof b.lifetime> => {
 	refuseUnheld('identifier.lifetime', input, ['name']);
 	return b.lifetime(identifier_lifetime$240_name(input.name));
 };
-const identifier_qualified$263 = (
+const identifier_lifetime$240 = (
+	input: PathInput<RustMap, 'identifier.lifetime', 'lifetime'>
+): ReturnType<typeof b.lifetime> => {
+	return commentedBuild(identifier_lifetime$240$body(input), input, commentNodes, isStructure);
+};
+const identifier_qualified$263$body = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$263_264$Slots>
 ): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -209851,7 +212181,12 @@ const identifier_qualified$263 = (
 		name: identifier_qualified$263_name(input.name)
 	});
 };
-const identifier_qualified$264 = (
+const identifier_qualified$263 = (
+	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$263_264$Slots>
+): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
+	return commentedBuild(identifier_qualified$263$body(input), input, commentNodes, isStructure);
+};
+const identifier_qualified$264$body = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$263_264$Slots>
 ): SupertypeSurface<ScopedTypeIdentifierInExpressionPosition, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -209860,7 +212195,12 @@ const identifier_qualified$264 = (
 		name: identifier_qualified$264_name(input.name)
 	});
 };
-const identifier_qualified$265 = (
+const identifier_qualified$264 = (
+	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$263_264$Slots>
+): SupertypeSurface<ScopedTypeIdentifierInExpressionPosition, BoundByKindId> => {
+	return commentedBuild(identifier_qualified$264$body(input), input, commentNodes, isStructure);
+};
+const identifier_qualified$265$body = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$265$Slots>
 ): SupertypeSurface<ScopedTypeIdentifier, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -209869,48 +212209,88 @@ const identifier_qualified$265 = (
 		name: identifier_qualified$265_name(input.name)
 	});
 };
-const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver'>) => {
+const identifier_qualified$265 = (
+	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$265$Slots>
+): SupertypeSurface<ScopedTypeIdentifier, BoundByKindId> => {
+	return commentedBuild(identifier_qualified$265$body(input), input, commentNodes, isStructure);
+};
+const identifier_receiver$128$body = (input: PathInput<RustMap, 'identifier.receiver'>) => {
 	refuseUnheld('identifier.receiver', input, ['$value']);
 	refuseOtherValue('identifier.receiver', input, 'self');
 	return 128;
 };
-const identifier_simple$1 = (
+const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver'>) => {
+	return commentedBuild(identifier_receiver$128$body(input), input, commentNodes, isStructure, 'identifier.receiver');
+};
+const identifier_simple$1$body = (
 	input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>
 ): ReturnType<typeof b.identifier> => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
-const identifier_simple$129 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
+const identifier_simple$1 = (
+	input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>
+): ReturnType<typeof b.identifier> => {
+	return commentedBuild(identifier_simple$1$body(input), input, commentNodes, isStructure);
+};
+const identifier_simple$129$body = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 129;
 };
-const identifier_simple$130 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
+const identifier_simple$129 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
+	return commentedBuild(identifier_simple$129$body(input), input, commentNodes, isStructure, 'identifier.simple');
+};
+const identifier_simple$130$body = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 130;
 };
-const identifier_simple$504 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
+const identifier_simple$130 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
+	return commentedBuild(identifier_simple$130$body(input), input, commentNodes, isStructure, 'identifier.simple');
+};
+const identifier_simple$504$body = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 504;
 };
-const literal_boolean$118 = (input: PathInput<RustMap, 'literal.boolean'>) => {
+const identifier_simple$504 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
+	return commentedBuild(identifier_simple$504$body(input), input, commentNodes, isStructure, 'identifier.simple');
+};
+const literal_boolean$118$body = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	refuseUnheld('literal.boolean', input, ['$value']);
 	return 118;
 };
-const literal_boolean$119 = (input: PathInput<RustMap, 'literal.boolean'>) => {
+const literal_boolean$118 = (input: PathInput<RustMap, 'literal.boolean'>) => {
+	return commentedBuild(literal_boolean$118$body(input), input, commentNodes, isStructure, 'literal.boolean');
+};
+const literal_boolean$119$body = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	refuseUnheld('literal.boolean', input, ['$value']);
 	return 119;
 };
-const literal_boolean_false$119 = (input: PathInput<RustMap, 'literal.boolean.false', 'false'>) => {
+const literal_boolean$119 = (input: PathInput<RustMap, 'literal.boolean'>) => {
+	return commentedBuild(literal_boolean$119$body(input), input, commentNodes, isStructure, 'literal.boolean');
+};
+const literal_boolean_false$119$body = (input: PathInput<RustMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
 	refuseOtherValue('literal.boolean.false', input, false);
 	return 119;
 };
-const literal_boolean_true$118 = (input: PathInput<RustMap, 'literal.boolean.true', 'true'>) => {
+const literal_boolean_false$119 = (input: PathInput<RustMap, 'literal.boolean.false', 'false'>) => {
+	return commentedBuild(
+		literal_boolean_false$119$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'literal.boolean.false'
+	);
+};
+const literal_boolean_true$118$body = (input: PathInput<RustMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
 	refuseOtherValue('literal.boolean.true', input, true);
 	return 118;
 };
-const literal_character$147 = (
+const literal_boolean_true$118 = (input: PathInput<RustMap, 'literal.boolean.true', 'true'>) => {
+	return commentedBuild(literal_boolean_true$118$body(input), input, commentNodes, isStructure, 'literal.boolean.true');
+};
+const literal_character$147$body = (
 	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralPlain> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
@@ -209920,7 +212300,12 @@ const literal_character$147 = (
 		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
-const literal_character$148 = (
+const literal_character$147 = (
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.charLiteralPlain> => {
+	return commentedBuild(literal_character$147$body(input), input, commentNodes, isStructure);
+};
+const literal_character$148$body = (
 	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteral.empty> => {
 	refuseUnheld('literal.character', input, ['$value']);
@@ -209928,7 +212313,12 @@ const literal_character$148 = (
 	if (typeof text !== 'string') return missing('literal.character.$value');
 	return b.charLiteral.empty(text);
 };
-const literal_character$149 = (
+const literal_character$148 = (
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.charLiteral.empty> => {
+	return commentedBuild(literal_character$148$body(input), input, commentNodes, isStructure);
+};
+const literal_character$149$body = (
 	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedSimple> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
@@ -209938,7 +212328,12 @@ const literal_character$149 = (
 		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
-const literal_character$150 = (
+const literal_character$149 = (
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.charLiteralEscapedSimple> => {
+	return commentedBuild(literal_character$149$body(input), input, commentNodes, isStructure);
+};
+const literal_character$150$body = (
 	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedUnicodeFixed> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
@@ -209948,7 +212343,12 @@ const literal_character$150 = (
 		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
-const literal_character$151 = (
+const literal_character$150 = (
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.charLiteralEscapedUnicodeFixed> => {
+	return commentedBuild(literal_character$150$body(input), input, commentNodes, isStructure);
+};
+const literal_character$151$body = (
 	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedUnicodeBraced> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
@@ -209958,7 +212358,12 @@ const literal_character$151 = (
 		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
-const literal_character$152 = (
+const literal_character$151 = (
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.charLiteralEscapedUnicodeBraced> => {
+	return commentedBuild(literal_character$151$body(input), input, commentNodes, isStructure);
+};
+const literal_character$152$body = (
 	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedHex> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
@@ -209968,7 +212373,12 @@ const literal_character$152 = (
 		byte: (input.$modifiers ?? []).includes('byte')
 	});
 };
-const literal_number_float$164 = (
+const literal_character$152 = (
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.charLiteralEscapedHex> => {
+	return commentedBuild(literal_character$152$body(input), input, commentNodes, isStructure);
+};
+const literal_number_float$164$body = (
 	input: PathInput<RustMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatLiteral> => {
 	refuseUnheld('literal.number.float', input, ['$value', 'suffix']);
@@ -209978,7 +212388,12 @@ const literal_number_float$164 = (
 		content: input.$value
 	});
 };
-const literal_number_integer$143 = (
+const literal_number_float$164 = (
+	input: PathInput<RustMap, 'literal.number.float', 'float'>
+): ReturnType<typeof b.floatLiteral> => {
+	return commentedBuild(literal_number_float$164$body(input), input, commentNodes, isStructure);
+};
+const literal_number_integer$143$body = (
 	input: PathInput<RustMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.integerLiteralDecimal> => {
 	refuseUnheld('literal.number.integer', input, ['$value', 'suffix']);
@@ -209987,7 +212402,12 @@ const literal_number_integer$143 = (
 		content: input.$value
 	});
 };
-const literal_number_integer_binary$145 = (
+const literal_number_integer$143 = (
+	input: PathInput<RustMap, 'literal.number.integer', 'integer'>
+): ReturnType<typeof b.integerLiteralDecimal> => {
+	return commentedBuild(literal_number_integer$143$body(input), input, commentNodes, isStructure);
+};
+const literal_number_integer_binary$145$body = (
 	input: PathInput<RustMap, 'literal.number.integer.binary', 'binary'>
 ): ReturnType<typeof b.integerLiteralBinary> => {
 	refuseUnheld('literal.number.integer.binary', input, ['$value', 'suffix']);
@@ -209996,7 +212416,12 @@ const literal_number_integer_binary$145 = (
 		content: input.$value
 	});
 };
-const literal_number_integer_hex$144 = (
+const literal_number_integer_binary$145 = (
+	input: PathInput<RustMap, 'literal.number.integer.binary', 'binary'>
+): ReturnType<typeof b.integerLiteralBinary> => {
+	return commentedBuild(literal_number_integer_binary$145$body(input), input, commentNodes, isStructure);
+};
+const literal_number_integer_hex$144$body = (
 	input: PathInput<RustMap, 'literal.number.integer.hex', 'hex'>
 ): ReturnType<typeof b.integerLiteralHex> => {
 	refuseUnheld('literal.number.integer.hex', input, ['$value', 'suffix']);
@@ -210005,7 +212430,12 @@ const literal_number_integer_hex$144 = (
 		content: input.$value
 	});
 };
-const literal_number_integer_octal$146 = (
+const literal_number_integer_hex$144 = (
+	input: PathInput<RustMap, 'literal.number.integer.hex', 'hex'>
+): ReturnType<typeof b.integerLiteralHex> => {
+	return commentedBuild(literal_number_integer_hex$144$body(input), input, commentNodes, isStructure);
+};
+const literal_number_integer_octal$146$body = (
 	input: PathInput<RustMap, 'literal.number.integer.octal', 'octal'>
 ): ReturnType<typeof b.integerLiteralOctal> => {
 	refuseUnheld('literal.number.integer.octal', input, ['$value', 'suffix']);
@@ -210014,13 +212444,23 @@ const literal_number_integer_octal$146 = (
 		content: input.$value
 	});
 };
-const literal_number_negative$330 = (
+const literal_number_integer_octal$146 = (
+	input: PathInput<RustMap, 'literal.number.integer.octal', 'octal'>
+): ReturnType<typeof b.integerLiteralOctal> => {
+	return commentedBuild(literal_number_integer_octal$146$body(input), input, commentNodes, isStructure);
+};
+const literal_number_negative$330$body = (
 	input: PathInput<RustMap, 'literal.number.negative', 'negative'>
 ): ReturnType<typeof b.negativeLiteral> => {
 	refuseUnheld('literal.number.negative', input, ['value']);
 	return b.negativeLiteral(literal_number_negative$330_value(input.value));
 };
-const literal_string$332 = (
+const literal_number_negative$330 = (
+	input: PathInput<RustMap, 'literal.number.negative', 'negative'>
+): ReturnType<typeof b.negativeLiteral> => {
+	return commentedBuild(literal_number_negative$330$body(input), input, commentNodes, isStructure);
+};
+const literal_string$332$body = (
 	input: PathInput<RustMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringLiteral> => {
 	refuseUnheld('literal.string', input, ['elements']);
@@ -210029,7 +212469,12 @@ const literal_string$332 = (
 		stringOpen: b.stringOpen('"')
 	});
 };
-const literal_string_bytes$332 = (
+const literal_string$332 = (
+	input: PathInput<RustMap, 'literal.string', 'string'>
+): ReturnType<typeof b.stringLiteral> => {
+	return commentedBuild(literal_string$332$body(input), input, commentNodes, isStructure);
+};
+const literal_string_bytes$332$body = (
 	input: PathInput<RustMap, 'literal.string.bytes', 'bytes'>
 ): ReturnType<typeof b.stringLiteral> => {
 	refuseUnheld('literal.string.bytes', input, ['elements']);
@@ -210038,14 +212483,24 @@ const literal_string_bytes$332 = (
 		stringOpen: b.stringOpen('b"')
 	});
 };
-const literal_string_bytes_raw$333 = (
+const literal_string_bytes$332 = (
+	input: PathInput<RustMap, 'literal.string.bytes', 'bytes'>
+): ReturnType<typeof b.stringLiteral> => {
+	return commentedBuild(literal_string_bytes$332$body(input), input, commentNodes, isStructure);
+};
+const literal_string_bytes_raw$333$body = (
 	input: PathInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseUnheld('literal.string.bytes.raw', input, ['$value']);
 	const text = input.$value;
 	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'br' });
 };
-const literal_string_c$332 = (
+const literal_string_bytes_raw$333 = (
+	input: PathInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	return commentedBuild(literal_string_bytes_raw$333$body(input), input, commentNodes, isStructure);
+};
+const literal_string_c$332$body = (
 	input: PathInput<RustMap, 'literal.string.c', 'c'>
 ): ReturnType<typeof b.stringLiteral> => {
 	refuseUnheld('literal.string.c', input, ['elements']);
@@ -210054,55 +212509,95 @@ const literal_string_c$332 = (
 		stringOpen: b.stringOpen('c"')
 	});
 };
-const literal_string_c_raw$333 = (
+const literal_string_c$332 = (
+	input: PathInput<RustMap, 'literal.string.c', 'c'>
+): ReturnType<typeof b.stringLiteral> => {
+	return commentedBuild(literal_string_c$332$body(input), input, commentNodes, isStructure);
+};
+const literal_string_c_raw$333$body = (
 	input: PathInput<RustMap, 'literal.string.c.raw', 'c.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseUnheld('literal.string.c.raw', input, ['$value']);
 	const text = input.$value;
 	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'cr' });
 };
-const literal_string_escape$153 = (
+const literal_string_c_raw$333 = (
+	input: PathInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	return commentedBuild(literal_string_c_raw$333$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$153$body = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceSimple(text);
 };
-const literal_string_escape$154 = (
+const literal_string_escape$153 = (
+	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceSimple> => {
+	return commentedBuild(literal_string_escape$153$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$154$body = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
-const literal_string_escape$155 = (
+const literal_string_escape$154 = (
+	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
+	return commentedBuild(literal_string_escape$154$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$155$body = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeBraced> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeBraced(text);
 };
-const literal_string_escape$156 = (
+const literal_string_escape$155 = (
+	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeBraced> => {
+	return commentedBuild(literal_string_escape$155$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$156$body = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
 };
-const literal_string_raw$333 = (
+const literal_string_escape$156 = (
+	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceHex> => {
+	return commentedBuild(literal_string_escape$156$body(input), input, commentNodes, isStructure);
+};
+const literal_string_raw$333$body = (
 	input: PathInput<RustMap, 'literal.string.raw', 'string.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseUnheld('literal.string.raw', input, ['$value']);
 	const text = input.$value;
 	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'r' });
 };
-const literal_string_text$159 = (
+const literal_string_raw$333 = (
+	input: PathInput<RustMap, 'literal.string.raw', 'string.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	return commentedBuild(literal_string_raw$333$body(input), input, commentNodes, isStructure);
+};
+const literal_string_text$159$body = (
 	input: PathInput<RustMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringContent> => {
 	refuseUnheld('literal.string.text', input, ['$value'], [], [], literal_string_text$lacked);
 	return b.stringContent(typeof input === 'string' ? input : input.$value);
 };
-const macro_clause_case_match$184 = (
+const literal_string_text$159 = (
+	input: PathInput<RustMap, 'literal.string.text', 'text'>
+): ReturnType<typeof b.stringContent> => {
+	return commentedBuild(literal_string_text$159$body(input), input, commentNodes, isStructure);
+};
+const macro_clause_case_match$184$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
 ): ReturnType<typeof b.macroRule> => {
 	refuseUnheld('macro.clause.case.match', input, ['matcher', 'transcriber']);
@@ -210111,62 +212606,112 @@ const macro_clause_case_match$184 = (
 		transcriber: macro_clause_case_match$184_transcriber(input.transcriber)
 	});
 };
-const macro_group$420 = (
+const macro_clause_case_match$184 = (
+	input: ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+): ReturnType<typeof b.macroRule> => {
+	return commentedBuild(macro_clause_case_match$184$body(input), input, commentNodes, isStructure);
+};
+const macro_group$420$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
 ): ReturnType<typeof b.delimTokenTreeParen> => {
 	refuseUnheld('macro.group', input, ['tokens']);
 	return b.delimTokenTreeParen(...(input.tokens ?? []).map(macro_group$420_tokens));
 };
-const macro_group$421 = (
+const macro_group$420 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
+): ReturnType<typeof b.delimTokenTreeParen> => {
+	return commentedBuild(macro_group$420$body(input), input, commentNodes, isStructure);
+};
+const macro_group$421$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
 ): ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseUnheld('macro.group', input, ['tokens']);
 	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(macro_group$421_tokens));
 };
-const macro_group$422 = (
+const macro_group$421 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
+): ReturnType<typeof b.delimTokenTreeBracket> => {
+	return commentedBuild(macro_group$421$body(input), input, commentNodes, isStructure);
+};
+const macro_group$422$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
 ): ReturnType<typeof b.delimTokenTreeBrace> => {
 	refuseUnheld('macro.group', input, ['tokens']);
 	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(macro_group$422_tokens));
 };
-const macro_group_brace$422 = (
+const macro_group$422 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
+): ReturnType<typeof b.delimTokenTreeBrace> => {
+	return commentedBuild(macro_group$422$body(input), input, commentNodes, isStructure);
+};
+const macro_group_brace$422$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.group.brace', 'brace'>, macro_group_brace$Slots>
 ): ReturnType<typeof b.delimTokenTreeBrace> => {
 	refuseUnheld('macro.group.brace', input, ['tokens']);
 	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(macro_group_brace$422_tokens));
 };
-const macro_group_bracket$421 = (
+const macro_group_brace$422 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group.brace', 'brace'>, macro_group_brace$Slots>
+): ReturnType<typeof b.delimTokenTreeBrace> => {
+	return commentedBuild(macro_group_brace$422$body(input), input, commentNodes, isStructure);
+};
+const macro_group_bracket$421$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.group.bracket', 'bracket'>, macro_group_bracket$Slots>
 ): ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseUnheld('macro.group.bracket', input, ['tokens']);
 	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(macro_group_bracket$421_tokens));
 };
-const macro_group_paren$420 = (
+const macro_group_bracket$421 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group.bracket', 'bracket'>, macro_group_bracket$Slots>
+): ReturnType<typeof b.delimTokenTreeBracket> => {
+	return commentedBuild(macro_group_bracket$421$body(input), input, commentNodes, isStructure);
+};
+const macro_group_paren$420$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.group.paren', 'paren'>, macro_group_paren$Slots>
 ): ReturnType<typeof b.delimTokenTreeParen> => {
 	refuseUnheld('macro.group.paren', input, ['tokens']);
 	return b.delimTokenTreeParen(...(input.tokens ?? []).map(macro_group_paren$420_tokens));
 };
-const macro_identifier_metavariable$131 = (
+const macro_group_paren$420 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group.paren', 'paren'>, macro_group_paren$Slots>
+): ReturnType<typeof b.delimTokenTreeParen> => {
+	return commentedBuild(macro_group_paren$420$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable$131$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
 ): ReturnType<typeof b.metavariable> => {
 	refuseUnheld('macro.identifier.metavariable', input, ['$value']);
 	const text = input.$value;
 	return b.metavariable(text);
 };
-const macro_identifier_metavariable_block$187 = (
+const macro_identifier_metavariable$131 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+): ReturnType<typeof b.metavariable> => {
+	return commentedBuild(macro_identifier_metavariable$131$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_block$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.block', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_block$187_name(input.name), fragment: 12 });
 };
-const macro_identifier_metavariable_expression$187 = (
+const macro_identifier_metavariable_block$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_block$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_expression$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.expression', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_expression$187_name(input.name), fragment: 13 });
 };
-const macro_identifier_metavariable_expression_edition_2021$187 = (
+const macro_identifier_metavariable_expression$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_expression$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_expression_edition_2021$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.expression.edition_2021', input, ['name']);
@@ -210175,49 +212720,94 @@ const macro_identifier_metavariable_expression_edition_2021$187 = (
 		fragment: 14
 	});
 };
-const macro_identifier_metavariable_identifier$187 = (
+const macro_identifier_metavariable_expression_edition_2021$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(
+		macro_identifier_metavariable_expression_edition_2021$187$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const macro_identifier_metavariable_identifier$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.identifier', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_identifier$187_name(input.name), fragment: 15 });
 };
-const macro_identifier_metavariable_item$187 = (
+const macro_identifier_metavariable_identifier$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_identifier$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_item$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.item', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_item$187_name(input.name), fragment: 16 });
 };
-const macro_identifier_metavariable_lifetime$187 = (
+const macro_identifier_metavariable_item$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_item$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_lifetime$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.lifetime', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_lifetime$187_name(input.name), fragment: 17 });
 };
-const macro_identifier_metavariable_literal$187 = (
+const macro_identifier_metavariable_lifetime$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_lifetime$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_literal$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.literal', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_literal$187_name(input.name), fragment: 18 });
 };
-const macro_identifier_metavariable_meta$187 = (
+const macro_identifier_metavariable_literal$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_literal$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_meta$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.meta', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_meta$187_name(input.name), fragment: 19 });
 };
-const macro_identifier_metavariable_path$187 = (
+const macro_identifier_metavariable_meta$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_meta$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_path$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.path', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_path$187_name(input.name), fragment: 22 });
 };
-const macro_identifier_metavariable_pattern$187 = (
+const macro_identifier_metavariable_path$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_path$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_pattern$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.pattern', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_pattern$187_name(input.name), fragment: 20 });
 };
-const macro_identifier_metavariable_pattern_parameter$187 = (
+const macro_identifier_metavariable_pattern$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_pattern$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_pattern_parameter$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.pattern.parameter', input, ['name']);
@@ -210226,31 +212816,61 @@ const macro_identifier_metavariable_pattern_parameter$187 = (
 		fragment: 21
 	});
 };
-const macro_identifier_metavariable_statement$187 = (
+const macro_identifier_metavariable_pattern_parameter$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(
+		macro_identifier_metavariable_pattern_parameter$187$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const macro_identifier_metavariable_statement$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.statement', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_statement$187_name(input.name), fragment: 23 });
 };
-const macro_identifier_metavariable_token_tree$187 = (
+const macro_identifier_metavariable_statement$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_statement$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_token_tree$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.token_tree', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_token_tree$187_name(input.name), fragment: 24 });
 };
-const macro_identifier_metavariable_type$187 = (
+const macro_identifier_metavariable_token_tree$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_token_tree$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_type$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.type', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_type$187_name(input.name), fragment: 25 });
 };
-const macro_identifier_metavariable_visibility$187 = (
+const macro_identifier_metavariable_type$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_type$187$body(input), input, commentNodes, isStructure);
+};
+const macro_identifier_metavariable_visibility$187$body = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.visibility', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_visibility$187_name(input.name), fragment: 26 });
 };
-const macro_repetition_one_or_more$188 = (
+const macro_identifier_metavariable_visibility$187 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	return commentedBuild(macro_identifier_metavariable_visibility$187$body(input), input, commentNodes, isStructure);
+};
+const macro_repetition_one_or_more$188$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>,
 		macro_repetition_one_or_more$188$Slots
@@ -210263,7 +212883,15 @@ const macro_repetition_one_or_more$188 = (
 		kleene: 8
 	});
 };
-const macro_repetition_one_or_more$191 = (
+const macro_repetition_one_or_more$188 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>,
+		macro_repetition_one_or_more$188$Slots
+	>
+): ReturnType<typeof b.tokenRepetitionPattern> => {
+	return commentedBuild(macro_repetition_one_or_more$188$body(input), input, commentNodes, isStructure);
+};
+const macro_repetition_one_or_more$191$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>,
 		macro_repetition_one_or_more$191$Slots
@@ -210276,7 +212904,15 @@ const macro_repetition_one_or_more$191 = (
 		kleene: 8
 	});
 };
-const macro_repetition_zero_or_more$188 = (
+const macro_repetition_one_or_more$191 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>,
+		macro_repetition_one_or_more$191$Slots
+	>
+): ReturnType<typeof b.tokenRepetition> => {
+	return commentedBuild(macro_repetition_one_or_more$191$body(input), input, commentNodes, isStructure);
+};
+const macro_repetition_zero_or_more$188$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
 		macro_repetition_zero_or_more$188$Slots
@@ -210289,7 +212925,15 @@ const macro_repetition_zero_or_more$188 = (
 		kleene: 9
 	});
 };
-const macro_repetition_zero_or_more$191 = (
+const macro_repetition_zero_or_more$188 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+		macro_repetition_zero_or_more$188$Slots
+	>
+): ReturnType<typeof b.tokenRepetitionPattern> => {
+	return commentedBuild(macro_repetition_zero_or_more$188$body(input), input, commentNodes, isStructure);
+};
+const macro_repetition_zero_or_more$191$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
 		macro_repetition_zero_or_more$191$Slots
@@ -210302,7 +212946,15 @@ const macro_repetition_zero_or_more$191 = (
 		kleene: 9
 	});
 };
-const macro_repetition_zero_or_one$188 = (
+const macro_repetition_zero_or_more$191 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+		macro_repetition_zero_or_more$191$Slots
+	>
+): ReturnType<typeof b.tokenRepetition> => {
+	return commentedBuild(macro_repetition_zero_or_more$191$body(input), input, commentNodes, isStructure);
+};
+const macro_repetition_zero_or_one$188$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>,
 		macro_repetition_zero_or_one$188$Slots
@@ -210315,7 +212967,15 @@ const macro_repetition_zero_or_one$188 = (
 		kleene: 10
 	});
 };
-const macro_repetition_zero_or_one$191 = (
+const macro_repetition_zero_or_one$188 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>,
+		macro_repetition_zero_or_one$188$Slots
+	>
+): ReturnType<typeof b.tokenRepetitionPattern> => {
+	return commentedBuild(macro_repetition_zero_or_one$188$body(input), input, commentNodes, isStructure);
+};
+const macro_repetition_zero_or_one$191$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>,
 		macro_repetition_zero_or_one$191$Slots
@@ -210328,43 +212988,81 @@ const macro_repetition_zero_or_one$191 = (
 		kleene: 10
 	});
 };
-const macro_token_tree_brace$416 = (
+const macro_repetition_zero_or_one$191 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>,
+		macro_repetition_zero_or_one$191$Slots
+	>
+): ReturnType<typeof b.tokenRepetition> => {
+	return commentedBuild(macro_repetition_zero_or_one$191$body(input), input, commentNodes, isStructure);
+};
+const macro_token_tree_brace$416$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$416$Slots>
 ): SupertypeSurface<TokenTreePatternBrace, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$416_tokens));
 };
-const macro_token_tree_brace$419 = (
+const macro_token_tree_brace$416 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$416$Slots>
+): SupertypeSurface<TokenTreePatternBrace, BoundByKindId> => {
+	return commentedBuild(macro_token_tree_brace$416$body(input), input, commentNodes, isStructure);
+};
+const macro_token_tree_brace$419$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$419$Slots>
 ): SupertypeSurface<TokenTreeBrace, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$419_tokens));
 };
-const macro_token_tree_bracket$415 = (
+const macro_token_tree_brace$419 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$419$Slots>
+): SupertypeSurface<TokenTreeBrace, BoundByKindId> => {
+	return commentedBuild(macro_token_tree_brace$419$body(input), input, commentNodes, isStructure);
+};
+const macro_token_tree_bracket$415$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$415$Slots>
 ): SupertypeSurface<TokenTreePatternBracket, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$415_tokens));
 };
-const macro_token_tree_bracket$418 = (
+const macro_token_tree_bracket$415 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$415$Slots>
+): SupertypeSurface<TokenTreePatternBracket, BoundByKindId> => {
+	return commentedBuild(macro_token_tree_bracket$415$body(input), input, commentNodes, isStructure);
+};
+const macro_token_tree_bracket$418$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$418$Slots>
 ): SupertypeSurface<TokenTreeBracket, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$418_tokens));
 };
-const macro_token_tree_paren$414 = (
+const macro_token_tree_bracket$418 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$418$Slots>
+): SupertypeSurface<TokenTreeBracket, BoundByKindId> => {
+	return commentedBuild(macro_token_tree_bracket$418$body(input), input, commentNodes, isStructure);
+};
+const macro_token_tree_paren$414$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$414$Slots>
 ): SupertypeSurface<TokenTreePatternParen, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$414_tokens));
 };
-const macro_token_tree_paren$417 = (
+const macro_token_tree_paren$414 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$414$Slots>
+): SupertypeSurface<TokenTreePatternParen, BoundByKindId> => {
+	return commentedBuild(macro_token_tree_paren$414$body(input), input, commentNodes, isStructure);
+};
+const macro_token_tree_paren$417$body = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$417$Slots>
 ): SupertypeSurface<TokenTreeParen, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$417_tokens));
 };
-const pattern_declaration_variable$322 = (
+const macro_token_tree_paren$417 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$417$Slots>
+): SupertypeSurface<TokenTreeParen, BoundByKindId> => {
+	return commentedBuild(macro_token_tree_paren$417$body(input), input, commentNodes, isStructure);
+};
+const pattern_declaration_variable$322$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.mutPattern> => {
 	refuseUnheld('pattern.declaration.variable', input, ['name', 'pattern'], ['mutable']);
@@ -210373,7 +213071,12 @@ const pattern_declaration_variable$322 = (
 		pattern: input.pattern === undefined ? undefined : pattern_declaration_variable$322_pattern(input.pattern)
 	});
 };
-const pattern_declaration_variable$324 = (
+const pattern_declaration_variable$322 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
+): ReturnType<typeof b.mutPattern> => {
+	return commentedBuild(pattern_declaration_variable$322$body(input), input, commentNodes, isStructure);
+};
+const pattern_declaration_variable$324$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.refPattern> => {
 	refuseUnheld('pattern.declaration.variable', input, ['name', 'pattern'], ['byReference', 'exclusive']);
@@ -210383,7 +213086,12 @@ const pattern_declaration_variable$324 = (
 		exclusive: (input.$modifiers ?? []).includes('exclusive')
 	});
 };
-const pattern_declaration_variable$325 = (
+const pattern_declaration_variable$324 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
+): ReturnType<typeof b.refPattern> => {
+	return commentedBuild(pattern_declaration_variable$324$body(input), input, commentNodes, isStructure);
+};
+const pattern_declaration_variable$325$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.capturedPattern> => {
 	refuseUnheld('pattern.declaration.variable', input, ['name', 'pattern']);
@@ -210395,11 +213103,25 @@ const pattern_declaration_variable$325 = (
 				: pattern_declaration_variable$325_pattern(input.pattern)
 	});
 };
-const pattern_element_struct_base$321 = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
+const pattern_declaration_variable$325 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
+): ReturnType<typeof b.capturedPattern> => {
+	return commentedBuild(pattern_declaration_variable$325$body(input), input, commentNodes, isStructure);
+};
+const pattern_element_struct_base$321$body = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
 	refuseUnheld('pattern.element.struct.base', input);
 	return 321;
 };
-const pattern_element_struct_field$423 = (
+const pattern_element_struct_base$321 = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
+	return commentedBuild(
+		pattern_element_struct_base$321$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'pattern.element.struct.base'
+	);
+};
+const pattern_element_struct_field$423$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.fieldPatternShorthand> => {
 	refuseUnheld('pattern.element.struct.field', input, ['attributes', 'member'], ['byReference', 'mutable']);
@@ -210410,7 +213132,12 @@ const pattern_element_struct_field$423 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
-const pattern_element_struct_field$424 = (
+const pattern_element_struct_field$423 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
+): ReturnType<typeof b.fieldPatternShorthand> => {
+	return commentedBuild(pattern_element_struct_field$423$body(input), input, commentNodes, isStructure);
+};
+const pattern_element_struct_field$424$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.fieldPatternNamed> => {
 	refuseUnheld('pattern.element.struct.field', input, ['attributes', 'member', 'pattern'], ['byReference', 'mutable']);
@@ -210425,7 +213152,12 @@ const pattern_element_struct_field$424 = (
 		byReference: (input.$modifiers ?? []).includes('byReference')
 	});
 };
-const pattern_expression_binary_logical_or$444 = (
+const pattern_element_struct_field$424 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
+): ReturnType<typeof b.fieldPatternNamed> => {
+	return commentedBuild(pattern_element_struct_field$424$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_binary_logical_or$444$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>,
 		pattern_expression_binary_logical_or$Slots
@@ -210443,7 +213175,15 @@ const pattern_expression_binary_logical_or$444 = (
 		)
 	);
 };
-const pattern_expression_call_construct$318 = (
+const pattern_expression_binary_logical_or$444 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>,
+		pattern_expression_binary_logical_or$Slots
+	>
+): ReturnType<typeof b.orPatternList> => {
+	return commentedBuild(pattern_expression_binary_logical_or$444$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_call_construct$318$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
 		pattern_expression_call_construct$Slots
@@ -210466,7 +213206,15 @@ const pattern_expression_call_construct$318 = (
 				)
 	});
 };
-const pattern_expression_call_construct$319 = (
+const pattern_expression_call_construct$318 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
+		pattern_expression_call_construct$Slots
+	>
+): ReturnType<typeof b.tupleStructPattern> => {
+	return commentedBuild(pattern_expression_call_construct$318$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_call_construct$319$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
 		pattern_expression_call_construct$Slots
@@ -210489,7 +213237,15 @@ const pattern_expression_call_construct$319 = (
 				)
 	});
 };
-const pattern_expression_call_macro$501 = (
+const pattern_expression_call_construct$319 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
+		pattern_expression_call_construct$Slots
+	>
+): ReturnType<typeof b.structPattern> => {
+	return commentedBuild(pattern_expression_call_construct$319$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_call_macro$501$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.call.macro', 'macro'>, pattern_expression_call_macro$Slots>
 ): ReturnType<typeof b.macroPattern> => {
 	refuseUnheld('pattern.expression.call.macro', input, ['arguments', 'callee']);
@@ -210498,7 +213254,12 @@ const pattern_expression_call_macro$501 = (
 		arguments: pattern_expression_call_macro$501_arguments(input.arguments)
 	});
 };
-const pattern_expression_collection_list$317 = (
+const pattern_expression_call_macro$501 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.expression.call.macro', 'macro'>, pattern_expression_call_macro$Slots>
+): ReturnType<typeof b.macroPattern> => {
+	return commentedBuild(pattern_expression_call_macro$501$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_collection_list$317$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.collection.list', 'list'>,
 		pattern_expression_collection_list$Slots
@@ -210516,7 +213277,15 @@ const pattern_expression_collection_list$317 = (
 				)
 	);
 };
-const pattern_expression_collection_tuple$316 = (
+const pattern_expression_collection_list$317 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.collection.list', 'list'>,
+		pattern_expression_collection_list$Slots
+	>
+): ReturnType<typeof b.slicePattern> => {
+	return commentedBuild(pattern_expression_collection_list$317$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_collection_tuple$316$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>,
 		pattern_expression_collection_tuple$Slots
@@ -210534,7 +213303,15 @@ const pattern_expression_collection_tuple$316 = (
 				)
 	);
 };
-const pattern_expression_instantiation$315 = (
+const pattern_expression_collection_tuple$316 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>,
+		pattern_expression_collection_tuple$Slots
+	>
+): ReturnType<typeof b.tuplePattern> => {
+	return commentedBuild(pattern_expression_collection_tuple$316$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_instantiation$315$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>,
 		pattern_expression_instantiation$Slots
@@ -210556,7 +213333,15 @@ const pattern_expression_instantiation$315 = (
 		)
 	});
 };
-const pattern_expression_parenthesized$441 = (
+const pattern_expression_instantiation$315 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>,
+		pattern_expression_instantiation$Slots
+	>
+): ReturnType<typeof b.genericPattern> => {
+	return commentedBuild(pattern_expression_instantiation$315$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_parenthesized$441$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 		pattern_expression_parenthesized$Slots
@@ -210565,7 +213350,15 @@ const pattern_expression_parenthesized$441 = (
 	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
 	return b.parenthesizedPattern(pattern_expression_parenthesized$441_pattern(input.pattern));
 };
-const pattern_expression_range$430 = (
+const pattern_expression_parenthesized$441 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+		pattern_expression_parenthesized$Slots
+	>
+): ReturnType<typeof b.parenthesizedPattern> => {
+	return commentedBuild(pattern_expression_parenthesized$441$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_range$430$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.range'>, pattern_expression_range$Slots>
 ): ReturnType<typeof b.rangePatternLowerBounded> => {
 	refuseUnheld('pattern.expression.range', input, ['start']);
@@ -210575,7 +213368,12 @@ const pattern_expression_range$430 = (
 			: pattern_expression_range$430_start(input.start)
 	);
 };
-const pattern_expression_range_exclusive$428 = (
+const pattern_expression_range$430 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.expression.range'>, pattern_expression_range$Slots>
+): ReturnType<typeof b.rangePatternLowerBounded> => {
+	return commentedBuild(pattern_expression_range$430$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_range_exclusive$428$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
 		pattern_expression_range_exclusive$Slots
@@ -210590,7 +213388,15 @@ const pattern_expression_range_exclusive$428 = (
 		operator: 103
 	});
 };
-const pattern_expression_range_exclusive$429 = (
+const pattern_expression_range_exclusive$428 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
+		pattern_expression_range_exclusive$Slots
+	>
+): ReturnType<typeof b.rangePatternUpperBounded> => {
+	return commentedBuild(pattern_expression_range_exclusive$428$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_range_exclusive$429$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
 		pattern_expression_range_exclusive$Slots
@@ -210609,7 +213415,15 @@ const pattern_expression_range_exclusive$429 = (
 		operator: 103
 	});
 };
-const pattern_expression_range_exclusive$430 = (
+const pattern_expression_range_exclusive$429 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
+		pattern_expression_range_exclusive$Slots
+	>
+): ReturnType<typeof b.rangePatternBounded> => {
+	return commentedBuild(pattern_expression_range_exclusive$429$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_range_exclusive$430$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
 		pattern_expression_range_exclusive$Slots
@@ -210622,7 +213436,15 @@ const pattern_expression_range_exclusive$430 = (
 			: pattern_expression_range_exclusive$430_start(input.start)
 	);
 };
-const pattern_expression_range_inclusive$428 = (
+const pattern_expression_range_exclusive$430 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
+		pattern_expression_range_exclusive$Slots
+	>
+): ReturnType<typeof b.rangePatternLowerBounded> => {
+	return commentedBuild(pattern_expression_range_exclusive$430$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_range_inclusive$428$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
 		pattern_expression_range_inclusive$Slots
@@ -210637,7 +213459,15 @@ const pattern_expression_range_inclusive$428 = (
 		operator: 137
 	});
 };
-const pattern_expression_range_inclusive$429 = (
+const pattern_expression_range_inclusive$428 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
+		pattern_expression_range_inclusive$Slots
+	>
+): ReturnType<typeof b.rangePatternUpperBounded> => {
+	return commentedBuild(pattern_expression_range_inclusive$428$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_range_inclusive$429$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
 		pattern_expression_range_inclusive$Slots
@@ -210656,7 +213486,15 @@ const pattern_expression_range_inclusive$429 = (
 		operator: 137
 	});
 };
-const pattern_expression_range_inclusive_legacy$429 = (
+const pattern_expression_range_inclusive$429 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
+		pattern_expression_range_inclusive$Slots
+	>
+): ReturnType<typeof b.rangePatternBounded> => {
+	return commentedBuild(pattern_expression_range_inclusive$429$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_range_inclusive_legacy$429$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>,
 		pattern_expression_range_inclusive_legacy$Slots
@@ -210675,7 +213513,15 @@ const pattern_expression_range_inclusive_legacy$429 = (
 		operator: 54
 	});
 };
-const pattern_expression_reference$326 = (
+const pattern_expression_range_inclusive_legacy$429 = (
+	input: ArmInput<
+		PathInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>,
+		pattern_expression_range_inclusive_legacy$Slots
+	>
+): ReturnType<typeof b.rangePatternBounded> => {
+	return commentedBuild(pattern_expression_range_inclusive_legacy$429$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_reference$326$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.reference', 'reference'>, pattern_expression_reference$Slots>
 ): ReturnType<typeof b.referencePattern> => {
 	refuseUnheld('pattern.expression.reference', input, ['pattern'], ['exclusive']);
@@ -210684,7 +213530,12 @@ const pattern_expression_reference$326 = (
 		exclusive: (input.$modifiers ?? []).includes('exclusive')
 	});
 };
-const pattern_statement_block_const$498 = (
+const pattern_expression_reference$326 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.expression.reference', 'reference'>, pattern_expression_reference$Slots>
+): ReturnType<typeof b.referencePattern> => {
+	return commentedBuild(pattern_expression_reference$326$body(input), input, commentNodes, isStructure);
+};
+const pattern_statement_block_const$498$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
 ): ReturnType<typeof b.constPattern> => {
 	refuseUnheld('pattern.statement.block.const', input, ['statements', 'trailingExpression']);
@@ -210705,11 +213556,19 @@ const pattern_statement_block_const$498 = (
 		})
 	);
 };
-const pattern_wildcard$440 = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
+const pattern_statement_block_const$498 = (
+	input: ArmInput<PathInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
+): ReturnType<typeof b.constPattern> => {
+	return commentedBuild(pattern_statement_block_const$498$body(input), input, commentNodes, isStructure);
+};
+const pattern_wildcard$440$body = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
 	refuseUnheld('pattern.wildcard', input);
 	return 440;
 };
-const statement_block$313 = (
+const pattern_wildcard$440 = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
+	return commentedBuild(pattern_wildcard$440$body(input), input, commentNodes, isStructure, 'pattern.wildcard');
+};
+const statement_block$313$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 ): ReturnType<typeof b.block> => {
 	refuseUnheld('statement.block', input, ['statements', 'trailingExpression']);
@@ -210721,7 +213580,12 @@ const statement_block$313 = (
 				: statement_block$313_trailingExpression(input.trailingExpression)
 	});
 };
-const statement_block$373 = (
+const statement_block$313 = (
+	input: ArmInput<PathInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
+): ReturnType<typeof b.block> => {
+	return commentedBuild(statement_block$313$body(input), input, commentNodes, isStructure);
+};
+const statement_block$373$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 ): ReturnType<typeof b.labeledBlock> => {
 	refuseUnheld('statement.block', input, ['label', 'statements', 'trailingExpression']);
@@ -210740,7 +213604,12 @@ const statement_block$373 = (
 		})
 	});
 };
-const statement_block_async$310 = (
+const statement_block$373 = (
+	input: ArmInput<PathInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
+): ReturnType<typeof b.labeledBlock> => {
+	return commentedBuild(statement_block$373$body(input), input, commentNodes, isStructure);
+};
+const statement_block_async$310$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
 ): ReturnType<typeof b.asyncBlock> => {
 	refuseUnheld('statement.block.async', input, ['statements', 'trailingExpression'], ['move']);
@@ -210762,7 +213631,12 @@ const statement_block_async$310 = (
 		move: (input.$modifiers ?? []).includes('move')
 	});
 };
-const statement_block_const$300 = (
+const statement_block_async$310 = (
+	input: ArmInput<PathInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
+): ReturnType<typeof b.asyncBlock> => {
+	return commentedBuild(statement_block_async$310$body(input), input, commentNodes, isStructure);
+};
+const statement_block_const$300$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
 ): ReturnType<typeof b.constBlock> => {
 	refuseUnheld('statement.block.const', input, ['statements', 'trailingExpression']);
@@ -210783,7 +213657,12 @@ const statement_block_const$300 = (
 		})
 	);
 };
-const statement_block_generator$311 = (
+const statement_block_const$300 = (
+	input: ArmInput<PathInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
+): ReturnType<typeof b.constBlock> => {
+	return commentedBuild(statement_block_const$300$body(input), input, commentNodes, isStructure);
+};
+const statement_block_generator$311$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
 ): ReturnType<typeof b.genBlock> => {
 	refuseUnheld('statement.block.generator', input, ['statements', 'trailingExpression'], ['move']);
@@ -210805,7 +213684,12 @@ const statement_block_generator$311 = (
 		move: (input.$modifiers ?? []).includes('move')
 	});
 };
-const statement_block_try$312 = (
+const statement_block_generator$311 = (
+	input: ArmInput<PathInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
+): ReturnType<typeof b.genBlock> => {
+	return commentedBuild(statement_block_generator$311$body(input), input, commentNodes, isStructure);
+};
+const statement_block_try$312$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
 ): ReturnType<typeof b.tryBlock> => {
 	refuseUnheld('statement.block.try', input, ['statements', 'trailingExpression']);
@@ -210826,7 +213710,12 @@ const statement_block_try$312 = (
 		})
 	);
 };
-const statement_block_unsafe$309 = (
+const statement_block_try$312 = (
+	input: ArmInput<PathInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
+): ReturnType<typeof b.tryBlock> => {
+	return commentedBuild(statement_block_try$312$body(input), input, commentNodes, isStructure);
+};
+const statement_block_unsafe$309$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
 ): ReturnType<typeof b.unsafeBlock> => {
 	refuseUnheld('statement.block.unsafe', input, ['statements', 'trailingExpression']);
@@ -210847,7 +213736,12 @@ const statement_block_unsafe$309 = (
 		})
 	);
 };
-const statement_break$304 = (
+const statement_block_unsafe$309 = (
+	input: ArmInput<PathInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
+): ReturnType<typeof b.unsafeBlock> => {
+	return commentedBuild(statement_block_unsafe$309$body(input), input, commentNodes, isStructure);
+};
+const statement_break$304$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
 ): ReturnType<typeof b.breakExpression> => {
 	refuseUnheld('statement.break', input, ['expression', 'label']);
@@ -210856,17 +213750,30 @@ const statement_break$304 = (
 		expression: input.expression === undefined ? undefined : statement_break$304_expression(input.expression)
 	});
 };
-const statement_continue$305 = (
+const statement_break$304 = (
+	input: ArmInput<PathInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
+): ReturnType<typeof b.breakExpression> => {
+	return commentedBuild(statement_break$304$body(input), input, commentNodes, isStructure);
+};
+const statement_continue$305$body = (
 	input: PathInput<RustMap, 'statement.continue', 'continue'>
 ): ReturnType<typeof b.continueExpression> => {
 	refuseUnheld('statement.continue', input, ['label']);
 	return b.continueExpression(input.label === undefined ? undefined : statement_continue$305_label(input.label));
 };
-const statement_empty$181 = (input: PathInput<RustMap, 'statement.empty'>) => {
+const statement_continue$305 = (
+	input: PathInput<RustMap, 'statement.continue', 'continue'>
+): ReturnType<typeof b.continueExpression> => {
+	return commentedBuild(statement_continue$305$body(input), input, commentNodes, isStructure);
+};
+const statement_empty$181$body = (input: PathInput<RustMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 181;
 };
-const statement_if$287 = (
+const statement_empty$181 = (input: PathInput<RustMap, 'statement.empty'>) => {
+	return commentedBuild(statement_empty$181$body(input), input, commentNodes, isStructure, 'statement.empty');
+};
+const statement_if$287$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifExpression> => {
 	refuseUnheld('statement.if', input, ['alternative', 'condition', 'statements', 'trailingExpression']);
@@ -210891,7 +213798,12 @@ const statement_if$287 = (
 		throw new Error('statement.if.alternative holds one value, not ' + (input.alternative ?? []).length);
 	throw noFormBuildsError('rust', 'statement.if', input, []);
 };
-const statement_import$226 = (
+const statement_if$287 = (
+	input: ArmInput<PathInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
+): ReturnType<typeof b.ifExpression> => {
+	return commentedBuild(statement_if$287$body(input), input, commentNodes, isStructure);
+};
+const statement_import$226$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.useDeclaration> => {
 	refuseUnheld('statement.import', input, ['argument'], [], [], statement_import$lacked);
@@ -210902,7 +213814,12 @@ const statement_import$226 = (
 				: statement_import$226_argument(input.argument)
 	});
 };
-const statement_import_private$226 = (
+const statement_import$226 = (
+	input: ArmInput<PathInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
+): ReturnType<typeof b.useDeclaration> => {
+	return commentedBuild(statement_import$226$body(input), input, commentNodes, isStructure);
+};
+const statement_import_private$226$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.private', 'import.private'>, statement_import_private$Slots>
 ): ReturnType<typeof b.useDeclaration> => {
 	refuseUnheld('statement.import.private', input, ['argument'], [], [], statement_import_private$lacked);
@@ -210914,7 +213831,12 @@ const statement_import_private$226 = (
 		visibilityModifier: b.visibilityModifier.public.scope(504)
 	});
 };
-const statement_import_public$226 = (
+const statement_import_private$226 = (
+	input: ArmInput<PathInput<RustMap, 'statement.import.private', 'import.private'>, statement_import_private$Slots>
+): ReturnType<typeof b.useDeclaration> => {
+	return commentedBuild(statement_import_private$226$body(input), input, commentNodes, isStructure);
+};
+const statement_import_public$226$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.public', 'import.public'>, statement_import_public$Slots>
 ): ReturnType<typeof b.useDeclaration> => {
 	refuseUnheld('statement.import.public', input, ['argument'], [], [], statement_import_public$lacked);
@@ -210926,7 +213848,12 @@ const statement_import_public$226 = (
 		visibilityModifier: b.visibilityModifier.public()
 	});
 };
-const statement_import_public_internal$226 = (
+const statement_import_public$226 = (
+	input: ArmInput<PathInput<RustMap, 'statement.import.public', 'import.public'>, statement_import_public$Slots>
+): ReturnType<typeof b.useDeclaration> => {
+	return commentedBuild(statement_import_public$226$body(input), input, commentNodes, isStructure);
+};
+const statement_import_public_internal$226$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>,
 		statement_import_public_internal$Slots
@@ -210948,7 +213875,15 @@ const statement_import_public_internal$226 = (
 		visibilityModifier: b.visibilityModifier.public.scope(130)
 	});
 };
-const statement_import_public_restricted$226 = (
+const statement_import_public_internal$226 = (
+	input: ArmInput<
+		PathInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>,
+		statement_import_public_internal$Slots
+	>
+): ReturnType<typeof b.useDeclaration> => {
+	return commentedBuild(statement_import_public_internal$226$body(input), input, commentNodes, isStructure);
+};
+const statement_import_public_restricted$226$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>,
 		statement_import_public_restricted$Slots
@@ -210999,7 +213934,15 @@ const statement_import_public_restricted$226 = (
 		});
 	throw noFormBuildsError('rust', 'statement.import.public.restricted', input, []);
 };
-const statement_loop$298 = (
+const statement_import_public_restricted$226 = (
+	input: ArmInput<
+		PathInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>,
+		statement_import_public_restricted$Slots
+	>
+): ReturnType<typeof b.useDeclaration> => {
+	return commentedBuild(statement_import_public_restricted$226$body(input), input, commentNodes, isStructure);
+};
+const statement_loop$298$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
 ): ReturnType<typeof b.loopExpression> => {
 	refuseUnheld('statement.loop', input, ['label', 'statements', 'trailingExpression']);
@@ -211018,7 +213961,12 @@ const statement_loop$298 = (
 		})
 	});
 };
-const statement_loop_for_each$299 = (
+const statement_loop$298 = (
+	input: ArmInput<PathInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
+): ReturnType<typeof b.loopExpression> => {
+	return commentedBuild(statement_loop$298$body(input), input, commentNodes, isStructure);
+};
+const statement_loop_for_each$299$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forExpression> => {
 	refuseUnheld(
@@ -211055,7 +214003,12 @@ const statement_loop_for_each$299 = (
 		})
 	});
 };
-const statement_loop_while$297 = (
+const statement_loop_for_each$299 = (
+	input: ArmInput<PathInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+): ReturnType<typeof b.forExpression> => {
+	return commentedBuild(statement_loop_for_each$299$body(input), input, commentNodes, isStructure);
+};
+const statement_loop_while$297$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileExpression> => {
 	refuseUnheld(
@@ -211085,7 +214038,12 @@ const statement_loop_while$297 = (
 		})
 	});
 };
-const statement_match$292 = (
+const statement_loop_while$297 = (
+	input: ArmInput<PathInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+): ReturnType<typeof b.whileExpression> => {
+	return commentedBuild(statement_loop_while$297$body(input), input, commentNodes, isStructure);
+};
+const statement_match$292$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
 ): ReturnType<typeof b.matchExpression> => {
 	refuseUnheld('statement.match', input, ['arms', 'subject']);
@@ -211100,7 +214058,12 @@ const statement_match$292 = (
 			: b.matchBlock(...arms$before.map(statement_match$292_arms), statement_match$292_arms$last(arms$last))
 	});
 };
-const statement_return$274 = (
+const statement_match$292 = (
+	input: ArmInput<PathInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
+): ReturnType<typeof b.matchExpression> => {
+	return commentedBuild(statement_match$292$body(input), input, commentNodes, isStructure);
+};
+const statement_return$274$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnExpression> => {
 	refuseUnheld('statement.return', input, ['expression'], [], [], statement_return$lacked);
@@ -211108,7 +214071,12 @@ const statement_return$274 = (
 		input.expression === undefined ? undefined : statement_return$274_expression(input.expression)
 	);
 };
-const type_abstract$255 = (
+const statement_return$274 = (
+	input: ArmInput<PathInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
+): ReturnType<typeof b.returnExpression> => {
+	return commentedBuild(statement_return$274$body(input), input, commentNodes, isStructure);
+};
+const type_abstract$255$body = (
 	input: ArmInput<PathInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
 ): ReturnType<typeof b.abstractType> => {
 	refuseUnheld('type.abstract', input, ['bounds']);
@@ -211117,7 +214085,12 @@ const type_abstract$255 = (
 		b.abstractTypeElements(...atLeast('type.abstract.bounds', 1, (input.bounds ?? []).map(type_abstract$255_bounds)))
 	);
 };
-const type_dynamic$256 = (
+const type_abstract$255 = (
+	input: ArmInput<PathInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
+): ReturnType<typeof b.abstractType> => {
+	return commentedBuild(type_abstract$255$body(input), input, commentNodes, isStructure);
+};
+const type_dynamic$256$body = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
 ): ReturnType<typeof b.dynamicType> => {
 	refuseUnheld('type.dynamic', input, ['bounds']);
@@ -211126,7 +214099,12 @@ const type_dynamic$256 = (
 		b.dynamicTypeElements(...atLeast('type.dynamic.bounds', 1, (input.bounds ?? []).map(type_dynamic$256_bounds)))
 	);
 };
-const type_dynamic_bare$248 = (
+const type_dynamic$256 = (
+	input: ArmInput<PathInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
+): ReturnType<typeof b.dynamicType> => {
+	return commentedBuild(type_dynamic$256$body(input), input, commentNodes, isStructure);
+};
+const type_dynamic_bare$248$body = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
 ): ReturnType<typeof b.boundedType> => {
 	refuseUnheld('type.dynamic.bare', input, ['bounds']);
@@ -211137,7 +214115,12 @@ const type_dynamic_bare$248 = (
 		)
 	);
 };
-const type_expression_call_macro$502 = (
+const type_dynamic_bare$248 = (
+	input: ArmInput<PathInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
+): ReturnType<typeof b.boundedType> => {
+	return commentedBuild(type_dynamic_bare$248$body(input), input, commentNodes, isStructure);
+};
+const type_expression_call_macro$502$body = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
 ): ReturnType<typeof b.macroType> => {
 	refuseUnheld('type.expression.call.macro', input, ['arguments', 'callee']);
@@ -211146,7 +214129,12 @@ const type_expression_call_macro$502 = (
 		arguments: type_expression_call_macro$502_arguments(input.arguments)
 	});
 };
-const type_expression_collection_list$367 = (
+const type_expression_call_macro$502 = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
+): ReturnType<typeof b.macroType> => {
+	return commentedBuild(type_expression_call_macro$502$body(input), input, commentNodes, isStructure);
+};
+const type_expression_collection_list$367$body = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
 ): ReturnType<typeof b.sliceType> => {
 	refuseUnheld('type.expression.collection.list', input, ['element'], [], [], type_expression_collection_list$lacked);
@@ -211156,7 +214144,12 @@ const type_expression_collection_list$367 = (
 			: type_expression_collection_list$367_element(input.element)
 	);
 };
-const type_expression_collection_list_sized$241 = (
+const type_expression_collection_list$367 = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+): ReturnType<typeof b.sliceType> => {
+	return commentedBuild(type_expression_collection_list$367$body(input), input, commentNodes, isStructure);
+};
+const type_expression_collection_list_sized$241$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 		type_expression_collection_list_sized$Slots
@@ -211181,7 +214174,15 @@ const type_expression_collection_list_sized$241 = (
 				: type_expression_collection_list_sized$241_length(input.length)
 	});
 };
-const type_expression_collection_tuple$243 = (
+const type_expression_collection_list_sized$241 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
+		type_expression_collection_list_sized$Slots
+	>
+): ReturnType<typeof b.arrayType> => {
+	return commentedBuild(type_expression_collection_list_sized$241$body(input), input, commentNodes, isStructure);
+};
+const type_expression_collection_tuple$243$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.collection.tuple', 'tuple'>,
 		type_expression_collection_tuple$Slots
@@ -211199,7 +214200,15 @@ const type_expression_collection_tuple$243 = (
 		)
 	);
 };
-const type_expression_function$392 = (
+const type_expression_collection_tuple$243 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.collection.tuple', 'tuple'>,
+		type_expression_collection_tuple$Slots
+	>
+): ReturnType<typeof b.tupleType> => {
+	return commentedBuild(type_expression_collection_tuple$243$body(input), input, commentNodes, isStructure);
+};
+const type_expression_function$392$body = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypeTrait> => {
 	refuseUnheld(
@@ -211229,7 +214238,12 @@ const type_expression_function$392 = (
 		)
 	});
 };
-const type_expression_function$393 = (
+const type_expression_function$392 = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+): ReturnType<typeof b.functionTypeTrait> => {
+	return commentedBuild(type_expression_function$392$body(input), input, commentNodes, isStructure);
+};
+const type_expression_function$393$body = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypePointer> => {
 	refuseUnheld(
@@ -211270,7 +214284,12 @@ const type_expression_function$393 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const type_expression_function_extern$393 = (
+const type_expression_function$393 = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+): ReturnType<typeof b.functionTypePointer> => {
+	return commentedBuild(type_expression_function$393$body(input), input, commentNodes, isStructure);
+};
+const type_expression_function_extern$393$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.function.extern', 'extern'>,
 		type_expression_function_extern$Slots
@@ -211316,7 +214335,15 @@ const type_expression_function_extern$393 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const type_expression_instantiation$246 = (
+const type_expression_function_extern$393 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.function.extern', 'extern'>,
+		type_expression_function_extern$Slots
+	>
+): ReturnType<typeof b.functionTypePointer> => {
+	return commentedBuild(type_expression_function_extern$393$body(input), input, commentNodes, isStructure);
+};
+const type_expression_instantiation$246$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.instantiation', 'instantiation'>,
 		type_expression_instantiation$Slots
@@ -211341,7 +214368,15 @@ const type_expression_instantiation$246 = (
 		)
 	});
 };
-const type_expression_instantiation_turbofish$247 = (
+const type_expression_instantiation$246 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.instantiation', 'instantiation'>,
+		type_expression_instantiation$Slots
+	>
+): ReturnType<typeof b.genericType> => {
+	return commentedBuild(type_expression_instantiation$246$body(input), input, commentNodes, isStructure);
+};
+const type_expression_instantiation_turbofish$247$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>,
 		type_expression_instantiation_turbofish$Slots
@@ -211363,7 +214398,15 @@ const type_expression_instantiation_turbofish$247 = (
 		)
 	});
 };
-const type_expression_member$239 = (
+const type_expression_instantiation_turbofish$247 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>,
+		type_expression_instantiation_turbofish$Slots
+	>
+): ReturnType<typeof b.genericTypeWithTurbofish> => {
+	return commentedBuild(type_expression_instantiation_turbofish$247$body(input), input, commentNodes, isStructure);
+};
+const type_expression_member$239$body = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.member', 'member'>, type_expression_member$Slots>
 ): ReturnType<typeof b.bracketedType> => {
 	refuseUnheld('type.expression.member', input, ['trait', 'type']);
@@ -211372,7 +214415,12 @@ const type_expression_member$239 = (
 		trait: input.trait === undefined ? undefined : type_expression_member$239_trait(input.trait)
 	});
 };
-const type_expression_parenthesized$365 = (
+const type_expression_member$239 = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.member', 'member'>, type_expression_member$Slots>
+): ReturnType<typeof b.bracketedType> => {
+	return commentedBuild(type_expression_member$239$body(input), input, commentNodes, isStructure);
+};
+const type_expression_parenthesized$365$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
 		type_expression_parenthesized$365$Slots
@@ -211381,7 +214429,15 @@ const type_expression_parenthesized$365 = (
 	refuseUnheld('type.expression.parenthesized', input, ['type']);
 	return b.parenthesizedType(type_expression_parenthesized$365_type(input.type));
 };
-const type_expression_parenthesized$437 = (
+const type_expression_parenthesized$365 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+		type_expression_parenthesized$365$Slots
+	>
+): ReturnType<typeof b.parenthesizedType> => {
+	return commentedBuild(type_expression_parenthesized$365$body(input), input, commentNodes, isStructure);
+};
+const type_expression_parenthesized$437$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
 		type_expression_parenthesized$437$Slots
@@ -211390,7 +214446,15 @@ const type_expression_parenthesized$437 = (
 	refuseUnheld('type.expression.parenthesized', input, ['type']);
 	return b.parenthesizedTraitBound(type_expression_parenthesized$437_type(input.type));
 };
-const type_expression_reference$252 = (
+const type_expression_parenthesized$437 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.parenthesized', 'parenthesized'>,
+		type_expression_parenthesized$437$Slots
+	>
+): ReturnType<typeof b.parenthesizedTraitBound> => {
+	return commentedBuild(type_expression_parenthesized$437$body(input), input, commentNodes, isStructure);
+};
+const type_expression_reference$252$body = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
 ): ReturnType<typeof b.referenceType> => {
 	refuseUnheld('type.expression.reference', input, ['lifetime', 'type'], ['exclusive']);
@@ -211400,7 +214464,12 @@ const type_expression_reference$252 = (
 		exclusive: (input.$modifiers ?? []).includes('exclusive')
 	});
 };
-const type_expression_reference_raw$398 = (
+const type_expression_reference$252 = (
+	input: ArmInput<PathInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
+): ReturnType<typeof b.referenceType> => {
+	return commentedBuild(type_expression_reference$252$body(input), input, commentNodes, isStructure);
+};
+const type_expression_reference_raw$398$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>,
 		type_expression_reference_raw$Slots
@@ -211409,7 +214478,15 @@ const type_expression_reference_raw$398 = (
 	refuseUnheld('type.expression.reference.raw', input, ['type']);
 	return b.pointerTypeImmutable(type_expression_reference_raw$398_type(input.type));
 };
-const type_expression_reference_raw$399 = (
+const type_expression_reference_raw$398 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>,
+		type_expression_reference_raw$Slots
+	>
+): ReturnType<typeof b.pointerTypeImmutable> => {
+	return commentedBuild(type_expression_reference_raw$398$body(input), input, commentNodes, isStructure);
+};
+const type_expression_reference_raw$399$body = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>,
 		type_expression_reference_raw$Slots
@@ -211418,149 +214495,367 @@ const type_expression_reference_raw$399 = (
 	refuseUnheld('type.expression.reference.raw', input, ['type'], ['writable']);
 	return b.pointerTypeMutable(type_expression_reference_raw$399_type(input.type));
 };
-const type_expression_unit$244 = (input: PathInput<RustMap, 'type.expression.unit'>) => {
+const type_expression_reference_raw$399 = (
+	input: ArmInput<
+		PathInput<RustMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>,
+		type_expression_reference_raw$Slots
+	>
+): ReturnType<typeof b.pointerTypeMutable> => {
+	return commentedBuild(type_expression_reference_raw$399$body(input), input, commentNodes, isStructure);
+};
+const type_expression_unit$244$body = (input: PathInput<RustMap, 'type.expression.unit'>) => {
 	refuseUnheld('type.expression.unit', input);
 	return 244;
 };
-const type_primitive$61 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_expression_unit$244 = (input: PathInput<RustMap, 'type.expression.unit'>) => {
+	return commentedBuild(type_expression_unit$244$body(input), input, commentNodes, isStructure, 'type.expression.unit');
+};
+const type_primitive$61$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 61;
 };
-const type_primitive$62 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$61 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$61$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$62$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 62;
 };
-const type_primitive$63 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$62 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$62$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$63$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 63;
 };
-const type_primitive$64 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$63 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$63$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$64$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 64;
 };
-const type_primitive$65 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$64 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$64$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$65$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 65;
 };
-const type_primitive$66 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$65 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$65$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$66$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 66;
 };
-const type_primitive$67 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$66 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$66$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$67$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 67;
 };
-const type_primitive$68 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$67 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$67$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$68$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 68;
 };
-const type_primitive$69 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$68 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$68$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$69$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 69;
 };
-const type_primitive$70 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$69 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$69$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$70$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 70;
 };
-const type_primitive$71 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$70 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$70$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$71$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 71;
 };
-const type_primitive$72 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$71 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$71$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$72$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 72;
 };
-const type_primitive$73 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$72 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$72$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$73$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 73;
 };
-const type_primitive$74 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$73 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$73$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$74$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 74;
 };
-const type_primitive$75 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$74 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$74$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$75$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 75;
 };
-const type_primitive$76 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$75 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$75$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$76$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 76;
 };
-const type_primitive$77 = (input: PathInput<RustMap, 'type.primitive'>) => {
+const type_primitive$76 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$76$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$77$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 77;
 };
-const type_primitive_boolean$75 = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
+const type_primitive$77 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$77$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive_boolean$75$body = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 75;
 };
-const type_primitive_character$77 = (input: PathInput<RustMap, 'type.primitive.character'>) => {
+const type_primitive_boolean$75 = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
+	return commentedBuild(
+		type_primitive_boolean$75$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.boolean'
+	);
+};
+const type_primitive_character$77$body = (input: PathInput<RustMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 77;
 };
-const type_primitive_floating_float32$73 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
+const type_primitive_character$77 = (input: PathInput<RustMap, 'type.primitive.character'>) => {
+	return commentedBuild(
+		type_primitive_character$77$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.character'
+	);
+};
+const type_primitive_floating_float32$73$body = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 73;
 };
-const type_primitive_floating_float64$74 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
+const type_primitive_floating_float32$73 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
+	return commentedBuild(
+		type_primitive_floating_float32$73$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.floating.float32'
+	);
+};
+const type_primitive_floating_float64$74$body = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 74;
 };
-const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
+const type_primitive_floating_float64$74 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
+	return commentedBuild(
+		type_primitive_floating_float64$74$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.floating.float64'
+	);
+};
+const type_primitive_integral_int128$69$body = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	refuseUnheld('type.primitive.integral.int128', input, ['$value']);
 	return 69;
 };
-const type_primitive_integral_int128$70 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
+const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
+	return commentedBuild(
+		type_primitive_integral_int128$69$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int128'
+	);
+};
+const type_primitive_integral_int128$70$body = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	refuseUnheld('type.primitive.integral.int128', input, ['$value']);
 	return 70;
 };
-const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
+const type_primitive_integral_int128$70 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
+	return commentedBuild(
+		type_primitive_integral_int128$70$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int128'
+	);
+};
+const type_primitive_integral_int16$63$body = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 63;
 };
-const type_primitive_integral_int16$64 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
+const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
+	return commentedBuild(
+		type_primitive_integral_int16$63$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int16'
+	);
+};
+const type_primitive_integral_int16$64$body = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 64;
 };
-const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
+const type_primitive_integral_int16$64 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
+	return commentedBuild(
+		type_primitive_integral_int16$64$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int16'
+	);
+};
+const type_primitive_integral_int32$65$body = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 65;
 };
-const type_primitive_integral_int32$66 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
+const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
+	return commentedBuild(
+		type_primitive_integral_int32$65$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int32'
+	);
+};
+const type_primitive_integral_int32$66$body = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 66;
 };
-const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
+const type_primitive_integral_int32$66 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
+	return commentedBuild(
+		type_primitive_integral_int32$66$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int32'
+	);
+};
+const type_primitive_integral_int64$67$body = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 67;
 };
-const type_primitive_integral_int64$68 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
+const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
+	return commentedBuild(
+		type_primitive_integral_int64$67$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int64'
+	);
+};
+const type_primitive_integral_int64$68$body = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 68;
 };
-const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
+const type_primitive_integral_int64$68 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
+	return commentedBuild(
+		type_primitive_integral_int64$68$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int64'
+	);
+};
+const type_primitive_integral_int8$61$body = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 61;
 };
-const type_primitive_integral_int8$62 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
+const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
+	return commentedBuild(
+		type_primitive_integral_int8$61$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int8'
+	);
+};
+const type_primitive_integral_int8$62$body = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 62;
 };
-const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
+const type_primitive_integral_int8$62 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
+	return commentedBuild(
+		type_primitive_integral_int8$62$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int8'
+	);
+};
+const type_primitive_integral_size$71$body = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 71;
 };
-const type_primitive_integral_size$72 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
+const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
+	return commentedBuild(
+		type_primitive_integral_size$71$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.size'
+	);
+};
+const type_primitive_integral_size$72$body = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 72;
 };
-const type_primitive_never$254 = (input: PathInput<RustMap, 'type.primitive.never'>) => {
+const type_primitive_integral_size$72 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
+	return commentedBuild(
+		type_primitive_integral_size$72$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.size'
+	);
+};
+const type_primitive_never$254$body = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	refuseUnheld('type.primitive.never', input);
 	return 254;
 };
-const type_primitive_string$76 = (input: PathInput<RustMap, 'type.primitive.string'>) => {
+const type_primitive_never$254 = (input: PathInput<RustMap, 'type.primitive.never'>) => {
+	return commentedBuild(type_primitive_never$254$body(input), input, commentNodes, isStructure, 'type.primitive.never');
+};
+const type_primitive_string$76$body = (input: PathInput<RustMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 76;
+};
+const type_primitive_string$76 = (input: PathInput<RustMap, 'type.primitive.string'>) => {
+	return commentedBuild(
+		type_primitive_string$76$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.string'
+	);
 };
 function attribute<const I>(
 	input: StatedInput<I, ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>, RustMap, 'attribute'>
@@ -214689,7 +217984,8 @@ function identifier(input: PathInput<RustMap, 'identifier'> | identifier$Name, .
 	refuseOtherPath('identifier', one, true);
 	refuseUnheld('identifier', one, ['$value']);
 	if (typeof one === 'string') return identifier_simple(one);
-	if (typeof one.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: one.$value });
+	if (typeof one.$value === 'string')
+		return identifier_simple({ $path: 'identifier.simple', $value: one.$value, $trivia: one.$trivia });
 	throw noFormBuildsError('rust', 'identifier', one, []);
 }
 
@@ -214697,12 +217993,288 @@ const literal_number = (input: PathInput<RustMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
-		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
+		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value, $trivia: input.$trivia });
 	if (typeof input.$value === 'number')
-		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
+		return literal_number_float({ $path: 'literal.number.float', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('rust', 'literal.number', input, []);
 };
 counted(literal_number, 1);
+const readsAsDoc_comment_line = (text: string) => {
+	return text.startsWith('!') || (text.startsWith('/') && !text.startsWith('//'));
+};
+const readsAsDoc_comment_block = (text: string) => {
+	const whole = text + '*/';
+	return whole.startsWith('!') || (whole.startsWith('*') && !whole.startsWith('**') && !whole.startsWith('*/'));
+};
+const isStructure = (kind: number) => {
+	switch (kind) {
+		case 1:
+		case 61:
+		case 62:
+		case 63:
+		case 64:
+		case 65:
+		case 66:
+		case 67:
+		case 68:
+		case 69:
+		case 70:
+		case 71:
+		case 72:
+		case 73:
+		case 74:
+		case 75:
+		case 76:
+		case 77:
+		case 118:
+		case 119:
+		case 128:
+		case 129:
+		case 130:
+		case 131:
+		case 143:
+		case 144:
+		case 145:
+		case 146:
+		case 147:
+		case 148:
+		case 149:
+		case 150:
+		case 151:
+		case 152:
+		case 153:
+		case 154:
+		case 155:
+		case 156:
+		case 159:
+		case 162:
+		case 164:
+		case 179:
+		case 181:
+		case 184:
+		case 187:
+		case 188:
+		case 191:
+		case 195:
+		case 197:
+		case 200:
+		case 201:
+		case 203:
+		case 205:
+		case 207:
+		case 208:
+		case 209:
+		case 210:
+		case 211:
+		case 212:
+		case 215:
+		case 216:
+		case 217:
+		case 219:
+		case 220:
+		case 222:
+		case 223:
+		case 224:
+		case 225:
+		case 226:
+		case 228:
+		case 229:
+		case 230:
+		case 231:
+		case 233:
+		case 234:
+		case 235:
+		case 239:
+		case 240:
+		case 241:
+		case 243:
+		case 244:
+		case 245:
+		case 246:
+		case 247:
+		case 248:
+		case 249:
+		case 251:
+		case 252:
+		case 254:
+		case 255:
+		case 256:
+		case 259:
+		case 263:
+		case 264:
+		case 265:
+		case 267:
+		case 268:
+		case 270:
+		case 271:
+		case 272:
+		case 273:
+		case 274:
+		case 275:
+		case 276:
+		case 279:
+		case 280:
+		case 281:
+		case 282:
+		case 284:
+		case 285:
+		case 286:
+		case 287:
+		case 288:
+		case 289:
+		case 292:
+		case 295:
+		case 297:
+		case 298:
+		case 299:
+		case 300:
+		case 303:
+		case 304:
+		case 305:
+		case 306:
+		case 307:
+		case 308:
+		case 309:
+		case 310:
+		case 311:
+		case 312:
+		case 313:
+		case 315:
+		case 316:
+		case 317:
+		case 318:
+		case 319:
+		case 321:
+		case 322:
+		case 324:
+		case 325:
+		case 326:
+		case 330:
+		case 332:
+		case 333:
+		case 365:
+		case 367:
+		case 373:
+		case 374:
+		case 377:
+		case 381:
+		case 382:
+		case 383:
+		case 384:
+		case 385:
+		case 386:
+		case 392:
+		case 393:
+		case 394:
+		case 395:
+		case 396:
+		case 397:
+		case 398:
+		case 399:
+		case 401:
+		case 402:
+		case 403:
+		case 404:
+		case 406:
+		case 407:
+		case 414:
+		case 415:
+		case 416:
+		case 417:
+		case 418:
+		case 419:
+		case 420:
+		case 421:
+		case 422:
+		case 423:
+		case 424:
+		case 425:
+		case 426:
+		case 427:
+		case 428:
+		case 429:
+		case 430:
+		case 433:
+		case 434:
+		case 435:
+		case 437:
+		case 440:
+		case 441:
+		case 444:
+		case 449:
+		case 451:
+		case 452:
+		case 453:
+		case 454:
+		case 455:
+		case 459:
+		case 497:
+		case 498:
+		case 501:
+		case 502:
+		case 503:
+		case 504:
+		case 505:
+			return true;
+		default:
+			return false;
+	}
+};
+const commentNodes = (comment: any) => {
+	if (comment.$path === undefined) return [comment];
+	switch (comment.$path) {
+		case 'comment.line':
+			return [comment_line(comment)];
+		case 'comment.block':
+			return firstWritten(
+				() => [comment_block(comment)],
+				() =>
+					blockLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.line.doc':
+			return firstWritten(
+				() => [comment_line_doc(comment)],
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+				() =>
+					commentLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.block.doc':
+			return firstWritten(
+				() => [comment_block_doc(comment)],
+				() =>
+					blockLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.line.doc.inner':
+			return firstWritten(
+				() => [comment_line_doc_inner(comment)],
+				() => [comment_line_doc({ $path: 'comment.line.doc', $value: comment.$value })],
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+				() =>
+					commentLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.block.doc.inner':
+			return firstWritten(
+				() => [comment_block_doc_inner(comment)],
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
+				() =>
+					blockLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.html':
+			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
+		default:
+			return unbuilt('$trivia', comment);
+	}
+};
 export const portableBuild = {
 	attribute: attribute,
 	clause: {

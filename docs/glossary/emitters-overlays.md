@@ -140,7 +140,7 @@ A child test as the predicate that compiles it: a text test is `eq`, an excludin
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::slotSubjectOf`
 
-`SlotSubjectOf` over an assembled node map: a kind's slot, found by its model name, by its number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), keyed by the kind's stamped id, the numbering the query slot table carries too (`client-utils.ts::querySlotRows`).
+`SlotSubjectOf` over an assembled node map: a kind's slot, found by its model name, by its number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), keyed by the kind's stamped id, the numbering the language's slot functions answer with too (`client-utils.ts::querySlotRows`).
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::SlotSubjectOf`
 
@@ -184,7 +184,7 @@ The keyword a slot of a kind holds the presence of, or nothing for any other slo
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::presenceKeywordOf`
 
-`PresenceKeywordOf` over an assembled node map: a kind's slot, found by its model name, read by `shared.ts::keywordPresenceValue`, the fact the query slot table stamps too (`client-utils.ts::querySlotRows`).
+`PresenceKeywordOf` over an assembled node map: a kind's slot, found by its model name, read by `shared.ts::keywordPresenceValue`, the fact the language's slot functions answer with too (`client-utils.ts::querySlotRows`).
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::TypeOf`
 
@@ -245,6 +245,10 @@ The read claims that test a node's own text, by path and kind id. A kind's claim
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::distinctReadEntries`
 
 The read entries an emitter writes, each read once: the first, in the order given, of the entries that share a vocabulary path, a container list (`claim.within`) and their tested facts (`routes.ts::testedFactsOf`), refining every path any of them refines (`ReadEntry.refines`). Two claims can read a kind alike, a claim on the name a kind is shown as beside the kind's own claim; the routes keep both, since each claim's placement is accounted from its entries, and the node model's read list (`emitPortableNodeModel`) and the surface's read records (`emitPortableSurface`) write their read once.
+
+### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::commentTextsOf`
+
+For each comment path and kind, what stands in the kind's content that is no part of the comment's text: a doc path's mark, which its claim's `#match?` states as a literal opening and which follows the kind's own opener there, and the line break of a kind that ends at one (`lineTerminated`). A doc claim that tests no text claims a kind whose mark is a token of its own. A doc claim whose literal opening states no mark stops generation, since the text could not be told from the mark. A plain comment path (`comment.line`, `comment.block`) also states where its text would read as a doc comment (`plainDocStartsOf`), which a build keeps plain with a space in front, and the mark that closes the kind, which that test reads after the text.
 
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::modifierPlansOf`
 
@@ -730,11 +734,11 @@ The nodes a route passes on its way to what it reads are checked too (`portable-
 
 What the emitters of a grammar's portable read modules share: `codeKit` with constant folding, the import bookkeeping, kind sets of more than three kinds as shared `switch` functions, called in a test (`kindIn`) or named as one (`kindTest`), the slot reads, and query plans compiled into plain expressions over the value helpers. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
 
-A slot only a native reader reaches is read through `nativeSlots` where the module names the source of it (`imports.natives`), and through `storedSlotRead` where it does not, so a module that a descriptor loads does not load the wrap module.
+A slot only a native reader reaches is read through `storedSlotRead`, which asks the node's storage for the reader, so the module imports no storage module and one module serves both storages.
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::ReadImports`
 
-The modules an emitted read module imports from: the value helpers, and, where it uses them, the native slot readers and the path module.
+The modules an emitted read module imports from: the value helpers, and, where it uses it, the path module.
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::Reached`
 
@@ -943,3 +947,20 @@ The read tests of a path's claims on a kind.
 ### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::modifierPlanned`
 
 Whether a kind's modifier has a read plan.
+
+### `packages/codegen/src/emitters/overlays/portable/slot-layouts.ts::slotLayoutsOf`
+
+The slots a language's portable build moves carried comments by. Only a language that ends a statement at a line end gets them.
+
+A list a route reaches is written one item per line where its items default to a newline, where its separator can be a line end, where its holder indents it, or where every item holds an indented body. A single value also counts as written one item per line where it starts a line and nothing else stands on it: the route enters such a list, and every holder below holds nothing but the slot. A python docstring is one.
+
+A list is `bracket` where its holder, or a place along the route, stands it between brackets, and `ownBrackets` where every value the route ends at brings its own (the arguments of a call, which are an argument list or a generator, each in parentheses). A slot with both answers is `ownBrackets`. Every form the route can take there must have them, since the builder may write any of them: one bracketed form of a python `with` says nothing about the bare one. A quoted list holds no comment and counts for nothing. A route straight into a place that holds the values outside a list shows they can be written without brackets, so a bracketed slot with one counts as neither.
+
+Where brackets join lines (`bracketsJoinLines`: python), a single value between brackets counts as bracketed too, as a parenthesized condition or a comprehension's body. Typescript refuses a line end between some tokens inside brackets as well (`yield x`, `x++`), and go's newline rule applies inside parentheses, so they take only lists.
+
+A route that counts as none of these is still recorded at its path where its name has an answer elsewhere, as bracketed or as neither, so that one path's answer is never read at another: an if statement's `alternative` is written on its own line, a conditional expression's is not.
+
+`lineKinds` are the kinds a value may start a line with wherever it is placed: kinds only `statement.` and `declaration.` paths build, that a list written one item per line takes. A parameter, an import's `a as b` or an expression can stand in the middle of a line, and is none.
+
+A slot name that means the same on every path is listed once. One that differs is listed by path instead, with each shortened end of a path whose paths all agree, so a structure that shortens its `$path` reads as the full one; a structure that leaves the `$path` out moves such a comment further up, which never changes the code's meaning.
+

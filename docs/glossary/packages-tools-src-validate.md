@@ -281,7 +281,7 @@ The upstream judge for a grammar name: the parser in `.smtree/upstream.wasm`, th
 
 ### `packages/tools/src/validate/common.ts::readNodeOf`
 
-The grammar's wrapped read, built from the generated wrap module's `wrapNode` and `hydrate`: the root, or the node a coordinate names, read `depth` levels down and wrapped, so nodes arrive under their source kind. The wrap module is required (`requireGrammarModule`): a module that cannot load, or lacks either export, throws, and each validator turns that into its failed run.
+The grammar's viewed read (`readersOver`): the root, or the node a coordinate names, read `depth` levels down and viewed, so nodes arrive under their source kind. Both views modules, of records and of objects, are required (`requireGrammarModule`): a module that cannot load, or lacks its `viewNode`, throws, and each validator turns that into its failed run.
 
 ### `packages/tools/src/validate/common.ts::SeatTable`
 
@@ -1126,6 +1126,8 @@ A read leaf whose stored kind differs from the kind the corpus shows (an in-plac
 
 An occurrence the read holds no node for is not a failure. The walk finds the first occurrence of each kind in the WASM tree, and when the native read has no node at its span, `unreadReason` names the model fact that explains it: inside an extra (`native-read-dropped-extra`, reported as trivia); under a parent the model stores as its text (`folded-into-parent-text`, a parent of `factoryShape` `text`, such as regex `zero_or_more` holding its `lazy` `?`); or a grammar symbol the model stores as its kind id (`read-as-unit-variant`, `isUnitModelType`, such as the `\-` a regex class reads as `bslash_dash`). An extra is reported as trivia. Any other kind is retried in later entries, so it is tested directly wherever some entry reads it as a node. A kind no entry reads as a node did not leave the grammar, it is stored inside its parent, so after the walk it is tested through the nearest ancestor of its first occurrence that the read holds, and that ancestor's result is credited to it; it counts toward the total like any tested kind. Each tested kind is one case, under its own name, and `total` and `casesByKind` are read from that one count (`KindCases`); a kind put back to be retried leaves it. An occurrence none of these explains stays an error.
 
+The read and the loose builders belong to one engine storing nodes as objects, whatever storage the run reads, while the strict builders run on the run's storage: a loose builder is handed the read node itself, which an arena engine's builders refuse, and the strict builder is handed plain data materialized from it. So an arena run compares a loose build of object nodes with a strict build of records.
+
 Each occurrence is compared by `validateAt`, which looks the node up by the kind it is read as and credits the pass or error to the kind being tested; the two differ only when an ancestor stands in.
 
 The factory side's config comes from the read node's `materialize` copy, converted by `nodeToConfig` with the read tree and `hydrate`, so each child is built by its own factory and a builder is given nodes, never a materialized copy.
@@ -1154,7 +1156,7 @@ Reads the grammar's reparse hosts from its node model once; `wrapForReparse` rea
 
 ### `packages/tools/src/validate/factory-storage.ts::loadFactoryModuleForGrammar`
 
-Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, the folds the node model records, and the wrapped read (`readNodeOf`). A node whose display is a fold rebuilds through the display's builder, and a fold with no builder fails its row, where any other kind with none is skipped; a copy shown as its source is a fold though its display and storage names are one. Every artifact is required, so a missing module, a module without its declared exports, or a failing types or wrap module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
+Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, the folds the node model records, and the viewed read (`readNodeOf`). A node whose display is a fold rebuilds through the display's builder, and a fold with no builder fails its row, where any other kind with none is skipped; a copy shown as its source is a fold though its display and storage names are one. Every artifact is required, so a missing module, a module without its declared exports, or a failing types or views module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
 
 ### `packages/tools/src/validate/factory-storage.ts::buildFactoryUntypedNode`
 
@@ -1170,11 +1172,11 @@ One stored value of a node as the storage comparison reads it: `$text` through `
 
 ### `packages/tools/src/grammar-internals.ts::Hydrate`
 
-The signature of a grammar's generated `hydrate` (`wrap.ts`): a stored value as an accessor would return it, a coordinate read `depth` levels down through the given tree and wrapped.
+The signature of `hydrate` over a grammar's views: a stored value as an accessor would return it, a coordinate read `depth` levels down through the given tree and viewed.
 
 ### `packages/tools/src/validate/common.ts::hydrateOf`
 
-The generated wrap module's `hydrate`, from the required module, so a validator hydrates read data on the same path as the accessors.
+The `hydrate` of `readersOver` for a grammar, so a validator hydrates read data on the same path as the accessors.
 
 ### `packages/tools/src/validate/gap-census.ts::adjacentPairs`
 
@@ -1318,7 +1320,7 @@ The key a config holds a kind's slot under: the slot's model name, read from the
 
 ### `packages/tools/src/validate/common.ts::slotAccessorOf`
 
-A kind's slots for the tools' walkers (`slotValuesOf`, and through it `materialize`, `walkWrappedTree`, the exercise walker's `collectChildren` and the gap census), keyed by the node's stamped kind id through `kindNameFromId` (`KindSlots`): each storage key to the accessor that reads it, from the loaded model (`LoadedNodeModel.slotAccessors`, built from `storageKeyOf` and `slotPropertyName`), and whether the kind is a list whose delimiter is chosen per instance (`LoadedNodeModel.listDefaults`). A walker reads every slot through its accessor, so object nodes and record views give the same values; a stored member the model has no slot for is data and is copied as it is. A kind the model does not have throws, naming the kind, and so does a slot the node stores but has no model-named reader for: the model and the generated node disagree. No walker derives an accessor name from a storage key. `loadSlotAccessorOf` builds it for a grammar from its model and `KIND_NAMES`.
+A kind's slots for the tools' walkers (`slotValuesOf`, and through it `materialize`, `walkWrappedTree`, the exercise walker's `collectChildren` and the gap census), keyed by the node's stamped kind id through `kindNameFromId` (`KindSlots`): each storage key to the accessor that reads it, from the language's slot functions (`LanguageSlots`), which it also carries as `slots`, and whether the kind is a list whose delimiter is chosen per instance (`LoadedNodeModel.listDefaults`). A walker reads every slot through its accessor, so object nodes and record views give the same values; a stored member the model has no slot for is data and is copied as it is. A kind the model does not have throws, naming the kind, and so does a slot the node stores but has no model-named reader for: the model and the generated node disagree. No walker derives an accessor name from a storage key. `loadSlotAccessorOf` builds it for a grammar from its model and `KIND_NAMES`.
 
 ### `packages/tools/src/validate/common.ts::slotNameOf`
 
@@ -1848,6 +1850,10 @@ Whether two texts carry the same spelled meaning under a delimiter spelling: the
 
 A grammar's engine of the named node storage, built with `createEngine`'s default options, for a check that reads one source through both storages side by side (`storage-parity`). It refuses a stale binary and a debug build as `loadNativeEngine` does, but it is not cached and takes neither validation's storage nor its `verifyStructure: 'runtime'`: a comparison of the storages is made on the engine a caller gets by default. The caller disposes it.
 
+### `packages/tools/src/validate/common.ts::loadObjectEngine`
+
+The cached engine of a grammar that stores nodes as objects, whatever storage the run reads, with the checks and render options of `loadNativeEngine`'s. The `from` check reads through it and runs its loose builders in it; `disposeNativeEngines` disposes it with the others.
+
 ### `packages/tools/src/validate/common.ts::loadAdoptingEngine`
 
 The cached native engine the read-render-parse check uses. Its parses adopt each source's style as the engine's options (`adoptStyle`), so it is cached apart from `loadNativeEngine`'s engine, whose options the other validators rely on.
@@ -2105,6 +2111,14 @@ The places where a grammar map does not fit the vocabulary: each `fitsNoDefault`
 ### `packages/tools/src/portable/misfits.ts::portableMisfits`
 
 A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.
+
+### `packages/tools/src/portable/input-census.ts::readsByPath`
+
+The structures the reads of a grammar's corpus hold, by path: every `$path` structure with no node in it, one for each shape a path reads in (which slots it has and what kind of value each holds), the shortest of each shape, shortest first. It is where the inputs of a census over build functions come from, so that they are inputs a caller could have.
+
+### `packages/tools/src/portable/input-census.ts::functionsByPath`
+
+The build functions of a portable engine by dotted path, families and their members alike.
 
 ### `packages/tools/src/portable/input-census.ts::inputCensus`
 

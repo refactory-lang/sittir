@@ -1080,6 +1080,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -1444,6 +1445,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -1923,6 +1925,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -3436,6 +3439,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -4127,6 +4131,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -5641,6 +5646,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -6192,6 +6198,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -6731,6 +6738,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -7291,6 +7299,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -7852,6 +7861,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -10780,6 +10790,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -11185,6 +11196,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -11578,6 +11590,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -11992,6 +12005,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -12407,6 +12421,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -14003,6 +14018,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -14344,6 +14360,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -14695,6 +14712,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -15046,6 +15064,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -24190,6 +24209,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -24968,6 +24988,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -25734,6 +25755,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -26521,6 +26543,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -27309,6 +27332,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -35177,6 +35201,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -35966,6 +35991,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -36742,6 +36768,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -37539,6 +37566,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -38337,6 +38365,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -44818,6 +44847,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -45139,6 +45169,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -45468,6 +45499,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -45760,6 +45792,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -53612,6 +53645,7 @@
 										},
 										{
 											"builder": "classBodyMemberMethodSig",
+											"terminated": true,
 											"key": "methodSignature"
 										}
 									]
@@ -53644,6 +53678,7 @@
 										},
 										{
 											"builder": "classBodyMemberDeclaration",
+											"terminated": true,
 											"key": "member"
 										}
 									]
@@ -54227,6 +54262,7 @@
 										},
 										{
 											"builder": "classBodyMemberMethodSig",
+											"terminated": true,
 											"key": "methodSignature"
 										}
 									]
@@ -54259,6 +54295,7 @@
 										},
 										{
 											"builder": "classBodyMemberDeclaration",
+											"terminated": true,
 											"key": "member"
 										}
 									]
@@ -69837,6 +69874,7 @@
 										},
 										{
 											"builder": "classBodyMemberMethodSig",
+											"terminated": true,
 											"key": "methodSignature"
 										}
 									]
@@ -69869,6 +69907,7 @@
 										},
 										{
 											"builder": "classBodyMemberDeclaration",
+											"terminated": true,
 											"key": "member"
 										}
 									]
@@ -71303,6 +71342,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -71987,6 +72027,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -73391,6 +73432,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -76214,6 +76256,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -79292,6 +79335,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -80608,6 +80652,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -80885,6 +80930,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -81149,6 +81195,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 211
 										}
@@ -81380,6 +81427,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 211
 										}
@@ -81844,6 +81892,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -82425,6 +82474,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -82663,6 +82713,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 211
 										}
@@ -82973,6 +83024,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -83211,6 +83263,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 211
 										}
@@ -83661,6 +83714,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -83899,6 +83953,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 211
 										}
@@ -84374,6 +84429,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -84612,6 +84668,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 211
 										}
@@ -84949,6 +85006,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -85187,6 +85245,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 211
 										}
@@ -85585,6 +85644,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -86076,6 +86136,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -86350,6 +86411,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -104702,5 +104764,460 @@
 			"object": 63,
 			"bigint": 72
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.block.doc": {
+			"134": {
+				"mark": "*"
+			}
+		},
+		"comment.block": {
+			"134": {
+				"docStarts": [
+					{
+						"opens": "*",
+						"unless": [
+							"*/"
+						]
+					}
+				],
+				"close": "*/"
+			}
+		},
+		"comment.line": {
+			"133": {
+				"lineEnd": true
+			}
+		},
+		"comment.html": {
+			"173": {
+				"lineEnd": true
+			}
+		}
+	},
+	"slotLayouts": {
+		"lines": [
+			"cases",
+			"finalizer",
+			"members",
+			"statements"
+		],
+		"bracket": [
+			"properties"
+		],
+		"ownBrackets": [
+			"typeParameters"
+		],
+		"byPath": {
+			"alternative": {
+				"lines": [
+					"if",
+					"statement.if"
+				],
+				"bracket": [],
+				"ownBrackets": []
+			},
+			"arguments": {
+				"lines": [],
+				"bracket": [
+					"attribute",
+					"call",
+					"call.construct",
+					"call.member",
+					"construct",
+					"expression.call",
+					"expression.call.construct",
+					"expression.call.member",
+					"member"
+				],
+				"ownBrackets": []
+			},
+			"attributes": {
+				"lines": [
+					"abstract",
+					"abstract.private",
+					"abstract.protected",
+					"abstract.public",
+					"assignment",
+					"class",
+					"constructor",
+					"constructor.private",
+					"constructor.protected",
+					"constructor.public",
+					"constructor.signature",
+					"constructor.signature.private",
+					"constructor.signature.protected",
+					"constructor.signature.public",
+					"declaration.member.constructor",
+					"declaration.member.constructor.private",
+					"declaration.member.constructor.protected",
+					"declaration.member.constructor.public",
+					"declaration.member.constructor.signature",
+					"declaration.member.constructor.signature.private",
+					"declaration.member.constructor.signature.protected",
+					"declaration.member.constructor.signature.public",
+					"declaration.member.field",
+					"declaration.member.field.definite",
+					"declaration.member.field.definite.private",
+					"declaration.member.field.definite.private_name",
+					"declaration.member.field.definite.protected",
+					"declaration.member.field.definite.public",
+					"declaration.member.field.optional",
+					"declaration.member.field.optional.private",
+					"declaration.member.field.optional.private_name",
+					"declaration.member.field.optional.protected",
+					"declaration.member.field.optional.public",
+					"declaration.member.field.private",
+					"declaration.member.field.private_name",
+					"declaration.member.field.protected",
+					"declaration.member.field.public",
+					"declaration.member.property",
+					"declaration.member.property.definite",
+					"declaration.member.property.definite.private",
+					"declaration.member.property.definite.private_name",
+					"declaration.member.property.definite.protected",
+					"declaration.member.property.definite.public",
+					"declaration.member.property.private",
+					"declaration.member.property.private_name",
+					"declaration.member.property.protected",
+					"declaration.member.property.public",
+					"declaration.member.property.signature.abstract",
+					"declaration.member.property.signature.abstract.private",
+					"declaration.member.property.signature.abstract.protected",
+					"declaration.member.property.signature.abstract.public",
+					"declaration.type.class",
+					"default",
+					"definite",
+					"definite.private",
+					"definite.private_name",
+					"definite.protected",
+					"definite.public",
+					"export",
+					"export.assignment",
+					"export.default",
+					"expression.class",
+					"field",
+					"field.definite",
+					"field.definite.private",
+					"field.definite.private_name",
+					"field.definite.protected",
+					"field.definite.public",
+					"field.optional",
+					"field.optional.private",
+					"field.optional.private_name",
+					"field.optional.protected",
+					"field.optional.public",
+					"field.private",
+					"field.private_name",
+					"field.protected",
+					"field.public",
+					"member.constructor",
+					"member.constructor.private",
+					"member.constructor.protected",
+					"member.constructor.public",
+					"member.constructor.signature",
+					"member.constructor.signature.private",
+					"member.constructor.signature.protected",
+					"member.constructor.signature.public",
+					"member.field",
+					"member.field.definite",
+					"member.field.definite.private",
+					"member.field.definite.private_name",
+					"member.field.definite.protected",
+					"member.field.definite.public",
+					"member.field.optional",
+					"member.field.optional.private",
+					"member.field.optional.private_name",
+					"member.field.optional.protected",
+					"member.field.optional.public",
+					"member.field.private",
+					"member.field.private_name",
+					"member.field.protected",
+					"member.field.public",
+					"member.property",
+					"member.property.definite",
+					"member.property.definite.private",
+					"member.property.definite.private_name",
+					"member.property.definite.protected",
+					"member.property.definite.public",
+					"member.property.private",
+					"member.property.private_name",
+					"member.property.protected",
+					"member.property.public",
+					"member.property.signature.abstract",
+					"member.property.signature.abstract.private",
+					"member.property.signature.abstract.protected",
+					"member.property.signature.abstract.public",
+					"optional",
+					"optional.private",
+					"optional.private_name",
+					"optional.protected",
+					"optional.public",
+					"private_name",
+					"property",
+					"property.definite",
+					"property.definite.private",
+					"property.definite.private_name",
+					"property.definite.protected",
+					"property.definite.public",
+					"property.private",
+					"property.private_name",
+					"property.protected",
+					"property.public",
+					"property.signature.abstract",
+					"property.signature.abstract.private",
+					"property.signature.abstract.protected",
+					"property.signature.abstract.public",
+					"signature",
+					"signature.abstract",
+					"signature.abstract.private",
+					"signature.abstract.protected",
+					"signature.abstract.public",
+					"signature.private",
+					"signature.protected",
+					"signature.public",
+					"statement.export",
+					"statement.export.assignment",
+					"statement.export.default",
+					"type.class"
+				],
+				"bracket": [
+					"call.import",
+					"expression.call.import",
+					"type.expression.call.import"
+				],
+				"ownBrackets": []
+			},
+			"elements": {
+				"lines": [],
+				"bracket": [
+					"attributes",
+					"attributes.legacy",
+					"clause.import.attributes",
+					"clause.import.attributes.legacy",
+					"collection.list",
+					"expression.collection.list",
+					"import.attributes",
+					"import.attributes.legacy",
+					"legacy",
+					"list",
+					"pattern.expression.collection.list"
+				],
+				"ownBrackets": []
+			},
+			"parameters": {
+				"lines": [],
+				"bracket": [
+					"abstract",
+					"abstract.private",
+					"abstract.protected",
+					"abstract.public",
+					"call",
+					"construct",
+					"constructor",
+					"constructor.private",
+					"constructor.protected",
+					"constructor.public",
+					"constructor.signature",
+					"constructor.signature.private",
+					"constructor.signature.protected",
+					"constructor.signature.public",
+					"declaration.function",
+					"declaration.function.signature",
+					"declaration.member.constructor",
+					"declaration.member.constructor.private",
+					"declaration.member.constructor.protected",
+					"declaration.member.constructor.public",
+					"declaration.member.constructor.signature",
+					"declaration.member.constructor.signature.private",
+					"declaration.member.constructor.signature.protected",
+					"declaration.member.constructor.signature.public",
+					"declaration.member.method",
+					"declaration.member.method.private",
+					"declaration.member.method.private_name",
+					"declaration.member.method.protected",
+					"declaration.member.method.public",
+					"declaration.member.method.signature",
+					"declaration.member.method.signature.abstract",
+					"declaration.member.method.signature.abstract.private",
+					"declaration.member.method.signature.abstract.protected",
+					"declaration.member.method.signature.abstract.public",
+					"declaration.member.method.signature.private",
+					"declaration.member.method.signature.private_name",
+					"declaration.member.method.signature.protected",
+					"declaration.member.method.signature.public",
+					"declaration.member.method.signature.static",
+					"declaration.member.method.signature.static.private",
+					"declaration.member.method.signature.static.private_name",
+					"declaration.member.method.signature.static.protected",
+					"declaration.member.method.signature.static.public",
+					"declaration.member.method.static",
+					"declaration.member.method.static.private",
+					"declaration.member.method.static.private_name",
+					"declaration.member.method.static.protected",
+					"declaration.member.method.static.public",
+					"declaration.member.signature.call",
+					"declaration.member.signature.construct",
+					"expression.function",
+					"expression.function.constructor",
+					"function",
+					"function.constructor",
+					"function.signature",
+					"member.constructor",
+					"member.constructor.private",
+					"member.constructor.protected",
+					"member.constructor.public",
+					"member.constructor.signature",
+					"member.constructor.signature.private",
+					"member.constructor.signature.protected",
+					"member.constructor.signature.public",
+					"member.method",
+					"member.method.private",
+					"member.method.private_name",
+					"member.method.protected",
+					"member.method.public",
+					"member.method.signature",
+					"member.method.signature.abstract",
+					"member.method.signature.abstract.private",
+					"member.method.signature.abstract.protected",
+					"member.method.signature.abstract.public",
+					"member.method.signature.private",
+					"member.method.signature.private_name",
+					"member.method.signature.protected",
+					"member.method.signature.public",
+					"member.method.signature.static",
+					"member.method.signature.static.private",
+					"member.method.signature.static.private_name",
+					"member.method.signature.static.protected",
+					"member.method.signature.static.public",
+					"member.method.static",
+					"member.method.static.private",
+					"member.method.static.private_name",
+					"member.method.static.protected",
+					"member.method.static.public",
+					"member.signature.call",
+					"member.signature.construct",
+					"method",
+					"method.private",
+					"method.private_name",
+					"method.protected",
+					"method.public",
+					"method.signature",
+					"method.signature.abstract",
+					"method.signature.abstract.private",
+					"method.signature.abstract.protected",
+					"method.signature.abstract.public",
+					"method.signature.private",
+					"method.signature.private_name",
+					"method.signature.protected",
+					"method.signature.public",
+					"method.signature.static",
+					"method.signature.static.private",
+					"method.signature.static.private_name",
+					"method.signature.static.protected",
+					"method.signature.static.public",
+					"method.static",
+					"method.static.private",
+					"method.static.private_name",
+					"method.static.protected",
+					"method.static.public",
+					"private",
+					"private_name",
+					"protected",
+					"public",
+					"signature",
+					"signature.abstract",
+					"signature.abstract.private",
+					"signature.abstract.protected",
+					"signature.abstract.public",
+					"signature.call",
+					"signature.construct",
+					"signature.private",
+					"signature.private_name",
+					"signature.protected",
+					"signature.public",
+					"signature.static",
+					"signature.static.private",
+					"signature.static.private_name",
+					"signature.static.protected",
+					"signature.static.public",
+					"static",
+					"static.private",
+					"static.private_name",
+					"static.protected",
+					"static.public",
+					"type.expression.function",
+					"type.expression.function.constructor"
+				],
+				"ownBrackets": []
+			}
+		},
+		"lineKinds": [
+			203,
+			212,
+			213,
+			214,
+			216,
+			218,
+			219,
+			220,
+			221,
+			223,
+			224,
+			225,
+			226,
+			227,
+			228,
+			229,
+			230,
+			231,
+			232,
+			233,
+			251,
+			254,
+			256,
+			294,
+			307,
+			316,
+			317,
+			318,
+			322,
+			324,
+			326,
+			327,
+			363,
+			364,
+			369,
+			370,
+			381,
+			391,
+			411,
+			412,
+			435,
+			487,
+			488,
+			489,
+			490,
+			491,
+			492,
+			494,
+			495,
+			496,
+			497,
+			498,
+			499,
+			500,
+			501,
+			504,
+			505,
+			506,
+			507,
+			508,
+			509,
+			510,
+			511
+		],
+		"frontOnly": false,
+		"bracketsJoinLines": false
+	}
 }

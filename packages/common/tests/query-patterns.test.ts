@@ -14,7 +14,7 @@ type Walked = { $query(): { readonly $descendants: { ofType(kind: number): Itera
 const engine = await createEngine(rust);
 afterAll(() => engine.dispose());
 
-const CONTENT = slotSubjects(hooks.querySlots)(engine.kinds.RawStringLiteral, 'stringContent');
+const CONTENT = slotSubjects(hooks.slots)(engine.kinds.RawStringLiteral, 'stringContent');
 
 const literalsOf = (texts: readonly string[]) => {
 	const source = `fn f() {\n${texts.map((text) => `    r#"${text}"#;\n`).join('')}}\n`;

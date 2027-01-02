@@ -58,9 +58,9 @@ import {
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@semmetree/types';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, LanguageSlots, TriviaEntry } from '@semmetree/types';
 import type { TriviaSides } from '@semmetree/common';
-import type { TreeHandle } from '@semmetree/common/utils';
+import { currentHandle, hydrateWith, inTreeEngine, isRecordPosition, type NodeData, type TreeHandle, type ViewNode } from '@semmetree/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
 import { languageByName } from '../languages.ts';
 import {
@@ -207,8 +207,8 @@ export function useValidationRenderOptions(render: ValidationRenderOptions | und
 	validationRender = render;
 }
 
-async function createNativeEngine(grammar: string): Promise<NativeEngine> {
-	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
+async function createNativeEngine(grammar: string, nodeStorage: NodeStorage): Promise<NativeEngine> {
+	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage, render: validationRender }));
 }
 
 export async function storageEngineOf(grammar: string, nodeStorage: NodeStorage): Promise<NativeEngine> {
@@ -239,7 +239,11 @@ export function loadAdoptingEngine(grammar: string): Promise<NativeEngine> {
 	return cachedNativeEngine(grammar, `${grammar} adopting`);
 }
 
-function cachedNativeEngine(grammar: string, key: string): Promise<NativeEngine> {
+export function loadObjectEngine(grammar: string): Promise<NativeEngine> {
+	return cachedNativeEngine(grammar, `${grammar} object`, 'object');
+}
+
+function cachedNativeEngine(grammar: string, key: string, nodeStorage = validationNodeStorage): Promise<NativeEngine> {
 	const binaries = hostBinaryFreshnessFor(REPO_ROOT, grammar);
 	const binaryMtimeMs = binaries.length > 0 ? Math.max(...binaries.map((b) => b.binaryMtimeMs)) : 0;
 
@@ -258,7 +262,7 @@ function cachedNativeEngine(grammar: string, key: string): Promise<NativeEngine>
 
 	assertNativeBinaryFresh(REPO_ROOT, grammar);
 
-	const engine = createNativeEngine(grammar);
+	const engine = createNativeEngine(grammar, nodeStorage);
 	const entry: NonNullable<ReturnType<typeof cachedNativeEngines.get>> = { engine, binaryMtimeMs };
 	cachedNativeEngines.set(key, entry);
 	engine.then(
@@ -444,18 +448,34 @@ export async function upstreamLanguageOf(grammar: string): Promise<ParserLanguag
 	return ofPackage(grammarPackage(assertGrammar(grammar)));
 }
 
-/** The grammar's wrapped read: the root (or the node a coordinate names) read `depth` levels down (one when absent) and wrapped. */
-export async function readNodeOf(grammar: string): Promise<(tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown> {
-	const { wrapNode, hydrate } = await requireGrammarModule(grammar, 'wrap.ts');
-	return (tree, coordinate, depth) => {
+export function readersOver(records: { viewNode(data: unknown, tree: TreeHandle): unknown }, objects: { readonly viewNode: ViewNode }): { readonly read: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown; readonly hydrate: Hydrate } {
+	const viewPlain = (data: NodeData): unknown => {
+		const handle = currentHandle();
+		if (handle !== undefined) Object.assign(handle, { view: objects.viewNode });
+		return objects.viewNode(data, handle, null);
+	};
+	const view = (data: object, tree: TreeHandle): unknown => (isRecordPosition(data) ? records.viewNode(data, tree) : inTreeEngine(tree, () => viewPlain(data as NodeData)));
+	const hydrate = ((value: unknown, tree: TreeHandle, depth?: number) => hydrateWith(value, tree, view, depth)) as Hydrate;
+	const read = (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number): unknown => {
 		if (coordinate !== undefined) return hydrate(coordinate, tree, depth);
 		if (tree.read === undefined) throw new Error('readNodeOf: the tree has no native read');
-		return wrapNode(tree.read(0, depth), tree);
+		return view(tree.read(0, depth) as object, tree);
 	};
+	return { read, hydrate };
+}
+
+async function readersOf(grammar: string): Promise<ReturnType<typeof readersOver>> {
+	const [records, objects] = await Promise.all([requireGrammarModule(grammar, 'records/views.ts'), requireGrammarModule(grammar, 'objects/views.ts')]);
+	return readersOver(records, objects);
+}
+
+/** The grammar's viewed read: the root (or the node a coordinate names) read `depth` levels down (one when absent) and viewed. */
+export async function readNodeOf(grammar: string): Promise<(tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown> {
+	return (await readersOf(grammar)).read;
 }
 
 export async function hydrateOf(grammar: string): Promise<Hydrate> {
-	return (await requireGrammarModule(grammar, 'wrap.ts')).hydrate;
+	return (await readersOf(grammar)).hydrate;
 }
 
 export type SeatTable = Record<string, Record<string, Record<string, Seat>>>;
@@ -1032,11 +1052,11 @@ export function slotValuesOf(
 	onAccessorThrow?: (rec: AccessorThrowRecord) => void
 ): [storageKey: string, value: unknown][] {
 	const storesNone = (key: string): boolean => Object.hasOwn(node, key) && (node as unknown as Record<string, unknown>)[key] === undefined;
-	return readSlotValues(node, accessorOf(node.$type).slots, accessorThrown(node, onAccessorThrow)).map(([key, value]) => [key, Array.isArray(value) && value.length === 0 && storesNone(key) ? undefined : value]);
+	return readSlotValues(node, accessorOf.slots, accessorThrown(node, onAccessorThrow)).map(([key, value]) => [key, Array.isArray(value) && value.length === 0 && storesNone(key) ? undefined : value]);
 }
 
 export function storedSlotValues(node: object, accessorOf: SlotAccessorOf): [storageKey: string, value: unknown][] {
-	return readStoredSlotValues(node, (kind) => accessorOf(kind).slots, hasNumericType(node) ? accessorThrown(node) : undefined);
+	return readStoredSlotValues(node, accessorOf.slots, hasNumericType(node) ? accessorThrown(node) : undefined);
 }
 
 function accessorThrown(node: TypedNode, onAccessorThrow?: (rec: AccessorThrowRecord) => void): (slot: RefusedSlot) => void {
@@ -1048,32 +1068,32 @@ function accessorThrown(node: TypedNode, onAccessorThrow?: (rec: AccessorThrowRe
 
 export interface KindSlots {
 	readonly kind: string;
-	readonly slots: readonly QuerySlotEntry[];
 	readonly accessors: Readonly<Record<string, string>>;
 	readonly separator: boolean;
 	readonly nullary: boolean;
 }
 
-/** A kind's slots, by the node's stamped kind id. */
-export type SlotAccessorOf = (typeId: number) => KindSlots;
+/** A kind's slots, by the node's stamped kind id, and what the language answers about any kind's. */
+export type SlotAccessorOf = ((typeId: number) => KindSlots) & { readonly slots: LanguageSlots };
 
 export function slotAccessorOf(
-	table: QuerySlots,
+	slots: LanguageSlots,
 	model: Pick<LoadedNodeModel, 'factoryShapes' | 'listSeparators'>,
 	kindNameFromId: (id: number) => string | undefined
 ): SlotAccessorOf {
 	const known = new Map<number, KindSlots>();
-	return (typeId) => {
+	const accessorOf = (typeId: number): KindSlots => {
 		const held = known.get(typeId);
 		if (held !== undefined) return held;
 		const kind = kindNameFromId(typeId);
 		if (kind === undefined) throw new Error(`slotAccessorOf: kind id ${typeId} is not in the node model`);
-		const slots = table[typeId] ?? [];
-		const accessors = Object.fromEntries(slots.map(([accessor, , , storageKey]) => [storageKey, accessor]));
-		const read: KindSlots = { kind, slots, accessors, separator: model.listSeparators[kind] !== undefined, nullary: model.factoryShapes[kind] === 'nullary' };
+		const accessors: Record<string, string> = {};
+		slots.visitSlots(typeId, (accessor, storageKey) => (accessors[storageKey] = accessor) !== undefined);
+		const read: KindSlots = { kind, accessors, separator: model.listSeparators[kind] !== undefined, nullary: model.factoryShapes[kind] === 'nullary' };
 		known.set(typeId, read);
 		return read;
 	};
+	return Object.assign(accessorOf, { slots });
 }
 
 /** A kind's slot name as a config builds it and its accessor reads it, from the model's slot name. */
@@ -1086,8 +1106,7 @@ export function slotNameOf(model: Pick<LoadedNodeModel, 'slotAccessors'>): (kind
 }
 
 export async function loadSlotAccessorOf(grammar: string): Promise<SlotAccessorOf> {
-	const { querySlots } = await requireGrammarModule(grammar, 'utils.ts');
-	return slotAccessorOf(querySlots as QuerySlots, await loadNodeModel(grammar), await loadStorageKindNameFromId(grammar));
+	return slotAccessorOf(await requireGrammarModule(grammar, 'slots.ts'), await loadNodeModel(grammar), await loadStorageKindNameFromId(grammar));
 }
 
 export interface TypedNode {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Cond, QuerySlots } from '@semmetree/types';
+import type { SlotTable } from '@semmetree/model/slot-rows';
+import type { Cond } from '@semmetree/types';
 import { queryContext } from './support/query-context.ts';
 
 interface FlagRecorder {
@@ -12,7 +13,7 @@ interface FlagView extends Iterable<unknown> {
 	where(condition: (slots: FlagRecorder) => Cond): FlagView;
 }
 
-const SLOTS = Object.freeze({ 7: [['declarations', 0, undefined, '_declarations']], 42: [] }) as QuerySlots;
+const SLOTS = Object.freeze({ 7: [['declarations', 0, undefined, '_declarations']], 42: [] }) as SlotTable;
 const FLAGS = { kinds: { 42: { static: null } }, slots: { 7: { declarations: { static: { kind: 42 } } } } };
 
 describe("a modifier that depends on the node's context", () => {

@@ -7,6 +7,7 @@ import { createEngine } from '@semmetree/common';
 import { languageByName } from '../../src/languages.ts';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 vi.mock('@semmetree/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
@@ -30,7 +31,7 @@ const CASES = ['python', 'rust', 'typescript'].flatMap((grammar) => (['object', 
 describe.each(CASES)('%s, %s storage: the native delimiter and count leaves read what the read stamps', (grammar, nodeStorage) => {
 	it('for every corpus node whose slot stores a list', async () => {
 		const engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
-		const { querySlots } = await requireGrammarModule(grammar, 'utils.ts');
+		const language = await requireGrammarModule(grammar, 'slots.ts');
 		const { KIND_NAMES } = await requireGrammarModule(grammar, 'types.ts');
 		const reference = nodeStorage === 'arena' ? await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage: 'object' }) : undefined;
 		const misses: string[] = [];
@@ -62,7 +63,7 @@ describe.each(CASES)('%s, %s storage: the native delimiter and count leaves read
 				const holds = (plan: QueryPlan): boolean | undefined => holdsOn(node, plan);
 				const name = KIND_NAMES.get(node.$type);
 				const data = storedOf(node);
-				const stored = (querySlots[node.$type] ?? []).filter(([, , , storage]) => Array.isArray(data[storage]));
+				const stored = slotRowsOf(language, node.$type).filter(([, , , storage]) => Array.isArray(data[storage]));
 				if (stored.length === 0) continue;
 				lists += 1;
 				const stamp = data._delimiter ?? 0;

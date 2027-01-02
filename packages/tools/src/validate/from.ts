@@ -9,6 +9,7 @@
  * No tree-sitter re-parsing needed — pure structural comparison.
  */
 
+import { scopeBuilders } from '@semmetree/common/engine';
 import type { AnyUntypedNode } from '@semmetree/types';
 import { sliceSpan, sourceSpans } from '@semmetree/common';
 import { listSeparatorOf, nodeText, spanOf } from '@semmetree/common/utils';
@@ -24,7 +25,6 @@ import {
 	treeParser,
 	loadKindIdFromName,
 	loadKindNameFromId,
-	buildReadHandle,
 	findFirst,
 	findWrappedNode,
 	hydrateOf,
@@ -39,6 +39,8 @@ import {
 	slotKeyOf,
 	nodeToConfig,
 	loadCoercers,
+	parseNativeTree,
+	loadObjectEngine,
 	loadNodeModel,
 	loadBuilders,
 	loadScopedBuilders,
@@ -232,6 +234,8 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 			trivia: []
 		};
 	}
+	const objects = await loadObjectEngine(grammar);
+	fromMap = scopeBuilders(objects, fromMap);
 	const hydrate = await hydrateOf(grammar);
 	const accessorOf = await loadSlotAccessorOf(grammar);
 
@@ -294,7 +298,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 		let readData: AnyUntypedNode;
 		let readTree: TreeHandle | undefined;
 		try {
-			const handle = await buildReadHandle(grammar, entry.source);
+			const handle = parseNativeTree(objects, entry.source);
 			readTree = handle;
 			const found = findWrappedNode(
 				readNode(handle),

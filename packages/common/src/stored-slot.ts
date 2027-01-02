@@ -153,9 +153,12 @@ export function slotTablesOf(node: object): TreeEngineHandle | undefined {
 export function refusePartOfOpaque(node: object, given: (key: string) => boolean): void {
 	const text = opaqueText(node);
 	if (text === undefined) return;
-	const rows = slotTablesOf(node)?.querySlots[(node as { readonly $type: number }).$type] ?? [];
-	if (rows.every(([, , , key]) => given(key))) return;
-	throw new TypeError(`${notItsSlots(node, text)}, so a change gives all of them: ${rows.map(([accessor]) => accessor).join(', ')}`);
+	const kind = (node as { readonly $type: number }).$type;
+	const slots = slotTablesOf(node)?.slots;
+	if (slots === undefined || slots.visitSlots(kind, (_accessor, key) => given(key))) return;
+	const accessors: string[] = [];
+	slots.visitSlots(kind, (accessor) => accessors.push(accessor) > 0);
+	throw new TypeError(`${notItsSlots(node, text)}, so a change gives all of them: ${accessors.join(', ')}`);
 }
 
 export function storedSlotRead(node: object, accessor: string, storage: string, many?: boolean, view?: ViewNode): unknown {

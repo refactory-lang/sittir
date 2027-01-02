@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { nodeToConfig, type SlotAccessorOf, disposeNativeEngines } from '../validate/common.ts';
+import { nodeToConfig, disposeNativeEngines } from '../validate/common.ts';
+import { slotless } from './helpers/slotless.ts';
 
-const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false });
 import { validateFactoryStorage } from '../validate/factory-storage.ts';
 
 afterAll(disposeNativeEngines);
@@ -39,7 +39,7 @@ describe('nodeToConfig field promotion', () => {
 			} as never,
 			{
 				kindNameFromId,
-				accessorOf,
+				accessorOf: slotless,
 				factorySlots: makeFactorySlots('single_field_parent', {
 					value: {
 						propertyName: 'value',
@@ -61,7 +61,7 @@ describe('nodeToConfig field promotion', () => {
 			} as never,
 			{
 				kindNameFromId,
-				accessorOf,
+				accessorOf: slotless,
 				factorySlots: makeFactorySlots('repeat_field_parent', {
 					items: {
 						propertyName: 'items',

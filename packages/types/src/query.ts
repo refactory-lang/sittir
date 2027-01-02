@@ -1,9 +1,9 @@
 import type { IsBooleanKeyword } from './keyword-presence.ts';
 import type { CountedHintOf, ModifiersHintOf, NarrowTo, SlotModifiersHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
 import type { PortableKind, PortableNamespace } from './portable.ts';
-import type { QueryPlan, QuerySlotEntry, QuerySlotPath, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
+import type { QueryPlan, QuerySlotPath, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
-export type { ItemPlace, QueryPlan, QuerySlotEntry, QuerySlotPath, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
+export type { ItemPlace, LanguageSlots, QueryPlan, QuerySlotPath, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
 /** A language's kind membership: which node types count as a given kind. */
 export interface KindMembership {
@@ -13,12 +13,9 @@ export interface KindMembership {
 	membersOf(kind: number): readonly number[];
 }
 
-/** Each kind's slots, by kind id. */
-export type QuerySlots = Readonly<Record<number, readonly QuerySlotEntry[]>>;
-
 export type NativeSlotReader = (this: object) => unknown;
 
-export type NativeSlots = Readonly<Record<number, Readonly<Record<string, NativeSlotReader>>>>;
+export type NativeSlot = (kind: number, accessor: string) => NativeSlotReader | undefined;
 
 /** Each kind's vocabulary modifiers. */
 export interface QueryModifiers {

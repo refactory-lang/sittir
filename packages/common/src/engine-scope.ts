@@ -1,23 +1,24 @@
 import type { Arena } from './built-arena.ts';
 import type { DraftSession } from './draft.ts';
+import type { DraftFunctions } from './draft-kinds.ts';
 import type {
 	AnyUntypedNode,
 	EngineIdentity,
 	KindMembership,
-	LanguageAPI,
-	LanguageHooks,
-	NativeSlots,
+	LanguageSlots,
+	NativeSlot,
 	NodeCoordinate,
 	NodeStorage,
 	NodeStorageOptions,
 	Pending,
-	QuerySlots,
 	Rendered,
-	StructureTable
+	StructureTable,
+	TriviaFacts
 } from '@semmetree/types';
 import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
+import type { TriviaSides } from './trivia.ts';
 import { decodeTree, isCoordinate, type TreeHandle } from './read.ts';
 
 export interface LiveEngine extends EngineIdentity {
@@ -28,13 +29,14 @@ export interface LiveEngine extends EngineIdentity {
 
 export interface EngineHandle {
 	current: LiveEngine | EngineIdentity;
+	readonly trivia?: TriviaFacts;
 	/** The arena an engine's record builders write into. */
 	arena?: Arena;
 	objects?: ObjectStorage;
 	withNode?: (node: object, setter: string, args: readonly unknown[]) => unknown;
 	editors?: DraftEditors;
-	/** The record builder module the engine's builders dispatch to; without one they build objects. */
-	records?: object;
+	builders?: object;
+	readonly refusedComments?: DraftFunctions['refusedComments'];
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	readonly admitText?: (kind: number, pattern: RegExp, text: string) => void;
@@ -62,10 +64,10 @@ export interface DraftEditors {
 export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
 
 export interface TreeEngineHandle extends EngineHandle {
-	hydrate: LanguageHooks<LanguageAPI>['hydrate'];
+	hydrate: (value: unknown, tree: object) => unknown;
 	readonly view: ViewNode;
-	readonly querySlots: QuerySlots;
-	readonly nativeSlots?: NativeSlots;
+	readonly slots: LanguageSlots;
+	readonly nativeSlot: NativeSlot;
 	readonly structure: StructureTable;
 	readonly membership: KindMembership;
 }
@@ -161,8 +163,68 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 	}
 }
 
+type PendingLeaf = readonly [leaf: object, sides: TriviaSides<unknown>, storage: object];
+
+export const pendingLeaves: PendingLeaf[] = [];
+
+export function commentOncePlaced(leaf: object, sides: TriviaSides<unknown>): void {
+	pendingLeaves.push([leaf, sides, (active!.arena ?? active!.objects)!]);
+}
+
+export function takePendingLeaves(storage: object): readonly (readonly [leaf: object, sides: TriviaSides<unknown>])[] {
+	const own: [leaf: object, sides: TriviaSides<unknown>][] = [];
+	let kept = 0;
+	for (const entry of pendingLeaves) {
+		if (entry[2] === storage) own.push([entry[0], entry[1]]);
+		else pendingLeaves[kept++] = entry;
+	}
+	pendingLeaves.length = kept;
+	return own;
+}
+
+export type Placing = (args: readonly unknown[], ends: ReadonlySet<object>, kind: number | undefined) => readonly unknown[];
+
+export interface PendingPlacing {
+	readonly place: Placing;
+	readonly ends: Set<object>;
+}
+
+const placingTables = new WeakSet<object>();
+
+export function placingBuilds<T extends object>(builds: T): T {
+	placingTables.add(builds);
+	return builds;
+}
+
+export function isPlacingBuilds(builds: object): boolean {
+	return placingTables.has(builds);
+}
+
+let placing: PendingPlacing | undefined;
+
+export function placeOnceBuilt(place: Placing, ends: readonly object[]): void {
+	placing ??= { place, ends: new Set() };
+	for (const entry of ends) placing.ends.add(entry);
+}
+
+export function takePlacing(): PendingPlacing | undefined {
+	const taken = placing;
+	placing = undefined;
+	return taken;
+}
+
+export function restorePlacing(outer: PendingPlacing | undefined): void {
+	placing = outer;
+}
+
 export function currentHandle(): EngineHandle | undefined {
 	return active;
+}
+
+export function viewInScope(data: NodeData): object {
+	const handle = active as TreeEngineHandle | undefined;
+	if (handle === undefined) throw new Error('a read node is viewed through the engine that read its tree, and no engine is in scope');
+	return handle.view(data, handle, null);
 }
 
 export const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
@@ -231,9 +293,12 @@ export function dispatched<F extends (...args: never[]) => unknown>(pick: () => 
 	} as unknown as F;
 }
 
-/** The record builder module of the engine in scope, `undefined` when it builds objects. */
-export function recordBuilders<T extends object>(): T | undefined {
-	return currentHandle()?.records as T | undefined;
+const NO_BUILDERS = 'a builder runs only inside an engine: build through engine.build';
+
+export function engineBuilders<T extends object>(): T {
+	const builders = currentHandle()?.builders;
+	if (builders === undefined) throw new Error(NO_BUILDERS);
+	return builders as T;
 }
 
 /**
@@ -300,12 +365,8 @@ export function hydrateStored(value: unknown): unknown {
 	return handle.hydrate(value, tree);
 }
 
-export function treeSlotTable(tree: object): QuerySlots | undefined {
-	return treeHandles.get(tree)?.querySlots;
-}
-
-export function treeNativeSlots(tree: object): NativeSlots | undefined {
-	return treeHandles.get(tree)?.nativeSlots;
+export function treeSlots(tree: object): LanguageSlots | undefined {
+	return treeHandles.get(tree)?.slots;
 }
 
 /** `value` as an accessor of a node of `tree` returns it, through the engine `tree` is bound to; `value` as it is when none is. */

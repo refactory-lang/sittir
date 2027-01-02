@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { onlyPathOf, slotClaimsOf } from '@semmetree/model/portable-unread';
 import type { PortableReadTable } from '@semmetree/model/portable-read-table';
-import type { QuerySlots } from '@semmetree/types';
+import type { SlotTable } from '@semmetree/model/slot-rows';
 import { readableEntries } from '../../../bindings/read-entries.ts';
 import { REPO_ROOT } from '../../../grammars.ts';
 import type { PortableSlotRoute } from '@semmetree/model/portable-table';
@@ -70,7 +70,7 @@ export const projectThroughPin = (input: Pick<ProjectionInput, 'root' | 'arms' |
 	emitThroughPin('src/portable/project.ts', {
 		grammar: 'python',
 		kindNames: {},
-		imports: { values: '@semmetree/common/portable/utils', natives: '../wrap.js', paths: './paths.js' },
+		imports: { values: '@semmetree/common/portable/utils', paths: './paths.js' },
 		containers: [],
 		hoisted: {},
 		fixedText: {},
@@ -107,7 +107,7 @@ export async function emittedPathReader(input: PathsEmitInput): Promise<PathRead
 	return (node) => (paths[`pathOf${node.$type}`] ?? (() => onlyPathOf(input.entries[node.$type] ?? [])))(node);
 }
 
-export const pathReader = ({ entries, fixedText }: Pick<PortableReadTable, 'entries' | 'fixedText'>, querySlots: QuerySlots): Promise<PathReader> =>
+export const pathReader = ({ entries, fixedText }: Pick<PortableReadTable, 'entries' | 'fixedText'>, querySlots: SlotTable): Promise<PathReader> =>
 	emittedPathReader({
 		hoisted: {},
 		querySlots,

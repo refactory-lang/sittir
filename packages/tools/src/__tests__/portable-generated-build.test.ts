@@ -769,7 +769,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 });
 
 const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
-	python: ['expression.collection.tuple.bare.elements takes no expression.slice'],
+	python: ['expression.collection.tuple.bare.elements takes no expression.slice', 'identifier holds no comments until it is placed', 'integer_decimal_plain holds no comments until it is placed'],
 	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.parameter.receiver has no slot attributes', 'declaration.parameter.variadic has no slot attributes', 'declaration.type_parameter has no slot attributes', 'identifier.qualified.qualifier takes no type.expression.instantiation'],
 	typescript: ["QualifiedIdentifier.qualifier: 'this' is a reserved word"]
 };
@@ -990,13 +990,13 @@ type Returning = { readonly statement: { readonly return: (input: { readonly $pa
 const pythonBuild = async (): Promise<Returning> => (await portableFunctions('python')) as Returning;
 
 describe('the portable build, by the engine that scopes it', () => {
-	it('builds arena records inside an arena engine, and object nodes unscoped', async () => {
+	it('builds arena records inside an arena engine, and refuses outside one', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage: 'arena' });
 		const portableBuild = await pythonBuild();
 		const scoped = scopeBuilders(engine, portableBuild).statement.return({ $path: 'statement.return', expression: 'x' });
 		expect(recordOf(scoped)).toBeTypeOf('number');
 		expect(engine.render(scoped as never).toString()).toBe('return x');
-		expect(recordOf(portableBuild.statement.return({ $path: 'statement.return', expression: 'x' }))).toBeUndefined();
+		expect(() => portableBuild.statement.return({ $path: 'statement.return', expression: 'x' })).toThrow('runs only inside an engine');
 	});
 
 	it('refuses a slot the path admits that its arm has no route for', async () => {

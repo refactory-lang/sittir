@@ -9,6 +9,7 @@
 			"@semmetree/model/conflict-resolutions": ["./packages/model/src/conflict-resolutions.ts"],
 			"@semmetree/model/delimiter": ["./packages/model/src/delimiter.ts"],
 			"@semmetree/model/plan-holds": ["./packages/model/src/plan-holds.ts"],
+			"@semmetree/model/slot-rows": ["./packages/model/src/slot-rows.ts"],
 			"@semmetree/model/diagnostics": ["./packages/model/src/diagnostics.ts"],
 			"@semmetree/model/effects": ["./packages/model/src/effects.ts"],
 			"@semmetree/model/error-kind": ["./packages/model/src/error-kind.ts"],

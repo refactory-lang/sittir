@@ -54,13 +54,13 @@ describe('wrap emitter — polymorph variant stamping', () => {
 	it('emits a view with accessors and its dispatch for hidden helper groups, in both storages', () => {
 		const config = { grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries)) };
 		const wrapSrc = emitWrap(config);
-		const { objects } = emitFactoryModules(config);
+		const { views } = emitFactoryModules(config);
 
 		expect(wrapSrc).toContain('function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {');
 		expect(wrapSrc).toContain('right: viewAssignmentEq$right,');
 		expect(wrapSrc).toMatch(/\/\* AssignmentEq \*\/:\s+return viewAssignmentEq\(data, tree\);/);
-		expect(objects).toContain('right: objectAssignmentEq$right,');
-		expect(objects).toMatch(/\/\* AssignmentEq \*\/:\s+return objectAssignmentEq\$view\(data, handle, route\);/);
+		expect(views).toContain('right: objectAssignmentEq$right,');
+		expect(views).toMatch(/\/\* AssignmentEq \*\/:\s+return objectAssignmentEq\$view\(data, handle, route\);/);
 		// A hidden helper visible only through its own alias name is MERGED
 		// into that alias symbol by tree-sitter — one id serves both
 		// spellings, and the native read's KIND_NAMES lookup already yields

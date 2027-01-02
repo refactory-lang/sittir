@@ -38,13 +38,12 @@ function emitterFor(rel: string): Emitter {
 	}
 	if (rel.includes('/templates/')) return 'templates';
 	if (rel.includes('/.smtree/')) return 'metadata';
+	if (/\/(records\/(views|read)|objects\/read)\.ts$/.test(rel)) return 'wrap';
 	switch (base) {
 		case 'factories.ts':
 			return 'factory';
 		case 'from.ts':
 			return 'from';
-		case 'wrap.ts':
-			return 'wrap';
 		case 'types.ts':
 		case 'types-internal.ts':
 			return 'types';

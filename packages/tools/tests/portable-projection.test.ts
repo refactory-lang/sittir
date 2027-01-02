@@ -16,6 +16,7 @@ import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/supp
 import { languageByName } from '../src/languages.ts';
 import { emittedPaths, emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
 import { tableReader } from '../../common/tests/support/table-reader.ts';
+import { languageSlotsOf } from '../../common/tests/support/language-slots.ts';
 
 const GRAMMARS = ['python', 'typescript'] as const;
 const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java,go').split(',');
@@ -35,6 +36,13 @@ const sameRead = (a: unknown, b: unknown): boolean => {
 		return keys.length === others.length && keys.every((key) => key in b && sameRead((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]));
 	}
 	return a === b;
+};
+
+const readAsInItsFile = (alone: unknown, inFile: unknown): boolean => {
+	if (typeof alone !== 'object' || alone === null || typeof inFile !== 'object' || inFile === null || hasKind(alone) || hasKind(inFile)) return sameRead(alone, inFile);
+	const { $trivia: own = {}, ...rest } = alone as Record<string, unknown> & { readonly $trivia?: Record<string, readonly unknown[]> };
+	const { $trivia: around = {}, ...inRest } = inFile as Record<string, unknown> & { readonly $trivia?: Record<string, readonly unknown[]> };
+	return sameRead(rest, inRest) && Object.entries(own).every(([side, comments]) => comments.every((comment) => around[side]?.some((found) => sameRead(comment, found)) === true));
 };
 
 const firstDifference = (a: unknown, b: unknown, kindName: (kind: number) => string | undefined, at = ''): string | undefined => {
@@ -171,7 +179,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		it(`names the path the read table's entries give for every record of the ${grammar} corpus, walked through each slot's stored values`, async () => {
 			const input = await projectionInputFor(grammar);
 			const paths = (await import(emittedPaths(dir, `${grammar}-table`, input))) as Readonly<Record<string, (node: unknown) => string | undefined>>;
-			const readByTable = tableReader(readPortableReadTable(grammar)!, input.querySlots);
+			const readByTable = tableReader(readPortableReadTable(grammar)!, languageSlotsOf(input.querySlots));
 			for (const nodeStorage of ['object', 'arena'] as const) {
 				using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 				const differ: string[] = [];
@@ -182,8 +190,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 					const want = readByTable(node);
 					const got = paths[`pathOf${node.$type}`]?.(node) ?? onlyPathOf(input.entries[node.$type] ?? []);
 					if (want !== got) differ.push(`${nodeStorage} kind ${node.$type}: ${want} / ${got}`);
-					for (const [accessor, , keyword, storage, , blank, spellings] of input.querySlots[node.$type] ?? [])
-						for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
+					for (const [accessor, , keyword, storage, , blank] of input.querySlots[node.$type] ?? [])
+						for (const item of keyword !== undefined || blank !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
 				};
 				for (const { source } of loadCorpusEntries(grammar)) visit(engine.parse(source));
 				expect(seen.size).toBeGreaterThan(0);
@@ -264,8 +272,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 					if (!hasKind(node) || seen.has(node)) return;
 					seen.add(node);
 					walked.push(node);
-					for (const [accessor, , keyword, storage, , blank, spellings] of input.querySlots[node.$type] ?? [])
-						for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
+					for (const [accessor, , keyword, storage, , blank] of input.querySlots[node.$type] ?? [])
+						for (const item of keyword !== undefined || blank !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
 				};
 				visit(root);
 				const reached = new Map<object, { readonly result: unknown; readonly given: boolean }>();
@@ -294,7 +302,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 						continue;
 					}
 					projected += 1;
-					if (!sameRead(alone, reached.get(node)!.result)) differing.set(kind, (differing.get(kind) ?? 0) + 1);
+					if (!readAsInItsFile(alone, reached.get(node)!.result)) differing.set(kind, (differing.get(kind) ?? 0) + 1);
 				}
 			}
 		}

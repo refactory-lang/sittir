@@ -3,7 +3,12 @@
 // strict/coerce pair, and it refuses a built node of its own kind. A kind
 // with no content has one entry form too: the constant, wherever it appears.
 import { describe, expect, it } from 'vitest';
-import { ir } from '../src/ir.ts';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import python from '../src/index.ts';
+
+const engine = await sharedEngine(() => createEngine(python));
+const ir = engine.build;
 
 describe('a leaf reached through a parent', () => {
 	it('is the same builder as its top-level entry', () => {

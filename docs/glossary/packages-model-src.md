@@ -2629,6 +2629,10 @@ Whether the container's element slot, the one at `key`, may be left out; it says
 
 The mount the container carries.
 
+### `packages/model/src/portable-table.ts::PortableContainer::terminated`
+
+The container's kind writes nothing before its element and always writes something after it, so a comment leading or trailing the element belongs on the container.
+
 ### `packages/model/src/portable-table.ts::PortableSeat`
 
 A seat: the holder and key it sits at, the kinds it takes, its leaf text, and whether it is repeated.
@@ -3213,6 +3217,18 @@ The holder slot whose count divides this route's list slot, decided when the tab
 
 The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
 
+### `packages/model/src/portable-table.ts::PortableCommentText`
+
+What a comment kind's content holds beside the comment's text, under one comment path: a doc path's `mark`, which a read strips and a build writes back, `lineEnd` for a kind that ends at a line break, which a read strips, `docStarts`, where a plain comment's text would read as a doc comment of the same kind, and beside them `close`, the mark that ends the kind, which a doc rule reads with the text: `/***/` is no doc comment in Rust or C#, though its text `*` alone would start one.
+
+### `packages/model/src/portable-table.ts::DocOpening`
+
+One way a doc comment starts: with `opens`, and with none of `unless`. The openings of a kind are whole comments (`///`, not `////`); as `PortableCommentText.docStarts` they are what follows the kind's own mark (`/`, not `//`).
+
+### `packages/model/src/portable-table.ts::PortableSlotLayouts`
+
+What a language's portable build moves carried comments by: the slot names written one item per line, those between the holder's brackets and those whose values bring their own, on every path, the ones that differ by path with the path labels that settle them, whether a line comment is taken only in front of an item, whether a line end between brackets means nothing, and the kinds that start a line wherever they are placed.
+
 ### `packages/model/src/plan-holds.ts::holds`
 
 The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when the slot holds any item, by the caller's `count`, or by its texts for a caller that counts none. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. A hole of a list keeps its place among them, and no condition holds on it; an anchor skips it, as tree-sitter's names a node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
@@ -3258,3 +3274,19 @@ A slot's values as a text comparison at a place reads them (`ItemPlace`): the on
 The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read, and a hole of a list (`null`) counts as an item and keeps its place, with no text, no type and no subject; the delimiter flags are the reached items' own.
 
 A query over a built or changed node reads the stored data through it (`query.ts::storedItems`), and the portable tools read a node through its rows.
+
+### `packages/model/src/slot-rows.ts::SlotRow`
+
+One slot of a kind with its facts together: its accessor, its number, its keyword where it holds that keyword's presence, the key a node stores it under, the keyword's kind id where its storage stamps one, and `true` where it is an optional preference whose blank arm its accessor reads as `null`.
+
+### `packages/model/src/slot-rows.ts::SlotTable`
+
+Every kind's slots as rows, by kind id. Only the generator, the tools and the tests hold one; an engine asks the language's slot functions.
+
+### `packages/model/src/slot-rows.ts::slotRowsOf`
+
+The slots of a kind as rows (`SlotRow`), collected from the language's slot functions (`LanguageSlots`), for the generator, the tools and the tests, which want all facts of a slot together. An engine asks the functions themselves.
+
+### `packages/model/src/slot-rows.ts::slotTableOf`
+
+`slotRowsOf` for every kind that has slots, by kind id. It asks each id there can be, a kind id being 16 bits: no list of a language's kinds names them all, since neither the node model nor `KIND_NAMES` has the copies the generator makes of some kinds.
