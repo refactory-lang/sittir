@@ -109,7 +109,12 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 **Texts.**
 
 - A path that the grammar builds from text alone has `$value: string`, and its structure may be the bare text: `'x'` for `{ $path: 'identifier.simple', $value: 'x' }`. A comment's text is what stands between its marks, an escape's what follows the backslash, a raw string's what stands between the quotes.
-- A word that is always the same reads as that text, as python's `pass` does, or as its path alone where the statement could hold more, as typescript's `break` does.
+- **A word that has a path reads as a structure, always** (the user, 2027-01-01: "leaves including unit leaves, always get structure…", and on which ones: "Every word, names stay text (Recommended)"). `this` reads `{ $path: 'identifier.receiver' }`, typescript's `string` `{ $path: 'type.primitive.string' }`, rust's `u8` `{ $path: 'type.primitive.integral.int8.unsigned' }` and python's `pass` `{ $path: 'statement.empty' }`, as `null` and `true` do already. The path says which word it is. Where one path has several words, `$value` says it: typescript's `{ $path: 'expression.meta', $value: 'new.target' }`. *Not built: today most of them read as text ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 15).*
+  - **The same word can have two paths.** In typescript's `m(): this { return this; }` the type reads `{ $path: 'type.receiver' }` and the value `{ $path: 'identifier.receiver' }`. As text both were `'this'`.
+  - **Why:** the text means nothing in another language. A `type: 'string'` read from typescript and built in rust is a type *named* `string`, without an error. A path is built as the word of the target.
+  - **A name stays text,** and takes its long form, `{ $path: 'identifier.simple', $value: 'b' }`, only with a comment. As structures, names would make a read about 46 % larger, with 80 % more objects. The words add 1 to 5 %.
+  - **A word carries its own comment.** `f(node, /*isFlags*/ false)` reads the comment in the `$trivia` of `{ $path: 'literal.boolean.false', $value: false }`, and a build writes it beside the word. A word without a path, such as a modifier or rust's `=>`, leaves its comment to the structure that holds it: in java's `private /* c */ static int b` that is the field.
+  - **A build takes the text as well,** `'this'` or `'string'`, in the language that has the word.
 - A slot that takes one of a few words is typed as those words: rust's `suffix` is `'u8' | 'i32' | …`.
 - A token reads as its text, never as a number that names its kind. *Kind ids have no meaning in the portable API* (the user, 2026-11-17).
 
