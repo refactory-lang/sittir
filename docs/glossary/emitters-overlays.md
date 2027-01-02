@@ -126,6 +126,10 @@ A member route's own facts as the routes model writes them, by route kind: a slo
 
 A read entry's test, as the `PortableCondition`s that must all hold, lowered from the facts `routes.ts::testedFactsOf` selects. A condition's holder is the tested node when `up` is 0, else its `up`-th enclosing context node, the one at the same place as the entry's `within` kind; each `via` step is a slot by its numbers (`SlotSubject`), anchored as `routes.ts::slotAnchor` reads the pattern, and the plan holds over all the nodes the steps reach together, its own subject the last slot or the reached node itself (`SelfText`). Each pin is an `eq` on its slot of the claimed node, except on a slot that holds one keyword's presence (`PresenceKeywordOf`), where the slot's value is a boolean: a pin of that keyword is a presence leaf (`present`), and a pin of any other text, which no node could hold, refuses the entry. Each predicate's `CaptureSite` is resolved kind by kind, and a text comparison (`comparesText`) of a capture of an alias kind (model `modelType: 'alias'`) steps on through its one content slot, repeatedly, so its own text is compared where it lives (a kind test compares the alias node's own type, so it does not step in), as the parser sees an alias's text (`aliasContent`): the holder's slot for each selector (`bindings/routes.ts::slotFor`), and the next holder the selector's kind. Every slot becomes its number through `SlotSubjectOf`, the native node's own slot numbering (`render-module.ts::nodeSlotNumbers`), so a test reads a slot the way the native read routes it. A comparison of the node's own text an enum member's fixed text already decided (`ReadEntry.spelled`, `routes.ts::comparesOwnText`) is left out. Each child test (`bindings/routes.ts::ChildTest`) compiles as a predicate at its site (`childPredicate`), an exact count as two counts, and an absent slot as the negated presence of the slot on the node that would hold it (`absenceConditionOf`). Conditions that compile alike are kept once. Only the comparisons `comparisonOf` knows compile. Any other predicate, a capture under a wildcard, or a slot with no number refuses the whole entry, naming the kind, the vocabulary path and every reason. A partial test would classify nodes the entry does not claim.
 
+### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::loweredPlan`
+
+A condition's steps and its plan as one plan, each step a `child` around what follows. A condition speaks of all the nodes its steps reach together, so a `not` stays outside the steps: it holds where no reached node passes, and also where the steps reach none. Python's comparison chain is such a case: its claim denies one kind to the only operator there is, and two operators are a chain too.
+
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::slotsTestedPresent`
 
 The slots a read entry's own tests prove to be there, named as a route names them (`camel` of the capture): `#eq?`, `#match?` and `#kind-eq?` on a capture fail where the node lacks it, so the entry never reads such a node. The check on required slots counts such a slot as given, though the grammar makes its field optional.
@@ -258,6 +262,10 @@ One kind's flags, each as the plan that tests it on a node of the kind. A member
 
 What `modifierPlansOf` plans one kind's modifiers from: its slot routes, the modifiers its claims declare, and how a slot's subject, a keyword's presence and a kind's type ids are read.
 
+### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::isNative`
+
+Whether the native walk can evaluate a plan: no comparison in it reads the tested node's own text. A test of the node's own kind is native.
+
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::slotModifiersOf`
 
 The flags each kind's slots can test, by stamped kind id and slot accessor, over the nodes `client-utils.ts::querySlotRows` rows (a kind id and at least one slot), so the two tables key the same slots. A slot's kinds are the concrete parse kinds of the values its accessor returns, so those of the innermost slot when it reads through other nodes (`kindsOf`; `emitPortable` passes `valueParseKindsOf`, then `expandToConcreteParseKinds`, then `memberKindsOf`, since a slot that holds an enum stores its member's kind id, which is the kind whose fixed text spells the flag). For each flag one of them declares (`flagPlansOf`'s plans, by kind name), the entry is a `SlotFlagTest`: its `types` are the ids of every kind whose plan always holds (`isAlways`: `and` over no plans, a flag the kind's fixed form spells), expanded as `ofType` expands a kind (`typesOf`), and its `kinds` are the stamped ids of the kinds whose plan reads their own slots, which the recorder tests with that plan on the node the slot holds. One kind that declares it through its context (`null`) makes the flag a refusal naming that kind (`SlotFlagRefusal`), since no plan the slot's owner runs can read the held node's context; the first such kind in the slot's order wins over the rest. A slot with no flag has no entry, and a kind with no such slot has no row. Two nodes stamped with one kind id must agree on the row. A row carries its node, so the surface declares the readable flags on the node's interface without finding it again.
@@ -304,11 +312,41 @@ Gives the texts a path reads as: the fixed texts of its kinds, but not those of 
 
 ### `packages/codegen/src/emitters/overlays/portable/read-table.ts::portableReadTable`
 
-A bound grammar's read table (`PortableReadTable`): each path's kind ids, each kind id's read entries in read order (placement kinds nearest first, `null` for a wildcard, and the compiled test), its container-spelled facts, every fixed kind's text, and the modifier plans. Kinds the parser shows by one name share one id, so their entries are written once under it and a path's ids are listed once each. A kind that is read and has no kind id fails generation, naming it.
+A bound grammar's read table (`PortableReadTable`): each path's kind ids, each kind id's read entries in read order (placement kinds nearest first, `null` for a wildcard, and the compiled test), its container-spelled facts, every fixed kind's text, the modifier plans, and the plans of the values its paths keep. Kinds the parser shows by one name share one id, so their entries are written once under it and a path's ids are listed once each. A kind that is read and has no kind id fails generation, naming it.
 
 ### `packages/codegen/src/emitters/overlays/portable/read-table.ts::PortableReadTableInput`
 
 What `portableReadTable` states, by kind name, before the kinds are resolved to ids.
+
+### `packages/codegen/src/emitters/overlays/portable/path-values.ts::pathValuePlansOf`
+
+The plan of each value that a kind's path can keep, such as `static` or `private.protected`, so that a condition asks for it as for a modifier the structure lists. The plan holds on exactly the nodes that the guard of that value holds for: both decide by `portablePathHasFacts`, so a wider access holds for the narrower ones too.
+
+A kind also gets a plan for the values it never keeps itself, where another kind read under the same vocabulary kind, or under one above it, keeps them. That plan never holds. Without it, a condition over all methods would be refused because one kind of method can't be private. The plan is `null` where a claim that needs the node's container can keep the value, since a condition sees the node alone. Generation stops on a value that no plan can test.
+
+### `packages/codegen/src/emitters/overlays/portable/path-values.ts::PathValueInput`
+
+What `pathValuePlansOf` needs: each kind's claims that the node alone decides, the paths of its claims that need the container (`placed`), the vocabulary kind and the values of a path, and whether a slot holds one value (`HoldsOne`).
+
+### `packages/codegen/src/emitters/overlays/portable/path-values.ts::pathValuePlan`
+
+The plan that holds on a node whose path one of the kept paths is, for one kind's claims. The read takes the first claim that holds and that no holding claim refines. Put in an order with the refining claims first, this is a list in which the first claim that holds decides. So the value is kept where one of its claims holds and no earlier claim of another value does.
+
+Written out, that repeats itself a lot, so the plan leaves out what something else in it already decides: a claim that can't hold beside the value's own (`areApart`), a condition that another implies (`looksInto`), and a claim that a wider one covers. What the remaining claims share is written once (`factored`), and so is each step into a slot (`joined`).
+
+It returns `undefined` where no order exists: a claim then wins over another only when a third one holds as well. Without `holdsOne` every slot counts as a list, which makes the plan longer and never wrong. The unit test compares plan and read over claims taken at random.
+
+### `packages/codegen/src/emitters/overlays/portable/path-values.ts::HoldsOne`
+
+Whether a slot holds at most one value, for every kind the subject names. One value has one text and one kind, so two different texts can't both hold there, and two questions about that value can be asked in one step. In a list they can be about two items.
+
+### `packages/codegen/src/emitters/overlays/portable/path-values.ts::withPathValues`
+
+A kind's listed modifiers and its path's values under one name each. Where a name is both, for two forms of one kind, either one answers, and it depends on the context where the listed one does.
+
+### `packages/codegen/src/emitters/overlays/portable/path-values.ts::askedPlansOf`
+
+The plans a condition can ask for, by kind, from a written read table: the listed modifiers with the path's values. The reader keeps to the listed ones alone (`PortableReadTable.modifiers`), since it writes the path's values as the path.
 
 ### `packages/codegen/src/emitters/overlays/portable/guarded-paths.ts::guardedPathsOf`
 

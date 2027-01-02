@@ -18,10 +18,11 @@ export interface PortableReadTableInput {
 	readonly fixedText: readonly (readonly [kind: string, text: string])[];
 	readonly literals: readonly string[];
 	readonly modifiers: ReadonlyMap<number, ReadonlyMap<string, QueryPlan | null>>;
+	readonly pathValues: PortableReadTable['pathValues'];
 	readonly slotModifiers: ReadonlyMap<number, ReadonlyMap<string, ReadonlyMap<string, SlotModifier>>>;
 }
 
-export function portableReadTable({ root, namespaces, aliases, routes, readTest, factOf, typeOf, fixedText, literals, modifiers, slotModifiers }: PortableReadTableInput): PortableReadTable {
+export function portableReadTable({ root, namespaces, aliases, routes, readTest, factOf, typeOf, fixedText, literals, modifiers, pathValues, slotModifiers }: PortableReadTableInput): PortableReadTable {
 	const idOf = (kind: string): number => {
 		const id = typeOf(kind);
 		if (id === undefined) throw new Error(`portable: ${kind} is read and has no kind id`);
@@ -51,6 +52,7 @@ export function portableReadTable({ root, namespaces, aliases, routes, readTest,
 		fixedText: Object.fromEntries(fixedText.map(([kind, text]) => [idOf(kind), text])),
 		literals: idsOf(literals),
 		modifiers: Object.fromEntries([...modifiers].map(([id, plans]) => [id, Object.fromEntries(plans)])),
+		pathValues,
 		slotModifiers: Object.fromEntries([...slotModifiers].map(([id, slots]): [number, SlotModifierTests] => [id, Object.fromEntries([...slots].map(([accessor, held]) => [accessor, Object.fromEntries(held)]))]))
 	};
 }

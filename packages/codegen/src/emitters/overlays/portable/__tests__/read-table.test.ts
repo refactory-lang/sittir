@@ -42,6 +42,7 @@ const table = async (scm: string, changed: Partial<PortableReadTableInput> = {})
 		fixedText: [],
 		literals: [],
 		modifiers: new Map(),
+		pathValues: {},
 		slotModifiers: new Map(),
 		...changed
 	});

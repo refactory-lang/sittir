@@ -10124,13 +10124,33 @@ export interface PortableIs {
 declare module '../types.js' {
 	interface PortableReads extends PortableIds {}
 	interface AccessorDeclaration {
-		readonly __modifiers__?: 'readonly';
+		readonly __modifiers__?:
+			| 'readonly'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface AnonymousMethodExpression {
 		readonly __modifiers__?: 'static' | 'async';
 	}
 	interface ClassDeclaration {
-		readonly __modifiers__?: 'abstract' | 'final' | 'static' | 'hiding' | 'partial' | 'unsafe';
+		readonly __modifiers__?:
+			| 'abstract'
+			| 'final'
+			| 'static'
+			| 'hiding'
+			| 'partial'
+			| 'unsafe'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface ConditionalAccessExpressionMember {
 		readonly __modifiers__?: 'optionalChain';
@@ -10139,22 +10159,74 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'optionalChain';
 	}
 	interface ConstructorDeclaration {
-		readonly __modifiers__?: 'static' | 'unsafe';
+		readonly __modifiers__?:
+			| 'static'
+			| 'unsafe'
+			| 'extern'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface ConversionOperatorDeclaration {
-		readonly __modifiers__?: 'checked' | 'static' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual';
+		readonly __modifiers__?: 'checked' | 'static' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual' | 'public';
 	}
 	interface DelegateDeclaration {
-		readonly __modifiers__?: 'hiding' | 'unsafe';
+		readonly __modifiers__?:
+			| 'hiding'
+			| 'unsafe'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
+	}
+	interface DestructorDeclaration {
+		readonly __modifiers__?: 'extern';
 	}
 	interface EnumDeclarationWithBody {
-		readonly __modifiers__?: 'hiding';
+		readonly __modifiers__?:
+			| 'hiding'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface EnumDeclarationWithoutBody {
-		readonly __modifiers__?: 'hiding';
+		readonly __modifiers__?:
+			| 'hiding'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface EventDeclaration {
-		readonly __modifiers__?: 'hiding' | 'override' | 'partial' | 'readonly' | 'final' | 'static' | 'unsafe' | 'virtual';
+		readonly __modifiers__?:
+			| 'hiding'
+			| 'override'
+			| 'partial'
+			| 'readonly'
+			| 'final'
+			| 'static'
+			| 'unsafe'
+			| 'virtual'
+			| 'extern'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface EventFieldDeclaration {
 		readonly __modifiers__?:
@@ -10166,19 +10238,63 @@ declare module '../types.js' {
 			| 'final'
 			| 'static'
 			| 'unsafe'
-			| 'virtual';
+			| 'virtual'
+			| 'extern'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface FieldDeclaration {
-		readonly __modifiers__?: 'fixed' | 'hiding' | 'readonly' | 'required' | 'static' | 'unsafe' | 'volatile';
+		readonly __modifiers__?:
+			| 'fixed'
+			| 'hiding'
+			| 'readonly'
+			| 'required'
+			| 'static'
+			| 'unsafe'
+			| 'volatile'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface ForeachStatement {
 		readonly __modifiers__?: 'async';
 	}
 	interface IndexerDeclaration {
-		readonly __modifiers__?: 'hiding' | 'override' | 'partial' | 'readonly' | 'final' | 'unsafe' | 'virtual';
+		readonly __modifiers__?:
+			| 'hiding'
+			| 'override'
+			| 'partial'
+			| 'readonly'
+			| 'final'
+			| 'unsafe'
+			| 'virtual'
+			| 'extern'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface InterfaceDeclaration {
-		readonly __modifiers__?: 'hiding' | 'partial' | 'unsafe';
+		readonly __modifiers__?:
+			| 'hiding'
+			| 'partial'
+			| 'unsafe'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface LambdaExpression {
 		readonly __modifiers__?: 'static' | 'async';
@@ -10187,13 +10303,29 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'disposable' | 'async';
 	}
 	interface LocalFunctionStatement {
-		readonly __modifiers__?: 'static' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'static' | 'async' | 'unsafe' | 'extern';
 	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'async' | 'hiding' | 'override' | 'partial' | 'readonly' | 'final' | 'unsafe' | 'virtual';
+		readonly __modifiers__?:
+			| 'async'
+			| 'hiding'
+			| 'override'
+			| 'partial'
+			| 'readonly'
+			| 'final'
+			| 'unsafe'
+			| 'virtual'
+			| 'extern'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal'
+			| 'static';
 	}
 	interface OperatorDeclaration {
-		readonly __modifiers__?: 'checked' | 'static' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual';
+		readonly __modifiers__?: 'checked' | 'static' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual' | 'public';
 	}
 	interface Parameter {
 		readonly __modifiers__?: 'extension' | 'scoped';
@@ -10214,19 +10346,61 @@ declare module '../types.js' {
 			| 'final'
 			| 'static'
 			| 'unsafe'
-			| 'virtual';
+			| 'virtual'
+			| 'extern'
+			| 'private'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface RecordDeclarationClass {
-		readonly __modifiers__?: 'abstract' | 'final' | 'hiding' | 'partial' | 'unsafe';
+		readonly __modifiers__?:
+			| 'abstract'
+			| 'final'
+			| 'hiding'
+			| 'partial'
+			| 'unsafe'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface RecordDeclarationStruct {
-		readonly __modifiers__?: 'readonly' | 'hiding' | 'partial' | 'unsafe';
+		readonly __modifiers__?:
+			| 'readonly'
+			| 'hiding'
+			| 'partial'
+			| 'unsafe'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface RefType {
 		readonly __modifiers__?: 'readonly';
 	}
 	interface StructDeclaration {
-		readonly __modifiers__?: 'byRefLike' | 'readonly' | 'hiding' | 'partial' | 'unsafe';
+		readonly __modifiers__?:
+			| 'byRefLike'
+			| 'readonly'
+			| 'hiding'
+			| 'partial'
+			| 'unsafe'
+			| 'private'
+			| 'private.file'
+			| 'private.protected'
+			| 'protected'
+			| 'protected.internal'
+			| 'public'
+			| 'public.internal';
 	}
 	interface TypeParameter {
 		readonly __modifiers__?: 'contravariant' | 'covariant';
@@ -10249,13 +10423,20 @@ declare module '../types.js' {
 				| 'global'
 				| 'hiding'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'static'
 				| 'unsafe';
 		};
 	}
 	interface GlobalStatement {
-		readonly __slotModifiers__?: { readonly statement: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly statement: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface AttributeArgumentList {
 		readonly __slotModifiers__?: {
@@ -10269,12 +10450,20 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'checked'
+				| 'extern'
 				| 'final'
 				| 'fixed'
 				| 'global'
 				| 'hiding'
 				| 'override'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'required'
 				| 'static'
@@ -10336,12 +10525,20 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'checked'
+				| 'extern'
 				| 'final'
 				| 'fixed'
 				| 'global'
 				| 'hiding'
 				| 'override'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'required'
 				| 'static'
@@ -10364,10 +10561,29 @@ declare module '../types.js' {
 		};
 	}
 	interface EventDeclaration {
-		readonly __slotModifiers__?: { readonly type: 'readonly'; readonly accessors: 'readonly' };
+		readonly __slotModifiers__?: {
+			readonly type: 'readonly';
+			readonly accessors:
+				| 'private'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
+				| 'readonly';
+		};
 	}
 	interface AccessorList {
-		readonly __slotModifiers__?: { readonly accessorDeclarations: 'readonly' };
+		readonly __slotModifiers__?: {
+			readonly accessorDeclarations:
+				| 'private'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
+				| 'readonly';
+		};
 	}
 	interface IndexerDeclaration {
 		readonly __slotModifiers__?: {
@@ -10401,7 +10617,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly arguments: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface Block {
-		readonly __slotModifiers__?: { readonly statements: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly statements: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface ArrowExpressionClause {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
@@ -10449,11 +10665,11 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly type: 'readonly' };
 	}
 	interface CheckedStatement {
-		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface DoStatement {
 		readonly __slotModifiers__?: {
-			readonly body: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 			readonly condition: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 		};
 	}
@@ -10461,13 +10677,13 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly expressionStatementExpression: 'prefix' | 'raw' };
 	}
 	interface FixedStatement {
-		readonly __slotModifiers__?: { readonly statement: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly statement: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface ForStatement {
 		readonly __slotModifiers__?: {
 			readonly condition: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 			readonly increments: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly body: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface ReturnStatement {
@@ -10476,19 +10692,19 @@ declare module '../types.js' {
 	interface LockStatement {
 		readonly __slotModifiers__?: {
 			readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly statement: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly statement: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface ThrowStatement {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface TryStatement {
-		readonly __slotModifiers__?: { readonly body: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface CatchClause {
 		readonly __slotModifiers__?: {
 			readonly filter: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly body: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface CatchDeclaration {
@@ -10498,38 +10714,38 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface FinallyClause {
-		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface UnsafeStatement {
-		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface UsingStatement {
 		readonly __slotModifiers__?: {
 			readonly resources: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly body: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface ForeachStatement {
 		readonly __slotModifiers__?: {
 			readonly target: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 			readonly iterable: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly body: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface LabeledStatement {
-		readonly __slotModifiers__?: { readonly body: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface IfStatement {
 		readonly __slotModifiers__?: {
 			readonly condition: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly consequence: 'async' | 'disposable' | 'static' | 'unsafe';
-			readonly alternative: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly consequence: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
+			readonly alternative: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface WhileStatement {
 		readonly __slotModifiers__?: {
 			readonly condition: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly body: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly body: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface LocalFunctionStatement {
@@ -10678,7 +10894,7 @@ declare module '../types.js' {
 		};
 	}
 	interface AnonymousMethodExpression {
-		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly block: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface AnonymousObjectCreationExpression {
 		readonly __slotModifiers__?: {
@@ -10757,12 +10973,20 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'checked'
+				| 'extern'
 				| 'final'
 				| 'fixed'
 				| 'global'
 				| 'hiding'
 				| 'override'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'required'
 				| 'static'
@@ -10778,12 +11002,20 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'checked'
+				| 'extern'
 				| 'final'
 				| 'fixed'
 				| 'global'
 				| 'hiding'
 				| 'override'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'required'
 				| 'static'
@@ -10799,12 +11031,20 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'checked'
+				| 'extern'
 				| 'final'
 				| 'fixed'
 				| 'global'
 				| 'hiding'
 				| 'override'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'required'
 				| 'static'
@@ -10820,10 +11060,18 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'disposable'
+				| 'extern'
 				| 'final'
 				| 'global'
 				| 'hiding'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'static'
 				| 'unsafe';
@@ -10836,10 +11084,18 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'disposable'
+				| 'extern'
 				| 'final'
 				| 'global'
 				| 'hiding'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'static'
 				| 'unsafe';
@@ -10852,10 +11108,18 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'disposable'
+				| 'extern'
 				| 'final'
 				| 'global'
 				| 'hiding'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'static'
 				| 'unsafe';
@@ -10881,7 +11145,14 @@ declare module '../types.js' {
 	}
 	interface PropertyDeclarationArm {
 		readonly __slotModifiers__?: {
-			readonly accessors: 'readonly';
+			readonly accessors:
+				| 'private'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
+				| 'readonly';
 			readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 		};
 	}
@@ -10949,12 +11220,20 @@ declare module '../types.js' {
 				| 'async'
 				| 'byRefLike'
 				| 'checked'
+				| 'extern'
 				| 'final'
 				| 'fixed'
 				| 'global'
 				| 'hiding'
 				| 'override'
 				| 'partial'
+				| 'private'
+				| 'private.file'
+				| 'private.protected'
+				| 'protected'
+				| 'protected.internal'
+				| 'public'
+				| 'public.internal'
 				| 'readonly'
 				| 'required'
 				| 'static'
@@ -10987,11 +11266,11 @@ declare module '../types.js' {
 	interface SwitchSectionCase {
 		readonly __slotModifiers__?: {
 			readonly whenClause: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly statements: 'async' | 'disposable' | 'static' | 'unsafe';
+			readonly statements: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe';
 		};
 	}
 	interface SwitchSectionDefault {
-		readonly __slotModifiers__?: { readonly statements: 'async' | 'disposable' | 'static' | 'unsafe' };
+		readonly __slotModifiers__?: { readonly statements: 'async' | 'disposable' | 'extern' | 'static' | 'unsafe' };
 	}
 	interface GotoStatementCase {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };

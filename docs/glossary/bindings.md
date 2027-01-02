@@ -2158,6 +2158,18 @@ A path without its last segment, or the empty text for a top path.
 
 The modifiers of each kind that has some, from the paths a language builds: what its paths keep and what they list in `$modifiers`. A path belongs to the nearest kind above it that is no value of a fact, so `declaration.member.method.static.private` belongs to `declaration.member.method` and `…signature.private` to `…signature`. A name that a kind both keeps and lists is refused, since a step has one name.
 
+### `packages/codegen/src/bindings/kind-modifiers.ts::keptPathOf`
+
+A path taken apart into the vocabulary kind it belongs to and the values it keeps, in the path's order.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::KeptPath`
+
+The vocabulary kind of a path and the values the path keeps.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::pathValueName`
+
+The name of a kept value as a condition or a step gives it: its segment, or `public.restricted` for one that stands beneath another value of its fact.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularySlot`
 
 A member of a vocabulary kind.

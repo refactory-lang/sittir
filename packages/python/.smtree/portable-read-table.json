@@ -7727,17 +7727,17 @@
 							}
 						},
 						{
-							"op": "child",
-							"slots": {
-								"382": 3
-							},
+							"op": "not",
 							"of": {
 								"op": "child",
 								"slots": {
-									"174": 0
+									"382": 3
 								},
 								"of": {
-									"op": "not",
+									"op": "child",
+									"slots": {
+										"174": 0
+									},
 									"of": {
 										"op": "is",
 										"types": [
@@ -8513,6 +8513,13 @@
 				}
 			},
 			"override": null
+		}
+	},
+	"pathValues": {
+		"382": {
+			"class": null,
+			"private_name": null,
+			"static": null
 		}
 	},
 	"slotModifiers": {
@@ -10784,7 +10791,16 @@
 						382
 					]
 				},
+				"class": {
+					"kind": 382
+				},
 				"override": {
+					"kind": 382
+				},
+				"private_name": {
+					"kind": 382
+				},
+				"static": {
 					"kind": 382
 				}
 			}
@@ -10800,7 +10816,16 @@
 						382
 					]
 				},
+				"class": {
+					"kind": 382
+				},
 				"override": {
+					"kind": 382
+				},
+				"private_name": {
+					"kind": 382
+				},
+				"static": {
 					"kind": 382
 				}
 			}
@@ -10814,7 +10839,16 @@
 						382
 					]
 				},
+				"class": {
+					"kind": 382
+				},
 				"override": {
+					"kind": 382
+				},
+				"private_name": {
+					"kind": 382
+				},
+				"static": {
 					"kind": 382
 				}
 			}

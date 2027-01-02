@@ -6335,6 +6335,368 @@
 			}
 		}
 	},
+	"pathValues": {
+		"154": {
+			"private": {
+				"op": "or",
+				"of": []
+			},
+			"public": {
+				"op": "or",
+				"of": []
+			}
+		},
+		"156": {
+			"private": {
+				"op": "or",
+				"of": []
+			},
+			"public": {
+				"op": "or",
+				"of": []
+			}
+		},
+		"159": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"159": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"159": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"159": 0
+				}
+			}
+		},
+		"160": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"160": 1
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"160": 1
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"160": 1
+				}
+			}
+		},
+		"166": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"166": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"166": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"166": 0
+				}
+			}
+		},
+		"168": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"168": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"168": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"168": 0
+				}
+			}
+		},
+		"183": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"183": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"183": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"183": 0
+				}
+			}
+		},
+		"199": {
+			"private": {
+				"op": "or",
+				"of": []
+			},
+			"public": {
+				"op": "or",
+				"of": []
+			}
+		},
+		"279": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"279": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"279": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"279": 0
+				}
+			}
+		},
+		"280": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"280": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"280": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"280": 0
+				}
+			}
+		},
+		"282": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"282": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"282": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"282": 0
+				}
+			}
+		},
+		"283": {
+			"private": {
+				"op": "or",
+				"of": []
+			},
+			"public": {
+				"op": "or",
+				"of": []
+			}
+		},
+		"295": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"295": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"295": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"295": 0
+				}
+			}
+		},
+		"296": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "match",
+						"pattern": "^[a-z_]",
+						"slots": {
+							"296": 0
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "match",
+							"pattern": "^[A-Z]",
+							"slots": {
+								"296": 0
+							}
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "match",
+				"pattern": "^[A-Z]",
+				"slots": {
+					"296": 0
+				}
+			}
+		},
+		"302": {
+			"private": {
+				"op": "or",
+				"of": []
+			},
+			"public": {
+				"op": "or",
+				"of": []
+			}
+		}
+	},
 	"slotModifiers": {
 		"147": {
 			"statements": {
@@ -6342,6 +6704,80 @@
 					"types": [],
 					"kinds": [
 						287
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						159,
+						160,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						159,
+						160,
+						199
+					]
+				}
+			}
+		},
+		"154": {
+			"declarators": {
+				"private": {
+					"types": [],
+					"kinds": [
+						279,
+						280
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						279,
+						280
+					]
+				}
+			}
+		},
+		"156": {
+			"declarators": {
+				"private": {
+					"types": [],
+					"kinds": [
+						295,
+						296
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						295,
+						296
+					]
+				}
+			}
+		},
+		"158": {
+			"varSpecs": {
+				"private": {
+					"types": [],
+					"kinds": [
+						295,
+						296
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						295,
+						296
 					]
 				}
 			}
@@ -6403,6 +6839,24 @@
 						27
 					],
 					"kinds": []
+				}
+			}
+		},
+		"167": {
+			"declarators": {
+				"private": {
+					"types": [],
+					"kinds": [
+						166,
+						168
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						166,
+						168
+					]
 				}
 			}
 		},
@@ -6550,6 +7004,24 @@
 				}
 			}
 		},
+		"178": {
+			"members": {
+				"private": {
+					"types": [],
+					"kinds": [
+						282,
+						283
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						282,
+						283
+					]
+				}
+			}
+		},
 		"179": {
 			"type": {
 				"unsigned": {
@@ -6562,6 +7034,40 @@
 						27
 					],
 					"kinds": []
+				}
+			}
+		},
+		"180": {
+			"fieldDeclarations": {
+				"private": {
+					"types": [],
+					"kinds": [
+						282,
+						283
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						282,
+						283
+					]
+				}
+			}
+		},
+		"182": {
+			"interfaceElems": {
+				"private": {
+					"types": [],
+					"kinds": [
+						183
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						183
+					]
 				}
 			}
 		},
@@ -6615,6 +7121,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -6624,6 +7146,22 @@
 					"types": [],
 					"kinds": [
 						287
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
 					]
 				}
 			}
@@ -6675,6 +7213,18 @@
 						122
 					],
 					"kinds": []
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						302
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						302
+					]
 				}
 			}
 		},
@@ -6724,6 +7274,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -6767,6 +7333,20 @@
 			}
 		},
 		"209": {
+			"initializer": {
+				"private": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			},
 			"condition": {
 				"imaginary": {
 					"types": [
@@ -6784,10 +7364,40 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
 		"211": {
+			"initializer": {
+				"private": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			},
 			"condition": {
 				"imaginary": {
 					"types": [
@@ -6798,9 +7408,37 @@
 					],
 					"kinds": []
 				}
+			},
+			"update": {
+				"private": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
 			}
 		},
 		"213": {
+			"initializer": {
+				"private": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			},
 			"value": {
 				"imaginary": {
 					"types": [
@@ -6831,6 +7469,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -6841,10 +7495,40 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
 		"216": {
+			"initializer": {
+				"private": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			},
 			"value": {
 				"imaginary": {
 					"types": [
@@ -6877,6 +7561,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -6886,6 +7586,22 @@
 					"types": [],
 					"kinds": [
 						287
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
 					]
 				}
 			}
@@ -7077,6 +7793,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -7129,6 +7861,40 @@
 						27
 					],
 					"kinds": []
+				}
+			}
+		},
+		"256": {
+			"items": {
+				"private": {
+					"types": [],
+					"kinds": [
+						282,
+						283
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						282,
+						283
+					]
+				}
+			}
+		},
+		"257": {
+			"items": {
+				"private": {
+					"types": [],
+					"kinds": [
+						183
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						183
+					]
 				}
 			}
 		},
@@ -7192,6 +7958,116 @@
 					"types": [],
 					"kinds": [
 						287
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						159,
+						160,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						159,
+						160,
+						199
+					]
+				}
+			}
+		},
+		"263": {
+			"constSpecs": {
+				"private": {
+					"types": [],
+					"kinds": [
+						279,
+						280
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						279,
+						280
+					]
+				}
+			}
+		},
+		"264": {
+			"items": {
+				"private": {
+					"types": [],
+					"kinds": [
+						279,
+						280
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						279,
+						280
+					]
+				}
+			}
+		},
+		"265": {
+			"items": {
+				"private": {
+					"types": [],
+					"kinds": [
+						295,
+						296
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						295,
+						296
+					]
+				}
+			}
+		},
+		"266": {
+			"typeSpecs": {
+				"private": {
+					"types": [],
+					"kinds": [
+						166,
+						168
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						166,
+						168
+					]
+				}
+			}
+		},
+		"267": {
+			"items": {
+				"private": {
+					"types": [],
+					"kinds": [
+						166,
+						168
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						166,
+						168
 					]
 				}
 			}
@@ -7389,6 +8265,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -7410,6 +8302,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -7420,6 +8328,22 @@
 					"kinds": [
 						287
 					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
 				}
 			}
 		},
@@ -7429,6 +8353,22 @@
 					"types": [],
 					"kinds": [
 						287
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
 					]
 				}
 			}
@@ -7672,6 +8612,22 @@
 					"types": [],
 					"kinds": [
 						287
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						154,
+						156,
+						199
 					]
 				}
 			}

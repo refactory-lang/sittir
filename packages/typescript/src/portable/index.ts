@@ -5564,19 +5564,27 @@ export interface PortableIs {
 declare module '../types.js' {
 	interface PortableReads extends PortableIds {}
 	interface RequiredParameter {
-		readonly __modifiers__?: 'override' | 'readonly';
+		readonly __modifiers__?: 'override' | 'readonly' | 'private' | 'protected' | 'public';
 	}
 	interface AbstractClassDeclaration {
 		readonly __modifiers__?: 'abstract';
 	}
 	interface AbstractMethodSignatureGetter {
-		readonly __modifiers__?: 'override';
+		readonly __modifiers__?: 'override' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface AbstractMethodSignaturePlain {
-		readonly __modifiers__?: 'override' | 'optional' | 'generator';
+		readonly __modifiers__?:
+			| 'override'
+			| 'optional'
+			| 'generator'
+			| 'private'
+			| 'private_name'
+			| 'protected'
+			| 'public'
+			| 'static';
 	}
 	interface AbstractMethodSignatureSetter {
-		readonly __modifiers__?: 'override';
+		readonly __modifiers__?: 'override' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface ArrowFunction {
 		readonly __modifiers__?: 'async';
@@ -5589,6 +5597,12 @@ declare module '../types.js' {
 	}
 	interface ConstructSignature {
 		readonly __modifiers__?: 'abstract';
+	}
+	interface ConstructorDeclaration {
+		readonly __modifiers__?: 'private' | 'protected' | 'public';
+	}
+	interface ConstructorSignature {
+		readonly __modifiers__?: 'private' | 'protected' | 'public';
 	}
 	interface ConstructorType {
 		readonly __modifiers__?: 'abstract';
@@ -5654,46 +5668,86 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'optionalChain' | 'privateName';
 	}
 	interface MethodDefinitionGetter {
-		readonly __modifiers__?: 'static' | 'override';
+		readonly __modifiers__?: 'static' | 'override' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface MethodDefinitionPlain {
-		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator';
+		readonly __modifiers__?:
+			| 'override'
+			| 'readonly'
+			| 'async'
+			| 'optional'
+			| 'generator'
+			| 'private'
+			| 'private_name'
+			| 'protected'
+			| 'public'
+			| 'static';
 	}
 	interface MethodDefinitionSetter {
-		readonly __modifiers__?: 'static' | 'override';
+		readonly __modifiers__?: 'static' | 'override' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface MethodSignatureGetter {
-		readonly __modifiers__?: 'static' | 'override';
+		readonly __modifiers__?: 'static' | 'override' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface MethodSignaturePlain {
-		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator';
+		readonly __modifiers__?:
+			| 'override'
+			| 'readonly'
+			| 'async'
+			| 'optional'
+			| 'generator'
+			| 'private'
+			| 'private_name'
+			| 'protected'
+			| 'public'
+			| 'static';
 	}
 	interface MethodSignatureSetter {
-		readonly __modifiers__?: 'static' | 'override';
+		readonly __modifiers__?: 'static' | 'override' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface OptionalParameter {
-		readonly __modifiers__?: 'override' | 'readonly' | 'optional';
+		readonly __modifiers__?: 'override' | 'readonly' | 'optional' | 'private' | 'protected' | 'public';
 	}
 	interface PropertySignature {
-		readonly __modifiers__?: 'static' | 'override' | 'readonly' | 'optional';
+		readonly __modifiers__?:
+			| 'static'
+			| 'override'
+			| 'readonly'
+			| 'optional'
+			| 'definite'
+			| 'private'
+			| 'private_name'
+			| 'protected'
+			| 'public';
 	}
 	interface PublicFieldDefinitionAccessor {
-		readonly __modifiers__?: 'static' | 'override';
+		readonly __modifiers__?: 'static' | 'override' | 'definite' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface PublicFieldDefinitionAccessorDefinite {
-		readonly __modifiers__?: 'override';
+		readonly __modifiers__?: 'override' | 'definite' | 'private' | 'private_name' | 'protected' | 'public';
 	}
 	interface PublicFieldDefinitionPlain {
-		readonly __modifiers__?: 'static' | 'abstract' | 'override' | 'readonly' | 'ambient';
+		readonly __modifiers__?:
+			| 'static'
+			| 'abstract'
+			| 'override'
+			| 'readonly'
+			| 'ambient'
+			| 'definite'
+			| 'optional'
+			| 'private'
+			| 'private_name'
+			| 'protected'
+			| 'public';
 	}
 	interface ReceiverParameterDeclaration {
-		readonly __modifiers__?: 'override' | 'readonly';
+		readonly __modifiers__?: 'override' | 'readonly' | 'private' | 'protected' | 'public';
 	}
 	interface ReexportSpecifier {
 		readonly __modifiers__?: 'typeOnly';
 	}
 	interface SetterParameter {
-		readonly __modifiers__?: 'override' | 'readonly';
+		readonly __modifiers__?: 'override' | 'readonly' | 'private' | 'protected' | 'public';
 	}
 	interface SubscriptExpression {
 		readonly __modifiers__?: 'optionalChain';
@@ -5820,7 +5874,17 @@ declare module '../types.js' {
 	}
 	interface Object {
 		readonly __slotModifiers__?: {
-			readonly properties: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly properties:
+				| 'async'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface AssignmentPattern {
@@ -5839,10 +5903,16 @@ declare module '../types.js' {
 		};
 	}
 	interface Class {
-		readonly __slotModifiers__?: { readonly typeParameters: 'const' | 'contravariant' | 'covariant' };
+		readonly __slotModifiers__?: {
+			readonly typeParameters: 'const' | 'contravariant' | 'covariant';
+			readonly body: 'private' | 'protected' | 'public';
+		};
 	}
 	interface ClassDeclaration {
-		readonly __slotModifiers__?: { readonly typeParameters: 'const' | 'contravariant' | 'covariant' };
+		readonly __slotModifiers__?: {
+			readonly typeParameters: 'const' | 'contravariant' | 'covariant';
+			readonly body: 'private' | 'protected' | 'public';
+		};
 	}
 	interface FunctionExpression {
 		readonly __slotModifiers__?: { readonly typeParameters: 'const' | 'contravariant' | 'covariant' };
@@ -5929,6 +5999,9 @@ declare module '../types.js' {
 			readonly arguments: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}
+	interface ClassBody {
+		readonly __slotModifiers__?: { readonly members: 'private' | 'protected' | 'public' };
+	}
 	interface RestPattern {
 		readonly __slotModifiers__?: { readonly lhsExpression: 'optionalChain' | 'privateName' };
 	}
@@ -5983,12 +6056,27 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly content: 'abstract' | 'async' | 'const' | 'generator' | 'typeOnly' };
 	}
 	interface AbstractClassDeclaration {
-		readonly __slotModifiers__?: { readonly typeParameters: 'const' | 'contravariant' | 'covariant' };
+		readonly __slotModifiers__?: {
+			readonly typeParameters: 'const' | 'contravariant' | 'covariant';
+			readonly body: 'private' | 'protected' | 'public';
+		};
 	}
 	interface InterfaceDeclaration {
 		readonly __slotModifiers__?: {
 			readonly typeParameters: 'const' | 'contravariant' | 'covariant';
-			readonly body: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly body:
+				| 'abstract'
+				| 'async'
+				| 'definite'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface EnumAssignment {
@@ -6070,7 +6158,19 @@ declare module '../types.js' {
 	}
 	interface ObjectType {
 		readonly __slotModifiers__?: {
-			readonly members: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly members:
+				| 'abstract'
+				| 'async'
+				| 'definite'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface CallSignature {
@@ -6116,7 +6216,9 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'typeOnly' };
 	}
 	interface FormalParametersElements {
-		readonly __slotModifiers__?: { readonly items: 'optional' | 'override' | 'readonly' };
+		readonly __slotModifiers__?: {
+			readonly items: 'optional' | 'override' | 'private' | 'protected' | 'public' | 'readonly';
+		};
 	}
 	interface Types {
 		readonly __slotModifiers__?: { readonly items: 'abstract' };
@@ -6151,12 +6253,36 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: {
 			readonly nameType: 'abstract';
 			readonly type: 'abstract';
-			readonly members: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly members:
+				| 'abstract'
+				| 'async'
+				| 'definite'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface ObjectTypeContent {
 		readonly __slotModifiers__?: {
-			readonly items: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly items:
+				| 'abstract'
+				| 'async'
+				| 'definite'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface BinaryExpressionIn {
@@ -6173,17 +6299,50 @@ declare module '../types.js' {
 	}
 	interface ClassBodyMemberMethod {
 		readonly __slotModifiers__?: {
-			readonly methodDefinition: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly methodDefinition:
+				| 'async'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface ClassBodyMemberMethodSig {
 		readonly __slotModifiers__?: {
-			readonly methodSignature: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly methodSignature:
+				| 'async'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface ClassBodyMemberDeclaration {
 		readonly __slotModifiers__?: {
-			readonly member: 'abstract' | 'ambient' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly member:
+				| 'abstract'
+				| 'ambient'
+				| 'async'
+				| 'definite'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface YieldExpressionDelegate {
@@ -6240,7 +6399,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly declarators: 'definite' };
 	}
 	interface SetterParameters {
-		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
+		readonly __slotModifiers__?: { readonly parameter: 'override' | 'private' | 'protected' | 'public' | 'readonly' };
 	}
 	interface SetterParameter {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
@@ -6249,19 +6408,19 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly typeParameters: 'const' | 'contravariant' | 'covariant' };
 	}
 	interface MethodDefinitionSetter {
-		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
+		readonly __slotModifiers__?: { readonly parameter: 'override' | 'private' | 'protected' | 'public' | 'readonly' };
 	}
 	interface MethodSignaturePlain {
 		readonly __slotModifiers__?: { readonly typeParameters: 'const' | 'contravariant' | 'covariant' };
 	}
 	interface MethodSignatureSetter {
-		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
+		readonly __slotModifiers__?: { readonly parameter: 'override' | 'private' | 'protected' | 'public' | 'readonly' };
 	}
 	interface AbstractMethodSignaturePlain {
 		readonly __slotModifiers__?: { readonly typeParameters: 'const' | 'contravariant' | 'covariant' };
 	}
 	interface AbstractMethodSignatureSetter {
-		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
+		readonly __slotModifiers__?: { readonly parameter: 'override' | 'private' | 'protected' | 'public' | 'readonly' };
 	}
 	interface PublicFieldDefinitionPlain {
 		readonly __slotModifiers__?: {
@@ -6280,7 +6439,17 @@ declare module '../types.js' {
 	}
 	interface ObjectProperties {
 		readonly __slotModifiers__?: {
-			readonly items: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly items:
+				| 'async'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 	interface ExportDeclarationNamed {
@@ -6308,14 +6477,28 @@ declare module '../types.js' {
 		};
 	}
 	interface FormalParametersElementsReceiver {
-		readonly __slotModifiers__?: { readonly receiver: 'override' | 'readonly' };
+		readonly __slotModifiers__?: { readonly receiver: 'override' | 'private' | 'protected' | 'public' | 'readonly' };
 	}
 	interface FormalParametersElementsReceiverGroup {
-		readonly __slotModifiers__?: { readonly elements: 'optional' | 'override' | 'readonly' };
+		readonly __slotModifiers__?: {
+			readonly elements: 'optional' | 'override' | 'private' | 'protected' | 'public' | 'readonly';
+		};
 	}
 	interface InterfaceBody {
 		readonly __slotModifiers__?: {
-			readonly members: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly members:
+				| 'abstract'
+				| 'async'
+				| 'definite'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'private'
+				| 'private_name'
+				| 'protected'
+				| 'public'
+				| 'readonly'
+				| 'static';
 		};
 	}
 }

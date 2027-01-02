@@ -1,12 +1,12 @@
 import type { KindModifiers, PathCase, PathValue } from '@semmetree/model/kind-modifiers';
 import { byCodepoint, pathAbove, type Vocabulary } from './vocabulary.ts';
 
-interface KeptPath {
+export interface KeptPath {
 	readonly kind: string;
 	readonly held: readonly PathValue[];
 }
 
-function keptBy({ kinds }: Pick<Vocabulary, 'kinds'>, path: string): KeptPath {
+export function keptPathOf({ kinds }: Pick<Vocabulary, 'kinds'>, path: string): KeptPath {
 	const held: PathValue[] = [];
 	let kind = path;
 	for (let fact = kinds.get(kind)?.fact; fact !== undefined; ) {
@@ -20,17 +20,17 @@ function keptBy({ kinds }: Pick<Vocabulary, 'kinds'>, path: string): KeptPath {
 
 const keyOf = ({ segment, fact, beneath = '' }: PathValue): string => `${fact} ${beneath} ${segment}`;
 
-const nameOf = ({ segment, beneath }: PathValue): string => (beneath === undefined ? segment : `${beneath}.${segment}`);
+export const pathValueName = ({ segment, beneath }: PathValue): string => (beneath === undefined ? segment : `${beneath}.${segment}`);
 
 export function kindModifiersOf(vocabulary: Pick<Vocabulary, 'kinds'>, modifiers: ReadonlyMap<string, readonly string[]>): ReadonlyMap<string, KindModifiers> {
 	const byKind = Map.groupBy(
-		[...modifiers].map(([path, listed]) => ({ path, listed, ...keptBy(vocabulary, path) })),
+		[...modifiers].map(([path, listed]) => ({ path, listed, ...keptPathOf(vocabulary, path) })),
 		({ kind }) => kind
 	);
 	return new Map(
 		[...byKind].sort(([a], [b]) => byCodepoint(a, b)).flatMap(([kind, kept]): [string, KindModifiers][] => {
 			const known = new Map(kept.flatMap(({ held }) => held.map((value) => [keyOf(value), value] as const)));
-			const values = [...known.values()].sort((a, b) => byCodepoint(a.fact, b.fact) || byCodepoint(nameOf(a), nameOf(b)));
+			const values = [...known.values()].sort((a, b) => byCodepoint(a.fact, b.fact) || byCodepoint(pathValueName(a), pathValueName(b)));
 			const placeOf = new Map(values.map((value, i) => [keyOf(value), i]));
 			const listed = [...new Set(kept.flatMap((at) => at.listed))].sort(byCodepoint);
 			const twice = values.find(({ segment }) => listed.includes(segment));

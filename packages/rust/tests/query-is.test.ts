@@ -54,11 +54,11 @@ describe('c.is(modifier) in a where condition', () => {
 		expect(() => [...fns().where((c) => loose(c).is('mutable'))]).toThrow(/function_item declares no modifier mutable/);
 	});
 
-	it('refuses static on a function and on a method, whose receiver is kept in its path', () => {
+	it("finds a method that is static, which its path keeps, and refuses static on a function, which has no receiver to lack", () => {
 		const loose = (c: unknown) => c as { is(flag: string): never };
 		expect(() => [...fns().where((c) => loose(c).is('static'))]).toThrow(/function_item declares no modifier static/);
-		const methods = () => rs.parse('struct S;\nimpl S {\n    fn a() {}\n}\n').$query().$descendants.ofType(rs.kinds.MethodDeclaration);
-		expect(() => [...methods().where((c) => loose(c).is('static'))]).toThrow(/method_declaration declares no modifier static/);
+		const methods = rs.parse('struct S;\nimpl S {\n    fn a() {}\n    fn b(&self) {}\n}\n').$query().$descendants.ofType(rs.kinds.MethodDeclaration);
+		expect([...methods.where((m) => m.is('static'))].map((m) => m.name().$render().toString())).toEqual(['a']);
 	});
 
 	it('checks a modifier before the view\'s kinds are known by the modifiers the grammar declares, and runs it per kind', () => {

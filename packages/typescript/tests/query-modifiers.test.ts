@@ -34,7 +34,7 @@ describe('a modifier a boolean slot holds', () => {
 
 	it('is marked on every keyword slot of a member that claims the modifier', () => {
 		for (const modifier of ['override', 'readonly', 'async']) expect(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, modifier), modifier).toBeDefined();
-		expect(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, 'static')).toBeUndefined();
+		expect(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, 'static')).toEqual({ op: 'present', slots: { [TSKindId.MethodDefinitionPlain]: hooks.slots.slotNamed(TSKindId.MethodDefinitionPlain, 'static')! } });
 		const asyncSlot = hooks.slots.slotNamed(TSKindId.ArrowFunction, 'async')!;
 		expect(queryModifiers.planOf(TSKindId.ArrowFunction, 'async')).toEqual({ op: 'present', slots: { [TSKindId.ArrowFunction]: asyncSlot } });
 	});

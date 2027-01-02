@@ -192,8 +192,11 @@ function separatedTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubj
 	return { up: 0, via: [], plan: { op: 'or', of: [{ op: 'count', min: 2, ...subject }, { op: 'delimiter', delimiter: Delimiter.Trailing }] } };
 }
 
-export const loweredPlan = (via: readonly PortableStep[], plan: QueryPlan<QuerySubject>): QueryPlan<QuerySubject> =>
-	via.reduceRight<QueryPlan<QuerySubject>>((of, step) => ({ op: 'child', slots: step.slots, ...(step.anchor === undefined ? {} : { anchor: step.anchor }), of }), plan);
+export function loweredPlan(via: readonly PortableStep[], plan: QueryPlan<QuerySubject>): QueryPlan<QuerySubject> {
+	if (plan.op === 'not') return { op: 'not', of: loweredPlan(via, plan.of) };
+	if (plan.op === 'and' || plan.op === 'or') return { op: plan.op, of: plan.of.map((part) => loweredPlan(via, part)) };
+	return via.reduceRight<QueryPlan<QuerySubject>>((of, step) => ({ op: 'child', slots: step.slots, ...(step.anchor === undefined ? {} : { anchor: step.anchor }), of }), plan);
+}
 
 export function distinctReadEntries(entries: readonly ReadEntry[]): ReadEntry[] {
 	const kept = new Map<string, ReadEntry>();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SlotSubject } from '@semmetree/types';
 import { type GrammarInput, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
-import { distinctReadEntries, portableFactOf, readTestOf, tableReadEntries } from '../read-tests.ts';
+import { distinctReadEntries, loweredPlan, portableFactOf, readTestOf, tableReadEntries } from '../read-tests.ts';
 import { testedFormsOf } from '../tested-forms.ts';
 import { makeMinimalNodeMap } from '../../../../__tests__/helpers/node-map-fixtures.ts';
 import { modelNode as node, modelSlot as slot } from '../../../../__tests__/helpers/slot-model.ts';
@@ -275,6 +275,15 @@ describe('readTestOf', () => {
 
 const routesOf = async (bindings: string) =>
 	resolveRoutes({ grammar: 'g', bindings: await readBindings(bindings), model: MODEL, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
+
+describe('loweredPlan', () => {
+	it('keeps a negation outside the steps, since a condition speaks of all the nodes they reach together', () => {
+		const step = { slots: { 7: 1 }, anchor: 'only' } as const;
+		const is = { op: 'is', types: [9], self: true } as const;
+		expect(loweredPlan([step], { op: 'not', of: is })).toEqual({ op: 'not', of: { op: 'child', ...step, of: is } });
+		expect(loweredPlan([step], { op: 'or', of: [is, { op: 'not', of: is }] })).toEqual({ op: 'or', of: [{ op: 'child', ...step, of: is }, { op: 'not', of: { op: 'child', ...step, of: is } }] });
+	});
+});
 
 describe('portableFactOf', () => {
 	const factsOf = async (bindings: string) => {

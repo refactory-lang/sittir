@@ -32,5 +32,6 @@ export interface PortableReadTable {
 	readonly fixedText: Readonly<Record<number, string>>;
 	readonly literals: readonly number[];
 	readonly modifiers: Readonly<Record<number, ModifierPlans>>;
+	readonly pathValues: Readonly<Record<number, ModifierPlans>>;
 	readonly slotModifiers: Readonly<Record<number, SlotModifierTests>>;
 }

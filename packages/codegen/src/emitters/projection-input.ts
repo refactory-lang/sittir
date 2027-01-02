@@ -18,6 +18,7 @@ import type { PortableStructuresEmitInput } from './inputs/portable-structures.t
 import { readsStating, structurePathsAt } from './overlays/portable/namespaces.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
+import { askedPlansOf } from './overlays/portable/path-values.ts';
 import { listedModifiersOf, steppedGuardsOf, steppedKindsOf } from './overlays/portable/stepped-kinds.ts';
 import { slotTableOf, type SlotTable } from '@semmetree/model/slot-rows';
 
@@ -174,7 +175,7 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, se
 			unread,
 			stepped
 		},
-		query: { imports: { is: imports.is, types: '@semmetree/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
+		query: { imports: { is: imports.is, types: '@semmetree/types' }, paths, modifiers: askedPlansOf(read), slotModifiers: read.slotModifiers },
 		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
 	};
 };

@@ -26,8 +26,10 @@ describe('the query modifier table', () => {
 		for (const kind of [TSKindId.FunctionItem, TSKindId.FunctionSignatureItem]) expect(queryModifiers.planOf(kind, 'default')).toBeUndefined();
 	});
 
-	it('declares no static on a function, a method or a method signature: a method\'s receiver is kept in its path', () => {
-		for (const kind of [TSKindId.FunctionItem, TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration]) expect(queryModifiers.planOf(kind, 'static')).toBeUndefined();
+	it("tests a value a method's path keeps as it does a modifier its structure lists: static is a method without a receiver", () => {
+		const receiver = (kind: number) => ({ op: 'child', ...slotOf(kind, 'parameters'), of: { op: 'is', types: [TSKindId.ParametersElementsReceiver], ...slotOf(TSKindId.Parameters, 'elements') } });
+		for (const kind of [TSKindId.MethodDeclaration, TSKindId.SignatureMethodDeclaration]) expect(queryModifiers.planOf(kind, 'static')).toEqual({ op: 'not', of: receiver(kind) });
+		expect(queryModifiers.planOf(TSKindId.FunctionItem, 'static')).toBeUndefined();
 	});
 
 	it('holds always for a modifier a variant form spells, whether captured as a token or a node', () => {

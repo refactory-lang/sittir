@@ -309,7 +309,10 @@ const slot14 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
 			return test36;
+		case 'class':
 		case 'override':
+		case 'private_name':
+		case 'static':
 			return test37;
 		default:
 			return undefined;
@@ -319,7 +322,10 @@ const slot15 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
 			return test38;
+		case 'class':
 		case 'override':
+		case 'private_name':
+		case 'static':
 			return test37;
 		default:
 			return undefined;
@@ -1090,6 +1096,9 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 					case 'async':
 						return plan22;
 					case 'override':
+					case 'class':
+					case 'private_name':
+					case 'static':
 						return null;
 					default:
 						return undefined;
@@ -1101,6 +1110,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 	isDeclared: (modifier: string) => {
 		switch (modifier) {
 			case 'async':
+			case 'class':
 			case 'debug':
 			case 'group':
 			case 'imaginary':
@@ -1108,6 +1118,8 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 'negative':
 			case 'override':
 			case 'privateName':
+			case 'private_name':
+			case 'static':
 			case 'suppressNewline':
 			case 'trailingComma':
 				return true;
@@ -1746,7 +1758,10 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'blockClassDeclaration':
 				switch (modifier) {
 					case 'async':
+					case 'class':
 					case 'override':
+					case 'private_name':
+					case 'static':
 						return true;
 					default:
 						return false;
@@ -1852,7 +1867,10 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'definition':
 				switch (modifier) {
 					case 'async':
+					case 'class':
 					case 'override':
+					case 'private_name':
+					case 'static':
 						return true;
 					default:
 						return false;
@@ -2034,8 +2052,11 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'statements':
 				switch (modifier) {
 					case 'async':
+					case 'class':
 					case 'lazy':
 					case 'override':
+					case 'private_name':
+					case 'static':
 						return true;
 					default:
 						return false;

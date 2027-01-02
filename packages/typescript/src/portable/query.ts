@@ -185,128 +185,894 @@ const plan14: QueryPlan = { op: 'present', slots: { '307': 0 } };
 const plan15: QueryPlan = { op: 'present', slots: { '324': 0 } };
 const plan16: QueryPlan = { op: 'present', slots: { '330': 2 } };
 const plan17: QueryPlan = { op: 'present', slots: { '330': 3 } };
-const plan18: QueryPlan = { op: 'present', slots: { '331': 2 } };
-const plan19: QueryPlan = { op: 'present', slots: { '331': 3 } };
-const plan20: QueryPlan = { op: 'present', slots: { '342': 0 } };
-const plan21: QueryPlan = { op: 'present', slots: { '364': 1 } };
-const plan22: QueryPlan = { op: 'present', slots: { '364': 2 } };
-const plan23: QueryPlan = { op: 'present', slots: { '364': 3 } };
-const plan24: QueryPlan = { op: 'present', slots: { '364': 5 } };
-const plan25: QueryPlan = { op: 'present', slots: { '366': 0 } };
-const plan26: QueryPlan = { op: 'present', slots: { '366': 1 } };
-const plan27: QueryPlan = { op: 'present', slots: { '366': 2 } };
-const plan28: QueryPlan = { op: 'present', slots: { '369': 0 } };
-const plan29: QueryPlan = { op: 'present', slots: { '370': 0 } };
-const plan30: QueryPlan = { op: 'present', slots: { '395': 0 } };
-const plan31: QueryPlan = { op: 'present', slots: { '452': 0 } };
-const plan32: QueryPlan = { op: 'present', slots: { '455': 0 } };
-const plan33: QueryPlan = { op: 'present', slots: { '464': 2 } };
-const plan34: QueryPlan = { op: 'present', slots: { '464': 3 } };
-const plan35: QueryPlan = { op: 'present', slots: { '481': 2 } };
-const plan36: QueryPlan = { op: 'present', slots: { '481': 3 } };
-const plan37: QueryPlan = { op: 'present', slots: { '487': 2 } };
-const plan38: QueryPlan = { op: 'present', slots: { '487': 3 } };
-const plan39: QueryPlan = { op: 'present', slots: { '487': 4 } };
-const plan40: QueryPlan = { op: 'present', slots: { '487': 7 } };
-const plan41: QueryPlan = { op: 'present', slots: { '487': 5 } };
-const plan42: QueryPlan = { op: 'present', slots: { '488': 1 } };
-const plan43: QueryPlan = { op: 'present', slots: { '488': 2 } };
-const plan44: QueryPlan = { op: 'present', slots: { '489': 1 } };
-const plan45: QueryPlan = { op: 'present', slots: { '489': 2 } };
-const plan46: QueryPlan = { op: 'present', slots: { '490': 2 } };
-const plan47: QueryPlan = { op: 'present', slots: { '490': 3 } };
-const plan48: QueryPlan = { op: 'present', slots: { '490': 4 } };
-const plan49: QueryPlan = { op: 'present', slots: { '490': 7 } };
-const plan50: QueryPlan = { op: 'present', slots: { '490': 5 } };
-const plan51: QueryPlan = { op: 'present', slots: { '491': 1 } };
-const plan52: QueryPlan = { op: 'present', slots: { '491': 2 } };
-const plan53: QueryPlan = { op: 'present', slots: { '492': 1 } };
-const plan54: QueryPlan = { op: 'present', slots: { '492': 2 } };
-const plan55: QueryPlan = { op: 'present', slots: { '495': 0 } };
-const plan56: QueryPlan = { op: 'present', slots: { '496': 1 } };
-const plan57: QueryPlan = { op: 'present', slots: { '496': 4 } };
-const plan58: QueryPlan = { op: 'present', slots: { '496': 2 } };
-const plan59: QueryPlan = { op: 'present', slots: { '497': 1 } };
-const plan60: QueryPlan = { op: 'present', slots: { '498': 1 } };
-const plan61: QueryPlan = { op: 'present', slots: { '499': 3 } };
-const plan62: QueryPlan = { op: 'present', slots: { '499': 4 } };
-const plan63: QueryPlan = { op: 'present', slots: { '499': 5 } };
-const plan64: QueryPlan = { op: 'present', slots: { '499': 6 } };
-const plan65: QueryPlan = { op: 'present', slots: { '499': 1 } };
-const plan66: QueryPlan = { op: 'present', slots: { '500': 2 } };
-const plan67: QueryPlan = { op: 'present', slots: { '500': 4 } };
-const plan68: QueryPlan = { op: 'present', slots: { '501': 2 } };
-const plan69: QueryPlan = { op: 'present', slots: { '504': 0 } };
-const plan70: QueryPlan = { op: 'present', slots: { '505': 0 } };
-const plan71: QueryPlan = { op: 'present', slots: { '506': 0 } };
-const plan72: QueryPlan = { op: 'present', slots: { '507': 0 } };
-const plan73: QueryPlan = { op: 'present', slots: { '517': 2 } };
-const plan74: QueryPlan = { op: 'present', slots: { '517': 3 } };
-const test75: SlotModifierTest = { types: [316], kinds: [] };
-const test76: SlotModifierTest = { types: [], kinds: [214, 221, 254, 256, 307] };
-const test77: SlotModifierTest = { types: [], kinds: [324] };
-const test78: SlotModifierTest = { types: [214], kinds: [] };
-const test79: SlotModifierTest = { types: [509], kinds: [] };
-const test80: SlotModifierTest = { types: [256], kinds: [] };
-const test81: SlotModifierTest = { types: [], kinds: [203, 495, 504, 505, 506, 507] };
-const test82: SlotModifierTest = { types: [], kinds: [199] };
-const test83: SlotModifierTest = { types: [], kinds: [208] };
-const test84: SlotModifierTest = { types: [], kinds: [253, 255, 257] };
-const test85: SlotModifierTest = { types: [255], kinds: [] };
-const test86: SlotModifierTest = { types: [438], kinds: [264, 265] };
-const test87: SlotModifierTest = { types: [442], kinds: [] };
-const test88: SlotModifierTest = { types: [], kinds: [264] };
-const test89: SlotModifierTest = { types: [447], kinds: [] };
-const test90: SlotModifierTest = { types: [], kinds: [221, 254, 256, 307] };
-const test91: SlotModifierTest = { types: [], kinds: [253, 255, 257, 455] };
-const test92: SlotModifierTest = { types: [455], kinds: [] };
-const test93: SlotModifierTest = { types: [], kinds: [452] };
-const test94: SlotModifierTest = { types: [452], kinds: [] };
-const test95: SlotModifierTest = { types: [], kinds: [221] };
-const test96: SlotModifierTest = { types: [], kinds: [487] };
-const test97: SlotModifierTest = { types: [], kinds: [487, 488, 489] };
-const test98: SlotModifierTest = { types: [], kinds: [488, 489] };
-const test99: SlotModifierTest = { types: [], kinds: [366] };
-const test100: SlotModifierTest = { types: [], kinds: [253, 255] };
-const test101: SlotModifierTest = { types: [], kinds: [342] };
-const test102: SlotModifierTest = { types: [], kinds: [264, 265] };
-const test103: SlotModifierTest = { types: [], kinds: [254, 256, 307] };
-const test104: SlotModifierTest = { types: [], kinds: [495] };
-const test105: SlotModifierTest = { types: [], kinds: [369] };
-const test106: SlotModifierTest = { types: [], kinds: [490] };
-const test107: SlotModifierTest = { types: [], kinds: [364, 490] };
-const test108: SlotModifierTest = { types: [], kinds: [364, 490, 491, 492] };
-const test109: SlotModifierTest = { types: [], kinds: [364, 370, 490] };
-const test110: SlotModifierTest = { types: [], kinds: [364, 491, 492] };
-const test111: SlotModifierTest = { types: [334], kinds: [] };
-const test112: SlotModifierTest = { types: [331], kinds: [] };
-const test113: SlotModifierTest = { types: [], kinds: [330, 331] };
-const test114: SlotModifierTest = { types: [], kinds: [395] };
-const test115: SlotModifierTest = { types: [], kinds: [490, 491, 492] };
-const test116: SlotModifierTest = { types: [], kinds: [491, 492] };
-const test117: SlotModifierTest = { types: [], kinds: [499] };
-const test118: SlotModifierTest = { types: [], kinds: [490, 496] };
-const test119: SlotModifierTest = { types: [], kinds: [490, 491, 492, 496, 497, 498, 499, 500, 501] };
-const test120: SlotModifierTest = { types: [], kinds: [370, 490, 499] };
-const test121: SlotModifierTest = { types: [], kinds: [491, 492, 499, 500] };
-const test122: SlotModifierTest = { types: [], kinds: [464] };
-const test123: SlotModifierTest = { types: [], kinds: [517] };
+const plan18: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '330': 1 } },
+		{ op: 'eq', text: 'private', slots: { '330': 1 } }
+	]
+};
+const plan19: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '330': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '330': 1 } }
+	]
+};
+const plan20: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '330': 1 } },
+		{ op: 'eq', text: 'public', slots: { '330': 1 } }
+	]
+};
+const plan21: QueryPlan = { op: 'present', slots: { '331': 2 } };
+const plan22: QueryPlan = { op: 'present', slots: { '331': 3 } };
+const plan23: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '331': 1 } },
+		{ op: 'eq', text: 'private', slots: { '331': 1 } }
+	]
+};
+const plan24: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '331': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '331': 1 } }
+	]
+};
+const plan25: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '331': 1 } },
+		{ op: 'eq', text: 'public', slots: { '331': 1 } }
+	]
+};
+const plan26: QueryPlan = { op: 'present', slots: { '342': 0 } };
+const plan27: QueryPlan = { op: 'present', slots: { '364': 1 } };
+const plan28: QueryPlan = { op: 'present', slots: { '364': 2 } };
+const plan29: QueryPlan = { op: 'present', slots: { '364': 3 } };
+const plan30: QueryPlan = { op: 'present', slots: { '364': 5 } };
+const plan31: QueryPlan = { op: 'or', of: [] };
+const plan32: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '364': 0 } },
+		{ op: 'eq', text: 'private', slots: { '364': 0 } }
+	]
+};
+const plan33: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '364': 4 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '364': 0 } },
+					{ op: 'eq', text: 'private', slots: { '364': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '364': 0 } },
+					{ op: 'eq', text: 'protected', slots: { '364': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '364': 0 } },
+					{ op: 'eq', text: 'public', slots: { '364': 0 } }
+				]
+			}
+		}
+	]
+};
+const plan34: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '364': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '364': 0 } }
+	]
+};
+const plan35: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '364': 0 } },
+		{ op: 'eq', text: 'public', slots: { '364': 0 } }
+	]
+};
+const plan36: QueryPlan = { op: 'present', slots: { '366': 0 } };
+const plan37: QueryPlan = { op: 'present', slots: { '366': 1 } };
+const plan38: QueryPlan = { op: 'present', slots: { '366': 2 } };
+const plan39: QueryPlan = { op: 'present', slots: { '369': 0 } };
+const plan40: QueryPlan = { op: 'present', slots: { '370': 0 } };
+const plan41: QueryPlan = { op: 'present', slots: { '395': 0 } };
+const plan42: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '411': 1 } },
+		{ op: 'eq', text: 'private', slots: { '411': 1 } }
+	]
+};
+const plan43: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '411': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '411': 1 } }
+	]
+};
+const plan44: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '411': 1 } },
+		{ op: 'eq', text: 'public', slots: { '411': 1 } }
+	]
+};
+const plan45: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '412': 1 } },
+		{ op: 'eq', text: 'private', slots: { '412': 1 } }
+	]
+};
+const plan46: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '412': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '412': 1 } }
+	]
+};
+const plan47: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '412': 1 } },
+		{ op: 'eq', text: 'public', slots: { '412': 1 } }
+	]
+};
+const plan48: QueryPlan = { op: 'present', slots: { '452': 0 } };
+const plan49: QueryPlan = { op: 'present', slots: { '455': 0 } };
+const plan50: QueryPlan = { op: 'present', slots: { '464': 2 } };
+const plan51: QueryPlan = { op: 'present', slots: { '464': 3 } };
+const plan52: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '464': 1 } },
+		{ op: 'eq', text: 'private', slots: { '464': 1 } }
+	]
+};
+const plan53: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '464': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '464': 1 } }
+	]
+};
+const plan54: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '464': 1 } },
+		{ op: 'eq', text: 'public', slots: { '464': 1 } }
+	]
+};
+const plan55: QueryPlan = { op: 'present', slots: { '481': 2 } };
+const plan56: QueryPlan = { op: 'present', slots: { '481': 3 } };
+const plan57: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '481': 1 } },
+		{ op: 'eq', text: 'private', slots: { '481': 1 } }
+	]
+};
+const plan58: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '481': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '481': 1 } }
+	]
+};
+const plan59: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '481': 1 } },
+		{ op: 'eq', text: 'public', slots: { '481': 1 } }
+	]
+};
+const plan60: QueryPlan = { op: 'present', slots: { '487': 2 } };
+const plan61: QueryPlan = { op: 'present', slots: { '487': 3 } };
+const plan62: QueryPlan = { op: 'present', slots: { '487': 4 } };
+const plan63: QueryPlan = { op: 'present', slots: { '487': 7 } };
+const plan64: QueryPlan = { op: 'present', slots: { '487': 5 } };
+const plan65: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '487': 0 } },
+		{ op: 'eq', text: 'private', slots: { '487': 0 } }
+	]
+};
+const plan66: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '487': 6 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '487': 0 } },
+					{ op: 'eq', text: 'private', slots: { '487': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '487': 0 } },
+					{ op: 'eq', text: 'protected', slots: { '487': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '487': 0 } },
+					{ op: 'eq', text: 'public', slots: { '487': 0 } }
+				]
+			}
+		}
+	]
+};
+const plan67: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '487': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '487': 0 } }
+	]
+};
+const plan68: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '487': 0 } },
+		{ op: 'eq', text: 'public', slots: { '487': 0 } }
+	]
+};
+const plan69: QueryPlan = { op: 'present', slots: { '487': 1 } };
+const plan70: QueryPlan = { op: 'present', slots: { '488': 1 } };
+const plan71: QueryPlan = { op: 'present', slots: { '488': 2 } };
+const plan72: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '488': 0 } },
+		{ op: 'eq', text: 'private', slots: { '488': 0 } }
+	]
+};
+const plan73: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '488': 3 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '488': 0 } },
+					{ op: 'eq', text: 'private', slots: { '488': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '488': 0 } },
+					{ op: 'eq', text: 'protected', slots: { '488': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '488': 0 } },
+					{ op: 'eq', text: 'public', slots: { '488': 0 } }
+				]
+			}
+		}
+	]
+};
+const plan74: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '488': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '488': 0 } }
+	]
+};
+const plan75: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '488': 0 } },
+		{ op: 'eq', text: 'public', slots: { '488': 0 } }
+	]
+};
+const plan76: QueryPlan = { op: 'present', slots: { '489': 1 } };
+const plan77: QueryPlan = { op: 'present', slots: { '489': 2 } };
+const plan78: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '489': 0 } },
+		{ op: 'eq', text: 'private', slots: { '489': 0 } }
+	]
+};
+const plan79: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '489': 3 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '489': 0 } },
+					{ op: 'eq', text: 'private', slots: { '489': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '489': 0 } },
+					{ op: 'eq', text: 'protected', slots: { '489': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '489': 0 } },
+					{ op: 'eq', text: 'public', slots: { '489': 0 } }
+				]
+			}
+		}
+	]
+};
+const plan80: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '489': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '489': 0 } }
+	]
+};
+const plan81: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '489': 0 } },
+		{ op: 'eq', text: 'public', slots: { '489': 0 } }
+	]
+};
+const plan82: QueryPlan = { op: 'present', slots: { '490': 2 } };
+const plan83: QueryPlan = { op: 'present', slots: { '490': 3 } };
+const plan84: QueryPlan = { op: 'present', slots: { '490': 4 } };
+const plan85: QueryPlan = { op: 'present', slots: { '490': 7 } };
+const plan86: QueryPlan = { op: 'present', slots: { '490': 5 } };
+const plan87: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '490': 0 } },
+		{ op: 'eq', text: 'private', slots: { '490': 0 } }
+	]
+};
+const plan88: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '490': 6 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '490': 0 } },
+					{ op: 'eq', text: 'private', slots: { '490': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '490': 0 } },
+					{ op: 'eq', text: 'protected', slots: { '490': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '490': 0 } },
+					{ op: 'eq', text: 'public', slots: { '490': 0 } }
+				]
+			}
+		}
+	]
+};
+const plan89: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '490': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '490': 0 } }
+	]
+};
+const plan90: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '490': 0 } },
+		{ op: 'eq', text: 'public', slots: { '490': 0 } }
+	]
+};
+const plan91: QueryPlan = { op: 'present', slots: { '490': 1 } };
+const plan92: QueryPlan = { op: 'present', slots: { '491': 1 } };
+const plan93: QueryPlan = { op: 'present', slots: { '491': 2 } };
+const plan94: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '491': 0 } },
+		{ op: 'eq', text: 'private', slots: { '491': 0 } }
+	]
+};
+const plan95: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '491': 3 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '491': 0 } },
+					{ op: 'eq', text: 'private', slots: { '491': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '491': 0 } },
+					{ op: 'eq', text: 'protected', slots: { '491': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '491': 0 } },
+					{ op: 'eq', text: 'public', slots: { '491': 0 } }
+				]
+			}
+		}
+	]
+};
+const plan96: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '491': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '491': 0 } }
+	]
+};
+const plan97: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '491': 0 } },
+		{ op: 'eq', text: 'public', slots: { '491': 0 } }
+	]
+};
+const plan98: QueryPlan = { op: 'present', slots: { '492': 1 } };
+const plan99: QueryPlan = { op: 'present', slots: { '492': 2 } };
+const plan100: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '492': 0 } },
+		{ op: 'eq', text: 'private', slots: { '492': 0 } }
+	]
+};
+const plan101: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '492': 3 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '492': 0 } },
+					{ op: 'eq', text: 'private', slots: { '492': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '492': 0 } },
+					{ op: 'eq', text: 'protected', slots: { '492': 0 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '492': 0 } },
+					{ op: 'eq', text: 'public', slots: { '492': 0 } }
+				]
+			}
+		}
+	]
+};
+const plan102: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '492': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '492': 0 } }
+	]
+};
+const plan103: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '492': 0 } },
+		{ op: 'eq', text: 'public', slots: { '492': 0 } }
+	]
+};
+const plan104: QueryPlan = { op: 'present', slots: { '495': 0 } };
+const plan105: QueryPlan = { op: 'present', slots: { '496': 1 } };
+const plan106: QueryPlan = { op: 'present', slots: { '496': 4 } };
+const plan107: QueryPlan = { op: 'present', slots: { '496': 2 } };
+const plan108: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '496': 0 } },
+		{ op: 'eq', text: 'private', slots: { '496': 0 } }
+	]
+};
+const plan109: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '496': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '496': 0 } }
+	]
+};
+const plan110: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '496': 0 } },
+		{ op: 'eq', text: 'public', slots: { '496': 0 } }
+	]
+};
+const plan111: QueryPlan = { op: 'present', slots: { '497': 1 } };
+const plan112: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '497': 0 } },
+		{ op: 'eq', text: 'private', slots: { '497': 0 } }
+	]
+};
+const plan113: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '497': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '497': 0 } }
+	]
+};
+const plan114: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '497': 0 } },
+		{ op: 'eq', text: 'public', slots: { '497': 0 } }
+	]
+};
+const plan115: QueryPlan = { op: 'present', slots: { '498': 1 } };
+const plan116: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '498': 0 } },
+		{ op: 'eq', text: 'private', slots: { '498': 0 } }
+	]
+};
+const plan117: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '498': 0 } },
+		{ op: 'eq', text: 'protected', slots: { '498': 0 } }
+	]
+};
+const plan118: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '498': 0 } },
+		{ op: 'eq', text: 'public', slots: { '498': 0 } }
+	]
+};
+const plan119: QueryPlan = { op: 'present', slots: { '499': 3 } };
+const plan120: QueryPlan = { op: 'present', slots: { '499': 4 } };
+const plan121: QueryPlan = { op: 'present', slots: { '499': 5 } };
+const plan122: QueryPlan = { op: 'present', slots: { '499': 6 } };
+const plan123: QueryPlan = { op: 'present', slots: { '499': 1 } };
+const plan124: QueryPlan = { op: 'eq', text: '!', slots: { '499': 8 } };
+const plan125: QueryPlan = { op: 'eq', text: '?', slots: { '499': 8 } };
+const plan126: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '499': 2 } },
+		{ op: 'eq', text: 'private', slots: { '499': 2 } }
+	]
+};
+const plan127: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '499': 7 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '499': 2 } },
+					{ op: 'eq', text: 'private', slots: { '499': 2 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '499': 2 } },
+					{ op: 'eq', text: 'protected', slots: { '499': 2 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '499': 2 } },
+					{ op: 'eq', text: 'public', slots: { '499': 2 } }
+				]
+			}
+		}
+	]
+};
+const plan128: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '499': 2 } },
+		{ op: 'eq', text: 'protected', slots: { '499': 2 } }
+	]
+};
+const plan129: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '499': 2 } },
+		{ op: 'eq', text: 'public', slots: { '499': 2 } }
+	]
+};
+const plan130: QueryPlan = { op: 'present', slots: { '500': 2 } };
+const plan131: QueryPlan = { op: 'present', slots: { '500': 4 } };
+const plan132: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '500': 1 } },
+		{ op: 'eq', text: 'private', slots: { '500': 1 } }
+	]
+};
+const plan133: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '500': 5 } },
+		{ op: 'not', of: { op: 'present', slots: { '500': 3 } } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '500': 1 } },
+					{ op: 'eq', text: 'private', slots: { '500': 1 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '500': 1 } },
+					{ op: 'eq', text: 'protected', slots: { '500': 1 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '500': 1 } },
+					{ op: 'eq', text: 'public', slots: { '500': 1 } }
+				]
+			}
+		}
+	]
+};
+const plan134: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '500': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '500': 1 } }
+	]
+};
+const plan135: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '500': 1 } },
+		{ op: 'eq', text: 'public', slots: { '500': 1 } }
+	]
+};
+const plan136: QueryPlan = { op: 'present', slots: { '501': 2 } };
+const plan137: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '501': 1 } },
+		{ op: 'eq', text: 'private', slots: { '501': 1 } }
+	]
+};
+const plan138: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [116], slots: { '501': 3 } },
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '501': 1 } },
+					{ op: 'eq', text: 'private', slots: { '501': 1 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '501': 1 } },
+					{ op: 'eq', text: 'protected', slots: { '501': 1 } }
+				]
+			}
+		},
+		{
+			op: 'not',
+			of: {
+				op: 'and',
+				of: [
+					{ op: 'is', types: [328, 52, 53, 54], slots: { '501': 1 } },
+					{ op: 'eq', text: 'public', slots: { '501': 1 } }
+				]
+			}
+		}
+	]
+};
+const plan139: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '501': 1 } },
+		{ op: 'eq', text: 'protected', slots: { '501': 1 } }
+	]
+};
+const plan140: QueryPlan = {
+	op: 'and',
+	of: [
+		{ op: 'is', types: [328, 52, 53, 54], slots: { '501': 1 } },
+		{ op: 'eq', text: 'public', slots: { '501': 1 } }
+	]
+};
+const plan141: QueryPlan = { op: 'present', slots: { '504': 0 } };
+const plan142: QueryPlan = { op: 'present', slots: { '505': 0 } };
+const plan143: QueryPlan = { op: 'present', slots: { '506': 0 } };
+const plan144: QueryPlan = { op: 'present', slots: { '507': 0 } };
+const plan145: QueryPlan = { op: 'present', slots: { '517': 2 } };
+const plan146: QueryPlan = { op: 'present', slots: { '517': 3 } };
+const test147: SlotModifierTest = { types: [316], kinds: [] };
+const test148: SlotModifierTest = { types: [], kinds: [214, 221, 254, 256, 307] };
+const test149: SlotModifierTest = { types: [], kinds: [324] };
+const test150: SlotModifierTest = { types: [214], kinds: [] };
+const test151: SlotModifierTest = { types: [509], kinds: [] };
+const test152: SlotModifierTest = { types: [256], kinds: [] };
+const test153: SlotModifierTest = { types: [], kinds: [203, 495, 504, 505, 506, 507] };
+const test154: SlotModifierTest = { types: [], kinds: [199] };
+const test155: SlotModifierTest = { types: [], kinds: [208] };
+const test156: SlotModifierTest = { types: [], kinds: [253, 255, 257] };
+const test157: SlotModifierTest = { types: [255], kinds: [] };
+const test158: SlotModifierTest = { types: [438], kinds: [264, 265] };
+const test159: SlotModifierTest = { types: [442], kinds: [] };
+const test160: SlotModifierTest = { types: [], kinds: [264] };
+const test161: SlotModifierTest = { types: [447], kinds: [] };
+const test162: SlotModifierTest = { types: [], kinds: [221, 254, 256, 307] };
+const test163: SlotModifierTest = { types: [], kinds: [253, 255, 257, 455] };
+const test164: SlotModifierTest = { types: [455], kinds: [] };
+const test165: SlotModifierTest = { types: [], kinds: [452] };
+const test166: SlotModifierTest = { types: [452], kinds: [] };
+const test167: SlotModifierTest = { types: [], kinds: [221] };
+const test168: SlotModifierTest = { types: [], kinds: [487] };
+const test169: SlotModifierTest = { types: [], kinds: [487, 488, 489] };
+const test170: SlotModifierTest = { types: [], kinds: [366] };
+const test171: SlotModifierTest = { types: [], kinds: [411, 412] };
+const test172: SlotModifierTest = { types: [], kinds: [253, 255] };
+const test173: SlotModifierTest = { types: [], kinds: [342] };
+const test174: SlotModifierTest = { types: [], kinds: [264, 265] };
+const test175: SlotModifierTest = { types: [], kinds: [254, 256, 307] };
+const test176: SlotModifierTest = { types: [], kinds: [495] };
+const test177: SlotModifierTest = { types: [], kinds: [369] };
+const test178: SlotModifierTest = { types: [], kinds: [490] };
+const test179: SlotModifierTest = { types: [], kinds: [364] };
+const test180: SlotModifierTest = { types: [], kinds: [364, 490] };
+const test181: SlotModifierTest = { types: [], kinds: [364, 490, 491, 492] };
+const test182: SlotModifierTest = { types: [], kinds: [364, 370, 490] };
+const test183: SlotModifierTest = { types: [334], kinds: [] };
+const test184: SlotModifierTest = { types: [331], kinds: [] };
+const test185: SlotModifierTest = { types: [], kinds: [330, 331] };
+const test186: SlotModifierTest = { types: [], kinds: [395] };
+const test187: SlotModifierTest = { types: [], kinds: [490, 491, 492] };
+const test188: SlotModifierTest = { types: [], kinds: [499] };
+const test189: SlotModifierTest = { types: [501], kinds: [499, 500] };
+const test190: SlotModifierTest = { types: [], kinds: [490, 496] };
+const test191: SlotModifierTest = { types: [], kinds: [490, 496, 499] };
+const test192: SlotModifierTest = { types: [], kinds: [490, 491, 492, 496, 497, 498, 499, 500, 501] };
+const test193: SlotModifierTest = { types: [], kinds: [370, 490, 499] };
+const test194: SlotModifierTest = { types: [], kinds: [490, 491, 492, 496, 499, 500] };
+const test195: SlotModifierTest = { types: [], kinds: [464] };
+const test196: SlotModifierTest = { types: [], kinds: [517] };
 const slot0 = (modifier: string) => {
 	switch (modifier) {
 		case 'abstract':
-			return test75;
+			return test147;
 		case 'async':
-			return test76;
+			return test148;
 		case 'const':
-			return test77;
+			return test149;
 		case 'disposable':
-			return test78;
+			return test150;
 		case 'equals':
-			return test79;
+			return test151;
 		case 'generator':
-			return test80;
+			return test152;
 		case 'typeOnly':
-			return test81;
+			return test153;
 		default:
 			return undefined;
 	}
@@ -314,7 +1080,7 @@ const slot0 = (modifier: string) => {
 const slot1 = (modifier: string) => {
 	switch (modifier) {
 		case 'typeOnly':
-			return test82;
+			return test154;
 		default:
 			return undefined;
 	}
@@ -322,7 +1088,7 @@ const slot1 = (modifier: string) => {
 const slot2 = (modifier: string) => {
 	switch (modifier) {
 		case 'typeOnly':
-			return test83;
+			return test155;
 		default:
 			return undefined;
 	}
@@ -330,15 +1096,15 @@ const slot2 = (modifier: string) => {
 const slot3 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
-			return test84;
+			return test156;
 		case 'generator':
-			return test85;
+			return test157;
 		case 'optionalChain':
-			return test86;
+			return test158;
 		case 'prefix':
-			return test87;
+			return test159;
 		case 'privateName':
-			return test88;
+			return test160;
 		default:
 			return undefined;
 	}
@@ -346,7 +1112,7 @@ const slot3 = (modifier: string) => {
 const slot4 = (modifier: string) => {
 	switch (modifier) {
 		case 'definite':
-			return test89;
+			return test161;
 		default:
 			return undefined;
 	}
@@ -354,13 +1120,13 @@ const slot4 = (modifier: string) => {
 const slot5 = (modifier: string) => {
 	switch (modifier) {
 		case 'abstract':
-			return test75;
+			return test147;
 		case 'async':
-			return test90;
+			return test162;
 		case 'const':
-			return test77;
+			return test149;
 		case 'generator':
-			return test80;
+			return test152;
 		default:
 			return undefined;
 	}
@@ -368,17 +1134,17 @@ const slot5 = (modifier: string) => {
 const slot6 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
-			return test91;
+			return test163;
 		case 'disposable':
-			return test92;
+			return test164;
 		case 'generator':
-			return test85;
+			return test157;
 		case 'optionalChain':
-			return test86;
+			return test158;
 		case 'prefix':
-			return test87;
+			return test159;
 		case 'privateName':
-			return test88;
+			return test160;
 		default:
 			return undefined;
 	}
@@ -386,9 +1152,9 @@ const slot6 = (modifier: string) => {
 const slot7 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
-			return test93;
+			return test165;
 		case 'disposable':
-			return test94;
+			return test166;
 		default:
 			return undefined;
 	}
@@ -396,7 +1162,7 @@ const slot7 = (modifier: string) => {
 const slot8 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
-			return test95;
+			return test167;
 		default:
 			return undefined;
 	}
@@ -407,11 +1173,14 @@ const slot9 = (modifier: string) => {
 		case 'generator':
 		case 'optional':
 		case 'readonly':
-			return test96;
+			return test168;
 		case 'override':
-			return test97;
+		case 'private':
+		case 'private_name':
+		case 'protected':
+		case 'public':
 		case 'static':
-			return test98;
+			return test169;
 		default:
 			return undefined;
 	}
@@ -421,55 +1190,49 @@ const slot10 = (modifier: string) => {
 		case 'const':
 		case 'contravariant':
 		case 'covariant':
-			return test99;
+			return test170;
 		default:
 			return undefined;
 	}
 };
 const slot11 = (modifier: string) => {
 	switch (modifier) {
-		case 'async':
-			return test100;
-		case 'generator':
-			return test85;
-		case 'optionalChain':
-			return test86;
-		case 'privateName':
-			return test88;
+		case 'private':
+		case 'protected':
+		case 'public':
+			return test171;
 		default:
 			return undefined;
 	}
 };
 const slot12 = (modifier: string) => {
 	switch (modifier) {
-		case 'abstract':
-			return test101;
+		case 'async':
+			return test172;
+		case 'generator':
+			return test157;
+		case 'optionalChain':
+			return test158;
+		case 'privateName':
+			return test160;
 		default:
 			return undefined;
 	}
 };
 const slot13 = (modifier: string) => {
 	switch (modifier) {
-		case 'optionalChain':
-			return test102;
-		case 'privateName':
-			return test88;
+		case 'abstract':
+			return test173;
 		default:
 			return undefined;
 	}
 };
 const slot14 = (modifier: string) => {
 	switch (modifier) {
-		case 'abstract':
-			return test75;
-		case 'async':
-			return test103;
-		case 'const':
-			return test77;
-		case 'generator':
-			return test80;
-		case 'typeOnly':
-			return test104;
+		case 'optionalChain':
+			return test174;
+		case 'privateName':
+			return test160;
 		default:
 			return undefined;
 	}
@@ -477,120 +1240,160 @@ const slot14 = (modifier: string) => {
 const slot15 = (modifier: string) => {
 	switch (modifier) {
 		case 'abstract':
-			return test105;
+			return test147;
 		case 'async':
+			return test175;
+		case 'const':
+			return test149;
 		case 'generator':
-			return test106;
-		case 'optional':
-			return test107;
-		case 'override':
-			return test108;
-		case 'readonly':
-			return test109;
-		case 'static':
-			return test110;
+			return test152;
+		case 'typeOnly':
+			return test176;
 		default:
 			return undefined;
 	}
 };
 const slot16 = (modifier: string) => {
 	switch (modifier) {
-		case 'asserts':
-			return test111;
+		case 'abstract':
+			return test177;
+		case 'async':
+		case 'generator':
+			return test178;
+		case 'definite':
+			return test179;
+		case 'optional':
+			return test180;
+		case 'override':
+		case 'private':
+		case 'private_name':
+		case 'protected':
+		case 'public':
+		case 'static':
+			return test181;
+		case 'readonly':
+			return test182;
 		default:
 			return undefined;
 	}
 };
 const slot17 = (modifier: string) => {
 	switch (modifier) {
-		case 'abstract':
-			return test101;
 		case 'asserts':
-			return test111;
+			return test183;
 		default:
 			return undefined;
 	}
 };
 const slot18 = (modifier: string) => {
 	switch (modifier) {
-		case 'optional':
-			return test112;
-		case 'override':
-		case 'readonly':
-			return test113;
+		case 'abstract':
+			return test173;
+		case 'asserts':
+			return test183;
 		default:
 			return undefined;
 	}
 };
 const slot19 = (modifier: string) => {
 	switch (modifier) {
-		case 'typeOnly':
-			return test114;
+		case 'optional':
+			return test184;
+		case 'override':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'readonly':
+			return test185;
 		default:
 			return undefined;
 	}
 };
 const slot20 = (modifier: string) => {
 	switch (modifier) {
-		case 'async':
-		case 'generator':
-		case 'optional':
-		case 'readonly':
-			return test106;
-		case 'override':
-			return test115;
-		case 'static':
-			return test116;
+		case 'typeOnly':
+			return test186;
 		default:
 			return undefined;
 	}
 };
 const slot21 = (modifier: string) => {
 	switch (modifier) {
-		case 'abstract':
-		case 'ambient':
-			return test117;
 		case 'async':
-			return test106;
 		case 'generator':
 		case 'optional':
-			return test118;
-		case 'override':
-			return test119;
 		case 'readonly':
-			return test120;
+			return test178;
+		case 'override':
+		case 'private':
+		case 'private_name':
+		case 'protected':
+		case 'public':
 		case 'static':
-			return test121;
+			return test187;
 		default:
 			return undefined;
 	}
 };
 const slot22 = (modifier: string) => {
 	switch (modifier) {
+		case 'abstract':
+		case 'ambient':
+			return test188;
+		case 'async':
+			return test178;
+		case 'definite':
+			return test189;
+		case 'generator':
+			return test190;
+		case 'optional':
+			return test191;
 		case 'override':
+		case 'private':
+		case 'private_name':
+		case 'protected':
+		case 'public':
+			return test192;
 		case 'readonly':
-			return test122;
+			return test193;
+		case 'static':
+			return test194;
 		default:
 			return undefined;
 	}
 };
 const slot23 = (modifier: string) => {
 	switch (modifier) {
-		case 'abstract':
-			return test75;
-		case 'async':
-			return test103;
-		case 'generator':
-			return test80;
+		case 'override':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'readonly':
+			return test195;
 		default:
 			return undefined;
 	}
 };
 const slot24 = (modifier: string) => {
 	switch (modifier) {
+		case 'abstract':
+			return test147;
+		case 'async':
+			return test175;
+		case 'generator':
+			return test152;
+		default:
+			return undefined;
+	}
+};
+const slot25 = (modifier: string) => {
+	switch (modifier) {
 		case 'override':
+		case 'private':
+		case 'protected':
+		case 'public':
 		case 'readonly':
-			return test123;
+			return test196;
 		default:
 			return undefined;
 	}
@@ -1563,17 +2366,29 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 						return plan16;
 					case 'readonly':
 						return plan17;
+					case 'private':
+						return plan18;
+					case 'protected':
+						return plan19;
+					case 'public':
+						return plan20;
 					default:
 						return undefined;
 				}
 			case 331:
 				switch (modifier) {
 					case 'override':
-						return plan18;
+						return plan21;
 					case 'readonly':
-						return plan19;
+						return plan22;
 					case 'optional':
 						return plan4;
+					case 'private':
+						return plan23;
+					case 'protected':
+						return plan24;
+					case 'public':
+						return plan25;
 					default:
 						return undefined;
 				}
@@ -1587,52 +2402,84 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 342:
 				switch (modifier) {
 					case 'abstract':
-						return plan20;
+						return plan26;
 					default:
 						return undefined;
 				}
 			case 364:
 				switch (modifier) {
 					case 'static':
-						return plan21;
+						return plan27;
 					case 'override':
-						return plan22;
+						return plan28;
 					case 'readonly':
-						return plan23;
+						return plan29;
 					case 'optional':
-						return plan24;
+						return plan30;
+					case 'definite':
+						return plan31;
+					case 'private':
+						return plan32;
+					case 'private_name':
+						return plan33;
+					case 'protected':
+						return plan34;
+					case 'public':
+						return plan35;
 					default:
 						return undefined;
 				}
 			case 366:
 				switch (modifier) {
 					case 'const':
-						return plan25;
+						return plan36;
 					case 'contravariant':
-						return plan26;
+						return plan37;
 					case 'covariant':
-						return plan27;
+						return plan38;
 					default:
 						return undefined;
 				}
 			case 369:
 				switch (modifier) {
 					case 'abstract':
-						return plan28;
+						return plan39;
 					default:
 						return undefined;
 				}
 			case 370:
 				switch (modifier) {
 					case 'readonly':
-						return plan29;
+						return plan40;
 					default:
 						return undefined;
 				}
 			case 395:
 				switch (modifier) {
 					case 'typeOnly':
-						return plan30;
+						return plan41;
+					default:
+						return undefined;
+				}
+			case 411:
+				switch (modifier) {
+					case 'private':
+						return plan42;
+					case 'protected':
+						return plan43;
+					case 'public':
+						return plan44;
+					default:
+						return undefined;
+				}
+			case 412:
+				switch (modifier) {
+					case 'private':
+						return plan45;
+					case 'protected':
+						return plan46;
+					case 'public':
+						return plan47;
 					default:
 						return undefined;
 				}
@@ -1660,7 +2507,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 452:
 				switch (modifier) {
 					case 'async':
-						return plan31;
+						return plan48;
 					case 'disposable':
 						return plan4;
 					default:
@@ -1669,7 +2516,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 455:
 				switch (modifier) {
 					case 'async':
-						return plan32;
+						return plan49;
 					case 'disposable':
 						return plan4;
 					default:
@@ -1678,175 +2525,296 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 464:
 				switch (modifier) {
 					case 'override':
-						return plan33;
+						return plan50;
 					case 'readonly':
-						return plan34;
+						return plan51;
+					case 'private':
+						return plan52;
+					case 'protected':
+						return plan53;
+					case 'public':
+						return plan54;
 					default:
 						return undefined;
 				}
 			case 481:
 				switch (modifier) {
 					case 'override':
-						return plan35;
+						return plan55;
 					case 'readonly':
-						return plan36;
+						return plan56;
+					case 'private':
+						return plan57;
+					case 'protected':
+						return plan58;
+					case 'public':
+						return plan59;
 					default:
 						return undefined;
 				}
 			case 487:
 				switch (modifier) {
 					case 'override':
-						return plan37;
+						return plan60;
 					case 'readonly':
-						return plan38;
+						return plan61;
 					case 'async':
-						return plan39;
+						return plan62;
 					case 'optional':
-						return plan40;
+						return plan63;
 					case 'generator':
-						return plan41;
+						return plan64;
+					case 'private':
+						return plan65;
+					case 'private_name':
+						return plan66;
+					case 'protected':
+						return plan67;
+					case 'public':
+						return plan68;
+					case 'static':
+						return plan69;
 					default:
 						return undefined;
 				}
 			case 488:
 				switch (modifier) {
 					case 'static':
-						return plan42;
+						return plan70;
 					case 'override':
-						return plan43;
+						return plan71;
+					case 'private':
+						return plan72;
+					case 'private_name':
+						return plan73;
+					case 'protected':
+						return plan74;
+					case 'public':
+						return plan75;
 					default:
 						return undefined;
 				}
 			case 489:
 				switch (modifier) {
 					case 'static':
-						return plan44;
+						return plan76;
 					case 'override':
-						return plan45;
+						return plan77;
+					case 'private':
+						return plan78;
+					case 'private_name':
+						return plan79;
+					case 'protected':
+						return plan80;
+					case 'public':
+						return plan81;
 					default:
 						return undefined;
 				}
 			case 490:
 				switch (modifier) {
 					case 'override':
-						return plan46;
+						return plan82;
 					case 'readonly':
-						return plan47;
+						return plan83;
 					case 'async':
-						return plan48;
+						return plan84;
 					case 'optional':
-						return plan49;
+						return plan85;
 					case 'generator':
-						return plan50;
+						return plan86;
+					case 'private':
+						return plan87;
+					case 'private_name':
+						return plan88;
+					case 'protected':
+						return plan89;
+					case 'public':
+						return plan90;
+					case 'static':
+						return plan91;
 					default:
 						return undefined;
 				}
 			case 491:
 				switch (modifier) {
 					case 'static':
-						return plan51;
+						return plan92;
 					case 'override':
-						return plan52;
+						return plan93;
+					case 'private':
+						return plan94;
+					case 'private_name':
+						return plan95;
+					case 'protected':
+						return plan96;
+					case 'public':
+						return plan97;
 					default:
 						return undefined;
 				}
 			case 492:
 				switch (modifier) {
 					case 'static':
-						return plan53;
+						return plan98;
 					case 'override':
-						return plan54;
+						return plan99;
+					case 'private':
+						return plan100;
+					case 'private_name':
+						return plan101;
+					case 'protected':
+						return plan102;
+					case 'public':
+						return plan103;
 					default:
 						return undefined;
 				}
 			case 495:
 				switch (modifier) {
 					case 'typeOnly':
-						return plan55;
+						return plan104;
 					default:
 						return undefined;
 				}
 			case 496:
 				switch (modifier) {
 					case 'override':
-						return plan56;
+						return plan105;
 					case 'optional':
-						return plan57;
+						return plan106;
 					case 'generator':
-						return plan58;
+						return plan107;
+					case 'private':
+						return plan108;
+					case 'private_name':
+					case 'static':
+						return plan31;
+					case 'protected':
+						return plan109;
+					case 'public':
+						return plan110;
 					default:
 						return undefined;
 				}
 			case 497:
 				switch (modifier) {
 					case 'override':
-						return plan59;
+						return plan111;
+					case 'private':
+						return plan112;
+					case 'private_name':
+						return plan31;
+					case 'protected':
+						return plan113;
+					case 'public':
+						return plan114;
 					default:
 						return undefined;
 				}
 			case 498:
 				switch (modifier) {
 					case 'override':
-						return plan60;
+						return plan115;
+					case 'private':
+						return plan116;
+					case 'private_name':
+						return plan31;
+					case 'protected':
+						return plan117;
+					case 'public':
+						return plan118;
 					default:
 						return undefined;
 				}
 			case 499:
 				switch (modifier) {
 					case 'static':
-						return plan61;
+						return plan119;
 					case 'abstract':
-						return plan62;
+						return plan120;
 					case 'override':
-						return plan63;
+						return plan121;
 					case 'readonly':
-						return plan64;
+						return plan122;
 					case 'ambient':
-						return plan65;
+						return plan123;
+					case 'definite':
+						return plan124;
+					case 'optional':
+						return plan125;
+					case 'private':
+						return plan126;
+					case 'private_name':
+						return plan127;
+					case 'protected':
+						return plan128;
+					case 'public':
+						return plan129;
 					default:
 						return undefined;
 				}
 			case 500:
 				switch (modifier) {
 					case 'static':
-						return plan66;
+						return plan130;
 					case 'override':
-						return plan67;
+						return plan131;
+					case 'definite':
+						return plan31;
+					case 'private':
+						return plan132;
+					case 'private_name':
+						return plan133;
+					case 'protected':
+						return plan134;
+					case 'public':
+						return plan135;
 					default:
 						return undefined;
 				}
 			case 501:
 				switch (modifier) {
 					case 'override':
-						return plan68;
+						return plan136;
+					case 'definite':
+						return plan4;
+					case 'private':
+						return plan137;
+					case 'private_name':
+						return plan138;
+					case 'protected':
+						return plan139;
+					case 'public':
+						return plan140;
 					default:
 						return undefined;
 				}
 			case 504:
 				switch (modifier) {
 					case 'typeOnly':
-						return plan69;
+						return plan141;
 					default:
 						return undefined;
 				}
 			case 505:
 				switch (modifier) {
 					case 'typeOnly':
-						return plan70;
+						return plan142;
 					default:
 						return undefined;
 				}
 			case 506:
 				switch (modifier) {
 					case 'typeOnly':
-						return plan71;
+						return plan143;
 					default:
 						return undefined;
 				}
 			case 507:
 				switch (modifier) {
 					case 'typeOnly':
-						return plan72;
+						return plan144;
 					default:
 						return undefined;
 				}
@@ -1860,9 +2828,13 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 517:
 				switch (modifier) {
 					case 'override':
-						return plan73;
+						return plan145;
 					case 'readonly':
-						return plan74;
+						return plan146;
+					case 'private':
+					case 'protected':
+					case 'public':
+						return plan31;
 					default:
 						return undefined;
 				}
@@ -1887,7 +2859,11 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 'optionalChain':
 			case 'override':
 			case 'prefix':
+			case 'private':
 			case 'privateName':
+			case 'private_name':
+			case 'protected':
+			case 'public':
 			case 'readonly':
 			case 'static':
 			case 'typeOnly':
@@ -2079,12 +3055,20 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				}
 			case 250:
 			case 251:
+			case 316:
+				switch (slot) {
+					case 'typeParameters':
+						return slot10(modifier);
+					case 'body':
+						return slot11(modifier);
+					default:
+						return undefined;
+				}
 			case 253:
 			case 254:
 			case 255:
 			case 256:
 			case 307:
-			case 316:
 			case 363:
 			case 483:
 			case 487:
@@ -2106,23 +3090,23 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 262:
 				switch (slot) {
 					case 'callee':
-						return slot11(modifier);
-					case 'typeArguments':
 						return slot12(modifier);
+					case 'typeArguments':
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
 			case 264:
 				switch (slot) {
 					case 'object':
-						return slot11(modifier);
+						return slot12(modifier);
 					default:
 						return undefined;
 				}
 			case 265:
 				switch (slot) {
 					case 'object':
-						return slot11(modifier);
+						return slot12(modifier);
 					case 'index':
 						return slot3(modifier);
 					default:
@@ -2131,7 +3115,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 266:
 				switch (slot) {
 					case 'content':
-						return slot13(modifier);
+						return slot14(modifier);
 					default:
 						return undefined;
 				}
@@ -2145,7 +3129,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 269:
 				switch (slot) {
 					case 'left':
-						return slot13(modifier);
+						return slot14(modifier);
 					case 'right':
 						return slot3(modifier);
 					default:
@@ -2179,30 +3163,37 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 291:
 				switch (slot) {
 					case 'typeArguments':
-						return slot12(modifier);
+						return slot13(modifier);
 					case 'arguments':
 						return slot3(modifier);
+					default:
+						return undefined;
+				}
+			case 292:
+				switch (slot) {
+					case 'members':
+						return slot11(modifier);
 					default:
 						return undefined;
 				}
 			case 296:
 				switch (slot) {
 					case 'lhsExpression':
-						return slot13(modifier);
+						return slot14(modifier);
 					default:
 						return undefined;
 				}
 			case 304:
 				switch (slot) {
 					case 'expression':
-						return slot11(modifier);
+						return slot12(modifier);
 					default:
 						return undefined;
 				}
 			case 308:
 				switch (slot) {
 					case 'type':
-						return slot12(modifier);
+						return slot13(modifier);
 					case 'expression':
 						return slot3(modifier);
 					default:
@@ -2214,16 +3205,16 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'expression':
 						return slot3(modifier);
 					case 'type':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
 			case 311:
 				switch (slot) {
 					case 'function':
-						return slot11(modifier);
-					case 'typeArguments':
 						return slot12(modifier);
+					case 'typeArguments':
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2232,7 +3223,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'value':
 						return slot3(modifier);
 					case 'typeArguments':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2240,14 +3231,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 361:
 				switch (slot) {
 					case 'types':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
 			case 315:
 				switch (slot) {
 					case 'content':
-						return slot14(modifier);
+						return slot15(modifier);
 					default:
 						return undefined;
 				}
@@ -2256,7 +3247,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'typeParameters':
 						return slot10(modifier);
 					case 'body':
-						return slot15(modifier);
+						return slot16(modifier);
 					default:
 						return undefined;
 				}
@@ -2265,7 +3256,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'typeParameters':
 						return slot10(modifier);
 					case 'value':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2278,7 +3269,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 517:
 				switch (slot) {
 					case 'type':
-						return slot12(modifier);
+						return slot13(modifier);
 					case 'value':
 						return slot3(modifier);
 					default:
@@ -2301,14 +3292,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 501:
 				switch (slot) {
 					case 'type':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
 			case 335:
 				switch (slot) {
 					case 'asserts':
-						return slot16(modifier);
+						return slot17(modifier);
 					default:
 						return undefined;
 				}
@@ -2318,7 +3309,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'typeParameters':
 						return slot10(modifier);
 					case 'type':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2326,7 +3317,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 406:
 				switch (slot) {
 					case 'bounds':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2336,7 +3327,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'extendsType':
 					case 'consequence':
 					case 'alternative':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2345,14 +3336,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 405:
 				switch (slot) {
 					case 'typeArguments':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
 			case 356:
 				switch (slot) {
 					case 'indexType':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2360,7 +3351,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 553:
 				switch (slot) {
 					case 'members':
-						return slot15(modifier);
+						return slot16(modifier);
 					default:
 						return undefined;
 				}
@@ -2374,7 +3365,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 366:
 				switch (slot) {
 					case 'default':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2382,14 +3373,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				switch (slot) {
 					case 'indexType':
 					case 'type':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
 			case 372:
 				switch (slot) {
 					case 'tupleTypeMembers':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2398,7 +3389,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'typeParameters':
 						return slot10(modifier);
 					case 'returnType':
-						return slot17(modifier);
+						return slot18(modifier);
 					default:
 						return undefined;
 				}
@@ -2420,7 +3411,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 480:
 				switch (slot) {
 					case 'items':
-						return slot18(modifier);
+						return slot19(modifier);
 					default:
 						return undefined;
 				}
@@ -2428,7 +3419,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 386:
 				switch (slot) {
 					case 'items':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2442,14 +3433,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 398:
 				switch (slot) {
 					case 'items':
-						return slot19(modifier);
+						return slot20(modifier);
 					default:
 						return undefined;
 				}
 			case 399:
 				switch (slot) {
 					case 'specifiers':
-						return slot19(modifier);
+						return slot20(modifier);
 					default:
 						return undefined;
 				}
@@ -2457,16 +3448,16 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				switch (slot) {
 					case 'nameType':
 					case 'type':
-						return slot12(modifier);
+						return slot13(modifier);
 					case 'members':
-						return slot15(modifier);
+						return slot16(modifier);
 					default:
 						return undefined;
 				}
 			case 422:
 				switch (slot) {
 					case 'items':
-						return slot15(modifier);
+						return slot16(modifier);
 					default:
 						return undefined;
 				}
@@ -2489,14 +3480,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 430:
 				switch (slot) {
 					case 'methodSignature':
-						return slot20(modifier);
+						return slot21(modifier);
 					default:
 						return undefined;
 				}
 			case 431:
 				switch (slot) {
 					case 'member':
-						return slot21(modifier);
+						return slot22(modifier);
 					default:
 						return undefined;
 				}
@@ -2504,9 +3495,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 438:
 				switch (slot) {
 					case 'callee':
-						return slot11(modifier);
-					case 'typeArguments':
 						return slot12(modifier);
+					case 'typeArguments':
+						return slot13(modifier);
 					case 'arguments':
 						return slot3(modifier);
 					default:
@@ -2515,14 +3506,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 437:
 				switch (slot) {
 					case 'callee':
-						return slot11(modifier);
+						return slot12(modifier);
 					default:
 						return undefined;
 				}
 			case 444:
 				switch (slot) {
 					case 'implementsClause':
-						return slot12(modifier);
+						return slot13(modifier);
 					default:
 						return undefined;
 				}
@@ -2532,7 +3523,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 498:
 				switch (slot) {
 					case 'parameter':
-						return slot22(modifier);
+						return slot23(modifier);
 					default:
 						return undefined;
 				}
@@ -2553,35 +3544,35 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 505:
 				switch (slot) {
 					case 'exportClause':
-						return slot19(modifier);
+						return slot20(modifier);
 					default:
 						return undefined;
 				}
 			case 510:
 				switch (slot) {
 					case 'declaration':
-						return slot14(modifier);
+						return slot15(modifier);
 					default:
 						return undefined;
 				}
 			case 511:
 				switch (slot) {
 					case 'declaration':
-						return slot23(modifier);
+						return slot24(modifier);
 					default:
 						return undefined;
 				}
 			case 518:
 				switch (slot) {
 					case 'receiver':
-						return slot24(modifier);
+						return slot25(modifier);
 					default:
 						return undefined;
 				}
 			case 519:
 				switch (slot) {
 					case 'elements':
-						return slot18(modifier);
+						return slot19(modifier);
 					default:
 						return undefined;
 				}
@@ -2638,12 +3629,17 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'abstract':
 					case 'async':
 					case 'const':
+					case 'definite':
 					case 'generator':
 					case 'optional':
 					case 'optionalChain':
 					case 'override':
 					case 'prefix':
+					case 'private':
 					case 'privateName':
+					case 'private_name':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 					case 'static':
 						return true;
@@ -2752,7 +3748,10 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'optionalChain':
 					case 'override':
 					case 'prefix':
+					case 'private':
 					case 'privateName':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 						return true;
 					default:
@@ -2873,9 +3872,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'const':
 					case 'contravariant':
 					case 'covariant':
+					case 'definite':
 					case 'generator':
 					case 'optional':
 					case 'override':
+					case 'private':
+					case 'private_name':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 					case 'static':
 					case 'typeOnly':
@@ -2929,9 +3933,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'abstract':
 					case 'ambient':
 					case 'async':
+					case 'definite':
 					case 'generator':
 					case 'optional':
 					case 'override':
+					case 'private':
+					case 'private_name':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 					case 'static':
 						return true;
@@ -2942,9 +3951,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				switch (modifier) {
 					case 'abstract':
 					case 'async':
+					case 'definite':
 					case 'generator':
 					case 'optional':
 					case 'override':
+					case 'private':
+					case 'private_name':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 					case 'static':
 						return true;
@@ -2957,6 +3971,10 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'generator':
 					case 'optional':
 					case 'override':
+					case 'private':
+					case 'private_name':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 					case 'static':
 						return true;
@@ -2969,6 +3987,10 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'generator':
 					case 'optional':
 					case 'override':
+					case 'private':
+					case 'private_name':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 					case 'static':
 						return true;
@@ -2996,6 +4018,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'parameter':
 				switch (modifier) {
 					case 'override':
+					case 'private':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 						return true;
 					default:
@@ -3007,6 +4032,10 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'generator':
 					case 'optional':
 					case 'override':
+					case 'private':
+					case 'private_name':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 					case 'static':
 						return true;
@@ -3016,6 +4045,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'receiver':
 				switch (modifier) {
 					case 'override':
+					case 'private':
+					case 'protected':
+					case 'public':
 					case 'readonly':
 						return true;
 					default:

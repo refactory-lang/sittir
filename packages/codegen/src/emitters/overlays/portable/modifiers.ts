@@ -24,12 +24,12 @@ export interface ModifierPlansInput {
 
 const ALWAYS: QueryPlan = { op: 'and', of: [] };
 
-const isNative = (plan: QueryPlan<QuerySubject>): plan is QueryPlan => {
+export const isNative = (plan: QueryPlan<QuerySubject>): plan is QueryPlan => {
 	switch (plan.op) {
 		case 'eq':
 		case 'match':
-		case 'is':
 			return !('self' in plan);
+		case 'is':
 		case 'present':
 		case 'absent':
 		case 'count':

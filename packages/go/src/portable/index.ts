@@ -2913,8 +2913,26 @@ export interface PortableIs {
 
 declare module '../types.js' {
 	interface PortableReads extends PortableIds {}
+	interface ConstDeclaration {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface ConstSpecExplicit {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface ConstSpecImplicit {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface FieldDeclarationEmbedded {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface FieldDeclarationNamed {
+		readonly __modifiers__?: 'private' | 'public';
+	}
 	interface ForStatementRange {
 		readonly __modifiers__?: 'define';
+	}
+	interface FunctionDeclaration {
+		readonly __modifiers__?: 'private' | 'public';
 	}
 	interface ImaginaryLiteralFloatHex {
 		readonly __modifiers__?: 'imaginary';
@@ -2928,8 +2946,44 @@ declare module '../types.js' {
 	interface ImaginaryLiteralFloatScientific {
 		readonly __modifiers__?: 'imaginary';
 	}
+	interface MethodDeclaration {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface MethodElem {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface ReceiveStatementDefine {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface ShortVarDeclaration {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface TypeAlias {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface TypeSpec {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface VarDeclaration {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface VarSpecInferred {
+		readonly __modifiers__?: 'private' | 'public';
+	}
+	interface VarSpecTyped {
+		readonly __modifiers__?: 'private' | 'public';
+	}
 	interface SourceFile {
-		readonly __slotModifiers__?: { readonly statements: 'define' };
+		readonly __slotModifiers__?: { readonly statements: 'define' | 'private' | 'public' };
+	}
+	interface ConstDeclaration {
+		readonly __slotModifiers__?: { readonly declarators: 'private' | 'public' };
+	}
+	interface VarDeclaration {
+		readonly __slotModifiers__?: { readonly declarators: 'private' | 'public' };
+	}
+	interface VarSpecList {
+		readonly __slotModifiers__?: { readonly varSpecs: 'private' | 'public' };
 	}
 	interface TypeParameterDeclaration {
 		readonly __slotModifiers__?: { readonly bounds: 'unsigned' };
@@ -2942,6 +2996,9 @@ declare module '../types.js' {
 	}
 	interface TypeAlias {
 		readonly __slotModifiers__?: { readonly value: 'unsigned' };
+	}
+	interface TypeDeclaration {
+		readonly __slotModifiers__?: { readonly declarators: 'private' | 'public' };
 	}
 	interface TypeSpec {
 		readonly __slotModifiers__?: { readonly value: 'unsigned' };
@@ -2970,8 +3027,17 @@ declare module '../types.js' {
 	interface SliceType {
 		readonly __slotModifiers__?: { readonly element: 'unsigned' };
 	}
+	interface StructType {
+		readonly __slotModifiers__?: { readonly members: 'private' | 'public' };
+	}
 	interface NegatedType {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
+	}
+	interface FieldDeclarationList {
+		readonly __slotModifiers__?: { readonly fieldDeclarations: 'private' | 'public' };
+	}
+	interface InterfaceType {
+		readonly __slotModifiers__?: { readonly interfaceElems: 'private' | 'public' };
 	}
 	interface TypeElem {
 		readonly __slotModifiers__?: { readonly content: 'unsigned' };
@@ -2980,10 +3046,10 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly key: 'unsigned'; readonly value: 'unsigned' };
 	}
 	interface Block {
-		readonly __slotModifiers__?: { readonly statements: 'define' };
+		readonly __slotModifiers__?: { readonly statements: 'define' | 'private' | 'public' };
 	}
 	interface StatementList {
-		readonly __slotModifiers__?: { readonly items: 'define' };
+		readonly __slotModifiers__?: { readonly items: 'define' | 'private' | 'public' };
 	}
 	interface ExpressionStatement {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' };
@@ -2992,7 +3058,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly channel: 'imaginary'; readonly value: 'imaginary' };
 	}
 	interface ReceiveStatement {
-		readonly __slotModifiers__?: { readonly content: 'imaginary' };
+		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'private' | 'public' };
 	}
 	interface IncStatement {
 		readonly __slotModifiers__?: { readonly argument: 'imaginary' };
@@ -3004,7 +3070,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly values: 'imaginary' };
 	}
 	interface LabeledStatement {
-		readonly __slotModifiers__?: { readonly body: 'define' };
+		readonly __slotModifiers__?: { readonly body: 'define' | 'private' | 'public' };
 	}
 	interface ReturnStatement {
 		readonly __slotModifiers__?: { readonly values: 'imaginary' };
@@ -3016,28 +3082,36 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly call: 'imaginary' };
 	}
 	interface IfStatement {
-		readonly __slotModifiers__?: { readonly condition: 'imaginary'; readonly consequence: 'define' };
+		readonly __slotModifiers__?: {
+			readonly initializer: 'private' | 'public';
+			readonly condition: 'imaginary';
+			readonly consequence: 'define' | 'private' | 'public';
+		};
 	}
 	interface ForClause {
-		readonly __slotModifiers__?: { readonly condition: 'imaginary' };
+		readonly __slotModifiers__?: {
+			readonly initializer: 'private' | 'public';
+			readonly condition: 'imaginary';
+			readonly update: 'private' | 'public';
+		};
 	}
 	interface ExpressionSwitchStatement {
-		readonly __slotModifiers__?: { readonly value: 'imaginary' };
+		readonly __slotModifiers__?: { readonly initializer: 'private' | 'public'; readonly value: 'imaginary' };
 	}
 	interface ExpressionCase {
-		readonly __slotModifiers__?: { readonly labels: 'imaginary'; readonly statements: 'define' };
+		readonly __slotModifiers__?: { readonly labels: 'imaginary'; readonly statements: 'define' | 'private' | 'public' };
 	}
 	interface DefaultCase {
-		readonly __slotModifiers__?: { readonly statements: 'define' };
+		readonly __slotModifiers__?: { readonly statements: 'define' | 'private' | 'public' };
 	}
 	interface TypeSwitchStatement {
-		readonly __slotModifiers__?: { readonly value: 'imaginary' };
+		readonly __slotModifiers__?: { readonly initializer: 'private' | 'public'; readonly value: 'imaginary' };
 	}
 	interface TypeCase {
-		readonly __slotModifiers__?: { readonly labels: 'unsigned'; readonly statements: 'define' };
+		readonly __slotModifiers__?: { readonly labels: 'unsigned'; readonly statements: 'define' | 'private' | 'public' };
 	}
 	interface CommunicationCase {
-		readonly __slotModifiers__?: { readonly statements: 'define' };
+		readonly __slotModifiers__?: { readonly statements: 'define' | 'private' | 'public' };
 	}
 	interface ParenthesizedExpression {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' };
@@ -3070,7 +3144,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly key: 'imaginary'; readonly value: 'imaginary' };
 	}
 	interface FuncLiteral {
-		readonly __slotModifiers__?: { readonly body: 'define' };
+		readonly __slotModifiers__?: { readonly body: 'define' | 'private' | 'public' };
 	}
 	interface UnaryExpression {
 		readonly __slotModifiers__?: { readonly argument: 'imaginary' };
@@ -3080,6 +3154,12 @@ declare module '../types.js' {
 	}
 	interface TypeElems {
 		readonly __slotModifiers__?: { readonly items: 'unsigned' };
+	}
+	interface FieldDeclarations {
+		readonly __slotModifiers__?: { readonly items: 'private' | 'public' };
+	}
+	interface InterfaceElems {
+		readonly __slotModifiers__?: { readonly items: 'private' | 'public' };
 	}
 	interface ArgumentListElements {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' };
@@ -3091,7 +3171,22 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly type: 'unsigned'; readonly sizes: 'imaginary' };
 	}
 	interface SourceFileStatements {
-		readonly __slotModifiers__?: { readonly items: 'define' };
+		readonly __slotModifiers__?: { readonly items: 'define' | 'private' | 'public' };
+	}
+	interface ConstSpecList {
+		readonly __slotModifiers__?: { readonly constSpecs: 'private' | 'public' };
+	}
+	interface ConstSpecs {
+		readonly __slotModifiers__?: { readonly items: 'private' | 'public' };
+	}
+	interface VarSpecs {
+		readonly __slotModifiers__?: { readonly items: 'private' | 'public' };
+	}
+	interface TypeSpecList {
+		readonly __slotModifiers__?: { readonly typeSpecs: 'private' | 'public' };
+	}
+	interface TypeSpecs {
+		readonly __slotModifiers__?: { readonly items: 'private' | 'public' };
 	}
 	interface AssignmentStatementPlain {
 		readonly __slotModifiers__?: { readonly targets: 'imaginary'; readonly values: 'imaginary' };
@@ -3125,16 +3220,16 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
 	}
 	interface ForStatementBare {
-		readonly __slotModifiers__?: { readonly body: 'define' };
+		readonly __slotModifiers__?: { readonly body: 'define' | 'private' | 'public' };
 	}
 	interface ForStatementCondition {
-		readonly __slotModifiers__?: { readonly condition: 'imaginary'; readonly body: 'define' };
+		readonly __slotModifiers__?: { readonly condition: 'imaginary'; readonly body: 'define' | 'private' | 'public' };
 	}
 	interface ForStatementClause {
-		readonly __slotModifiers__?: { readonly body: 'define' };
+		readonly __slotModifiers__?: { readonly body: 'define' | 'private' | 'public' };
 	}
 	interface ForStatementRange {
-		readonly __slotModifiers__?: { readonly body: 'define' };
+		readonly __slotModifiers__?: { readonly body: 'define' | 'private' | 'public' };
 	}
 	interface RangeClauseBare {
 		readonly __slotModifiers__?: { readonly iterable: 'imaginary' };
@@ -3177,7 +3272,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly values: 'imaginary' };
 	}
 	interface DefaultCommunicationCase {
-		readonly __slotModifiers__?: { readonly statements: 'define' };
+		readonly __slotModifiers__?: { readonly statements: 'define' | 'private' | 'public' };
 	}
 	interface TypeElemUnion {
 		readonly __slotModifiers__?: { readonly types: 'unsigned' };

@@ -210,99 +210,2978 @@ const plan3: QueryPlan = { op: 'present', slots: { '150': 0 } };
 const plan4: QueryPlan = { op: 'present', slots: { '151': 0 } };
 const plan5: QueryPlan = { op: 'present', slots: { '152': 0 } };
 const plan6: QueryPlan = { op: 'present', slots: { '197': 0 } };
-const plan7: QueryPlan = { op: 'present', slots: { '209': 1 } };
-const plan8: QueryPlan = { op: 'present', slots: { '209': 2 } };
-const plan9: QueryPlan = { op: 'present', slots: { '209': 4 } };
-const plan10: QueryPlan = { op: 'present', slots: { '209': 3 } };
-const plan11: QueryPlan = { op: 'present', slots: { '211': 2 } };
-const plan12: QueryPlan = { op: 'present', slots: { '211': 3 } };
-const plan13: QueryPlan = { op: 'present', slots: { '211': 4 } };
-const plan14: QueryPlan = { op: 'present', slots: { '212': 2 } };
-const plan15: QueryPlan = { op: 'present', slots: { '212': 3 } };
-const plan16: QueryPlan = { op: 'present', slots: { '212': 4 } };
-const plan17: QueryPlan = { op: 'present', slots: { '212': 5 } };
-const plan18: QueryPlan = { op: 'present', slots: { '215': 0 } };
-const plan19: QueryPlan = { op: 'is', types: [388], slots: { '215': 2 } };
-const plan20: QueryPlan = { op: 'present', slots: { '216': 1 } };
-const plan21: QueryPlan = { op: 'present', slots: { '225': 0 } };
-const plan22: QueryPlan = { op: 'present', slots: { '233': 0 } };
-const plan23: QueryPlan = { op: 'is', types: [60], slots: { '233': 2 } };
-const plan24: QueryPlan = { op: 'present', slots: { '234': 0 } };
-const plan25: QueryPlan = { op: 'is', types: [60], slots: { '235': 0 } };
-const plan26: QueryPlan = { op: 'is', types: [60], slots: { '252': 1 } };
-const plan27: QueryPlan = { op: 'present', slots: { '310': 0 } };
-const plan28: QueryPlan = { op: 'present', slots: { '311': 0 } };
-const plan29: QueryPlan = { op: 'is', types: [60], slots: { '324': 0 } };
-const plan30: QueryPlan = { op: 'is', types: [60], slots: { '326': 0 } };
-const plan31: QueryPlan = { op: 'present', slots: { '381': 0 } };
-const plan32: QueryPlan = { op: 'present', slots: { '381': 1 } };
-const plan33: QueryPlan = { op: 'present', slots: { '381': 2 } };
-const plan34: QueryPlan = { op: 'present', slots: { '382': 0 } };
-const plan35: QueryPlan = { op: 'present', slots: { '382': 1 } };
-const plan36: QueryPlan = { op: 'present', slots: { '382': 2 } };
-const plan37: QueryPlan = { op: 'present', slots: { '393': 1 } };
-const plan38: QueryPlan = { op: 'present', slots: { '423': 2 } };
-const plan39: QueryPlan = { op: 'present', slots: { '423': 1 } };
-const plan40: QueryPlan = { op: 'present', slots: { '424': 2 } };
-const plan41: QueryPlan = { op: 'present', slots: { '424': 1 } };
-const plan42: QueryPlan = { op: 'is', types: [60], slots: { '459': 0 } };
-const plan43: QueryPlan = { op: 'present', slots: { '503': 2 } };
-const plan44: QueryPlan = { op: 'present', slots: { '503': 3 } };
-const plan45: QueryPlan = { op: 'present', slots: { '503': 4 } };
-const plan46: QueryPlan = { op: 'present', slots: { '503': 1 } };
-const plan47: QueryPlan = { op: 'present', slots: { '505': 2 } };
-const plan48: QueryPlan = { op: 'present', slots: { '505': 3 } };
-const plan49: QueryPlan = { op: 'present', slots: { '505': 4 } };
-const plan50: QueryPlan = { op: 'present', slots: { '505': 5 } };
-const plan51: QueryPlan = { op: 'present', slots: { '505': 1 } };
-const test52: SlotModifierTest = { types: [], kinds: [211, 212] };
-const test53: SlotModifierTest = { types: [], kinds: [209] };
-const test54: SlotModifierTest = { types: [], kinds: [209, 225] };
-const test55: SlotModifierTest = { types: [], kinds: [215] };
-const test56: SlotModifierTest = { types: [], kinds: [209, 212] };
-const test57: SlotModifierTest = { types: [209], kinds: [] };
-const test58: SlotModifierTest = { types: [], kinds: [197, 209, 211, 212, 215, 216] };
-const test59: SlotModifierTest = { types: [], kinds: [147, 149, 150, 151, 152] };
-const test60: SlotModifierTest = { types: [], kinds: [381, 382] };
-const test61: SlotModifierTest = { types: [385], kinds: [] };
-const test62: SlotModifierTest = { types: [], kinds: [310, 311, 381, 382] };
-const test63: SlotModifierTest = { types: [383, 384], kinds: [] };
-const test64: SlotModifierTest = { types: [384], kinds: [] };
-const test65: SlotModifierTest = { types: [], kinds: [252] };
-const test66: SlotModifierTest = { types: [], kinds: [393] };
-const test67: SlotModifierTest = { types: [61, 63, 65, 67, 69, 72], kinds: [] };
-const test68: SlotModifierTest = { types: [399], kinds: [] };
-const test69: SlotModifierTest = { types: [], kinds: [212, 503] };
-const test70: SlotModifierTest = { types: [], kinds: [503] };
-const test71: SlotModifierTest = { types: [], kinds: [197, 209, 212, 215, 216, 503] };
-const test72: SlotModifierTest = { types: [], kinds: [503, 505] };
-const test73: SlotModifierTest = { types: [], kinds: [209, 505] };
-const test74: SlotModifierTest = { types: [], kinds: [197, 209, 215, 216, 503, 505] };
-const test75: SlotModifierTest = { types: [324], kinds: [] };
-const test76: SlotModifierTest = { types: [], kinds: [324, 326] };
-const test77: SlotModifierTest = { types: [322], kinds: [] };
-const test78: SlotModifierTest = { types: [], kinds: [235] };
-const test79: SlotModifierTest = { types: [], kinds: [423, 424] };
-const test80: SlotModifierTest = { types: [], kinds: [234, 235] };
-const test81: SlotModifierTest = { types: [], kinds: [233, 459] };
-const test82: SlotModifierTest = { types: [], kinds: [233] };
+const plan7: QueryPlan = { op: 'or', of: [] };
+const plan8: QueryPlan = {
+	op: 'child',
+	slots: { '200': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan9: QueryPlan = {
+	op: 'child',
+	slots: { '200': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan10: QueryPlan = {
+	op: 'child',
+	slots: { '200': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan11: QueryPlan = {
+	op: 'child',
+	slots: { '200': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan12: QueryPlan = {
+	op: 'child',
+	slots: { '201': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan13: QueryPlan = {
+	op: 'child',
+	slots: { '201': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan14: QueryPlan = {
+	op: 'child',
+	slots: { '201': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan15: QueryPlan = {
+	op: 'child',
+	slots: { '201': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan16: QueryPlan = {
+	op: 'child',
+	slots: { '203': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan17: QueryPlan = {
+	op: 'child',
+	slots: { '203': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan18: QueryPlan = {
+	op: 'child',
+	slots: { '203': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan19: QueryPlan = {
+	op: 'child',
+	slots: { '203': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan20: QueryPlan = {
+	op: 'child',
+	slots: { '205': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan21: QueryPlan = {
+	op: 'child',
+	slots: { '205': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan22: QueryPlan = {
+	op: 'child',
+	slots: { '205': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan23: QueryPlan = {
+	op: 'child',
+	slots: { '205': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan24: QueryPlan = {
+	op: 'child',
+	slots: { '207': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan25: QueryPlan = {
+	op: 'child',
+	slots: { '207': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan26: QueryPlan = {
+	op: 'child',
+	slots: { '207': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan27: QueryPlan = {
+	op: 'child',
+	slots: { '207': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan28: QueryPlan = {
+	op: 'child',
+	slots: { '208': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan29: QueryPlan = {
+	op: 'child',
+	slots: { '208': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan30: QueryPlan = {
+	op: 'child',
+	slots: { '208': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan31: QueryPlan = {
+	op: 'child',
+	slots: { '208': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan32: QueryPlan = { op: 'present', slots: { '209': 1 } };
+const plan33: QueryPlan = { op: 'present', slots: { '209': 2 } };
+const plan34: QueryPlan = { op: 'present', slots: { '209': 4 } };
+const plan35: QueryPlan = { op: 'present', slots: { '209': 3 } };
+const plan36: QueryPlan = {
+	op: 'child',
+	slots: { '209': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan37: QueryPlan = {
+	op: 'child',
+	slots: { '209': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan38: QueryPlan = {
+	op: 'child',
+	slots: { '209': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan39: QueryPlan = {
+	op: 'child',
+	slots: { '209': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan40: QueryPlan = {
+	op: 'child',
+	slots: { '210': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan41: QueryPlan = {
+	op: 'child',
+	slots: { '210': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan42: QueryPlan = {
+	op: 'child',
+	slots: { '210': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan43: QueryPlan = {
+	op: 'child',
+	slots: { '210': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan44: QueryPlan = { op: 'present', slots: { '211': 2 } };
+const plan45: QueryPlan = { op: 'present', slots: { '211': 3 } };
+const plan46: QueryPlan = { op: 'present', slots: { '211': 4 } };
+const plan47: QueryPlan = { op: 'is', types: [236], slots: { '211': 5 } };
+const plan48: QueryPlan = {
+	op: 'child',
+	slots: { '211': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan49: QueryPlan = {
+	op: 'child',
+	slots: { '211': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan50: QueryPlan = {
+	op: 'child',
+	slots: { '211': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan51: QueryPlan = {
+	op: 'child',
+	slots: { '211': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan52: QueryPlan = { op: 'present', slots: { '212': 2 } };
+const plan53: QueryPlan = { op: 'present', slots: { '212': 3 } };
+const plan54: QueryPlan = { op: 'present', slots: { '212': 4 } };
+const plan55: QueryPlan = { op: 'present', slots: { '212': 5 } };
+const plan56: QueryPlan = { op: 'is', types: [236], slots: { '212': 6 } };
+const plan57: QueryPlan = {
+	op: 'child',
+	slots: { '212': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan58: QueryPlan = {
+	op: 'child',
+	slots: { '212': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan59: QueryPlan = {
+	op: 'child',
+	slots: { '212': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan60: QueryPlan = {
+	op: 'child',
+	slots: { '212': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan61: QueryPlan = { op: 'present', slots: { '215': 0 } };
+const plan62: QueryPlan = { op: 'is', types: [388], slots: { '215': 2 } };
+const plan63: QueryPlan = { op: 'present', slots: { '216': 1 } };
+const plan64: QueryPlan = {
+	op: 'child',
+	slots: { '216': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan65: QueryPlan = {
+	op: 'child',
+	slots: { '216': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan66: QueryPlan = {
+	op: 'child',
+	slots: { '216': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan67: QueryPlan = {
+	op: 'child',
+	slots: { '216': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan68: QueryPlan = { op: 'present', slots: { '225': 0 } };
+const plan69: QueryPlan = {
+	op: 'child',
+	slots: { '226': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan70: QueryPlan = {
+	op: 'child',
+	slots: { '226': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan71: QueryPlan = {
+	op: 'child',
+	slots: { '226': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan72: QueryPlan = {
+	op: 'child',
+	slots: { '226': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan73: QueryPlan = { op: 'present', slots: { '233': 0 } };
+const plan74: QueryPlan = { op: 'is', types: [60], slots: { '233': 2 } };
+const plan75: QueryPlan = { op: 'present', slots: { '234': 0 } };
+const plan76: QueryPlan = { op: 'is', types: [60], slots: { '235': 0 } };
+const plan77: QueryPlan = { op: 'is', types: [60], slots: { '252': 1 } };
+const plan78: QueryPlan = { op: 'present', slots: { '310': 0 } };
+const plan79: QueryPlan = { op: 'present', slots: { '311': 0 } };
+const plan80: QueryPlan = { op: 'is', types: [60], slots: { '324': 0 } };
+const plan81: QueryPlan = { op: 'is', types: [60], slots: { '326': 0 } };
+const plan82: QueryPlan = { op: 'present', slots: { '381': 0 } };
+const plan83: QueryPlan = { op: 'present', slots: { '381': 1 } };
+const plan84: QueryPlan = { op: 'present', slots: { '381': 2 } };
+const plan85: QueryPlan = { op: 'present', slots: { '382': 0 } };
+const plan86: QueryPlan = { op: 'present', slots: { '382': 1 } };
+const plan87: QueryPlan = { op: 'present', slots: { '382': 2 } };
+const plan88: QueryPlan = { op: 'present', slots: { '393': 1 } };
+const plan89: QueryPlan = { op: 'is', types: [236], slots: { '393': 2 } };
+const plan90: QueryPlan = {
+	op: 'child',
+	slots: { '396': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan91: QueryPlan = {
+	op: 'child',
+	slots: { '396': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan92: QueryPlan = {
+	op: 'child',
+	slots: { '396': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan93: QueryPlan = {
+	op: 'child',
+	slots: { '396': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan94: QueryPlan = {
+	op: 'child',
+	slots: { '397': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan95: QueryPlan = {
+	op: 'child',
+	slots: { '397': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan96: QueryPlan = {
+	op: 'child',
+	slots: { '397': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan97: QueryPlan = {
+	op: 'child',
+	slots: { '397': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan98: QueryPlan = { op: 'present', slots: { '423': 2 } };
+const plan99: QueryPlan = { op: 'present', slots: { '423': 1 } };
+const plan100: QueryPlan = { op: 'present', slots: { '424': 2 } };
+const plan101: QueryPlan = { op: 'present', slots: { '424': 1 } };
+const plan102: QueryPlan = {
+	op: 'child',
+	slots: { '434': 1 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan103: QueryPlan = {
+	op: 'child',
+	slots: { '434': 1 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan104: QueryPlan = {
+	op: 'child',
+	slots: { '434': 1 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan105: QueryPlan = {
+	op: 'child',
+	slots: { '434': 1 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan106: QueryPlan = {
+	op: 'child',
+	slots: { '453': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan107: QueryPlan = {
+	op: 'child',
+	slots: { '453': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan108: QueryPlan = {
+	op: 'child',
+	slots: { '453': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan109: QueryPlan = {
+	op: 'child',
+	slots: { '453': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan110: QueryPlan = {
+	op: 'child',
+	slots: { '454': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan111: QueryPlan = {
+	op: 'child',
+	slots: { '454': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan112: QueryPlan = {
+	op: 'child',
+	slots: { '454': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan113: QueryPlan = {
+	op: 'child',
+	slots: { '454': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan114: QueryPlan = {
+	op: 'child',
+	slots: { '455': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan115: QueryPlan = {
+	op: 'child',
+	slots: { '455': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan116: QueryPlan = {
+	op: 'child',
+	slots: { '455': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan117: QueryPlan = {
+	op: 'child',
+	slots: { '455': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan118: QueryPlan = { op: 'is', types: [60], slots: { '459': 0 } };
+const plan119: QueryPlan = { op: 'present', slots: { '503': 2 } };
+const plan120: QueryPlan = { op: 'present', slots: { '503': 3 } };
+const plan121: QueryPlan = { op: 'present', slots: { '503': 4 } };
+const plan122: QueryPlan = { op: 'present', slots: { '503': 1 } };
+const plan123: QueryPlan = { op: 'is', types: [236], slots: { '503': 5 } };
+const plan124: QueryPlan = {
+	op: 'child',
+	slots: { '503': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan125: QueryPlan = {
+	op: 'child',
+	slots: { '503': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan126: QueryPlan = {
+	op: 'child',
+	slots: { '503': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan127: QueryPlan = {
+	op: 'child',
+	slots: { '503': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan128: QueryPlan = {
+	op: 'not',
+	of: { op: 'child', slots: { '503': 8 }, of: { op: 'is', types: [461], slots: { '232': 0 } } }
+};
+const plan129: QueryPlan = { op: 'present', slots: { '505': 2 } };
+const plan130: QueryPlan = { op: 'present', slots: { '505': 3 } };
+const plan131: QueryPlan = { op: 'present', slots: { '505': 4 } };
+const plan132: QueryPlan = { op: 'present', slots: { '505': 5 } };
+const plan133: QueryPlan = { op: 'present', slots: { '505': 1 } };
+const plan134: QueryPlan = { op: 'is', types: [236], slots: { '505': 6 } };
+const plan135: QueryPlan = {
+	op: 'child',
+	slots: { '505': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [504], slots: { '390': 0 } },
+					{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+				]
+			}
+		}
+	}
+};
+const plan136: QueryPlan = {
+	op: 'child',
+	slots: { '505': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'and',
+				of: [
+					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'not',
+						of: {
+							op: 'child',
+							slots: { '237': 0 },
+							of: {
+								op: 'child',
+								slots: { '391': 0 },
+								of: {
+									op: 'or',
+									of: [
+										{ op: 'is', types: [504], slots: { '390': 0 } },
+										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									]
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'is', types: [129], slots: { '390': 0 } },
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [389], slots: { '390': 0 } },
+									{
+										op: 'not',
+										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
+									}
+								]
+							},
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan137: QueryPlan = {
+	op: 'child',
+	slots: { '505': 0 },
+	of: {
+		op: 'or',
+		of: [
+			{ op: 'is', types: [499], slots: { '237': 0 } },
+			{
+				op: 'child',
+				slots: { '237': 0 },
+				of: {
+					op: 'child',
+					slots: { '391': 0 },
+					of: {
+						op: 'or',
+						of: [
+							{ op: 'is', types: [130], slots: { '390': 0 } },
+							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
+						]
+					}
+				}
+			}
+		]
+	}
+};
+const plan138: QueryPlan = {
+	op: 'child',
+	slots: { '505': 0 },
+	of: {
+		op: 'child',
+		slots: { '237': 0 },
+		of: {
+			op: 'child',
+			slots: { '391': 0 },
+			of: {
+				op: 'or',
+				of: [
+					{ op: 'is', types: [129], slots: { '390': 0 } },
+					{
+						op: 'and',
+						of: [
+							{ op: 'is', types: [389], slots: { '390': 0 } },
+							{
+								op: 'not',
+								of: {
+									op: 'child',
+									slots: { '390': 0 },
+									of: {
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'self', slots: { '389': 0 } },
+											{ op: 'eq', text: 'crate', slots: { '389': 0 } }
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+};
+const plan139: QueryPlan = {
+	op: 'not',
+	of: { op: 'child', slots: { '505': 9 }, of: { op: 'is', types: [461], slots: { '232': 0 } } }
+};
+const test140: SlotModifierTest = { types: [], kinds: [211, 212] };
+const test141: SlotModifierTest = { types: [], kinds: [209] };
+const test142: SlotModifierTest = { types: [], kinds: [209, 225] };
+const test143: SlotModifierTest = { types: [], kinds: [215] };
+const test144: SlotModifierTest = {
+	types: [],
+	kinds: [197, 200, 201, 207, 208, 209, 210, 211, 212, 216, 217, 225, 226, 396, 397, 453, 454, 455]
+};
+const test145: SlotModifierTest = { types: [], kinds: [209, 212] };
+const test146: SlotModifierTest = { types: [209], kinds: [] };
+const test147: SlotModifierTest = { types: [], kinds: [197, 209, 211, 212, 215, 216] };
+const test148: SlotModifierTest = { types: [], kinds: [147, 149, 150, 151, 152] };
+const test149: SlotModifierTest = { types: [], kinds: [381, 382] };
+const test150: SlotModifierTest = { types: [385], kinds: [] };
+const test151: SlotModifierTest = { types: [], kinds: [310, 311, 381, 382] };
+const test152: SlotModifierTest = { types: [383, 384], kinds: [] };
+const test153: SlotModifierTest = { types: [384], kinds: [] };
+const test154: SlotModifierTest = { types: [], kinds: [252] };
+const test155: SlotModifierTest = { types: [], kinds: [392, 393] };
+const test156: SlotModifierTest = { types: [], kinds: [393] };
+const test157: SlotModifierTest = { types: [61, 63, 65, 67, 69, 72], kinds: [] };
+const test158: SlotModifierTest = { types: [399], kinds: [] };
+const test159: SlotModifierTest = { types: [], kinds: [434] };
+const test160: SlotModifierTest = { types: [], kinds: [212, 503] };
+const test161: SlotModifierTest = { types: [], kinds: [503] };
+const test162: SlotModifierTest = {
+	types: [],
+	kinds: [197, 200, 201, 207, 208, 209, 210, 212, 216, 217, 225, 226, 396, 397, 453, 454, 455, 503]
+};
+const test163: SlotModifierTest = { types: [209], kinds: [503] };
+const test164: SlotModifierTest = { types: [], kinds: [197, 209, 212, 215, 216, 503] };
+const test165: SlotModifierTest = { types: [], kinds: [392] };
+const test166: SlotModifierTest = { types: [], kinds: [503, 505] };
+const test167: SlotModifierTest = {
+	types: [],
+	kinds: [197, 200, 201, 207, 208, 209, 210, 216, 217, 225, 226, 396, 397, 453, 454, 455, 503, 505]
+};
+const test168: SlotModifierTest = { types: [], kinds: [209, 505] };
+const test169: SlotModifierTest = { types: [209], kinds: [503, 505] };
+const test170: SlotModifierTest = { types: [], kinds: [197, 209, 215, 216, 503, 505] };
+const test171: SlotModifierTest = { types: [324], kinds: [] };
+const test172: SlotModifierTest = { types: [], kinds: [324, 326] };
+const test173: SlotModifierTest = { types: [322], kinds: [] };
+const test174: SlotModifierTest = { types: [], kinds: [235] };
+const test175: SlotModifierTest = { types: [], kinds: [423, 424] };
+const test176: SlotModifierTest = { types: [], kinds: [234, 235] };
+const test177: SlotModifierTest = { types: [], kinds: [205] };
+const test178: SlotModifierTest = { types: [], kinds: [203] };
+const test179: SlotModifierTest = { types: [], kinds: [233, 459] };
+const test180: SlotModifierTest = { types: [], kinds: [233] };
 const slot0 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
 		case 'const':
-			return test52;
+		case 'extern':
+			return test140;
 		case 'byReference':
-			return test53;
+			return test141;
 		case 'mutable':
-			return test54;
+			return test142;
 		case 'negative':
-			return test55;
+			return test143;
+		case 'private':
+		case 'public':
+		case 'public.internal':
+		case 'public.restricted':
+			return test144;
 		case 'safe':
-			return test56;
+			return test145;
 		case 'static':
-			return test57;
+			return test146;
 		case 'unsafe':
-			return test58;
+			return test147;
 		default:
 			return undefined;
 	}
@@ -310,7 +3189,7 @@ const slot0 = (modifier: string) => {
 const slot1 = (modifier: string) => {
 	switch (modifier) {
 		case 'byte':
-			return test59;
+			return test148;
 		default:
 			return undefined;
 	}
@@ -319,17 +3198,17 @@ const slot2 = (modifier: string) => {
 	switch (modifier) {
 		case 'async':
 		case 'static':
-			return test60;
+			return test149;
 		case 'byte':
-			return test59;
+			return test148;
 		case 'exclusive':
-			return test61;
+			return test150;
 		case 'move':
-			return test62;
+			return test151;
 		case 'raw':
-			return test63;
+			return test152;
 		case 'writable':
-			return test64;
+			return test153;
 		default:
 			return undefined;
 	}
@@ -337,92 +3216,105 @@ const slot2 = (modifier: string) => {
 const slot3 = (modifier: string) => {
 	switch (modifier) {
 		case 'exclusive':
-			return test65;
+			return test154;
+		case 'extern':
+			return test155;
 		case 'unsafe':
-			return test66;
+			return test156;
 		case 'unsigned':
-			return test67;
+			return test157;
 		case 'writable':
-			return test68;
+			return test158;
 		default:
 			return undefined;
 	}
 };
 const slot4 = (modifier: string) => {
 	switch (modifier) {
-		case 'async':
-		case 'const':
-			return test69;
-		case 'byReference':
-			return test53;
-		case 'default':
-			return test70;
-		case 'mutable':
-			return test54;
-		case 'negative':
-			return test55;
-		case 'safe':
-			return test56;
-		case 'static':
-			return test57;
-		case 'unsafe':
-			return test71;
+		case 'private':
+		case 'public':
+		case 'public.internal':
+		case 'public.restricted':
+			return test159;
 		default:
 			return undefined;
 	}
 };
 const slot5 = (modifier: string) => {
 	switch (modifier) {
-		case 'exclusive':
-			return test65;
-		case 'unsigned':
-			return test67;
-		case 'writable':
-			return test68;
+		case 'async':
+		case 'const':
+		case 'extern':
+			return test160;
+		case 'byReference':
+			return test141;
+		case 'default':
+			return test161;
+		case 'mutable':
+			return test142;
+		case 'negative':
+			return test143;
+		case 'private':
+		case 'public':
+		case 'public.internal':
+		case 'public.restricted':
+			return test162;
+		case 'safe':
+			return test145;
+		case 'static':
+			return test163;
+		case 'unsafe':
+			return test164;
 		default:
 			return undefined;
 	}
 };
 const slot6 = (modifier: string) => {
 	switch (modifier) {
-		case 'async':
-		case 'const':
-		case 'default':
-			return test72;
-		case 'byReference':
-			return test53;
-		case 'mutable':
-			return test54;
-		case 'negative':
-			return test55;
-		case 'safe':
-			return test73;
-		case 'static':
-			return test57;
-		case 'unsafe':
-			return test74;
+		case 'exclusive':
+			return test154;
+		case 'extern':
+			return test165;
+		case 'unsigned':
+			return test157;
+		case 'writable':
+			return test158;
 		default:
 			return undefined;
 	}
 };
 const slot7 = (modifier: string) => {
 	switch (modifier) {
+		case 'async':
+		case 'const':
+		case 'default':
+		case 'extern':
+			return test166;
 		case 'byReference':
-			return test75;
-		case 'byte':
-			return test59;
-		case 'exclusive':
-			return test76;
+			return test141;
 		case 'mutable':
-			return test77;
+			return test142;
+		case 'negative':
+			return test143;
+		case 'private':
+		case 'public':
+		case 'public.internal':
+		case 'public.restricted':
+			return test167;
+		case 'safe':
+			return test168;
+		case 'static':
+			return test169;
+		case 'unsafe':
+			return test170;
 		default:
 			return undefined;
 	}
 };
 const slot8 = (modifier: string) => {
 	switch (modifier) {
-		case 'mutable':
-			return test78;
+		case 'extern':
+			return test165;
 		default:
 			return undefined;
 	}
@@ -430,50 +3322,98 @@ const slot8 = (modifier: string) => {
 const slot9 = (modifier: string) => {
 	switch (modifier) {
 		case 'byReference':
+			return test171;
+		case 'byte':
+			return test148;
+		case 'exclusive':
+			return test172;
 		case 'mutable':
-			return test79;
+			return test173;
 		default:
 			return undefined;
 	}
 };
 const slot10 = (modifier: string) => {
 	switch (modifier) {
-		case 'exclusive':
-			return test65;
 		case 'mutable':
-			return test80;
-		case 'unsafe':
-			return test66;
-		case 'unsigned':
-			return test67;
-		case 'writable':
-			return test68;
+			return test174;
 		default:
 			return undefined;
 	}
 };
 const slot11 = (modifier: string) => {
 	switch (modifier) {
-		case 'byte':
-			return test59;
-		case 'exclusive':
-			return test65;
-		case 'unsafe':
-			return test66;
-		case 'unsigned':
-			return test67;
-		case 'writable':
-			return test68;
+		case 'byReference':
+		case 'mutable':
+			return test175;
 		default:
 			return undefined;
 	}
 };
 const slot12 = (modifier: string) => {
 	switch (modifier) {
+		case 'exclusive':
+			return test154;
+		case 'extern':
+			return test155;
 		case 'mutable':
-			return test81;
+			return test176;
+		case 'unsafe':
+			return test156;
+		case 'unsigned':
+			return test157;
+		case 'writable':
+			return test158;
+		default:
+			return undefined;
+	}
+};
+const slot13 = (modifier: string) => {
+	switch (modifier) {
+		case 'private':
+		case 'public':
+		case 'public.internal':
+		case 'public.restricted':
+			return test177;
+		default:
+			return undefined;
+	}
+};
+const slot14 = (modifier: string) => {
+	switch (modifier) {
+		case 'private':
+		case 'public':
+		case 'public.internal':
+		case 'public.restricted':
+			return test178;
+		default:
+			return undefined;
+	}
+};
+const slot15 = (modifier: string) => {
+	switch (modifier) {
+		case 'byte':
+			return test148;
+		case 'exclusive':
+			return test154;
+		case 'extern':
+			return test155;
+		case 'unsafe':
+			return test156;
+		case 'unsigned':
+			return test157;
+		case 'writable':
+			return test158;
+		default:
+			return undefined;
+	}
+};
+const slot16 = (modifier: string) => {
+	switch (modifier) {
+		case 'mutable':
+			return test179;
 		case 'reference':
-			return test82;
+			return test180;
 		default:
 			return undefined;
 	}
@@ -1437,112 +4377,272 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 				switch (modifier) {
 					case 'unsafe':
 						return plan6;
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
+						return plan7;
+					default:
+						return undefined;
+				}
+			case 200:
+				switch (modifier) {
+					case 'private':
+						return plan8;
+					case 'public':
+						return plan9;
+					case 'public.internal':
+						return plan10;
+					case 'public.restricted':
+						return plan11;
+					default:
+						return undefined;
+				}
+			case 201:
+				switch (modifier) {
+					case 'private':
+						return plan12;
+					case 'public':
+						return plan13;
+					case 'public.internal':
+						return plan14;
+					case 'public.restricted':
+						return plan15;
+					default:
+						return undefined;
+				}
+			case 203:
+				switch (modifier) {
+					case 'private':
+						return plan16;
+					case 'public':
+						return plan17;
+					case 'public.internal':
+						return plan18;
+					case 'public.restricted':
+						return plan19;
+					default:
+						return undefined;
+				}
+			case 205:
+				switch (modifier) {
+					case 'private':
+						return plan20;
+					case 'public':
+						return plan21;
+					case 'public.internal':
+						return plan22;
+					case 'public.restricted':
+						return plan23;
+					default:
+						return undefined;
+				}
+			case 207:
+				switch (modifier) {
+					case 'private':
+						return plan24;
+					case 'public':
+						return plan25;
+					case 'public.internal':
+						return plan26;
+					case 'public.restricted':
+						return plan27;
+					default:
+						return undefined;
+				}
+			case 208:
+				switch (modifier) {
+					case 'private':
+						return plan28;
+					case 'public':
+						return plan29;
+					case 'public.internal':
+						return plan30;
+					case 'public.restricted':
+						return plan31;
 					default:
 						return undefined;
 				}
 			case 209:
 				switch (modifier) {
 					case 'unsafe':
-						return plan7;
+						return plan32;
 					case 'safe':
-						return plan8;
+						return plan33;
 					case 'mutable':
-						return plan9;
+						return plan34;
 					case 'byReference':
-						return plan10;
+						return plan35;
 					case 'static':
 						return plan0;
+					case 'private':
+						return plan36;
+					case 'public':
+						return plan37;
+					case 'public.internal':
+						return plan38;
+					case 'public.restricted':
+						return plan39;
+					default:
+						return undefined;
+				}
+			case 210:
+				switch (modifier) {
+					case 'private':
+						return plan40;
+					case 'public':
+						return plan41;
+					case 'public.internal':
+						return plan42;
+					case 'public.restricted':
+						return plan43;
 					default:
 						return undefined;
 				}
 			case 211:
 				switch (modifier) {
 					case 'const':
-						return plan11;
+						return plan44;
 					case 'async':
-						return plan12;
+						return plan45;
 					case 'unsafe':
-						return plan13;
+						return plan46;
+					case 'extern':
+						return plan47;
+					case 'private':
+						return plan48;
+					case 'public':
+						return plan49;
+					case 'public.internal':
+						return plan50;
+					case 'public.restricted':
+						return plan51;
 					default:
 						return undefined;
 				}
 			case 212:
 				switch (modifier) {
 					case 'const':
-						return plan14;
+						return plan52;
 					case 'async':
-						return plan15;
+						return plan53;
 					case 'unsafe':
-						return plan16;
+						return plan54;
 					case 'safe':
-						return plan17;
+						return plan55;
+					case 'extern':
+						return plan56;
+					case 'private':
+						return plan57;
+					case 'public':
+						return plan58;
+					case 'public.internal':
+						return plan59;
+					case 'public.restricted':
+						return plan60;
 					default:
 						return undefined;
 				}
 			case 215:
 				switch (modifier) {
 					case 'unsafe':
-						return plan18;
+						return plan61;
 					case 'negative':
-						return plan19;
+						return plan62;
 					default:
 						return undefined;
 				}
 			case 216:
 				switch (modifier) {
 					case 'unsafe':
-						return plan20;
+						return plan63;
+					case 'private':
+						return plan64;
+					case 'public':
+						return plan65;
+					case 'public.internal':
+						return plan66;
+					case 'public.restricted':
+						return plan67;
+					default:
+						return undefined;
+				}
+			case 217:
+				switch (modifier) {
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
+						return plan7;
 					default:
 						return undefined;
 				}
 			case 225:
 				switch (modifier) {
 					case 'mutable':
-						return plan21;
+						return plan68;
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
+						return plan7;
+					default:
+						return undefined;
+				}
+			case 226:
+				switch (modifier) {
+					case 'private':
+						return plan69;
+					case 'public':
+						return plan70;
+					case 'public.internal':
+						return plan71;
+					case 'public.restricted':
+						return plan72;
 					default:
 						return undefined;
 				}
 			case 233:
 				switch (modifier) {
 					case 'reference':
-						return plan22;
+						return plan73;
 					case 'mutable':
-						return plan23;
+						return plan74;
 					default:
 						return undefined;
 				}
 			case 234:
 				switch (modifier) {
 					case 'mutable':
-						return plan24;
+						return plan75;
 					default:
 						return undefined;
 				}
 			case 235:
 				switch (modifier) {
 					case 'mutable':
-						return plan25;
+						return plan76;
 					default:
 						return undefined;
 				}
 			case 252:
 				switch (modifier) {
 					case 'exclusive':
-						return plan26;
+						return plan77;
 					default:
 						return undefined;
 				}
 			case 310:
 				switch (modifier) {
 					case 'move':
-						return plan27;
+						return plan78;
 					default:
 						return undefined;
 				}
 			case 311:
 				switch (modifier) {
 					case 'move':
-						return plan28;
+						return plan79;
 					default:
 						return undefined;
 				}
@@ -1556,7 +4656,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 324:
 				switch (modifier) {
 					case 'exclusive':
-						return plan29;
+						return plan80;
 					case 'byReference':
 						return plan0;
 					default:
@@ -1565,29 +4665,29 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 326:
 				switch (modifier) {
 					case 'exclusive':
-						return plan30;
+						return plan81;
 					default:
 						return undefined;
 				}
 			case 381:
 				switch (modifier) {
 					case 'static':
-						return plan31;
+						return plan82;
 					case 'async':
-						return plan32;
+						return plan83;
 					case 'move':
-						return plan33;
+						return plan84;
 					default:
 						return undefined;
 				}
 			case 382:
 				switch (modifier) {
 					case 'static':
-						return plan34;
+						return plan85;
 					case 'async':
-						return plan35;
+						return plan86;
 					case 'move':
-						return plan36;
+						return plan87;
 					default:
 						return undefined;
 				}
@@ -1613,10 +4713,45 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
+			case 392:
+				switch (modifier) {
+					case 'extern':
+						return plan7;
+					default:
+						return undefined;
+				}
 			case 393:
 				switch (modifier) {
 					case 'unsafe':
-						return plan37;
+						return plan88;
+					case 'extern':
+						return plan89;
+					default:
+						return undefined;
+				}
+			case 396:
+				switch (modifier) {
+					case 'private':
+						return plan90;
+					case 'public':
+						return plan91;
+					case 'public.internal':
+						return plan92;
+					case 'public.restricted':
+						return plan93;
+					default:
+						return undefined;
+				}
+			case 397:
+				switch (modifier) {
+					case 'private':
+						return plan94;
+					case 'public':
+						return plan95;
+					case 'public.internal':
+						return plan96;
+					case 'public.restricted':
+						return plan97;
 					default:
 						return undefined;
 				}
@@ -1630,53 +4765,129 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 423:
 				switch (modifier) {
 					case 'mutable':
-						return plan38;
+						return plan98;
 					case 'byReference':
-						return plan39;
+						return plan99;
 					default:
 						return undefined;
 				}
 			case 424:
 				switch (modifier) {
 					case 'mutable':
-						return plan40;
+						return plan100;
 					case 'byReference':
-						return plan41;
+						return plan101;
+					default:
+						return undefined;
+				}
+			case 434:
+				switch (modifier) {
+					case 'private':
+						return plan102;
+					case 'public':
+						return plan103;
+					case 'public.internal':
+						return plan104;
+					case 'public.restricted':
+						return plan105;
+					default:
+						return undefined;
+				}
+			case 453:
+				switch (modifier) {
+					case 'private':
+						return plan106;
+					case 'public':
+						return plan107;
+					case 'public.internal':
+						return plan108;
+					case 'public.restricted':
+						return plan109;
+					default:
+						return undefined;
+				}
+			case 454:
+				switch (modifier) {
+					case 'private':
+						return plan110;
+					case 'public':
+						return plan111;
+					case 'public.internal':
+						return plan112;
+					case 'public.restricted':
+						return plan113;
+					default:
+						return undefined;
+				}
+			case 455:
+				switch (modifier) {
+					case 'private':
+						return plan114;
+					case 'public':
+						return plan115;
+					case 'public.internal':
+						return plan116;
+					case 'public.restricted':
+						return plan117;
 					default:
 						return undefined;
 				}
 			case 459:
 				switch (modifier) {
 					case 'mutable':
-						return plan42;
+						return plan118;
 					default:
 						return undefined;
 				}
 			case 503:
 				switch (modifier) {
 					case 'const':
-						return plan43;
+						return plan119;
 					case 'async':
-						return plan44;
+						return plan120;
 					case 'unsafe':
-						return plan45;
+						return plan121;
 					case 'default':
-						return plan46;
+						return plan122;
+					case 'extern':
+						return plan123;
+					case 'private':
+						return plan124;
+					case 'public':
+						return plan125;
+					case 'public.internal':
+						return plan126;
+					case 'public.restricted':
+						return plan127;
+					case 'static':
+						return plan128;
 					default:
 						return undefined;
 				}
 			case 505:
 				switch (modifier) {
 					case 'const':
-						return plan47;
+						return plan129;
 					case 'async':
-						return plan48;
+						return plan130;
 					case 'unsafe':
-						return plan49;
+						return plan131;
 					case 'safe':
-						return plan50;
+						return plan132;
 					case 'default':
-						return plan51;
+						return plan133;
+					case 'extern':
+						return plan134;
+					case 'private':
+						return plan135;
+					case 'public':
+						return plan136;
+					case 'public.internal':
+						return plan137;
+					case 'public.restricted':
+						return plan138;
+					case 'static':
+						return plan139;
 					default:
 						return undefined;
 				}
@@ -1692,9 +4903,14 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 			case 'const':
 			case 'default':
 			case 'exclusive':
+			case 'extern':
 			case 'move':
 			case 'mutable':
 			case 'negative':
+			case 'private':
+			case 'public':
+			case 'public.internal':
+			case 'public.restricted':
 			case 'raw':
 			case 'reference':
 			case 'safe':
@@ -1765,6 +4981,13 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
+			case 206:
+				switch (slot) {
+					case 'elements':
+						return slot4(modifier);
+					default:
+						return undefined;
+				}
 			case 208:
 			case 209:
 				switch (slot) {
@@ -1799,16 +5022,16 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'type':
 						return slot3(modifier);
 					case 'body':
-						return slot4(modifier);
+						return slot5(modifier);
 					default:
 						return undefined;
 				}
 			case 216:
 				switch (slot) {
 					case 'bounds':
-						return slot5(modifier);
-					case 'body':
 						return slot6(modifier);
+					case 'body':
+						return slot7(modifier);
 					default:
 						return undefined;
 				}
@@ -1818,14 +5041,22 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 394:
 				switch (slot) {
 					case 'bounds':
-						return slot5(modifier);
+						return slot6(modifier);
+					default:
+						return undefined;
+				}
+			case 219:
+			case 437:
+				switch (slot) {
+					case 'type':
+						return slot8(modifier);
 					default:
 						return undefined;
 				}
 			case 220:
 				switch (slot) {
 					case 'type':
-						return slot5(modifier);
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -1841,7 +5072,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 223:
 				switch (slot) {
 					case 'bounds':
-						return slot5(modifier);
+						return slot6(modifier);
 					case 'default':
 						return slot3(modifier);
 					default:
@@ -1850,7 +5081,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 225:
 				switch (slot) {
 					case 'name':
-						return slot7(modifier);
+						return slot9(modifier);
 					case 'type':
 						return slot3(modifier);
 					case 'value':
@@ -1868,14 +5099,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 445:
 				switch (slot) {
 					case 'pattern':
-						return slot7(modifier);
+						return slot9(modifier);
 					default:
 						return undefined;
 				}
 			case 235:
 				switch (slot) {
 					case 'name':
-						return slot7(modifier);
+						return slot9(modifier);
 					case 'type':
 						return slot3(modifier);
 					default:
@@ -1886,7 +5117,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'type':
 						return slot3(modifier);
 					case 'trait':
-						return slot5(modifier);
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -1903,6 +5134,15 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				switch (slot) {
 					case 'elements':
 						return slot3(modifier);
+					default:
+						return undefined;
+				}
+			case 248:
+			case 255:
+			case 256:
+				switch (slot) {
+					case 'elements':
+						return slot8(modifier);
 					default:
 						return undefined;
 				}
@@ -1977,7 +5217,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 288:
 				switch (slot) {
 					case 'pattern':
-						return slot7(modifier);
+						return slot9(modifier);
 					case 'value':
 						return slot2(modifier);
 					default:
@@ -2009,7 +5249,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 296:
 				switch (slot) {
 					case 'pattern':
-						return slot7(modifier);
+						return slot9(modifier);
 					case 'condition':
 						return slot2(modifier);
 					default:
@@ -2018,7 +5258,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 299:
 				switch (slot) {
 					case 'target':
-						return slot7(modifier);
+						return slot9(modifier);
 					case 'iterable':
 						return slot2(modifier);
 					default:
@@ -2027,7 +5267,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 302:
 				switch (slot) {
 					case 'parameters':
-						return slot8(modifier);
+						return slot10(modifier);
 					default:
 						return undefined;
 				}
@@ -2060,21 +5300,28 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 444:
 				switch (slot) {
 					case 'elements':
-						return slot7(modifier);
+						return slot9(modifier);
 					default:
 						return undefined;
 				}
 			case 318:
 				switch (slot) {
 					case 'arguments':
-						return slot7(modifier);
+						return slot9(modifier);
 					default:
 						return undefined;
 				}
 			case 319:
 				switch (slot) {
 					case 'fields':
-						return slot9(modifier);
+						return slot11(modifier);
+					default:
+						return undefined;
+				}
+			case 345:
+				switch (slot) {
+					case 'items':
+						return slot4(modifier);
 					default:
 						return undefined;
 				}
@@ -2083,14 +5330,23 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 446:
 				switch (slot) {
 					case 'items':
-						return slot7(modifier);
+						return slot9(modifier);
 					default:
 						return undefined;
 				}
 			case 355:
 				switch (slot) {
 					case 'items':
-						return slot9(modifier);
+						return slot11(modifier);
+					default:
+						return undefined;
+				}
+			case 362:
+			case 363:
+			case 364:
+				switch (slot) {
+					case 'items':
+						return slot8(modifier);
 					default:
 						return undefined;
 				}
@@ -2111,7 +5367,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 372:
 				switch (slot) {
 					case 'items':
-						return slot8(modifier);
+						return slot10(modifier);
 					default:
 						return undefined;
 				}
@@ -2127,14 +5383,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 449:
 				switch (slot) {
 					case 'content':
-						return slot10(modifier);
+						return slot12(modifier);
 					default:
 						return undefined;
 				}
 			case 381:
 				switch (slot) {
 					case 'parameters':
-						return slot8(modifier);
+						return slot10(modifier);
 					case 'returnType':
 						return slot3(modifier);
 					default:
@@ -2143,7 +5399,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 382:
 				switch (slot) {
 					case 'parameters':
-						return slot8(modifier);
+						return slot10(modifier);
 					case 'body':
 						return slot2(modifier);
 					default:
@@ -2154,7 +5410,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'bounded':
 						return slot3(modifier);
 					case 'bounds':
-						return slot5(modifier);
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -2202,12 +5458,26 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
+			case 431:
+				switch (slot) {
+					case 'fieldDeclaration':
+						return slot13(modifier);
+					default:
+						return undefined;
+				}
+			case 432:
+				switch (slot) {
+					case 'enumVariant':
+						return slot14(modifier);
+					default:
+						return undefined;
+				}
 			case 435:
 				switch (slot) {
 					case 'content':
-						return slot11(modifier);
+						return slot15(modifier);
 					case 'traitBounds':
-						return slot5(modifier);
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -2219,31 +5489,38 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
+			case 454:
+				switch (slot) {
+					case 'body':
+						return slot4(modifier);
+					default:
+						return undefined;
+				}
 			case 457:
 				switch (slot) {
 					case 'declarations':
-						return slot6(modifier);
+						return slot7(modifier);
 					default:
 						return undefined;
 				}
 			case 458:
 				switch (slot) {
 					case 'declarations':
-						return slot4(modifier);
+						return slot5(modifier);
 					default:
 						return undefined;
 				}
 			case 460:
 				switch (slot) {
 					case 'content':
-						return slot12(modifier);
+						return slot16(modifier);
 					default:
 						return undefined;
 				}
 			case 497:
 				switch (slot) {
 					case 'content':
-						return slot7(modifier);
+						return slot9(modifier);
 					default:
 						return undefined;
 				}
@@ -2284,9 +5561,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'const':
 					case 'default':
 					case 'exclusive':
+					case 'extern':
 					case 'move':
 					case 'mutable':
 					case 'negative':
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
 					case 'raw':
 					case 'safe':
 					case 'static':
@@ -2299,6 +5581,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'bounded':
 				switch (modifier) {
 					case 'exclusive':
+					case 'extern':
 					case 'unsafe':
 					case 'unsigned':
 					case 'writable':
@@ -2309,6 +5592,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'bounds':
 				switch (modifier) {
 					case 'exclusive':
+					case 'extern':
 					case 'unsigned':
 					case 'writable':
 						return true;
@@ -2333,6 +5617,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'byReference':
 					case 'byte':
 					case 'exclusive':
+					case 'extern':
 					case 'mutable':
 					case 'reference':
 					case 'unsafe':
@@ -2348,8 +5633,13 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'byReference':
 					case 'const':
 					case 'default':
+					case 'extern':
 					case 'mutable':
 					case 'negative':
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
 					case 'safe':
 					case 'static':
 					case 'unsafe':
@@ -2361,6 +5651,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				switch (modifier) {
 					case 'byte':
 					case 'exclusive':
+					case 'extern':
 					case 'unsafe':
 					case 'unsigned':
 					case 'writable':
@@ -2373,6 +5664,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'async':
 					case 'byte':
 					case 'exclusive':
+					case 'extern':
 					case 'move':
 					case 'raw':
 					case 'static':
@@ -2389,8 +5681,13 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'byReference':
 					case 'byte':
 					case 'exclusive':
+					case 'extern':
 					case 'move':
 					case 'mutable':
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
 					case 'raw':
 					case 'static':
 					case 'unsafe':
@@ -2413,6 +5710,16 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return false;
 				}
+			case 'enumVariant':
+				switch (modifier) {
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
+						return true;
+					default:
+						return false;
+				}
 			case 'expression':
 				switch (modifier) {
 					case 'async':
@@ -2422,6 +5729,16 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'raw':
 					case 'static':
 					case 'writable':
+						return true;
+					default:
+						return false;
+				}
+			case 'fieldDeclaration':
+				switch (modifier) {
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
 						return true;
 					default:
 						return false;
@@ -2466,8 +5783,13 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'byReference':
 					case 'byte':
 					case 'exclusive':
+					case 'extern':
 					case 'move':
 					case 'mutable':
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
 					case 'raw':
 					case 'static':
 					case 'unsafe':
@@ -2559,6 +5881,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'returnType':
 				switch (modifier) {
 					case 'exclusive':
+					case 'extern':
 					case 'unsafe':
 					case 'unsigned':
 					case 'writable':
@@ -2610,8 +5933,13 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'async':
 					case 'byReference':
 					case 'const':
+					case 'extern':
 					case 'mutable':
 					case 'negative':
+					case 'private':
+					case 'public':
+					case 'public.internal':
+					case 'public.restricted':
 					case 'safe':
 					case 'static':
 					case 'unsafe':
@@ -2658,6 +5986,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'trait':
 				switch (modifier) {
 					case 'exclusive':
+					case 'extern':
 					case 'unsigned':
 					case 'writable':
 						return true;
@@ -2667,6 +5996,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'traitBounds':
 				switch (modifier) {
 					case 'exclusive':
+					case 'extern':
 					case 'unsigned':
 					case 'writable':
 						return true;
@@ -2676,6 +6006,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 'type':
 				switch (modifier) {
 					case 'exclusive':
+					case 'extern':
 					case 'unsafe':
 					case 'unsigned':
 					case 'writable':
@@ -2688,6 +6019,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'async':
 					case 'byte':
 					case 'exclusive':
+					case 'extern':
 					case 'move':
 					case 'raw':
 					case 'static':

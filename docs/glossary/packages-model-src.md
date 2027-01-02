@@ -2420,7 +2420,7 @@ Where a grammar package keeps its generated portable reader, beside the build mo
 
 ### `packages/model/src/portable-read-table.ts::PortableReadTable`
 
-How a grammar's nodes read as vocabulary paths: the kinds of each path, each kind's read entries in read order, the facts its container spells, the text of each fixed kind, the literal kinds (whose text is a value and not a word of the language), and the modifier plans of each kind and slot. Codegen writes it to `.smtree/portable-read-table.json` beside the build table, emits the path, guard, query and reader modules from it, and tools and tests read it. Nothing a package ships reads it.
+How a grammar's nodes read as vocabulary paths: the kinds of each path, each kind's read entries in read order, the facts its container spells, the text of each fixed kind, the literal kinds (whose text is a value and not a word of the language), the modifier plans of each kind and slot, and the plans of the values each kind's path keeps (`pathValues`). Codegen writes it to `.smtree/portable-read-table.json` beside the build table, emits the path, guard, query and reader modules from it, and tools and tests read it. Nothing a package ships reads it.
 
 ### `packages/model/src/portable-read-table.ts::PortablePath`
 

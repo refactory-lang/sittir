@@ -13469,6 +13469,2445 @@
 			}
 		}
 	},
+	"pathValues": {
+		"330": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"330": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"330": 1
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"330": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"330": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"330": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"330": 1
+						}
+					}
+				]
+			}
+		},
+		"331": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"331": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"331": 1
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"331": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"331": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"331": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"331": 1
+						}
+					}
+				]
+			}
+		},
+		"364": {
+			"definite": {
+				"op": "or",
+				"of": []
+			},
+			"optional": {
+				"op": "or",
+				"of": []
+			},
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"364": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"364": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"364": 4
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"364": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"364": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"364": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"364": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"364": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"364": 0
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"364": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"364": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"364": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"364": 0
+						}
+					}
+				]
+			}
+		},
+		"411": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"411": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"411": 1
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"411": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"411": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"411": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"411": 1
+						}
+					}
+				]
+			}
+		},
+		"412": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"412": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"412": 1
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"412": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"412": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"412": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"412": 1
+						}
+					}
+				]
+			}
+		},
+		"464": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"464": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"464": 1
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"464": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"464": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"464": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"464": 1
+						}
+					}
+				]
+			}
+		},
+		"481": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"481": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"481": 1
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"481": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"481": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"481": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"481": 1
+						}
+					}
+				]
+			}
+		},
+		"487": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"487": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"487": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"487": 6
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"487": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"487": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"487": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"487": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"487": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"487": 0
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"487": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"487": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"487": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"487": 0
+						}
+					}
+				]
+			},
+			"static": {
+				"op": "present",
+				"slots": {
+					"487": 1
+				}
+			}
+		},
+		"488": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"488": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"488": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"488": 3
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"488": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"488": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"488": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"488": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"488": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"488": 0
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"488": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"488": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"488": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"488": 0
+						}
+					}
+				]
+			}
+		},
+		"489": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"489": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"489": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"489": 3
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"489": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"489": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"489": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"489": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"489": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"489": 0
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"489": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"489": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"489": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"489": 0
+						}
+					}
+				]
+			}
+		},
+		"490": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"490": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"490": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"490": 6
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"490": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"490": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"490": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"490": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"490": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"490": 0
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"490": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"490": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"490": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"490": 0
+						}
+					}
+				]
+			},
+			"static": {
+				"op": "present",
+				"slots": {
+					"490": 1
+				}
+			}
+		},
+		"491": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"491": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"491": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"491": 3
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"491": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"491": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"491": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"491": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"491": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"491": 0
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"491": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"491": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"491": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"491": 0
+						}
+					}
+				]
+			}
+		},
+		"492": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"492": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"492": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"492": 3
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"492": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"492": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"492": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"492": 0
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"492": 0
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"492": 0
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"492": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"492": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"492": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"492": 0
+						}
+					}
+				]
+			}
+		},
+		"496": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"496": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"496": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "or",
+				"of": []
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"496": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"496": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"496": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"496": 0
+						}
+					}
+				]
+			},
+			"static": {
+				"op": "or",
+				"of": []
+			}
+		},
+		"497": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"497": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"497": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "or",
+				"of": []
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"497": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"497": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"497": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"497": 0
+						}
+					}
+				]
+			}
+		},
+		"498": {
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"498": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"498": 0
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "or",
+				"of": []
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"498": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"498": 0
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"498": 0
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"498": 0
+						}
+					}
+				]
+			}
+		},
+		"499": {
+			"definite": {
+				"op": "eq",
+				"text": "!",
+				"slots": {
+					"499": 8
+				}
+			},
+			"optional": {
+				"op": "eq",
+				"text": "?",
+				"slots": {
+					"499": 8
+				}
+			},
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"499": 2
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"499": 2
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"499": 7
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"499": 2
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"499": 2
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"499": 2
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"499": 2
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"499": 2
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"499": 2
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"499": 2
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"499": 2
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"499": 2
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"499": 2
+						}
+					}
+				]
+			}
+		},
+		"500": {
+			"definite": {
+				"op": "or",
+				"of": []
+			},
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"500": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"500": 1
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"500": 5
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "present",
+							"slots": {
+								"500": 3
+							}
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"500": 1
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"500": 1
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"500": 1
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"500": 1
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"500": 1
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"500": 1
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"500": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"500": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"500": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"500": 1
+						}
+					}
+				]
+			}
+		},
+		"501": {
+			"definite": {
+				"op": "and",
+				"of": []
+			},
+			"private": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"501": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "private",
+						"slots": {
+							"501": 1
+						}
+					}
+				]
+			},
+			"private_name": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							116
+						],
+						"slots": {
+							"501": 3
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"501": 1
+									}
+								},
+								{
+									"op": "eq",
+									"text": "private",
+									"slots": {
+										"501": 1
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"501": 1
+									}
+								},
+								{
+									"op": "eq",
+									"text": "protected",
+									"slots": {
+										"501": 1
+									}
+								}
+							]
+						}
+					},
+					{
+						"op": "not",
+						"of": {
+							"op": "and",
+							"of": [
+								{
+									"op": "is",
+									"types": [
+										328,
+										52,
+										53,
+										54
+									],
+									"slots": {
+										"501": 1
+									}
+								},
+								{
+									"op": "eq",
+									"text": "public",
+									"slots": {
+										"501": 1
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"protected": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"501": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "protected",
+						"slots": {
+							"501": 1
+						}
+					}
+				]
+			},
+			"public": {
+				"op": "and",
+				"of": [
+					{
+						"op": "is",
+						"types": [
+							328,
+							52,
+							53,
+							54
+						],
+						"slots": {
+							"501": 1
+						}
+					},
+					{
+						"op": "eq",
+						"text": "public",
+						"slots": {
+							"501": 1
+						}
+					}
+				]
+			}
+		},
+		"517": {
+			"private": {
+				"op": "or",
+				"of": []
+			},
+			"protected": {
+				"op": "or",
+				"of": []
+			},
+			"public": {
+				"op": "or",
+				"of": []
+			}
+		}
+	},
 	"slotModifiers": {
 		"195": {
 			"statements": {
@@ -14564,6 +17003,38 @@
 						489
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -14573,6 +17044,7 @@
 				"static": {
 					"types": [],
 					"kinds": [
+						487,
 						488,
 						489
 					]
@@ -14716,6 +17188,29 @@
 						366
 					]
 				}
+			},
+			"body": {
+				"private": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				}
 			}
 		},
 		"251": {
@@ -14736,6 +17231,29 @@
 					"types": [],
 					"kinds": [
 						366
+					]
+				}
+			},
+			"body": {
+				"private": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						411,
+						412
 					]
 				}
 			}
@@ -15512,6 +18030,31 @@
 				}
 			}
 		},
+		"292": {
+			"members": {
+				"private": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				}
+			}
+		},
 		"296": {
 			"lhsExpression": {
 				"optionalChain": {
@@ -15955,6 +18498,29 @@
 						366
 					]
 				}
+			},
+			"body": {
+				"private": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						411,
+						412
+					]
+				}
 			}
 		},
 		"322": {
@@ -15991,6 +18557,12 @@
 						490
 					]
 				},
+				"definite": {
+					"types": [],
+					"kinds": [
+						364
+					]
+				},
 				"generator": {
 					"types": [],
 					"kinds": [
@@ -16013,6 +18585,42 @@
 						492
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -16025,6 +18633,7 @@
 					"types": [],
 					"kinds": [
 						364,
+						490,
 						491,
 						492
 					]
@@ -16412,6 +19021,12 @@
 						490
 					]
 				},
+				"definite": {
+					"types": [],
+					"kinds": [
+						364
+					]
+				},
 				"generator": {
 					"types": [],
 					"kinds": [
@@ -16434,6 +19049,42 @@
 						492
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -16446,6 +19097,7 @@
 					"types": [],
 					"kinds": [
 						364,
+						490,
 						491,
 						492
 					]
@@ -16665,6 +19317,27 @@
 						331
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -16851,6 +19524,12 @@
 						490
 					]
 				},
+				"definite": {
+					"types": [],
+					"kinds": [
+						364
+					]
+				},
 				"generator": {
 					"types": [],
 					"kinds": [
@@ -16873,6 +19552,42 @@
 						492
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -16885,6 +19600,7 @@
 					"types": [],
 					"kinds": [
 						364,
+						490,
 						491,
 						492
 					]
@@ -16905,6 +19621,12 @@
 						490
 					]
 				},
+				"definite": {
+					"types": [],
+					"kinds": [
+						364
+					]
+				},
 				"generator": {
 					"types": [],
 					"kinds": [
@@ -16927,6 +19649,42 @@
 						492
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -16939,6 +19697,7 @@
 					"types": [],
 					"kinds": [
 						364,
+						490,
 						491,
 						492
 					]
@@ -17125,6 +19884,38 @@
 						489
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -17134,6 +19925,7 @@
 				"static": {
 					"types": [],
 					"kinds": [
+						487,
 						488,
 						489
 					]
@@ -17168,6 +19960,38 @@
 						492
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -17177,6 +20001,7 @@
 				"static": {
 					"types": [],
 					"kinds": [
+						490,
 						491,
 						492
 					]
@@ -17203,6 +20028,15 @@
 						490
 					]
 				},
+				"definite": {
+					"types": [
+						501
+					],
+					"kinds": [
+						499,
+						500
+					]
+				},
 				"generator": {
 					"types": [],
 					"kinds": [
@@ -17214,10 +20048,67 @@
 					"types": [],
 					"kinds": [
 						490,
-						496
+						496,
+						499
 					]
 				},
 				"override": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492,
+						496,
+						497,
+						498,
+						499,
+						500,
+						501
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492,
+						496,
+						497,
+						498,
+						499,
+						500,
+						501
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492,
+						496,
+						497,
+						498,
+						499,
+						500,
+						501
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						490,
+						491,
+						492,
+						496,
+						497,
+						498,
+						499,
+						500,
+						501
+					]
+				},
+				"public": {
 					"types": [],
 					"kinds": [
 						490,
@@ -17242,8 +20133,10 @@
 				"static": {
 					"types": [],
 					"kinds": [
+						490,
 						491,
 						492,
+						496,
 						499,
 						500
 					]
@@ -17658,6 +20551,24 @@
 						464
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -17724,6 +20635,27 @@
 					"kinds": []
 				},
 				"override": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"public": {
 					"types": [],
 					"kinds": [
 						330,
@@ -17838,6 +20770,24 @@
 						464
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -17876,6 +20826,24 @@
 						464
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -17909,6 +20877,24 @@
 		"498": {
 			"parameter": {
 				"override": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						464
+					]
+				},
+				"public": {
 					"types": [],
 					"kinds": [
 						464
@@ -18054,6 +21040,38 @@
 						489
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						487,
+						488,
+						489
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -18063,6 +21081,7 @@
 				"static": {
 					"types": [],
 					"kinds": [
+						487,
 						488,
 						489
 					]
@@ -18282,6 +21301,24 @@
 						517
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						517
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						517
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						517
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -18299,6 +21336,27 @@
 					"kinds": []
 				},
 				"override": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"private": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						330,
+						331
+					]
+				},
+				"public": {
 					"types": [],
 					"kinds": [
 						330,
@@ -18328,6 +21386,12 @@
 						490
 					]
 				},
+				"definite": {
+					"types": [],
+					"kinds": [
+						364
+					]
+				},
 				"generator": {
 					"types": [],
 					"kinds": [
@@ -18350,6 +21414,42 @@
 						492
 					]
 				},
+				"private": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"private_name": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"protected": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
+				"public": {
+					"types": [],
+					"kinds": [
+						364,
+						490,
+						491,
+						492
+					]
+				},
 				"readonly": {
 					"types": [],
 					"kinds": [
@@ -18362,6 +21462,7 @@
 					"types": [],
 					"kinds": [
 						364,
+						490,
 						491,
 						492
 					]

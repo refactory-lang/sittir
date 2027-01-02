@@ -9,6 +9,7 @@
 import type { Engine } from '@semmetree/types';
 import type { RustAPI } from '@semmetree/rust';
 import type { PythonAPI } from '@semmetree/python';
+import type { TypescriptAPI } from '@semmetree/typescript';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 type Expect<_T extends true> = true;
@@ -86,3 +87,17 @@ const pythonTypes = pythonNodes.ofType(py.kinds.portable.declaration.type);
 export type PythonTypesAreClassesAndAliases = Expect<Equals<Item<typeof pythonTypes>['$type'], typeof py.kinds.ClassDefinition | typeof py.kinds.TypeAliasStatement>>;
 
 export type LastOverloadTakesAPortableKind = Expect<Equals<typeof rs.kinds.portable.declaration.function extends Parameters<typeof rustNodes.ofType>[0] ? true : false, true>>;
+
+const rustMethods = rustNodes.ofType(rs.kinds.portable.declaration.member.method);
+void rustMethods.where((m) => m.is('static').and(m.is('async').not()).and(m.is('public')).and(m.is('public.restricted').not()));
+// @ts-expect-error a value beneath another is named with the one above it
+void rustMethods.where((m) => m.is('restricted'));
+// @ts-expect-error java's value, which no rust method keeps
+void rustMethods.where((m) => m.is('protected'));
+
+declare const ts: Engine<TypescriptAPI>;
+const tsMethods = ts.parse('').$query().$descendants.ofType(ts.kinds.portable.declaration.member.method);
+void tsMethods.where((m) => m.is('static').and(m.is('private')));
+
+// @ts-expect-error a decorator outside the node makes a python method static
+void pythonNodes.ofType(py.kinds.MethodDeclaration).where((m) => m.is('static'));

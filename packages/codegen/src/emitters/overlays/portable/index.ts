@@ -5,7 +5,7 @@ import { byCodepoint, compositionOf, declaredModifiers, headOf, isDefaultForm, t
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
-import type { QueryPlan } from '@semmetree/types';
+import type { QueryPlan, SlotSubject } from '@semmetree/types';
 import { grammarNodeTypeName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, REFUSED_WORDS_FILE } from '@semmetree/model/grammars';
 import { storageNodeOf, surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
@@ -22,6 +22,8 @@ import { commentTextsOf, ownTextClaimsOf, portableFactOf, presenceKeywordOf, rea
 import { emitPortableSurface, fixedTextsOf } from './surface.ts';
 import { claimedTextsOf, guardedPathsOf } from './guarded-paths.ts';
 import { steppedKindsOf } from './stepped-kinds.ts';
+import { pathValuePlansOf, withPathValues } from './path-values.ts';
+import { keptPathOf, pathValueName } from '../../../bindings/kind-modifiers.ts';
 import { descendants, namespaceTree } from './namespaces.ts';
 import { portableReadTable } from './read-table.ts';
 import type { PortableReadTable } from '@semmetree/model/portable-read-table';
@@ -88,7 +90,6 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const typesOf = (kind: string): readonly number[] => [...new Set(membershipKindsOf([kind], nodeMap).flatMap((member) => typeOf(member) ?? []))];
 	const flags = new Map<number, ReadonlyMap<string, QueryPlan | null>>();
 	const plansByKind = new Map<string, ReadonlyMap<string, QueryPlan | null>>();
-	const flagTypes: (readonly [string, readonly string[]])[] = [];
 	for (const kind of [...new Set([...routes.slots.keys(), ...routes.readEntries.keys()])].sort()) {
 		const id = typeOf(kind);
 		if (id === undefined) continue;
@@ -107,14 +108,39 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		if (claimed !== undefined && JSON.stringify([...claimed]) !== JSON.stringify([...plans])) throw new Error(`portable: kind id ${id} ('${kind}') has two modifier tables`);
 		flags.set(id, plans);
 		plansByKind.set(kind, plans);
+	}
+	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), headOf: (path) => headOf(input.vocabulary, path), isDefault: (claim) => isDefaultForm(input.vocabulary, claim), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const valuesOf = (path: string) => {
+		const { kind, held } = keptPathOf(input.vocabulary, path);
+		return { kind, names: held.map(pathValueName) };
+	};
+	const oneValued = new Set(
+		Object.entries(build.table.slots ?? {}).flatMap(([kind, slots]) => Object.values(slots).flatMap(({ number, many }) => (many === true ? [] : [`${kind}.${number}`])))
+	);
+	const holdsOne = ({ slots }: SlotSubject): boolean => Object.entries(slots).every(([kind, number]) => oneValued.has(`${kind}.${number}`));
+	const placed = new Map(
+		[...routes.readEntries].flatMap(([kind, entries]) => {
+			const id = typeOf(kind);
+			const paths = entries.flatMap((entry) => (entry.claim.modifier === undefined && entry.claim.within.length > 0 ? [entry.vocab] : []));
+			return id === undefined || paths.length === 0 ? [] : [[id, paths] as const];
+		})
+	);
+	const pathValues = pathValuePlansOf({ claims: build.claims, placed, valuesOf, holdsOne });
+	const askedByKind = new Map(
+		[...new Set([...plansByKind.keys(), ...routes.readEntries.keys()])].sort().flatMap((kind) => {
+			const plans = Object.entries(withPathValues(Object.fromEntries(plansByKind.get(kind) ?? []), pathValues[typeOf(kind) ?? -1]));
+			return plans.length === 0 ? [] : [[kind, new Map(plans)] as const];
+		})
+	);
+	const flagTypes = [...askedByKind].flatMap(([kind, plans]): (readonly [string, readonly string[]])[] => {
 		const node = surfaceNodeOf(nodeMap.nodes.get(kind));
 		const declared = [...plans].flatMap(([flag, plan]) => (plan === null ? [] : [flag]));
-		if (node !== undefined && isSlotBearingCompound(node) && declared.length > 0) flagTypes.push([node.typeName, declared]);
-	}
+		return node !== undefined && isSlotBearingCompound(node) && declared.length > 0 ? [[node.typeName, declared]] : [];
+	});
 	const slotFlags = slotModifiersOf({
 		nodes: nodeMap.nodes.values(),
 		kindsOf: (node, slot) => membershipKindsOf(valueParseKindsOf(chainStepsOf(node, slot, nodeMap).at(-1)?.slot ?? slot), nodeMap),
-		plans: plansByKind,
+		plans: askedByKind,
 		typeOf,
 		typesOf
 	});
@@ -125,7 +151,6 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), headOf: (path) => headOf(input.vocabulary, path), isDefault: (claim) => isDefaultForm(input.vocabulary, claim), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
 	const textsOf = fixedTextsOf(fixedText, literals, kindIdOf, claimedTextsOf(build.table));
 	const namedKinds = [...routes.readEntries.keys(), ...nodeMap.nodes.keys()];
 	const kindNames = new Map(namedKinds.toReversed().flatMap((kind) => { const id = typeOf(kind); return id === undefined ? [] : [[id, kind] as const]; }));
@@ -159,6 +184,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		fixedText,
 		literals,
 		modifiers: flags,
+		pathValues,
 		slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
 	});
 	const stepped = steppedKindsOf(input.vocabulary, build.table);

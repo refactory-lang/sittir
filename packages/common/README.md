@@ -45,4 +45,13 @@ ts.is.declaration.member.method.private.async(method); // a private method that 
 
 A guard reads a node by itself. What stands around it, such as the decorators of a Python method, doesn't count. Some modifiers are written by a node around the declaration, and a guard doesn't find them on any node: `is.declaration.type.class.ambient` is false for every class node, since TypeScript's `declare` stands outside it, until the grammar makes them one node. The same holds for Python's `@override`. The `;` of Rust's `m!();` belongs to the statement around the call, so no call node is `terminated`. A structure from `parse` or `project` lists such a modifier, so the same guard works on it.
 
+A condition on the language's own engine asks for the same modifiers by name, whether a structure lists them or the path keeps them:
+
+```ts
+const methods = engine.parse(source).$query().$descendants.ofType(engine.kinds.portable.declaration.member.method);
+methods.where((m) => m.is('static').and(m.is('async'))); // the static async methods
+```
+
+A name asks for one value, and a wider access finds the narrower ones too. Over C#, `is('private')` finds `private` and `private protected`, and `is('private.protected')` finds only the second. Over Rust, `is('public')` finds `pub`, `pub(crate)` and `pub(in …)`, and `is('public.restricted')` finds only the last. A modifier that stands outside the node can't be asked for: a decorator makes a Python method static, so `is('static')` is refused there.
+
 See the [usage guide](../../docs/use-cases-and-examples.md), [architecture](../../.claude/architecture.md), and [development guide](../../DEVELOPMENT.md).

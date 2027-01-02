@@ -5768,8 +5768,14 @@ export interface PortableIs {
 
 declare module '../types.js' {
 	interface PortableReads extends PortableIds {}
+	interface AssociatedType {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
 	interface AsyncBlock {
 		readonly __modifiers__?: 'move';
+	}
+	interface AttributedOrderedField {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
 	}
 	interface CharLiteralEscapedHex {
 		readonly __modifiers__?: 'byte';
@@ -5792,6 +5798,21 @@ declare module '../types.js' {
 	interface ClosureExpressionExpr {
 		readonly __modifiers__?: 'static' | 'async' | 'move';
 	}
+	interface ConstItem {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface EnumItem {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface EnumVariant {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface ExternCrateDeclaration {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface FieldDeclaration {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
 	interface FieldPatternNamed {
 		readonly __modifiers__?: 'mutable' | 'byReference';
 	}
@@ -5799,16 +5820,36 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'mutable' | 'byReference';
 	}
 	interface ForeignModItem {
-		readonly __modifiers__?: 'unsafe';
+		readonly __modifiers__?: 'unsafe' | 'private' | 'public' | 'public.internal' | 'public.restricted';
 	}
 	interface FunctionItem {
-		readonly __modifiers__?: 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?:
+			| 'const'
+			| 'async'
+			| 'unsafe'
+			| 'extern'
+			| 'private'
+			| 'public'
+			| 'public.internal'
+			| 'public.restricted';
 	}
 	interface FunctionSignatureItem {
-		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'safe';
+		readonly __modifiers__?:
+			| 'const'
+			| 'async'
+			| 'unsafe'
+			| 'safe'
+			| 'extern'
+			| 'private'
+			| 'public'
+			| 'public.internal'
+			| 'public.restricted';
 	}
 	interface FunctionTypePointer {
-		readonly __modifiers__?: 'unsafe';
+		readonly __modifiers__?: 'unsafe' | 'extern';
+	}
+	interface FunctionTypeTrait {
+		readonly __modifiers__?: 'extern';
 	}
 	interface GenBlock {
 		readonly __modifiers__?: 'move';
@@ -5817,10 +5858,26 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'unsafe' | 'negative';
 	}
 	interface LetDeclaration {
-		readonly __modifiers__?: 'mutable';
+		readonly __modifiers__?: 'mutable' | 'private' | 'public' | 'public.internal' | 'public.restricted';
 	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'default';
+		readonly __modifiers__?:
+			| 'const'
+			| 'async'
+			| 'unsafe'
+			| 'default'
+			| 'extern'
+			| 'private'
+			| 'public'
+			| 'public.internal'
+			| 'public.restricted'
+			| 'static';
+	}
+	interface ModItemExternal {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface ModItemInline {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
 	}
 	interface MutPattern {
 		readonly __modifiers__?: 'mutable';
@@ -5856,20 +5913,71 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'reference' | 'mutable';
 	}
 	interface SignatureMethodDeclaration {
-		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'safe' | 'default';
+		readonly __modifiers__?:
+			| 'const'
+			| 'async'
+			| 'unsafe'
+			| 'safe'
+			| 'default'
+			| 'extern'
+			| 'private'
+			| 'public'
+			| 'public.internal'
+			| 'public.restricted'
+			| 'static';
 	}
 	interface StaticItem {
-		readonly __modifiers__?: 'unsafe' | 'safe' | 'mutable' | 'byReference' | 'static';
+		readonly __modifiers__?:
+			| 'unsafe'
+			| 'safe'
+			| 'mutable'
+			| 'byReference'
+			| 'static'
+			| 'private'
+			| 'public'
+			| 'public.internal'
+			| 'public.restricted';
+	}
+	interface StructItemNamed {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface StructItemTuple {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface StructItemUnit {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
 	}
 	interface TraitItem {
-		readonly __modifiers__?: 'unsafe';
+		readonly __modifiers__?: 'unsafe' | 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface TypeItem {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface UnionItem {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
+	}
+	interface UseDeclaration {
+		readonly __modifiers__?: 'private' | 'public' | 'public.internal' | 'public.restricted';
 	}
 	interface VariadicParameter {
 		readonly __modifiers__?: 'mutable';
 	}
 	interface SourceFile {
 		readonly __slotModifiers__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
+			readonly statements:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'extern'
+				| 'mutable'
+				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface NonSpecialToken {
@@ -5877,12 +5985,38 @@ declare module '../types.js' {
 	}
 	interface ForeignModItem {
 		readonly __slotModifiers__?: {
-			readonly body: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
+			readonly body:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'extern'
+				| 'mutable'
+				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface DeclarationList {
 		readonly __slotModifiers__?: {
-			readonly declarations: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
+			readonly declarations:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'extern'
+				| 'mutable'
+				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface EnumVariant {
@@ -5891,39 +6025,47 @@ declare module '../types.js' {
 		};
 	}
 	interface FieldDeclaration {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
+	}
+	interface OrderedFieldDeclarationList {
+		readonly __slotModifiers__?: { readonly elements: 'private' | 'public' | 'public.internal' | 'public.restricted' };
 	}
 	interface ConstItem {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 			readonly value: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
 	interface StaticItem {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 			readonly value: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
 	interface TypeItem {
-		readonly __slotModifiers__?: { readonly value: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly value: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface FunctionItem {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface FunctionSignatureItem {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ImplItem {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 			readonly body:
 				| 'async'
 				| 'byReference'
 				| 'const'
 				| 'default'
+				| 'extern'
 				| 'mutable'
 				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
 				| 'safe'
 				| 'static'
 				| 'unsafe';
@@ -5931,47 +6073,55 @@ declare module '../types.js' {
 	}
 	interface TraitItem {
 		readonly __slotModifiers__?: {
-			readonly bounds: 'exclusive' | 'unsigned' | 'writable';
+			readonly bounds: 'exclusive' | 'extern' | 'unsigned' | 'writable';
 			readonly body:
 				| 'async'
 				| 'byReference'
 				| 'const'
 				| 'default'
+				| 'extern'
 				| 'mutable'
 				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
 				| 'safe'
 				| 'static'
 				| 'unsafe';
 		};
 	}
 	interface AssociatedType {
-		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'extern' | 'unsigned' | 'writable' };
 	}
 	interface TraitBounds {
-		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'extern' | 'unsigned' | 'writable' };
+	}
+	interface HigherRankedTraitBound {
+		readonly __slotModifiers__?: { readonly type: 'extern' };
 	}
 	interface RemovedTraitBound {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsigned' | 'writable' };
 	}
 	interface ConstParameter {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 			readonly default: 'byte';
 		};
 	}
 	interface TypeParameter {
 		readonly __slotModifiers__?: {
-			readonly bounds: 'exclusive' | 'unsigned' | 'writable';
-			readonly default: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly bounds: 'exclusive' | 'extern' | 'unsigned' | 'writable';
+			readonly default: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface LifetimeParameter {
-		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'extern' | 'unsigned' | 'writable' };
 	}
 	interface LetDeclaration {
 		readonly __slotModifiers__?: {
 			readonly name: 'byReference' | 'byte' | 'exclusive' | 'mutable';
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 			readonly value: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
@@ -5981,29 +6131,38 @@ declare module '../types.js' {
 	interface Parameter {
 		readonly __slotModifiers__?: {
 			readonly name: 'byReference' | 'byte' | 'exclusive' | 'mutable';
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface BracketedType {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
-			readonly trait: 'exclusive' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
+			readonly trait: 'exclusive' | 'extern' | 'unsigned' | 'writable';
 		};
 	}
 	interface ArrayType {
 		readonly __slotModifiers__?: {
-			readonly element: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly element: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 			readonly length: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
 	interface TupleType {
-		readonly __slotModifiers__?: { readonly elements: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly elements: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
+	}
+	interface BoundedType {
+		readonly __slotModifiers__?: { readonly elements: 'extern' };
 	}
 	interface TypeBinding {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ReferenceType {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
+	}
+	interface AbstractType {
+		readonly __slotModifiers__?: { readonly elements: 'extern' };
+	}
+	interface DynamicType {
+		readonly __slotModifiers__?: { readonly elements: 'extern' };
 	}
 	interface UnaryExpression {
 		readonly __slotModifiers__?: {
@@ -6036,7 +6195,7 @@ declare module '../types.js' {
 	interface TypeCastExpression {
 		readonly __slotModifiers__?: {
 			readonly expression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
-			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface ReturnExpression {
@@ -6144,7 +6303,20 @@ declare module '../types.js' {
 	}
 	interface Block {
 		readonly __slotModifiers__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
+			readonly statements:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'extern'
+				| 'mutable'
+				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 			readonly trailingExpression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
@@ -6172,6 +6344,9 @@ declare module '../types.js' {
 	interface ReferencePattern {
 		readonly __slotModifiers__?: { readonly pattern: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
+	interface OrderedFieldDeclarationListElements {
+		readonly __slotModifiers__?: { readonly items: 'private' | 'public' | 'public.internal' | 'public.restricted' };
+	}
 	interface Patterns {
 		readonly __slotModifiers__?: { readonly items: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
@@ -6181,14 +6356,23 @@ declare module '../types.js' {
 	interface OrPatternElements {
 		readonly __slotModifiers__?: { readonly items: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
+	interface DynamicTypeElements {
+		readonly __slotModifiers__?: { readonly items: 'extern' };
+	}
+	interface AbstractTypeElements {
+		readonly __slotModifiers__?: { readonly items: 'extern' };
+	}
+	interface BoundedTypeElements {
+		readonly __slotModifiers__?: { readonly items: 'extern' };
+	}
 	interface ParenthesizedType {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface TupleTypeElements {
-		readonly __slotModifiers__?: { readonly items: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly items: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface SliceType {
-		readonly __slotModifiers__?: { readonly element: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly element: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ClosureParametersElements {
 		readonly __slotModifiers__?: { readonly items: 'mutable' };
@@ -6209,7 +6393,9 @@ declare module '../types.js' {
 		};
 	}
 	interface AttributedParameter {
-		readonly __slotModifiers__?: { readonly content: 'exclusive' | 'mutable' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: {
+			readonly content: 'exclusive' | 'extern' | 'mutable' | 'unsafe' | 'unsigned' | 'writable';
+		};
 	}
 	interface AttributeInput {
 		readonly __slotModifiers__?: {
@@ -6219,7 +6405,7 @@ declare module '../types.js' {
 	interface ClosureExpressionBlock {
 		readonly __slotModifiers__?: {
 			readonly parameters: 'mutable';
-			readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly returnType: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface ClosureExpressionExpr {
@@ -6249,30 +6435,43 @@ declare module '../types.js' {
 		};
 	}
 	interface FunctionTypeTrait {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface FunctionTypePointer {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface WherePredicateLifetime {
-		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'extern' | 'unsigned' | 'writable' };
 	}
 	interface WherePredicateTypeBound {
 		readonly __slotModifiers__?: {
-			readonly bounded: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
-			readonly bounds: 'exclusive' | 'unsigned' | 'writable';
+			readonly bounded: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
+			readonly bounds: 'exclusive' | 'extern' | 'unsigned' | 'writable';
 		};
 	}
 	interface ModItemInline {
 		readonly __slotModifiers__?: {
-			readonly body: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
+			readonly body:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'extern'
+				| 'mutable'
+				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface PointerTypeImmutable {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface PointerTypeMutable {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface RangeExpressionBounded {
 		readonly __slotModifiers__?: {
@@ -6312,19 +6511,32 @@ declare module '../types.js' {
 	interface RangePatternLowerBounded {
 		readonly __slotModifiers__?: { readonly start: 'byte' };
 	}
+	interface AttributedFieldDeclaration {
+		readonly __slotModifiers__?: {
+			readonly fieldDeclaration: 'private' | 'public' | 'public.internal' | 'public.restricted';
+		};
+	}
+	interface AttributedEnumVariant {
+		readonly __slotModifiers__?: {
+			readonly enumVariant: 'private' | 'public' | 'public.internal' | 'public.restricted';
+		};
+	}
 	interface Argument {
 		readonly __slotModifiers__?: {
 			readonly expression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
 	interface AttributedOrderedField {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface TypeArgument {
 		readonly __slotModifiers__?: {
-			readonly content: 'byte' | 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
-			readonly traitBounds: 'exclusive' | 'unsigned' | 'writable';
+			readonly content: 'byte' | 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable';
+			readonly traitBounds: 'exclusive' | 'extern' | 'unsigned' | 'writable';
 		};
+	}
+	interface ParenthesizedTraitBound {
+		readonly __slotModifiers__?: { readonly type: 'extern' };
 	}
 	interface ParenthesizedPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
@@ -6349,6 +6561,9 @@ declare module '../types.js' {
 			readonly elements: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
+	interface StructItemTuple {
+		readonly __slotModifiers__?: { readonly body: 'private' | 'public' | 'public.internal' | 'public.restricted' };
+	}
 	interface TraitInterfaceDeclarationBody {
 		readonly __slotModifiers__?: {
 			readonly declarations:
@@ -6356,8 +6571,13 @@ declare module '../types.js' {
 				| 'byReference'
 				| 'const'
 				| 'default'
+				| 'extern'
 				| 'mutable'
 				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
 				| 'safe'
 				| 'static'
 				| 'unsafe';
@@ -6370,15 +6590,20 @@ declare module '../types.js' {
 				| 'byReference'
 				| 'const'
 				| 'default'
+				| 'extern'
 				| 'mutable'
 				| 'negative'
+				| 'private'
+				| 'public'
+				| 'public.internal'
+				| 'public.restricted'
 				| 'safe'
 				| 'static'
 				| 'unsafe';
 		};
 	}
 	interface ReceiverParameterDeclaration {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface AttributedParameterReceiver {
 		readonly __slotModifiers__?: { readonly content: 'mutable' | 'reference' };
@@ -6387,9 +6612,9 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly content: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
 	interface MethodDeclaration {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface SignatureMethodDeclaration {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'extern' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 }
