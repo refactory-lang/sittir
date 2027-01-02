@@ -1105,7 +1105,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.trailing_accepts = LayoutKinds::ALL;
         }
         if body.len() < text.len() || (glue && !text.is_empty()) {
-            let gap = crate::line_endings::to_internal(&text[body.len()..]).into_owned();
+            let mut gap = crate::line_endings::to_internal(&text[body.len()..]).into_owned();
+            // The copy indents the lines it writes (`Shift::move_into`), so one
+            // it stops at the start of has none yet: the gap carries it to what
+            // fills the range.
+            if gap.ends_with(b"\n") && run.shift.is_some() {
+                gap.extend(Shift::line_indent(run.shift.as_ref(), run.source, run.at));
+            }
             run.gap = Some((gap, body.is_empty()));
         }
     }
