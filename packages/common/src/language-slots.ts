@@ -19,9 +19,3 @@ export function accessorStoredAs(slots: LanguageSlots, kind: number, key: string
 	});
 	return found;
 }
-
-export function slotsOf(slots: LanguageSlots, kind: number): readonly (readonly [accessor: string, key: string])[] {
-	const found: (readonly [accessor: string, key: string])[] = [];
-	slots.visitSlots(kind, (accessor, key) => found.push([accessor, key]) > 0);
-	return found;
-}

@@ -20,6 +20,8 @@ interface SlotFacts {
 	/** Whether an option gives the slot a default, so that a node may leave it out where the grammar requires it. */
 	readonly defaulted: boolean;
 	readonly blank: boolean;
+	/** Each text the slot takes, with the member its accessor reads for it. */
+	readonly members: readonly (readonly [text: string, member: string])[];
 }
 
 interface Model {
@@ -46,6 +48,7 @@ interface ModelValue {
 	readonly kind: string;
 	readonly value?: string;
 	readonly parseKind?: string;
+	readonly canonical?: string;
 }
 
 interface ModelSlot {
@@ -93,7 +96,8 @@ function modelOf(nodes: readonly ModelNode[]): Model {
 			keywordKinds: [...new Set([...spelling, ...(named?.kindId === undefined ? [] : [named.kindId])])],
 			cardinality,
 			defaulted: slot.registered === true,
-			blank: slot.blank === true
+			blank: slot.blank === true,
+			members: slot.values.flatMap(({ value, canonical }) => (value === undefined ? [] : [[value, canonical ?? value] as const]))
 		};
 	};
 	return { textOf, slots: new Map(nodes.flatMap(({ kindId, standsBesideSource, slots = [] }) => (kindId === undefined || standsBesideSource === true || slots.length === 0 ? [] : [[kindId, slots.map(factsOf)] as const]))) };
@@ -185,6 +189,13 @@ describe.each(allGrammars())('the slot facts of %s', (grammar) => {
 		const rust = await rustSlotsOf(rustSource(grammar, 'node.rs'), rustSource(grammar, 'kind_ids.rs'));
 		expect(rust.slots.size).toBeGreaterThan(0);
 		expect(disagreements(model, javascript, rust, nameOf)).toEqual([]);
+	});
+
+	it('read each text of a slot as the member the model gives for it', async () => {
+		const { model, slots, nameOf } = await factsOf(grammar);
+		const read = (member: (kind: number, slot: number, text: string, member: string) => string): readonly string[] =>
+			[...model.slots].flatMap(([kind, facts]) => facts.flatMap(({ accessor, members }, slot) => members.map(([text, given]) => `${nameOf(kind)}.${accessor}: ${text} is ${member(kind, slot, text, given)}`)));
+		expect(read((kind, slot, text) => slots.slotMember(kind, slot, text))).toEqual(read((_kind, _slot, _text, member) => member));
 	});
 
 	it('name each slot by its accessor alone, and no other name', async () => {
