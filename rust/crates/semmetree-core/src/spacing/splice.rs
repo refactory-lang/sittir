@@ -226,7 +226,8 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// fill after them: the slice doesn't end with a node in one.
     trailing: usize,
     line_end: LineEnd,
-    /// The levels the template opened while it was dropped.
+    /// The levels the template opened while it was dropped that the writer has
+    /// not taken on (`hand_levels`).
     levels: Levels,
     /// The writer's levels when the slice began.
     opened_at: usize,
@@ -588,8 +589,24 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             self.w.meet_run_gap(&mut run, opens_a_line);
         } else {
             on_own_line = false;
+            // A gap that broke the line and is still waiting here stood before
+            // a range that wrote nothing. Its indentation went with that
+            // range: an added item breaks the line at its own.
+            if self.added.is_some() && self.w.glued == Some(super::Glued::Replaced) && self.w.tail.as_ref().is_some_and(|gap| gap.contains(&b'\n')) {
+                self.w.glued = None;
+                self.w.tail = None;
+                self.w.break_line();
+            }
         }
         self.indent_fill(&run, line, 0);
+        // The template closes its levels through the writer from here on, by
+        // a dedent or a site's arm. The range's lines indent as they did.
+        let levels = self.w.levels();
+        self.hand_levels();
+        let handed = self.w.levels() - levels;
+        if let Some((_, from)) = &mut self.w.fill_indent {
+            *from += handed;
+        }
         if on_own_line {
             self.w.break_line();
             if let Phase::Fill { breaks, .. } = &mut self.phase {
@@ -716,13 +733,16 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
     }
 
+    /// The writer takes on the levels the template opened while it was dropped.
+    fn hand_levels(&mut self) {
+        self.levels.hand_to(self.w.depth.levels(Some(self.sources)));
+    }
+
     /// The slice is written to its end: the writer takes on the levels its
     /// bytes leave open.
     fn end(&mut self) {
         self.w.fill_indent.clone_from(&self.indent);
-        for _ in 0..std::mem::take(&mut self.levels).depth() {
-            self.w.indent();
-        }
+        self.hand_levels();
         self.w.depth.levels(Some(self.sources)).arm(false);
         self.phase = Phase::End;
     }

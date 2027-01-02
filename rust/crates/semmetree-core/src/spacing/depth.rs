@@ -54,6 +54,15 @@ impl Levels {
         self.armed = true;
     }
 
+    /// Moves the levels open here above those of `writer`, each with the
+    /// opens merged into it, and disarms `writer`'s.
+    pub(super) fn hand_to(&mut self, writer: &mut Self) {
+        if !self.merged.is_empty() {
+            writer.merged.append(&mut self.merged);
+            writer.armed = false;
+        }
+    }
+
     /// Unwinds an open merged into the innermost level, or closes that
     /// level, never below none, disarming it.
     pub(super) fn close(&mut self) -> Closed {
