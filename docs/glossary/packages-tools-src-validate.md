@@ -182,6 +182,10 @@ Parses `source` in the engine and returns the raw `{ root, tree }` its diagnosti
 
 Returns the public engine's native tree handle without requesting its diagnostic root. A caller explicitly chooses its first read: wrapped shallow data, a deep object root, or native arena hydration. The handle and all rendering share the same cached grammar engine.
 
+### `packages/tools/src/validate/common.ts::readRoot`
+
+A source's tree, whether it can be read, and its root as an engine of the run's storage shows it. An arena run reads through the engine's public `parse`, whose views hydrate from the engine's own records. An object run takes the diagnostic tree handle and views its root through the generated `readNode`, to the depth the caller asks for. An arena engine has no view of plain read data, so the two paths are not interchangeable. An engine keeps a parse's records until its root is released, so the caller holds the answer with `using` and reads nothing from the root after; an object run has nothing to release.
+
 
 ### `packages/tools/src/validate/common.ts::nativeNodeIsKind`
 
@@ -1052,9 +1056,11 @@ The grammar's root kind as the node model records it; `undefined` when no model 
 
 ### `packages/tools/src/validate/read-render-parse.ts::validateReadRenderParse`
 
-An optional run-local profile records the explicit deep root read, candidate reads, primary rendering and reparsing, plus ordered work and output fingerprints. Deep runs read the root to Infinity before enumeration. Arena runs retain node data in Rust, walk the generated record-cell schema natively, receive candidate coordinates and addresses, and render native candidates; object runs keep their detached candidate path. Enumeration and AST verification remain part of total validator runtime. Fixture capture explicitly exports a self-contained input only when requested.
+An optional run-local profile records the making of each entry's root (the parse, and the deep read when every level is walked), candidate reads, primary rendering and reparsing, plus ordered work and output fingerprints. Deep runs read the root to Infinity before enumeration. Arena runs retain node data in Rust, walk the generated record-cell schema natively, receive candidate coordinates and addresses, and render native candidates; object runs keep their detached candidate path. The shallow lane of an arena run renders the parsed view itself, which is what a user prints; a fixture capture keeps the copy. Enumeration and AST verification remain part of total validator runtime. Fixture capture explicitly exports a self-contained input only when requested.
 
 Reads each corpus candidate, renders it, reparses the render inside its supertype wrapper and compares the reparsed node's AST with the source's. The reparsed node is found at the wrapper's splice offset (`findReparsedNodeAtOffset`), past the candidate's own leading trivia. A candidate that is the tree's root (its kind is the first parse's root node type) is compared against the reparsed tree's root node directly: the root's render carries its source flanks, and a leading whitespace flank is padding tree-sitter starts no node at, so no offset names it. Every other candidate keeps the offset lookup, so a non-root render that starts with whitespace still fails it as `kind not found at rendered offset`.
+
+The shallow lane's candidate keeps its source position, so for a node with no comment the writer prints the node's source bytes. The shallow row of such a node shows that its kind's range is read right, that those bytes parse again inside the wrapper and that its slots can be read; it can't fail where the writer is wrong. The `factory-render-parse` rows don't cover that gap: they build every node under the candidate from its parsed parts, so the writer runs at every level with nothing from source. Neither writes a node from its template while its children are source and a list keeps the source's gaps.
 
 A kind passes when any of its candidates round-trips, so a candidate that only renders badly is outweighed by one that renders well. A candidate that throws is not: an error while its input is read, rendered, measured (`leadingTriviaRenderedWidth`) or captured as a fixture (`selfContainedRenderInput`) is reported with its message and fails the entry whatever its kind's other candidates do, so a broken trivia view or line-gap query surfaces as a failure instead of one fewer fixture.
 
@@ -1340,7 +1346,7 @@ The slot path `resolveChild` names when it refuses a child: the steps `memberVal
 
 ### `packages/tools/src/validate/read-render-parse.ts::candidateData`
 
-The candidate as its own source span has it. Its leading and trailing sides lie outside the span, where its parent renders them, so a candidate rendered alone leaves both out and keeps its inner side. The full-source lanes render those sides in place. A side the table gives a node can lie where a reparse of the node alone would take it inside (python's comment between `case …:` and its body's first statement is the body's leading side, which a reparsed block absorbs), so keeping it would compare an extra the source node never had. The candidate is an edit of its node (`markEdited`) holding its sides with both outer ones empty, so a parsed candidate renders from its storage rather than as its coordinate, which the render would frame with the sides its tree's table gives it, and a filled side (`$_layout.sides`) never restores them. A record view is updated instead, with both outer sides emptied, and is the candidate itself: a copy of it carries the record's stamp without being the record's node. `renderReparse` applies it first, so the read-render-parse, factory and ir lanes prepare a candidate in one place. The render fixtures the validator captures take their input through it too, so a fixture's input renders to the output it records.
+The candidate as its own source span has it. Its leading and trailing sides lie outside the span, where its parent renders them, so a candidate rendered alone leaves both out and keeps its inner side. The full-source lanes render those sides in place. A side the table gives a node can lie where a reparse of the node alone would take it inside (python's comment between `case …:` and its body's first statement is the body's leading side, which a reparsed block absorbs), so keeping it would compare an extra the source node never had. The candidate is an edit of its node (`markEdited`) holding its sides with both outer ones empty, so a parsed candidate renders from its storage rather than as its coordinate, which the render would frame with the sides its tree's table gives it, and a filled side (`$_layout.sides`) never restores them. A record, parsed or built, gives its candidate through `$trivia.with`, which returns the node with both outer sides empty and writes nothing to the record: `$update` would end the parsed view it was called on, and that view could not then be rendered. `renderReparse` applies it first, so the read-render-parse, factory and ir lanes prepare a candidate in one place. The render fixtures the validator captures take their input through it too, so a fixture's input renders to the output it records.
 
 value. An `elements` seat projects each element, a `tuple` seat takes the
 group's call arguments as the slot's value, and a `forwarded` seat assigns the
@@ -1436,7 +1442,7 @@ Accumulated milliseconds, invocation count and thrown invocation count for one i
 
 ### `packages/tools/src/validate/roundtrip-profile.ts::RoundtripProfile`
 
-An optional per-validator-run collector for read materialization, recursive construction, primary render and reparse durations. Separately fingerprints ordered candidate identities and rendered text. It does not change validation results or install a global observer; a caller finishes it once after the run.
+An optional per-validator-run collector for read materialization, recursive construction, primary render and reparse durations. Separately fingerprints ordered candidate identities and rendered text. It does not change validation results or install a global observer; a caller finishes it once after the run. In `read-render-parse`, `read` is one measurement per corpus entry of making the root the run reads: the parse in either storage, and the deep read when the lane walks every level.
 
 ### `packages/tools/src/validate/roundtrip-profile.ts::RoundtripProfile::measure`
 
@@ -1448,7 +1454,7 @@ Adds an ordered candidate identity from entry name, source digest, canonical kin
 
 ### `packages/tools/src/validate/roundtrip-profile.ts::RoundtripProfile::output`
 
-Fingerprints primary rendered outputs in order, including their source and target kind, and records UTF-8 byte and output counts. Hashing occurs outside the render-phase timer.
+Fingerprints primary rendered outputs in order, including their source and target kind, records UTF-8 byte and output counts, and lists each output as its candidate and digest (`listed`), so a caller can name the renders that differ between two runs. Hashing occurs outside the render-phase timer.
 
 ### `packages/tools/src/validate/roundtrip-profile.ts::RoundtripProfile::finish`
 
@@ -1860,7 +1866,7 @@ The cached native engine the read-render-parse check uses. Its parses adopt each
 
 ### `packages/tools/src/validate/common.ts::LoadedNodeModel::admitsOnlyWhitespace`
 
-The kinds whose pattern leaf the node model stamps `admitsOnlyWhitespace` (`compiler/model/line-endings.ts::admitsOnlyWhitespace`, from the rule tree-sitter sees). Empty when the grammar has no node model.
+The kinds whose pattern leaf or line-break token the node model stamps `admitsOnlyWhitespace` (`compiler/model/line-endings.ts::admitsOnlyWhitespace`, from the rule tree-sitter sees). Empty when the grammar has no node model.
 
 ### `packages/tools/src/validate/common.ts::disposeBuilt`
 

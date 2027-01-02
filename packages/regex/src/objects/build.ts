@@ -111,7 +111,7 @@ export {
 export function buildPattern<V extends Admit<T.Alternation | T.Term>>(value: V & RefuseUndeclared<V>): T.Pattern.Bound;
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
 	const { _content } = D.buildPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPattern$view(
 		{
@@ -134,7 +134,7 @@ export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
 	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
 	const { _terms } = D.buildAlternation$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAlternation$view(
 		{
@@ -157,7 +157,7 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
 	currentHandle()?.admit?.(TSKindId.Term, children);
 	const { _term_group } = D.buildTerm$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTerm$view(
 		{
@@ -177,7 +177,7 @@ export function buildLookaroundAssertion(
 	value: Admit<T.LookaheadAssertion | T.LookbehindAssertion>
 ): T.LookaroundAssertion.Bound {
 	const { _content } = D.buildLookaroundAssertion$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLookaroundAssertion$view(
 		{
@@ -196,7 +196,7 @@ export function buildLookaheadAssertion<PatternSlot extends T.LookaheadAssertion
 export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.LookaheadAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [config]);
 	const { _operator, _pattern } = D.buildLookaheadAssertion$data(config, buildPattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLookaheadAssertion$view(
 		{
@@ -216,7 +216,7 @@ export function buildLookbehindAssertion<PatternSlot extends T.LookbehindAsserti
 export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): T.LookbehindAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [config]);
 	const { _operator, _pattern } = D.buildLookbehindAssertion$data(config, buildPattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLookbehindAssertion$view(
 		{
@@ -242,7 +242,7 @@ export function buildCharacterClass<ClassAtomsSlot extends T.CharacterClass.Conf
 export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {}): T.CharacterClass.Bound {
 	currentHandle()?.admit?.(TSKindId.CharacterClass, [config]);
 	const { _negation, _leading, _class_atoms, _trailing } = D.buildCharacterClass$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCharacterClass$view(
 		{
@@ -263,7 +263,7 @@ export function buildPosixCharacterClass<V extends Admit<T.PosixClassName>>(
 ): T.PosixCharacterClass.Bound;
 export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.PosixCharacterClass.Bound {
 	const { _posix_class_name } = D.buildPosixCharacterClass$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPosixCharacterClass$view(
 		{
@@ -296,7 +296,7 @@ export function buildClassRange<
 export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassRange, [config]);
 	const { _start, _end } = D.buildClassRange$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassRange$view(
 		{
@@ -352,7 +352,7 @@ export function buildAnonymousCapturingGroup(...args: unknown[]) {
 }
 function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapturingGroup.Bound {
 	const { _pattern } = D.buildAnonymousCapturingGroup$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAnonymousCapturingGroup$view(
 		{
@@ -374,7 +374,7 @@ export function buildNamedCapturingGroup<
 export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): T.NamedCapturingGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [config]);
 	const { _operator, _group_name, _pattern } = D.buildNamedCapturingGroup$data(config, buildPattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedCapturingGroup$view(
 		{
@@ -423,7 +423,7 @@ export function buildNonCapturingGroup(...args: unknown[]) {
 }
 function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.Bound {
 	const { _pattern } = D.buildNonCapturingGroup$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNonCapturingGroup$view(
 		{
@@ -445,7 +445,7 @@ export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
 export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.ZeroOrMore.Bound {
 	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [config]);
 	const { _lazy } = D.buildZeroOrMore$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectZeroOrMore$view(
 		{ $type: TSKindId.ZeroOrMore as const, _lazy, $_layout: undefined },
@@ -457,7 +457,7 @@ export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.Ze
 export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneOrMore.Bound {
 	currentHandle()?.admit?.(TSKindId.OneOrMore, [config]);
 	const { _lazy } = D.buildOneOrMore$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectOneOrMore$view(
 		{ $type: TSKindId.OneOrMore as const, _lazy, $_layout: undefined },
@@ -469,7 +469,7 @@ export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneO
 export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Optional.Bound {
 	currentHandle()?.admit?.(TSKindId.Optional, [config]);
 	const { _lazy } = D.buildOptional$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectOptional$view(
 		{ $type: TSKindId.Optional as const, _lazy, $_layout: undefined },
@@ -484,7 +484,7 @@ export function buildCountQuantifier<ContentSlot extends T.CountQuantifier.Confi
 export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQuantifier.Bound {
 	currentHandle()?.admit?.(TSKindId.CountQuantifier, [config]);
 	const { _content, _lazy } = D.buildCountQuantifier$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCountQuantifier$view(
 		{
@@ -503,7 +503,7 @@ export function buildBackreferenceEscape<V extends Admit<T.GroupName>>(
 ): T.BackreferenceEscape.Bound;
 export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.BackreferenceEscape.Bound {
 	const { _group_name } = D.buildBackreferenceEscape$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBackreferenceEscape$view(
 		{
@@ -521,7 +521,7 @@ export function buildNamedGroupBackreference<V extends Admit<T.GroupName>>(
 ): T.NamedGroupBackreference.Bound;
 export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.NamedGroupBackreference.Bound {
 	const { _group_name } = D.buildNamedGroupBackreference$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedGroupBackreference$view(
 		{
@@ -547,7 +547,7 @@ export function buildCharacterClassEscape(
 	value: Admit<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>
 ): T.CharacterClassEscape.Bound {
 	const { _content } = D.buildCharacterClassEscape$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCharacterClassEscape$view(
 		{
@@ -600,7 +600,7 @@ export function buildUnicodePropertyValueExpression(
 	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [config]);
 	const { _unicode_property_value_expression_group, _unicode_property_value } =
 		D.buildUnicodePropertyValueExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUnicodePropertyValueExpression$view(
 		{
@@ -652,7 +652,7 @@ export function buildIdentityEscape(content: string, affix?: true): T.IdentityEs
 export function buildIdentityEscape(text: `\\${string}`, affix: false): T.IdentityEscape.Bound;
 export function buildIdentityEscape(input: string, affix: boolean = true): T.IdentityEscape.Bound {
 	const { _content } = D.buildIdentityEscape$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIdentityEscape$view(
 		{
@@ -689,7 +689,7 @@ export function buildTermGroup<
 export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.TermGroup, [config]);
 	const { _content, _quantifier } = D.buildTermGroup$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTermGroup$view(
 		{
@@ -708,7 +708,7 @@ export function buildCountQuantifierGroup<V extends Admit<T.DecimalDigits>>(
 ): T.CountQuantifierGroup.Bound;
 export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.CountQuantifierGroup.Bound {
 	const { _decimal_digits } = D.buildCountQuantifierGroup$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCountQuantifierGroup$view(
 		{
@@ -740,7 +740,7 @@ export function buildCountQuantifierArm<
 export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.CountQuantifierArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [config]);
 	const { _decimal_digits, _count_quantifier_group } = D.buildCountQuantifierArm$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCountQuantifierArm$view(
 		{
@@ -786,7 +786,7 @@ export function buildCharacterClassEscapeArm(
 	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [config]);
 	const { _character_class_escape_text2, _unicode_property_value_expression } =
 		D.buildCharacterClassEscapeArm$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCharacterClassEscapeArm$view(
 		{
@@ -821,7 +821,7 @@ export function buildUnicodePropertyValueExpressionGroup(
 	value: Admit<T.UnicodePropertyName>
 ): T.UnicodePropertyValueExpressionGroup.Bound {
 	const { _unicode_property_name } = D.buildUnicodePropertyValueExpressionGroup$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUnicodePropertyValueExpressionGroup$view(
 		{
@@ -850,7 +850,7 @@ export function buildInlineFlagsGroupEnable<
 export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Config): T.InlineFlagsGroupEnable.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [config]);
 	const { _enabled, _pattern } = D.buildInlineFlagsGroupEnable$data(config, buildPattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInlineFlagsGroupEnable$view(
 		{
@@ -877,7 +877,7 @@ export function buildInlineFlagsGroupToggle<
 export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Config): T.InlineFlagsGroupToggle.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [config]);
 	const { _enabled, _disabled, _pattern } = D.buildInlineFlagsGroupToggle$data(config, buildPattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInlineFlagsGroupToggle$view(
 		{
@@ -903,7 +903,7 @@ export function buildInlineFlagsGroupDisable(
 ): T.InlineFlagsGroupDisable.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [config]);
 	const { _disabled, _pattern } = D.buildInlineFlagsGroupDisable$data(config, buildPattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInlineFlagsGroupDisable$view(
 		{

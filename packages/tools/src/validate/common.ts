@@ -295,6 +295,15 @@ export function parseNativeTree(engine: NativeEngine, source: string, options?: 
 	return engine.diagnostics.parseTree(source, options) as TreeHandle;
 }
 
+export function readRoot(engine: NativeEngine, readNode: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown, source: string, options?: ParseOptions): { readonly tree: TreeHandle; readonly readable: boolean; readonly root: (depth?: number) => unknown } & Disposable {
+	if (validationStorage() === 'arena') {
+		const root = engine.parse(source, options) as object;
+		return { tree: treeOf(root)!, readable: true, root: () => root, [Symbol.dispose]: () => disposeBuilt(root) };
+	}
+	const tree = parseNativeTree(engine, source, options);
+	return { tree, readable: tree.read !== undefined, root: (depth) => readNode(tree, undefined, depth), [Symbol.dispose]: () => {} };
+}
+
 export async function buildReadHandle(grammar: string, source: string): Promise<TreeHandle> {
 	return parseNativeTree(await loadNativeEngine(grammar), source);
 }
@@ -451,7 +460,8 @@ export async function upstreamLanguageOf(grammar: string): Promise<ParserLanguag
 export function readersOver(records: { viewNode(data: unknown, tree: TreeHandle): unknown }, objects: { readonly viewNode: ViewNode }): { readonly read: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown; readonly hydrate: Hydrate } {
 	const viewPlain = (data: NodeData): unknown => {
 		const handle = currentHandle();
-		if (handle !== undefined) Object.assign(handle, { view: objects.viewNode });
+		if (handle === undefined || handle.arena !== undefined) throw new Error('viewPlain: only an object engine views plain read data; read an arena engine through engine.parse');
+		Object.assign(handle, { view: objects.viewNode });
 		return objects.viewNode(data, handle, null);
 	};
 	const view = (data: object, tree: TreeHandle): unknown => (isRecordPosition(data) ? records.viewNode(data, tree) : inTreeEngine(tree, () => viewPlain(data as NodeData)));
@@ -1035,7 +1045,9 @@ function materializeValue(
 		if (resolved !== undefined || empty) materialized[storageKey] = slotValue(resolved);
 	}
 	if (coordinateOf(value) !== undefined) {
-		const layout = { ...layoutOf(value), ...(materialized.$_layout as NodeLayout | undefined) };
+		const read = layoutOf(value);
+		if (token !== undefined && read?.trivia !== undefined) holdTree(Object.values(read.trivia as object), token);
+		const layout = { ...read, ...(materialized.$_layout as NodeLayout | undefined) };
 		if (Object.keys(layout).length > 0) materialized.$_layout = layout;
 	}
 	if (detached && (nullary || holdsSlots(materialized))) detachCoordinate(materialized);

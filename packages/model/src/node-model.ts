@@ -198,6 +198,7 @@ export interface PunctuationShape extends NodeShape {
 	readonly modelType: 'punctuation';
 	readonly text: string;
 	readonly unbuildable?: boolean;
+	readonly admitsOnlyWhitespace?: boolean;
 }
 
 export interface EnumShape extends NodeShape {
@@ -355,7 +356,7 @@ export const PATTERN_KEYS = keysOf<PatternShape>()({
 
 export const KEYWORD_KEYS = keysOf<KeywordShape>()({ required: [...NODE_KEYS.required, 'text'], optional: NODE_KEYS.optional });
 
-export const PUNCTUATION_KEYS = keysOf<PunctuationShape>()({ required: [...NODE_KEYS.required, 'text'], optional: [...NODE_KEYS.optional, 'unbuildable'] });
+export const PUNCTUATION_KEYS = keysOf<PunctuationShape>()({ required: [...NODE_KEYS.required, 'text'], optional: [...NODE_KEYS.optional, 'unbuildable', 'admitsOnlyWhitespace'] });
 
 export const ENUM_KEYS = keysOf<EnumShape>()({ required: [...NODE_KEYS.required, 'members'], optional: NODE_KEYS.optional });
 

@@ -374,8 +374,8 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     }
 }
 
-/// Write a parsed unit of `kind` as a coordinate's bytes are written: the text `body` writes, and for a zero-width unit only the
-/// seam it stands for (`RenderSink::unit_seam`).
+/// Write a parsed unit of `kind` as a coordinate's bytes are written: the text `body` writes, the break a unit of
+/// `KindFlags::SPELLS_LINE_BREAK` spells, and for a zero-width unit only the seam it stands for (`RenderSink::unit_seam`).
 ///
 /// # Errors
 ///
@@ -386,6 +386,9 @@ pub(crate) fn write_parsed_unit(kind: crate::types::KindId, edges: Option<Coordi
         let mut bytes = UnitBytes { w: &mut *w, kind, wrote: false };
         body(&mut bytes)?;
         if !bytes.wrote {
+            if w.kind_has(kind, crate::options::KindFlags::SPELLS_LINE_BREAK) {
+                return w.layout_text_bytes(b"\n");
+            }
             w.unit_text(kind, b"")?;
         }
         w.unit_seam(kind);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { astStructuralDiff, type AstTolerance } from '../read-render-parse.ts';
-import { loadLanguageForGrammar, treeParser, type TreeParser, type TSNode } from '../common.ts';
+import { loadLanguageForGrammar, loadNodeModel, treeParser, type TreeParser, type TSNode } from '../common.ts';
 
 const rustParser = async (): Promise<TreeParser> => treeParser(await loadLanguageForGrammar('rust'));
 
@@ -71,6 +71,25 @@ describe('astStructuralDiff reads two runs of a token that admits only whitespac
 
 	it('stays strict for a kind the model does not stamp', () => {
 		expect(astStructuralDiff(statements('\n\n'), statements('\n'), '', undefined, stamped(['identifier']))).toBe('statements[1].source_file_text: text "\\n\\n" ≠ "\\n"');
+	});
+});
+
+describe("astStructuralDiff reads go's runs of line breaks as one, and nothing wider", () => {
+	const compared = async (left: string, right: string): Promise<string | null> => {
+		const parser = treeParser(await loadLanguageForGrammar('go'));
+		const { admitsOnlyWhitespace } = await loadNodeModel('go');
+		using original = parser.parse(left);
+		using reparsed = parser.parse(right);
+		return astStructuralDiff(original.root, reparsed.root, '', undefined, { listSeparators: {}, tolerated: [], normalized: [], admitsOnlyWhitespace });
+	};
+	const source = 'package main\n\nconst a = 1\n';
+
+	it('accepts another number of newlines after the package clause', async () => {
+		expect(await compared(source, 'package main\nconst a = 1\n')).toBeNull();
+	});
+
+	it('fails a package clause that lost its newline', async () => {
+		expect(await compared(source, 'package main const a = 1\n')).not.toBeNull();
 	});
 });
 

@@ -37,11 +37,11 @@ const viewOn: WrapNode = (data, tree) => hydrateOn(tree, data);
 export class ObjectNode extends StoredNode {
 	readonly data: Members & { readonly $type: number };
 	readonly #stored: object;
-	readonly #handle: TreeEngineHandle | undefined;
+	readonly #handle: TreeEngineHandle;
 	readonly #link: ObjectLink | null;
 	#node: AnyUntypedNode | undefined;
 
-	constructor(data: object, handle: TreeEngineHandle | undefined, link: ObjectLink | null, node?: object, stored: object = data) {
+	constructor(data: object, handle: TreeEngineHandle, link: ObjectLink | null, node?: object, stored: object = data) {
 		super();
 		this.data = data as Members & { readonly $type: number };
 		this.#stored = stored;
@@ -55,7 +55,7 @@ export class ObjectNode extends StoredNode {
 	}
 
 	get node(): AnyUntypedNode {
-		return (this.#node ??= this.#handle!.view(this.data, this.#handle, this.#link) as AnyUntypedNode);
+		return (this.#node ??= this.#handle.view(this.data, this.#handle, this.#link) as AnyUntypedNode);
 	}
 
 	override get opaqueText(): string | undefined {
@@ -202,9 +202,9 @@ function recordNodeOf(position: RecordPosition, arena: Arena, node?: AnyUntypedN
 
 export function storedNodeOf(node: object, handle?: TreeEngineHandle): StoredNode {
 	resolveRoot(node);
-	if (isObjectNode(node)) return new ObjectNode(dataOf(node), node[HANDLE] as TreeEngineHandle | undefined, node.$link ?? null, node);
+	if (isObjectNode(node)) return new ObjectNode(dataOf(node), node[HANDLE] as TreeEngineHandle, node.$link ?? null, node);
 	const view = isTypedNode(node) ? (node as AnyUntypedNode) : undefined;
-	if (!isRecordPosition(node)) return new ObjectNode(node, handle, null, view);
+	if (!isRecordPosition(node)) return new ObjectNode(node, handle!, null, view);
 	const { arena } = node.$tree;
 	return arena === undefined ? new AccessorNode(node as unknown as AnyUntypedNode) : recordNodeOf(node, arena, view);
 }

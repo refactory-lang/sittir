@@ -39,7 +39,6 @@ import {
 	slotKeyOf,
 	nodeToConfig,
 	loadCoercers,
-	parseNativeTree,
 	loadObjectEngine,
 	loadNodeModel,
 	loadBuilders,
@@ -48,7 +47,10 @@ import {
 	type TSNode,
 	type ValidatorSkip,
 	type CorpusEntry,
-	FAILED_RUN
+	FAILED_RUN,
+	readRoot,
+	loadNativeEngine,
+	validationStorage
 } from './common.ts';
 import { KindCases, type CasesByKind } from './kind-cases.ts';
 
@@ -234,7 +236,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 			trivia: []
 		};
 	}
-	const objects = await loadObjectEngine(grammar);
+	const objects = validationStorage() === 'arena' ? await loadNativeEngine(grammar) : await loadObjectEngine(grammar);
 	fromMap = scopeBuilders(objects, fromMap);
 	const hydrate = await hydrateOf(grammar);
 	const accessorOf = await loadSlotAccessorOf(grammar);
@@ -298,10 +300,10 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 		let readData: AnyUntypedNode;
 		let readTree: TreeHandle | undefined;
 		try {
-			const handle = parseNativeTree(objects, entry.source);
-			readTree = handle;
+			const read = readRoot(objects, readNode, entry.source);
+			readTree = read.tree;
 			const found = findWrappedNode(
-				readNode(handle),
+				read.root(),
 				accessorOf,
 				kind,
 				nativeKindName,

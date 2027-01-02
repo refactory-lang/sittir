@@ -91,6 +91,10 @@ export function isLineBreakText(nodeMap: NodeMap, text: string): boolean {
 	return text !== '' && [...text].every((char) => breaks.has(char.codePointAt(0)!));
 }
 
+export function spellsLineBreak(nodeMap: NodeMap, token: { readonly literalText?: string } | undefined): boolean {
+	return token?.literalText !== undefined && isLineBreakText(nodeMap, token.literalText);
+}
+
 export function layoutBreakKinds(nodeMap: NodeMap): ReadonlySet<string> {
 	const cached = layoutBreakKindsByNodeMap.get(nodeMap);
 	if (cached !== undefined) return cached;

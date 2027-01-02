@@ -61,7 +61,7 @@ export interface DraftEditors {
 	readonly updateDraft: (node: object, callback: unknown) => void;
 }
 
-export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
+export type ViewNode = (data: NodeData, handle: EngineHandle, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
 
 export interface TreeEngineHandle extends EngineHandle {
 	hydrate: (value: unknown, tree: object) => unknown;

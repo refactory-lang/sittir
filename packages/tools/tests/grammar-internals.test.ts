@@ -47,7 +47,7 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 	it('uses the current engine with matching raw, coercion and wrap artifacts', async () => {
 		const source = sources[grammar];
 		if (source === undefined) throw new Error(`Missing fixture for ${grammar}`);
-		const engine = await createEngine(await languageByName(grammar));
+		const engine = await createEngine(await languageByName(grammar), { nodeStorage: 'object' });
 		try {
 			const [types, factories, coercers, read] = await Promise.all([
 				requireGrammarModule(grammar, 'types.ts'),

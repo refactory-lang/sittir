@@ -5717,9 +5717,13 @@ Returns the `LineEndings` a node map carries. It throws when the node map carrie
 
 Derives a grammar's admitted line endings from its layout, its whitespace and its extras. A declared newline arm is admitted when no lexed pattern swallows it and, when a parser probe is given, the parser reads it back the same as the preferred newline; with no admitted arm the preferred newline stands in. A `null` parser skips the probe.
 
+### `packages/codegen/src/compiler/model/trivia.ts::spellsLineBreak`
+
+Whether a kind entry is a token the parser reads as a literal of line breaks alone (go's `line_break`). An external token and a layout kind carry no literal, so they are none: the source gives them no text of their own. The render flags mark such a token (`KIND_SPELLS_LINE_BREAK`) and the node model stamps it `admitsOnlyWhitespace`.
+
 ### `packages/codegen/src/compiler/model/line-endings.ts::admitsOnlyWhitespace`
 
-Whether every text a pattern admits is the grammar's whitespace: every character on its DFA's edges lies in the whitespace set (`LineEndings.whitespace`, from the extras). The pattern is the rule tree-sitter sees. The node model stamps such a pattern leaf `admitsOnlyWhitespace` (`emitters/node-model.ts`). The validator's comparison then reads two runs of that token as one: Go's statement terminator `\n+` holds a blank line as `"\n\n"`, while a built list writes `"\n"`. A grammar with no whitespace extras admits no such pattern. Only Go's `source_file_text` and C#'s `preproc_if_text2` are stamped today.
+Whether every text a pattern admits is the grammar's whitespace: every character on its DFA's edges lies in the whitespace set (`LineEndings.whitespace`, from the extras). The pattern is the rule tree-sitter sees. The node model stamps such a pattern leaf `admitsOnlyWhitespace` (`emitters/node-model.ts`), and a token whose literal in the parser is line breaks alone (`spellsLineBreak`), which the lexer can likewise hold a run of. The validator's comparison then reads two runs of that token as one: Go's statement terminator `\n+` holds a blank line as `"\n\n"`, while a built list writes `"\n"`. A grammar with no whitespace extras admits no such pattern. Only Go's `source_file_text` and `line_break` and C#'s `preproc_if_text2` are stamped today.
 
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::ConcreteSeam::sightings`
 

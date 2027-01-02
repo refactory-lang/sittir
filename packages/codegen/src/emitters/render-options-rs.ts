@@ -38,7 +38,7 @@ import {
 import { distinctNamer, toScreamingSnakeCase } from '../compiler/model/casing.ts';
 import type { KindBoundary } from './boundary-arms.ts';
 import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, type ChildIndex } from './options.ts';
-import { carriageReturnKinds, isLineBreakText, layoutBreakKinds, lineBreakTerminatedKinds, lineTerminatedKinds, triviaWithoutFullForm } from '../compiler/model/trivia.ts';
+import { carriageReturnKinds, layoutBreakKinds, lineBreakTerminatedKinds, lineTerminatedKinds, spellsLineBreak, triviaWithoutFullForm } from '../compiler/model/trivia.ts';
 import { PREFERRED_NEWLINE, indentChars, indentUnitOf, newlineArms } from '../compiler/model/layout-kinds.ts';
 import type { JoinFacts } from '@semmetree/model/join-seams';
 import { armIdOf, idOf, type IdEntry } from '../compiler/model/render-options-rs.ts';
@@ -145,6 +145,7 @@ const KIND_TERMINATOR_ONLY = 32;
 const KIND_LAYOUT_BREAKS = 64;
 const KIND_SWALLOWS_CR = 128;
 const KIND_KEEPS_TEXT = 256;
+const KIND_SPELLS_LINE_BREAK = 512;
 
 const DELIMITER_BITS: Readonly<Record<string, number>> = Object.fromEntries(
 	Object.entries(Delimiter).map(([member, bits]) => [`Delimiter.${member}`, bits])
@@ -171,13 +172,15 @@ function kindFlagsOf(
 	for (const entry of kindEntries) {
 		if (entry.id === undefined) continue;
 		const model = modelKindOfEntry(entry, kindEntries);
+		const spellsBreak = spellsLineBreak(nodeMap, entry);
 		const bits =
 			(entry.anon === true ? KIND_ANON : 0) |
 			(lineTerminatedKinds(nodeMap).has(model) ? KIND_LINE_TERMINATED : 0) |
 			(lineBreakTerminatedKinds(nodeMap).has(model) ? KIND_LINE_BREAK_TERMINATED : 0) |
 			(joins.joinsNextKinds.has(model) ? KIND_JOINS_NEXT : 0) |
 			(terminatorOnlyKinds(nodeMap).has(model) ? KIND_TERMINATOR_ONLY : 0) |
-			(layoutBreakKinds(nodeMap).has(model) || (entry.literalText !== undefined && isLineBreakText(nodeMap, entry.literalText)) ? KIND_LAYOUT_BREAKS : 0) |
+			(layoutBreakKinds(nodeMap).has(model) || spellsBreak ? KIND_LAYOUT_BREAKS : 0) |
+			(spellsBreak ? KIND_SPELLS_LINE_BREAK : 0) |
 			(carriageReturnKinds(nodeMap).has(model) ? KIND_SWALLOWS_CR : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
 	}

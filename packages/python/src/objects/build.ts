@@ -392,7 +392,7 @@ export function buildModule(...args: unknown[]): T.Module.Bound {
 	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Module, children);
 	const { _statements } = D.buildModule$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectModule$view(
 		{
@@ -452,7 +452,7 @@ export function buildSimpleStatements(...args: unknown[]) {
 }
 function _buildSimpleStatements(value: Admit<T.SimpleStatementsElements>): T.SimpleStatements.Bound {
 	const { _statements } = D.buildSimpleStatements$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSimpleStatements$view(
 		{
@@ -472,7 +472,7 @@ export function buildImportStatement<NamesSlot extends T.ImportStatement.Config[
 export function buildImportStatement(config: T.ImportStatement.Config): T.ImportStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
 	const { _lazy, _names } = D.buildImportStatement$data(config, buildNames);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportStatement$view(
 		{
@@ -489,7 +489,7 @@ export function buildImportStatement(config: T.ImportStatement.Config): T.Import
 export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
 	const { _dot } = D.buildImportPrefix$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportPrefix$view(
 		{ $type: TSKindId.ImportPrefix as const, _dot, $_layout: undefined },
@@ -505,7 +505,7 @@ export function buildRelativeImport<
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
 	const { _level, _module } = D.buildRelativeImport$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectRelativeImport$view(
 		{
@@ -526,7 +526,7 @@ export function buildFutureImportStatement(
 	value: Admit<T.ImportList | T.ParenthesizedImportList>
 ): T.FutureImportStatement.Bound {
 	const { _content } = D.buildFutureImportStatement$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFutureImportStatement$view(
 		{
@@ -548,7 +548,7 @@ export function buildImportFromStatement<
 export function buildImportFromStatement(config: T.ImportFromStatement.Config): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
 	const { _lazy, _module, _content } = D.buildImportFromStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportFromStatement$view(
 		{
@@ -597,7 +597,7 @@ function _buildImportList(
 ): T.ImportList.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportList, elements);
 	const { _name, _delimiter } = D.buildImportList$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportList$view(
 		{
@@ -621,7 +621,7 @@ export function buildAliasedImport<
 export function buildAliasedImport(config: T.AliasedImport.Config): T.AliasedImport.Bound {
 	currentHandle()?.admit?.(TSKindId.AliasedImport, [config]);
 	const { _export, _name } = D.buildAliasedImport$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAliasedImport$view(
 		{
@@ -642,7 +642,7 @@ export function buildPrintStatement(
 	value: Admit<T.PrintStatementChevron | T.PrintStatementPlain>
 ): T.PrintStatement.Bound {
 	const { _content } = D.buildPrintStatement$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPrintStatement$view(
 		{
@@ -660,7 +660,7 @@ export function buildChevron<V extends Admit<T.Expression>>(
 ): T.Chevron.Bound;
 export function buildChevron(value: Admit<T.Expression>): T.Chevron.Bound {
 	const { _expression } = D.buildChevron$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectChevron$view(
 		{
@@ -686,7 +686,7 @@ export function buildAssertStatement<
 export function buildAssertStatement(config: T.AssertStatement.Config): T.AssertStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.AssertStatement, [config]);
 	const { _condition, _message } = D.buildAssertStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAssertStatement$view(
 		{
@@ -707,7 +707,7 @@ export function buildExpressionStatement(
 	value: Admit<T.Expression | T.ExpressionStatementTuple | T.Assignment | T.AugmentedAssignment | T.Yield>
 ): T.ExpressionStatement.Bound {
 	const { _content } = D.buildExpressionStatement$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExpressionStatement$view(
 		{
@@ -729,7 +729,7 @@ export function buildNamedExpression<
 export function buildNamedExpression(config: T.NamedExpression.Config): T.NamedExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedExpression, [config]);
 	const { _left, _right } = D.buildNamedExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedExpression$view(
 		{
@@ -749,7 +749,7 @@ export function buildNamedExpressionLhs<IdentifierSlot extends T.NamedExpression
 export function buildNamedExpressionLhs(config: T.NamedExpressionLhs.Config): T.NamedExpressionLhs.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedExpressionLhs, [config]);
 	const { _identifier } = D.buildNamedExpressionLhs$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedExpressionLhs$view(
 		{
@@ -767,7 +767,7 @@ export function buildReturnStatement<V extends Admit<T.Expression | T.Expression
 ): T.ReturnStatement.Bound;
 export function buildReturnStatement(value?: Admit<T.Expression | T.ExpressionList>): T.ReturnStatement.Bound {
 	const { _expressions } = D.buildReturnStatement$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectReturnStatement$view(
 		{
@@ -785,7 +785,7 @@ export function buildDeleteStatement<V extends Admit<T.Expression | T.Expression
 ): T.DeleteStatement.Bound;
 export function buildDeleteStatement(value: Admit<T.Expression | T.ExpressionList>): T.DeleteStatement.Bound {
 	const { _expressions } = D.buildDeleteStatement$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDeleteStatement$view(
 		{
@@ -811,7 +811,7 @@ export function buildRaiseStatement<
 export function buildRaiseStatement(config: Partial<T.RaiseStatement.Config> = {}): T.RaiseStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.RaiseStatement, [config]);
 	const { _expressions, _cause } = D.buildRaiseStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectRaiseStatement$view(
 		{
@@ -839,7 +839,7 @@ export function buildIfStatement<
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const { _condition, _consequence, _alternative } = D.buildIfStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIfStatement$view(
 		{
@@ -868,7 +868,7 @@ export function buildElifClause<
 export function buildElifClause(config: T.ElifClause.Config): T.ElifClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ElifClause, [config]);
 	const { _condition, _consequence, _alternative } = D.buildElifClause$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectElifClause$view(
 		{
@@ -886,7 +886,7 @@ export function buildElifClause(config: T.ElifClause.Config): T.ElifClause.Bound
 export function buildElseClause<V extends Admit<T.Suite>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
 export function buildElseClause(value: Admit<T.Suite>): T.ElseClause.Bound {
 	const { _body } = D.buildElseClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectElseClause$view(
 		{
@@ -908,7 +908,7 @@ export function buildMatchStatement<
 export function buildMatchStatement(config: T.MatchStatement.Config): T.MatchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.MatchStatement, [config]);
 	const { _subject, _body } = D.buildMatchStatement$data(config, buildMatchBlock);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMatchStatement$view(
 		{
@@ -933,7 +933,7 @@ export function buildMatchBlock(...args: unknown[]): T.MatchBlock.Bound {
 	const children = restItems(args) as unknown as Admit<T.CaseClause[]>;
 	currentHandle()?.admit?.(TSKindId.MatchBlock, children);
 	const { _alternative } = D.buildMatchBlock$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMatchBlock$view(
 		{
@@ -956,7 +956,7 @@ export function buildCaseClause<
 export function buildCaseClause(config: T.CaseClause.Config): T.CaseClause.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseClause, [config]);
 	const { _pattern, _guard, _body } = D.buildCaseClause$data(config, buildIfClause);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCaseClause$view(
 		{
@@ -986,7 +986,7 @@ export function buildForStatement<
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
 	const { _async, _target, _iterable, _body, _alternative } = D.buildForStatement$data(config, buildElseClause);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForStatement$view(
 		{
@@ -1017,7 +1017,7 @@ export function buildWhileStatement<
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
 	const { _condition, _body, _alternative } = D.buildWhileStatement$data(config, buildElseClause);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWhileStatement$view(
 		{
@@ -1050,7 +1050,7 @@ export function buildTryStatement(config: T.TryStatement.Config): T.TryStatement
 		buildElseClause,
 		buildFinallyClause
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTryStatement$view(
 		{
@@ -1073,7 +1073,7 @@ export function buildExceptClause<
 export function buildExceptClause(config: T.ExceptClause.Config): T.ExceptClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExceptClause, [config]);
 	const { _group, _exception, _body } = D.buildExceptClause$data(config, buildExceptClauseException);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExceptClause$view(
 		{
@@ -1091,7 +1091,7 @@ export function buildExceptClause(config: T.ExceptClause.Config): T.ExceptClause
 export function buildFinallyClause<V extends Admit<T.Suite>>(value: V & RefuseUndeclared<V>): T.FinallyClause.Bound;
 export function buildFinallyClause(value: Admit<T.Suite>): T.FinallyClause.Bound {
 	const { _body } = D.buildFinallyClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFinallyClause$view(
 		{
@@ -1111,7 +1111,7 @@ export function buildWithStatement<
 export function buildWithStatement(config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
 	const { _async, _resources, _body } = D.buildWithStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWithStatement$view(
 		{
@@ -1131,7 +1131,7 @@ export function buildWithItem<V extends Admit<Exclude<T.Expression, T.NamedExpre
 ): T.WithItem.Bound;
 export function buildWithItem(value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>): T.WithItem.Bound {
 	const { _value } = D.buildWithItem$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWithItem$view(
 		{
@@ -1173,7 +1173,7 @@ export function buildFunctionDefinition(config: T.FunctionDefinition.Config): T.
 		buildParametersElements,
 		buildType
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFunctionDefinition$view(
 		{
@@ -1253,7 +1253,7 @@ export function buildParameters(...args: unknown[]) {
 }
 function _buildParameters(value?: Admit<T.ParametersElements>): T.Parameters.Bound {
 	const { _elements } = D.buildParameters$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParameters$view(
 		{
@@ -1314,7 +1314,7 @@ export function buildLambdaParameters(...args: unknown[]) {
 }
 function _buildLambdaParameters(value: Admit<T.ParametersElements>): T.LambdaParameters.Bound {
 	const { _parameters_elements } = D.buildLambdaParameters$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLambdaParameters$view(
 		{
@@ -1340,7 +1340,7 @@ export function buildListSplat<V extends Admit<T.Expression>>(
 ): T.ListSplat.Bound;
 export function buildListSplat(value: Admit<T.Expression>): T.ListSplat.Bound {
 	const { _expression } = D.buildListSplat$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectListSplat$view(
 		{
@@ -1358,7 +1358,7 @@ export function buildDictionarySplat<V extends Admit<T.Expression>>(
 ): T.DictionarySplat.Bound;
 export function buildDictionarySplat(value: Admit<T.Expression>): T.DictionarySplat.Bound {
 	const { _expression } = D.buildDictionarySplat$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDictionarySplat$view(
 		{
@@ -1381,7 +1381,7 @@ export function buildGlobalStatement(...args: unknown[]): T.GlobalStatement.Boun
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.GlobalStatement, children);
 	const { _names } = D.buildGlobalStatement$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGlobalStatement$view(
 		{
@@ -1404,7 +1404,7 @@ export function buildNonlocalStatement(...args: unknown[]): T.NonlocalStatement.
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.NonlocalStatement, children);
 	const { _names } = D.buildNonlocalStatement$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNonlocalStatement$view(
 		{
@@ -1431,7 +1431,7 @@ export function buildExecStatement<
 export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
 	const { _code, _globals, _locals } = D.buildExecStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExecStatement$view(
 		{
@@ -1465,7 +1465,7 @@ export function buildTypeAliasStatement(config: T.TypeAliasStatement.Config): T.
 		buildTypeParamsItems,
 		buildType
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeAliasStatement$view(
 		{
@@ -1506,7 +1506,7 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 		buildTypeParams,
 		buildTypeParamsItems
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassDefinition$view(
 		{
@@ -1574,7 +1574,7 @@ export function buildTypeParameter(...args: unknown[]) {
 }
 function _buildTypeParameter(value: Admit<T.Types>): T.TypeParameter.Bound {
 	const { _types } = D.buildTypeParameter$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParameter$view(
 		{
@@ -1595,7 +1595,7 @@ export function buildParenthesizedListSplat(
 	value: Admit<T.ParenthesizedListSplat | T.ListSplat>
 ): T.ParenthesizedListSplat.Bound {
 	const { _expression } = D.buildParenthesizedListSplat$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParenthesizedListSplat$view(
 		{
@@ -1685,7 +1685,7 @@ export function buildArgumentList(...args: unknown[]) {
 }
 function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentList.Bound {
 	const { _arguments } = D.buildArgumentList$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArgumentList$view(
 		{
@@ -1708,7 +1708,7 @@ export function buildDecoratedDefinition<
 export function buildDecoratedDefinition(config: T.DecoratedDefinition.Config): T.DecoratedDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.DecoratedDefinition, [config]);
 	const { _decorators, _definition } = D.buildDecoratedDefinition$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDecoratedDefinition$view(
 		{
@@ -1728,7 +1728,7 @@ export function buildBlock(...args: unknown[]): T.Block.Bound {
 	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Block, children);
 	const { _statements } = D.buildBlock$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBlock$view(
 		{
@@ -1775,7 +1775,7 @@ function _buildExpressionList(
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
 	const { _elements, _delimiter } = D.buildExpressionList$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExpressionList$view(
 		{
@@ -1799,7 +1799,7 @@ export function buildDottedName<
 export function buildDottedName(config: T.DottedName.Config): T.DottedName.Bound {
 	currentHandle()?.admit?.(TSKindId.DottedName, [config]);
 	const { _qualifier, _name } = D.buildDottedName$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDottedName$view(
 		{
@@ -1820,7 +1820,7 @@ export function buildCasePattern(
 	value: Admit<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>
 ): T.CasePattern.Bound {
 	const { _content } = D.buildCasePattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCasePattern$view(
 		{
@@ -1876,7 +1876,7 @@ export function buildSimplePattern(
 	>
 ): T.SimplePattern.Bound {
 	const { _content } = D.buildSimplePattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSimplePattern$view(
 		{
@@ -1902,7 +1902,7 @@ export function buildCaseAsPattern<
 export function buildCaseAsPattern(config: T.CaseAsPattern.Config): T.CaseAsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseAsPattern, [config]);
 	const { _case_pattern, _identifier } = D.buildCaseAsPattern$data(config, buildCasePattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCaseAsPattern$view(
 		{
@@ -1997,7 +1997,7 @@ export function buildUnionPattern(...args: unknown[]): T.UnionPattern.Bound {
 	>;
 	currentHandle()?.admit?.(TSKindId.UnionPattern, children);
 	const { _patterns } = D.buildUnionPattern$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUnionPattern$view(
 		{
@@ -2086,7 +2086,7 @@ export function buildDictPattern(...args: unknown[]) {
 }
 function _buildDictPattern(value?: Admit<T.DictPatternElements>): T.DictPattern.Bound {
 	const { _elements } = D.buildDictPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDictPattern$view(
 		{
@@ -2150,7 +2150,7 @@ export function buildKeyValuePattern(
 ): T.KeyValuePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeyValuePattern, [config]);
 	const { _key, _value } = D.buildKeyValuePattern$data(config, buildCasePattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectKeyValuePattern$view(
 		{
@@ -2179,7 +2179,7 @@ export function buildKeywordPattern(
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
 	const { _member, _pattern } = D.buildKeywordPattern$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectKeywordPattern$view(
 		{
@@ -2200,7 +2200,7 @@ export function buildClassPattern<
 export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [config]);
 	const { _type, _arguments } = D.buildClassPattern$data(config, buildClassPatternArguments, buildCasePattern);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassPattern$view(
 		{
@@ -2221,7 +2221,7 @@ export function buildComplexPattern<
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
 	const { _negative, _left, _operator, _right } = D.buildComplexPattern$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectComplexPattern$view(
 		{
@@ -2271,7 +2271,7 @@ function _buildParametersElements(
 ): T.ParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParametersElements, elements);
 	const { _item, _delimiter } = D.buildParametersElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParametersElements$view(
 		{
@@ -2320,7 +2320,7 @@ function _buildPatterns(
 ): T.Patterns.Bound {
 	currentHandle()?.admit?.(TSKindId.Patterns, elements);
 	const { _item, _delimiter } = D.buildPatterns$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPatterns$view(
 		{
@@ -2390,7 +2390,7 @@ export function buildTuplePattern(...args: unknown[]) {
 }
 function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePattern.Bound {
 	const { _elements } = D.buildTuplePattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTuplePattern$view(
 		{
@@ -2459,7 +2459,7 @@ export function buildListPattern(...args: unknown[]) {
 }
 function _buildListPattern(value?: Admit<T.Patterns>): T.ListPattern.Bound {
 	const { _elements } = D.buildListPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectListPattern$view(
 		{
@@ -2482,7 +2482,7 @@ export function buildDefaultParameter<
 export function buildDefaultParameter(config: T.DefaultParameter.Config): T.DefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.DefaultParameter, [config]);
 	const { _name, _default } = D.buildDefaultParameter$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDefaultParameter$view(
 		{
@@ -2510,7 +2510,7 @@ export function buildTypedDefaultParameter<
 export function buildTypedDefaultParameter(config: T.TypedDefaultParameter.Config): T.TypedDefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedDefaultParameter, [config]);
 	const { _name, _type, _default } = D.buildTypedDefaultParameter$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypedDefaultParameter$view(
 		{
@@ -2534,7 +2534,7 @@ export function buildAsPattern<
 export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.AsPattern, [config]);
 	const { _expression, _alias } = D.buildAsPattern$data(config, buildAsPatternTarget);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAsPattern$view(
 		{
@@ -2553,7 +2553,7 @@ export function buildNotOperator<V extends Admit<T.Expression>>(
 ): T.NotOperator.Bound;
 export function buildNotOperator(value: Admit<T.Expression>): T.NotOperator.Bound {
 	const { _argument } = D.buildNotOperator$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNotOperator$view(
 		{
@@ -2575,7 +2575,7 @@ export function buildBooleanOperator<
 export function buildBooleanOperator(config: T.BooleanOperator.Config): T.BooleanOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.BooleanOperator, [config]);
 	const { _left, _operator, _right } = D.buildBooleanOperator$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBooleanOperator$view(
 		{
@@ -2599,7 +2599,7 @@ export function buildBinaryOperator<
 export function buildBinaryOperator(config: T.BinaryOperator.Config): T.BinaryOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryOperator, [config]);
 	const { _left, _operator, _right } = D.buildBinaryOperator$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBinaryOperator$view(
 		{
@@ -2620,7 +2620,7 @@ export function buildUnaryOperator<ArgumentSlot extends T.UnaryOperator.Config['
 export function buildUnaryOperator(config: T.UnaryOperator.Config): T.UnaryOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.UnaryOperator, [config]);
 	const { _operator, _argument } = D.buildUnaryOperator$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUnaryOperator$view(
 		{
@@ -2647,7 +2647,7 @@ export function buildComparisonOperator<
 export function buildComparisonOperator(config: T.ComparisonOperator.Config): T.ComparisonOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.ComparisonOperator, [config]);
 	const { _left, _comparators } = D.buildComparisonOperator$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectComparisonOperator$view(
 		{
@@ -2668,7 +2668,7 @@ export function buildLambda<
 export function buildLambda(config: T.Lambda.Config): T.Lambda.Bound {
 	currentHandle()?.admit?.(TSKindId.Lambda, [config]);
 	const { _parameters, _body } = D.buildLambda$data(config, buildLambdaParameters, buildParametersElements);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLambda$view(
 		{
@@ -2691,7 +2691,7 @@ export function buildAugmentedAssignment<
 export function buildAugmentedAssignment(config: T.AugmentedAssignment.Config): T.AugmentedAssignment.Bound {
 	currentHandle()?.admit?.(TSKindId.AugmentedAssignment, [config]);
 	const { _left, _operator, _right } = D.buildAugmentedAssignment$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAugmentedAssignment$view(
 		{
@@ -2711,7 +2711,7 @@ export function buildYield<V extends Admit<T.YieldFromClause | T.Expression | T.
 ): T.Yield.Bound;
 export function buildYield(value?: Admit<T.YieldFromClause | T.Expression | T.ExpressionList>): T.Yield.Bound {
 	const { _content } = D.buildYield$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectYield$view(
 		{
@@ -2733,7 +2733,7 @@ export function buildAttribute<
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
 	const { _object, _property } = D.buildAttribute$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAttribute$view(
 		{
@@ -2754,7 +2754,7 @@ export function buildSubscript<
 export function buildSubscript(config: T.Subscript.Config): T.Subscript.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscript, [config]);
 	const { _object, _index } = D.buildSubscript$data(config, buildSubscripts);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSubscript$view(
 		{
@@ -2778,7 +2778,7 @@ export function buildSlice<
 export function buildSlice(config: Partial<T.Slice.Config> = {}): T.Slice.Bound {
 	currentHandle()?.admit?.(TSKindId.Slice, [config]);
 	const { _start, _stop, _step } = D.buildSlice$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSlice$view(
 		{
@@ -2799,7 +2799,7 @@ export function buildCall<CalleeSlot extends T.Call.Config['callee'], ArgumentsS
 export function buildCall(config: T.Call.Config): T.Call.Bound {
 	currentHandle()?.admit?.(TSKindId.Call, [config]);
 	const { _callee, _arguments } = D.buildCall$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCall$view(
 		{
@@ -2822,7 +2822,7 @@ export function buildTypedParameter<
 export function buildTypedParameter(config: T.TypedParameter.Config): T.TypedParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedParameter, [config]);
 	const { _name, _type } = D.buildTypedParameter$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypedParameter$view(
 		{
@@ -2845,7 +2845,7 @@ export function buildType(
 	value: Admit<T.Expression | T.SplatType | T.GenericType | T.UnionType | T.ConstrainedType | T.MemberType>
 ): T.Type.Bound {
 	const { _content } = D.buildType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectType$view(
 		{
@@ -2863,7 +2863,7 @@ export function buildSplatType<V extends Admit<T.PrimaryExpression | T.GenericTy
 ): T.SplatType.Bound;
 export function buildSplatType(value: Admit<T.PrimaryExpression | T.GenericType | T.MemberType>): T.SplatType.Bound {
 	const { _type } = D.buildSplatType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSplatType$view(
 		{
@@ -2885,7 +2885,7 @@ export function buildGenericType<
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
 	const { _type, _type_parameter } = D.buildGenericType$data(config, buildTypeParameter, buildTypes, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGenericType$view(
 		{
@@ -2920,7 +2920,7 @@ export function buildUnionType(...args: unknown[]): T.UnionType.Bound {
 	>;
 	currentHandle()?.admit?.(TSKindId.UnionType, children);
 	const { _types } = D.buildUnionType$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUnionType$view(
 		{
@@ -2942,7 +2942,7 @@ export function buildConstrainedType<
 export function buildConstrainedType(config: T.ConstrainedType.Config): T.ConstrainedType.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstrainedType, [config]);
 	const { _base_type, _constraint } = D.buildConstrainedType$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConstrainedType$view(
 		{
@@ -2965,7 +2965,7 @@ export function buildMemberType<
 export function buildMemberType(config: T.MemberType.Config): T.MemberType.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberType, [config]);
 	const { _qualifier, _name } = D.buildMemberType$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMemberType$view(
 		{
@@ -2988,7 +2988,7 @@ export function buildKeywordArgument<
 export function buildKeywordArgument(config: T.KeywordArgument.Config): T.KeywordArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordArgument, [config]);
 	const { _parameter, _value } = D.buildKeywordArgument$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectKeywordArgument$view(
 		{
@@ -3061,7 +3061,7 @@ export function buildList(...args: unknown[]) {
 }
 function _buildList(value?: Admit<T.CollectionElements>): T.List.Bound {
 	const { _elements } = D.buildList$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectList$view(
 		{
@@ -3122,7 +3122,7 @@ export function buildSet(...args: unknown[]) {
 }
 function _buildSet(value: Admit<T.CollectionElements>): T.Set.Bound {
 	const { _elements } = D.buildSet$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSet$view(
 		{
@@ -3193,7 +3193,7 @@ export function buildTuple(...args: unknown[]) {
 }
 function _buildTuple(value?: Admit<T.TupleElements>): T.Tuple.Bound {
 	const { _elements } = D.buildTuple$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTuple$view(
 		{
@@ -3262,7 +3262,7 @@ export function buildDictionary(...args: unknown[]) {
 }
 function _buildDictionary(value?: Admit<T.DictionaryElements>): T.Dictionary.Bound {
 	const { _elements } = D.buildDictionary$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDictionary$view(
 		{
@@ -3282,7 +3282,7 @@ export function buildPair<KeySlot extends T.Pair.Config['key'], ValueSlot extend
 export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 	currentHandle()?.admit?.(TSKindId.Pair, [config]);
 	const { _key, _value } = D.buildPair$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPair$view(
 		{
@@ -3305,7 +3305,7 @@ export function buildListComprehension<
 export function buildListComprehension(config: T.ListComprehension.Config): T.ListComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.ListComprehension, [config]);
 	const { _body, _clauses } = D.buildListComprehension$data(config, buildComprehensionClauses);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectListComprehension$view(
 		{
@@ -3330,7 +3330,7 @@ export function buildDictionaryComprehension(
 ): T.DictionaryComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryComprehension, [config]);
 	const { _body, _clauses } = D.buildDictionaryComprehension$data(config, buildComprehensionClauses);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDictionaryComprehension$view(
 		{
@@ -3353,7 +3353,7 @@ export function buildSetComprehension<
 export function buildSetComprehension(config: T.SetComprehension.Config): T.SetComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.SetComprehension, [config]);
 	const { _body, _clauses } = D.buildSetComprehension$data(config, buildComprehensionClauses);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSetComprehension$view(
 		{
@@ -3376,7 +3376,7 @@ export function buildGeneratorExpression<
 export function buildGeneratorExpression(config: T.GeneratorExpression.Config): T.GeneratorExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.GeneratorExpression, [config]);
 	const { _body, _clauses } = D.buildGeneratorExpression$data(config, buildComprehensionClauses);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGeneratorExpression$view(
 		{
@@ -3395,7 +3395,7 @@ export function buildParenthesizedExpression<V extends Admit<T.Expression | T.Yi
 ): T.ParenthesizedExpression.Bound;
 export function buildParenthesizedExpression(value: Admit<T.Expression | T.Yield>): T.ParenthesizedExpression.Bound {
 	const { _expression } = D.buildParenthesizedExpression$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParenthesizedExpression$view(
 		{
@@ -3452,7 +3452,7 @@ function _buildCollectionElements(
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
 	const { _item, _delimiter } = D.buildCollectionElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCollectionElements$view(
 		{
@@ -3476,7 +3476,7 @@ export function buildForInClause<
 export function buildForInClause(config: T.ForInClause.Config): T.ForInClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInClause, [config]);
 	const { _async, _target, _iterable } = D.buildForInClause$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForInClause$view(
 		{
@@ -3496,7 +3496,7 @@ export function buildIfClause<V extends Admit<T.Expression>>(
 ): T.IfClause.Bound;
 export function buildIfClause(value: Admit<T.Expression>): T.IfClause.Bound {
 	const { _condition } = D.buildIfClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIfClause$view(
 		{
@@ -3523,7 +3523,7 @@ export function buildConditionalExpression<
 export function buildConditionalExpression(config: T.ConditionalExpression.Config): T.ConditionalExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ConditionalExpression, [config]);
 	const { _consequence, _condition, _alternative } = D.buildConditionalExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConditionalExpression$view(
 		{
@@ -3548,7 +3548,7 @@ export function buildConcatenatedString(...args: unknown[]): T.ConcatenatedStrin
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.String>>;
 	currentHandle()?.admit?.(TSKindId.ConcatenatedString, children);
 	const { _string } = D.buildConcatenatedString$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConcatenatedString$view(
 		{
@@ -3580,7 +3580,7 @@ export function buildString(config: Partial<T.String.Config> = {}, options?: T.S
 		buildStringStart,
 		buildStringEnd
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectString$view(
 		{
@@ -3611,7 +3611,7 @@ export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
 	>;
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
 	const { _elements } = D.buildStringContent$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectStringContent$view(
 		{
@@ -3638,7 +3638,7 @@ export function buildInterpolation<
 export function buildInterpolation(config: T.Interpolation.Config): T.Interpolation.Bound {
 	currentHandle()?.admit?.(TSKindId.Interpolation, [config]);
 	const { _expression, _debug, _conversion, _format_spec } = D.buildInterpolation$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInterpolation$view(
 		{
@@ -3664,7 +3664,7 @@ export function buildFormatSpecifier(...args: unknown[]): T.FormatSpecifier.Boun
 	const children = restItems(args) as unknown as Admit<(T.FormatSpecifierText | T.FormatExpression)[]>;
 	currentHandle()?.admit?.(TSKindId.FormatSpecifier, children);
 	const { _elements } = D.buildFormatSpecifier$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFormatSpecifier$view(
 		{
@@ -3710,7 +3710,7 @@ export function buildAwait<V extends Admit<T.PrimaryExpression>>(
 ): T.Await.Bound;
 export function buildAwait(value: Admit<T.PrimaryExpression>): T.Await.Bound {
 	const { _expression } = D.buildAwait$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAwait$view(
 		{
@@ -3727,7 +3727,7 @@ export function buildComment(content: string, affix?: true): T.Comment.Bound;
 export function buildComment(text: `#${string}`, affix: false): T.Comment.Bound;
 export function buildComment(input: string, affix: boolean = true): T.Comment.Bound {
 	const { _content } = D.buildComment$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectComment$view(
 		{
@@ -3774,7 +3774,7 @@ function _buildSimpleStatementsElements(
 ): T.SimpleStatementsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.SimpleStatementsElements, elements);
 	const { _item, _delimiter } = D.buildSimpleStatementsElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSimpleStatementsElements$view(
 		{
@@ -3823,7 +3823,7 @@ function _buildWithClauseWithItems(
 ): T.WithClauseWithItems.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseWithItems, elements);
 	const { _item, _delimiter } = D.buildWithClauseWithItems$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWithClauseWithItems$view(
 		{
@@ -3871,7 +3871,7 @@ function _buildTypes(
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
 	const { _item, _delimiter } = D.buildTypes$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypes$view(
 		{
@@ -3939,7 +3939,7 @@ function _buildArgumentListElements(
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
 	const { _item, _delimiter } = D.buildArgumentListElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArgumentListElements$view(
 		{
@@ -3990,7 +3990,7 @@ function _buildListPatternCasePatterns(
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
 	const { _item, _delimiter } = D.buildListPatternCasePatterns$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectListPatternCasePatterns$view(
 		{
@@ -4057,7 +4057,7 @@ function _buildDictPatternElements(
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
 	const { _item, _delimiter } = D.buildDictPatternElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDictPatternElements$view(
 		{
@@ -4106,7 +4106,7 @@ function _buildSubscripts(
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
 	const { _elements, _delimiter } = D.buildSubscripts$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSubscripts$view(
 		{
@@ -4155,7 +4155,7 @@ function _buildDictionaryElements(
 ): T.DictionaryElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryElements, elements);
 	const { _item, _delimiter } = D.buildDictionaryElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDictionaryElements$view(
 		{
@@ -4175,7 +4175,7 @@ export function buildSliceGroup<V extends Admit<T.Expression>>(
 ): T.SliceGroup.Bound;
 export function buildSliceGroup(value?: Admit<T.Expression>): T.SliceGroup.Bound {
 	const { _expression } = D.buildSliceGroup$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSliceGroup$view(
 		{
@@ -4233,7 +4233,7 @@ export function buildTypeParams(...args: unknown[]) {
 }
 function _buildTypeParams(value: Admit<T.TypeParamsItems>): T.TypeParams.Bound {
 	const { _items } = D.buildTypeParams$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParams$view(
 		{
@@ -4281,7 +4281,7 @@ function _buildTypeParamsItems(
 ): T.TypeParamsItems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamsItems, elements);
 	const { _item, _delimiter } = D.buildTypeParamsItems$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParamsItems$view(
 		{
@@ -4330,7 +4330,7 @@ function _buildTuplePatternElements(
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
 	const { _item, _delimiter } = D.buildTuplePatternElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTuplePatternElements$view(
 		{
@@ -4387,7 +4387,7 @@ function _buildTupleElements(
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
 	const { _item, _delimiter } = D.buildTupleElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTupleElements$view(
 		{
@@ -4438,7 +4438,7 @@ function _buildCaseTuplePatternElements(
 ): T.CaseTuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseTuplePatternElements, elements);
 	const { _item, _delimiter } = D.buildCaseTuplePatternElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCaseTuplePatternElements$view(
 		{
@@ -4487,7 +4487,7 @@ function _buildPrintArguments(
 ): T.PrintArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintArguments, elements);
 	const { _item, _delimiter } = D.buildPrintArguments$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPrintArguments$view(
 		{
@@ -4536,7 +4536,7 @@ function _buildPrintChevronArguments(
 ): T.PrintChevronArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintChevronArguments, elements);
 	const { _item, _delimiter } = D.buildPrintChevronArguments$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPrintChevronArguments$view(
 		{
@@ -4560,7 +4560,7 @@ export function buildPrintStatementChevron<
 export function buildPrintStatementChevron(config: T.PrintStatementChevron.Config): T.PrintStatementChevron.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintStatementChevron, [config]);
 	const { _chevron, _arguments } = D.buildPrintStatementChevron$data(config, buildChevron, buildPrintChevronArguments);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPrintStatementChevron$view(
 		{
@@ -4621,7 +4621,7 @@ export function buildPrintStatementPlain(...args: unknown[]) {
 }
 function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintStatementPlain.Bound {
 	const { _arguments } = D.buildPrintStatementPlain$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPrintStatementPlain$view(
 		{
@@ -4669,7 +4669,7 @@ function _buildClassPatternArguments(
 ): T.ClassPatternArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPatternArguments, elements);
 	const { _item, _delimiter } = D.buildClassPatternArguments$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassPatternArguments$view(
 		{
@@ -4693,7 +4693,7 @@ export function buildComprehensionClauses(...args: unknown[]): T.ComprehensionCl
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.ForInClause | T.IfClause>>;
 	currentHandle()?.admit?.(TSKindId.ComprehensionClauses, children);
 	const { _content } = D.buildComprehensionClauses$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectComprehensionClauses$view(
 		{
@@ -4715,7 +4715,7 @@ export function buildIntegerHexLong(
 	options?: T.IntegerHexLong.Options
 ): T.IntegerHexLong.Bound {
 	const { _radix_prefix, _content, _marker } = D.buildIntegerHexLong$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerHexLong$view(
 		{
@@ -4739,7 +4739,7 @@ export function buildIntegerHexPlain(
 	options?: T.IntegerHexPlain.Options
 ): T.IntegerHexPlain.Bound {
 	const { _radix_prefix, _content } = D.buildIntegerHexPlain$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerHexPlain$view(
 		{
@@ -4762,7 +4762,7 @@ export function buildIntegerOctalLong(
 	options?: T.IntegerOctalLong.Options
 ): T.IntegerOctalLong.Bound {
 	const { _radix_prefix, _content, _marker } = D.buildIntegerOctalLong$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerOctalLong$view(
 		{
@@ -4786,7 +4786,7 @@ export function buildIntegerOctalPlain(
 	options?: T.IntegerOctalPlain.Options
 ): T.IntegerOctalPlain.Bound {
 	const { _radix_prefix, _content } = D.buildIntegerOctalPlain$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerOctalPlain$view(
 		{
@@ -4809,7 +4809,7 @@ export function buildIntegerBinaryLong(
 	options?: T.IntegerBinaryLong.Options
 ): T.IntegerBinaryLong.Bound {
 	const { _radix_prefix, _content, _marker } = D.buildIntegerBinaryLong$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerBinaryLong$view(
 		{
@@ -4833,7 +4833,7 @@ export function buildIntegerBinaryPlain(
 	options?: T.IntegerBinaryPlain.Options
 ): T.IntegerBinaryPlain.Bound {
 	const { _radix_prefix, _content } = D.buildIntegerBinaryPlain$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerBinaryPlain$view(
 		{
@@ -4856,7 +4856,7 @@ export function buildIntegerLegacyOctalLong(
 	options?: T.IntegerLegacyOctalLong.Options
 ): T.IntegerLegacyOctalLong.Bound {
 	const { _content, _marker } = D.buildIntegerLegacyOctalLong$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerLegacyOctalLong$view(
 		{
@@ -4880,7 +4880,7 @@ export function buildIntegerLegacyOctalPlain(
 	affix: boolean = true
 ): T.IntegerLegacyOctalPlain.Bound {
 	const { _content } = D.buildIntegerLegacyOctalPlain$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerLegacyOctalPlain$view(
 		{
@@ -4902,7 +4902,7 @@ export function buildIntegerDecimalLong(
 	options?: T.IntegerDecimalLong.Options
 ): T.IntegerDecimalLong.Bound {
 	const { _content, _marker } = D.buildIntegerDecimalLong$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerDecimalLong$view(
 		{
@@ -4925,7 +4925,7 @@ export function buildIntegerDecimalImaginary(
 	options?: T.IntegerDecimalImaginary.Options
 ): T.IntegerDecimalImaginary.Bound {
 	const { _content, _marker } = D.buildIntegerDecimalImaginary$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIntegerDecimalImaginary$view(
 		{
@@ -5014,7 +5014,7 @@ export function buildFloatPoint(
 		config,
 		options
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFloatPoint$view(
 		{
@@ -5095,7 +5095,7 @@ export function buildFloatLeadingPoint(
 		config,
 		options
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFloatLeadingPoint$view(
 		{
@@ -5150,7 +5150,7 @@ export function buildFloatScientific(
 ): T.FloatScientific.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [config]);
 	const { _integer, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatScientific$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFloatScientific$view(
 		{
@@ -5174,7 +5174,7 @@ export function buildEscapeSequenceUnicodeFixed(
 	affix: boolean = true
 ): T.EscapeSequenceUnicodeFixed.Bound {
 	const { _content } = D.buildEscapeSequenceUnicodeFixed$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequenceUnicodeFixed$view(
 		{
@@ -5194,7 +5194,7 @@ export function buildEscapeSequenceUnicodeWide(
 	affix: boolean = true
 ): T.EscapeSequenceUnicodeWide.Bound {
 	const { _content } = D.buildEscapeSequenceUnicodeWide$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequenceUnicodeWide$view(
 		{
@@ -5211,7 +5211,7 @@ export function buildEscapeSequenceHex(content: string, affix?: true): T.EscapeS
 export function buildEscapeSequenceHex(text: `\\${string}`, affix: false): T.EscapeSequenceHex.Bound;
 export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.EscapeSequenceHex.Bound {
 	const { _content } = D.buildEscapeSequenceHex$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequenceHex$view(
 		{
@@ -5234,7 +5234,7 @@ export function buildEscapeSequenceOctal(
 	affix: boolean = true
 ): T.EscapeSequenceOctal.Bound {
 	const { _content } = D.buildEscapeSequenceOctal$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequenceOctal$view(
 		{
@@ -5251,7 +5251,7 @@ export function buildEscapeSequenceLineBreak(content: string, affix?: true): T.E
 export function buildEscapeSequenceLineBreak(text: `\\${string}`, affix: false): T.EscapeSequenceLineBreak.Bound;
 export function buildEscapeSequenceLineBreak(input: string, affix: boolean = true): T.EscapeSequenceLineBreak.Bound {
 	const { _content } = D.buildEscapeSequenceLineBreak$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequenceLineBreak$view(
 		{
@@ -5268,7 +5268,7 @@ export function buildEscapeSequenceSimple(content: string, affix?: true): T.Esca
 export function buildEscapeSequenceSimple(text: `\\${string}`, affix: false): T.EscapeSequenceSimple.Bound;
 export function buildEscapeSequenceSimple(input: string, affix: boolean = true): T.EscapeSequenceSimple.Bound {
 	const { _content } = D.buildEscapeSequenceSimple$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequenceSimple$view(
 		{
@@ -5285,7 +5285,7 @@ export function buildEscapeSequenceNamed(content: string, affix?: true): T.Escap
 export function buildEscapeSequenceNamed(text: `\\${string}`, affix: false): T.EscapeSequenceNamed.Bound;
 export function buildEscapeSequenceNamed(input: string, affix: boolean = true): T.EscapeSequenceNamed.Bound {
 	const { _content } = D.buildEscapeSequenceNamed$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequenceNamed$view(
 		{
@@ -5310,7 +5310,7 @@ export function buildSimplePatternNegative<V extends Admit<T.Integer | T.Float>>
 ): T.SimplePatternNegative.Bound;
 export function buildSimplePatternNegative(value: Admit<T.Integer | T.Float>): T.SimplePatternNegative.Bound {
 	const { _value } = D.buildSimplePatternNegative$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSimplePatternNegative$view(
 		{
@@ -5338,7 +5338,7 @@ export function buildExceptClauseExceptionNamed(
 ): T.ExceptClauseExceptionNamed.Bound {
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [config]);
 	const { _value, _alias } = D.buildExceptClauseExceptionNamed$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExceptClauseExceptionNamed$view(
 		{
@@ -5362,7 +5362,7 @@ export function buildExceptClauseExceptionList(...args: unknown[]): T.ExceptClau
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Expression>>;
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionList, children);
 	const { _value } = D.buildExceptClauseExceptionList$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExceptClauseExceptionList$view(
 		{
@@ -5382,7 +5382,7 @@ export function buildExceptClauseException(
 	value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
 	const { _content } = D.buildExceptClauseException$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExceptClauseException$view(
 		{
@@ -5444,7 +5444,7 @@ export function buildParenthesizedImportList(...args: unknown[]) {
 }
 function _buildParenthesizedImportList(value: Admit<T.ImportList>): T.ParenthesizedImportList.Bound {
 	const { _import_list } = D.buildParenthesizedImportList$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParenthesizedImportList$view(
 		{
@@ -5467,7 +5467,7 @@ export function buildAssignmentUntyped<
 export function buildAssignmentUntyped(config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [config]);
 	const { _name, _value } = D.buildAssignmentUntyped$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAssignmentUntyped$view(
 		{
@@ -5496,7 +5496,7 @@ export function buildAssignmentUninitialized(
 ): T.AssignmentUninitialized.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentUninitialized, [config]);
 	const { _name, _type } = D.buildAssignmentUninitialized$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAssignmentUninitialized$view(
 		{
@@ -5524,7 +5524,7 @@ export function buildAssignmentTyped<
 export function buildAssignmentTyped(config: T.AssignmentTyped.Config): T.AssignmentTyped.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentTyped, [config]);
 	const { _name, _type, _value } = D.buildAssignmentTyped$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAssignmentTyped$view(
 		{
@@ -5573,7 +5573,7 @@ function _buildExpressionStatementTuple(
 ): T.ExpressionStatementTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
 	const { _elements, _delimiter } = D.buildExpressionStatementTuple$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExpressionStatementTuple$view(
 		{
@@ -5622,7 +5622,7 @@ function _buildWithClauseBare(
 ): T.WithClauseBare.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
 	const { _item, _delimiter } = D.buildWithClauseBare$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWithClauseBare$view(
 		{
@@ -5685,7 +5685,7 @@ export function buildWithClauseParenthesized(...args: unknown[]) {
 }
 function _buildWithClauseParenthesized(value: Admit<T.WithClauseWithItems>): T.WithClauseParenthesized.Bound {
 	const { _with_items } = D.buildWithClauseParenthesized$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWithClauseParenthesized$view(
 		{
@@ -5747,7 +5747,7 @@ export function buildSuiteInline(...args: unknown[]) {
 }
 function _buildSuiteInline(value: Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>): T.SuiteInline.Bound {
 	const { _statements } = D.buildSuiteInline$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSuiteInline$view(
 		{
@@ -5807,7 +5807,7 @@ export function buildSuiteBlock(...args: unknown[]) {
 }
 function _buildSuiteBlock(value?: Admit<T.Block>): T.SuiteBlock.Bound {
 	const { _block } = D.buildSuiteBlock$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSuiteBlock$view(
 		{
@@ -5821,7 +5821,7 @@ function _buildSuiteBlock(value?: Admit<T.Block>): T.SuiteBlock.Bound {
 }
 
 export function buildSuiteEmpty(): T.SuiteEmpty.Bound {
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSuiteEmpty$view(
 		{ $type: TSKindId.SuiteEmpty as const, $_layout: undefined },
@@ -5845,7 +5845,7 @@ export function buildNamespaceImportDeclaration(
 ): T.NamespaceImportDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.NamespaceImportDeclaration, [config]);
 	const { _module, _name } = D.buildNamespaceImportDeclaration$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamespaceImportDeclaration$view(
 		{
@@ -5873,7 +5873,7 @@ export function buildComparisonOperatorComparator(
 ): T.ComparisonOperatorComparator.Bound {
 	currentHandle()?.admit?.(TSKindId.ComparisonOperatorComparator, [config]);
 	const { _operators, _primary_expression } = D.buildComparisonOperatorComparator$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectComparisonOperatorComparator$view(
 		{
@@ -5899,7 +5899,7 @@ export function buildYieldFromClause<V extends Admit<T.Expression>>(
 ): T.YieldFromClause.Bound;
 export function buildYieldFromClause(value: Admit<T.Expression>): T.YieldFromClause.Bound {
 	const { _expression } = D.buildYieldFromClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectYieldFromClause$view(
 		{
@@ -5969,7 +5969,7 @@ export function buildCaseListPattern(...args: unknown[]) {
 }
 function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseListPattern.Bound {
 	const { _elements } = D.buildCaseListPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCaseListPattern$view(
 		{
@@ -6040,7 +6040,7 @@ export function buildCaseTuplePattern(...args: unknown[]) {
 }
 function _buildCaseTuplePattern(value?: Admit<T.CaseTuplePatternElements>): T.CaseTuplePattern.Bound {
 	const { _elements } = D.buildCaseTuplePattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCaseTuplePattern$view(
 		{
@@ -6092,7 +6092,7 @@ export function buildCaseParenthesizedPattern(...args: unknown[]) {
 }
 function _buildCaseParenthesizedPattern(value: Admit<T.CasePattern>): T.CaseParenthesizedPattern.Bound {
 	const { _pattern } = D.buildCaseParenthesizedPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCaseParenthesizedPattern$view(
 		{
@@ -6112,7 +6112,7 @@ export function buildDecoratorPlain(
 	value: Admit<T.Identifier | { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName }>
 ): T.DecoratorPlain.Bound {
 	const { _path } = D.buildDecoratorPlain$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDecoratorPlain$view(
 		{
@@ -6134,7 +6134,7 @@ export function buildDecoratorCall<
 export function buildDecoratorCall(config: T.DecoratorCall.Config): T.DecoratorCall.Bound {
 	currentHandle()?.admit?.(TSKindId.DecoratorCall, [config]);
 	const { _path, _arguments } = D.buildDecoratorCall$data(config, buildArgumentList, buildArgumentListElements);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDecoratorCall$view(
 		{
@@ -6153,7 +6153,7 @@ export function buildDecoratorExpression<V extends Admit<T.Expression>>(
 ): T.DecoratorExpression.Bound;
 export function buildDecoratorExpression(value: Admit<T.Expression>): T.DecoratorExpression.Bound {
 	const { _expression } = D.buildDecoratorExpression$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDecoratorExpression$view(
 		{
@@ -6200,7 +6200,7 @@ function _buildNames(
 ): T.Names.Bound {
 	currentHandle()?.admit?.(TSKindId.Names, elements);
 	const { _name, _delimiter } = D.buildNames$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNames$view(
 		{
@@ -6229,7 +6229,7 @@ export function buildTypeParamTypeVar<
 export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
 	const { _name, _bounds, _default } = D.buildTypeParamTypeVar$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParamTypeVar$view(
 		{
@@ -6257,7 +6257,7 @@ export function buildTypeParamTypeVarTuple<
 export function buildTypeParamTypeVarTuple(config: T.TypeParamTypeVarTuple.Config): T.TypeParamTypeVarTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [config]);
 	const { _name, _default } = D.buildTypeParamTypeVarTuple$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParamTypeVarTuple$view(
 		{
@@ -6280,7 +6280,7 @@ export function buildTypeParamParamSpec<
 export function buildTypeParamParamSpec(config: T.TypeParamParamSpec.Config): T.TypeParamParamSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [config]);
 	const { _name, _default } = D.buildTypeParamParamSpec$data(config, buildType);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParamParamSpec$view(
 		{
@@ -6301,7 +6301,7 @@ export function buildParenthesizedPattern(
 	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
 ): T.ParenthesizedPattern.Bound {
 	const { _pattern } = D.buildParenthesizedPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParenthesizedPattern$view(
 		{
@@ -6322,7 +6322,7 @@ export function buildStringStart(
 	options?: T.StringStart.Options
 ): T.StringStart.Bound {
 	const { _prefix, _quote } = D.buildStringStart$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectStringStart$view(
 		{
@@ -6355,7 +6355,7 @@ export function buildStringEnd(
 ): T.StringEnd.Bound {
 	currentHandle()?.admit?.(TSKindId.StringEnd, [config]);
 	const { _content, _quote } = D.buildStringEnd$data(options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectStringEnd$view(
 		{
@@ -6390,7 +6390,7 @@ export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Con
 		buildParametersElements,
 		buildType
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConstructorDeclaration$view(
 		{
@@ -6447,7 +6447,7 @@ export function buildBlockClassDeclaration(...args: unknown[]): T.BlockClassDecl
 	>;
 	currentHandle()?.admit?.(TSKindId.BlockClassDeclaration, children);
 	const { _statements } = D.buildBlockClassDeclaration$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBlockClassDeclaration$view(
 		{
@@ -6544,7 +6544,7 @@ export function buildSuiteBlockClassDeclaration(...args: unknown[]) {
 }
 function _buildSuiteBlockClassDeclaration(value?: Admit<T.BlockClassDeclaration>): T.SuiteBlockClassDeclaration.Bound {
 	const { _block_class_declaration } = D.buildSuiteBlockClassDeclaration$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSuiteBlockClassDeclaration$view(
 		{
@@ -6578,7 +6578,7 @@ export function buildDecoratedDefinitionClassDeclaration(
 ): T.DecoratedDefinitionClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.DecoratedDefinitionClassDeclaration, [config]);
 	const { _decorators, _definition } = D.buildDecoratedDefinitionClassDeclaration$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDecoratedDefinitionClassDeclaration$view(
 		{
@@ -6646,7 +6646,7 @@ function _buildBareTuplePattern(
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
 	const { _elements, _delimiter } = D.buildBareTuplePattern$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBareTuplePattern$view(
 		{
@@ -6668,7 +6668,7 @@ export function buildSpreadPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.SpreadPattern.Bound {
 	const { _pattern } = D.buildSpreadPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSpreadPattern$view(
 		{
@@ -6688,7 +6688,7 @@ export function buildMapSpreadPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute>
 ): T.MapSpreadPattern.Bound {
 	const { _pattern } = D.buildMapSpreadPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMapSpreadPattern$view(
 		{
@@ -6706,7 +6706,7 @@ export function buildAsPatternTarget<V extends Admit<T.Expression>>(
 ): T.AsPatternTarget.Bound;
 export function buildAsPatternTarget(value: Admit<T.Expression>): T.AsPatternTarget.Bound {
 	const { _content } = D.buildAsPatternTarget$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAsPatternTarget$view(
 		{
@@ -6733,7 +6733,7 @@ export function buildFormatExpression<
 export function buildFormatExpression(config: T.FormatExpression.Config): T.FormatExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.FormatExpression, [config]);
 	const { _expression, _debug, _conversion, _format_spec } = D.buildFormatExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFormatExpression$view(
 		{
@@ -6778,7 +6778,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		buildParametersElements,
 		buildType
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMethodDeclaration$view(
 		{

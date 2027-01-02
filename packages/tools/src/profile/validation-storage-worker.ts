@@ -20,6 +20,7 @@ export interface ValidationStorageOptions {
 	storage: NodeStorage;
 	warmup: number;
 	iterations: number;
+	listRenders?: boolean;
 }
 
 export async function sampleValidationStorage(options: ValidationStorageOptions): Promise<ValidationStorageRun> {
@@ -29,6 +30,7 @@ export async function sampleValidationStorage(options: ValidationStorageOptions)
 	await collectGarbage();
 	const baseline = process.memoryUsage();
 	const buckets: ValidationBucketSample[] = [];
+	const renders: string[] = [];
 	for (const bucket of validationBuckets) {
 		const run = (profile: RoundtripProfile) =>
 			bucket === 'read-render-parse'
@@ -46,6 +48,7 @@ export async function sampleValidationStorage(options: ValidationStorageOptions)
 			const result = await run(profile);
 			const elapsed = performance.now() - start;
 			const recorded = profile.finish();
+			if (options.listRenders === true && i === 0) renders.push(...profile.listed.map((line) => `${bucket} | ${line}`));
 			const facts = 'render' in result ? result.render : result;
 			const { total, pass, astMatchPass } = facts;
 			const fail = 'fail' in facts ? facts.fail : total - pass;
@@ -81,7 +84,7 @@ export async function sampleValidationStorage(options: ValidationStorageOptions)
 		peakRssBytes: process.resourceUsage().maxRSS * 1024,
 		...(built === undefined ? {} : { built: { chunks: built.chunks, counts: built.counts } })
 	};
-	return { grammar: options.grammar, storage: options.storage, pid: process.pid, corpus, buckets, memory };
+	return { grammar: options.grammar, storage: options.storage, pid: process.pid, corpus, buckets, ...(options.listRenders === true ? { renders } : {}), memory };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -5,7 +5,10 @@
 //! coordinate, read from its tree (object), and as the record a read of the
 //! source left it, with no tree (arena). So does each node under the root
 //! that a writer writes through its template where it stands
-//! (`SourceTable::render_through_template`).
+//! (`SourceTable::render_through_template`). One difference stands: a unit
+//! that spells a line break has no bytes of its source in a record, so where
+//! a render ends in one, the blank lines the source holds after it, which
+//! lie past the unit's node, are not written.
 #![cfg(feature = "arena")]
 
 use semmetree_core::engine::Backing as _;
@@ -28,6 +31,12 @@ struct Renders<G, N> {
     grammar: G,
     options: fn() -> ResolvedOptions,
     native: NativeRender<N>,
+}
+
+/// Whether `arena` is `object` less the blank lines that follow the line
+/// break both end in: what lies past a break-spelling unit's own node.
+fn apart_only_in_the_blank_lines_that_end_a_render(object: &str, arena: &str) -> bool {
+    arena.ends_with('\n') && object.strip_prefix(arena).is_some_and(|rest| rest.chars().all(|c| c == '\n'))
 }
 
 /// What `render` answers, or the message it panics with.
@@ -89,7 +98,8 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
             (Ok(Ok(_)), Ok(Ok(None))) => Err("records: a parse left no root of a source the parser accepts".to_owned()),
             (Ok(object), Ok(arena)) => {
                 let (object, arena) = (object?, arena?.expect("a root"));
-                if object != arena && !(name == "rust" && apart_only_beside_a_quote(&object, &arena)) && !self.apart_only_inside_a_unit(source, &object, &arena) {
+                let stated = (name == "rust" && apart_only_beside_a_quote(&object, &arena)) || (name == "go" && apart_only_in_the_blank_lines_that_end_a_render(&object, &arena));
+                if object != arena && !stated && !self.apart_only_inside_a_unit(source, &object, &arena) {
                     return Err(format!("\n object {object:?}\n arena  {arena:?}"));
                 }
                 Ok(if object == source { Outcome::AsSource } else { Outcome::Rendered })
@@ -220,6 +230,21 @@ fn every_scm_source_renders_alike_from_its_templates() {
     corpus("scm", &Renders { grammar: semmetree_scm::ScmGrammar, options: semmetree_scm::render::options::defaults, native: semmetree_scm::render::render_node_parts });
 }
 
+#[test]
+fn every_go_source_renders_alike_from_its_templates() {
+    corpus("go", &Renders { grammar: semmetree_go::GoGrammar, options: semmetree_go::render::options::defaults, native: semmetree_go::render::render_node_parts });
+}
+
+#[test]
+fn every_java_source_renders_alike_from_its_templates() {
+    corpus("java", &Renders { grammar: semmetree_java::JavaGrammar, options: semmetree_java::render::options::defaults, native: semmetree_java::render::render_node_parts });
+}
+
+#[test]
+fn every_csharp_source_renders_alike_from_its_templates() {
+    corpus("csharp", &Renders { grammar: semmetree_csharp::CsharpGrammar, options: semmetree_csharp::render::options::defaults, native: semmetree_csharp::render::render_node_parts });
+}
+
 fn children_alike<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells>(name: &str, grammar: &Renders<G, N>) {
     let mut differ = Vec::new();
     let mut written = 0;
@@ -337,6 +362,11 @@ fn a_parsed_unit_renders_alike_in_both_storages() {
     check("rust", &rust_renders(), &["(&'a mut self)", "() => {};", "foo!($/';()*()+.);", "a!('lifetime);"]);
     check("typescript", &typescript_renders(), &["function f() { return /* c */; }\n", "if (c) x()\nelse y()", "if (c) {\n  x()\n}\nelse y()", "{ /* c */ ; }", "abstract makeSound(): void;", "class A { get x( ): T { return 1 } }", "class A { get x(/* c */): T { return 1 } }"]);
     check("python", &python_renders(), &["def f():\n    a\nx = 1\n"]);
+    check("go", &go_renders(), &["package main\n\nconst a = 1\n", "\npackage main;\nconst a = 1\n", "package main\n"]);
+}
+
+fn go_renders() -> Renders<semmetree_go::GoGrammar, semmetree_go::render::AnyNode> {
+    Renders { grammar: semmetree_go::GoGrammar, options: semmetree_go::render::options::defaults, native: semmetree_go::render::render_node_parts }
 }
 
 fn rust_renders() -> Renders<semmetree_rust::RustGrammar, semmetree_rust::render::AnyNode> {

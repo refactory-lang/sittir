@@ -34,7 +34,6 @@ import { load } from '../codegen-surface.ts';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
 import {
-	type BuiltSided,
 	loadCorpusEntries,
 	loadLanguageForGrammar,
 	treeParser,
@@ -62,13 +61,15 @@ import {
 	type AccessorThrowRecord,
 	type ValidatorSkip,
 	loadAdoptingEngine,
-	parseNativeTree,
 	kindViewOf,
 	sameSpelledMeaning,
 	loadDelimiterSpellings,
 	loadFlagTokens,
 	type DelimiterSpelling,
-	type FlagTokens
+	type FlagTokens,
+	readRoot,
+	validationStorage,
+	disposeBuilt
 } from './common.ts';
 import { deriveReparseHosts } from './reparse-derive.ts';
 import { requireGrammarModule } from '../grammar-internals.ts';
@@ -787,10 +788,7 @@ export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => 
 	if (record && !isArenaNode(data)) return data;
 	const trivia = triviaOf(data);
 	if (trivia?.leading === undefined && trivia?.trailing === undefined) return data;
-	if (record) {
-		(data as unknown as BuiltSided).$update((draft) => void Object.assign(draft.$trivia, { leading: [], trailing: [] }));
-		return data;
-	}
+	if (record) return (data as unknown as { readonly $trivia: { with(sides: NodeTrivia): AnyUntypedNode } }).$trivia.with({ leading: [], trailing: [] });
 	const stored = dataOf(data) as AnyUntypedNode;
 	return markEdited({ ...stored, $_layout: { ...stored.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
 }
@@ -828,14 +826,18 @@ export function renderReparse(
 	dumpLabel?: string,
 	printReparsed = false
 ): RenderReparseOutcome {
+	const given = data;
+	let copy: AnyUntypedNode | undefined;
+	using _releasesCopy = { [Symbol.dispose]: () => disposeBuilt(copy) };
 	const rendered = measureRoundtrip(ctx.profile, 'render', () => {
 		if (typeof data === 'function') return data();
-		data = candidateData(data, ctx.triviaOf);
+		const candidate = candidateData(data, ctx.triviaOf);
+		if (candidate !== data) data = copy = candidate;
 		return ctx.render(data);
 	});
 	ctx.profile?.output(renderedKind, targetKind, rendered);
 	if (dumpLabel !== undefined) {
-		writeSync(2, `[dump-render] ${dumpLabel} data=${JSON.stringify(data)}\n`);
+		writeSync(2, `[dump-render] ${dumpLabel} data=${JSON.stringify(typeof given !== 'function' && recordOf(given) !== undefined ? (given as unknown as { $snapshot(): unknown }).$snapshot() : data)}\n`);
 		writeSync(2, `[dump-render] ${dumpLabel} rendered=${JSON.stringify(rendered)}\n`);
 	}
 	const hostKind = reparseHostKind(renderedKind, source, ctx);
@@ -1015,6 +1017,7 @@ export async function validateReadRenderParse(
 		return { grammar, ...FAILED_RUN, astMatchPass: 0, errors: [{ name: '(wrap-module-load)', message: readNode.message }], astMismatches: [], foldedMismatches: [], skips: [], excluded: [], trivia: [], spellingNormalized: [], flagReordered: [] };
 	const canonicalKindNameFromId = await loadStorageKindNameFromId(grammar);
 	const { recursive } = options;
+	const printsParsedView = recursive !== true && options.onFixture === undefined && validationStorage() === 'arena';
 	const entries = loadCorpusEntries(grammar);
 	const errors: {
 		name: string;
@@ -1073,9 +1076,11 @@ export async function validateReadRenderParse(
 			// wrappers; display names are resolved per candidate below, only at
 			// the WASM `.type` seams. Build the native read handle and walk the
 			// WRAPPED tree ONCE.
-			const handle = parseNativeTree(nativeEngine, entry.source, { adoptStyle: true });
-			const deepRoot =
-				recursive === true && handle.read ? measureRoundtrip(options.profile, 'read', () => readNode(handle, undefined, Infinity) as TypedNode) : undefined;
+			const { read, deepRoot } = measureRoundtrip(options.profile, 'read', () => {
+				const read = readRoot(nativeEngine, readNode, entry.source, { adoptStyle: true });
+				return { read, deepRoot: recursive === true && read.readable ? (read.root(Infinity) as TypedNode) : undefined };
+			});
+			using _releasesRead = read;
 			const candidatesByKind = new Map<
 				string,
 				{
@@ -1100,7 +1105,7 @@ export async function validateReadRenderParse(
 				list.push({ start, end, node, displayKind });
 				candidatesByKind.set(kind, list);
 			};
-			if (handle.read) walkWrappedTree(deepRoot ?? (readNode(handle) as TypedNode), accessorOf, visitCandidate, onAccessorThrow);
+			if (read.readable) walkWrappedTree(deepRoot ?? (read.root() as TypedNode), accessorOf, visitCandidate, onAccessorThrow);
 			const refusals = refusalsOf(entry);
 			errors.push(...refusals);
 			const testableKinds = [...candidatesByKind.keys()];
@@ -1155,7 +1160,8 @@ export async function validateReadRenderParse(
 					let data: AnyUntypedNode | undefined;
 					try {
 						const at = (cand.node as AnyUntypedNode).$_layout?.at;
-						if (recursive !== true || options.onFixture !== undefined)
+						if (printsParsedView) data = cand.node as AnyUntypedNode;
+						else if (recursive !== true || options.onFixture !== undefined)
 							data = measureRoundtrip(options.profile, 'copy', () =>
 								recursive !== true && at !== undefined
 									? materializeShallow(cand.node, accessorOf, onAccessorThrow)

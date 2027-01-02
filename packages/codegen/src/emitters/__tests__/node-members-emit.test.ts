@@ -31,8 +31,8 @@ describe('the object builders of a grammar', () => {
 
 	it("show the data by one literal: its kind's readers and the setters by name, the engine handle and the data, the receivers last", () => {
 		const view = functionBody(source, 'objectCallExpression$view');
-		expect(view).toContain('(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {');
-		for (const member of ['$link: route,', '$with: undefined as unknown as object,', 'callee: objectCallExpression$callee,', '$render: objectRender,', '$trivia: undefined as unknown as object,', '$engine: handle && objectEngine,', '$update: handleUpdate,', '$withEdits: handleWithEdits,', '[HANDLE]: handle,', '[INPUT]: data,']) expect(view).toContain(member);
+		expect(view).toContain('(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {');
+		for (const member of ['$link: route,', '$with: undefined as unknown as object,', 'callee: objectCallExpression$callee,', '$render: objectRender,', '$trivia: undefined as unknown as object,', '$engine: objectEngine,', '$update: handleUpdate,', '$withEdits: handleWithEdits,', '[HANDLE]: handle,', '[INPUT]: data,']) expect(view).toContain(member);
 		expect(view).toContain('node.$with = { callee: $with$callee, keyword: $with$keyword, operator: $with$operator, [RECEIVER]: node };');
 		expect(view).toContain('node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };');
 		expect(view).not.toMatch(/_callee|=>|withMethods|withAccessors|defineProperty/);
@@ -117,7 +117,7 @@ describe('objectViewLines', () => {
 	});
 
 	it('lets every node with a handle be searched, and gives the members of a parsed one only when its data names a position', () => {
-		expect(linesOf({})).toContain('    $query: handle && objectQuery,');
+		expect(linesOf({})).toContain('    $query: objectQuery,');
 		expect(textOf({})).not.toContain('$snapshot');
 		expect(linesOf({})).toContain('  if (data.$_layout?.at !== undefined) showPosition(node);');
 	});

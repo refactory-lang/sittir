@@ -11,6 +11,7 @@ const KIND_TERMINATOR_ONLY = 1 << 5;
 const KIND_LAYOUT_BREAKS = 1 << 6;
 const KIND_SWALLOWS_CR = 1 << 7;
 const KIND_KEEPS_TEXT = 1 << 8;
+const KIND_SPELLS_LINE_BREAK = 1 << 9;
 const BREAK_MEMBERS = ['_newline', '_blankline', '_double_blankline'];
 const LAYOUT_MEMBERS = ['_tight', '_space', '_tab', ...BREAK_MEMBERS, '_indent', '_dedent'];
 
@@ -76,6 +77,23 @@ describe('a directive, or a part of one, whose slots do not hold all of its text
 			const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 			const plan = planRenderOptions([], kindEntries, nodeMap, NO_JOINS, new Map(), indent, grammar);
 			expect(flagged(plan, kindEntries, KIND_KEEPS_TEXT)).toEqual(keeping);
+		},
+		COMPILE_TIMEOUT
+	);
+});
+
+describe('a token whose fixed text is a line break is marked as one, and a token the source gives no text is not', () => {
+	it.each([
+		['go', '\t', ['line_break']],
+		['typescript', '  ', []],
+		['python', '    ', []]
+	] as const)(
+		'%s',
+		async (grammar, indent, spelling) => {
+			const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage(grammar) });
+			const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+			const plan = planRenderOptions([], kindEntries, nodeMap, NO_JOINS, new Map(), indent, grammar);
+			expect(flagged(plan, kindEntries, KIND_SPELLS_LINE_BREAK)).toEqual(spelling);
 		},
 		COMPILE_TIMEOUT
 	);

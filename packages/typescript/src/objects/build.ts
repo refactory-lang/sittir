@@ -417,7 +417,7 @@ export function buildProgram<
 export function buildProgram(config: Partial<T.Program.Config> = {}): T.Program.Bound {
 	currentHandle()?.admit?.(TSKindId.Program, [config]);
 	const { _shebang, _statements } = D.buildProgram$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectProgram$view(
 		{
@@ -435,7 +435,7 @@ export function buildHashBangLine(content: string, affix?: true): T.HashBangLine
 export function buildHashBangLine(text: `#!${string}`, affix: false): T.HashBangLine.Bound;
 export function buildHashBangLine(input: string, affix: boolean = true): T.HashBangLine.Bound {
 	const { _content } = D.buildHashBangLine$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectHashBangLine$view(
 		{
@@ -455,7 +455,7 @@ export function buildNamespaceExport(
 	value: Admit<T.Identifier | T.String | TSKindId.DefaultKeyword>
 ): T.NamespaceExport.Bound {
 	const { _module_export_name } = D.buildNamespaceExport$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamespaceExport$view(
 		{
@@ -534,7 +534,7 @@ export function buildExportClause(...args: unknown[]) {
 }
 function _buildExportClause(value?: Admit<T.ExportSpecifiers>): T.ExportClause.Bound {
 	const { _export_specifiers } = D.buildExportClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportClause$view(
 		{
@@ -564,7 +564,7 @@ export function buildExportSpecifier<
 export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.ExportSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifier, [config]);
 	const { _type_only, _local, _name } = D.buildExportSpecifier$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportSpecifier$view(
 		{
@@ -595,7 +595,7 @@ export function buildImportStatement(
 ): T.ImportStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
 	const { _type_only, _module_specifier, _attributes, _terminator } = D.buildImportStatement$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportStatement$view(
 		{
@@ -625,7 +625,7 @@ export function buildImportClause(
 	value: Admit<T.NamespaceImport | T.NamedImports | T.ImportClauseDefaultImport>
 ): T.ImportClause.Bound {
 	const { _content } = D.buildImportClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportClause$view(
 		{
@@ -643,7 +643,7 @@ export function buildNamespaceImport<V extends Admit<T.Identifier>>(
 ): T.NamespaceImport.Bound;
 export function buildNamespaceImport(value: Admit<T.Identifier>): T.NamespaceImport.Bound {
 	const { _name } = D.buildNamespaceImport$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamespaceImport$view(
 		{
@@ -711,7 +711,7 @@ export function buildNamedImports(...args: unknown[]) {
 }
 function _buildNamedImports(value?: Admit<T.ImportSpecifiers>): T.NamedImports.Bound {
 	const { _import_specifiers } = D.buildNamedImports$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedImports$view(
 		{
@@ -741,7 +741,7 @@ export function buildImportSpecifier<
 export function buildImportSpecifier(config: T.ImportSpecifier.Config): T.ImportSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifier, [config]);
 	const { _type_only, _export, _name } = D.buildImportSpecifier$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportSpecifier$view(
 		{
@@ -797,7 +797,7 @@ function _buildImportAttribute(
 	options?: T.ImportAttribute.Options
 ): T.ImportAttribute.Bound {
 	const { _operator, _elements } = D.buildImportAttribute$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportAttribute$view(
 		{
@@ -821,7 +821,7 @@ export function buildExpressionStatement(
 	options?: T.ExpressionStatement.Options
 ): T.ExpressionStatement.Bound {
 	const { _expression, _terminator } = D.buildExpressionStatement$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExpressionStatement$view(
 		{
@@ -861,7 +861,7 @@ export function buildVariableDeclaration(...args: unknown[]): T.VariableDeclarat
 	const children = restItems(given) as unknown as NonEmptyArgs<Admit<T.VariableDeclarator>>;
 	currentHandle()?.admit?.(TSKindId.VariableDeclaration, args);
 	const { _declarators, _terminator } = D.buildVariableDeclaration$data(children, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectVariableDeclaration$view(
 		{
@@ -885,7 +885,7 @@ export function buildLexicalDeclaration(
 ): T.LexicalDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.LexicalDeclaration, [config]);
 	const { _kind, _declarators, _terminator } = D.buildLexicalDeclaration$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLexicalDeclaration$view(
 		{
@@ -910,7 +910,7 @@ export function buildUsingDeclaration(
 ): T.UsingDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config]);
 	const { _async, _declarators, _terminator } = D.buildUsingDeclaration$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUsingDeclaration$view(
 		{
@@ -952,7 +952,7 @@ export function buildStatementBlock(...args: unknown[]): T.StatementBlock.Bound 
 	const children = restItems(given) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.StatementBlock, args);
 	const { _statements, _terminator } = D.buildStatementBlock$data(children, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectStatementBlock$view(
 		{
@@ -1001,7 +1001,7 @@ export function buildElseClause(
 	>
 ): T.ElseClause.Bound {
 	const { _body } = D.buildElseClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectElseClause$view(
 		{
@@ -1031,7 +1031,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 		buildParenthesizedExpression,
 		buildElseClause
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIfStatement$view(
 		{
@@ -1053,7 +1053,7 @@ export function buildSwitchStatement<
 export function buildSwitchStatement(config: T.SwitchStatement.Config): T.SwitchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchStatement, [config]);
 	const { _value, _body } = D.buildSwitchStatement$data(config, buildParenthesizedExpression, buildSwitchBody);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSwitchStatement$view(
 		{
@@ -1082,7 +1082,7 @@ export function buildForStatement<
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
 	const { _initializer, _condition, _increment, _body } = D.buildForStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForStatement$view(
 		{
@@ -1112,7 +1112,7 @@ export function buildForInStatement<
 export function buildForInStatement(config: T.ForInStatement.Config): T.ForInStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInStatement, [config]);
 	const { _async, _target, _operator, _iterable, _body } = D.buildForInStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForInStatement$view(
 		{
@@ -1138,7 +1138,7 @@ export function buildWhileStatement<
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
 	const { _condition, _body } = D.buildWhileStatement$data(config, buildParenthesizedExpression);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWhileStatement$view(
 		{
@@ -1162,7 +1162,7 @@ export function buildDoStatement<
 export function buildDoStatement(config: T.DoStatement.Config, options?: T.DoStatement.Options): T.DoStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.DoStatement, [config]);
 	const { _body, _condition, _terminator } = D.buildDoStatement$data(config, options, buildParenthesizedExpression);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDoStatement$view(
 		{
@@ -1190,7 +1190,7 @@ export function buildTryStatement<
 export function buildTryStatement(config: Partial<T.TryStatement.Config> = {}): T.TryStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TryStatement, [config]);
 	const { _body, _handlers, _finalizer } = D.buildTryStatement$data(config, buildStatementBlock, buildFinallyClause);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTryStatement$view(
 		{
@@ -1212,7 +1212,7 @@ export function buildWithStatement<
 export function buildWithStatement(config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
 	const { _object, _body } = D.buildWithStatement$data(config, buildParenthesizedExpression);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectWithStatement$view(
 		{
@@ -1235,7 +1235,7 @@ export function buildBreakStatement(
 	options?: T.BreakStatement.Options
 ): T.BreakStatement.Bound {
 	const { _label, _terminator } = D.buildBreakStatement$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBreakStatement$view(
 		{
@@ -1258,7 +1258,7 @@ export function buildContinueStatement(
 	options?: T.ContinueStatement.Options
 ): T.ContinueStatement.Bound {
 	const { _label, _terminator } = D.buildContinueStatement$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectContinueStatement$view(
 		{
@@ -1278,7 +1278,7 @@ export function buildDebuggerStatement(
 ): T.DebuggerStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.DebuggerStatement, [config]);
 	const { _terminator } = D.buildDebuggerStatement$data(options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDebuggerStatement$view(
 		{ $type: TSKindId.DebuggerStatement as const, _terminator, $_layout: undefined },
@@ -1296,7 +1296,7 @@ export function buildReturnStatement(
 	options?: T.ReturnStatement.Options
 ): T.ReturnStatement.Bound {
 	const { _expression, _terminator } = D.buildReturnStatement$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectReturnStatement$view(
 		{
@@ -1319,7 +1319,7 @@ export function buildThrowStatement(
 	options?: T.ThrowStatement.Options
 ): T.ThrowStatement.Bound {
 	const { _expression, _terminator } = D.buildThrowStatement$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectThrowStatement$view(
 		{
@@ -1342,7 +1342,7 @@ export function buildLabeledStatement<
 export function buildLabeledStatement(config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.LabeledStatement, [config]);
 	const { _label, _body } = D.buildLabeledStatement$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLabeledStatement$view(
 		{
@@ -1367,7 +1367,7 @@ export function buildSwitchBody(...args: unknown[]): T.SwitchBody.Bound {
 	const children = restItems(args) as unknown as Admit<(T.SwitchCase | T.SwitchDefault)[]>;
 	currentHandle()?.admit?.(TSKindId.SwitchBody, children);
 	const { _cases } = D.buildSwitchBody$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSwitchBody$view(
 		{
@@ -1389,7 +1389,7 @@ export function buildSwitchCase<
 export function buildSwitchCase(config: T.SwitchCase.Config): T.SwitchCase.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchCase, [config]);
 	const { _labels, _statements } = D.buildSwitchCase$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSwitchCase$view(
 		{
@@ -1417,7 +1417,7 @@ export function buildSwitchDefault(...args: unknown[]): T.SwitchDefault.Bound {
 	>;
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const { _statements } = D.buildSwitchDefault$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSwitchDefault$view(
 		{
@@ -1439,7 +1439,7 @@ export function buildCatchClause<
 export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.CatchClause.Bound {
 	currentHandle()?.admit?.(TSKindId.CatchClause, [config]);
 	const { _catch_clause_group, _body } = D.buildCatchClause$data(config, buildStatementBlock);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCatchClause$view(
 		{
@@ -1512,7 +1512,7 @@ export function buildFinallyClause(...args: unknown[]) {
 }
 function _buildFinallyClause(value?: Admit<T.StatementBlock>): T.FinallyClause.Bound {
 	const { _body } = D.buildFinallyClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFinallyClause$view(
 		{
@@ -1532,7 +1532,7 @@ export function buildParenthesizedExpression(
 	value: Admit<T.Expression | T.SequenceExpression>
 ): T.ParenthesizedExpression.Bound {
 	const { _expression } = D.buildParenthesizedExpression$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParenthesizedExpression$view(
 		{
@@ -1550,7 +1550,7 @@ export function buildYieldExpression<V extends Admit<T.YieldExpressionDelegate |
 ): T.YieldExpression.Bound;
 export function buildYieldExpression(value?: Admit<T.YieldExpressionDelegate | T.Expression>): T.YieldExpression.Bound {
 	const { _expression } = D.buildYieldExpression$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectYieldExpression$view(
 		{
@@ -1622,7 +1622,7 @@ export function buildObject(...args: unknown[]) {
 }
 function _buildObject(value?: Admit<T.ObjectProperties>): T.Object.Bound {
 	const { _properties } = D.buildObject$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectObject$view(
 		{
@@ -1705,7 +1705,7 @@ export function buildObjectPattern(...args: unknown[]) {
 }
 function _buildObjectPattern(value?: Admit<T.ObjectPatternProperties>): T.ObjectPattern.Bound {
 	const { _properties } = D.buildObjectPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectObjectPattern$view(
 		{
@@ -1728,7 +1728,7 @@ export function buildAssignmentPattern<
 export function buildAssignmentPattern(config: T.AssignmentPattern.Config): T.AssignmentPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentPattern, [config]);
 	const { _name, _default } = D.buildAssignmentPattern$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAssignmentPattern$view(
 		{
@@ -1757,7 +1757,7 @@ export function buildObjectAssignmentPattern(
 ): T.ObjectAssignmentPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectAssignmentPattern, [config]);
 	const { _name, _default } = D.buildObjectAssignmentPattern$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectObjectAssignmentPattern$view(
 		{
@@ -1782,7 +1782,7 @@ export function buildArray(...args: unknown[]): T.Array.Bound {
 	const children = restItems(args) as unknown as Admit<((T.Expression | T.SpreadElement) | null)[]>;
 	currentHandle()?.admit?.(TSKindId.Array, children);
 	const { _elements } = D.buildArray$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArray$view(
 		{
@@ -1806,7 +1806,7 @@ export function buildArrayPattern(...args: unknown[]): T.ArrayPattern.Bound {
 	const children = restItems(args) as unknown as Admit<((T.Pattern | T.AssignmentPattern) | null)[]>;
 	currentHandle()?.admit?.(TSKindId.ArrayPattern, children);
 	const { _elements } = D.buildArrayPattern$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArrayPattern$view(
 		{
@@ -1848,7 +1848,7 @@ export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound 
 		buildClassHeritage,
 		buildClassBody
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClass$view(
 		{
@@ -1899,7 +1899,7 @@ export function buildClassDeclaration(
 		buildClassHeritage,
 		buildClassBody
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassDeclaration$view(
 		{
@@ -1931,7 +1931,7 @@ export function buildClassHeritage(
 	value: Admit<T.ClassHeritageExtendsClause | T.ImplementsClause>
 ): T.ClassHeritage.Bound {
 	const { _content } = D.buildClassHeritage$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassHeritage$view(
 		{
@@ -1972,7 +1972,7 @@ export function buildFunctionExpression(config: Partial<T.FunctionExpression.Con
 		buildFormalParameters,
 		buildStatementBlock
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFunctionExpression$view(
 		{
@@ -2031,7 +2031,7 @@ export function buildFunctionDeclaration(
 			buildFormalParameters,
 			buildStatementBlock
 		);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFunctionDeclaration$view(
 		{
@@ -2085,7 +2085,7 @@ export function buildGeneratorFunction(config: Partial<T.GeneratorFunction.Confi
 		buildFormalParameters,
 		buildStatementBlock
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGeneratorFunction$view(
 		{
@@ -2144,7 +2144,7 @@ export function buildGeneratorFunctionDeclaration(
 			buildFormalParameters,
 			buildStatementBlock
 		);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGeneratorFunctionDeclaration$view(
 		{
@@ -2186,7 +2186,7 @@ export function buildArrowFunction<
 export function buildArrowFunction(config: T.ArrowFunction.Config): T.ArrowFunction.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrowFunction, [config]);
 	const { _async, _content, _body } = D.buildArrowFunction$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArrowFunction$view(
 		{
@@ -2215,7 +2215,7 @@ export function buildNewExpression<
 export function buildNewExpression(config: T.NewExpression.Config): T.NewExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.NewExpression, [config]);
 	const { _callee, _type_arguments, _arguments } = D.buildNewExpression$data(config, buildTypeArguments, buildTypes);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNewExpression$view(
 		{
@@ -2235,7 +2235,7 @@ export function buildAwaitExpression<V extends Admit<T.Expression>>(
 ): T.AwaitExpression.Bound;
 export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpression.Bound {
 	const { _expression } = D.buildAwaitExpression$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAwaitExpression$view(
 		{
@@ -2265,7 +2265,7 @@ export function buildMemberExpression(
 ): T.MemberExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberExpression, [config]);
 	const { _object, _operator, _property } = D.buildMemberExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMemberExpression$view(
 		{
@@ -2289,7 +2289,7 @@ export function buildSubscriptExpression<
 export function buildSubscriptExpression(config: T.SubscriptExpression.Config): T.SubscriptExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.SubscriptExpression, [config]);
 	const { _object, _optional_chain, _index } = D.buildSubscriptExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSubscriptExpression$view(
 		{
@@ -2327,7 +2327,7 @@ export function buildLhsExpression(
 	>
 ): T.LhsExpression.Bound {
 	const { _content } = D.buildLhsExpression$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLhsExpression$view(
 		{
@@ -2349,7 +2349,7 @@ export function buildAssignmentExpression<
 export function buildAssignmentExpression(config: T.AssignmentExpression.Config): T.AssignmentExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentExpression, [config]);
 	const { _left, _right } = D.buildAssignmentExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAssignmentExpression$view(
 		{
@@ -2378,7 +2378,7 @@ export function buildAugmentedAssignmentExpression(
 ): T.AugmentedAssignmentExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AugmentedAssignmentExpression, [config]);
 	const { _left, _operator, _right } = D.buildAugmentedAssignmentExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAugmentedAssignmentExpression$view(
 		{
@@ -2398,7 +2398,7 @@ export function buildSpreadElement<V extends Admit<T.Expression>>(
 ): T.SpreadElement.Bound;
 export function buildSpreadElement(value: Admit<T.Expression>): T.SpreadElement.Bound {
 	const { _expression } = D.buildSpreadElement$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSpreadElement$view(
 		{
@@ -2425,7 +2425,7 @@ export function buildTernaryExpression<
 export function buildTernaryExpression(config: T.TernaryExpression.Config): T.TernaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TernaryExpression, [config]);
 	const { _condition, _consequence, _alternative } = D.buildTernaryExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTernaryExpression$view(
 		{
@@ -2446,7 +2446,7 @@ export function buildUnaryExpression<ArgumentSlot extends T.UnaryExpression.Conf
 export function buildUnaryExpression(config: T.UnaryExpression.Config): T.UnaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnaryExpression, [config]);
 	const { _operator, _argument } = D.buildUnaryExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUnaryExpression$view(
 		{
@@ -2470,7 +2470,7 @@ export function buildSequenceExpression(...args: unknown[]): T.SequenceExpressio
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Expression>>;
 	currentHandle()?.admit?.(TSKindId.SequenceExpression, children);
 	const { _expression } = D.buildSequenceExpression$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSequenceExpression$view(
 		{
@@ -2511,7 +2511,7 @@ export function buildEscapeSequence(
 	affix: boolean = true
 ): T.EscapeSequence.Bound {
 	const { _content } = D.buildEscapeSequence$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequence$view(
 		{
@@ -2534,7 +2534,7 @@ export function buildTemplateString(...args: unknown[]): T.TemplateString.Bound 
 	const children = restItems(args) as unknown as Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateSubstitution)[]>;
 	currentHandle()?.admit?.(TSKindId.TemplateString, children);
 	const { _elements } = D.buildTemplateString$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTemplateString$view(
 		{
@@ -2554,7 +2554,7 @@ export function buildTemplateSubstitution(
 	value: Admit<T.Expression | T.SequenceExpression>
 ): T.TemplateSubstitution.Bound {
 	const { _expression } = D.buildTemplateSubstitution$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTemplateSubstitution$view(
 		{
@@ -2573,7 +2573,7 @@ export function buildRegex<PatternSlot extends T.Regex.Config['pattern'], FlagsS
 export function buildRegex(config: T.Regex.Config): T.Regex.Bound {
 	currentHandle()?.admit?.(TSKindId.Regex, [config]);
 	const { _pattern, _flags } = D.buildRegex$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectRegex$view(
 		{
@@ -2613,7 +2613,7 @@ export function buildPrivatePropertyIdentifier(
 	affix: boolean = true
 ): T.PrivatePropertyIdentifier.Bound {
 	const { _content } = D.buildPrivatePropertyIdentifier$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPrivatePropertyIdentifier$view(
 		{
@@ -2637,7 +2637,7 @@ export function buildArguments(...args: unknown[]): T.Arguments.Bound {
 	const children = restItems(args) as unknown as Admit<((T.Expression | T.SpreadElement) | null)[]>;
 	currentHandle()?.admit?.(TSKindId.Arguments, children);
 	const { _elements } = D.buildArguments$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArguments$view(
 		{
@@ -2657,7 +2657,7 @@ export function buildDecorator(
 	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>
 ): T.Decorator.Bound {
 	const { _expression } = D.buildDecorator$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDecorator$view(
 		{
@@ -2691,7 +2691,7 @@ export function buildDecoratorCallExpression(
 		buildTypes,
 		buildArguments
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDecoratorCallExpression$view(
 		{
@@ -2724,7 +2724,7 @@ export function buildClassBody(...args: unknown[]): T.ClassBody.Bound {
 	const children = restItems(args) as unknown as Admit<T.ClassBodyMember[]>;
 	currentHandle()?.admit?.(TSKindId.ClassBody, children);
 	const { _members } = D.buildClassBody$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassBody$view(
 		{
@@ -2745,7 +2745,7 @@ export function buildFormalParameters(
 	value?: Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>
 ): T.FormalParameters.Bound {
 	const { _elements } = D.buildFormalParameters$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFormalParameters$view(
 		{
@@ -2798,7 +2798,7 @@ function _buildClassStaticBlock(
 	options?: T.ClassStaticBlock.Options
 ): T.ClassStaticBlock.Bound {
 	const { _terminator, _body } = D.buildClassStaticBlock$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassStaticBlock$view(
 		{
@@ -2841,7 +2841,7 @@ export function buildRestPattern(
 	>
 ): T.RestPattern.Bound {
 	const { _lhs_expression } = D.buildRestPattern$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectRestPattern$view(
 		{
@@ -2863,7 +2863,7 @@ export function buildPair<
 export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 	currentHandle()?.admit?.(TSKindId.Pair, [config]);
 	const { _key, _value } = D.buildPair$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPair$view(
 		{
@@ -2884,7 +2884,7 @@ export function buildPairPattern<
 export function buildPairPattern(config: T.PairPattern.Config): T.PairPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.PairPattern, [config]);
 	const { _key, _value } = D.buildPairPattern$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPairPattern$view(
 		{
@@ -2903,7 +2903,7 @@ export function buildComputedPropertyName<V extends Admit<T.Expression>>(
 ): T.ComputedPropertyName.Bound;
 export function buildComputedPropertyName(value: Admit<T.Expression>): T.ComputedPropertyName.Bound {
 	const { _expression } = D.buildComputedPropertyName$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectComputedPropertyName$view(
 		{
@@ -2923,7 +2923,7 @@ export function buildNonNullExpression(
 	value: Admit<T.PrimaryExpression | T.NewExpression | T.InstantiationExpression>
 ): T.NonNullExpression.Bound {
 	const { _expression } = D.buildNonNullExpression$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNonNullExpression$view(
 		{
@@ -2961,7 +2961,7 @@ export function buildFunctionSignature(
 		buildTypeParametersElements,
 		buildFormalParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFunctionSignature$view(
 		{
@@ -2995,7 +2995,7 @@ export function buildTypeAssertion<
 export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAssertion, [config]);
 	const { _type, _expression } = D.buildTypeAssertion$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeAssertion$view(
 		{
@@ -3018,7 +3018,7 @@ export function buildAsExpression<
 export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AsExpression, [config]);
 	const { _expression, _type } = D.buildAsExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAsExpression$view(
 		{
@@ -3045,7 +3045,7 @@ export function buildSatisfiesExpression<
 export function buildSatisfiesExpression(config: T.SatisfiesExpression.Config): T.SatisfiesExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.SatisfiesExpression, [config]);
 	const { _expression, _type } = D.buildSatisfiesExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSatisfiesExpression$view(
 		{
@@ -3074,7 +3074,7 @@ export function buildInstantiationExpression(
 ): T.InstantiationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.InstantiationExpression, [config]);
 	const { _function, _type_arguments } = D.buildInstantiationExpression$data(config, buildTypeArguments, buildTypes);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInstantiationExpression$view(
 		{
@@ -3105,7 +3105,7 @@ export function buildExtendsClause(...args: unknown[]): T.ExtendsClause.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.ExtendsClauseSingle>>;
 	currentHandle()?.admit?.(TSKindId.ExtendsClause, children);
 	const { _types } = D.buildExtendsClause$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExtendsClause$view(
 		{
@@ -3131,7 +3131,7 @@ export function buildExtendsClauseSingle<
 export function buildExtendsClauseSingle(config: T.ExtendsClauseSingle.Config): T.ExtendsClauseSingle.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsClauseSingle, [config]);
 	const { _value, _type_arguments } = D.buildExtendsClauseSingle$data(config, buildTypeArguments, buildTypes);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExtendsClauseSingle$view(
 		{
@@ -3162,7 +3162,7 @@ export function buildImplementsClause(...args: unknown[]): T.ImplementsClause.Bo
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.ImplementsClause, children);
 	const { _type } = D.buildImplementsClause$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImplementsClause$view(
 		{
@@ -3182,7 +3182,7 @@ export function buildAmbientDeclaration(
 	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.GlobalModuleDeclaration>
 ): T.AmbientDeclaration.Bound {
 	const { _content } = D.buildAmbientDeclaration$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAmbientDeclaration$view(
 		{
@@ -3226,7 +3226,7 @@ export function buildAbstractClassDeclaration(
 		buildClassHeritage,
 		buildClassBody
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAbstractClassDeclaration$view(
 		{
@@ -3256,7 +3256,7 @@ export function buildModule<NameSlot extends T.Module.Config['name'], BodySlot e
 export function buildModule(config: T.Module.Config): T.Module.Bound {
 	currentHandle()?.admit?.(TSKindId.Module, [config]);
 	const { _name, _body } = D.buildModule$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectModule$view(
 		{
@@ -3279,7 +3279,7 @@ export function buildInternalModule<
 export function buildInternalModule(config: T.InternalModule.Config): T.InternalModule.Bound {
 	currentHandle()?.admit?.(TSKindId.InternalModule, [config]);
 	const { _name, _body } = D.buildInternalModule$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInternalModule$view(
 		{
@@ -3315,7 +3315,7 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 		buildInterfaceBody,
 		buildObjectTypeContent
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInterfaceDeclaration$view(
 		{
@@ -3357,7 +3357,7 @@ export function buildExtendsTypeClause(...args: unknown[]): T.ExtendsTypeClause.
 	>;
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, children);
 	const { _type } = D.buildExtendsTypeClause$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExtendsTypeClause$view(
 		{
@@ -3379,7 +3379,7 @@ export function buildEnumDeclaration<
 export function buildEnumDeclaration(config: T.EnumDeclaration.Config): T.EnumDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclaration, [config]);
 	const { _const, _name, _body } = D.buildEnumDeclaration$data(config, buildEnumBody, buildEnumBodyElements);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEnumDeclaration$view(
 		{
@@ -3449,7 +3449,7 @@ export function buildEnumBody(...args: unknown[]) {
 }
 function _buildEnumBody(value?: Admit<T.EnumBodyElements>): T.EnumBody.Bound {
 	const { _elements } = D.buildEnumBody$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEnumBody$view(
 		{
@@ -3472,7 +3472,7 @@ export function buildEnumAssignment<
 export function buildEnumAssignment(config: T.EnumAssignment.Config): T.EnumAssignment.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumAssignment, [config]);
 	const { _name, _value } = D.buildEnumAssignment$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEnumAssignment$view(
 		{
@@ -3509,7 +3509,7 @@ export function buildTypeAliasDeclaration(
 		buildTypeParameters,
 		buildTypeParametersElements
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeAliasDeclaration$view(
 		{
@@ -3552,7 +3552,7 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 	currentHandle()?.admit?.(TSKindId.RequiredParameter, [config]);
 	const { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } =
 		D.buildRequiredParameter$data(config, buildDecorator, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectRequiredParameter$view(
 		{
@@ -3587,7 +3587,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 	currentHandle()?.admit?.(TSKindId.OptionalParameter, [config]);
 	const { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } =
 		D.buildOptionalParameter$data(config, buildDecorator, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectOptionalParameter$view(
 		{
@@ -3611,7 +3611,7 @@ export function buildTypeAnnotation<V extends Admit<T.Type>>(
 ): T.TypeAnnotation.Bound;
 export function buildTypeAnnotation(value: Admit<T.Type>): T.TypeAnnotation.Bound {
 	const { _type } = D.buildTypeAnnotation$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeAnnotation$view(
 		{
@@ -3629,7 +3629,7 @@ export function buildAsserts<V extends Admit<T.TypePredicate | T.Identifier | TS
 ): T.Asserts.Bound;
 export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKindId.This>): T.Asserts.Bound {
 	const { _content } = D.buildAsserts$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAsserts$view(
 		{
@@ -3676,7 +3676,7 @@ export function buildAssertsAnnotation(...args: unknown[]) {
 }
 function _buildAssertsAnnotation(value: Admit<T.Asserts>): T.AssertsAnnotation.Bound {
 	const { _asserts } = D.buildAssertsAnnotation$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAssertsAnnotation$view(
 		{
@@ -3698,7 +3698,7 @@ export function buildTupleParameter<
 export function buildTupleParameter(config: T.TupleParameter.Config): T.TupleParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleParameter, [config]);
 	const { _name, _type } = D.buildTupleParameter$data(config, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTupleParameter$view(
 		{
@@ -3721,7 +3721,7 @@ export function buildOptionalTupleParameter<
 export function buildOptionalTupleParameter(config: T.OptionalTupleParameter.Config): T.OptionalTupleParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.OptionalTupleParameter, [config]);
 	const { _name, _type } = D.buildOptionalTupleParameter$data(config, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectOptionalTupleParameter$view(
 		{
@@ -3740,7 +3740,7 @@ export function buildOptionalType<V extends Admit<T.Type>>(
 ): T.OptionalType.Bound;
 export function buildOptionalType(value: Admit<T.Type>): T.OptionalType.Bound {
 	const { _type } = D.buildOptionalType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectOptionalType$view(
 		{
@@ -3758,7 +3758,7 @@ export function buildRestType<V extends Admit<T.Type>>(
 ): T.RestType.Bound;
 export function buildRestType(value: Admit<T.Type>): T.RestType.Bound {
 	const { _type } = D.buildRestType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectRestType$view(
 		{
@@ -3790,7 +3790,7 @@ export function buildConstructorType(config: T.ConstructorType.Config): T.Constr
 		buildTypeParametersElements,
 		buildFormalParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConstructorType$view(
 		{
@@ -3818,7 +3818,7 @@ export function buildTemplateType<V extends Admit<T.Type>>(
 ): T.TemplateType.Bound;
 export function buildTemplateType(value: Admit<T.Type>): T.TemplateType.Bound {
 	const { _type } = D.buildTemplateType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTemplateType$view(
 		{
@@ -3841,7 +3841,7 @@ export function buildTemplateLiteralType(...args: unknown[]): T.TemplateLiteralT
 	const children = restItems(args) as unknown as Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>;
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, children);
 	const { _elements } = D.buildTemplateLiteralType$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTemplateLiteralType$view(
 		{
@@ -3861,7 +3861,7 @@ export function buildInferType<
 export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
 	currentHandle()?.admit?.(TSKindId.InferType, [config]);
 	const { _name, _bounds } = D.buildInferType$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInferType$view(
 		{
@@ -3895,7 +3895,7 @@ export function buildConditionalType<
 export function buildConditionalType(config: T.ConditionalType.Config): T.ConditionalType.Bound {
 	currentHandle()?.admit?.(TSKindId.ConditionalType, [config]);
 	const { _check_type, _extends_type, _consequence, _alternative } = D.buildConditionalType$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConditionalType$view(
 		{
@@ -3920,7 +3920,7 @@ export function buildGenericType<
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
 	const { _type, _type_arguments } = D.buildGenericType$data(config, buildTypeArguments, buildTypes);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGenericType$view(
 		{
@@ -3943,7 +3943,7 @@ export function buildTypePredicate<
 export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.TypePredicate, [config]);
 	const { _parameter, _type } = D.buildTypePredicate$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypePredicate$view(
 		{
@@ -3996,7 +3996,7 @@ export function buildTypePredicateAnnotation(...args: unknown[]) {
 }
 function _buildTypePredicateAnnotation(value: Admit<T.TypePredicate>): T.TypePredicateAnnotation.Bound {
 	const { _type_predicate } = D.buildTypePredicateAnnotation$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypePredicateAnnotation$view(
 		{
@@ -4031,7 +4031,7 @@ export function buildTypeQueryMemberExpression(
 ): T.TypeQueryMemberExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeQueryMemberExpression, [config]);
 	const { _object, _operator, _property } = D.buildTypeQueryMemberExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeQueryMemberExpression$view(
 		{
@@ -4061,7 +4061,7 @@ export function buildTypeQuerySubscriptExpression(
 ): T.TypeQuerySubscriptExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeQuerySubscriptExpression, [config]);
 	const { _object, _optional_chain, _index } = D.buildTypeQuerySubscriptExpression$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeQuerySubscriptExpression$view(
 		{
@@ -4095,7 +4095,7 @@ export function buildTypeQueryInstantiationExpression(
 		buildTypeArguments,
 		buildTypes
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeQueryInstantiationExpression$view(
 		{
@@ -4137,7 +4137,7 @@ export function buildTypeQuery(
 	>
 ): T.TypeQuery.Bound {
 	const { _expression } = D.buildTypeQuery$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeQuery$view(
 		{
@@ -4157,7 +4157,7 @@ export function buildIndexTypeQuery(
 	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
 ): T.IndexTypeQuery.Bound {
 	const { _type } = D.buildIndexTypeQuery$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIndexTypeQuery$view(
 		{
@@ -4179,7 +4179,7 @@ export function buildLookupType<
 export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound {
 	currentHandle()?.admit?.(TSKindId.LookupType, [config]);
 	const { _object_type, _index_type } = D.buildLookupType$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLookupType$view(
 		{
@@ -4216,7 +4216,7 @@ export function buildLiteralType(
 	>
 ): T.LiteralType.Bound {
 	const { _content } = D.buildLiteralType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLiteralType$view(
 		{
@@ -4234,7 +4234,7 @@ export function buildParenthesizedType<V extends Admit<T.Type>>(
 ): T.ParenthesizedType.Bound;
 export function buildParenthesizedType(value: Admit<T.Type>): T.ParenthesizedType.Bound {
 	const { _type } = D.buildParenthesizedType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParenthesizedType$view(
 		{
@@ -4292,7 +4292,7 @@ export function buildTypeArguments(...args: unknown[]) {
 }
 function _buildTypeArguments(value: Admit<T.Types>): T.TypeArguments.Bound {
 	const { _types } = D.buildTypeArguments$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeArguments$view(
 		{
@@ -4385,7 +4385,7 @@ export function buildObjectType(...args: unknown[]) {
 }
 function _buildObjectType(value?: Admit<T.ObjectTypeContent>): T.ObjectType.Bound {
 	const { _members } = D.buildObjectType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectObjectType$view(
 		{
@@ -4425,7 +4425,7 @@ export function buildCallSignature(config: Partial<T.CallSignature.Config> = {})
 		buildTypeParametersElements,
 		buildFormalParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCallSignature$view(
 		{
@@ -4455,7 +4455,7 @@ export function buildPropertySignature(config: T.PropertySignature.Config): T.Pr
 	currentHandle()?.admit?.(TSKindId.PropertySignature, [config]);
 	const { _accessibility_modifier, _static, _override, _readonly, _name, _optional, _type } =
 		D.buildPropertySignature$data(config, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPropertySignature$view(
 		{
@@ -4521,7 +4521,7 @@ export function buildTypeParameters(...args: unknown[]) {
 }
 function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypeParameters.Bound {
 	const { _elements } = D.buildTypeParameters$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParameters$view(
 		{
@@ -4552,7 +4552,7 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 		config,
 		buildDefaultType
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParameter$view(
 		{
@@ -4575,7 +4575,7 @@ export function buildDefaultType<V extends Admit<T.Type>>(
 ): T.DefaultType.Bound;
 export function buildDefaultType(value: Admit<T.Type>): T.DefaultType.Bound {
 	const { _type } = D.buildDefaultType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectDefaultType$view(
 		{
@@ -4594,7 +4594,7 @@ export function buildConstraint<V extends Admit<T.Type>>(
 ): T.Constraint.Bound;
 export function buildConstraint(value: Admit<T.Type>, options?: T.Constraint.Options): T.Constraint.Bound {
 	const { _operator, _type } = D.buildConstraint$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConstraint$view(
 		{
@@ -4627,7 +4627,7 @@ export function buildConstructSignature(config: Partial<T.ConstructSignature.Con
 		buildFormalParameters,
 		buildTypeAnnotation
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConstructSignature$view(
 		{
@@ -4664,7 +4664,7 @@ export function buildIndexSignature<
 export function buildIndexSignature(config: T.IndexSignature.Config): T.IndexSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.IndexSignature, [config]);
 	const { _readonly, _name, _index_type, _type } = D.buildIndexSignature$data(config, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectIndexSignature$view(
 		{
@@ -4685,7 +4685,7 @@ export function buildArrayType<V extends Admit<T.PrimaryType>>(
 ): T.ArrayType.Bound;
 export function buildArrayType(value: Admit<T.PrimaryType>): T.ArrayType.Bound {
 	const { _element } = D.buildArrayType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArrayType$view(
 		{
@@ -4765,7 +4765,7 @@ export function buildTupleType(...args: unknown[]) {
 }
 function _buildTupleType(value?: Admit<T.TupleTypeMembers>): T.TupleType.Bound {
 	const { _tuple_type_members } = D.buildTupleType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTupleType$view(
 		{
@@ -4791,7 +4791,7 @@ export function buildReadonlyType<V extends Admit<T.PrimaryType | T.ReadonlyType
 ): T.ReadonlyType.Bound;
 export function buildReadonlyType(value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>): T.ReadonlyType.Bound {
 	const { _type } = D.buildReadonlyType$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectReadonlyType$view(
 		{
@@ -4823,7 +4823,7 @@ export function buildFunctionType(config: T.FunctionType.Config): T.FunctionType
 		buildTypeParametersElements,
 		buildFormalParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFunctionType$view(
 		{
@@ -4885,7 +4885,7 @@ function _buildExportSpecifiers(
 ): T.ExportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifiers, elements);
 	const { _item, _delimiter } = D.buildExportSpecifiers$data(elements, options, buildExportSpecifier);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportSpecifiers$view(
 		{
@@ -4935,7 +4935,7 @@ function _buildImportSpecifiers(
 ): T.ImportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifiers, elements);
 	const { _item, _delimiter } = D.buildImportSpecifiers$data(elements, options, buildImportSpecifier);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportSpecifiers$view(
 		{
@@ -4987,7 +4987,7 @@ function _buildFormalParametersElements(
 ): T.FormalParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, elements);
 	const { _item, _delimiter } = D.buildFormalParametersElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFormalParametersElements$view(
 		{
@@ -5009,7 +5009,7 @@ export function buildEnumBodyElementName(
 	value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>
 ): T.EnumBodyElementName.Bound {
 	const { _name } = D.buildEnumBodyElementName$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEnumBodyElementName$view(
 		{
@@ -5056,7 +5056,7 @@ function _buildEnumBodyElements(
 ): T.EnumBodyElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumBodyElements, elements);
 	const { _item, _delimiter } = D.buildEnumBodyElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEnumBodyElements$view(
 		{
@@ -5105,7 +5105,7 @@ function _buildTypes(
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
 	const { _item, _delimiter } = D.buildTypes$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypes$view(
 		{
@@ -5154,7 +5154,7 @@ function _buildTypeParametersElements(
 ): T.TypeParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParametersElements, elements);
 	const { _item, _delimiter } = D.buildTypeParametersElements$data(elements, options, buildTypeParameter);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTypeParametersElements$view(
 		{
@@ -5218,7 +5218,7 @@ function _buildTupleTypeMembers(
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
 	const { _item, _delimiter } = D.buildTupleTypeMembers$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectTupleTypeMembers$view(
 		{
@@ -5238,7 +5238,7 @@ export function buildImportClauseGroup<V extends Admit<T.NamespaceImport | T.Nam
 ): T.ImportClauseGroup.Bound;
 export function buildImportClauseGroup(value: Admit<T.NamespaceImport | T.NamedImports>): T.ImportClauseGroup.Bound {
 	const { _content } = D.buildImportClauseGroup$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportClauseGroup$view(
 		{
@@ -5260,7 +5260,7 @@ export function buildCatchClauseGroup<
 export function buildCatchClauseGroup(config: T.CatchClauseGroup.Config): T.CatchClauseGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.CatchClauseGroup, [config]);
 	const { _parameter, _type } = D.buildCatchClauseGroup$data(config, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCatchClauseGroup$view(
 		{
@@ -5282,7 +5282,7 @@ export function buildGetAccessorSignature(
 ): T.GetAccessorSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.GetAccessorSignature, [config]);
 	const { _type } = D.buildGetAccessorSignature$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGetAccessorSignature$view(
 		{
@@ -5351,7 +5351,7 @@ export function buildGlobalModuleDeclaration(...args: unknown[]) {
 }
 function _buildGlobalModuleDeclaration(value?: Admit<T.StatementBlock>): T.GlobalModuleDeclaration.Bound {
 	const { _body } = D.buildGlobalModuleDeclaration$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGlobalModuleDeclaration$view(
 		{
@@ -5391,7 +5391,7 @@ export function buildModuleBlock(...args: unknown[]): T.ModuleBlock.Bound {
 	const children = restItems(given) as unknown as Admit<(T.Statement | T.GlobalModuleDeclaration)[]>;
 	currentHandle()?.admit?.(TSKindId.ModuleBlock, args);
 	const { _statements, _terminator } = D.buildModuleBlock$data(children, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectModuleBlock$view(
 		{
@@ -5449,7 +5449,7 @@ function _buildImportAttributeElements(
 ): T.ImportAttributeElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttributeElements, elements);
 	const { _item, _delimiter } = D.buildImportAttributeElements$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportAttributeElements$view(
 		{
@@ -5473,7 +5473,7 @@ export function buildReexportSpecifier<
 export function buildReexportSpecifier(config: T.ReexportSpecifier.Config): T.ReexportSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ReexportSpecifier, [config]);
 	const { _type_only, _export, _name } = D.buildReexportSpecifier$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectReexportSpecifier$view(
 		{
@@ -5528,7 +5528,7 @@ function _buildReexportSpecifiers(
 ): T.ReexportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ReexportSpecifiers, elements);
 	const { _item, _delimiter } = D.buildReexportSpecifiers$data(elements, options, buildReexportSpecifier);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectReexportSpecifiers$view(
 		{
@@ -5603,7 +5603,7 @@ export function buildReexportClause(...args: unknown[]) {
 }
 function _buildReexportClause(value?: Admit<T.ReexportSpecifiers>): T.ReexportClause.Bound {
 	const { _specifiers } = D.buildReexportClause$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectReexportClause$view(
 		{
@@ -5668,7 +5668,7 @@ function _buildImportTypeAttributes(
 	options?: T.ImportTypeAttributes.Options
 ): T.ImportTypeAttributes.Bound {
 	const { _elements, _trailing_comma } = D.buildImportTypeAttributes$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportTypeAttributes$view(
 		{
@@ -5701,7 +5701,7 @@ export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound
 		buildTypeArguments,
 		buildTypes
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportType$view(
 		{
@@ -5732,7 +5732,7 @@ export function buildMappedTypeTypeParameter(
 ): T.MappedTypeTypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.MappedTypeTypeParameter, [config]);
 	const { _name, _bounds } = D.buildMappedTypeTypeParameter$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMappedTypeTypeParameter$view(
 		{
@@ -5753,7 +5753,7 @@ export function buildMappedTypeReadonlyToken(
 	value?: Admit<TSKindId.Dash | TSKindId.Plus>
 ): T.MappedTypeReadonlyToken.Bound {
 	const { _sign } = D.buildMappedTypeReadonlyToken$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMappedTypeReadonlyToken$view(
 		{ $type: TSKindId.MappedTypeReadonlyToken as const, _sign, $_layout: undefined },
@@ -5769,7 +5769,7 @@ export function buildMappedTypeQuestionToken(
 	value?: Admit<TSKindId.Dash | TSKindId.Plus>
 ): T.MappedTypeQuestionToken.Bound {
 	const { _sign } = D.buildMappedTypeQuestionToken$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMappedTypeQuestionToken$view(
 		{ $type: TSKindId.MappedTypeQuestionToken as const, _sign, $_layout: undefined },
@@ -5804,7 +5804,7 @@ export function buildMappedType(config: T.MappedType.Config, options?: T.MappedT
 	currentHandle()?.admit?.(TSKindId.MappedType, [config]);
 	const { _readonly_token, _type_parameter, _name_type, _question_token, _type, _terminator, _members } =
 		D.buildMappedType$data(config, options, buildTypeAnnotation, buildObjectTypeContent);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMappedType$view(
 		{
@@ -5843,7 +5843,7 @@ export function buildConstructorDeclaration(
 		buildFormalParameters,
 		buildStatementBlock
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConstructorDeclaration$view(
 		{
@@ -5880,7 +5880,7 @@ export function buildConstructorSignature(
 		buildDecorator,
 		buildFormalParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectConstructorSignature$view(
 		{
@@ -5901,7 +5901,7 @@ export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern |
 ): T.ForBinding.Bound;
 export function buildForBinding(value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>): T.ForBinding.Bound {
 	const { _name } = D.buildForBinding$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForBinding$view(
 		{
@@ -5978,7 +5978,7 @@ function _buildObjectTypeContent(
 ): T.ObjectTypeContent.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectTypeContent, elements);
 	const { _item, _separator, _delimiter } = D.buildObjectTypeContent$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectObjectTypeContent$view(
 		{
@@ -5998,7 +5998,7 @@ export function buildCommentLine(content: string, affix?: true): T.CommentLine.B
 export function buildCommentLine(text: `//${string}`, affix: false): T.CommentLine.Bound;
 export function buildCommentLine(input: string, affix: boolean = true): T.CommentLine.Bound {
 	const { _content } = D.buildCommentLine$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCommentLine$view(
 		{
@@ -6015,7 +6015,7 @@ export function buildCommentBlock(content: string, affix?: true): T.CommentBlock
 export function buildCommentBlock(text: `/*${string}*/`, affix: false): T.CommentBlock.Bound;
 export function buildCommentBlock(input: string, affix: boolean = true): T.CommentBlock.Bound {
 	const { _content } = D.buildCommentBlock$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	const node = objectCommentBlock$view(
 		{
@@ -6035,7 +6035,7 @@ export function buildLiteralTypeNegativeNumber<V extends Admit<T.Number>>(
 ): T.LiteralTypeNegativeNumber.Bound;
 export function buildLiteralTypeNegativeNumber(value: Admit<T.Number>): T.LiteralTypeNegativeNumber.Bound {
 	const { _value } = D.buildLiteralTypeNegativeNumber$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectLiteralTypeNegativeNumber$view(
 		{
@@ -6057,7 +6057,7 @@ export function buildNumberHex(
 	options?: T.NumberHex.Options
 ): T.NumberHex.Bound {
 	const { _radix_prefix, _content } = D.buildNumberHex$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberHex$view(
 		{
@@ -6124,7 +6124,7 @@ export function buildNumberFloatPoint(
 ): T.NumberFloatPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.NumberFloatPoint, [config]);
 	const { _integer, _fraction, _marker, _exponent_sign, _exponent } = D.buildNumberFloatPoint$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberFloatPoint$view(
 		{
@@ -6177,7 +6177,7 @@ export function buildNumberFloatLeadingPoint(
 ): T.NumberFloatLeadingPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.NumberFloatLeadingPoint, [config]);
 	const { _fraction, _marker, _exponent_sign, _exponent } = D.buildNumberFloatLeadingPoint$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberFloatLeadingPoint$view(
 		{
@@ -6236,7 +6236,7 @@ export function buildNumberFloatScientific(
 ): T.NumberFloatScientific.Bound {
 	currentHandle()?.admit?.(TSKindId.NumberFloatScientific, [config]);
 	const { _integer, _marker, _exponent_sign, _exponent } = D.buildNumberFloatScientific$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberFloatScientific$view(
 		{
@@ -6269,7 +6269,7 @@ export function buildNumberLegacyOctal(
 	affix: boolean = true
 ): T.NumberLegacyOctal.Bound {
 	const { _content } = D.buildNumberLegacyOctal$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberLegacyOctal$view(
 		{
@@ -6302,7 +6302,7 @@ export function buildNumberBinary(
 	options?: T.NumberBinary.Options
 ): T.NumberBinary.Bound {
 	const { _radix_prefix, _content } = D.buildNumberBinary$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberBinary$view(
 		{
@@ -6325,7 +6325,7 @@ export function buildNumberOctal(
 	options?: T.NumberOctal.Options
 ): T.NumberOctal.Bound {
 	const { _radix_prefix, _content } = D.buildNumberOctal$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberOctal$view(
 		{
@@ -6349,7 +6349,7 @@ export function buildNumberBigintHex(
 	affix: boolean = true
 ): T.NumberBigintHex.Bound {
 	const { _content } = D.buildNumberBigintHex$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberBigintHex$view(
 		{
@@ -6372,7 +6372,7 @@ export function buildNumberBigintBinary(
 	affix: boolean = true
 ): T.NumberBigintBinary.Bound {
 	const { _content } = D.buildNumberBigintBinary$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberBigintBinary$view(
 		{
@@ -6395,7 +6395,7 @@ export function buildNumberBigintOctal(
 	affix: boolean = true
 ): T.NumberBigintOctal.Bound {
 	const { _content } = D.buildNumberBigintOctal$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberBigintOctal$view(
 		{
@@ -6418,7 +6418,7 @@ export function buildNumberBigintDecimal(
 	affix: boolean = true
 ): T.NumberBigintDecimal.Bound {
 	const { _content } = D.buildNumberBigintDecimal$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNumberBigintDecimal$view(
 		{
@@ -6440,7 +6440,7 @@ export function buildBinaryExpressionIn<
 export function buildBinaryExpressionIn(config: T.BinaryExpressionIn.Config): T.BinaryExpressionIn.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryExpressionIn, [config]);
 	const { _left, _right } = D.buildBinaryExpressionIn$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBinaryExpressionIn$view(
 		{
@@ -6469,7 +6469,7 @@ export function buildBinaryExpressionDefault(
 ): T.BinaryExpressionDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryExpressionDefault, [config]);
 	const { _left, _operator, _right } = D.buildBinaryExpressionDefault$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectBinaryExpressionDefault$view(
 		{
@@ -6504,7 +6504,7 @@ export function buildClassBodyMemberMethod(
 		options,
 		buildDecorator
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassBodyMemberMethod$view(
 		{
@@ -6535,7 +6535,7 @@ export function buildClassBodyMemberMethodSig(
 	options?: T.ClassBodyMemberMethodSig.Options
 ): T.ClassBodyMemberMethodSig.Bound {
 	const { _method_signature, _terminator } = D.buildClassBodyMemberMethodSig$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassBodyMemberMethodSig$view(
 		{
@@ -6564,7 +6564,7 @@ export function buildClassBodyMemberDeclaration(
 	options?: T.ClassBodyMemberDeclaration.Options
 ): T.ClassBodyMemberDeclaration.Bound {
 	const { _member, _terminator } = D.buildClassBodyMemberDeclaration$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassBodyMemberDeclaration$view(
 		{
@@ -6587,7 +6587,7 @@ export function buildImportStatementClause<
 export function buildImportStatementClause(config: T.ImportStatementClause.Config): T.ImportStatementClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportStatementClause, [config]);
 	const { _import_clause, _source } = D.buildImportStatementClause$data(config, buildImportClause);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportStatementClause$view(
 		{
@@ -6613,7 +6613,7 @@ export function buildYieldExpressionDelegate<V extends Admit<T.Expression>>(
 ): T.YieldExpressionDelegate.Bound;
 export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.YieldExpressionDelegate.Bound {
 	const { _expression } = D.buildYieldExpressionDelegate$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectYieldExpressionDelegate$view(
 		{
@@ -6635,7 +6635,7 @@ export function buildExportStatementNamespaceExport(
 	options?: T.ExportStatementNamespaceExport.Options
 ): T.ExportStatementNamespaceExport.Bound {
 	const { _name, _terminator } = D.buildExportStatementNamespaceExport$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportStatementNamespaceExport$view(
 		{
@@ -6668,7 +6668,7 @@ export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.
 		buildTypes,
 		buildArguments
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCallExpressionCall$view(
 		{
@@ -6705,7 +6705,7 @@ export function buildCallExpressionTemplateCall(
 ): T.CallExpressionTemplateCall.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionTemplateCall, [config]);
 	const { _callee, _arguments } = D.buildCallExpressionTemplateCall$data(config, buildTemplateString);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCallExpressionTemplateCall$view(
 		{
@@ -6738,7 +6738,7 @@ export function buildCallExpressionMember(config: T.CallExpressionMember.Config)
 		buildTypes,
 		buildArguments
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCallExpressionMember$view(
 		{
@@ -6770,7 +6770,7 @@ export function buildStringDouble(...args: unknown[]): T.StringDouble.Bound {
 	const children = restItems(args) as unknown as Admit<(T.UnescapedDoubleStringFragment | T.EscapeSequence)[]>;
 	currentHandle()?.admit?.(TSKindId.StringDouble, children);
 	const { _elements } = D.buildStringDouble$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectStringDouble$view(
 		{
@@ -6793,7 +6793,7 @@ export function buildStringSingle(...args: unknown[]): T.StringSingle.Bound {
 	const children = restItems(args) as unknown as Admit<(T.UnescapedSingleStringFragment | T.EscapeSequence)[]>;
 	currentHandle()?.admit?.(TSKindId.StringSingle, children);
 	const { _elements } = D.buildStringSingle$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectStringSingle$view(
 		{
@@ -6814,7 +6814,7 @@ export function buildUpdateExpressionPostfix(
 ): T.UpdateExpressionPostfix.Bound {
 	currentHandle()?.admit?.(TSKindId.UpdateExpressionPostfix, [config]);
 	const { _argument, _operator } = D.buildUpdateExpressionPostfix$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUpdateExpressionPostfix$view(
 		{
@@ -6834,7 +6834,7 @@ export function buildUpdateExpressionPrefix<ArgumentSlot extends T.UpdateExpress
 export function buildUpdateExpressionPrefix(config: T.UpdateExpressionPrefix.Config): T.UpdateExpressionPrefix.Bound {
 	currentHandle()?.admit?.(TSKindId.UpdateExpressionPrefix, [config]);
 	const { _operator, _argument } = D.buildUpdateExpressionPrefix$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectUpdateExpressionPrefix$view(
 		{
@@ -6853,7 +6853,7 @@ export function buildArrowFunctionParameter<V extends Admit<T.Identifier>>(
 ): T.ArrowFunctionParameter.Bound;
 export function buildArrowFunctionParameter(value: Admit<T.Identifier>): T.ArrowFunctionParameter.Bound {
 	const { _parameter } = D.buildArrowFunctionParameter$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectArrowFunctionParameter$view(
 		{
@@ -6884,7 +6884,7 @@ export function buildClassHeritageExtendsClause(
 		buildExtendsClause,
 		buildImplementsClause
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectClassHeritageExtendsClause$view(
 		{
@@ -6927,7 +6927,7 @@ export function buildImportClauseDefaultImport(
 ): T.ImportClauseDefaultImport.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportClauseDefaultImport, [config]);
 	const { _identifier, _import_clause_group } = D.buildImportClauseDefaultImport$data(config, buildImportClauseGroup);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportClauseDefaultImport$view(
 		{
@@ -6964,7 +6964,7 @@ export function buildVariableDeclaratorPlain(
 ): T.VariableDeclaratorPlain.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableDeclaratorPlain, [config]);
 	const { _name, _type, _value } = D.buildVariableDeclaratorPlain$data(config, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectVariableDeclaratorPlain$view(
 		{
@@ -6994,7 +6994,7 @@ export function buildVariableDeclaratorDefinite(
 ): T.VariableDeclaratorDefinite.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableDeclaratorDefinite, [config]);
 	const { _name, _type } = D.buildVariableDeclaratorDefinite$data(config, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectVariableDeclaratorDefinite$view(
 		{
@@ -7048,7 +7048,7 @@ export function buildForDeclarationFunctionScoped(...args: unknown[]) {
 }
 function _buildForDeclarationFunctionScoped(value: Admit<T.ForBinding>): T.ForDeclarationFunctionScoped.Bound {
 	const { _declarators } = D.buildForDeclarationFunctionScoped$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForDeclarationFunctionScoped$view(
 		{
@@ -7080,7 +7080,7 @@ export function buildForDeclarationBlockScoped(
 ): T.ForDeclarationBlockScoped.Bound {
 	currentHandle()?.admit?.(TSKindId.ForDeclarationBlockScoped, [config]);
 	const { _kind, _declarators, _terminator } = D.buildForDeclarationBlockScoped$data(config, options, buildForBinding);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForDeclarationBlockScoped$view(
 		{
@@ -7112,7 +7112,7 @@ export function buildForDeclarationDisposable(
 ): T.ForDeclarationDisposable.Bound {
 	currentHandle()?.admit?.(TSKindId.ForDeclarationDisposable, [config]);
 	const { _async, _declarators, _terminator } = D.buildForDeclarationDisposable$data(config, options, buildForBinding);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForDeclarationDisposable$view(
 		{
@@ -7137,7 +7137,7 @@ export function buildForInitializerBlockScoped(
 ): T.ForInitializerBlockScoped.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerBlockScoped, [config]);
 	const { _kind, _declarators } = D.buildForInitializerBlockScoped$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForInitializerBlockScoped$view(
 		{
@@ -7168,7 +7168,7 @@ export function buildForInitializerFunctionScoped(...args: unknown[]): T.ForInit
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.VariableDeclarator>>;
 	currentHandle()?.admit?.(TSKindId.ForInitializerFunctionScoped, children);
 	const { _declarators } = D.buildForInitializerFunctionScoped$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForInitializerFunctionScoped$view(
 		{
@@ -7196,7 +7196,7 @@ export function buildForInitializerDisposable(
 ): T.ForInitializerDisposable.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerDisposable, [config]);
 	const { _async, _declarators } = D.buildForInitializerDisposable$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectForInitializerDisposable$view(
 		{
@@ -7261,7 +7261,7 @@ function _buildSetterParameters(
 	options?: T.SetterParameters.Options
 ): T.SetterParameters.Bound {
 	const { _parameter, _trailing_comma } = D.buildSetterParameters$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSetterParameters$view(
 		{
@@ -7289,7 +7289,7 @@ export function buildSetterParameter(config: T.SetterParameter.Config): T.Setter
 		buildDecorator,
 		buildTypeAnnotation
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectSetterParameter$view(
 		{
@@ -7347,7 +7347,7 @@ export function buildMethodDefinitionPlain(config: T.MethodDefinitionPlain.Confi
 		buildFormalParameters,
 		buildStatementBlock
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMethodDefinitionPlain$view(
 		{
@@ -7391,7 +7391,7 @@ export function buildMethodDefinitionGetter(config: T.MethodDefinitionGetter.Con
 		config,
 		buildStatementBlock
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMethodDefinitionGetter$view(
 		{
@@ -7423,7 +7423,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		buildSetterParameters,
 		buildStatementBlock
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMethodDefinitionSetter$view(
 		{
@@ -7467,7 +7467,7 @@ export function buildMethodSignaturePlain(config: T.MethodSignaturePlain.Config)
 		_parameters,
 		_return_type
 	} = D.buildMethodSignaturePlain$data(config, buildTypeParameters, buildTypeParametersElements, buildFormalParameters);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMethodSignaturePlain$view(
 		{
@@ -7506,7 +7506,7 @@ export function buildMethodSignatureGetter<
 export function buildMethodSignatureGetter(config: T.MethodSignatureGetter.Config): T.MethodSignatureGetter.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodSignatureGetter, [config]);
 	const { _accessibility_modifier, _static, _override, _name, _type } = D.buildMethodSignatureGetter$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMethodSignatureGetter$view(
 		{
@@ -7535,7 +7535,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 		config,
 		buildSetterParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMethodSignatureSetter$view(
 		{
@@ -7565,7 +7565,7 @@ export function buildImportAliasEntityName(
 ): T.ImportAliasEntityName.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAliasEntityName, [config]);
 	const { _name, _path, _terminator } = D.buildImportAliasEntityName$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportAliasEntityName$view(
 		{
@@ -7597,7 +7597,7 @@ export function buildImportAliasExternalModuleReference(
 ): T.ImportAliasExternalModuleReference.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAliasExternalModuleReference, [config]);
 	const { _type_only, _name, _module, _terminator } = D.buildImportAliasExternalModuleReference$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImportAliasExternalModuleReference$view(
 		{
@@ -7643,7 +7643,7 @@ export function buildAbstractMethodSignaturePlain(
 		buildTypeParametersElements,
 		buildFormalParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAbstractMethodSignaturePlain$view(
 		{
@@ -7695,7 +7695,7 @@ export function buildAbstractMethodSignatureGetter(
 ): T.AbstractMethodSignatureGetter.Bound {
 	currentHandle()?.admit?.(TSKindId.AbstractMethodSignatureGetter, [config]);
 	const { _accessibility_modifier, _override, _name, _type } = D.buildAbstractMethodSignatureGetter$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAbstractMethodSignatureGetter$view(
 		{
@@ -7725,7 +7725,7 @@ export function buildAbstractMethodSignatureSetter(
 		config,
 		buildSetterParameters
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAbstractMethodSignatureSetter$view(
 		{
@@ -7770,7 +7770,7 @@ export function buildPublicFieldDefinitionPlain(
 		_type,
 		_value
 	} = D.buildPublicFieldDefinitionPlain$data(config, buildDecorator, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPublicFieldDefinitionPlain$view(
 		{
@@ -7811,7 +7811,7 @@ export function buildPublicFieldDefinitionAccessor(
 	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionAccessor, [config]);
 	const { _attributes, _accessibility_modifier, _static, _abstract, _override, _name, _type, _value } =
 		D.buildPublicFieldDefinitionAccessor$data(config, buildDecorator, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPublicFieldDefinitionAccessor$view(
 		{
@@ -7854,7 +7854,7 @@ export function buildPublicFieldDefinitionAccessorDefinite(
 	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionAccessorDefinite, [config]);
 	const { _attributes, _accessibility_modifier, _override, _name, _type } =
 		D.buildPublicFieldDefinitionAccessorDefinite$data(config, buildDecorator, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPublicFieldDefinitionAccessorDefinite$view(
 		{
@@ -7922,7 +7922,7 @@ function _buildObjectProperties(
 ): T.ObjectProperties.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectProperties, elements);
 	const { _item, _delimiter } = D.buildObjectProperties$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectObjectProperties$view(
 		{
@@ -7981,7 +7981,7 @@ function _buildObjectPatternProperties(
 ): T.ObjectPatternProperties.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectPatternProperties, elements);
 	const { _item, _delimiter } = D.buildObjectPatternProperties$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectObjectPatternProperties$view(
 		{
@@ -8011,7 +8011,7 @@ export function buildExportDeclarationNamed(
 		buildExportClause,
 		buildExportSpecifiers
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportDeclarationNamed$view(
 		{
@@ -8051,7 +8051,7 @@ export function buildExportDeclarationFrom(
 		buildReexportClause,
 		buildReexportSpecifiers
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportDeclarationFrom$view(
 		{
@@ -8087,7 +8087,7 @@ export function buildExportDeclarationNamespace(
 ): T.ExportDeclarationNamespace.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
 	const { _type_only, _names, _source, _terminator } = D.buildExportDeclarationNamespace$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportDeclarationNamespace$view(
 		{
@@ -8113,7 +8113,7 @@ export function buildExportDeclarationAll(
 ): T.ExportDeclarationAll.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationAll, [config]);
 	const { _type_only, _source, _terminator } = D.buildExportDeclarationAll$data(config, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportDeclarationAll$view(
 		{
@@ -8145,7 +8145,7 @@ export function buildExportAssignmentDefault(
 ): T.ExportAssignmentDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportAssignmentDefault, [config]);
 	const { _attributes, _value, _terminator } = D.buildExportAssignmentDefault$data(config, options, buildDecorator);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportAssignmentDefault$view(
 		{
@@ -8169,7 +8169,7 @@ export function buildExportAssignmentEquals(
 	options?: T.ExportAssignmentEquals.Options
 ): T.ExportAssignmentEquals.Bound {
 	const { _value, _terminator } = D.buildExportAssignmentEquals$data(value, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportAssignmentEquals$view(
 		{
@@ -8197,7 +8197,7 @@ export function buildExportedDeclarationPlain(
 ): T.ExportedDeclarationPlain.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportedDeclarationPlain, [config]);
 	const { _attributes, _declaration } = D.buildExportedDeclarationPlain$data(config, buildDecorator);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportedDeclarationPlain$view(
 		{
@@ -8225,7 +8225,7 @@ export function buildExportedDeclarationDefault(
 ): T.ExportedDeclarationDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportedDeclarationDefault, [config]);
 	const { _attributes, _declaration } = D.buildExportedDeclarationDefault$data(config, buildDecorator);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectExportedDeclarationDefault$view(
 		{
@@ -8281,7 +8281,7 @@ export function buildReceiverParameterDeclaration(
 	currentHandle()?.admit?.(TSKindId.ReceiverParameterDeclaration, [config]);
 	const { _attributes, _accessibility_modifier, _override, _readonly, _type, _value } =
 		D.buildReceiverParameterDeclaration$data(config, buildDecorator, buildTypeAnnotation);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectReceiverParameterDeclaration$view(
 		{
@@ -8317,7 +8317,7 @@ export function buildFormalParametersElementsReceiver(
 		config,
 		buildReceiverParameterDeclaration
 	);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFormalParametersElementsReceiver$view(
 		{
@@ -8406,7 +8406,7 @@ function _buildFormalParametersElementsReceiverGroup(
 	value?: Admit<T.FormalParametersElements>
 ): T.FormalParametersElementsReceiverGroup.Bound {
 	const { _elements } = D.buildFormalParametersElementsReceiverGroup$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFormalParametersElementsReceiverGroup$view(
 		{
@@ -8452,7 +8452,7 @@ export function buildQualifiedIdentifier<
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
 	const { _qualifier, _name } = D.buildQualifiedIdentifier$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectQualifiedIdentifier$view(
 		{
@@ -8545,7 +8545,7 @@ export function buildInterfaceBody(...args: unknown[]) {
 }
 function _buildInterfaceBody(value?: Admit<T.ObjectTypeContent>): T.InterfaceBody.Bound {
 	const { _members } = D.buildInterfaceBody$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectInterfaceBody$view(
 		{
@@ -8600,7 +8600,7 @@ function _buildOrTypeExpression(
 ): T.OrTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, elements);
 	const { _types, _delimiter } = D.buildOrTypeExpression$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectOrTypeExpression$view(
 		{
@@ -8651,7 +8651,7 @@ function _buildAndTypeExpression(
 ): T.AndTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, elements);
 	const { _types, _delimiter } = D.buildAndTypeExpression$data(elements, options);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAndTypeExpression$view(
 		{
