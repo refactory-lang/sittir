@@ -577,10 +577,18 @@ fn side_render<T: Render + TriviaSeam>(entries: &[TriviaEntry<T>], between: Layo
 }
 
 impl<T: Render + TriviaSeam> NodeTrivia<T> {
+    /// Whether a comment trails the owner on its own line.
+    fn comment_trails(&self) -> bool {
+        self.trailing.as_deref().unwrap_or(&[]).iter().take_while(|entry| !entry.breaks()).any(|entry| !entry.is_layout())
+    }
+
     /// Leading entries, before the owner renders. Each layout entry takes the
     /// place of the join at its gap; where none stands, an entry joins the
     /// next entry, or the owner, on its line.
     pub fn render_leading(&self, w: &mut dyn RenderSink) -> RenderResult {
+        if self.comment_trails() {
+            w.trailing_follows(true);
+        }
         let leading = self.leading.as_deref().unwrap_or(&[]);
         let ends_in_entry = leading.last().is_some_and(|entry| !entry.is_layout());
         // A held comment leaves the gap before its owner with it.
@@ -602,6 +610,9 @@ impl<T: Render + TriviaSeam> NodeTrivia<T> {
     /// joining the one before it on its line; the seam the owner left (its
     /// after edge) is written after them.
     pub fn render_trailing(&self, w: &mut dyn RenderSink) -> RenderResult {
+        if self.comment_trails() {
+            w.trailing_follows(false);
+        }
         let trailing = self.trailing.as_deref().unwrap_or(&[]);
         let own = trailing.iter().position(TriviaEntry::breaks).unwrap_or(trailing.len());
         let (same_line, own_line) = trailing.split_at(own);

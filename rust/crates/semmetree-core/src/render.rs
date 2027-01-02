@@ -1084,6 +1084,13 @@ pub trait RenderSink {
     fn within_side(&mut self, begins: bool) {
         let _ = begins;
     }
+    /// Says that a node about to be rendered has a comment trailing it on its
+    /// own line (`true`), and then that the comment is next (`false`). Where
+    /// a line may end behind closing texts, a sink holds no comment written in
+    /// between: it would leave its line ahead of that one, or behind it.
+    fn trailing_follows(&mut self, follows: bool) {
+        let _ = follows;
+    }
     /// Render the entries of an inner side. A sink holds the last of them
     /// where it ends its line and follows code, so that the closing texts a
     /// line may end behind (`ResolvedOptions::line_may_end_after`) are written

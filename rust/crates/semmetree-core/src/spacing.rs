@@ -288,6 +288,8 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     indent_floor: usize,
     /// Whether the text written last is a leaf's.
     after_leaf: bool,
+    /// The nodes being rendered that a comment trails (`trailing_follows`).
+    trailed: u32,
     /// The brackets open in the output, counted where a line may end only
     /// inside them (`ResolvedOptions::newline_outside`).
     brackets: u32,
@@ -748,6 +750,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             held_levels: 0,
             indent_floor: 0,
             after_leaf: false,
+            trailed: 0,
             brackets: 0,
             line_end_held: None,
             leaf_trailing: None,
@@ -2130,7 +2133,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// the bracket's content and stays inside it. A leaf whose text ends in
     /// a bracket is a value.
     fn comment_to_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<Option<DeferredRun>, crate::render::RenderError> {
-        let holds = if self.lines_end_in_brackets_only() { self.brackets == 0 } else { !self.closing().is_empty() };
+        let holds = if self.lines_end_in_brackets_only() { self.brackets == 0 } else { !self.closing().is_empty() && self.trailed == 0 };
         if !holds || !self.behind_code() || (!self.after_leaf && matches!(self.last, Some('(' | '[' | '{'))) {
             return Ok(None);
         }
@@ -2791,6 +2794,10 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         let held = comment.is_some();
         self.held.extend(comment);
         Ok(held)
+    }
+
+    fn trailing_follows(&mut self, follows: bool) {
+        self.trailed = if follows { self.trailed + 1 } else { self.trailed.saturating_sub(1) };
     }
 
     fn hold_leading_comments(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {

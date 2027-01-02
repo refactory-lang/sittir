@@ -1592,6 +1592,12 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         }
     }
 
+    fn trailing_follows(&mut self, follows: bool) {
+        if let Some(w) = self.live() {
+            w.trailing_follows(follows);
+        }
+    }
+
     fn hold_leading_comments(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, RenderError> {
         match self.live() {
             Some(w) => w.hold_leading_comments(render),
