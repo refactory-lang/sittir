@@ -1025,8 +1025,13 @@ macro_rules! napi_engine {
             /// (`ArenaChunks::keep_output`): `[text, words, slots]`. `words`
             /// is empty for a print that keeps nothing. Else it starts with
             /// the output's entry, one hold of which is the caller's, how
-            /// many records follow, the output's length in bytes and the
-            /// flanks a read of it as a file would stamp (`Flanks::word`):
+            /// many records follow, the output's length in bytes, the
+            /// flanks a read of it as a file would stamp (`Flanks::word`) and
+            /// what its places leave open: 1 where the print wrote bytes of
+            /// a source in no one piece (`Placed::uncopied`), 2 more where it
+            /// copied some to two places (`ArenaChunks::output_copies_twice`)
+            /// and 4 more where a record it wrote through a frame of its own
+            /// has no place below (`Placed::unplaced`):
             /// then three words for each record the print wrote through a
             /// frame of its own, its address and where its own bytes start
             /// and end in the output; then five for each
@@ -2694,10 +2699,12 @@ pub fn keep_published<G: crate::arena::RecordGrammar>(env: &napi::Env, engine: &
         left => crate::layout_kinds::Flanks::beside(out, crate::types::narrow(out.len() - left), crate::types::narrow(placed.end.min(out.len()))),
     };
     let records = whole(frames.len()).ok_or_else(|| napi::Error::from_reason("more records than a word counts"))?;
+    let open = u32::from(placed.uncopied) + 4 * u32::from(placed.unplaced);
     let kept = engine.built_mut().keep_output(out, placed, spelling).map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    let open = open + 2 * u32::from(engine.built_mut().output_copies_twice());
     settle_done(*env, engine.arena_mut());
     let Some(entry) = kept else { return Ok((Vec::new(), Vec::new())) };
-    let answer = [entry.0, records, length, flanks.word()];
+    let answer = [entry.0, records, length, flanks.word(), open];
     Ok((answer.into_iter().chain(frames.into_iter().flatten()).chain(values).collect(), slots))
 }
 

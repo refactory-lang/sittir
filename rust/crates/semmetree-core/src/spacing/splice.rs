@@ -340,15 +340,17 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// Records where each changed node the slice went on through lies
     /// (`place_of`).
     fn place_joined(&mut self) {
-        let (Some(copied), Some(placed)) = (&self.copied, &self.w.copies) else { return };
-        if self.joined.is_empty() {
+        let Some(placed) = self.w.copies.as_mut().filter(|_| !self.joined.is_empty()) else { return };
+        let Some(copied) = &self.copied else {
+            placed.unplaced = true;
             return;
-        }
+        };
         let copied: Vec<_> = copied.iter().map(|&(copy, before)| placed.copies[copy].after(before)).collect();
         for (node, span, fills) in self.joined.drain(..) {
             let run = fills.run;
-            if let Some(out) = place_of(&copied, self.source, span, fills) {
-                self.w.place_node(node, out, run);
+            match place_of(&copied, self.source, span, fills) {
+                Some(out) => self.w.place_node(node, out, run),
+                None => self.w.leave_unplaced(),
             }
         }
     }

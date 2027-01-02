@@ -358,6 +358,9 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     /// While a trailing run defers, the records written into its buffer as
     /// entries (`DeferredRun::entries`).
     deferring_entries: Vec<WrittenNode>,
+    /// The copies written into its buffer (`DeferredRun::copies`), while a
+    /// render asks for where they land.
+    deferring_copies: Vec<Copied>,
     /// Where each run deferred so far ends in the output, once it is written
     /// there, while a render asks for where changed nodes land.
     run_ends: Vec<Option<usize>>,
@@ -549,6 +552,9 @@ struct DeferredRun<'a> {
     /// The records written as entries into `text`, each with the bytes of it
     /// that are its own.
     entries: Vec<WrittenNode>,
+    /// The bytes copied from a source as they are, each where it stands in
+    /// `text`.
+    copies: Vec<Copied>,
     /// Its place in `SpacingWriter::run_ends`, while the writer records
     /// copies.
     place: Option<usize>,
@@ -720,6 +726,30 @@ pub struct Placed {
     /// Whether the print wrote a line break inside a token whose bytes it
     /// copied from no source: the facts of those bytes are nowhere kept.
     pub token_breaks: bool,
+    /// Whether the print wrote bytes of a source that none of `copies` holds
+    /// as they stood together there: a slice whose lines moved or whose line
+    /// breaks are spelled anew, one held back in a trailing run, or an
+    /// `ERROR`'s text. Without any, each node written as it was lies in one
+    /// copy, save for the blanks it starts or ends with beside what was
+    /// written anew, which the print may have left out as layout.
+    pub uncopied: bool,
+    /// Whether the print wrote a record through a frame of its own that
+    /// `frames` has no place for: one of no bytes, or one that started or
+    /// ended where the writer can't tell. An output of no bytes leaves none,
+    /// and a record whose bytes went out with those of the base slice around
+    /// it was not written.
+    pub unplaced: bool,
+}
+
+impl Placed {
+    /// Adds `copy`, written last: to the copy before it, where it follows
+    /// that in the source and in the output.
+    fn copy(&mut self, copy: Copied) {
+        match self.copies.last_mut().filter(|last| last.from + last.len == copy.from && last.out + last.len == copy.out) {
+            Some(last) => last.len += copy.len,
+            None => self.copies.push(copy),
+        }
+    }
 }
 
 /// Copies of a print in the order of their source addresses, no two of which
@@ -957,6 +987,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             joined: 0,
             last_own: None,
             deferring_entries: Vec::new(),
+            deferring_copies: Vec::new(),
             run_ends: Vec::new(),
             writing_run: None,
             ends_with: Vec::new(),
@@ -1102,7 +1133,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             let out = &mut placed.frames[node].out;
             out.end = self.run_ends[run].unwrap_or(out.start);
         }
+        let written = placed.frames.len();
         placed.frames.retain(|node| node.out.start < node.out.end);
+        placed.unplaced |= placed.frames.len() < written;
+        placed.unplaced &= self.inner.written() != Some(0);
         Some(placed)
     }
 
@@ -1237,6 +1271,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// one would have been written after the run.
     fn run_held(&self) -> Option<usize> {
         self.deferred.last()?.place
+    }
+
+    /// Records that a record written has no place (`Placed::unplaced`).
+    fn leave_unplaced(&mut self) {
+        if let Some(placed) = self.copies.as_mut() {
+            placed.unplaced = true;
+        }
     }
 
     /// Records that `node` lies at `out` of the output, and, with `run`, that
@@ -1524,11 +1565,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let from = self.enter_run(run, &text);
         let text = &text[from..];
         let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| is_blank(byte)).count()];
-        self.copying = self.copies.as_ref().and_then(|_| run.copies_from(start + from, body));
+        let copy = self.copies.as_ref().and_then(|_| run.copies_from(start + from, body));
         self.in_run = true;
-        self.write_chunk(body, run_write(run.split, &exact, from));
+        self.write_copy(copy, body.len(), |w| w.write_chunk(body, run_write(run.split, &exact, from)));
         self.in_run = false;
-        self.copying = None;
         if !body.is_empty() {
             self.trailing_accepts = LayoutKinds::ALL;
         }
@@ -1590,11 +1630,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let start = run.at;
         let (text, exact) = run.text(run.end.max(run.at));
         let from = self.enter_run(&mut run, &text);
-        self.copying = self.copies.as_ref().and_then(|_| run.copies_from(start + from, &text[from..]));
+        let copy = self.copies.as_ref().and_then(|_| run.copies_from(start + from, &text[from..]));
         self.in_run = true;
-        self.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from));
+        self.write_copy(copy, text.len() - from, |w| w.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from)));
         self.in_run = false;
-        self.copying = None;
         self.fill_indent = None;
     }
 
@@ -1659,11 +1698,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Where written text goes: the output, or the buffer of a deferred run.
     fn emit(&mut self, s: &[u8]) {
         let own = self.followed(s, false);
+        if own.is_none() {
+            self.note_copy(s);
+        }
         let Some(buffer) = self.deferring.as_mut() else {
-            let Some((first, end)) = own else {
-                self.note_copy(s);
-                return self.inner.text(s);
-            };
+            let Some((first, end)) = own else { return self.inner.text(s) };
             if first > 0 {
                 self.inner.text(&s[..first]);
             }
@@ -1695,6 +1734,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// render's newline spells otherwise (`DeferredRun::exact`).
     fn emit_exact(&mut self, s: &[u8]) {
         let own = self.followed(s, true);
+        let announced = self.copying.is_some();
+        self.note_copy(s);
+        let copied = announced && self.copying.is_none();
+        if let Some(placed) = self.copies.as_mut() {
+            placed.token_breaks |= !copied && s.iter().any(|&byte| matches!(byte, b'\n' | b'\r'));
+        }
         if let Some(buffer) = self.deferring.as_mut() {
             if self.newline != "\n" && s.contains(&b'\n') {
                 self.deferring_exact.push(buffer.len()..buffer.len() + s.len());
@@ -1704,19 +1749,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                 self.mark_first(None);
                 self.note_end(None);
             }
-            if let Some(placed) = self.copies.as_mut() {
-                placed.token_breaks |= s.iter().any(|&byte| matches!(byte, b'\n' | b'\r'));
-            }
         } else {
-            if let Some(placed) = self.copies.as_mut() {
-                let copied = self.copying.is_some_and(|(_, at, len)| at == s.as_ptr() as usize && len == s.len());
-                placed.token_breaks |= !copied && s.iter().any(|&byte| matches!(byte, b'\n' | b'\r'));
-            }
             let at = self.inner.written();
             if let Some((first, _)) = own {
                 self.mark_first(at.map(|at| at + first));
             }
-            self.note_copy(s);
             self.inner.exact(s);
             if let Some((_, end)) = own {
                 self.note_end(at.map(|at| at + end));
@@ -1732,23 +1769,37 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         (!gap.is_empty() && (self.newline == "\n" || !gap.contains(&b'\n'))).then_some((at, at, gap.len()))
     }
 
+    /// Has `write` write the bytes of a source that `copy` announces
+    /// (`copying`), which are to hold `own` bytes of a node or a base slice.
+    /// Where none are announced, they are fewer, or `write` recorded no copy
+    /// of them (`note_copy`), some of its own are in none
+    /// (`Placed::uncopied`).
+    fn write_copy(&mut self, copy: Option<(usize, usize, usize)>, own: usize, write: impl FnOnce(&mut Self)) {
+        self.copying = copy.filter(|_| self.copies.is_some());
+        write(self);
+        let left = self.copying.take();
+        if let Some(placed) = self.copies.as_mut() {
+            let copied = copy.filter(|_| left.is_none()).map_or(0, |(.., len)| len);
+            placed.uncopied |= copied < own;
+        }
+    }
+
     /// Records `s`, about to be appended, as bytes copied from a source
-    /// when it is the text a run announced (`copying`): with the copy before
-    /// it, where it follows that in the source and in the output.
+    /// when it is the text a run announced (`copying`), where it will stand
+    /// in the output or in the buffer of a deferred run.
     fn note_copy(&mut self, s: &[u8]) {
         let Some((from, at, len)) = self.copying else { return };
         if at != s.as_ptr() as usize || len != s.len() {
             return;
         }
         self.copying = None;
-        let out = self.inner.written();
-        if let (Some(placed), Some(out)) = (self.copies.as_mut(), out) {
-            match placed.copies.last_mut().filter(|copy| copy.from + copy.len == from && copy.out + copy.len == out) {
-                Some(copy) => copy.len += len,
-                None => placed.copies.push(Copied { from, out, len }),
-            }
-        } else {
-            self.copies = None;
+        if let Some(buffer) = &self.deferring {
+            self.deferring_copies.push(Copied { from, out: buffer.len(), len });
+            return;
+        }
+        match (self.copies.as_mut(), self.inner.written()) {
+            (Some(placed), Some(out)) => placed.copy(Copied { from, out, len }),
+            _ => self.copies = None,
         }
     }
 
@@ -1893,7 +1944,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             if let Some(place) = run.place {
                 self.run_ends[place] = self.last_own.map(|(end, ..)| end);
             }
-            self.place_entries(&run.entries, from, text);
+            self.place_written(&run, from, text);
             self.tail.clone_from(&run.tail);
             last = Some(run);
         }
@@ -1933,17 +1984,28 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.write_as(s, Write::Layout);
     }
 
-    /// Records where each of `entries`, the records written into the buffer
-    /// of a deferred run, stands in the output, which `text`, that buffer
-    /// from its byte `from` on, now ends with. None where the output spells a
-    /// line break of it otherwise.
-    fn place_entries(&mut self, entries: &[WrittenNode], from: usize, text: &[u8]) {
-        if entries.is_empty() || (self.newline != "\n" && text.contains(&b'\n')) {
-            return;
-        }
-        let Some(start) = self.inner.written().and_then(|end| end.checked_sub(text.len())) else { return };
+    /// Records where each record and copy written into the buffer of the
+    /// deferred `run` stands in the output, which `text`, that buffer from
+    /// its byte `from` on, now ends with. None where the output spells a line
+    /// break of it otherwise: the bytes copied are then in no copy.
+    fn place_written(&mut self, run: &DeferredRun<'_>, from: usize, text: &[u8]) {
+        let end = self.inner.written();
         let Some(placed) = self.copies.as_mut() else { return };
-        placed.frames.extend(entries.iter().filter(|entry| entry.out.start >= from).map(|entry| WrittenNode { node: entry.node, out: start + entry.out.start - from..start + entry.out.end - from }));
+        let respelled = self.newline != "\n" && text.contains(&b'\n');
+        let Some(start) = end.and_then(|end| end.checked_sub(text.len())).filter(|_| !respelled) else {
+            placed.uncopied |= !run.copies.is_empty();
+            placed.unplaced |= !run.entries.is_empty();
+            placed.token_breaks |= !run.copies.is_empty() && respelled;
+            return;
+        };
+        placed.unplaced |= run.entries.iter().any(|entry| entry.out.start < from);
+        placed.frames.extend(run.entries.iter().filter(|entry| entry.out.start >= from).map(|entry| WrittenNode { node: entry.node, out: start + entry.out.start - from..start + entry.out.end - from }));
+        for copy in &run.copies {
+            match copy.out.checked_sub(from) {
+                Some(at) => placed.copy(Copied { out: start + at, ..*copy }),
+                None => placed.uncopied = true,
+            }
+        }
     }
 
     /// Records what the text just written ends with: its last character, and
@@ -2558,6 +2620,9 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn error_text_bytes(&mut self, s: &[u8], facts: &crate::byte_facts::ByteFacts) -> crate::render::RenderResult {
+        if let Some(placed) = self.copies.as_mut() {
+            placed.uncopied |= !s.is_empty();
+        }
         if !self.splits(facts.spelling(), s) {
             return crate::render::RenderSink::text_bytes(self, s);
         }
@@ -2915,15 +2980,16 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
 
     fn slice(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> crate::render::RenderResult {
         let sources = self.sources.ok_or_else(|| coord.unknown())?;
-        let (text, exact) = self.copied(coord, coord.located(sources)?, sources);
+        let (source, span) = coord.located(sources)?;
+        let (text, exact) = self.copied(coord, (source, span), sources);
         let kind = crate::render::RenderSink::kind_of(self, coord);
         self.open_leaf(kind);
         self.probe_slice(coord);
-        if let (std::borrow::Cow::Borrowed(as_is), None) = (&text, &exact) {
-            self.copying = (!as_is.is_empty()).then_some((as_is.as_ptr() as usize, as_is.as_ptr() as usize, as_is.len()));
-        }
-        self.close_leaf(kind, &text, Write::of(exact.as_deref()));
-        self.copying = None;
+        let copy = match (&text, &exact) {
+            (std::borrow::Cow::Borrowed(as_is), None) if !as_is.is_empty() => Some((as_is.as_ptr() as usize, as_is.as_ptr() as usize, as_is.len())),
+            _ => None,
+        };
+        self.write_copy(copy, span.range().len(), |w| w.close_leaf(kind, &text, Write::of(exact.as_deref())));
         self.moved_depth(coord, sources, !text.is_empty());
         Ok(())
     }
@@ -2959,6 +3025,8 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             let end = self.last_own.and_then(|(end, _, frames)| (frames > self.frames.len()).then_some(end)).or(run.and(frame.start));
             if let (Some(node), true, Some(start), Some(end)) = (frame.named, frame.live, frame.start.filter(|&start| start != usize::MAX), end) {
                 self.place_node(node, start..end, run);
+            } else if frame.named.is_some() && frame.live && self.deferring.is_none() {
+                self.leave_unplaced();
             }
         }
     }
@@ -3111,6 +3179,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         let run = self.deferring.take().unwrap_or_default();
         let exact = std::mem::take(&mut self.deferring_exact);
         let entries = std::mem::take(&mut self.deferring_entries);
+        let copies = std::mem::take(&mut self.deferring_copies);
         let end = self.seam.map(|_| (self.seam_strength, self.held_payload(), self.holds_entry() && !self.held_breaks()));
         let line_end = self.line_end_held.filter(|_| end.is_some());
         let glued = (self.glued_open.take() == Some(true), std::mem::take(&mut self.glued));
@@ -3121,7 +3190,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         if !run.is_empty() {
             let place = self.copies.is_some().then_some(self.run_ends.len());
             self.run_ends.extend(place.map(|_| None));
-            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact, entries, place });
+            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact, entries, copies, place });
         }
         Ok(())
     }
@@ -4565,6 +4634,140 @@ mod sink_tests {
         let kept: &[u32] = if [LINE_BREAK, BLOCK].contains(&kind) { &[2] } else { &[2, 3] };
         let facts = crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Crlf, kept);
         written_as(None, Some(&Beside { source, kind, last, facts }), &options, &mut |w| w.slice((&coord).into()).unwrap())
+    }
+
+    /// What `f` writes of `sources` with a writer that records copies, how
+    /// many bytes those hold, and whether it says that bytes of a source are
+    /// in none of them (`Placed::uncopied`).
+    fn recorded(sources: &dyn crate::render::SourceTable, f: impl FnOnce(&mut dyn RenderSink)) -> (String, usize, bool) {
+        let (out, placed) = placed_in("\n", sources, f);
+        (out, placed.copies.iter().map(|copy| copy.len).sum(), placed.uncopied)
+    }
+
+    /// What `f` writes of `sources` with a writer that records copies, for an
+    /// output that spells its line breaks `newline`, and what that writer
+    /// leaves beside it.
+    fn placed_in(newline: &str, sources: &dyn crate::render::SourceTable, f: impl FnOnce(&mut dyn RenderSink)) -> (String, Placed) {
+        use crate::options::KindFlags;
+        const FLAGS: &[KindFlags] = &[KindFlags::NONE, KindFlags::SWALLOWS_CR, KindFlags::LAYOUT_BREAKS, KindFlags::NONE];
+        let options = crate::options::ResolvedOptions { newline: newline.to_owned(), kind_flags: FLAGS, ..crate::options::ResolvedOptions::default() };
+        let mut out = Vec::new();
+        let mut spelled = crate::output::Spelled { out: &mut out, newline: newline.as_bytes() };
+        let mut w = SpacingWriter::new(&mut spelled, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ").with_sources(sources).with_options(&options).with_copies();
+        f(&mut w);
+        w.finish().unwrap();
+        let placed = w.take_copies().expect("what it copied");
+        (String::from_utf8(out).unwrap(), placed)
+    }
+
+    /// The node over the bytes `start..end` of the one source there is.
+    fn over(start: u32, end: u32) -> crate::slot::NodeCoordinate {
+        crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex::ROOT, crate::types::NodeIndex(1), crate::types::Span { start, end })
+    }
+
+    #[test]
+    fn a_writer_says_whether_bytes_of_a_source_are_in_none_of_its_copies() {
+        use crate::line_endings::BreakSpelling::{Crlf, Lf};
+        let tokens = |source, breaks| Tokens { source, facts: crate::byte_facts::ByteFacts::holding(breaks, &[]) };
+        let lines = tokens("a {\nb", Lf);
+        let sliced = |w: &mut dyn RenderSink, start, end| w.slice((&over(start, end)).into()).unwrap();
+        let indented = |end: u32| {
+            recorded(&lines, |w| {
+                w.text("x").unwrap();
+                w.indent();
+                w.seam(LayoutKinds::NEWLINE);
+                sliced(w, 0, end);
+                w.dedent(LayoutKinds::NONE);
+            })
+        };
+        assert_eq!(recorded(&lines, |w| sliced(w, 0, 5)), ("a {\nb".to_owned(), 5, false), "as they stand there");
+        assert_eq!(recorded(&lines, |w| sliced(w, 2, 2)), (String::new(), 0, false), "none");
+        assert_eq!(recorded(&lines, |w| w.text("a").unwrap()), ("a".to_owned(), 0, false), "a text of no source");
+        assert_eq!(indented(3), ("x\n  a {".to_owned(), 3, false), "on one line that moved");
+        assert_eq!(indented(5), ("x\n  a {\n  b".to_owned(), 0, true), "on lines that moved");
+        assert_eq!(recorded(&lines, |w| w.defer_trailing(&mut |w| w.slice((&over(0, 1)).into())).unwrap()), ("a".to_owned(), 1, false), "held back in a trailing run");
+        assert_eq!(recorded(&tokens("a\r\nb", Crlf), |w| sliced(w, 0, 4)), ("a\nb".to_owned(), 0, true), "with its line breaks spelled anew");
+        let comment = Beside { source: "ab\r\nc", kind: COMMENT, last: None, facts: crate::byte_facts::ByteFacts::holding(Lf, &[2, 3]) };
+        assert_eq!(recorded(&comment, |w| sliced(w, 0, 3)), ("ab".to_owned(), 2, true), "less the carriage return it ends in");
+        assert_eq!(recorded(&lines, |w| w.error_text_bytes(b"@", &lines.facts).unwrap()), ("@".to_owned(), 0, true), "an `ERROR`'s, as text");
+    }
+
+    #[test]
+    fn a_trailing_run_s_copies_lie_where_it_lands() {
+        use crate::line_endings::BreakSpelling::{Crlf, Lf};
+        let run = |newline: &str, source: &'static str, breaks: crate::line_endings::BreakSpelling| {
+            let tokens = Tokens { source, facts: crate::byte_facts::ByteFacts::holding(breaks, &[]) };
+            let from = source.as_ptr() as usize;
+            let (out, placed) = placed_in(newline, &tokens, |w| {
+                w.text("x").unwrap();
+                w.defer_trailing(&mut |w| {
+                    w.slice((&over(2, 7)).into())?;
+                    w.text("y")?;
+                    w.slice((&over(8, 9)).into())
+                })
+                .unwrap();
+                w.seam(LayoutKinds::NEWLINE);
+                w.text("z").unwrap();
+            });
+            (out, placed.copies.iter().map(|copy| (copy.from - from, copy.out, copy.len)).collect::<Vec<_>>(), placed.uncopied)
+        };
+        assert_eq!(run("\n", "a /*b*/ ;", Lf), ("x /*b*/y;\nz".to_owned(), vec![(2, 2, 5), (8, 8, 1)], false));
+        assert_eq!(run("\r\n", "a /*b*/ ;", Crlf), ("x /*b*/y;\r\nz".to_owned(), vec![(2, 2, 5), (8, 8, 1)], false), "one of no line break, whatever the output spells");
+        assert_eq!(run("\r\n", "a /\n*b/ ;", Crlf), ("x /\n*b/y;\r\nz".to_owned(), Vec::new(), true), "one that holds a line break the output may spell otherwise");
+    }
+
+    #[test]
+    fn a_writer_says_whether_a_record_it_wrote_has_no_place() {
+        let tokens = Tokens { source: "a", facts: crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Lf, &[]) };
+        let named = |w: &mut dyn RenderSink, text: &str| {
+            w.open_frame(None);
+            w.name_frame(crate::types::NodeId::record(8));
+            w.text(text).unwrap();
+            w.close_frame();
+        };
+        let written = |f: &dyn Fn(&mut dyn RenderSink)| {
+            let (_, placed) = placed_in("\n", &tokens, |w| f(w));
+            (placed.frames.len(), placed.unplaced)
+        };
+        assert_eq!(written(&|w| named(w, "b")), (1, false));
+        assert_eq!(written(&|w| named(w, "")), (0, false), "all there is, of no bytes");
+        assert_eq!(
+            written(&|w| {
+                named(w, "b");
+                named(w, "");
+            }),
+            (1, true),
+            "one of two"
+        );
+    }
+
+    #[test]
+    fn a_writer_says_whether_bytes_of_a_base_slice_are_in_none_of_its_copies() {
+        use crate::layout::{BaseSlice, ReplacedPart, ReplacedRow, ReplacedRows};
+        use crate::types::{ItemIndex, Span};
+        let tokens = Tokens { source: "a\n bb c", facts: crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Lf, &[]) };
+        let replaced = |indented: bool| {
+            recorded(&tokens, |w| {
+                if indented {
+                    w.text("y").unwrap();
+                    w.indent();
+                    w.seam(LayoutKinds::NEWLINE);
+                }
+                let (at, rows) = (over(0, 7), ReplacedRows { slots: vec![ReplacedRow { slot: "items".into(), item: ItemIndex(1), part: ReplacedPart::All, span: Span { start: 3, end: 5 } }], ..ReplacedRows::default() });
+                let base = BaseSlice { at: (&at).into(), span: at.span, rows: &rows, flanks: crate::layout_kinds::Flanks::default() };
+                w.splice(base, &mut |w| {
+                    w.splice_slot(base, "items", ItemIndex(0), &mut |w| w.slice((&over(0, 1)).into()))?;
+                    w.splice_slot(base, "items", ItemIndex(1), &mut |w| w.text_bytes(b"x"))?;
+                    w.splice_slot(base, "items", ItemIndex(2), &mut |w| w.slice((&over(6, 7)).into()))
+                })
+                .unwrap();
+                if indented {
+                    w.dedent(LayoutKinds::NONE);
+                }
+            })
+        };
+        assert_eq!(replaced(false), ("a\n x c".to_owned(), 5, false), "around a value written anew");
+        assert_eq!(replaced(true), ("y\n  a\n   x c".to_owned(), 3, false), "on lines that moved, where no value lies on two");
     }
 
     #[test]

@@ -304,6 +304,14 @@ impl ArenaChunks {
         ByteFacts::of_copies(spelling, parts)
     }
 
+    /// Whether the last print that was kept (`keep_output`) copied some bytes
+    /// of a source to two places, as those of a node that stands twice: only
+    /// the bytes of its holder there tell which place is whose.
+    #[must_use]
+    pub fn output_copies_twice(&self) -> bool {
+        self.output.as_ref().is_some_and(|output| !output.shared.is_empty())
+    }
+
     /// Lets go of what the last print copied (`keep_output`).
     pub fn forget_output(&mut self) {
         self.output = None;
