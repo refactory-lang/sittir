@@ -278,6 +278,12 @@ impl ReplacedRows {
         }
     }
 
+    /// Whether an edit changed a side, of the node or of a value in a slot of
+    /// it.
+    pub(crate) fn changes_sides(&self) -> bool {
+        self.leading.is_some() || self.trailing.is_some() || !self.beside.is_empty() || self.slots.iter().any(|row| matches!(row.part, ReplacedPart::Leading | ReplacedPart::Trailing))
+    }
+
     /// Puts the rows of its slots in the order `order` lists the slots of the
     /// node, the one its template writes them in. Where that isn't the order
     /// of the ranges the template lays all of the node out anew.

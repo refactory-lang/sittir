@@ -261,6 +261,10 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// While the template is only asked about its lists (`indents_added`):
     /// whether a level is open in the node at one that items are added to.
     asked: Option<bool>,
+    /// Whether an edit changed a side in what the slice holds. Only then can
+    /// a node be passed over whose bytes close a level the template of its
+    /// holder opened (`pass_depth`), so no other edit asks.
+    sides: bool,
 }
 
 /// Where the blank line after an item goes.
@@ -290,6 +294,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// template.
     pub(super) fn write(w: &'s mut SpacingWriter<'a, O>, sources: &'a dyn SourceTable, (at, source, span): (NodeIdOrOwnedCoordinate, &'a [u8], Span), rows: &ReplacedRows, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let mut splice = Splice::over(w, sources, (at, source, span), starts_replaced(rows, span));
+        splice.sides = rows.changes_sides();
         body(&mut splice)?;
         splice.leave(rows)
     }
@@ -328,6 +333,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             parted: None,
             blank: None,
             asked: None,
+            sides: false,
         }
     }
 
@@ -797,6 +803,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// lies in it, `body` its template.
     fn join(&mut self, base: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let BaseSlice { at, span, rows, .. } = base;
+        self.sides |= rows.changes_sides();
         let at = NodeIdOrOwnedCoordinate::from(at);
         if self.gap.as_ref().is_some_and(|&(side, _)| side == Side::Before) && !self.continues_at(span) {
             self.gap = None;
@@ -1152,6 +1159,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         Ok(())
     }
     fn splice_sides(&mut self, base: BaseSlice<'_>) {
+        self.sides |= base.rows.changes_sides();
         let Some(value) = self.value.as_mut().filter(|value| value.frames == 0 && !value.in_side && value.parts == Parts::default()) else { return };
         value.joins = true;
         value.whole = base.rows.whole;
@@ -1248,7 +1256,9 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if let Some(w) = self.part() {
             return w.slice(coord);
         }
-        self.pass_depth(coord);
+        if self.sides {
+            self.pass_depth(coord);
+        }
         Ok(())
     }
 
