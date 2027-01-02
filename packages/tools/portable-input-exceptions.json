@@ -212,7 +212,6 @@
 			"pattern.wildcard",
 			"statement.break",
 			"statement.continue",
-			"statement.empty",
 			"type.constrained",
 			"type.expression.instantiation.nullable",
 			"type.primitive.boolean",

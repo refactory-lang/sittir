@@ -1,4 +1,4 @@
-import { type PortableBuildArm, type PortableSlotRoute, holeTakerOf, nullaryBuilt, readableModifiers, tableSeats, textBuilt } from '@semmetree/model/portable-table';
+import { type PortableBuildArm, type PortableSlotRoute, holeTakerOf, nullaryBuilt, readableModifiers, seatsLineList, tableSeats, textBuilt } from '@semmetree/model/portable-table';
 import { seatReadsOf, slotFactsOf } from '@semmetree/model/portable-unread';
 import type { PortableCarry } from '@semmetree/types';
 import { type ModelNode } from '../../../bindings/facts.ts';
@@ -34,6 +34,7 @@ export interface ExactSet {
 	readonly holes: boolean;
 	readonly textPath?: string;
 	readonly structured?: true;
+	readonly lineList?: true;
 }
 
 export type ExactSlots = ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
@@ -427,7 +428,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 		const paths = [...new Set([...read.paths, ...held])].sort();
 		const textPath = built.some(seatsText) || scalars.length > 0 ? undefined : textPathOf(paths, built);
 		const structured = built.length > 0 && !built.some(seatsText) && scalars.length === 0;
-		return { ...(textPath === undefined ? {} : { textPath }), ...(structured ? { structured } : {}), arms, kinds: paths, unmapped: [...new Set(unmapped)].sort(), texts: [...new Set([...read.texts, ...terminals])].sort(), scalars, raw: [...rawAt(read.claimed), ...read.kept.map((kind): RawArm => ({ kind, reasons: ['unread'] }))], narrowings: narrowingsAt(owned), readers: read.readers, holes };
+		return { ...(textPath === undefined ? {} : { textPath }), ...(structured ? { structured } : {}), ...(built.some((route) => route.seats.some(seatsLineList)) ? { lineList: true as const } : {}), arms, kinds: paths, unmapped: [...new Set(unmapped)].sort(), texts: [...new Set([...read.texts, ...terminals])].sort(), scalars, raw: [...rawAt(read.claimed), ...read.kept.map((kind): RawArm => ({ kind, reasons: ['unread'] }))], narrowings: narrowingsAt(owned), readers: read.readers, holes };
 	};
 	const slots = new Map<string, Map<string, ExactSet>>();
 	for (const path of [...vocabulary.kinds.keys()].filter((p) => readPaths.has(p) || claimed.has(p)).sort())

@@ -326,9 +326,14 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		'x = 1\npass  # c\npass\n',
 		'def f():\n    # d\n    pass\n',
 		'def f():\n    # d\n    g\n',
-		'if a:\n    # one\n    b\n    # four\n    c\n'
+		'if a:\n    # one\n    b\n    # four\n    c\n',
+		'class E(Exception):\n    pass  # noqa\n'
 	])('keeps a comment on a python word or first name where it stands, in %j', (source) => {
 		expect(rebuilt(other, source)).toBe(source.replace(/(\S)  #/g, '$1 #'));
+	});
+
+	it('keeps a comment on the word it trails on a line of two python statements', () => {
+		expect(rebuilt(other, 'x = 1; pass  # c\n')).toBe('x = 1\npass # c\n');
 	});
 
 	it.each([

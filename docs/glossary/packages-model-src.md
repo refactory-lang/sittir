@@ -3229,6 +3229,10 @@ One way a doc comment starts: with `opens`, and with none of `unless`. The openi
 
 What a language's portable build moves carried comments by: the slot names written one item per line, those between the holder's brackets and those whose values bring their own, on every path, the ones that differ by path with the path labels that settle them, whether a line comment is taken only in front of an item, whether a line end between brackets means nothing, and the kinds that start a line wherever they are placed.
 
+### `packages/model/src/portable-table.ts::seatsLineList`
+
+Whether a seat puts a list on a terminated line, as python's `pass; break` does. A statement that holds one value and writes its own `;` does not. The portable read, its read types and the build ask it for the words that have a long form with comments.
+
 ### `packages/model/src/plan-holds.ts::holds`
 
 The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when the slot holds any item, by the caller's `count`, or by its texts for a caller that counts none. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. A hole of a list keeps its place among them, and no condition holds on it; an anchor skips it, as tree-sitter's names a node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.

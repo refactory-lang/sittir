@@ -200,11 +200,15 @@ const holdsOwner = (node: object): boolean => {
 let handedOn = new Set<object>();
 let takenFrom = new Map<object, readonly (() => void)[]>();
 let shownAs = new Map<object, Structured>();
+let wordsShown = new Map<object, Map<number, Structured>>();
+let standIns = new Map<object, string>();
 
 export const withRead = <T>(read: () => T): T => {
 	const outer = handedOn;
 	const outerTaken = takenFrom;
 	const outerShown = shownAs;
+	const outerWords = wordsShown;
+	const outerStandIns = standIns;
 	const outerLentTo = lentTo;
 	const outerLent = lent;
 	const outerWhole = whole;
@@ -212,16 +216,21 @@ export const withRead = <T>(read: () => T): T => {
 	handedOn = new Set();
 	takenFrom = new Map();
 	shownAs = new Map();
+	wordsShown = new Map();
+	standIns = new Map();
 	lentTo = new Map();
 	lent = new Map();
 	whole = new Set();
 	marks = undefined;
 	try {
-		return read();
+		const result = read();
+		return standIns.size === 0 ? result : (bareWords(result) as T);
 	} finally {
 		handedOn = outer;
 		takenFrom = outerTaken;
 		shownAs = outerShown;
+		wordsShown = outerWords;
+		standIns = outerStandIns;
 		lentTo = outerLentTo;
 		lent = outerLent;
 		whole = outerWhole;
@@ -323,13 +332,63 @@ const takeBack = (node: object): void => {
 	takenFrom.delete(node);
 };
 
+const itemsOf = (node: { readonly $type: number }): readonly unknown[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter((item) => item !== null && item !== undefined));
+
 const edgeShown = (node: { readonly $type: number }, edge: 0 | -1): Structured | undefined => {
 	const own = shownAs.get(node);
 	if (own !== undefined) return own;
-	const item = rowsOf(node)
-		.flatMap((row) => itemsAt(node, row).filter(hasKind))
-		.at(edge);
-	return item === undefined ? undefined : edgeShown(item, edge);
+	const words = wordsShown.get(node);
+	const items = words === undefined ? itemsOf(node).filter(hasKind) : itemsOf(node);
+	const at = edge === 0 ? 0 : items.length - 1;
+	const word = words?.get(at);
+	if (word !== undefined) return word;
+	const item = items[at];
+	return hasKind(item) ? edgeShown(item, edge) : undefined;
+};
+
+const holderOf = (node: { readonly $type: number }): { readonly holder: object; readonly items: readonly unknown[] } => {
+	const items = itemsOf(node);
+	const only = items.length === 1 ? items[0] : undefined;
+	return hasKind(only) && itemsOf(only).length > 0 ? holderOf(only) : { holder: node, items };
+};
+
+const kindOfWord = (item: unknown): number | undefined => {
+	if (!hasKind(item)) return typeof item === 'number' ? item : undefined;
+	const items = itemsOf(item);
+	return items.length === 1 ? kindOfWord(items[0]) : item.$type;
+};
+
+export const lined = (line: unknown, found: unknown, wordPath: (kind: number) => string | undefined): unknown => {
+	if (owners?.length === 0 || !hasKind(line)) return found;
+	const { holder, items } = holderOf(line);
+	const values: readonly unknown[] = Array.isArray(found) ? found : [found];
+	if (values.length !== items.length) return found;
+	const words = new Map<number, Structured>();
+	const placed = values.map((value, at) => {
+		const item = items[at];
+		const kind = typeof value === 'string' ? kindOfWord(item) : undefined;
+		const path = kind === undefined ? undefined : wordPath(kind);
+		if (path === undefined) return value;
+		const standIn: Structured = typeof item === 'number' ? { $path: path } : ({ $path: path, $value: value } as Structured);
+		words.set(at, standIn);
+		standIns.set(standIn, value as string);
+		return standIn;
+	});
+	if (words.size === 0) return found;
+	wordsShown.set(holder, words);
+	return Array.isArray(found) ? placed : placed[0];
+};
+
+const bareWords = (value: unknown): unknown => {
+	if (typeof value !== 'object' || value === null || hasKind(value)) return value;
+	const word = standIns.get(value);
+	if (word !== undefined && (value as Structured).$trivia === undefined) return word;
+	const held = value as Record<string, unknown>;
+	for (const key of Object.keys(held)) {
+		const bare = bareWords(held[key]);
+		if (bare !== held[key]) held[key] = bare;
+	}
+	return value;
 };
 
 const UNIT_SIDES = ['leading', 'trailing'] as const;
@@ -350,12 +409,14 @@ interface Beside {
 	readonly after?: Structured | undefined;
 }
 
-const besideOf = (items: readonly unknown[], at: number, around: Beside): Beside => {
-	const previous = items[at - 1];
-	const next = items[at + 1];
+const besideOf = (holder: object, items: readonly unknown[], at: number, around: Beside): Beside => {
+	const shown = (position: number, edge: 0 | -1): Structured | undefined => {
+		const item = items[position];
+		return wordsShown.get(holder)?.get(position) ?? (hasKind(item) ? edgeShown(item, edge) : undefined);
+	};
 	return {
-		before: at === 0 ? around.before : hasKind(previous) ? edgeShown(previous, -1) : undefined,
-		after: at === items.length - 1 ? around.after : hasKind(next) ? edgeShown(next, 0) : undefined
+		before: at === 0 ? around.before : shown(at - 1, -1),
+		after: at === items.length - 1 ? around.after : shown(at + 1, 0)
 	};
 };
 
@@ -368,7 +429,7 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 		const atEnd = ends ?? part === lastPart;
 		for (const [at, item] of items.entries()) {
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
-			const beside = items.length > 1 ? besideOf(items, at, around) : around;
+			const beside = items.length > 1 ? besideOf(node, items, at, around) : around;
 			takeBack(item);
 			const comments = unlent(item, ownCommentsOn(item, isComment));
 			if (comments !== undefined) {

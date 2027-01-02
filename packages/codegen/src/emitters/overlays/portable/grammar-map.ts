@@ -162,8 +162,8 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 		held.set(read, { path, kinds });
 		return read;
 	};
-	const pathArms = (path: string, readers: readonly string[] = [], structured = false): readonly string[] => [
-		...(viewed.has(path) ? [readOf(path, readers, structured)] : []),
+	const pathArms = (path: string, readers: readonly string[] = [], structured = false, lineList = false): readonly string[] => [
+		...(viewed.has(path) ? [readOf(path, readers, structured)] : lineList && texts.has(path) ? [`{ readonly $path: ${q(path)}; readonly $trivia?: V.StructureTrivia }`] : []),
 		...(texts.has(path) && !(structured && built.has(path)) ? [`V.Text<${map}, ${q(path)}>`] : [])
 	];
 	const { typeOf, rawOf } = mapFoldNarrowingsOf(mapInput);
@@ -176,7 +176,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 	};
 	const armsOf = (set: ExactSet): readonly string[] => [
 		...new Set([
-			...set.kinds.flatMap((path) => pathArms(path, set.readers[path], set.structured)),
+			...set.kinds.flatMap((path) => pathArms(path, set.readers[path], set.structured, set.lineList)),
 			...set.texts.map(q),
 			...set.scalars,
 			...(set.holes ? ['null'] : []),
@@ -264,7 +264,8 @@ export function mapFormsOf(
 			narrowings: set.narrowings,
 			holes: set.holes,
 			readers,
-			...(set.structured === undefined ? {} : { structured: set.structured })
+			...(set.structured === undefined ? {} : { structured: set.structured }),
+			...(set.lineList === undefined ? {} : { lineList: set.lineList })
 		};
 		return [{ fact: 'typed', slot, type: unionAt(path, slot, tested) }];
 	};

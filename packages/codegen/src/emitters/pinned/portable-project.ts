@@ -1,4 +1,4 @@
-import { foldedKindsOf, keptApart, leftOutWhenEmpty, readsList, type PortableSlotRoute, type PortableTemplate } from '@semmetree/model/portable-table';
+import { foldedKindsOf, keptApart, leftOutWhenEmpty, readsList, seatsLineList, type PortableSlotRoute, type PortableTemplate } from '@semmetree/model/portable-table';
 import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@semmetree/model/portable-unread';
 import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@semmetree/types/query-plan';
 import type { ProjectionArm, ProjectionEmitInput } from '../inputs/portable-project.ts';
@@ -197,7 +197,25 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const seatedBy = (route: Seated, possible: readonly number[]): Expression => {
 		const pending = pendingSeatsOf(route.seats);
 		const opener = seatKeysOf(pending).length === 0 ? undefined : openerOf(pending, possible);
-		return spellingOf(route, opener === undefined || opensNothing.has(opener) ? id('item') : call(value('openedOr'), id('item'), id(opener)));
+		const spelled = spellingOf(route, opener === undefined || opensNothing.has(opener) ? id('item') : call(value('openedOr'), id('item'), id(opener)));
+		const words = wordPathsOf(route);
+		return words.length === 0 ? spelled : call(value('lined'), id('item'), spelled, wordPathOf(words));
+	};
+	const wordPathOf = (words: ReturnType<typeof wordPathsOf>): Primary => {
+		const key = JSON.stringify(words);
+		let name = wordPathFns.get(key);
+		if (name === undefined) {
+			name = `wordPath${wordPathFns.size}`;
+			wordPathFns.set(key, name);
+			const path = words.reduceRight<Expression>((otherwise, [kind, found]) => ternary(binary(id('kind'), '===', num(kind)), str(found), otherwise), id('undefined'));
+			seatStatements.push(constant(name, lambda(path, 'kind')));
+		}
+		return id(name);
+	};
+	const wordPathsOf = (route: Seated): readonly (readonly [kind: number, path: string])[] => {
+		if (!route.seats.some(seatsLineList)) return [];
+		const kinds = new Set(route.seats.flatMap((seat) => [...Object.values(seat.tokens ?? {}), ...(seat.pattern === undefined ? [] : (seat.texts ?? []))]));
+		return [...kinds].sort((a, b) => a - b).flatMap((kind) => (input.idPaths[kind] === undefined ? [] : [[kind, input.idPaths[kind]] as const]));
 	};
 
 	const fittedOf = (route: PortableSlotRoute, held: string, possible: readonly number[], eachItem: boolean): Expression | undefined => {
@@ -247,6 +265,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	};
 
 	const seatFns = new Map<string, string>();
+	const wordPathFns = new Map<string, string>();
 	const seatStatements: Statement[] = [];
 	const seatOf = (route: PortableSlotRoute, root: number): Primary => {
 		const possible = kindsReached(root, route.steps);
