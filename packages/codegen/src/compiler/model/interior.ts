@@ -1,3 +1,4 @@
+import { liesUnder } from '@semmetree/model/path-facts';
 import { asciiJson } from '../../util/generated-source.ts';
 import { CHOICE, PATTERN, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
@@ -222,12 +223,10 @@ export function numericSlotShape(slot: AssembledNonterminal): NumberShape | unde
 	return pattern === undefined ? undefined : numberShapeOfPattern(slot.name, pattern);
 }
 
-const under = (path: string, namespace: string): boolean => path === namespace || path.startsWith(`${namespace}.`);
-
 const OCTAL_CHARACTERS = ['literal.string.escape', 'literal.character'] as const;
 
 export function takesNumber(node: AssembledNode): boolean {
-	return node.claims.some(({ path }) => (under(path, 'literal.number') && !under(path, 'literal.number.negative')) || OCTAL_CHARACTERS.some((namespace) => under(path, namespace)));
+	return node.claims.some(({ path }) => (liesUnder(path, 'literal.number') && !liesUnder(path, 'literal.number.negative')) || OCTAL_CHARACTERS.some((namespace) => liesUnder(path, namespace)));
 }
 
 export const slotNumberShape = (slot: AssembledNonterminal): NumberShape | undefined => (slot.spellsNumber ? numericSlotShape(slot) : undefined);

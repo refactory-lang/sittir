@@ -594,6 +594,24 @@ describe('canonicalFacts', () => {
 		expect(canonical.templates.map(({ vocabs }) => vocabs)).toEqual([['declaration.struct']]);
 	});
 
+	it('reads an alias before a synonym that is spelled alike', async () => {
+		const vocabulary = await vocabularyFiles({
+			'declaration.ts': [
+				...SYNONYM_KINDS,
+				'export namespace Declaration {',
+				'\texport namespace Parameter {',
+				'\t\texport type Self<G extends GrammarMap> = V.Declaration.Method<G>;',
+				'\t}',
+				'}',
+				'export interface DeclarationSynonyms {',
+				"\treadonly receiver: 'self';",
+				'}'
+			]
+		});
+		const facts: BindingFacts = { claims: [claim('declaration.parameter.self')], slots: [], containers: [], templates: [], unclaimed: [] };
+		expect(canonicalFacts(facts, vocabulary, new Map()).claims.map(({ vocab, named }) => [vocab, named])).toEqual([['declaration.method', 'declaration.parameter.self']]);
+	});
+
 	it("hands on canonical claim paths, template paths and modifier captures, so resolveModifiers reads canonical names", async () => {
 		const vocabulary = await synonymVocabulary();
 		const facts: BindingFacts = {

@@ -76,6 +76,9 @@ export interface ClaimFact {
 	readonly token?: string;
 }
 
+export const claimTests = (claim: ClaimFact): number =>
+	Object.keys(claim.fieldLiterals).length + claim.tokens.length + claim.children.length + claim.predicates.length + claim.within.length;
+
 export interface EmptySlotFact {
 	readonly owner: string;
 	readonly name: string;

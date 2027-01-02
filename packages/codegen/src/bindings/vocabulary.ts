@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, posix, sep } from 'node:path';
+import { liesUnder } from '@semmetree/model/path-facts';
 import { type BindingFacts, type ClaimFact, isNamedSlot, type SlotFact, type NamedSlotFact, type SlotModel, SUB_GRAMMARS, VOCABULARY_DIR } from './facts.ts';
 import { capturePaths, envelopeTargets, kindVocabs, slotTargets, readsByKind, refinedContainers } from './routes.ts';
 import { boundKindName, camel, snake } from './names.ts';
@@ -605,7 +606,7 @@ const flagsSpelledBy = (vocabulary: Vocabulary, path: string, written: string): 
 	);
 
 export function canonicalPaths(vocabulary: Vocabulary): (path: string) => string {
-	const children = pathChildren(vocabulary.kinds.keys());
+	const children = pathChildren([...vocabulary.kinds.keys(), ...vocabulary.aliases.map(({ path }) => path)]);
 	const segmentAt = (level: string, at: string, segment: string, last: boolean): string | undefined => {
 		const path = `${at}.${segment}`;
 		if (children.get(at)?.has(segment) === true || (last && modifierSegment(vocabulary, path) !== undefined)) return segment;
@@ -651,7 +652,7 @@ function canonicalCapture(vocabulary: Vocabulary, paths: readonly string[], name
 
 export function aliasedPath(vocabulary: Pick<Vocabulary, 'kinds' | 'aliases'>, path: string): string | undefined {
 	if (vocabulary.kinds.has(path)) return undefined;
-	const [nearest] = vocabulary.aliases.filter((alias) => path === alias.path || path.startsWith(`${alias.path}.`)).sort((a, b) => b.path.length - a.path.length);
+	const [nearest] = vocabulary.aliases.filter((alias) => liesUnder(path, alias.path)).sort((a, b) => b.path.length - a.path.length);
 	if (nearest === undefined) return undefined;
 	const target = `${nearest.target}${path.slice(nearest.path.length)}`;
 	return aliasedPath(vocabulary, target) ?? target;
@@ -659,13 +660,17 @@ export function aliasedPath(vocabulary: Pick<Vocabulary, 'kinds' | 'aliases'>, p
 
 export const namesOnly = ({ namespaces }: Pick<Vocabulary, 'namespaces'>, { vocab, named }: Pick<ClaimFact, 'vocab' | 'named'>): boolean => named !== undefined && namespaces.has(vocab);
 
-export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, model: SlotModel): BindingFacts {
+export function claimedPaths(vocabulary: Vocabulary): (path: string) => Pick<ClaimFact, 'vocab' | 'named'> {
 	const canonical = canonicalPaths(vocabulary);
-	const read = (path: string): { readonly vocab: string; readonly named?: string } => {
+	return (path) => {
 		const named = canonical(path);
 		const target = aliasedPath(vocabulary, named);
 		return target === undefined ? { vocab: named } : { vocab: canonical(target), named };
 	};
+}
+
+export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, model: SlotModel): BindingFacts {
+	const read = claimedPaths(vocabulary);
 	const claims = facts.claims.map((claim) => {
 		const at = read(claim.vocab);
 		return at.vocab === claim.vocab ? claim : { ...claim, ...at };

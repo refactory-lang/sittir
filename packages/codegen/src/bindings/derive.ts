@@ -1,4 +1,4 @@
-import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, SUB_GRAMMARS, WILDCARD, isFixedText } from './facts.ts';
+import { type ClaimFact, type ContainerCapture, KNOWN_PREDICATE_OPERATORS, SUB_GRAMMARS, WILDCARD, claimTests, isFixedText } from './facts.ts';
 import { type ModelSlot } from '@semmetree/model/node-model-portable';
 import { camel, snake } from './names.ts';
 import { defaultPlaceOf, HOST_NAMESPACES, namesOnly, type Vocabulary } from './vocabulary.ts';
@@ -580,6 +580,13 @@ export function undeclaredSlots(d: Derivation, vocabulary: Vocabulary): string[]
 	return [...undeclared('routed', d.slots), ...undeclared('templated', d.holes)].sort();
 }
 
+function partlyNamed({ bindings: { claims }, vocabulary }: Pick<GrammarInput, 'bindings' | 'vocabulary'>): string[] {
+	const partly = (claim: ClaimFact): boolean => claim.kind === null || !claim.toplevel || claim.absent.length > 0 || claimTests(claim) > 0;
+	return claims
+		.filter((claim) => namesOnly(vocabulary, claim) && partly(claim))
+		.map(({ vocab, named, kind, line }) => `${named}: bindings.scm line ${line} claims only some of the nodes of ${kind ?? 'a kind'} as it, and an alias of a namespace names a whole kind; claim those beneath ${vocab}`);
+}
+
 export function vocabularyDisagreements(d: Derivation, vocabulary: Vocabulary): string[] {
 	return [...undeclaredClaims(d, vocabulary), ...undeclaredSlots(d, vocabulary)].sort();
 }
@@ -596,7 +603,7 @@ export function vocabularyDiagnostics(input: GrammarInput): GrammarDiagnostic[] 
 			canProceed,
 			message
 		});
-	return [...undeclaredClaims(d, input.vocabulary).map(diagnostic(false)), ...undeclaredSlots(d, input.vocabulary).map(diagnostic(true)), ...placeDiagnostics(input)];
+	return [...[...undeclaredClaims(d, input.vocabulary), ...partlyNamed(input)].map(diagnostic(false)), ...undeclaredSlots(d, input.vocabulary).map(diagnostic(true)), ...placeDiagnostics(input)];
 }
 
 export function placeDiagnostics({ grammar, bindings, vocabulary }: Pick<GrammarInput, 'grammar' | 'bindings' | 'vocabulary'>): GrammarDiagnostic[] {

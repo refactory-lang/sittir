@@ -1,3 +1,4 @@
+import { liesUnder } from '@semmetree/model/path-facts';
 import { portablePathHasFacts, portableRowHasFacts } from '../../../bindings/read-entries.ts';
 import { aliasTargets, byCodepoint, type VocabularyAlias } from '../../../bindings/vocabulary.ts';
 import type { NamespaceLevel } from '@semmetree/model/node-model-portable';
@@ -21,8 +22,6 @@ export interface StructurePaths {
 	readonly under: readonly string[];
 	readonly also: readonly string[];
 }
-
-const liesUnder = (path: string, root: string): boolean => path === root || path.startsWith(`${root}.`);
 
 export const structurePathsAt = (path: string, aliases: readonly VocabularyAlias[], vocabularyKinds: readonly string[]): StructurePaths => {
 	const targets = aliasTargets(path, aliases);

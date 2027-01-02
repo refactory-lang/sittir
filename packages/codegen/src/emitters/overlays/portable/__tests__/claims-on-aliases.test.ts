@@ -28,6 +28,7 @@ const VOCABULARY = {
 	...declaredVocabulary({
 		'expression.collection.list': { type: false, items: false },
 		'expression.collection.struct': { type: false, fields: false },
+		'element.pair': { type: false, fields: false },
 		'type.list': { element: false },
 		identifier: {}
 	}),
@@ -61,6 +62,10 @@ describe('a claim on an alias of a namespace', () => {
 
 	it('stops generation at a form that has no claim of its own, and names it', async () => {
 		await expect(emit(LIST)).rejects.toThrow('literal reads as expression.collection, a path no build takes, when no refinement of it holds: literal { type: name }');
+	});
+
+	it('stops at a form that is claimed outside the namespace', async () => {
+		await expect(emit(LIST, '(literal type: (name) body: (_) @fields) @element.pair')).rejects.toThrow('literal reads as expression.collection, a path no build takes, when no refinement of it holds: literal { type: name }');
 	});
 
 	it('stops at such a form, too, where the kind needs no slot to be built', async () => {

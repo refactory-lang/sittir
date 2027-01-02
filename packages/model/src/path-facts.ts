@@ -1,3 +1,5 @@
+export const liesUnder = (path: string, root: string): boolean => path === root || (path.startsWith(root) && path[root.length] === '.');
+
 const kindLength = (namespaces: ReadonlySet<string>, facts: readonly string[]): number => {
 	let end = 1;
 	while (end < facts.length && namespaces.has(facts.slice(0, end + 1).join('.'))) end++;

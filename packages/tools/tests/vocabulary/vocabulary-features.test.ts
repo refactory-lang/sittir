@@ -682,6 +682,12 @@ describe('the synonym collision rule', () => {
 		expect(await synonyms("\treadonly function: 'fn';\n\treadonly getter: 'get';\n", "\treadonly static: 'shared';\n")).toEqual([]);
 	});
 
+	it("reports a segment's synonym that is an alias beside it", async () => {
+		const aliased = `export namespace Declaration {\n\texport type Routine<G extends GrammarMap> = V.Declaration.Method.Any<G>;\n}\n`;
+		const routine = `${DECLARATION}${aliased}export interface DeclarationSynonyms {\n\treadonly function: 'routine';\n}\n`;
+		expect(await issues({ ...CLEAN, 'declaration.ts': routine })).toEqual(['declaration.function: the synonym routine is the sibling segment declaration.routine']);
+	});
+
 	it("reports a segment's synonym that is a sibling segment, or a sibling's synonym", async () => {
 		expect(await synonyms("\treadonly function: 'method';\n")).toEqual(['declaration.function: the synonym method is the sibling segment declaration.method']);
 		expect(await synonyms("\treadonly function: 'fn';\n\treadonly method: 'fn';\n")).toEqual([
@@ -877,6 +883,20 @@ describe('the generated files', () => {
 		const declared = new Map<string, DefaultForm>([['identifier.qualified', { place: 'Path' }], ['identifier', { path: 'identifier.simple' }]]);
 		expect(await unclaimedDefaultForms(declared)).toEqual([]);
 		expect(await unclaimedDefaultForms(new Map([['identifier.qualified', { place: 'Pth' }]]))).toEqual(["identifier.qualified: its default form Pth is the name of a form in no language's bindings"]);
+	});
+
+	it('are found where the bindings name the form by an alias of its path', async () => {
+		const identifiers = `export interface Identifier<G extends GrammarMap, K extends Under<'identifier'> = 'identifier'> {
+	readonly $path: K;
+}
+export namespace Identifier {
+	export interface Chained<G extends GrammarMap, K extends Under<'identifier.chained'> = 'identifier.chained'> extends SubKindOf<V.Identifier<G>> {
+		readonly $path: K;
+	}
+	export type Dotted<G extends GrammarMap> = V.Identifier.Chained<G>;
+}
+`;
+		expect(await unclaimedDefaultForms(new Map([['identifier.chained', { place: 'Path' }]]), vocabulary({ ...CLEAN, 'identifier.ts': identifiers }))).toEqual([]);
 	});
 
 	it('export every feature’s marker from the features index', async () => {

@@ -1,6 +1,6 @@
-import { WILDCARD, isFixedText, literalClaimOf, readsAbove, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact, isNamedSlot } from './facts.ts';
+import { WILDCARD, claimTests, isFixedText, literalClaimOf, readsAbove, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact, isNamedSlot } from './facts.ts';
 import { type ModelSlot, type SlotSelector } from '@semmetree/model/node-model-portable';
-import { pathHasFacts } from '@semmetree/model/path-facts';
+import { liesUnder, pathHasFacts } from '@semmetree/model/path-facts';
 import { type EnumMember } from '@semmetree/model/node-model-members';
 import { Delimiter } from '@semmetree/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
@@ -772,10 +772,8 @@ function admittedChildTests(input: GrammarInput, kind: string, claim: ClaimFact)
 	});
 }
 
-const atOrUnder = (path: string, other: string): boolean => path === other || path.startsWith(`${other}.`);
-
 const inheritedClaims = (entry: { readonly vocab: string }, entries: readonly { readonly vocab: string; readonly index: number }[]): ReadonlySet<number> =>
-	new Set(entries.filter((other) => atOrUnder(entry.vocab, other.vocab)).map((other) => other.index));
+	new Set(entries.filter((other) => liesUnder(entry.vocab, other.vocab)).map((other) => other.index));
 
 const unconditional = (entry: ReadEntry): boolean =>
 	entry.guards === undefined &&
@@ -796,7 +794,7 @@ function firstItemRoutesFor(facts: readonly SlotFact[], entries: readonly ReadEn
 	const rest = new Set(facts.flatMap((slot) => (afterFirst(slot) && attaches(slot, inherited) ? [slot.name] : [])));
 	const competes = (slot: SlotFact): boolean => slot.route !== 'dropped' && !afterFirst(slot) && rest.has(slot.name);
 	const ownHere = (slot: SlotFact): boolean =>
-		slot.claims?.some((index) => index === entry.index || entries.some((other) => other.index === index && other.claim.modifier === undefined && other.vocab !== entry.vocab && atOrUnder(entry.vocab, other.vocab))) === true;
+		slot.claims?.some((index) => index === entry.index || entries.some((other) => other.index === index && other.claim.modifier === undefined && other.vocab !== entry.vocab && liesUnder(entry.vocab, other.vocab))) === true;
 	const replaced = new Set(facts.flatMap((slot) => (competes(slot) && slot.route !== 'dropped' && ownHere(slot) ? [slot.name] : [])));
 	return (slot) => (afterFirst(slot) ? attaches(slot, inherited) && !replaced.has(slot.name) : !competes(slot) || ownHere(slot));
 }
@@ -839,9 +837,6 @@ const declaredBy =
 		vocabulary.kinds.has(path) && vocabulary.slots(path).has(slot);
 
 const testCount = (entry: ReadEntry): number => claimTests(guardedOf(entry).claim);
-
-const claimTests = (claim: ClaimFact): number =>
-	Object.keys(claim.fieldLiterals).length + claim.tokens.length + claim.children.length + claim.predicates.length + claim.within.length;
 
 const specificity = (entry: ReadEntry): number => {
 	const placed = entry.claim.within.length > 0;
@@ -2231,7 +2226,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const stopped: StoppedRead[] = [];
 	for (const [kind, entries] of readEntries) {
 		const own = entries.filter((entry) => entry.inherited !== true && unconditional(entry));
-		const stops = (entry: ReadEntry): boolean => onSplitCopies.has(entry) && own.some((o) => !atOrUnder(entry.vocab, o.vocab) && !atOrUnder(o.vocab, entry.vocab));
+		const stops = (entry: ReadEntry): boolean => onSplitCopies.has(entry) && own.some((o) => !liesUnder(entry.vocab, o.vocab) && !liesUnder(o.vocab, entry.vocab));
 		for (const entry of entries.filter(stops)) stopped.push({ kind, vocab: entry.vocab, index: entry.index });
 		readEntries.set(kind, entries.filter((entry) => !stops(entry)));
 	}
@@ -2267,7 +2262,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	stateEmptySlots(input, readEntries);
 	for (const [kind, entries] of readEntries) {
 		const stamped = stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath);
-		const namesKind = (entry: ReadEntry): boolean => namesOnly(input.vocabulary, entry.claim) || (input.vocabulary.kinds.has(entry.vocab) && stamped.some((other) => unconditional(other) && other.refines.includes(entry.vocab)));
+		const namesKind = (entry: ReadEntry): boolean => namesOnly(input.vocabulary, entry.claim) || (unconditional(entry) && input.vocabulary.kinds.has(entry.vocab) && stamped.some((other) => unconditional(other) && other.refines.includes(entry.vocab)));
 		readEntries.set(kind, stamped.map((entry) => (namesKind(entry) ? { ...entry, slots: entry.slots.filter((route) => declares(entry.vocab, route.name)) } : entry)));
 	}
 
