@@ -236,7 +236,7 @@ export function dispatched<F extends (...args: never[]) => unknown>(pick: () => 
 	} as unknown as F;
 }
 
-const NO_BUILDERS = 'a builder runs only inside an engine: build through engine.build';
+export const NO_BUILDERS = 'a builder runs only inside an engine: build through engine.build';
 
 export function engineBuilders<T extends object>(): T {
 	const builders = currentHandle()?.builders;

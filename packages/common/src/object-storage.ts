@@ -1,7 +1,7 @@
 import type { AnyUntypedNode, ByteSpan, CommitScope, NodeCoordinate, UnitSidesWire } from '@semmetree/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { ListChange, type DraftPlace } from './draft-list.ts';
-import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
+import { admitChild, NO_BUILDERS, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
 	dataOf,
@@ -1061,7 +1061,11 @@ export function objectsOf(handle: EngineHandle): ObjectStorage {
 }
 
 export function startOf(handle: EngineHandle): ObjectRoot {
-	return newStart(objectsOf(handle).time);
+	try {
+		return newStart(objectsOf(handle).time);
+	} catch (error) {
+		throw handle === undefined ? new Error(NO_BUILDERS) : error;
+	}
 }
 
 export function placeSlot(handle: EngineHandle, kind: string | number, slot: string, holder: ObjectLink, key: string, value: unknown): unknown {

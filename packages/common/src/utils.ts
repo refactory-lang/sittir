@@ -259,7 +259,7 @@ const NO_CHANGES: readonly SlotChange[] = [];
 export function setSlots(source: object, kind: number, changes: readonly SlotChange[], listOptions?: readonly [delimiter: number | undefined, separator: number | undefined], shown?: SlotChange): object {
 	const handle = currentHandle()!;
 	if (changes.length > 0) refusePartOfOpaque(source, (key) => changes.some((change) => change.key === key));
-	if (isObjectNode(source)) return handle?.arena === undefined ? objectsOf(handle).setSlots(source, kind, changes, listOptions, shown?.value) : source;
+	if (isObjectNode(source)) return handle.arena === undefined ? objectsOf(handle).setSlots(source, kind, changes, listOptions, shown?.value) : source;
 	const arena = handleArena(handle);
 	return arena.scope(() => {
 		const record = arena.copy(source, kind, false, changes.length > 0);

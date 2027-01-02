@@ -50,6 +50,10 @@ The editors of the engine `node` belongs to (`DraftEditors`), asked once per edi
 
 The editors of the engine `handle` belongs to, with the refusals `editorOf` describes. A leaf literal asks with the handle it carries.
 
+### `packages/common/src/engine-scope.ts::NO_BUILDERS`
+
+The refusal of a builder with no engine in scope, one text for `engineBuilders` and `startOf`.
+
 ### `packages/common/src/engine-scope.ts::ENGINE_DISPOSED`
 
 The refusal of a call on a node of a disposed engine, one text for `renderText` and `editorOf`.
@@ -4437,7 +4441,7 @@ The object storage of an object engine's handle. An object view is made in such 
 
 ### `packages/common/src/object-storage.ts::startOf`
 
-A start for a root that is about to be made (`ObjectRoot`). Builders, setters and `parse` make it before the view, because placing a child writes it into the child's route.
+A start for a root that is about to be made (`ObjectRoot`). Builders, setters and `parse` make it before the view, because placing a child writes it into the child's route. A generated object builder calls it first with the engine in scope, which it takes as given, so this is where one called with none is refused, naming `engine.build`; a builder that has an engine pays nothing for the refusal.
 
 ### `packages/common/src/object-storage.ts::placeSlot`
 
