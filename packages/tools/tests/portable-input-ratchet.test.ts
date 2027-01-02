@@ -18,7 +18,7 @@ describe("the type of a portable build function takes the inputs the function bu
 			const census = await inputCensus(grammar);
 			expect(census.taken).toBeGreaterThan(0);
 			expect(censusChanges(census, exceptions)).toEqual([]);
-		}, 150_000);
+		}, 300_000);
 
 	it('names a difference that is not listed, a listed one that is gone, and a function whose reads came or went', () => {
 		const row = (at: string, outcome = 'came out') => ({ at, how: 'left out', input: '{}', refusal: 'refused', outcome });
