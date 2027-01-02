@@ -15,20 +15,22 @@ type Member = (...args: unknown[]) => unknown;
 export type TextCheck = (kind: number, slots: Stored) => void;
 
 export interface DraftLeafData {
+	readonly sides?: TriviaSides<unknown>;
 	readonly form: 'leaf';
 	readonly kind: number;
 	readonly text: string;
 }
 
 export interface DraftSlotsData {
+	readonly sides?: TriviaSides<unknown>;
 	readonly form: 'slots';
 	readonly kind: number;
 	readonly slots: Stored;
 	readonly given: number;
-	readonly sides?: TriviaSides<unknown>;
 }
 
 export interface DraftOptionsData {
+	readonly sides?: TriviaSides<unknown>;
 	readonly form: 'options';
 	readonly kind: number;
 	readonly node: AnyUntypedNode;
@@ -157,7 +159,7 @@ export class DraftSession {
 	sidesOf(value: object): TriviaSides<unknown> | undefined {
 		const part = this.partOf(value);
 		const from = part?.base ?? (value instanceof DraftNode ? this.dataOf(value) : undefined);
-		const stored: TriviaSides<unknown> | undefined = from === undefined ? sidesOf(value) : from.form === 'node' ? sidesOf(from.stored.node) : from.form === 'options' ? this.sidesOf(from.node) : from.form === 'slots' ? from.sides : undefined;
+		const stored: TriviaSides<unknown> | undefined = from === undefined ? sidesOf(value) : 'sides' in from && from.sides !== undefined ? from.sides : from.form === 'node' ? sidesOf(from.stored.node) : from.form === 'options' ? this.sidesOf(from.node) : undefined;
 		if (part?.sides === undefined) return stored;
 		const held = TRIVIA_SIDES.map((side) => [side, part.sides![side]?.items() ?? stored?.[side] ?? []] as const).filter(([, entries]) => entries.length > 0);
 		return held.length === 0 ? undefined : Object.fromEntries(held);
@@ -168,7 +170,7 @@ export class DraftSession {
 		if (sides === undefined) return built;
 		const data = this.dataOf(built as DraftNode);
 		if (data.form !== 'slots') throw new Error(`${this.#live().current.trivia.kindName(data.kind)} is built with no slots, so it takes no sides`);
-		return this.#keep({ ...data, sides });
+		return this.#keep({ ...data, sides: { ...data.sides, ...sides } });
 	}
 
 	leaf(kind: number, text: string): DraftNode {
@@ -206,6 +208,16 @@ export class DraftSession {
 		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...staged?.options, ...given }), calls: Object.freeze({ ...staged?.calls, ...calls }), given: staged?.given ?? changeCount() });
 	}
 
+	sided(node: DraftNode, sides: TriviaSides<unknown>): void {
+		const data = this.dataOf(node);
+		this.#nodes!.set(node, { ...data, sides: { ...data.sides, ...sides } });
+	}
+
+	childrenOf(node: DraftNode): readonly object[] {
+		const data = this.dataOf(node);
+		return data.form === 'slots' ? Object.values(data.slots).flat().filter((child): child is object => child instanceof DraftNode || (typeof child === 'object' && child !== null && '$type' in child)) : [];
+	}
+
 	dataOf(value: DraftNode): DraftData {
 		const data = this.#nodes?.get(value);
 		if (data === undefined) throw new Error(FOREIGN);
@@ -237,7 +249,7 @@ export class DraftSession {
 	#sidesRead(value: object): TriviaSides<unknown> | undefined {
 		if (value instanceof DraftNode) {
 			const data = this.dataOf(value);
-			return data.form === 'options' ? this.#sidesRead(data.node) : this.sidesOf(value);
+			return data.form === 'options' && data.sides === undefined ? this.#sidesRead(data.node) : this.sidesOf(value);
 		}
 		if (this.partOf(value) === undefined) return sidesRead(value);
 		const held = this.sidesOf(value);

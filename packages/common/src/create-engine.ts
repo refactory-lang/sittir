@@ -19,7 +19,6 @@ import type {
 	ParseOptions,
 	PortableSurface,
 	PortableSurfaceOptions,
-	WithFeatures,
 	PortableLanguageAPI,
 	PortableModules,
 	Pending,
@@ -31,9 +30,10 @@ import type {
 } from '@semmetree/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
-import { DraftSession, type TextCheck } from './draft.ts';
-import { draftCopy, draftUpdate } from './with-draft.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, isPlacingBuilds, restorePlacing, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { DraftNode, DraftSession, type TextCheck } from './draft.ts';
+import type { DraftFunctions } from './draft-kinds.ts';
+import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
@@ -41,6 +41,8 @@ import { checkHoisted, checkInput, checkRow, checkTexts, verifyStructure, type N
 import { Arena, type BuiltViews } from './built-arena.ts';
 import { viewingErrors } from './error-view.ts';
 import { ObjectStorage, objectsOf, type NodeData } from './object-storage.ts';
+import { sideOwnersOf } from './node-data.ts';
+import { readOwned } from './side-owners.ts';
 import { isCoordinate, type TreeHandle } from './read.ts';
 import { childView, hydrateWith } from './stored-slot.ts';
 import { storedNodeOf } from './stored-node.ts';
@@ -130,12 +132,71 @@ interface NameRoot {
 
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
+type Attempt = (run: () => unknown) => unknown;
+
+function placedCall(attempt: Attempt, build: (args: readonly unknown[]) => unknown, args: readonly unknown[], kindOf: (built: unknown) => number | undefined): unknown {
+	const outer = takePlacing();
+	let moved: readonly unknown[] | undefined;
+	try {
+		return attempt(() => {
+			const built = build(args);
+			const pending = takePlacing();
+			const next = pending?.place(args, pending.ends, kindOf(built));
+			if (next === undefined || next === args) return built;
+			moved = next;
+			throw moved;
+		});
+	} catch (error) {
+		if (moved === undefined || error !== moved) throw error;
+		const built = attempt(() => build(moved!));
+		takePlacing();
+		return built;
+	} finally {
+		restorePlacing(outer);
+	}
+}
+
+function commentPlaced(storage: Arena | ObjectStorage): void {
+	if (pendingLeaves.length !== 0 && !storage.building) commentPlacedLeaves(takePendingLeaves(storage));
+}
+
 function engineCall(handle: EngineHandle): BuilderCall {
-	return (builder, self, args) => inEngine(handle, () => storageOf(handle).call((): unknown => handle.settle(Reflect.apply(builder, self, args))));
+	return (builder, self, args) =>
+		inEngine(handle, () => {
+			const storage = storageOf(handle);
+			const built = storage.call((): unknown => handle.settle(Reflect.apply(builder, self, args)));
+			commentPlaced(storage);
+			return built;
+		});
+}
+
+function placingEngineCall(handle: EngineHandle): BuilderCall {
+	return (builder, self, args) =>
+		inEngine(handle, () => {
+			const storage = storageOf(handle);
+			const built = placedCall(
+				(run) => storage.call(run),
+				(given) => handle.settle(Reflect.apply(builder, self, given)),
+				args,
+				(made) => (made as { readonly $type?: number }).$type
+			);
+			commentPlaced(storage);
+			return built;
+		});
 }
 
 function draftCall(session: DraftSession): BuilderCall {
 	return (builder, self, args, path) => session.build(builder, self, args, path);
+}
+
+function placingDraftCall(session: DraftSession): BuilderCall {
+	return (builder, self, args, path) =>
+		placedCall(
+			(run) => run(),
+			(given) => session.build(builder, self, given, path),
+			args,
+			(made) => (made instanceof DraftNode ? session.dataOf(made).kind : undefined)
+		);
 }
 
 type KindNamer = (kind: number | string) => string;
@@ -426,10 +487,12 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
+		trivia: identity.trivia,
 		hydrate: (value, tree) => hydrateWith(value, tree as TreeHandle, nodes.viewRead),
 		view,
 		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),
 		slots: hooks.slots,
+		refusedComments: (draftBuilders as DraftFunctions).refusedComments,
 		nativeSlot: nodes.nativeSlot,
 		structure: hooks.structure,
 		membership: hooks.membership,
@@ -447,7 +510,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
 	const scopedFor = <T extends object>(table: T, call: BuilderCall): T => scopedBuild(table, call, kindName === undefined ? undefined : (named) => countingCall(call, named, kindName));
 	const call = engineCall(handle);
-	const build = scopedFor(table, call) as BuildSurface<API, M>;
+	const callOn = (table: object): BuilderCall => (isPlacingBuilds(table) ? placingEngineCall(handle) : call);
+	const build = scopedFor(table, callOn(table)) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();
 		const kind =
@@ -672,15 +736,22 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	handle.current = engine;
 	const frozen = Object.freeze(engine);
 	stampEngineStorage(frozen, storage);
-	builderScopes.set(frozen, (table) => scopedFor(table, call));
+	builderScopes.set(frozen, (table) => scopedFor(table, callOn(table)));
 	const openDraft = (): OpenDraft => {
 		const session = new DraftSession(handle, draftBuilders, refuseTexts, resolveSlot);
-		return { session, handle, build: scopedFor(table, draftCall(session)) };
+		return { session, handle, build: scopedFor(table, isPlacingBuilds(table) ? placingDraftCall(session) : draftCall(session)) };
 	};
 	handle.editors = Object.freeze({
 		open: openDraft,
-		withDraft: <N extends object>(node: N, callback: unknown): N => draftCopy(openDraft(), node, callback),
-		updateDraft: (node: object, callback: unknown): void => draftUpdate(openDraft(), node, callback)
+		withDraft: <N extends object>(node: N, callback: unknown): N => {
+			const copy = draftCopy(openDraft(), node, callback);
+			commentPlaced((handle.arena ?? handle.objects)!);
+			return copy;
+		},
+		updateDraft: (node: object, callback: unknown): void => {
+			draftUpdate(openDraft(), node, callback);
+			commentPlaced((handle.arena ?? handle.objects)!);
+		}
 	});
 	if (records !== undefined) {
 		const built = nativeArenaRecords(native);
@@ -720,7 +791,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 	const projected: PortableSurface<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
 		if (foreign !== undefined) throw new Error(`cannot project a ${foreign.language.name} node through a ${language.name} engine`);
-		return project(node, carried) as ReturnType<PortableSurface<API>['project']>;
+		return readOwned(sideOwnersOf(node), () => project(node, carried)) as ReturnType<PortableSurface<API>['project']>;
 	};
 	const parse: PortableSurface<API>['parse'] = (source, parseOptions) => {
 		const root = engine.parse(source, parseOptions);
@@ -743,7 +814,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 		options: engine.options,
 		trivia: engine.trivia,
 		rootKinds: engine.rootKinds,
-		build: engine.build as API['portable']['build'],
+		build: engine.build as unknown as API['portable']['build'],
 		kinds: surface.kinds as API['portable']['kinds'],
 		is: surface.is as API['portable']['is'],
 		parse,
@@ -754,7 +825,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 		scope: engine.scope,
 		dispose: engine.dispose,
 		[Symbol.dispose]: engine.dispose,
-		withFeatures: <C extends object>() => frozen as unknown as WithFeatures<C>
+		withFeatures: (() => frozen) as unknown as PortableSurface<API>['withFeatures']
 	};
 	const frozen = Object.freeze(portableSurface);
 	stampEngineStorage(frozen, storage);

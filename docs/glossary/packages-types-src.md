@@ -3378,6 +3378,14 @@ The alias `type.literal`, of `literal`: a literal type is the literal itself, as
 
 What a gated member or alias is where the language lacks the feature that owns it: an interface no value has, whose `$missing` names the feature. Its `$path` is a brand, `$missing:${string}`, so reading `$path` on a kind-set stays a `string` with no `undefined`, narrowing on a path leaves the arm out, and `Extract` by a kind's path does not select it.
 
+### `packages/types/src/vocabulary/utils.ts::CommentStructure`
+
+A comment as a portable structure holds it: a path under `comment` and the text between the language's marks. A build in another language writes that language's marks around the same text.
+
+### `packages/types/src/vocabulary/utils.ts::StructureTrivia`
+
+The comments a portable structure carries, by the sides the direct API's `$trivia` has: before it, after it, and inside it where no structure of its own stands to take them. A structure without comments has no `$trivia`.
+
 ### `packages/types/src/vocabulary/features/valued-blocks/expression.ts::Expression::Lambda`
 
 The lambda's slot under valued blocks: an optional `trailingExpression`, the expression its statements end with that is no statement of its own, read through the lambda's block (rust's `|| { g(); 1 }`). The lambda's other block contents are its `statements`, and an expression body stays `body`. Rust only.

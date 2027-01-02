@@ -29,19 +29,30 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	blockLines,
+	commentLines,
+	commentedAround,
+	commentedBuild,
 	counted,
 	decimalSpelling,
+	docBlock,
+	firstWritten,
 	holdsNone,
+	marked,
 	nameOfParts,
 	noFormBuildsError,
 	partIs,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
+	spacedWhere,
 	spelledValueIs,
+	standsBeside,
 	statesOnly,
-	unbuilt
+	unbuilt,
+	unmarkedHtml
 } from '@semmetree/common/portable/utils';
+import type { SeatAgain } from '@semmetree/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { CsharpNode } from '../types.js';
 import { isNode as isAnyNode } from '@semmetree/common/utils';
@@ -24094,6 +24105,8 @@ const clause_case_switch$580_statements = (value: clause_case_switch$Slots['stat
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, clause_case_switch$580_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -24275,6 +24288,7 @@ const clause_case_switch$580_statements = (value: clause_case_switch$Slots['stat
 			return unbuilt('clause.case.switch.statements', value);
 	}
 };
+const clause_case_switch$580_statements$again: SeatAgain = (value) => clause_case_switch$580_statements(value);
 type clause_case_switch$581_statements$Item = _I10;
 const clause_case_switch$581_statements = (value: clause_case_switch$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -24312,6 +24326,8 @@ const clause_case_switch$581_statements = (value: clause_case_switch$Slots['stat
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, clause_case_switch$581_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -24493,6 +24509,7 @@ const clause_case_switch$581_statements = (value: clause_case_switch$Slots['stat
 			return unbuilt('clause.case.switch.statements', value);
 	}
 };
+const clause_case_switch$581_statements$again: SeatAgain = (value) => clause_case_switch$581_statements(value);
 type clause_catch$366_guard$Item = _I3;
 const clause_catch$366_guard = (value: clause_catch$Slots['guard']) => {
 	if (typeof value === 'string') {
@@ -24956,6 +24973,7 @@ const clause_catch$366_statements = (value: clause_catch$Slots['statements']) =>
 		return unseated('clause.catch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.statements', value);
+	if (standsBeside(value)) return commentedAround(value, clause_catch$366_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -25137,6 +25155,7 @@ const clause_catch$366_statements = (value: clause_catch$Slots['statements']) =>
 			return unbuilt('clause.catch.statements', value);
 	}
 };
+const clause_catch$366_statements$again: SeatAgain = (value) => clause_catch$366_statements(value);
 type clause_catch$366_type$Item = _I11;
 const clause_catch$366_type = (value: clause_catch$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -31082,6 +31101,8 @@ const declaration_function$379_statements = (value: declaration_function$Slots['
 		return unseated('declaration.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function$379_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -31263,6 +31284,7 @@ const declaration_function$379_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
+const declaration_function$379_statements$again: SeatAgain = (value) => declaration_function$379_statements(value);
 type declaration_function$379_typeParameters$item$Item = _I19;
 const declaration_function$379_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
@@ -32441,6 +32463,8 @@ const declaration_member_accessor_adder$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_accessor_adder$304_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -32622,6 +32646,8 @@ const declaration_member_accessor_adder$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.statements', value);
 	}
 };
+const declaration_member_accessor_adder$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder$304_statements(value);
 type declaration_member_accessor_adder_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.private']['attributes']['attribute.list'];
@@ -33099,6 +33125,13 @@ const declaration_member_accessor_adder_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_private$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -33280,6 +33313,8 @@ const declaration_member_accessor_adder_private$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.private.statements', value);
 	}
 };
+const declaration_member_accessor_adder_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_private$304_statements(value);
 type declaration_member_accessor_adder_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.private.protected']['attributes']['attribute.list'];
@@ -33757,6 +33792,13 @@ const declaration_member_accessor_adder_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_private_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -33938,6 +33980,8 @@ const declaration_member_accessor_adder_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_adder_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_private_protected$304_statements(value);
 type declaration_member_accessor_adder_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.protected']['attributes']['attribute.list'];
@@ -34415,6 +34459,13 @@ const declaration_member_accessor_adder_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -34596,6 +34647,8 @@ const declaration_member_accessor_adder_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.protected.statements', value);
 	}
 };
+const declaration_member_accessor_adder_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_protected$304_statements(value);
 type declaration_member_accessor_adder_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.protected.internal']['attributes']['attribute.list'];
@@ -35073,6 +35126,13 @@ const declaration_member_accessor_adder_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_protected_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -35254,6 +35314,8 @@ const declaration_member_accessor_adder_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_adder_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_protected_internal$304_statements(value);
 type declaration_member_accessor_adder_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.public.internal']['attributes']['attribute.list'];
@@ -35731,6 +35793,13 @@ const declaration_member_accessor_adder_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_public_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -35912,6 +35981,8 @@ const declaration_member_accessor_adder_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_adder_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_public_internal$304_statements(value);
 type declaration_member_accessor_adder_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.signature']['attributes']['attribute.list'];
@@ -36578,6 +36649,8 @@ const declaration_member_accessor_getter$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_accessor_getter$304_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -36759,6 +36832,8 @@ const declaration_member_accessor_getter$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.statements', value);
 	}
 };
+const declaration_member_accessor_getter$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter$304_statements(value);
 type declaration_member_accessor_getter_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.private']['attributes']['attribute.list'];
@@ -37236,6 +37311,13 @@ const declaration_member_accessor_getter_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_private$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -37417,6 +37499,8 @@ const declaration_member_accessor_getter_private$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.private.statements', value);
 	}
 };
+const declaration_member_accessor_getter_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_private$304_statements(value);
 type declaration_member_accessor_getter_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.private.protected']['attributes']['attribute.list'];
@@ -37894,6 +37978,13 @@ const declaration_member_accessor_getter_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_private_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -38075,6 +38166,8 @@ const declaration_member_accessor_getter_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_getter_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_private_protected$304_statements(value);
 type declaration_member_accessor_getter_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.protected']['attributes']['attribute.list'];
@@ -38552,6 +38645,13 @@ const declaration_member_accessor_getter_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -38733,6 +38833,8 @@ const declaration_member_accessor_getter_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.protected.statements', value);
 	}
 };
+const declaration_member_accessor_getter_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_protected$304_statements(value);
 type declaration_member_accessor_getter_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.protected.internal']['attributes']['attribute.list'];
@@ -39210,6 +39312,13 @@ const declaration_member_accessor_getter_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_protected_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -39391,6 +39500,8 @@ const declaration_member_accessor_getter_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_getter_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_protected_internal$304_statements(value);
 type declaration_member_accessor_getter_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.public.internal']['attributes']['attribute.list'];
@@ -39868,6 +39979,13 @@ const declaration_member_accessor_getter_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_public_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -40049,6 +40167,8 @@ const declaration_member_accessor_getter_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_getter_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_public_internal$304_statements(value);
 type declaration_member_accessor_getter_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.signature']['attributes']['attribute.list'];
@@ -40715,6 +40835,8 @@ const declaration_member_accessor_remover$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_accessor_remover$304_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -40896,6 +41018,8 @@ const declaration_member_accessor_remover$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.statements', value);
 	}
 };
+const declaration_member_accessor_remover$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover$304_statements(value);
 type declaration_member_accessor_remover_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.private']['attributes']['attribute.list'];
@@ -41373,6 +41497,13 @@ const declaration_member_accessor_remover_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_private$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -41554,6 +41685,8 @@ const declaration_member_accessor_remover_private$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.private.statements', value);
 	}
 };
+const declaration_member_accessor_remover_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_private$304_statements(value);
 type declaration_member_accessor_remover_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.private.protected']['attributes']['attribute.list'];
@@ -42031,6 +42164,13 @@ const declaration_member_accessor_remover_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_private_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -42212,6 +42352,8 @@ const declaration_member_accessor_remover_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_remover_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_private_protected$304_statements(value);
 type declaration_member_accessor_remover_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.protected']['attributes']['attribute.list'];
@@ -42689,6 +42831,13 @@ const declaration_member_accessor_remover_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -42870,6 +43019,8 @@ const declaration_member_accessor_remover_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.protected.statements', value);
 	}
 };
+const declaration_member_accessor_remover_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_protected$304_statements(value);
 type declaration_member_accessor_remover_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.protected.internal']['attributes']['attribute.list'];
@@ -43347,6 +43498,13 @@ const declaration_member_accessor_remover_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_protected_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -43528,6 +43686,8 @@ const declaration_member_accessor_remover_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_remover_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_protected_internal$304_statements(value);
 type declaration_member_accessor_remover_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.public.internal']['attributes']['attribute.list'];
@@ -44005,6 +44165,13 @@ const declaration_member_accessor_remover_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_public_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -44186,6 +44353,8 @@ const declaration_member_accessor_remover_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_remover_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_public_internal$304_statements(value);
 type declaration_member_accessor_remover_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.signature']['attributes']['attribute.list'];
@@ -44852,6 +45021,8 @@ const declaration_member_accessor_setter$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_accessor_setter$304_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -45033,6 +45204,8 @@ const declaration_member_accessor_setter$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.statements', value);
 	}
 };
+const declaration_member_accessor_setter$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter$304_statements(value);
 type declaration_member_accessor_setter_init$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init']['attributes']['attribute.list'];
@@ -45510,6 +45683,13 @@ const declaration_member_accessor_setter_init$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -45691,6 +45871,8 @@ const declaration_member_accessor_setter_init$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init$304_statements(value);
 type declaration_member_accessor_setter_init_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.private']['attributes']['attribute.list'];
@@ -46168,6 +46350,13 @@ const declaration_member_accessor_setter_init_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_private$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -46349,6 +46538,8 @@ const declaration_member_accessor_setter_init_private$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.private.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_private$304_statements(value);
 type declaration_member_accessor_setter_init_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.private.protected']['attributes']['attribute.list'];
@@ -46826,6 +47017,13 @@ const declaration_member_accessor_setter_init_private_protected$304_statements =
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_private_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -47007,6 +47205,8 @@ const declaration_member_accessor_setter_init_private_protected$304_statements =
 			return unbuilt('declaration.member.accessor.setter.init.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_private_protected$304_statements(value);
 type declaration_member_accessor_setter_init_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.protected']['attributes']['attribute.list'];
@@ -47484,6 +47684,13 @@ const declaration_member_accessor_setter_init_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -47665,6 +47872,8 @@ const declaration_member_accessor_setter_init_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_protected$304_statements(value);
 type declaration_member_accessor_setter_init_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.protected.internal']['attributes']['attribute.list'];
@@ -48142,6 +48351,13 @@ const declaration_member_accessor_setter_init_protected_internal$304_statements 
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_protected_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -48323,6 +48539,8 @@ const declaration_member_accessor_setter_init_protected_internal$304_statements 
 			return unbuilt('declaration.member.accessor.setter.init.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_protected_internal$304_statements(value);
 type declaration_member_accessor_setter_init_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.public.internal']['attributes']['attribute.list'];
@@ -48800,6 +49018,13 @@ const declaration_member_accessor_setter_init_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_public_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -48981,6 +49206,8 @@ const declaration_member_accessor_setter_init_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_public_internal$304_statements(value);
 type declaration_member_accessor_setter_init_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.signature']['attributes']['attribute.list'];
@@ -49650,6 +49877,13 @@ const declaration_member_accessor_setter_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_private$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -49831,6 +50065,8 @@ const declaration_member_accessor_setter_private$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.private.statements', value);
 	}
 };
+const declaration_member_accessor_setter_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_private$304_statements(value);
 type declaration_member_accessor_setter_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.private.protected']['attributes']['attribute.list'];
@@ -50308,6 +50544,13 @@ const declaration_member_accessor_setter_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_private_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -50489,6 +50732,8 @@ const declaration_member_accessor_setter_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_private_protected$304_statements(value);
 type declaration_member_accessor_setter_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.protected']['attributes']['attribute.list'];
@@ -50966,6 +51211,13 @@ const declaration_member_accessor_setter_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_protected$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -51147,6 +51399,8 @@ const declaration_member_accessor_setter_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_protected$304_statements(value);
 type declaration_member_accessor_setter_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.protected.internal']['attributes']['attribute.list'];
@@ -51624,6 +51878,13 @@ const declaration_member_accessor_setter_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_protected_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -51805,6 +52066,8 @@ const declaration_member_accessor_setter_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_protected_internal$304_statements(value);
 type declaration_member_accessor_setter_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.public.internal']['attributes']['attribute.list'];
@@ -52282,6 +52545,13 @@ const declaration_member_accessor_setter_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_public_internal$304_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -52463,6 +52733,8 @@ const declaration_member_accessor_setter_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_public_internal$304_statements(value);
 type declaration_member_accessor_setter_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.signature']['attributes']['attribute.list'];
@@ -53204,6 +53476,8 @@ const declaration_member_constructor$297_statements = (value: declaration_member
 		return unseated('declaration.member.constructor.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_constructor$297_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -53385,6 +53659,8 @@ const declaration_member_constructor$297_statements = (value: declaration_member
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
+const declaration_member_constructor$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor$297_statements(value);
 type declaration_member_constructor_private$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.private']['attributes']['attribute.list'];
@@ -53960,6 +54236,13 @@ const declaration_member_constructor_private$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_private$297_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -54141,6 +54424,8 @@ const declaration_member_constructor_private$297_statements = (
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
+const declaration_member_constructor_private$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_private$297_statements(value);
 type declaration_member_constructor_private_protected$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.private.protected']['attributes']['attribute.list'];
@@ -54721,6 +55006,13 @@ const declaration_member_constructor_private_protected$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_private_protected$297_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -54902,6 +55194,8 @@ const declaration_member_constructor_private_protected$297_statements = (
 			return unbuilt('declaration.member.constructor.private.protected.statements', value);
 	}
 };
+const declaration_member_constructor_private_protected$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_private_protected$297_statements(value);
 type declaration_member_constructor_protected$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.protected']['attributes']['attribute.list'];
@@ -55482,6 +55776,13 @@ const declaration_member_constructor_protected$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_protected$297_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -55663,6 +55964,8 @@ const declaration_member_constructor_protected$297_statements = (
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
+const declaration_member_constructor_protected$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_protected$297_statements(value);
 type declaration_member_constructor_protected_internal$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.protected.internal']['attributes']['attribute.list'];
@@ -56243,6 +56546,13 @@ const declaration_member_constructor_protected_internal$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_protected_internal$297_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -56424,6 +56734,8 @@ const declaration_member_constructor_protected_internal$297_statements = (
 			return unbuilt('declaration.member.constructor.protected.internal.statements', value);
 	}
 };
+const declaration_member_constructor_protected_internal$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_protected_internal$297_statements(value);
 type declaration_member_constructor_public$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.public']['attributes']['attribute.list'];
@@ -56995,6 +57307,13 @@ const declaration_member_constructor_public$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_public$297_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -57176,6 +57495,8 @@ const declaration_member_constructor_public$297_statements = (
 			return unbuilt('declaration.member.constructor.public.statements', value);
 	}
 };
+const declaration_member_constructor_public$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_public$297_statements(value);
 type declaration_member_constructor_public_internal$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.public.internal']['attributes']['attribute.list'];
@@ -57756,6 +58077,13 @@ const declaration_member_constructor_public_internal$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_public_internal$297_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -57937,6 +58265,8 @@ const declaration_member_constructor_public_internal$297_statements = (
 			return unbuilt('declaration.member.constructor.public.internal.statements', value);
 	}
 };
+const declaration_member_constructor_public_internal$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_public_internal$297_statements(value);
 type declaration_member_constructor_signature$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.signature']['attributes']['attribute.list'];
@@ -60325,6 +60655,8 @@ const declaration_member_destructor$299_statements = (value: declaration_member_
 		return unseated('declaration.member.destructor.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.destructor.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_destructor$299_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -60506,6 +60838,8 @@ const declaration_member_destructor$299_statements = (value: declaration_member_
 			return unbuilt('declaration.member.destructor.statements', value);
 	}
 };
+const declaration_member_destructor$299_statements$again: SeatAgain = (value) =>
+	declaration_member_destructor$299_statements(value);
 type declaration_member_destructor_extern$299_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.destructor.extern']['attributes']['attribute.list'];
@@ -61007,6 +61341,8 @@ const declaration_member_destructor_extern$299_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.destructor.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_destructor_extern$299_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -61188,6 +61524,8 @@ const declaration_member_destructor_extern$299_statements = (
 			return unbuilt('declaration.member.destructor.extern.statements', value);
 	}
 };
+const declaration_member_destructor_extern$299_statements$again: SeatAgain = (value) =>
+	declaration_member_destructor_extern$299_statements(value);
 type declaration_member_enum_member$277_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.enum_member']['attributes']['attribute.list'];
@@ -96911,6 +97249,8 @@ const declaration_member_method$300_statements = (value: declaration_member_meth
 		return unseated('declaration.member.method.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method$300_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -97092,6 +97432,8 @@ const declaration_member_method$300_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
+const declaration_member_method$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method$300_statements(value);
 type declaration_member_method$300_typeParameters$item$Item = _I19;
 const declaration_member_method$300_typeParameters$item = (
 	value: declaration_member_method$Slots['typeParameters']
@@ -97834,6 +98176,8 @@ const declaration_member_method_private$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_private$300_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -98015,6 +98359,8 @@ const declaration_member_method_private$300_statements = (
 			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
+const declaration_member_method_private$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_private$300_statements(value);
 type declaration_member_method_private$300_typeParameters$item$Item = _I19;
 const declaration_member_method_private$300_typeParameters$item = (
 	value: declaration_member_method_private$Slots['typeParameters']
@@ -98780,6 +99126,13 @@ const declaration_member_method_private_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_private_protected$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -98961,6 +99314,8 @@ const declaration_member_method_private_protected$300_statements = (
 			return unbuilt('declaration.member.method.private.protected.statements', value);
 	}
 };
+const declaration_member_method_private_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_private_protected$300_statements(value);
 type declaration_member_method_private_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_private_protected$300_typeParameters$item = (
 	value: declaration_member_method_private_protected$Slots['typeParameters']
@@ -99711,6 +100066,8 @@ const declaration_member_method_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_protected$300_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -99892,6 +100249,8 @@ const declaration_member_method_protected$300_statements = (
 			return unbuilt('declaration.member.method.protected.statements', value);
 	}
 };
+const declaration_member_method_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_protected$300_statements(value);
 type declaration_member_method_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_protected$300_typeParameters$item = (
 	value: declaration_member_method_protected$Slots['typeParameters']
@@ -100657,6 +101016,13 @@ const declaration_member_method_protected_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_protected_internal$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -100838,6 +101204,8 @@ const declaration_member_method_protected_internal$300_statements = (
 			return unbuilt('declaration.member.method.protected.internal.statements', value);
 	}
 };
+const declaration_member_method_protected_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_protected_internal$300_statements(value);
 type declaration_member_method_protected_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_protected_internal$300_typeParameters$item = (
 	value: declaration_member_method_protected_internal$Slots['typeParameters']
@@ -101566,6 +101934,8 @@ const declaration_member_method_public$300_statements = (
 		return unseated('declaration.member.method.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_public$300_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -101747,6 +102117,8 @@ const declaration_member_method_public$300_statements = (
 			return unbuilt('declaration.member.method.public.statements', value);
 	}
 };
+const declaration_member_method_public$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public$300_statements(value);
 type declaration_member_method_public$300_typeParameters$item$Item = _I19;
 const declaration_member_method_public$300_typeParameters$item = (
 	value: declaration_member_method_public$Slots['typeParameters']
@@ -102512,6 +102884,13 @@ const declaration_member_method_public_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_public_internal$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -102693,6 +103072,8 @@ const declaration_member_method_public_internal$300_statements = (
 			return unbuilt('declaration.member.method.public.internal.statements', value);
 	}
 };
+const declaration_member_method_public_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public_internal$300_statements(value);
 type declaration_member_method_public_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_public_internal$300_typeParameters$item = (
 	value: declaration_member_method_public_internal$Slots['typeParameters']
@@ -114652,6 +115033,8 @@ const declaration_member_method_static$300_statements = (
 		return unseated('declaration.member.method.static.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_static$300_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -114833,6 +115216,8 @@ const declaration_member_method_static$300_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
+const declaration_member_method_static$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static$300_statements(value);
 type declaration_member_method_static$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static$300_typeParameters$item = (
 	value: declaration_member_method_static$Slots['typeParameters']
@@ -115598,6 +115983,13 @@ const declaration_member_method_static_private$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_private$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -115779,6 +116171,8 @@ const declaration_member_method_static_private$300_statements = (
 			return unbuilt('declaration.member.method.static.private.statements', value);
 	}
 };
+const declaration_member_method_static_private$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_private$300_statements(value);
 type declaration_member_method_static_private$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_private$300_typeParameters$item = (
 	value: declaration_member_method_static_private$Slots['typeParameters']
@@ -116544,6 +116938,13 @@ const declaration_member_method_static_private_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_private_protected$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -116725,6 +117126,8 @@ const declaration_member_method_static_private_protected$300_statements = (
 			return unbuilt('declaration.member.method.static.private.protected.statements', value);
 	}
 };
+const declaration_member_method_static_private_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_private_protected$300_statements(value);
 type declaration_member_method_static_private_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_private_protected$300_typeParameters$item = (
 	value: declaration_member_method_static_private_protected$Slots['typeParameters']
@@ -117491,6 +117894,13 @@ const declaration_member_method_static_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_protected$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -117672,6 +118082,8 @@ const declaration_member_method_static_protected$300_statements = (
 			return unbuilt('declaration.member.method.static.protected.statements', value);
 	}
 };
+const declaration_member_method_static_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_protected$300_statements(value);
 type declaration_member_method_static_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_protected$300_typeParameters$item = (
 	value: declaration_member_method_static_protected$Slots['typeParameters']
@@ -118437,6 +118849,13 @@ const declaration_member_method_static_protected_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_protected_internal$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -118618,6 +119037,8 @@ const declaration_member_method_static_protected_internal$300_statements = (
 			return unbuilt('declaration.member.method.static.protected.internal.statements', value);
 	}
 };
+const declaration_member_method_static_protected_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_protected_internal$300_statements(value);
 type declaration_member_method_static_protected_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_protected_internal$300_typeParameters$item = (
 	value: declaration_member_method_static_protected_internal$Slots['typeParameters']
@@ -119384,6 +119805,13 @@ const declaration_member_method_static_public$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -119565,6 +119993,8 @@ const declaration_member_method_static_public$300_statements = (
 			return unbuilt('declaration.member.method.static.public.statements', value);
 	}
 };
+const declaration_member_method_static_public$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public$300_statements(value);
 type declaration_member_method_static_public$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_public$300_typeParameters$item = (
 	value: declaration_member_method_static_public$Slots['typeParameters']
@@ -120330,6 +120760,13 @@ const declaration_member_method_static_public_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public_internal$300_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -120511,6 +120948,8 @@ const declaration_member_method_static_public_internal$300_statements = (
 			return unbuilt('declaration.member.method.static.public.internal.statements', value);
 	}
 };
+const declaration_member_method_static_public_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public_internal$300_statements(value);
 type declaration_member_method_static_public_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_public_internal$300_typeParameters$item = (
 	value: declaration_member_method_static_public_internal$Slots['typeParameters']
@@ -121216,6 +121655,13 @@ const declaration_member_operator_arithmetic_add$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.add.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_add$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -121397,6 +121843,8 @@ const declaration_member_operator_arithmetic_add$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.add.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_add$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_add$292_statements(value);
 type declaration_member_operator_arithmetic_add_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.add.public']['attributes']['attribute.list'];
@@ -122073,6 +122521,13 @@ const declaration_member_operator_arithmetic_add_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.add.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_add_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -122254,6 +122709,8 @@ const declaration_member_operator_arithmetic_add_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.add.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_add_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_add_public$292_statements(value);
 type declaration_member_operator_arithmetic_divide$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.divide']['attributes']['attribute.list'];
@@ -122930,6 +123387,13 @@ const declaration_member_operator_arithmetic_divide$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.divide.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_divide$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -123111,6 +123575,8 @@ const declaration_member_operator_arithmetic_divide$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.divide.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_divide$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_divide$292_statements(value);
 type declaration_member_operator_arithmetic_divide_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.divide.public']['attributes']['attribute.list'];
@@ -123787,6 +124253,13 @@ const declaration_member_operator_arithmetic_divide_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.divide.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_divide_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -123968,6 +124441,8 @@ const declaration_member_operator_arithmetic_divide_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.divide.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_divide_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_divide_public$292_statements(value);
 type declaration_member_operator_arithmetic_modulo$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.modulo']['attributes']['attribute.list'];
@@ -124644,6 +125119,13 @@ const declaration_member_operator_arithmetic_modulo$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.modulo.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_modulo$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -124825,6 +125307,8 @@ const declaration_member_operator_arithmetic_modulo$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.modulo.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_modulo$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_modulo$292_statements(value);
 type declaration_member_operator_arithmetic_modulo_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.modulo.public']['attributes']['attribute.list'];
@@ -125501,6 +125985,13 @@ const declaration_member_operator_arithmetic_modulo_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.modulo.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_modulo_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -125682,6 +126173,8 @@ const declaration_member_operator_arithmetic_modulo_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.modulo.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_modulo_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_modulo_public$292_statements(value);
 type declaration_member_operator_arithmetic_multiply$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.multiply']['attributes']['attribute.list'];
@@ -126358,6 +126851,13 @@ const declaration_member_operator_arithmetic_multiply$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.multiply.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_multiply$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -126539,6 +127039,8 @@ const declaration_member_operator_arithmetic_multiply$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.multiply.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_multiply$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_multiply$292_statements(value);
 type declaration_member_operator_arithmetic_multiply_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.multiply.public']['attributes']['attribute.list'];
@@ -127215,6 +127717,13 @@ const declaration_member_operator_arithmetic_multiply_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.multiply.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_multiply_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -127396,6 +127905,8 @@ const declaration_member_operator_arithmetic_multiply_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.multiply.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_multiply_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_multiply_public$292_statements(value);
 type declaration_member_operator_arithmetic_subtract$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.subtract']['attributes']['attribute.list'];
@@ -128072,6 +128583,13 @@ const declaration_member_operator_arithmetic_subtract$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.subtract.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_subtract$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -128253,6 +128771,8 @@ const declaration_member_operator_arithmetic_subtract$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.subtract.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_subtract$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_subtract$292_statements(value);
 type declaration_member_operator_arithmetic_subtract_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.subtract.public']['attributes']['attribute.list'];
@@ -128929,6 +129449,13 @@ const declaration_member_operator_arithmetic_subtract_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.subtract.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_subtract_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -129110,6 +129637,8 @@ const declaration_member_operator_arithmetic_subtract_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.subtract.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_subtract_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_subtract_public$292_statements(value);
 type declaration_member_operator_bitwise_and$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.and']['attributes']['attribute.list'];
@@ -129786,6 +130315,13 @@ const declaration_member_operator_bitwise_and$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.and.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_and$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -129967,6 +130503,8 @@ const declaration_member_operator_bitwise_and$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.and.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_and$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_and$292_statements(value);
 type declaration_member_operator_bitwise_and_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.and.public']['attributes']['attribute.list'];
@@ -130643,6 +131181,13 @@ const declaration_member_operator_bitwise_and_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.and.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_and_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -130824,6 +131369,8 @@ const declaration_member_operator_bitwise_and_public$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.and.public.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_and_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_and_public$292_statements(value);
 type declaration_member_operator_bitwise_or$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.or']['attributes']['attribute.list'];
@@ -131499,6 +132046,13 @@ const declaration_member_operator_bitwise_or$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.or.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_or$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -131680,6 +132234,8 @@ const declaration_member_operator_bitwise_or$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.or.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_or$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_or$292_statements(value);
 type declaration_member_operator_bitwise_or_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.or.public']['attributes']['attribute.list'];
@@ -132356,6 +132912,13 @@ const declaration_member_operator_bitwise_or_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.or.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_or_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -132537,6 +133100,8 @@ const declaration_member_operator_bitwise_or_public$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.or.public.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_or_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_or_public$292_statements(value);
 type declaration_member_operator_bitwise_xor$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.xor']['attributes']['attribute.list'];
@@ -133213,6 +133778,13 @@ const declaration_member_operator_bitwise_xor$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.xor.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_xor$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -133394,6 +133966,8 @@ const declaration_member_operator_bitwise_xor$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.xor.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_xor$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_xor$292_statements(value);
 type declaration_member_operator_bitwise_xor_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.xor.public']['attributes']['attribute.list'];
@@ -134070,6 +134644,13 @@ const declaration_member_operator_bitwise_xor_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.xor.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_xor_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -134251,6 +134832,8 @@ const declaration_member_operator_bitwise_xor_public$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.xor.public.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_xor_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_xor_public$292_statements(value);
 type declaration_member_operator_boolean_false$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.false']['attributes']['attribute.list'];
@@ -134927,6 +135510,13 @@ const declaration_member_operator_boolean_false$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.false.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_false$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -135108,6 +135698,8 @@ const declaration_member_operator_boolean_false$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.false.statements', value);
 	}
 };
+const declaration_member_operator_boolean_false$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_false$292_statements(value);
 type declaration_member_operator_boolean_false_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.false.public']['attributes']['attribute.list'];
@@ -135784,6 +136376,13 @@ const declaration_member_operator_boolean_false_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.false.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_false_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -135965,6 +136564,8 @@ const declaration_member_operator_boolean_false_public$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.false.public.statements', value);
 	}
 };
+const declaration_member_operator_boolean_false_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_false_public$292_statements(value);
 type declaration_member_operator_boolean_true$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.true']['attributes']['attribute.list'];
@@ -136641,6 +137242,13 @@ const declaration_member_operator_boolean_true$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.true.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_true$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -136822,6 +137430,8 @@ const declaration_member_operator_boolean_true$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.true.statements', value);
 	}
 };
+const declaration_member_operator_boolean_true$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_true$292_statements(value);
 type declaration_member_operator_boolean_true_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.true.public']['attributes']['attribute.list'];
@@ -137498,6 +138108,13 @@ const declaration_member_operator_boolean_true_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.true.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_true_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -137679,6 +138296,8 @@ const declaration_member_operator_boolean_true_public$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.true.public.statements', value);
 	}
 };
+const declaration_member_operator_boolean_true_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_true_public$292_statements(value);
 type declaration_member_operator_comparison_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.equal']['attributes']['attribute.list'];
@@ -138355,6 +138974,13 @@ const declaration_member_operator_comparison_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_equal$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -138536,6 +139162,8 @@ const declaration_member_operator_comparison_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_equal$292_statements(value);
 type declaration_member_operator_comparison_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.equal.public']['attributes']['attribute.list'];
@@ -139212,6 +139840,13 @@ const declaration_member_operator_comparison_equal_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_equal_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -139393,6 +140028,8 @@ const declaration_member_operator_comparison_equal_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_equal_public$292_statements(value);
 type declaration_member_operator_comparison_greater$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater']['attributes']['attribute.list'];
@@ -140069,6 +140706,13 @@ const declaration_member_operator_comparison_greater$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -140250,6 +140894,8 @@ const declaration_member_operator_comparison_greater$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.greater.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater$292_statements(value);
 type declaration_member_operator_comparison_greater_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater_equal']['attributes']['attribute.list'];
@@ -140926,6 +141572,13 @@ const declaration_member_operator_comparison_greater_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater_equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater_equal$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -141107,6 +141760,8 @@ const declaration_member_operator_comparison_greater_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.greater_equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater_equal$292_statements(value);
 type declaration_member_operator_comparison_greater_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater_equal.public']['attributes']['attribute.list'];
@@ -141783,6 +142438,13 @@ const declaration_member_operator_comparison_greater_equal_public$292_statements
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater_equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater_equal_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -141964,6 +142626,8 @@ const declaration_member_operator_comparison_greater_equal_public$292_statements
 			return unbuilt('declaration.member.operator.comparison.greater_equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater_equal_public$292_statements(value);
 type declaration_member_operator_comparison_greater_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater.public']['attributes']['attribute.list'];
@@ -142640,6 +143304,13 @@ const declaration_member_operator_comparison_greater_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -142821,6 +143492,8 @@ const declaration_member_operator_comparison_greater_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.greater.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater_public$292_statements(value);
 type declaration_member_operator_comparison_less$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less']['attributes']['attribute.list'];
@@ -143497,6 +144170,13 @@ const declaration_member_operator_comparison_less$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -143678,6 +144358,8 @@ const declaration_member_operator_comparison_less$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.less.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less$292_statements(value);
 type declaration_member_operator_comparison_less_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less_equal']['attributes']['attribute.list'];
@@ -144354,6 +145036,13 @@ const declaration_member_operator_comparison_less_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less_equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less_equal$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -144535,6 +145224,8 @@ const declaration_member_operator_comparison_less_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.less_equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less_equal$292_statements(value);
 type declaration_member_operator_comparison_less_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less_equal.public']['attributes']['attribute.list'];
@@ -145211,6 +145902,13 @@ const declaration_member_operator_comparison_less_equal_public$292_statements = 
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less_equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less_equal_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -145392,6 +146090,8 @@ const declaration_member_operator_comparison_less_equal_public$292_statements = 
 			return unbuilt('declaration.member.operator.comparison.less_equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less_equal_public$292_statements(value);
 type declaration_member_operator_comparison_less_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less.public']['attributes']['attribute.list'];
@@ -146068,6 +146768,13 @@ const declaration_member_operator_comparison_less_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -146249,6 +146956,8 @@ const declaration_member_operator_comparison_less_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.less.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less_public$292_statements(value);
 type declaration_member_operator_comparison_not_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.not_equal']['attributes']['attribute.list'];
@@ -146925,6 +147634,13 @@ const declaration_member_operator_comparison_not_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.not_equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_not_equal$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -147106,6 +147822,8 @@ const declaration_member_operator_comparison_not_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.not_equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_not_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_not_equal$292_statements(value);
 type declaration_member_operator_comparison_not_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.not_equal.public']['attributes']['attribute.list'];
@@ -147782,6 +148500,13 @@ const declaration_member_operator_comparison_not_equal_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.not_equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_not_equal_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -147963,6 +148688,8 @@ const declaration_member_operator_comparison_not_equal_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.not_equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_not_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_not_equal_public$292_statements(value);
 type declaration_member_operator_conversion_explicit$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.explicit']['attributes']['attribute.list'];
@@ -148639,6 +149366,13 @@ const declaration_member_operator_conversion_explicit$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.explicit.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_explicit$293_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -148820,6 +149554,8 @@ const declaration_member_operator_conversion_explicit$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.explicit.statements', value);
 	}
 };
+const declaration_member_operator_conversion_explicit$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_explicit$293_statements(value);
 type declaration_member_operator_conversion_explicit_public$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.explicit.public']['attributes']['attribute.list'];
@@ -149496,6 +150232,13 @@ const declaration_member_operator_conversion_explicit_public$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.explicit.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_explicit_public$293_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -149677,6 +150420,8 @@ const declaration_member_operator_conversion_explicit_public$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.explicit.public.statements', value);
 	}
 };
+const declaration_member_operator_conversion_explicit_public$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_explicit_public$293_statements(value);
 type declaration_member_operator_conversion_implicit$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.implicit']['attributes']['attribute.list'];
@@ -150353,6 +151098,13 @@ const declaration_member_operator_conversion_implicit$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.implicit.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_implicit$293_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -150534,6 +151286,8 @@ const declaration_member_operator_conversion_implicit$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.implicit.statements', value);
 	}
 };
+const declaration_member_operator_conversion_implicit$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_implicit$293_statements(value);
 type declaration_member_operator_conversion_implicit_public$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.implicit.public']['attributes']['attribute.list'];
@@ -151210,6 +151964,13 @@ const declaration_member_operator_conversion_implicit_public$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.implicit.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_implicit_public$293_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -151391,6 +152152,8 @@ const declaration_member_operator_conversion_implicit_public$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.implicit.public.statements', value);
 	}
 };
+const declaration_member_operator_conversion_implicit_public$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_implicit_public$293_statements(value);
 type declaration_member_operator_shift_left$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.left']['attributes']['attribute.list'];
@@ -152066,6 +152829,13 @@ const declaration_member_operator_shift_left$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.left.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_left$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -152247,6 +153017,8 @@ const declaration_member_operator_shift_left$292_statements = (
 			return unbuilt('declaration.member.operator.shift.left.statements', value);
 	}
 };
+const declaration_member_operator_shift_left$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_left$292_statements(value);
 type declaration_member_operator_shift_left_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.left.public']['attributes']['attribute.list'];
@@ -152923,6 +153695,13 @@ const declaration_member_operator_shift_left_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.left.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_left_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -153104,6 +153883,8 @@ const declaration_member_operator_shift_left_public$292_statements = (
 			return unbuilt('declaration.member.operator.shift.left.public.statements', value);
 	}
 };
+const declaration_member_operator_shift_left_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_left_public$292_statements(value);
 type declaration_member_operator_shift_right$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right']['attributes']['attribute.list'];
@@ -153780,6 +154561,13 @@ const declaration_member_operator_shift_right$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -153961,6 +154749,8 @@ const declaration_member_operator_shift_right$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right.statements', value);
 	}
 };
+const declaration_member_operator_shift_right$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right$292_statements(value);
 type declaration_member_operator_shift_right_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right.public']['attributes']['attribute.list'];
@@ -154637,6 +155427,13 @@ const declaration_member_operator_shift_right_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -154818,6 +155615,8 @@ const declaration_member_operator_shift_right_public$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right.public.statements', value);
 	}
 };
+const declaration_member_operator_shift_right_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right_public$292_statements(value);
 type declaration_member_operator_shift_right_unsigned$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right_unsigned']['attributes']['attribute.list'];
@@ -155494,6 +156293,13 @@ const declaration_member_operator_shift_right_unsigned$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right_unsigned.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right_unsigned$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -155675,6 +156481,8 @@ const declaration_member_operator_shift_right_unsigned$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right_unsigned.statements', value);
 	}
 };
+const declaration_member_operator_shift_right_unsigned$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right_unsigned$292_statements(value);
 type declaration_member_operator_shift_right_unsigned_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right_unsigned.public']['attributes']['attribute.list'];
@@ -156351,6 +157159,13 @@ const declaration_member_operator_shift_right_unsigned_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right_unsigned.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right_unsigned_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -156532,6 +157347,8 @@ const declaration_member_operator_shift_right_unsigned_public$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right_unsigned.public.statements', value);
 	}
 };
+const declaration_member_operator_shift_right_unsigned_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right_unsigned_public$292_statements(value);
 type declaration_member_operator_unary_bitwise_not$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.bitwise_not']['attributes']['attribute.list'];
@@ -157208,6 +158025,13 @@ const declaration_member_operator_unary_bitwise_not$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.bitwise_not.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_bitwise_not$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -157389,6 +158213,8 @@ const declaration_member_operator_unary_bitwise_not$292_statements = (
 			return unbuilt('declaration.member.operator.unary.bitwise_not.statements', value);
 	}
 };
+const declaration_member_operator_unary_bitwise_not$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_bitwise_not$292_statements(value);
 type declaration_member_operator_unary_bitwise_not_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.bitwise_not.public']['attributes']['attribute.list'];
@@ -158065,6 +158891,13 @@ const declaration_member_operator_unary_bitwise_not_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.bitwise_not.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_bitwise_not_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -158246,6 +159079,8 @@ const declaration_member_operator_unary_bitwise_not_public$292_statements = (
 			return unbuilt('declaration.member.operator.unary.bitwise_not.public.statements', value);
 	}
 };
+const declaration_member_operator_unary_bitwise_not_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_bitwise_not_public$292_statements(value);
 type declaration_member_operator_unary_not$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.not']['attributes']['attribute.list'];
@@ -158919,6 +159754,13 @@ const declaration_member_operator_unary_not$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.not.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_not$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -159100,6 +159942,8 @@ const declaration_member_operator_unary_not$292_statements = (
 			return unbuilt('declaration.member.operator.unary.not.statements', value);
 	}
 };
+const declaration_member_operator_unary_not$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_not$292_statements(value);
 type declaration_member_operator_unary_not_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.not.public']['attributes']['attribute.list'];
@@ -159776,6 +160620,13 @@ const declaration_member_operator_unary_not_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.not.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_not_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -159957,6 +160808,8 @@ const declaration_member_operator_unary_not_public$292_statements = (
 			return unbuilt('declaration.member.operator.unary.not.public.statements', value);
 	}
 };
+const declaration_member_operator_unary_not_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_not_public$292_statements(value);
 type declaration_member_operator_update_decrement$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.decrement']['attributes']['attribute.list'];
@@ -160633,6 +161486,13 @@ const declaration_member_operator_update_decrement$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.decrement.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_decrement$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -160814,6 +161674,8 @@ const declaration_member_operator_update_decrement$292_statements = (
 			return unbuilt('declaration.member.operator.update.decrement.statements', value);
 	}
 };
+const declaration_member_operator_update_decrement$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_decrement$292_statements(value);
 type declaration_member_operator_update_decrement_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.decrement.public']['attributes']['attribute.list'];
@@ -161490,6 +162352,13 @@ const declaration_member_operator_update_decrement_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.decrement.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_decrement_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -161671,6 +162540,8 @@ const declaration_member_operator_update_decrement_public$292_statements = (
 			return unbuilt('declaration.member.operator.update.decrement.public.statements', value);
 	}
 };
+const declaration_member_operator_update_decrement_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_decrement_public$292_statements(value);
 type declaration_member_operator_update_increment$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.increment']['attributes']['attribute.list'];
@@ -162347,6 +163218,13 @@ const declaration_member_operator_update_increment$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.increment.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_increment$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -162528,6 +163406,8 @@ const declaration_member_operator_update_increment$292_statements = (
 			return unbuilt('declaration.member.operator.update.increment.statements', value);
 	}
 };
+const declaration_member_operator_update_increment$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_increment$292_statements(value);
 type declaration_member_operator_update_increment_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.increment.public']['attributes']['attribute.list'];
@@ -163204,6 +164084,13 @@ const declaration_member_operator_update_increment_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.increment.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_increment_public$292_statements$again,
+			commentNodes,
+			isStructure
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -163385,6 +164272,8 @@ const declaration_member_operator_update_increment_public$292_statements = (
 			return unbuilt('declaration.member.operator.update.increment.public.statements', value);
 	}
 };
+const declaration_member_operator_update_increment_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_increment_public$292_statements(value);
 type declaration_member_property$307_accessors$Item = _I21;
 const declaration_member_property$307_accessors = (value: declaration_member_property$Slots['accessors']) => {
 	if (typeof value === 'string') {
@@ -292059,6 +292948,8 @@ const expression_function$451_statements = (value: expression_function$Slots['st
 		return unseated('expression.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_function$451_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -292240,6 +293131,7 @@ const expression_function$451_statements = (value: expression_function$Slots['st
 			return unbuilt('expression.function.statements', value);
 	}
 };
+const expression_function$451_statements$again: SeatAgain = (value) => expression_function$451_statements(value);
 type expression_interpolation$439_alignment$Item = _I3;
 const expression_interpolation$439_alignment = (value: expression_interpolation$Slots['alignment']) => {
 	if (typeof value === 'string') {
@@ -293740,6 +294632,8 @@ const expression_lambda$447_statements = (value: expression_lambda$Slots['statem
 		return unseated('expression.lambda.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_lambda$447_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -293921,6 +294815,7 @@ const expression_lambda$447_statements = (value: expression_lambda$Slots['statem
 			return unbuilt('expression.lambda.statements', value);
 	}
 };
+const expression_lambda$447_statements$again: SeatAgain = (value) => expression_lambda$447_statements(value);
 type expression_makeref$469_expression$Item = _I3;
 const expression_makeref$469_expression = (value: expression_makeref$Slots['expression']) => {
 	if (typeof value === 'string') {
@@ -306273,6 +307168,7 @@ type literal_character$224_content$Item = _I57;
 const literal_character$224_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -306288,6 +307184,7 @@ type literal_character$225_content$Item = _I57;
 const literal_character$225_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -306303,6 +307200,7 @@ type literal_character$226_content$Item = _I57;
 const literal_character$226_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -306318,6 +307216,7 @@ type literal_character$227_content$Item = _I57;
 const literal_character$227_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -315854,6 +316753,8 @@ const statement_block$316_statements = (value: statement_block$Slots['statements
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block$316_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316035,6 +316936,7 @@ const statement_block$316_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 	}
 };
+const statement_block$316_statements$again: SeatAgain = (value) => statement_block$316_statements(value);
 type statement_block_checked$350_statements$Item = _I10;
 const statement_block_checked$350_statements = (value: statement_block_checked$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -316072,6 +316974,8 @@ const statement_block_checked$350_statements = (value: statement_block_checked$S
 		return unseated('statement.block.checked.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.checked.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_checked$350_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316253,6 +317157,8 @@ const statement_block_checked$350_statements = (value: statement_block_checked$S
 			return unbuilt('statement.block.checked.statements', value);
 	}
 };
+const statement_block_checked$350_statements$again: SeatAgain = (value) =>
+	statement_block_checked$350_statements(value);
 type statement_block_unchecked$350_statements$Item = _I10;
 const statement_block_unchecked$350_statements = (value: statement_block_unchecked$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -316290,6 +317196,8 @@ const statement_block_unchecked$350_statements = (value: statement_block_uncheck
 		return unseated('statement.block.unchecked.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unchecked.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_unchecked$350_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316471,6 +317379,8 @@ const statement_block_unchecked$350_statements = (value: statement_block_uncheck
 			return unbuilt('statement.block.unchecked.statements', value);
 	}
 };
+const statement_block_unchecked$350_statements$again: SeatAgain = (value) =>
+	statement_block_unchecked$350_statements(value);
 type statement_block_unsafe$370_statements$Item = _I10;
 const statement_block_unsafe$370_statements = (value: statement_block_unsafe$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -316508,6 +317418,8 @@ const statement_block_unsafe$370_statements = (value: statement_block_unsafe$Slo
 		return unseated('statement.block.unsafe.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unsafe.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_unsafe$370_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316689,6 +317601,7 @@ const statement_block_unsafe$370_statements = (value: statement_block_unsafe$Slo
 			return unbuilt('statement.block.unsafe.statements', value);
 	}
 };
+const statement_block_unsafe$370_statements$again: SeatAgain = (value) => statement_block_unsafe$370_statements(value);
 type statement_fixed$355_declaration$Item = _I68;
 const statement_fixed$355_declaration = (value: statement_fixed$Slots['declaration']) => {
 	if (typeof value === 'string') {
@@ -316759,6 +317672,8 @@ const statement_fixed$355_statements = (value: statement_fixed$Slots['statements
 		return unseated('statement.fixed.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.fixed.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_fixed$355_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316940,6 +317855,7 @@ const statement_fixed$355_statements = (value: statement_fixed$Slots['statements
 			return unbuilt('statement.fixed.statements', value);
 	}
 };
+const statement_fixed$355_statements$again: SeatAgain = (value) => statement_fixed$355_statements(value);
 type statement_goto$582_label$Item = _I1;
 const statement_goto$582_label = (value: statement_goto$582_label$Item) => {
 	if (typeof value === 'string') {
@@ -317403,6 +318319,8 @@ const statement_if$376_alternative$1 = (value: statement_if$Slots['alternative']
 		return unseated('statement.if.alternative', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_if$376_alternative$1$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -317584,6 +318502,7 @@ const statement_if$376_alternative$1 = (value: statement_if$Slots['alternative']
 			return unbuilt('statement.if.alternative', value);
 	}
 };
+const statement_if$376_alternative$1$again: SeatAgain = (value) => statement_if$376_alternative$1(value);
 const statement_if$376_alternative$only = (
 	value: ArmInput<PathInput<CsharpMap, 'statement.if', 'if'>, statement_if$Slots>['alternative']
 ) => {
@@ -318038,6 +318957,7 @@ const statement_if$376_statements = (value: statement_if$Slots['statements']) =>
 		return unseated('statement.if.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
+	if (standsBeside(value)) return commentedAround(value, statement_if$376_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -318219,6 +319139,7 @@ const statement_if$376_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
+const statement_if$376_statements$again: SeatAgain = (value) => statement_if$376_statements(value);
 type statement_import$260_argument$Item = _I69;
 const statement_import$260_argument = (value: statement_import$Slots['argument']) => {
 	if (typeof value === 'string') {
@@ -318280,6 +319201,7 @@ const statement_labeled$375_body = (value: statement_labeled$Slots['body']) => {
 		return unseated('statement.labeled.body', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.labeled.body', value);
+	if (standsBeside(value)) return commentedAround(value, statement_labeled$375_body$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -318461,6 +319383,7 @@ const statement_labeled$375_body = (value: statement_labeled$Slots['body']) => {
 			return unbuilt('statement.labeled.body', value);
 	}
 };
+const statement_labeled$375_body$again: SeatAgain = (value) => statement_labeled$375_body(value);
 type statement_labeled$375_label$Item = _I1;
 const statement_labeled$375_label = (value: statement_labeled$375_label$Item) => {
 	if (typeof value === 'string') {
@@ -318525,6 +319448,8 @@ const statement_lock$359_statements = (value: statement_lock$Slots['statements']
 		return unseated('statement.lock.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.lock.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_lock$359_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -318706,6 +319631,7 @@ const statement_lock$359_statements = (value: statement_lock$Slots['statements']
 			return unbuilt('statement.lock.statements', value);
 	}
 };
+const statement_lock$359_statements$again: SeatAgain = (value) => statement_lock$359_statements(value);
 type statement_lock$359_value$Item = _I3;
 const statement_lock$359_value = (value: statement_lock$Slots['value']) => {
 	if (typeof value === 'string') {
@@ -320374,6 +321300,8 @@ const statement_loop_counted$356_statements = (value: statement_loop_counted$Slo
 		return unseated('statement.loop.counted.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.counted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_counted$356_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -320555,6 +321483,7 @@ const statement_loop_counted$356_statements = (value: statement_loop_counted$Slo
 			return unbuilt('statement.loop.counted.statements', value);
 	}
 };
+const statement_loop_counted$356_statements$again: SeatAgain = (value) => statement_loop_counted$356_statements(value);
 type statement_loop_do_while$352_condition$Item = _I3;
 const statement_loop_do_while$352_condition = (value: statement_loop_do_while$Slots['condition']) => {
 	if (typeof value === 'string') {
@@ -320991,6 +321920,8 @@ const statement_loop_do_while$352_statements = (value: statement_loop_do_while$S
 		return unseated('statement.loop.do_while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.do_while.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_do_while$352_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -321172,6 +322103,8 @@ const statement_loop_do_while$352_statements = (value: statement_loop_do_while$S
 			return unbuilt('statement.loop.do_while.statements', value);
 	}
 };
+const statement_loop_do_while$352_statements$again: SeatAgain = (value) =>
+	statement_loop_do_while$352_statements(value);
 type statement_loop_for_each$372_iterable$Item = _I3;
 const statement_loop_for_each$372_iterable = (value: statement_loop_for_each$Slots['iterable']) => {
 	if (typeof value === 'string') {
@@ -321608,6 +322541,8 @@ const statement_loop_for_each$372_statements = (value: statement_loop_for_each$S
 		return unseated('statement.loop.for_each.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_for_each$372_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -321789,6 +322724,8 @@ const statement_loop_for_each$372_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
+const statement_loop_for_each$372_statements$again: SeatAgain = (value) =>
+	statement_loop_for_each$372_statements(value);
 type statement_loop_for_each$372_target$Item = _I71;
 const statement_loop_for_each$372_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
@@ -322627,6 +323564,8 @@ const statement_loop_while$377_statements = (value: statement_loop_while$Slots['
 		return unseated('statement.loop.while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_while$377_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -322808,6 +323747,7 @@ const statement_loop_while$377_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
+const statement_loop_while$377_statements$again: SeatAgain = (value) => statement_loop_while$377_statements(value);
 type statement_resource$371_resources$Item = _I72;
 const statement_resource$371_resources = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
@@ -323266,6 +324206,8 @@ const statement_resource$371_statements = (value: statement_resource$Slots['stat
 		return unseated('statement.resource.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.resource.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_resource$371_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -323447,6 +324389,7 @@ const statement_resource$371_statements = (value: statement_resource$Slots['stat
 			return unbuilt('statement.resource.statements', value);
 	}
 };
+const statement_resource$371_statements$again: SeatAgain = (value) => statement_resource$371_statements(value);
 type statement_return$358_expression$Item = _I3;
 const statement_return$358_expression = (value: statement_return$Slots['expression']) => {
 	if (typeof value === 'string') {
@@ -324774,6 +325717,7 @@ const statement_try$365_finalizer = (value: statement_try$Slots['finalizer']) =>
 		return unseated('statement.try.finalizer', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.finalizer', value);
+	if (standsBeside(value)) return commentedAround(value, statement_try$365_finalizer$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -324955,6 +325899,7 @@ const statement_try$365_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
+const statement_try$365_finalizer$again: SeatAgain = (value) => statement_try$365_finalizer(value);
 type statement_try$365_handlers$Item = _I75;
 const statement_try$365_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
@@ -325014,6 +325959,7 @@ const statement_try$365_statements = (value: statement_try$Slots['statements']) 
 		return unseated('statement.try.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.statements', value);
+	if (standsBeside(value)) return commentedAround(value, statement_try$365_statements$again, commentNodes, isStructure);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -325195,6 +326141,7 @@ const statement_try$365_statements = (value: statement_try$Slots['statements']) 
 			return unbuilt('statement.try.statements', value);
 	}
 };
+const statement_try$365_statements$again: SeatAgain = (value) => statement_try$365_statements(value);
 type type_element_dimension$334_lengths$Item = _I40;
 const type_element_dimension$334_lengths = (value: type_element_dimension$Slots['lengths']) => {
 	if (value === null) return null;
@@ -329860,19 +330807,29 @@ const type_expression_collection_list$lacked = (slot: string) => {
 			return undefined;
 	}
 };
-const argument_input$541 = (
+const argument_input$541$body = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.input', 'input'>, argument_input$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
 	refuseUnheld('argument.input', input, ['value'], [], [], argument_input$lacked);
 	return b.referenceArgument({ value: argument_input$541_value(input.value), mode: 42 });
 };
-const argument_input_output$541 = (
+const argument_input$541 = (
+	input: ArmInput<PathInput<CsharpMap, 'argument.input', 'input'>, argument_input$Slots>
+): ReturnType<typeof b.referenceArgument> => {
+	return commentedBuild(argument_input$541$body(input), input, commentNodes, isStructure);
+};
+const argument_input_output$541$body = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.input_output', 'input_output'>, argument_input_output$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
 	refuseUnheld('argument.input_output', input, ['value'], [], [], argument_input_output$lacked);
 	return b.referenceArgument({ value: argument_input_output$541_value(input.value), mode: 40 });
 };
-const argument_named$540 = (
+const argument_input_output$541 = (
+	input: ArmInput<PathInput<CsharpMap, 'argument.input_output', 'input_output'>, argument_input_output$Slots>
+): ReturnType<typeof b.referenceArgument> => {
+	return commentedBuild(argument_input_output$541$body(input), input, commentNodes, isStructure);
+};
+const argument_named$540$body = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.named', 'named'>, argument_named$540$Slots>
 ): ReturnType<typeof b.namedArgument> => {
 	refuseUnheld('argument.named', input, ['parameter', 'value'], [], [], argument_named$lacked);
@@ -329881,7 +330838,12 @@ const argument_named$540 = (
 		value: argument_named$540_value(input.value)
 	});
 };
-const argument_named$542 = (
+const argument_named$540 = (
+	input: ArmInput<PathInput<CsharpMap, 'argument.named', 'named'>, argument_named$540$Slots>
+): ReturnType<typeof b.namedArgument> => {
+	return commentedBuild(argument_named$540$body(input), input, commentNodes, isStructure);
+};
+const argument_named$542$body = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.named', 'named'>, argument_named$542$Slots>
 ): ReturnType<typeof b.namedAttributeArgument> => {
 	refuseUnheld('argument.named', input, ['parameter', 'value'], [], [], argument_named$lacked);
@@ -329890,13 +330852,23 @@ const argument_named$542 = (
 		value: argument_named$542_value(input.value)
 	});
 };
-const argument_output$541 = (
+const argument_named$542 = (
+	input: ArmInput<PathInput<CsharpMap, 'argument.named', 'named'>, argument_named$542$Slots>
+): ReturnType<typeof b.namedAttributeArgument> => {
+	return commentedBuild(argument_named$542$body(input), input, commentNodes, isStructure);
+};
+const argument_output$541$body = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.output', 'output'>, argument_output$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
 	refuseUnheld('argument.output', input, ['value'], [], [], argument_output$lacked);
 	return b.referenceArgument({ value: argument_output$541_value(input.value), mode: 41 });
 };
-const argument_positional$543 = (
+const argument_output$541 = (
+	input: ArmInput<PathInput<CsharpMap, 'argument.output', 'output'>, argument_output$Slots>
+): ReturnType<typeof b.referenceArgument> => {
+	return commentedBuild(argument_output$541$body(input), input, commentNodes, isStructure);
+};
+const argument_positional$543$body = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.positional', 'positional'>, argument_positional$Slots>
 ): ReturnType<typeof b.positionalAttributeArgument> => {
 	refuseUnheld('argument.positional', input, ['parameter', 'value'], [], [], argument_positional$lacked);
@@ -329905,7 +330877,12 @@ const argument_positional$543 = (
 		value: argument_positional$543_value(input.value)
 	});
 };
-const attribute$262 = (
+const argument_positional$543 = (
+	input: ArmInput<PathInput<CsharpMap, 'argument.positional', 'positional'>, argument_positional$Slots>
+): ReturnType<typeof b.positionalAttributeArgument> => {
+	return commentedBuild(argument_positional$543$body(input), input, commentNodes, isStructure);
+};
+const attribute$262$body = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.attribute> => {
 	refuseUnheld('attribute', input, ['arguments', 'path'], [], [], attribute$lacked);
@@ -329917,7 +330894,12 @@ const attribute$262 = (
 				: b.attributeArgumentList(...(input.arguments ?? []).map(attribute$262_arguments))
 	});
 };
-const attribute_list$261 = (
+const attribute$262 = (
+	input: ArmInput<PathInput<CsharpMap, 'attribute'>, attribute$Slots>
+): ReturnType<typeof b.attribute> => {
+	return commentedBuild(attribute$262$body(input), input, commentNodes, isStructure);
+};
+const attribute_list$261$body = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
 ): SupertypeSurface<GlobalAttribute, BoundByKindId> => {
 	refuseUnheld('attribute.list', input, ['attributes', 'target'], [], [], attribute_list$lacked);
@@ -329927,7 +330909,12 @@ const attribute_list$261 = (
 		attributes: atLeast('attribute.list.attributes', 1, (input.attributes ?? []).map(attribute_list$261_attributes))
 	});
 };
-const attribute_list$568 = (
+const attribute_list$261 = (
+	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
+): SupertypeSurface<GlobalAttribute, BoundByKindId> => {
+	return commentedBuild(attribute_list$261$body(input), input, commentNodes, isStructure);
+};
+const attribute_list$568$body = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
 ): SupertypeSurface<AttributeListTargeted, BoundByKindId> => {
 	refuseUnheld('attribute.list', input, ['attributes', 'target'], [], [], attribute_list$lacked);
@@ -329937,33 +330924,88 @@ const attribute_list$568 = (
 		attributes: atLeast('attribute.list.attributes', 1, (input.attributes ?? []).map(attribute_list$568_attributes))
 	});
 };
-const clause_bounds_constructor$291 = (input: PathInput<CsharpMap, 'clause.bounds.constructor'>) => {
+const attribute_list$568 = (
+	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
+): SupertypeSurface<AttributeListTargeted, BoundByKindId> => {
+	return commentedBuild(attribute_list$568$body(input), input, commentNodes, isStructure);
+};
+const clause_bounds_constructor$291$body = (input: PathInput<CsharpMap, 'clause.bounds.constructor'>) => {
 	refuseUnheld('clause.bounds.constructor', input);
 	return 291;
 };
-const clause_bounds_non_null$556 = (input: PathInput<CsharpMap, 'clause.bounds.non_null'>) => {
+const clause_bounds_constructor$291 = (input: PathInput<CsharpMap, 'clause.bounds.constructor'>) => {
+	return commentedBuild(
+		clause_bounds_constructor$291$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'clause.bounds.constructor'
+	);
+};
+const clause_bounds_non_null$556$body = (input: PathInput<CsharpMap, 'clause.bounds.non_null'>) => {
 	refuseUnheld('clause.bounds.non_null', input);
 	return 556;
 };
-const clause_bounds_reference_type$554 = (
+const clause_bounds_non_null$556 = (input: PathInput<CsharpMap, 'clause.bounds.non_null'>) => {
+	return commentedBuild(
+		clause_bounds_non_null$556$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'clause.bounds.non_null'
+	);
+};
+const clause_bounds_reference_type$554$body = (
 	input: PathInput<CsharpMap, 'clause.bounds.reference_type', 'reference_type'>
 ): ReturnType<typeof b.typeParameterConstraintClass> => {
 	refuseUnheld('clause.bounds.reference_type', input, [], ['nullable']);
 	return b.typeParameterConstraintClass({ nullable: (input.$modifiers ?? []).includes('nullable') });
 };
-const clause_bounds_unmanaged$557 = (input: PathInput<CsharpMap, 'clause.bounds.unmanaged'>) => {
+const clause_bounds_reference_type$554 = (
+	input: PathInput<CsharpMap, 'clause.bounds.reference_type', 'reference_type'>
+): ReturnType<typeof b.typeParameterConstraintClass> => {
+	return commentedBuild(clause_bounds_reference_type$554$body(input), input, commentNodes, isStructure);
+};
+const clause_bounds_unmanaged$557$body = (input: PathInput<CsharpMap, 'clause.bounds.unmanaged'>) => {
 	refuseUnheld('clause.bounds.unmanaged', input);
 	return 557;
 };
-const clause_bounds_value_type$555 = (input: PathInput<CsharpMap, 'clause.bounds.value_type'>) => {
+const clause_bounds_unmanaged$557 = (input: PathInput<CsharpMap, 'clause.bounds.unmanaged'>) => {
+	return commentedBuild(
+		clause_bounds_unmanaged$557$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'clause.bounds.unmanaged'
+	);
+};
+const clause_bounds_value_type$555$body = (input: PathInput<CsharpMap, 'clause.bounds.value_type'>) => {
 	refuseUnheld('clause.bounds.value_type', input);
 	return 555;
 };
-const clause_case_label_default$532 = (input: PathInput<CsharpMap, 'clause.case.label.default'>) => {
+const clause_bounds_value_type$555 = (input: PathInput<CsharpMap, 'clause.bounds.value_type'>) => {
+	return commentedBuild(
+		clause_bounds_value_type$555$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'clause.bounds.value_type'
+	);
+};
+const clause_case_label_default$532$body = (input: PathInput<CsharpMap, 'clause.case.label.default'>) => {
 	refuseUnheld('clause.case.label.default', input);
 	return 532;
 };
-const clause_case_match$430 = (
+const clause_case_label_default$532 = (input: PathInput<CsharpMap, 'clause.case.label.default'>) => {
+	return commentedBuild(
+		clause_case_label_default$532$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'clause.case.label.default'
+	);
+};
+const clause_case_match$430$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.match'>, clause_case_match$Slots>
 ): ReturnType<typeof b.switchExpressionArm> => {
 	refuseUnheld('clause.case.match', input, ['guard', 'pattern', 'value'], [], [], clause_case_match$lacked);
@@ -329973,7 +331015,12 @@ const clause_case_match$430 = (
 		whenClause: input.guard === undefined ? undefined : b.whenClause(clause_case_match$430_guard(input.guard))
 	});
 };
-const clause_case_switch$580 = (
+const clause_case_match$430 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.case.match'>, clause_case_match$Slots>
+): ReturnType<typeof b.switchExpressionArm> => {
+	return commentedBuild(clause_case_match$430$body(input), input, commentNodes, isStructure);
+};
+const clause_case_switch$580$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
 ): ReturnType<typeof b.switchSectionCase> => {
 	refuseUnheld('clause.case.switch', input, ['guard', 'labels', 'statements']);
@@ -329989,13 +331036,23 @@ const clause_case_switch$580 = (
 		throw new Error('clause.case.switch.labels holds one value, not ' + (input.labels ?? []).length);
 	throw noFormBuildsError('csharp', 'clause.case.switch', input, []);
 };
-const clause_case_switch$581 = (
+const clause_case_switch$580 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
+): ReturnType<typeof b.switchSectionCase> => {
+	return commentedBuild(clause_case_switch$580$body(input), input, commentNodes, isStructure);
+};
+const clause_case_switch$581$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
 ): ReturnType<typeof b.switchSectionDefault> => {
 	refuseUnheld('clause.case.switch', input, ['labels', 'statements']);
 	return b.switchSectionDefault(...(input.statements ?? []).map(clause_case_switch$581_statements));
 };
-const clause_catch$366 = (
+const clause_case_switch$581 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
+): ReturnType<typeof b.switchSectionDefault> => {
+	return commentedBuild(clause_case_switch$581$body(input), input, commentNodes, isStructure);
+};
+const clause_catch$366$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.catchClause> => {
 	refuseUnheld('clause.catch', input, ['guard', 'name', 'statements', 'type'], [], [], clause_catch$lacked);
@@ -330019,7 +331076,12 @@ const clause_catch$366 = (
 			: b.block(clause_catch$366_statements(statements$first), ...statements$rest.map(clause_catch$366_statements))
 	});
 };
-const clause_comprehension_for$409 = (
+const clause_catch$366 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots>
+): ReturnType<typeof b.catchClause> => {
+	return commentedBuild(clause_catch$366$body(input), input, commentNodes, isStructure);
+};
+const clause_comprehension_for$409$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
 ): ReturnType<typeof b.fromClause> => {
 	refuseUnheld('clause.comprehension.for', input, ['iterable', 'target', 'type']);
@@ -330029,7 +331091,12 @@ const clause_comprehension_for$409 = (
 		iterable: clause_comprehension_for$409_iterable(input.iterable)
 	});
 };
-const clause_comprehension_group$419 = (
+const clause_comprehension_for$409 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
+): ReturnType<typeof b.fromClause> => {
+	return commentedBuild(clause_comprehension_for$409$body(input), input, commentNodes, isStructure);
+};
+const clause_comprehension_group$419$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.group', 'group'>, clause_comprehension_group$Slots>
 ): ReturnType<typeof b.groupClause> => {
 	refuseUnheld('clause.comprehension.group', input, ['body', 'key']);
@@ -330038,13 +331105,23 @@ const clause_comprehension_group$419 = (
 		key: clause_comprehension_group$419_key(input.key)
 	});
 };
-const clause_comprehension_if$417 = (
+const clause_comprehension_group$419 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.group', 'group'>, clause_comprehension_group$Slots>
+): ReturnType<typeof b.groupClause> => {
+	return commentedBuild(clause_comprehension_group$419$body(input), input, commentNodes, isStructure);
+};
+const clause_comprehension_if$417$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.if', 'if'>, clause_comprehension_if$Slots>
 ): ReturnType<typeof b.whereClause> => {
 	refuseUnheld('clause.comprehension.if', input, ['condition']);
 	return b.whereClause(clause_comprehension_if$417_condition(input.condition));
 };
-const clause_comprehension_into$546 = (
+const clause_comprehension_if$417 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.if', 'if'>, clause_comprehension_if$Slots>
+): ReturnType<typeof b.whereClause> => {
+	return commentedBuild(clause_comprehension_if$417$body(input), input, commentNodes, isStructure);
+};
+const clause_comprehension_into$546$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.into'>, clause_comprehension_into$Slots>
 ): ReturnType<typeof b.queryContinuation> => {
 	refuseUnheld('clause.comprehension.into', input, ['body', 'clauses', 'target']);
@@ -330054,7 +331131,12 @@ const clause_comprehension_into$546 = (
 		body: clause_comprehension_into$546_body(input.body)
 	});
 };
-const clause_comprehension_join$411 = (
+const clause_comprehension_into$546 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.into'>, clause_comprehension_into$Slots>
+): ReturnType<typeof b.queryContinuation> => {
+	return commentedBuild(clause_comprehension_into$546$body(input), input, commentNodes, isStructure);
+};
+const clause_comprehension_join$411$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.join', 'join'>, clause_comprehension_join$Slots>
 ): ReturnType<typeof b.joinClause> => {
 	refuseUnheld('clause.comprehension.join', input, ['into', 'iterable', 'left', 'right', 'target', 'type']);
@@ -330068,7 +331150,12 @@ const clause_comprehension_join$411 = (
 			input.into === undefined ? undefined : b.joinIntoClause(clause_comprehension_join$411_into(input.into))
 	});
 };
-const clause_comprehension_let$415 = (
+const clause_comprehension_join$411 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.join', 'join'>, clause_comprehension_join$Slots>
+): ReturnType<typeof b.joinClause> => {
+	return commentedBuild(clause_comprehension_join$411$body(input), input, commentNodes, isStructure);
+};
+const clause_comprehension_let$415$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.let', 'let'>, clause_comprehension_let$Slots>
 ): ReturnType<typeof b.letClause> => {
 	refuseUnheld('clause.comprehension.let', input, ['name', 'value']);
@@ -330077,7 +331164,12 @@ const clause_comprehension_let$415 = (
 		value: clause_comprehension_let$415_value(input.value)
 	});
 };
-const clause_comprehension_sort$416 = (
+const clause_comprehension_let$415 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.let', 'let'>, clause_comprehension_let$Slots>
+): ReturnType<typeof b.letClause> => {
+	return commentedBuild(clause_comprehension_let$415$body(input), input, commentNodes, isStructure);
+};
+const clause_comprehension_sort$416$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.sort', 'sort'>, clause_comprehension_sort$Slots>
 ): ReturnType<typeof b.orderByClause> => {
 	refuseUnheld('clause.comprehension.sort', input, ['orderings']);
@@ -330090,7 +331182,12 @@ const clause_comprehension_sort$416 = (
 		)
 	);
 };
-const clause_import_wildcard$549 = (
+const clause_comprehension_sort$416 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.sort', 'sort'>, clause_comprehension_sort$Slots>
+): ReturnType<typeof b.orderByClause> => {
+	return commentedBuild(clause_comprehension_sort$416$body(input), input, commentNodes, isStructure);
+};
+const clause_import_wildcard$549$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
 ): ReturnType<typeof b.usingDirectiveNamespace> => {
 	refuseUnheld('clause.import.wildcard', input, ['path']);
@@ -330098,31 +331195,36 @@ const clause_import_wildcard$549 = (
 		input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$549_path(input.path)
 	);
 };
+const clause_import_wildcard$549 = (
+	input: ArmInput<PathInput<CsharpMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
+): ReturnType<typeof b.usingDirectiveNamespace> => {
+	return commentedBuild(clause_import_wildcard$549$body(input), input, commentNodes, isStructure);
+};
 const comment_block$168 = (input: PathInput<CsharpMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
 	refuseUnheld('comment.block', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_block);
 	return b.commentArm2(text);
 };
 const comment_block_doc$168 = (input: PathInput<CsharpMap, 'comment.block.doc'>): ReturnType<typeof b.commentArm2> => {
 	refuseUnheld('comment.block.doc', input, ['$value']);
-	const text = input.$value;
+	const text = marked(input.$value, '*');
 	if (!new RegExp('^/\\*\\*[^*/]', 'u').test('/*' + text + '*/'))
 		throw new Error('portable build: the comment_arm2 built for comment.block.doc does not read as comment.block.doc');
 	return b.commentArm2(text);
 };
 const comment_line$167 = (input: PathInput<CsharpMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
 	refuseUnheld('comment.line', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_line);
 	return b.commentArm1(text);
 };
 const comment_line_doc$167 = (input: PathInput<CsharpMap, 'comment.line.doc'>): ReturnType<typeof b.commentArm1> => {
 	refuseUnheld('comment.line.doc', input, ['$value']);
-	const text = input.$value;
+	const text = marked(input.$value, '/');
 	if (!new RegExp('^///([^/]|$)', 'u').test('//' + text + ''))
 		throw new Error('portable build: the comment_arm1 built for comment.line.doc does not read as comment.line.doc');
 	return b.commentArm1(text);
 };
-const declaration_constant$296 = (
+const declaration_constant$296$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld(
@@ -330165,7 +331267,12 @@ const declaration_constant$296 = (
 		)
 	});
 };
-const declaration_constant_private$296 = (
+const declaration_constant$296 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_constant$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_private$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.private', 'constant.private'>,
 		declaration_constant_private$Slots
@@ -330213,7 +331320,15 @@ const declaration_constant_private$296 = (
 		)
 	});
 };
-const declaration_constant_private_protected$296 = (
+const declaration_constant_private$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.constant.private', 'constant.private'>,
+		declaration_constant_private$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_constant_private$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_private_protected$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.private.protected', 'constant.private.protected'>,
 		declaration_constant_private_protected$Slots
@@ -330262,7 +331377,15 @@ const declaration_constant_private_protected$296 = (
 		)
 	});
 };
-const declaration_constant_protected$296 = (
+const declaration_constant_private_protected$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.constant.private.protected', 'constant.private.protected'>,
+		declaration_constant_private_protected$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_constant_private_protected$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_protected$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.protected', 'constant.protected'>,
 		declaration_constant_protected$Slots
@@ -330310,7 +331433,15 @@ const declaration_constant_protected$296 = (
 		)
 	});
 };
-const declaration_constant_protected_internal$296 = (
+const declaration_constant_protected$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.constant.protected', 'constant.protected'>,
+		declaration_constant_protected$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_constant_protected$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_protected_internal$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.protected.internal', 'constant.protected.internal'>,
 		declaration_constant_protected_internal$Slots
@@ -330359,7 +331490,15 @@ const declaration_constant_protected_internal$296 = (
 		)
 	});
 };
-const declaration_constant_public$296 = (
+const declaration_constant_protected_internal$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.constant.protected.internal', 'constant.protected.internal'>,
+		declaration_constant_protected_internal$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_constant_protected_internal$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_public$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.public', 'constant.public'>,
 		declaration_constant_public$Slots
@@ -330407,7 +331546,15 @@ const declaration_constant_public$296 = (
 		)
 	});
 };
-const declaration_constant_public_internal$296 = (
+const declaration_constant_public$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.constant.public', 'constant.public'>,
+		declaration_constant_public$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_constant_public$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_constant_public_internal$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
 		declaration_constant_public_internal$Slots
@@ -330455,7 +331602,15 @@ const declaration_constant_public_internal$296 = (
 		)
 	});
 };
-const declaration_function$379 = (
+const declaration_constant_public_internal$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
+		declaration_constant_public_internal$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_constant_public_internal$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_function$379$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.localFunctionStatement> => {
 	refuseUnheld(
@@ -330550,7 +331705,12 @@ const declaration_function$379 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.function', input, []);
 };
-const declaration_function_signature$379 = (
+const declaration_function$379 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.function', 'function'>, declaration_function$Slots>
+): ReturnType<typeof b.localFunctionStatement> => {
+	return commentedBuild(declaration_function$379$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature$379$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.function.signature', 'signature'>,
 		declaration_function_signature$Slots
@@ -330607,7 +331767,15 @@ const declaration_function_signature$379 = (
 					)
 	});
 };
-const declaration_function_signature_extern$379 = (
+const declaration_function_signature$379 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.function.signature', 'signature'>,
+		declaration_function_signature$Slots
+	>
+): ReturnType<typeof b.localFunctionStatement> => {
+	return commentedBuild(declaration_function_signature$379$body(input), input, commentNodes, isStructure);
+};
+const declaration_function_signature_extern$379$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.function.signature.extern', 'extern'>,
 		declaration_function_signature_extern$Slots
@@ -330660,13 +331828,26 @@ const declaration_function_signature_extern$379 = (
 		)
 	});
 };
-const declaration_import_package$259 = (
+const declaration_function_signature_extern$379 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.function.signature.extern', 'extern'>,
+		declaration_function_signature_extern$Slots
+	>
+): ReturnType<typeof b.localFunctionStatement> => {
+	return commentedBuild(declaration_function_signature_extern$379$body(input), input, commentNodes, isStructure);
+};
+const declaration_import_package$259$body = (
 	input: PathInput<CsharpMap, 'declaration.import.package', 'package'>
 ): ReturnType<typeof b.externAliasDirective> => {
 	refuseUnheld('declaration.import.package', input, ['module']);
 	return b.externAliasDirective(declaration_import_package$259_module(input.module));
 };
-const declaration_import_specifier$548 = (
+const declaration_import_package$259 = (
+	input: PathInput<CsharpMap, 'declaration.import.package', 'package'>
+): ReturnType<typeof b.externAliasDirective> => {
+	return commentedBuild(declaration_import_package$259$body(input), input, commentNodes, isStructure);
+};
+const declaration_import_specifier$548$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 ): ReturnType<typeof b.usingDirectiveAlias> => {
 	refuseUnheld('declaration.import.specifier', input, ['name', 'path']);
@@ -330678,7 +331859,12 @@ const declaration_import_specifier$548 = (
 				: declaration_import_specifier$548_path(input.path)
 	});
 };
-const declaration_member_accessor_adder$304 = (
+const declaration_import_specifier$548 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+): ReturnType<typeof b.usingDirectiveAlias> => {
+	return commentedBuild(declaration_import_specifier$548$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_adder$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder', 'adder'>,
 		declaration_member_accessor_adder$Slots
@@ -330710,7 +331896,15 @@ const declaration_member_accessor_adder$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.adder', input, []);
 };
-const declaration_member_accessor_adder_private$304 = (
+const declaration_member_accessor_adder$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder', 'adder'>,
+		declaration_member_accessor_adder$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_adder$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_adder_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.private', 'adder.private'>,
 		declaration_member_accessor_adder_private$Slots
@@ -330742,7 +331936,15 @@ const declaration_member_accessor_adder_private$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.adder.private', input, []);
 };
-const declaration_member_accessor_adder_private_protected$304 = (
+const declaration_member_accessor_adder_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.private', 'adder.private'>,
+		declaration_member_accessor_adder_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_adder_private$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_adder_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.private.protected', 'adder.private.protected'>,
 		declaration_member_accessor_adder_private_protected$Slots
@@ -330782,7 +331984,20 @@ const declaration_member_accessor_adder_private_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.adder.private.protected', input, []);
 };
-const declaration_member_accessor_adder_protected$304 = (
+const declaration_member_accessor_adder_private_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.private.protected', 'adder.private.protected'>,
+		declaration_member_accessor_adder_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_adder_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected', 'adder.protected'>,
 		declaration_member_accessor_adder_protected$Slots
@@ -330819,7 +332034,15 @@ const declaration_member_accessor_adder_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.adder.protected', input, []);
 };
-const declaration_member_accessor_adder_protected_internal$304 = (
+const declaration_member_accessor_adder_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected', 'adder.protected'>,
+		declaration_member_accessor_adder_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_adder_protected$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_adder_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected.internal', 'adder.protected.internal'>,
 		declaration_member_accessor_adder_protected_internal$Slots
@@ -330859,7 +332082,20 @@ const declaration_member_accessor_adder_protected_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.adder.protected.internal', input, []);
 };
-const declaration_member_accessor_adder_public_internal$304 = (
+const declaration_member_accessor_adder_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected.internal', 'adder.protected.internal'>,
+		declaration_member_accessor_adder_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_adder_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.public.internal', 'adder.public.internal'>,
 		declaration_member_accessor_adder_public_internal$Slots
@@ -330896,7 +332132,20 @@ const declaration_member_accessor_adder_public_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.adder.public.internal', input, []);
 };
-const declaration_member_accessor_adder_signature$304 = (
+const declaration_member_accessor_adder_public_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.public.internal', 'adder.public.internal'>,
+		declaration_member_accessor_adder_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_adder_signature$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature', 'adder.signature'>,
 		declaration_member_accessor_adder_signature$Slots
@@ -330916,7 +332165,15 @@ const declaration_member_accessor_adder_signature$304 = (
 		modifiers: (input.$modifiers ?? []).includes('readonly') ? b.modifiers(166) : undefined
 	});
 };
-const declaration_member_accessor_adder_signature_private$304 = (
+const declaration_member_accessor_adder_signature$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature', 'adder.signature'>,
+		declaration_member_accessor_adder_signature$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_adder_signature$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_adder_signature_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.private', 'adder.signature.private'>,
 		declaration_member_accessor_adder_signature_private$Slots
@@ -330936,7 +332193,20 @@ const declaration_member_accessor_adder_signature_private$304 = (
 		modifiers: b.modifiers(198, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_adder_signature_private_protected$304 = (
+const declaration_member_accessor_adder_signature_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.private', 'adder.signature.private'>,
+		declaration_member_accessor_adder_signature_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_signature_private$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_adder_signature_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -330962,7 +332232,24 @@ const declaration_member_accessor_adder_signature_private_protected$304 = (
 		modifiers: b.modifiers(198, 199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_adder_signature_protected$304 = (
+const declaration_member_accessor_adder_signature_private_protected$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.adder.signature.private.protected',
+			'adder.signature.private.protected'
+		>,
+		declaration_member_accessor_adder_signature_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_signature_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_adder_signature_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.protected', 'adder.signature.protected'>,
 		declaration_member_accessor_adder_signature_protected$Slots
@@ -330982,7 +332269,20 @@ const declaration_member_accessor_adder_signature_protected$304 = (
 		modifiers: b.modifiers(199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_adder_signature_protected_internal$304 = (
+const declaration_member_accessor_adder_signature_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.protected', 'adder.signature.protected'>,
+		declaration_member_accessor_adder_signature_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_signature_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_adder_signature_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331008,7 +332308,24 @@ const declaration_member_accessor_adder_signature_protected_internal$304 = (
 		modifiers: b.modifiers(199, 200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_adder_signature_public_internal$304 = (
+const declaration_member_accessor_adder_signature_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.adder.signature.protected.internal',
+			'adder.signature.protected.internal'
+		>,
+		declaration_member_accessor_adder_signature_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_signature_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_adder_signature_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331034,7 +332351,24 @@ const declaration_member_accessor_adder_signature_public_internal$304 = (
 		modifiers: b.modifiers(200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_getter$304 = (
+const declaration_member_accessor_adder_signature_public_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.adder.signature.public.internal',
+			'adder.signature.public.internal'
+		>,
+		declaration_member_accessor_adder_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_adder_signature_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter', 'getter'>,
 		declaration_member_accessor_getter$Slots
@@ -331073,7 +332407,15 @@ const declaration_member_accessor_getter$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.getter', input, []);
 };
-const declaration_member_accessor_getter_private$304 = (
+const declaration_member_accessor_getter$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter', 'getter'>,
+		declaration_member_accessor_getter$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_getter$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_getter_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.private', 'getter.private'>,
 		declaration_member_accessor_getter_private$Slots
@@ -331112,7 +332454,15 @@ const declaration_member_accessor_getter_private$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.getter.private', input, []);
 };
-const declaration_member_accessor_getter_private_protected$304 = (
+const declaration_member_accessor_getter_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.private', 'getter.private'>,
+		declaration_member_accessor_getter_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_getter_private$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_getter_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.private.protected', 'getter.private.protected'>,
 		declaration_member_accessor_getter_private_protected$Slots
@@ -331154,7 +332504,20 @@ const declaration_member_accessor_getter_private_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.getter.private.protected', input, []);
 };
-const declaration_member_accessor_getter_protected$304 = (
+const declaration_member_accessor_getter_private_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.private.protected', 'getter.private.protected'>,
+		declaration_member_accessor_getter_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected', 'getter.protected'>,
 		declaration_member_accessor_getter_protected$Slots
@@ -331193,7 +332556,15 @@ const declaration_member_accessor_getter_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.getter.protected', input, []);
 };
-const declaration_member_accessor_getter_protected_internal$304 = (
+const declaration_member_accessor_getter_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected', 'getter.protected'>,
+		declaration_member_accessor_getter_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_getter_protected$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_getter_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected.internal', 'getter.protected.internal'>,
 		declaration_member_accessor_getter_protected_internal$Slots
@@ -331235,7 +332606,20 @@ const declaration_member_accessor_getter_protected_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.getter.protected.internal', input, []);
 };
-const declaration_member_accessor_getter_public_internal$304 = (
+const declaration_member_accessor_getter_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected.internal', 'getter.protected.internal'>,
+		declaration_member_accessor_getter_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.public.internal', 'getter.public.internal'>,
 		declaration_member_accessor_getter_public_internal$Slots
@@ -331274,7 +332658,20 @@ const declaration_member_accessor_getter_public_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.getter.public.internal', input, []);
 };
-const declaration_member_accessor_getter_signature$304 = (
+const declaration_member_accessor_getter_public_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.public.internal', 'getter.public.internal'>,
+		declaration_member_accessor_getter_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter_signature$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature', 'getter.signature'>,
 		declaration_member_accessor_getter_signature$Slots
@@ -331294,7 +332691,15 @@ const declaration_member_accessor_getter_signature$304 = (
 		modifiers: (input.$modifiers ?? []).includes('readonly') ? b.modifiers(166) : undefined
 	});
 };
-const declaration_member_accessor_getter_signature_private$304 = (
+const declaration_member_accessor_getter_signature$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature', 'getter.signature'>,
+		declaration_member_accessor_getter_signature$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_getter_signature$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_getter_signature_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.private', 'getter.signature.private'>,
 		declaration_member_accessor_getter_signature_private$Slots
@@ -331314,7 +332719,20 @@ const declaration_member_accessor_getter_signature_private$304 = (
 		modifiers: b.modifiers(198, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_getter_signature_private_protected$304 = (
+const declaration_member_accessor_getter_signature_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.private', 'getter.signature.private'>,
+		declaration_member_accessor_getter_signature_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_private$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter_signature_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331340,7 +332758,24 @@ const declaration_member_accessor_getter_signature_private_protected$304 = (
 		modifiers: b.modifiers(198, 199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_getter_signature_protected$304 = (
+const declaration_member_accessor_getter_signature_private_protected$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.getter.signature.private.protected',
+			'getter.signature.private.protected'
+		>,
+		declaration_member_accessor_getter_signature_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter_signature_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.protected', 'getter.signature.protected'>,
 		declaration_member_accessor_getter_signature_protected$Slots
@@ -331360,7 +332795,20 @@ const declaration_member_accessor_getter_signature_protected$304 = (
 		modifiers: b.modifiers(199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_getter_signature_protected_internal$304 = (
+const declaration_member_accessor_getter_signature_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.protected', 'getter.signature.protected'>,
+		declaration_member_accessor_getter_signature_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter_signature_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331386,7 +332834,24 @@ const declaration_member_accessor_getter_signature_protected_internal$304 = (
 		modifiers: b.modifiers(199, 200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_getter_signature_public_internal$304 = (
+const declaration_member_accessor_getter_signature_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.getter.signature.protected.internal',
+			'getter.signature.protected.internal'
+		>,
+		declaration_member_accessor_getter_signature_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_getter_signature_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331412,7 +332877,24 @@ const declaration_member_accessor_getter_signature_public_internal$304 = (
 		modifiers: b.modifiers(200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_remover$304 = (
+const declaration_member_accessor_getter_signature_public_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.getter.signature.public.internal',
+			'getter.signature.public.internal'
+		>,
+		declaration_member_accessor_getter_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover', 'remover'>,
 		declaration_member_accessor_remover$Slots
@@ -331444,7 +332926,15 @@ const declaration_member_accessor_remover$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.remover', input, []);
 };
-const declaration_member_accessor_remover_private$304 = (
+const declaration_member_accessor_remover$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover', 'remover'>,
+		declaration_member_accessor_remover$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_remover$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_remover_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.private', 'remover.private'>,
 		declaration_member_accessor_remover_private$Slots
@@ -331481,7 +332971,15 @@ const declaration_member_accessor_remover_private$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.remover.private', input, []);
 };
-const declaration_member_accessor_remover_private_protected$304 = (
+const declaration_member_accessor_remover_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.private', 'remover.private'>,
+		declaration_member_accessor_remover_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_remover_private$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_remover_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.private.protected', 'remover.private.protected'>,
 		declaration_member_accessor_remover_private_protected$Slots
@@ -331521,7 +333019,20 @@ const declaration_member_accessor_remover_private_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.remover.private.protected', input, []);
 };
-const declaration_member_accessor_remover_protected$304 = (
+const declaration_member_accessor_remover_private_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.private.protected', 'remover.private.protected'>,
+		declaration_member_accessor_remover_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected', 'remover.protected'>,
 		declaration_member_accessor_remover_protected$Slots
@@ -331558,7 +333069,20 @@ const declaration_member_accessor_remover_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.remover.protected', input, []);
 };
-const declaration_member_accessor_remover_protected_internal$304 = (
+const declaration_member_accessor_remover_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected', 'remover.protected'>,
+		declaration_member_accessor_remover_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected.internal', 'remover.protected.internal'>,
 		declaration_member_accessor_remover_protected_internal$Slots
@@ -331598,7 +333122,20 @@ const declaration_member_accessor_remover_protected_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.remover.protected.internal', input, []);
 };
-const declaration_member_accessor_remover_public_internal$304 = (
+const declaration_member_accessor_remover_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected.internal', 'remover.protected.internal'>,
+		declaration_member_accessor_remover_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.public.internal', 'remover.public.internal'>,
 		declaration_member_accessor_remover_public_internal$Slots
@@ -331638,7 +333175,20 @@ const declaration_member_accessor_remover_public_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.remover.public.internal', input, []);
 };
-const declaration_member_accessor_remover_signature$304 = (
+const declaration_member_accessor_remover_public_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.public.internal', 'remover.public.internal'>,
+		declaration_member_accessor_remover_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_signature$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature', 'remover.signature'>,
 		declaration_member_accessor_remover_signature$Slots
@@ -331658,7 +333208,20 @@ const declaration_member_accessor_remover_signature$304 = (
 		modifiers: (input.$modifiers ?? []).includes('readonly') ? b.modifiers(166) : undefined
 	});
 };
-const declaration_member_accessor_remover_signature_private$304 = (
+const declaration_member_accessor_remover_signature$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature', 'remover.signature'>,
+		declaration_member_accessor_remover_signature$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_signature$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_signature_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.private', 'remover.signature.private'>,
 		declaration_member_accessor_remover_signature_private$Slots
@@ -331678,7 +333241,20 @@ const declaration_member_accessor_remover_signature_private$304 = (
 		modifiers: b.modifiers(198, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_remover_signature_private_protected$304 = (
+const declaration_member_accessor_remover_signature_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.private', 'remover.signature.private'>,
+		declaration_member_accessor_remover_signature_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_signature_private$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_signature_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331704,7 +333280,24 @@ const declaration_member_accessor_remover_signature_private_protected$304 = (
 		modifiers: b.modifiers(198, 199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_remover_signature_protected$304 = (
+const declaration_member_accessor_remover_signature_private_protected$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.remover.signature.private.protected',
+			'remover.signature.private.protected'
+		>,
+		declaration_member_accessor_remover_signature_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_signature_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_signature_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.protected', 'remover.signature.protected'>,
 		declaration_member_accessor_remover_signature_protected$Slots
@@ -331724,7 +333317,20 @@ const declaration_member_accessor_remover_signature_protected$304 = (
 		modifiers: b.modifiers(199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_remover_signature_protected_internal$304 = (
+const declaration_member_accessor_remover_signature_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.protected', 'remover.signature.protected'>,
+		declaration_member_accessor_remover_signature_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_signature_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_signature_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331750,7 +333356,24 @@ const declaration_member_accessor_remover_signature_protected_internal$304 = (
 		modifiers: b.modifiers(199, 200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_remover_signature_public_internal$304 = (
+const declaration_member_accessor_remover_signature_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.remover.signature.protected.internal',
+			'remover.signature.protected.internal'
+		>,
+		declaration_member_accessor_remover_signature_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_signature_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_remover_signature_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -331776,7 +333399,24 @@ const declaration_member_accessor_remover_signature_public_internal$304 = (
 		modifiers: b.modifiers(200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter$304 = (
+const declaration_member_accessor_remover_signature_public_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.remover.signature.public.internal',
+			'remover.signature.public.internal'
+		>,
+		declaration_member_accessor_remover_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_remover_signature_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter', 'setter'>,
 		declaration_member_accessor_setter$Slots
@@ -331815,7 +333455,15 @@ const declaration_member_accessor_setter$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter', input, []);
 };
-const declaration_member_accessor_setter_init$304 = (
+const declaration_member_accessor_setter$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter', 'setter'>,
+		declaration_member_accessor_setter$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_setter$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_setter_init$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init', 'init'>,
 		declaration_member_accessor_setter_init$Slots
@@ -331854,7 +333502,15 @@ const declaration_member_accessor_setter_init$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.init', input, []);
 };
-const declaration_member_accessor_setter_init_private$304 = (
+const declaration_member_accessor_setter_init$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init', 'init'>,
+		declaration_member_accessor_setter_init$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_setter_init$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_setter_init_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private', 'init.private'>,
 		declaration_member_accessor_setter_init_private$Slots
@@ -331893,7 +333549,20 @@ const declaration_member_accessor_setter_init_private$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.init.private', input, []);
 };
-const declaration_member_accessor_setter_init_private_protected$304 = (
+const declaration_member_accessor_setter_init_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private', 'init.private'>,
+		declaration_member_accessor_setter_init_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_private$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private.protected', 'init.private.protected'>,
 		declaration_member_accessor_setter_init_private_protected$Slots
@@ -331939,7 +333608,20 @@ const declaration_member_accessor_setter_init_private_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.init.private.protected', input, []);
 };
-const declaration_member_accessor_setter_init_protected$304 = (
+const declaration_member_accessor_setter_init_private_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private.protected', 'init.private.protected'>,
+		declaration_member_accessor_setter_init_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected', 'init.protected'>,
 		declaration_member_accessor_setter_init_protected$Slots
@@ -331978,7 +333660,20 @@ const declaration_member_accessor_setter_init_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.init.protected', input, []);
 };
-const declaration_member_accessor_setter_init_protected_internal$304 = (
+const declaration_member_accessor_setter_init_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected', 'init.protected'>,
+		declaration_member_accessor_setter_init_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected.internal', 'init.protected.internal'>,
 		declaration_member_accessor_setter_init_protected_internal$Slots
@@ -332024,7 +333719,20 @@ const declaration_member_accessor_setter_init_protected_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.init.protected.internal', input, []);
 };
-const declaration_member_accessor_setter_init_public_internal$304 = (
+const declaration_member_accessor_setter_init_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected.internal', 'init.protected.internal'>,
+		declaration_member_accessor_setter_init_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.public.internal', 'init.public.internal'>,
 		declaration_member_accessor_setter_init_public_internal$Slots
@@ -332066,7 +333774,20 @@ const declaration_member_accessor_setter_init_public_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.init.public.internal', input, []);
 };
-const declaration_member_accessor_setter_init_signature$304 = (
+const declaration_member_accessor_setter_init_public_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.public.internal', 'init.public.internal'>,
+		declaration_member_accessor_setter_init_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_signature$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature', 'init.signature'>,
 		declaration_member_accessor_setter_init_signature$Slots
@@ -332086,7 +333807,20 @@ const declaration_member_accessor_setter_init_signature$304 = (
 		modifiers: (input.$modifiers ?? []).includes('readonly') ? b.modifiers(166) : undefined
 	});
 };
-const declaration_member_accessor_setter_init_signature_private$304 = (
+const declaration_member_accessor_setter_init_signature$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature', 'init.signature'>,
+		declaration_member_accessor_setter_init_signature$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_signature$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_signature_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.private', 'init.signature.private'>,
 		declaration_member_accessor_setter_init_signature_private$Slots
@@ -332106,7 +333840,20 @@ const declaration_member_accessor_setter_init_signature_private$304 = (
 		modifiers: b.modifiers(198, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_init_signature_private_protected$304 = (
+const declaration_member_accessor_setter_init_signature_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.private', 'init.signature.private'>,
+		declaration_member_accessor_setter_init_signature_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_signature_private$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_signature_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -332132,7 +333879,24 @@ const declaration_member_accessor_setter_init_signature_private_protected$304 = 
 		modifiers: b.modifiers(198, 199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_init_signature_protected$304 = (
+const declaration_member_accessor_setter_init_signature_private_protected$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.setter.init.signature.private.protected',
+			'init.signature.private.protected'
+		>,
+		declaration_member_accessor_setter_init_signature_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_signature_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_signature_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.protected', 'init.signature.protected'>,
 		declaration_member_accessor_setter_init_signature_protected$Slots
@@ -332154,7 +333918,20 @@ const declaration_member_accessor_setter_init_signature_protected$304 = (
 		modifiers: b.modifiers(199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_init_signature_protected_internal$304 = (
+const declaration_member_accessor_setter_init_signature_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.protected', 'init.signature.protected'>,
+		declaration_member_accessor_setter_init_signature_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_signature_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_signature_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -332180,7 +333957,24 @@ const declaration_member_accessor_setter_init_signature_protected_internal$304 =
 		modifiers: b.modifiers(199, 200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_init_signature_public_internal$304 = (
+const declaration_member_accessor_setter_init_signature_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.setter.init.signature.protected.internal',
+			'init.signature.protected.internal'
+		>,
+		declaration_member_accessor_setter_init_signature_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_signature_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_init_signature_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -332206,7 +334000,24 @@ const declaration_member_accessor_setter_init_signature_public_internal$304 = (
 		modifiers: b.modifiers(200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_private$304 = (
+const declaration_member_accessor_setter_init_signature_public_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.setter.init.signature.public.internal',
+			'init.signature.public.internal'
+		>,
+		declaration_member_accessor_setter_init_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_init_signature_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.private', 'setter.private'>,
 		declaration_member_accessor_setter_private$Slots
@@ -332245,7 +334056,15 @@ const declaration_member_accessor_setter_private$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.private', input, []);
 };
-const declaration_member_accessor_setter_private_protected$304 = (
+const declaration_member_accessor_setter_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.private', 'setter.private'>,
+		declaration_member_accessor_setter_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_setter_private$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_setter_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.private.protected', 'setter.private.protected'>,
 		declaration_member_accessor_setter_private_protected$Slots
@@ -332287,7 +334106,20 @@ const declaration_member_accessor_setter_private_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.private.protected', input, []);
 };
-const declaration_member_accessor_setter_protected$304 = (
+const declaration_member_accessor_setter_private_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.private.protected', 'setter.private.protected'>,
+		declaration_member_accessor_setter_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected', 'setter.protected'>,
 		declaration_member_accessor_setter_protected$Slots
@@ -332326,7 +334158,15 @@ const declaration_member_accessor_setter_protected$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.protected', input, []);
 };
-const declaration_member_accessor_setter_protected_internal$304 = (
+const declaration_member_accessor_setter_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected', 'setter.protected'>,
+		declaration_member_accessor_setter_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_setter_protected$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_setter_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected.internal', 'setter.protected.internal'>,
 		declaration_member_accessor_setter_protected_internal$Slots
@@ -332368,7 +334208,20 @@ const declaration_member_accessor_setter_protected_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.protected.internal', input, []);
 };
-const declaration_member_accessor_setter_public_internal$304 = (
+const declaration_member_accessor_setter_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected.internal', 'setter.protected.internal'>,
+		declaration_member_accessor_setter_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.public.internal', 'setter.public.internal'>,
 		declaration_member_accessor_setter_public_internal$Slots
@@ -332407,7 +334260,20 @@ const declaration_member_accessor_setter_public_internal$304 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.accessor.setter.public.internal', input, []);
 };
-const declaration_member_accessor_setter_signature$304 = (
+const declaration_member_accessor_setter_public_internal$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.public.internal', 'setter.public.internal'>,
+		declaration_member_accessor_setter_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_signature$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature', 'setter.signature'>,
 		declaration_member_accessor_setter_signature$Slots
@@ -332427,7 +334293,15 @@ const declaration_member_accessor_setter_signature$304 = (
 		modifiers: (input.$modifiers ?? []).includes('readonly') ? b.modifiers(166) : undefined
 	});
 };
-const declaration_member_accessor_setter_signature_private$304 = (
+const declaration_member_accessor_setter_signature$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature', 'setter.signature'>,
+		declaration_member_accessor_setter_signature$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(declaration_member_accessor_setter_signature$304$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_accessor_setter_signature_private$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.private', 'setter.signature.private'>,
 		declaration_member_accessor_setter_signature_private$Slots
@@ -332447,7 +334321,20 @@ const declaration_member_accessor_setter_signature_private$304 = (
 		modifiers: b.modifiers(198, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_signature_private_protected$304 = (
+const declaration_member_accessor_setter_signature_private$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.private', 'setter.signature.private'>,
+		declaration_member_accessor_setter_signature_private$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_private$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_signature_private_protected$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -332473,7 +334360,24 @@ const declaration_member_accessor_setter_signature_private_protected$304 = (
 		modifiers: b.modifiers(198, 199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_signature_protected$304 = (
+const declaration_member_accessor_setter_signature_private_protected$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.setter.signature.private.protected',
+			'setter.signature.private.protected'
+		>,
+		declaration_member_accessor_setter_signature_private_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_private_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_signature_protected$304$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.protected', 'setter.signature.protected'>,
 		declaration_member_accessor_setter_signature_protected$Slots
@@ -332493,7 +334397,20 @@ const declaration_member_accessor_setter_signature_protected$304 = (
 		modifiers: b.modifiers(199, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_signature_protected_internal$304 = (
+const declaration_member_accessor_setter_signature_protected$304 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.protected', 'setter.signature.protected'>,
+		declaration_member_accessor_setter_signature_protected$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_protected$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_signature_protected_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -332519,7 +334436,24 @@ const declaration_member_accessor_setter_signature_protected_internal$304 = (
 		modifiers: b.modifiers(199, 200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_accessor_setter_signature_public_internal$304 = (
+const declaration_member_accessor_setter_signature_protected_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.setter.signature.protected.internal',
+			'setter.signature.protected.internal'
+		>,
+		declaration_member_accessor_setter_signature_protected_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_protected_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_accessor_setter_signature_public_internal$304$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -332545,7 +334479,24 @@ const declaration_member_accessor_setter_signature_public_internal$304 = (
 		modifiers: b.modifiers(200, ...((input.$modifiers ?? []).includes('readonly') ? ([166] as const) : []))
 	});
 };
-const declaration_member_constructor$297 = (
+const declaration_member_accessor_setter_signature_public_internal$304 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.accessor.setter.signature.public.internal',
+			'setter.signature.public.internal'
+		>,
+		declaration_member_accessor_setter_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.accessorDeclaration> => {
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_public_internal$304$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor', 'constructor'>,
 		declaration_member_constructor$Slots
@@ -332625,7 +334576,15 @@ const declaration_member_constructor$297 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.constructor', input, []);
 };
-const declaration_member_constructor_private$297 = (
+const declaration_member_constructor$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor', 'constructor'>,
+		declaration_member_constructor$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(declaration_member_constructor$297$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_constructor_private$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.private', 'constructor.private'>,
 		declaration_member_constructor_private$Slots
@@ -332709,7 +334668,15 @@ const declaration_member_constructor_private$297 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.constructor.private', input, []);
 };
-const declaration_member_constructor_private_protected$297 = (
+const declaration_member_constructor_private$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.private', 'constructor.private'>,
+		declaration_member_constructor_private$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(declaration_member_constructor_private$297$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_constructor_private_protected$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.private.protected', 'constructor.private.protected'>,
 		declaration_member_constructor_private_protected$Slots
@@ -332795,7 +334762,20 @@ const declaration_member_constructor_private_protected$297 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.constructor.private.protected', input, []);
 };
-const declaration_member_constructor_protected$297 = (
+const declaration_member_constructor_private_protected$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.private.protected', 'constructor.private.protected'>,
+		declaration_member_constructor_private_protected$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_private_protected$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_protected$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
 		declaration_member_constructor_protected$Slots
@@ -332879,7 +334859,15 @@ const declaration_member_constructor_protected$297 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.constructor.protected', input, []);
 };
-const declaration_member_constructor_protected_internal$297 = (
+const declaration_member_constructor_protected$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
+		declaration_member_constructor_protected$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(declaration_member_constructor_protected$297$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_constructor_protected_internal$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.protected.internal', 'constructor.protected.internal'>,
 		declaration_member_constructor_protected_internal$Slots
@@ -332965,7 +334953,20 @@ const declaration_member_constructor_protected_internal$297 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.constructor.protected.internal', input, []);
 };
-const declaration_member_constructor_public$297 = (
+const declaration_member_constructor_protected_internal$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.protected.internal', 'constructor.protected.internal'>,
+		declaration_member_constructor_protected_internal$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_protected_internal$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_public$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.public', 'constructor.public'>,
 		declaration_member_constructor_public$Slots
@@ -333049,7 +335050,15 @@ const declaration_member_constructor_public$297 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.constructor.public', input, []);
 };
-const declaration_member_constructor_public_internal$297 = (
+const declaration_member_constructor_public$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.public', 'constructor.public'>,
+		declaration_member_constructor_public$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(declaration_member_constructor_public$297$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_constructor_public_internal$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.public.internal', 'constructor.public.internal'>,
 		declaration_member_constructor_public_internal$Slots
@@ -333133,7 +335142,20 @@ const declaration_member_constructor_public_internal$297 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.constructor.public.internal', input, []);
 };
-const declaration_member_constructor_signature$297 = (
+const declaration_member_constructor_public_internal$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.public.internal', 'constructor.public.internal'>,
+		declaration_member_constructor_public_internal$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_public_internal$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature', 'constructor.signature'>,
 		declaration_member_constructor_signature$Slots
@@ -333181,7 +335203,15 @@ const declaration_member_constructor_signature$297 = (
 					)
 	});
 };
-const declaration_member_constructor_signature_extern$297 = (
+const declaration_member_constructor_signature$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.signature', 'constructor.signature'>,
+		declaration_member_constructor_signature$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(declaration_member_constructor_signature$297$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_constructor_signature_extern$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern', 'constructor.signature.extern'>,
 		declaration_member_constructor_signature_extern$Slots
@@ -333227,7 +335257,20 @@ const declaration_member_constructor_signature_extern$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_extern_private$297 = (
+const declaration_member_constructor_signature_extern$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern', 'constructor.signature.extern'>,
+		declaration_member_constructor_signature_extern$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_extern$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_extern_private$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333277,7 +335320,24 @@ const declaration_member_constructor_signature_extern_private$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_extern_private_protected$297 = (
+const declaration_member_constructor_signature_extern_private$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.extern.private',
+			'constructor.signature.extern.private'
+		>,
+		declaration_member_constructor_signature_extern_private$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_extern_private$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_extern_private_protected$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333330,7 +335390,24 @@ const declaration_member_constructor_signature_extern_private_protected$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_extern_protected$297 = (
+const declaration_member_constructor_signature_extern_private_protected$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.extern.private.protected',
+			'constructor.signature.extern.private.protected'
+		>,
+		declaration_member_constructor_signature_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_extern_private_protected$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_extern_protected$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333380,7 +335457,24 @@ const declaration_member_constructor_signature_extern_protected$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_extern_protected_internal$297 = (
+const declaration_member_constructor_signature_extern_protected$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.extern.protected',
+			'constructor.signature.extern.protected'
+		>,
+		declaration_member_constructor_signature_extern_protected$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_extern_protected$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_extern_protected_internal$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333433,7 +335527,24 @@ const declaration_member_constructor_signature_extern_protected_internal$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_extern_public$297 = (
+const declaration_member_constructor_signature_extern_protected_internal$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.extern.protected.internal',
+			'constructor.signature.extern.protected.internal'
+		>,
+		declaration_member_constructor_signature_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_extern_protected_internal$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_extern_public$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333483,7 +335594,24 @@ const declaration_member_constructor_signature_extern_public$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_extern_public_internal$297 = (
+const declaration_member_constructor_signature_extern_public$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.extern.public',
+			'constructor.signature.extern.public'
+		>,
+		declaration_member_constructor_signature_extern_public$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_extern_public$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_extern_public_internal$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333535,7 +335663,24 @@ const declaration_member_constructor_signature_extern_public_internal$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_private$297 = (
+const declaration_member_constructor_signature_extern_public_internal$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.extern.public.internal',
+			'constructor.signature.extern.public.internal'
+		>,
+		declaration_member_constructor_signature_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_extern_public_internal$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_private$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.private', 'constructor.signature.private'>,
 		declaration_member_constructor_signature_private$Slots
@@ -333579,7 +335724,20 @@ const declaration_member_constructor_signature_private$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_private_protected$297 = (
+const declaration_member_constructor_signature_private$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.signature.private', 'constructor.signature.private'>,
+		declaration_member_constructor_signature_private$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_private$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_private_protected$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333629,7 +335787,24 @@ const declaration_member_constructor_signature_private_protected$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_protected$297 = (
+const declaration_member_constructor_signature_private_protected$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.private.protected',
+			'constructor.signature.private.protected'
+		>,
+		declaration_member_constructor_signature_private_protected$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_private_protected$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_protected$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.protected', 'constructor.signature.protected'>,
 		declaration_member_constructor_signature_protected$Slots
@@ -333673,7 +335848,20 @@ const declaration_member_constructor_signature_protected$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_protected_internal$297 = (
+const declaration_member_constructor_signature_protected$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.signature.protected', 'constructor.signature.protected'>,
+		declaration_member_constructor_signature_protected$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_protected$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_protected_internal$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333725,7 +335913,24 @@ const declaration_member_constructor_signature_protected_internal$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_public$297 = (
+const declaration_member_constructor_signature_protected_internal$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.protected.internal',
+			'constructor.signature.protected.internal'
+		>,
+		declaration_member_constructor_signature_protected_internal$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_protected_internal$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_public$297$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.public', 'constructor.signature.public'>,
 		declaration_member_constructor_signature_public$Slots
@@ -333769,7 +335974,20 @@ const declaration_member_constructor_signature_public$297 = (
 		)
 	});
 };
-const declaration_member_constructor_signature_public_internal$297 = (
+const declaration_member_constructor_signature_public$297 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.constructor.signature.public', 'constructor.signature.public'>,
+		declaration_member_constructor_signature_public$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_public$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_constructor_signature_public_internal$297$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -333818,7 +336036,24 @@ const declaration_member_constructor_signature_public_internal$297 = (
 		)
 	});
 };
-const declaration_member_destructor$299 = (
+const declaration_member_constructor_signature_public_internal$297 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.constructor.signature.public.internal',
+			'constructor.signature.public.internal'
+		>,
+		declaration_member_constructor_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(
+		declaration_member_constructor_signature_public_internal$297$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_destructor$299$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.destructor', 'destructor'>,
 		declaration_member_destructor$Slots
@@ -333847,7 +336082,15 @@ const declaration_member_destructor$299 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.destructor', input, []);
 };
-const declaration_member_destructor_extern$299 = (
+const declaration_member_destructor$299 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.destructor', 'destructor'>,
+		declaration_member_destructor$Slots
+	>
+): ReturnType<typeof b.destructorDeclaration> => {
+	return commentedBuild(declaration_member_destructor$299$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_destructor_extern$299$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.destructor.extern', 'destructor.extern'>,
 		declaration_member_destructor_extern$Slots
@@ -333878,7 +336121,15 @@ const declaration_member_destructor_extern$299 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.destructor.extern', input, []);
 };
-const declaration_member_enum_member$277 = (
+const declaration_member_destructor_extern$299 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.destructor.extern', 'destructor.extern'>,
+		declaration_member_destructor_extern$Slots
+	>
+): ReturnType<typeof b.destructorDeclaration> => {
+	return commentedBuild(declaration_member_destructor_extern$299$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_enum_member$277$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumMemberDeclaration> => {
 	refuseUnheld(
@@ -333895,7 +336146,12 @@ const declaration_member_enum_member$277 = (
 		value: input.value === undefined ? undefined : declaration_member_enum_member$277_value(input.value)
 	});
 };
-const declaration_member_event$301 = (
+const declaration_member_enum_member$277 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
+): ReturnType<typeof b.enumMemberDeclaration> => {
+	return commentedBuild(declaration_member_enum_member$277$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event$301$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event', 'member.event'>, declaration_member_event$Slots>
 ): ReturnType<typeof b.eventDeclaration> => {
 	refuseUnheld(
@@ -333945,7 +336201,12 @@ const declaration_member_event$301 = (
 					)
 	});
 };
-const declaration_member_event_extern$301 = (
+const declaration_member_event$301 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event', 'member.event'>, declaration_member_event$Slots>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_extern$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern', 'member.event.extern'>,
 		declaration_member_event_extern$Slots
@@ -333989,7 +336250,15 @@ const declaration_member_event_extern$301 = (
 		)
 	});
 };
-const declaration_member_event_extern_private$301 = (
+const declaration_member_event_extern$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.extern', 'member.event.extern'>,
+		declaration_member_event_extern$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_extern$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_extern_private$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.private', 'member.event.extern.private'>,
 		declaration_member_event_extern_private$Slots
@@ -334032,7 +336301,15 @@ const declaration_member_event_extern_private$301 = (
 		)
 	});
 };
-const declaration_member_event_extern_private_protected$301 = (
+const declaration_member_event_extern_private$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.extern.private', 'member.event.extern.private'>,
+		declaration_member_event_extern_private$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_extern_private$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_extern_private_protected$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.private.protected', 'member.event.extern.private.protected'>,
 		declaration_member_event_extern_private_protected$Slots
@@ -334082,7 +336359,20 @@ const declaration_member_event_extern_private_protected$301 = (
 		)
 	});
 };
-const declaration_member_event_extern_protected$301 = (
+const declaration_member_event_extern_private_protected$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.extern.private.protected', 'member.event.extern.private.protected'>,
+		declaration_member_event_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_extern_private_protected$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_extern_protected$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.protected', 'member.event.extern.protected'>,
 		declaration_member_event_extern_protected$Slots
@@ -334125,7 +336415,15 @@ const declaration_member_event_extern_protected$301 = (
 		)
 	});
 };
-const declaration_member_event_extern_protected_internal$301 = (
+const declaration_member_event_extern_protected$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.extern.protected', 'member.event.extern.protected'>,
+		declaration_member_event_extern_protected$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_extern_protected$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_extern_protected_internal$301$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -334179,7 +336477,24 @@ const declaration_member_event_extern_protected_internal$301 = (
 		)
 	});
 };
-const declaration_member_event_extern_public$301 = (
+const declaration_member_event_extern_protected_internal$301 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.event.extern.protected.internal',
+			'member.event.extern.protected.internal'
+		>,
+		declaration_member_event_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_extern_protected_internal$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_extern_public$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.public', 'member.event.extern.public'>,
 		declaration_member_event_extern_public$Slots
@@ -334222,7 +336537,15 @@ const declaration_member_event_extern_public$301 = (
 		)
 	});
 };
-const declaration_member_event_extern_public_internal$301 = (
+const declaration_member_event_extern_public$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.extern.public', 'member.event.extern.public'>,
+		declaration_member_event_extern_public$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_extern_public$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_extern_public_internal$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.public.internal', 'member.event.extern.public.internal'>,
 		declaration_member_event_extern_public_internal$Slots
@@ -334269,7 +336592,20 @@ const declaration_member_event_extern_public_internal$301 = (
 		)
 	});
 };
-const declaration_member_event_private$301 = (
+const declaration_member_event_extern_public_internal$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.extern.public.internal', 'member.event.extern.public.internal'>,
+		declaration_member_event_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_extern_public_internal$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_private$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.private', 'member.event.private'>,
 		declaration_member_event_private$Slots
@@ -334311,7 +336647,15 @@ const declaration_member_event_private$301 = (
 		)
 	});
 };
-const declaration_member_event_private_protected$301 = (
+const declaration_member_event_private$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.private', 'member.event.private'>,
+		declaration_member_event_private$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_private$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_private_protected$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.private.protected', 'member.event.private.protected'>,
 		declaration_member_event_private_protected$Slots
@@ -334354,7 +336698,15 @@ const declaration_member_event_private_protected$301 = (
 		)
 	});
 };
-const declaration_member_event_protected$301 = (
+const declaration_member_event_private_protected$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.private.protected', 'member.event.private.protected'>,
+		declaration_member_event_private_protected$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_private_protected$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_protected$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.protected', 'member.event.protected'>,
 		declaration_member_event_protected$Slots
@@ -334396,7 +336748,15 @@ const declaration_member_event_protected$301 = (
 		)
 	});
 };
-const declaration_member_event_protected_internal$301 = (
+const declaration_member_event_protected$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.protected', 'member.event.protected'>,
+		declaration_member_event_protected$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_protected$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_protected_internal$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.protected.internal', 'member.event.protected.internal'>,
 		declaration_member_event_protected_internal$Slots
@@ -334443,7 +336803,15 @@ const declaration_member_event_protected_internal$301 = (
 		)
 	});
 };
-const declaration_member_event_public$301 = (
+const declaration_member_event_protected_internal$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.protected.internal', 'member.event.protected.internal'>,
+		declaration_member_event_protected_internal$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_protected_internal$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_public$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.public', 'member.event.public'>,
 		declaration_member_event_public$Slots
@@ -334485,7 +336853,15 @@ const declaration_member_event_public$301 = (
 		)
 	});
 };
-const declaration_member_event_public_internal$301 = (
+const declaration_member_event_public$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.public', 'member.event.public'>,
+		declaration_member_event_public$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_public$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_public_internal$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.public.internal', 'member.event.public.internal'>,
 		declaration_member_event_public_internal$Slots
@@ -334527,7 +336903,15 @@ const declaration_member_event_public_internal$301 = (
 		)
 	});
 };
-const declaration_member_event_signature_abstract$301 = (
+const declaration_member_event_public_internal$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.public.internal', 'member.event.public.internal'>,
+		declaration_member_event_public_internal$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_public_internal$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_signature_abstract$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract', 'event.signature.abstract'>,
 		declaration_member_event_signature_abstract$Slots
@@ -334575,7 +336959,15 @@ const declaration_member_event_signature_abstract$301 = (
 		)
 	});
 };
-const declaration_member_event_signature_abstract_private$301 = (
+const declaration_member_event_signature_abstract$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.signature.abstract', 'event.signature.abstract'>,
+		declaration_member_event_signature_abstract$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(declaration_member_event_signature_abstract$301$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_event_signature_abstract_private$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.private', 'event.signature.abstract.private'>,
 		declaration_member_event_signature_abstract_private$Slots
@@ -334624,7 +337016,20 @@ const declaration_member_event_signature_abstract_private$301 = (
 		)
 	});
 };
-const declaration_member_event_signature_abstract_private_protected$301 = (
+const declaration_member_event_signature_abstract_private$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.private', 'event.signature.abstract.private'>,
+		declaration_member_event_signature_abstract_private$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_signature_abstract_private$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_signature_abstract_private_protected$301$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -334681,7 +337086,24 @@ const declaration_member_event_signature_abstract_private_protected$301 = (
 		)
 	});
 };
-const declaration_member_event_signature_abstract_protected$301 = (
+const declaration_member_event_signature_abstract_private_protected$301 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.event.signature.abstract.private.protected',
+			'event.signature.abstract.private.protected'
+		>,
+		declaration_member_event_signature_abstract_private_protected$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_signature_abstract_private_protected$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_signature_abstract_protected$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.protected', 'event.signature.abstract.protected'>,
 		declaration_member_event_signature_abstract_protected$Slots
@@ -334730,7 +337152,20 @@ const declaration_member_event_signature_abstract_protected$301 = (
 		)
 	});
 };
-const declaration_member_event_signature_abstract_protected_internal$301 = (
+const declaration_member_event_signature_abstract_protected$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.protected', 'event.signature.abstract.protected'>,
+		declaration_member_event_signature_abstract_protected$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_signature_abstract_protected$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_signature_abstract_protected_internal$301$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -334787,7 +337222,24 @@ const declaration_member_event_signature_abstract_protected_internal$301 = (
 		)
 	});
 };
-const declaration_member_event_signature_abstract_public$301 = (
+const declaration_member_event_signature_abstract_protected_internal$301 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.event.signature.abstract.protected.internal',
+			'event.signature.abstract.protected.internal'
+		>,
+		declaration_member_event_signature_abstract_protected_internal$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_signature_abstract_protected_internal$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_signature_abstract_public$301$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.public', 'event.signature.abstract.public'>,
 		declaration_member_event_signature_abstract_public$Slots
@@ -334836,7 +337288,20 @@ const declaration_member_event_signature_abstract_public$301 = (
 		)
 	});
 };
-const declaration_member_event_signature_abstract_public_internal$301 = (
+const declaration_member_event_signature_abstract_public$301 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.public', 'event.signature.abstract.public'>,
+		declaration_member_event_signature_abstract_public$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_signature_abstract_public$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_event_signature_abstract_public_internal$301$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -334892,7 +337357,24 @@ const declaration_member_event_signature_abstract_public_internal$301 = (
 		)
 	});
 };
-const declaration_member_field$296 = (
+const declaration_member_event_signature_abstract_public_internal$301 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.event.signature.abstract.public.internal',
+			'event.signature.abstract.public.internal'
+		>,
+		declaration_member_event_signature_abstract_public_internal$Slots
+	>
+): ReturnType<typeof b.eventDeclaration> => {
+	return commentedBuild(
+		declaration_member_event_signature_abstract_public_internal$301$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field$296$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld(
@@ -334946,7 +337428,12 @@ const declaration_member_field$296 = (
 					)
 	});
 };
-const declaration_member_field_event$302 = (
+const declaration_member_field$296 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_event$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event', 'field.event'>,
 		declaration_member_field_event$Slots
@@ -335007,7 +337494,15 @@ const declaration_member_field_event$302 = (
 					)
 	});
 };
-const declaration_member_field_event_extern$302 = (
+const declaration_member_field_event$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event', 'field.event'>,
+		declaration_member_field_event$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(declaration_member_field_event$302$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_event_extern$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern', 'field.event.extern'>,
 		declaration_member_field_event_extern$Slots
@@ -335058,7 +337553,15 @@ const declaration_member_field_event_extern$302 = (
 		)
 	});
 };
-const declaration_member_field_event_extern_private$302 = (
+const declaration_member_field_event_extern$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.extern', 'field.event.extern'>,
+		declaration_member_field_event_extern$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(declaration_member_field_event_extern$302$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_event_extern_private$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.private', 'field.event.extern.private'>,
 		declaration_member_field_event_extern_private$Slots
@@ -335112,7 +337615,20 @@ const declaration_member_field_event_extern_private$302 = (
 		)
 	});
 };
-const declaration_member_field_event_extern_private_protected$302 = (
+const declaration_member_field_event_extern_private$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.extern.private', 'field.event.extern.private'>,
+		declaration_member_field_event_extern_private$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_extern_private$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_event_extern_private_protected$302$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -335172,7 +337688,24 @@ const declaration_member_field_event_extern_private_protected$302 = (
 		)
 	});
 };
-const declaration_member_field_event_extern_protected$302 = (
+const declaration_member_field_event_extern_private_protected$302 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.field.event.extern.private.protected',
+			'field.event.extern.private.protected'
+		>,
+		declaration_member_field_event_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_extern_private_protected$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_event_extern_protected$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.protected', 'field.event.extern.protected'>,
 		declaration_member_field_event_extern_protected$Slots
@@ -335226,7 +337759,20 @@ const declaration_member_field_event_extern_protected$302 = (
 		)
 	});
 };
-const declaration_member_field_event_extern_protected_internal$302 = (
+const declaration_member_field_event_extern_protected$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.extern.protected', 'field.event.extern.protected'>,
+		declaration_member_field_event_extern_protected$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_extern_protected$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_event_extern_protected_internal$302$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -335286,7 +337832,24 @@ const declaration_member_field_event_extern_protected_internal$302 = (
 		)
 	});
 };
-const declaration_member_field_event_extern_public$302 = (
+const declaration_member_field_event_extern_protected_internal$302 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.field.event.extern.protected.internal',
+			'field.event.extern.protected.internal'
+		>,
+		declaration_member_field_event_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_extern_protected_internal$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_event_extern_public$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.public', 'field.event.extern.public'>,
 		declaration_member_field_event_extern_public$Slots
@@ -335340,7 +337903,15 @@ const declaration_member_field_event_extern_public$302 = (
 		)
 	});
 };
-const declaration_member_field_event_extern_public_internal$302 = (
+const declaration_member_field_event_extern_public$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.extern.public', 'field.event.extern.public'>,
+		declaration_member_field_event_extern_public$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(declaration_member_field_event_extern_public$302$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_event_extern_public_internal$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.public.internal', 'field.event.extern.public.internal'>,
 		declaration_member_field_event_extern_public_internal$Slots
@@ -335395,7 +337966,20 @@ const declaration_member_field_event_extern_public_internal$302 = (
 		)
 	});
 };
-const declaration_member_field_event_private$302 = (
+const declaration_member_field_event_extern_public_internal$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.extern.public.internal', 'field.event.extern.public.internal'>,
+		declaration_member_field_event_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_extern_public_internal$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_event_private$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.private', 'field.event.private'>,
 		declaration_member_field_event_private$Slots
@@ -335444,7 +338028,15 @@ const declaration_member_field_event_private$302 = (
 		)
 	});
 };
-const declaration_member_field_event_private_protected$302 = (
+const declaration_member_field_event_private$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.private', 'field.event.private'>,
+		declaration_member_field_event_private$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(declaration_member_field_event_private$302$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_event_private_protected$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.private.protected', 'field.event.private.protected'>,
 		declaration_member_field_event_private_protected$Slots
@@ -335498,7 +338090,20 @@ const declaration_member_field_event_private_protected$302 = (
 		)
 	});
 };
-const declaration_member_field_event_protected$302 = (
+const declaration_member_field_event_private_protected$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.private.protected', 'field.event.private.protected'>,
+		declaration_member_field_event_private_protected$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_private_protected$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_event_protected$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.protected', 'field.event.protected'>,
 		declaration_member_field_event_protected$Slots
@@ -335547,7 +338152,15 @@ const declaration_member_field_event_protected$302 = (
 		)
 	});
 };
-const declaration_member_field_event_protected_internal$302 = (
+const declaration_member_field_event_protected$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.protected', 'field.event.protected'>,
+		declaration_member_field_event_protected$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(declaration_member_field_event_protected$302$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_event_protected_internal$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.protected.internal', 'field.event.protected.internal'>,
 		declaration_member_field_event_protected_internal$Slots
@@ -335601,7 +338214,20 @@ const declaration_member_field_event_protected_internal$302 = (
 		)
 	});
 };
-const declaration_member_field_event_public$302 = (
+const declaration_member_field_event_protected_internal$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.protected.internal', 'field.event.protected.internal'>,
+		declaration_member_field_event_protected_internal$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_protected_internal$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_event_public$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.public', 'field.event.public'>,
 		declaration_member_field_event_public$Slots
@@ -335650,7 +338276,15 @@ const declaration_member_field_event_public$302 = (
 		)
 	});
 };
-const declaration_member_field_event_public_internal$302 = (
+const declaration_member_field_event_public$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.public', 'field.event.public'>,
+		declaration_member_field_event_public$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(declaration_member_field_event_public$302$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_event_public_internal$302$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.public.internal', 'field.event.public.internal'>,
 		declaration_member_field_event_public_internal$Slots
@@ -335703,7 +338337,20 @@ const declaration_member_field_event_public_internal$302 = (
 		)
 	});
 };
-const declaration_member_field_private$296 = (
+const declaration_member_field_event_public_internal$302 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.event.public.internal', 'field.event.public.internal'>,
+		declaration_member_field_event_public_internal$Slots
+	>
+): ReturnType<typeof b.eventFieldDeclaration> => {
+	return commentedBuild(
+		declaration_member_field_event_public_internal$302$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_field_private$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.private', 'field.private'>,
 		declaration_member_field_private$Slots
@@ -335750,7 +338397,15 @@ const declaration_member_field_private$296 = (
 		)
 	});
 };
-const declaration_member_field_private_protected$296 = (
+const declaration_member_field_private$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.private', 'field.private'>,
+		declaration_member_field_private$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_private$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_private_protected$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.private.protected', 'field.private.protected'>,
 		declaration_member_field_private_protected$Slots
@@ -335798,7 +338453,15 @@ const declaration_member_field_private_protected$296 = (
 		)
 	});
 };
-const declaration_member_field_protected$296 = (
+const declaration_member_field_private_protected$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.private.protected', 'field.private.protected'>,
+		declaration_member_field_private_protected$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_private_protected$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_protected$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.protected', 'field.protected'>,
 		declaration_member_field_protected$Slots
@@ -335845,7 +338508,15 @@ const declaration_member_field_protected$296 = (
 		)
 	});
 };
-const declaration_member_field_protected_internal$296 = (
+const declaration_member_field_protected$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.protected', 'field.protected'>,
+		declaration_member_field_protected$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_protected$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_protected_internal$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.protected.internal', 'field.protected.internal'>,
 		declaration_member_field_protected_internal$Slots
@@ -335893,7 +338564,15 @@ const declaration_member_field_protected_internal$296 = (
 		)
 	});
 };
-const declaration_member_field_public$296 = (
+const declaration_member_field_protected_internal$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.protected.internal', 'field.protected.internal'>,
+		declaration_member_field_protected_internal$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_protected_internal$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_public$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.public', 'field.public'>,
 		declaration_member_field_public$Slots
@@ -335940,7 +338619,15 @@ const declaration_member_field_public$296 = (
 		)
 	});
 };
-const declaration_member_field_public_internal$296 = (
+const declaration_member_field_public$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.public', 'field.public'>,
+		declaration_member_field_public$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_public$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_field_public_internal$296$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.public.internal', 'field.public.internal'>,
 		declaration_member_field_public_internal$Slots
@@ -335987,7 +338674,15 @@ const declaration_member_field_public_internal$296 = (
 		)
 	});
 };
-const declaration_member_index$305 = (
+const declaration_member_field_public_internal$296 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.field.public.internal', 'field.public.internal'>,
+		declaration_member_field_public_internal$Slots
+	>
+): ReturnType<typeof b.fieldDeclaration> => {
+	return commentedBuild(declaration_member_field_public_internal$296$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index$305$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index', 'index'>, declaration_member_index$Slots>
 ): ReturnType<typeof b.indexerDeclaration> => {
 	refuseUnheld(
@@ -336038,7 +338733,12 @@ const declaration_member_index$305 = (
 					)
 	});
 };
-const declaration_member_index$305$1 = (
+const declaration_member_index$305 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index', 'index'>, declaration_member_index$Slots>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index$305$1$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index', 'index'>, declaration_member_index$Slots>
 ): ReturnType<typeof b.indexerDeclaration> => {
 	refuseUnheld(
@@ -336090,7 +338790,12 @@ const declaration_member_index$305$1 = (
 					)
 	});
 };
-const declaration_member_index_extern$305 = (
+const declaration_member_index$305$1 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index', 'index'>, declaration_member_index$Slots>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern', 'index.extern'>,
 		declaration_member_index_extern$Slots
@@ -336134,7 +338839,15 @@ const declaration_member_index_extern$305 = (
 		)
 	});
 };
-const declaration_member_index_extern$305$1 = (
+const declaration_member_index_extern$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern', 'index.extern'>,
+		declaration_member_index_extern$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern', 'index.extern'>,
 		declaration_member_index_extern$Slots
@@ -336179,7 +338892,15 @@ const declaration_member_index_extern$305$1 = (
 		)
 	});
 };
-const declaration_member_index_extern_private$305 = (
+const declaration_member_index_extern$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern', 'index.extern'>,
+		declaration_member_index_extern$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern_private$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private', 'index.extern.private'>,
 		declaration_member_index_extern_private$Slots
@@ -336228,7 +338949,15 @@ const declaration_member_index_extern_private$305 = (
 		)
 	});
 };
-const declaration_member_index_extern_private$305$1 = (
+const declaration_member_index_extern_private$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.private', 'index.extern.private'>,
+		declaration_member_index_extern_private$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern_private$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern_private$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private', 'index.extern.private'>,
 		declaration_member_index_extern_private$Slots
@@ -336278,7 +339007,15 @@ const declaration_member_index_extern_private$305$1 = (
 		)
 	});
 };
-const declaration_member_index_extern_private_protected$305 = (
+const declaration_member_index_extern_private$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.private', 'index.extern.private'>,
+		declaration_member_index_extern_private$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern_private$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern_private_protected$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private.protected', 'index.extern.private.protected'>,
 		declaration_member_index_extern_private_protected$Slots
@@ -336332,7 +339069,20 @@ const declaration_member_index_extern_private_protected$305 = (
 		)
 	});
 };
-const declaration_member_index_extern_private_protected$305$1 = (
+const declaration_member_index_extern_private_protected$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.private.protected', 'index.extern.private.protected'>,
+		declaration_member_index_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_extern_private_protected$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_extern_private_protected$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private.protected', 'index.extern.private.protected'>,
 		declaration_member_index_extern_private_protected$Slots
@@ -336385,7 +339135,20 @@ const declaration_member_index_extern_private_protected$305$1 = (
 		)
 	});
 };
-const declaration_member_index_extern_protected$305 = (
+const declaration_member_index_extern_private_protected$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.private.protected', 'index.extern.private.protected'>,
+		declaration_member_index_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_extern_private_protected$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_extern_protected$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected', 'index.extern.protected'>,
 		declaration_member_index_extern_protected$Slots
@@ -336434,7 +339197,15 @@ const declaration_member_index_extern_protected$305 = (
 		)
 	});
 };
-const declaration_member_index_extern_protected$305$1 = (
+const declaration_member_index_extern_protected$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.protected', 'index.extern.protected'>,
+		declaration_member_index_extern_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern_protected$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern_protected$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected', 'index.extern.protected'>,
 		declaration_member_index_extern_protected$Slots
@@ -336484,7 +339255,15 @@ const declaration_member_index_extern_protected$305$1 = (
 		)
 	});
 };
-const declaration_member_index_extern_protected_internal$305 = (
+const declaration_member_index_extern_protected$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.protected', 'index.extern.protected'>,
+		declaration_member_index_extern_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern_protected$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern_protected_internal$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected.internal', 'index.extern.protected.internal'>,
 		declaration_member_index_extern_protected_internal$Slots
@@ -336538,7 +339317,20 @@ const declaration_member_index_extern_protected_internal$305 = (
 		)
 	});
 };
-const declaration_member_index_extern_protected_internal$305$1 = (
+const declaration_member_index_extern_protected_internal$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.protected.internal', 'index.extern.protected.internal'>,
+		declaration_member_index_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_extern_protected_internal$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_extern_protected_internal$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected.internal', 'index.extern.protected.internal'>,
 		declaration_member_index_extern_protected_internal$Slots
@@ -336591,7 +339383,20 @@ const declaration_member_index_extern_protected_internal$305$1 = (
 		)
 	});
 };
-const declaration_member_index_extern_public$305 = (
+const declaration_member_index_extern_protected_internal$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.protected.internal', 'index.extern.protected.internal'>,
+		declaration_member_index_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_extern_protected_internal$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_extern_public$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public', 'index.extern.public'>,
 		declaration_member_index_extern_public$Slots
@@ -336636,7 +339441,15 @@ const declaration_member_index_extern_public$305 = (
 		)
 	});
 };
-const declaration_member_index_extern_public$305$1 = (
+const declaration_member_index_extern_public$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.public', 'index.extern.public'>,
+		declaration_member_index_extern_public$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern_public$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern_public$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public', 'index.extern.public'>,
 		declaration_member_index_extern_public$Slots
@@ -336682,7 +339495,15 @@ const declaration_member_index_extern_public$305$1 = (
 		)
 	});
 };
-const declaration_member_index_extern_public_internal$305 = (
+const declaration_member_index_extern_public$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.public', 'index.extern.public'>,
+		declaration_member_index_extern_public$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_extern_public$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_extern_public_internal$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public.internal', 'index.extern.public.internal'>,
 		declaration_member_index_extern_public_internal$Slots
@@ -336731,7 +339552,20 @@ const declaration_member_index_extern_public_internal$305 = (
 		)
 	});
 };
-const declaration_member_index_extern_public_internal$305$1 = (
+const declaration_member_index_extern_public_internal$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.public.internal', 'index.extern.public.internal'>,
+		declaration_member_index_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_extern_public_internal$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_extern_public_internal$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public.internal', 'index.extern.public.internal'>,
 		declaration_member_index_extern_public_internal$Slots
@@ -336783,7 +339617,20 @@ const declaration_member_index_extern_public_internal$305$1 = (
 		)
 	});
 };
-const declaration_member_index_private$305 = (
+const declaration_member_index_extern_public_internal$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.extern.public.internal', 'index.extern.public.internal'>,
+		declaration_member_index_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_extern_public_internal$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_private$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.private', 'index.private'>,
 		declaration_member_index_private$Slots
@@ -336827,7 +339674,15 @@ const declaration_member_index_private$305 = (
 		)
 	});
 };
-const declaration_member_index_private$305$1 = (
+const declaration_member_index_private$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.private', 'index.private'>,
+		declaration_member_index_private$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_private$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_private$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.private', 'index.private'>,
 		declaration_member_index_private$Slots
@@ -336872,7 +339727,15 @@ const declaration_member_index_private$305$1 = (
 		)
 	});
 };
-const declaration_member_index_private_protected$305 = (
+const declaration_member_index_private$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.private', 'index.private'>,
+		declaration_member_index_private$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_private$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_private_protected$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.private.protected', 'index.private.protected'>,
 		declaration_member_index_private_protected$Slots
@@ -336921,7 +339784,15 @@ const declaration_member_index_private_protected$305 = (
 		)
 	});
 };
-const declaration_member_index_private_protected$305$1 = (
+const declaration_member_index_private_protected$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.private.protected', 'index.private.protected'>,
+		declaration_member_index_private_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_private_protected$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_private_protected$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.private.protected', 'index.private.protected'>,
 		declaration_member_index_private_protected$Slots
@@ -336971,7 +339842,15 @@ const declaration_member_index_private_protected$305$1 = (
 		)
 	});
 };
-const declaration_member_index_protected$305 = (
+const declaration_member_index_private_protected$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.private.protected', 'index.private.protected'>,
+		declaration_member_index_private_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_private_protected$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_protected$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.protected', 'index.protected'>,
 		declaration_member_index_protected$Slots
@@ -337015,7 +339894,15 @@ const declaration_member_index_protected$305 = (
 		)
 	});
 };
-const declaration_member_index_protected$305$1 = (
+const declaration_member_index_protected$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.protected', 'index.protected'>,
+		declaration_member_index_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_protected$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_protected$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.protected', 'index.protected'>,
 		declaration_member_index_protected$Slots
@@ -337060,7 +339947,15 @@ const declaration_member_index_protected$305$1 = (
 		)
 	});
 };
-const declaration_member_index_protected_internal$305 = (
+const declaration_member_index_protected$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.protected', 'index.protected'>,
+		declaration_member_index_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_protected$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_protected_internal$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.protected.internal', 'index.protected.internal'>,
 		declaration_member_index_protected_internal$Slots
@@ -337109,7 +340004,15 @@ const declaration_member_index_protected_internal$305 = (
 		)
 	});
 };
-const declaration_member_index_protected_internal$305$1 = (
+const declaration_member_index_protected_internal$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.protected.internal', 'index.protected.internal'>,
+		declaration_member_index_protected_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_protected_internal$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_protected_internal$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.protected.internal', 'index.protected.internal'>,
 		declaration_member_index_protected_internal$Slots
@@ -337159,7 +340062,20 @@ const declaration_member_index_protected_internal$305$1 = (
 		)
 	});
 };
-const declaration_member_index_public$305 = (
+const declaration_member_index_protected_internal$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.protected.internal', 'index.protected.internal'>,
+		declaration_member_index_protected_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_protected_internal$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_public$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.public', 'index.public'>,
 		declaration_member_index_public$Slots
@@ -337203,7 +340119,15 @@ const declaration_member_index_public$305 = (
 		)
 	});
 };
-const declaration_member_index_public$305$1 = (
+const declaration_member_index_public$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.public', 'index.public'>,
+		declaration_member_index_public$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_public$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_public$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.public', 'index.public'>,
 		declaration_member_index_public$Slots
@@ -337248,7 +340172,15 @@ const declaration_member_index_public$305$1 = (
 		)
 	});
 };
-const declaration_member_index_public_internal$305 = (
+const declaration_member_index_public$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.public', 'index.public'>,
+		declaration_member_index_public$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_public$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_public_internal$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.public.internal', 'index.public.internal'>,
 		declaration_member_index_public_internal$Slots
@@ -337296,7 +340228,15 @@ const declaration_member_index_public_internal$305 = (
 		)
 	});
 };
-const declaration_member_index_public_internal$305$1 = (
+const declaration_member_index_public_internal$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.public.internal', 'index.public.internal'>,
+		declaration_member_index_public_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_public_internal$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_public_internal$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.public.internal', 'index.public.internal'>,
 		declaration_member_index_public_internal$Slots
@@ -337345,7 +340285,15 @@ const declaration_member_index_public_internal$305$1 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract$305 = (
+const declaration_member_index_public_internal$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.public.internal', 'index.public.internal'>,
+		declaration_member_index_public_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_public_internal$305$1$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_signature_abstract$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract', 'index.signature.abstract'>,
 		declaration_member_index_signature_abstract$Slots
@@ -337395,7 +340343,15 @@ const declaration_member_index_signature_abstract$305 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract$305$1 = (
+const declaration_member_index_signature_abstract$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract', 'index.signature.abstract'>,
+		declaration_member_index_signature_abstract$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(declaration_member_index_signature_abstract$305$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_index_signature_abstract$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract', 'index.signature.abstract'>,
 		declaration_member_index_signature_abstract$Slots
@@ -337446,7 +340402,20 @@ const declaration_member_index_signature_abstract$305$1 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_private$305 = (
+const declaration_member_index_signature_abstract$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract', 'index.signature.abstract'>,
+		declaration_member_index_signature_abstract$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_private$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private', 'index.signature.abstract.private'>,
 		declaration_member_index_signature_abstract_private$Slots
@@ -337499,7 +340468,20 @@ const declaration_member_index_signature_abstract_private$305 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_private$305$1 = (
+const declaration_member_index_signature_abstract_private$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private', 'index.signature.abstract.private'>,
+		declaration_member_index_signature_abstract_private$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_private$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_private$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private', 'index.signature.abstract.private'>,
 		declaration_member_index_signature_abstract_private$Slots
@@ -337551,7 +340533,20 @@ const declaration_member_index_signature_abstract_private$305$1 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_private_protected$305 = (
+const declaration_member_index_signature_abstract_private$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private', 'index.signature.abstract.private'>,
+		declaration_member_index_signature_abstract_private$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_private$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_private_protected$305$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -337612,7 +340607,24 @@ const declaration_member_index_signature_abstract_private_protected$305 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_private_protected$305$1 = (
+const declaration_member_index_signature_abstract_private_protected$305 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.index.signature.abstract.private.protected',
+			'index.signature.abstract.private.protected'
+		>,
+		declaration_member_index_signature_abstract_private_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_private_protected$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_private_protected$305$1$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -337672,7 +340684,24 @@ const declaration_member_index_signature_abstract_private_protected$305$1 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_protected$305 = (
+const declaration_member_index_signature_abstract_private_protected$305$1 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.index.signature.abstract.private.protected',
+			'index.signature.abstract.private.protected'
+		>,
+		declaration_member_index_signature_abstract_private_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_private_protected$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_protected$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected', 'index.signature.abstract.protected'>,
 		declaration_member_index_signature_abstract_protected$Slots
@@ -337726,7 +340755,20 @@ const declaration_member_index_signature_abstract_protected$305 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_protected$305$1 = (
+const declaration_member_index_signature_abstract_protected$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected', 'index.signature.abstract.protected'>,
+		declaration_member_index_signature_abstract_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_protected$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_protected$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected', 'index.signature.abstract.protected'>,
 		declaration_member_index_signature_abstract_protected$Slots
@@ -337779,7 +340821,20 @@ const declaration_member_index_signature_abstract_protected$305$1 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_protected_internal$305 = (
+const declaration_member_index_signature_abstract_protected$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected', 'index.signature.abstract.protected'>,
+		declaration_member_index_signature_abstract_protected$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_protected$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_protected_internal$305$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -337840,7 +340895,24 @@ const declaration_member_index_signature_abstract_protected_internal$305 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_protected_internal$305$1 = (
+const declaration_member_index_signature_abstract_protected_internal$305 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.index.signature.abstract.protected.internal',
+			'index.signature.abstract.protected.internal'
+		>,
+		declaration_member_index_signature_abstract_protected_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_protected_internal$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_protected_internal$305$1$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -337900,7 +340972,24 @@ const declaration_member_index_signature_abstract_protected_internal$305$1 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_public$305 = (
+const declaration_member_index_signature_abstract_protected_internal$305$1 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.index.signature.abstract.protected.internal',
+			'index.signature.abstract.protected.internal'
+		>,
+		declaration_member_index_signature_abstract_protected_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_protected_internal$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_public$305$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public', 'index.signature.abstract.public'>,
 		declaration_member_index_signature_abstract_public$Slots
@@ -337953,7 +341042,20 @@ const declaration_member_index_signature_abstract_public$305 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_public$305$1 = (
+const declaration_member_index_signature_abstract_public$305 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public', 'index.signature.abstract.public'>,
+		declaration_member_index_signature_abstract_public$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_public$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_public$305$1$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public', 'index.signature.abstract.public'>,
 		declaration_member_index_signature_abstract_public$Slots
@@ -338005,7 +341107,20 @@ const declaration_member_index_signature_abstract_public$305$1 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_public_internal$305 = (
+const declaration_member_index_signature_abstract_public$305$1 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public', 'index.signature.abstract.public'>,
+		declaration_member_index_signature_abstract_public$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_public$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_public_internal$305$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -338065,7 +341180,24 @@ const declaration_member_index_signature_abstract_public_internal$305 = (
 		)
 	});
 };
-const declaration_member_index_signature_abstract_public_internal$305$1 = (
+const declaration_member_index_signature_abstract_public_internal$305 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.index.signature.abstract.public.internal',
+			'index.signature.abstract.public.internal'
+		>,
+		declaration_member_index_signature_abstract_public_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_public_internal$305$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_index_signature_abstract_public_internal$305$1$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -338124,7 +341256,24 @@ const declaration_member_index_signature_abstract_public_internal$305$1 = (
 		)
 	});
 };
-const declaration_member_method$300 = (
+const declaration_member_index_signature_abstract_public_internal$305$1 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.index.signature.abstract.public.internal',
+			'index.signature.abstract.public.internal'
+		>,
+		declaration_member_index_signature_abstract_public_internal$Slots
+	>
+): ReturnType<typeof b.indexerDeclaration> => {
+	return commentedBuild(
+		declaration_member_index_signature_abstract_public_internal$305$1$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method$300$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
@@ -338257,7 +341406,12 @@ const declaration_member_method$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method', input, []);
 };
-const declaration_member_method_private$300 = (
+const declaration_member_method$300 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_private$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.private', 'method.private'>,
 		declaration_member_method_private$Slots
@@ -338371,7 +341525,15 @@ const declaration_member_method_private$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.private', input, []);
 };
-const declaration_member_method_private_protected$300 = (
+const declaration_member_method_private$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.private', 'method.private'>,
+		declaration_member_method_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_private$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_private_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.private.protected', 'method.private.protected'>,
 		declaration_member_method_private_protected$Slots
@@ -338495,7 +341657,15 @@ const declaration_member_method_private_protected$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.private.protected', input, []);
 };
-const declaration_member_method_protected$300 = (
+const declaration_member_method_private_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.private.protected', 'method.private.protected'>,
+		declaration_member_method_private_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_private_protected$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.protected', 'method.protected'>,
 		declaration_member_method_protected$Slots
@@ -338609,7 +341779,15 @@ const declaration_member_method_protected$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.protected', input, []);
 };
-const declaration_member_method_protected_internal$300 = (
+const declaration_member_method_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.protected', 'method.protected'>,
+		declaration_member_method_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_protected$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_protected_internal$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
 		declaration_member_method_protected_internal$Slots
@@ -338733,7 +341911,15 @@ const declaration_member_method_protected_internal$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.protected.internal', input, []);
 };
-const declaration_member_method_public$300 = (
+const declaration_member_method_protected_internal$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
+		declaration_member_method_protected_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_protected_internal$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_public$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.public', 'method.public'>,
 		declaration_member_method_public$Slots
@@ -338847,7 +342033,15 @@ const declaration_member_method_public$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.public', input, []);
 };
-const declaration_member_method_public_internal$300 = (
+const declaration_member_method_public$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.public', 'method.public'>,
+		declaration_member_method_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_public$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_public_internal$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.public.internal', 'method.public.internal'>,
 		declaration_member_method_public_internal$Slots
@@ -338969,7 +342163,15 @@ const declaration_member_method_public_internal$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.public.internal', input, []);
 };
-const declaration_member_method_signature$300 = (
+const declaration_member_method_public_internal$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.public.internal', 'method.public.internal'>,
+		declaration_member_method_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_public_internal$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature', 'method.signature'>,
 		declaration_member_method_signature$Slots
@@ -339040,7 +342242,15 @@ const declaration_member_method_signature$300 = (
 					)
 	});
 };
-const declaration_member_method_signature_abstract$300 = (
+const declaration_member_method_signature$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature', 'method.signature'>,
+		declaration_member_method_signature$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_abstract$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract', 'method.signature.abstract'>,
 		declaration_member_method_signature_abstract$Slots
@@ -339106,7 +342316,15 @@ const declaration_member_method_signature_abstract$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_abstract_private$300 = (
+const declaration_member_method_signature_abstract$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.abstract', 'method.signature.abstract'>,
+		declaration_member_method_signature_abstract$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_abstract$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_abstract_private$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.private', 'method.signature.abstract.private'>,
 		declaration_member_method_signature_abstract_private$Slots
@@ -339173,7 +342391,20 @@ const declaration_member_method_signature_abstract_private$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_abstract_private_protected$300 = (
+const declaration_member_method_signature_abstract_private$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.private', 'method.signature.abstract.private'>,
+		declaration_member_method_signature_abstract_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_abstract_private$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_abstract_private_protected$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -339250,7 +342481,24 @@ const declaration_member_method_signature_abstract_private_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_abstract_protected$300 = (
+const declaration_member_method_signature_abstract_private_protected$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.abstract.private.protected',
+			'method.signature.abstract.private.protected'
+		>,
+		declaration_member_method_signature_abstract_private_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_abstract_private_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_abstract_protected$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -339322,7 +342570,24 @@ const declaration_member_method_signature_abstract_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_abstract_protected_internal$300 = (
+const declaration_member_method_signature_abstract_protected$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.abstract.protected',
+			'method.signature.abstract.protected'
+		>,
+		declaration_member_method_signature_abstract_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_abstract_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_abstract_protected_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -339399,7 +342664,24 @@ const declaration_member_method_signature_abstract_protected_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_abstract_public$300 = (
+const declaration_member_method_signature_abstract_protected_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.abstract.protected.internal',
+			'method.signature.abstract.protected.internal'
+		>,
+		declaration_member_method_signature_abstract_protected_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_abstract_protected_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_abstract_public$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.public', 'method.signature.abstract.public'>,
 		declaration_member_method_signature_abstract_public$Slots
@@ -339466,7 +342748,20 @@ const declaration_member_method_signature_abstract_public$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_abstract_public_internal$300 = (
+const declaration_member_method_signature_abstract_public$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.public', 'method.signature.abstract.public'>,
+		declaration_member_method_signature_abstract_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_abstract_public$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_abstract_public_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -339542,7 +342837,24 @@ const declaration_member_method_signature_abstract_public_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_extern$300 = (
+const declaration_member_method_signature_abstract_public_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.abstract.public.internal',
+			'method.signature.abstract.public.internal'
+		>,
+		declaration_member_method_signature_abstract_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_abstract_public_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern', 'method.signature.extern'>,
 		declaration_member_method_signature_extern$Slots
@@ -339606,7 +342918,15 @@ const declaration_member_method_signature_extern$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_extern_private$300 = (
+const declaration_member_method_signature_extern$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.extern', 'method.signature.extern'>,
+		declaration_member_method_signature_extern$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_extern$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_extern_private$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.private', 'method.signature.extern.private'>,
 		declaration_member_method_signature_extern_private$Slots
@@ -339673,7 +342993,20 @@ const declaration_member_method_signature_extern_private$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_extern_private_protected$300 = (
+const declaration_member_method_signature_extern_private$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.extern.private', 'method.signature.extern.private'>,
+		declaration_member_method_signature_extern_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_private$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_private_protected$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -339750,7 +343083,24 @@ const declaration_member_method_signature_extern_private_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_extern_protected$300 = (
+const declaration_member_method_signature_extern_private_protected$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.extern.private.protected',
+			'method.signature.extern.private.protected'
+		>,
+		declaration_member_method_signature_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_private_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.protected', 'method.signature.extern.protected'>,
 		declaration_member_method_signature_extern_protected$Slots
@@ -339817,7 +343167,20 @@ const declaration_member_method_signature_extern_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_extern_protected_internal$300 = (
+const declaration_member_method_signature_extern_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.extern.protected', 'method.signature.extern.protected'>,
+		declaration_member_method_signature_extern_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_protected_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -339894,7 +343257,24 @@ const declaration_member_method_signature_extern_protected_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_extern_public$300 = (
+const declaration_member_method_signature_extern_protected_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.extern.protected.internal',
+			'method.signature.extern.protected.internal'
+		>,
+		declaration_member_method_signature_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_protected_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_public$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.public', 'method.signature.extern.public'>,
 		declaration_member_method_signature_extern_public$Slots
@@ -339961,7 +343341,20 @@ const declaration_member_method_signature_extern_public$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_extern_public_internal$300 = (
+const declaration_member_method_signature_extern_public$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.extern.public', 'method.signature.extern.public'>,
+		declaration_member_method_signature_extern_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_public$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_extern_public_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -340033,7 +343426,24 @@ const declaration_member_method_signature_extern_public_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_private$300 = (
+const declaration_member_method_signature_extern_public_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.extern.public.internal',
+			'method.signature.extern.public.internal'
+		>,
+		declaration_member_method_signature_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_extern_public_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_private$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.private', 'method.signature.private'>,
 		declaration_member_method_signature_private$Slots
@@ -340097,7 +343507,15 @@ const declaration_member_method_signature_private$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_private_protected$300 = (
+const declaration_member_method_signature_private$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.private', 'method.signature.private'>,
+		declaration_member_method_signature_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_private$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_private_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.private.protected', 'method.signature.private.protected'>,
 		declaration_member_method_signature_private_protected$Slots
@@ -340165,7 +343583,20 @@ const declaration_member_method_signature_private_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_protected$300 = (
+const declaration_member_method_signature_private_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.private.protected', 'method.signature.private.protected'>,
+		declaration_member_method_signature_private_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_private_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.protected', 'method.signature.protected'>,
 		declaration_member_method_signature_protected$Slots
@@ -340229,7 +343660,20 @@ const declaration_member_method_signature_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_protected_internal$300 = (
+const declaration_member_method_signature_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.protected', 'method.signature.protected'>,
+		declaration_member_method_signature_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_protected_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -340301,7 +343745,24 @@ const declaration_member_method_signature_protected_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_public$300 = (
+const declaration_member_method_signature_protected_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.protected.internal',
+			'method.signature.protected.internal'
+		>,
+		declaration_member_method_signature_protected_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_protected_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_public$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.public', 'method.signature.public'>,
 		declaration_member_method_signature_public$Slots
@@ -340365,7 +343826,15 @@ const declaration_member_method_signature_public$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_public_internal$300 = (
+const declaration_member_method_signature_public$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.public', 'method.signature.public'>,
+		declaration_member_method_signature_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_public$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_public_internal$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.public.internal', 'method.signature.public.internal'>,
 		declaration_member_method_signature_public_internal$Slots
@@ -340431,7 +343900,20 @@ const declaration_member_method_signature_public_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static$300 = (
+const declaration_member_method_signature_public_internal$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.public.internal', 'method.signature.public.internal'>,
+		declaration_member_method_signature_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_public_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static', 'signature.static'>,
 		declaration_member_method_signature_static$Slots
@@ -340495,7 +343977,15 @@ const declaration_member_method_signature_static$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_extern$300 = (
+const declaration_member_method_signature_static$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static', 'signature.static'>,
+		declaration_member_method_signature_static$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_static$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_signature_static_extern$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern', 'static.extern'>,
 		declaration_member_method_signature_static_extern$Slots
@@ -340562,7 +344052,20 @@ const declaration_member_method_signature_static_extern$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_extern_private$300 = (
+const declaration_member_method_signature_static_extern$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern', 'static.extern'>,
+		declaration_member_method_signature_static_extern$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_private$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.private', 'static.extern.private'>,
 		declaration_member_method_signature_static_extern_private$Slots
@@ -340631,7 +344134,20 @@ const declaration_member_method_signature_static_extern_private$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_extern_private_protected$300 = (
+const declaration_member_method_signature_static_extern_private$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.private', 'static.extern.private'>,
+		declaration_member_method_signature_static_extern_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_private$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_private_protected$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -340713,7 +344229,24 @@ const declaration_member_method_signature_static_extern_private_protected$300 = 
 		)
 	});
 };
-const declaration_member_method_signature_static_extern_protected$300 = (
+const declaration_member_method_signature_static_extern_private_protected$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.static.extern.private.protected',
+			'static.extern.private.protected'
+		>,
+		declaration_member_method_signature_static_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_private_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.protected', 'static.extern.protected'>,
 		declaration_member_method_signature_static_extern_protected$Slots
@@ -340786,7 +344319,20 @@ const declaration_member_method_signature_static_extern_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_extern_protected_internal$300 = (
+const declaration_member_method_signature_static_extern_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.protected', 'static.extern.protected'>,
+		declaration_member_method_signature_static_extern_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_protected_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -340868,7 +344414,24 @@ const declaration_member_method_signature_static_extern_protected_internal$300 =
 		)
 	});
 };
-const declaration_member_method_signature_static_extern_public$300 = (
+const declaration_member_method_signature_static_extern_protected_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.static.extern.protected.internal',
+			'static.extern.protected.internal'
+		>,
+		declaration_member_method_signature_static_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_protected_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_public$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.public', 'static.extern.public'>,
 		declaration_member_method_signature_static_extern_public$Slots
@@ -340937,7 +344500,20 @@ const declaration_member_method_signature_static_extern_public$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_extern_public_internal$300 = (
+const declaration_member_method_signature_static_extern_public$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.public', 'static.extern.public'>,
+		declaration_member_method_signature_static_extern_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_public$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_extern_public_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -341016,7 +344592,24 @@ const declaration_member_method_signature_static_extern_public_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_private$300 = (
+const declaration_member_method_signature_static_extern_public_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.static.extern.public.internal',
+			'static.extern.public.internal'
+		>,
+		declaration_member_method_signature_static_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_extern_public_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_private$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 		declaration_member_method_signature_static_private$Slots
@@ -341083,7 +344676,20 @@ const declaration_member_method_signature_static_private$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_private_protected$300 = (
+const declaration_member_method_signature_static_private$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
+		declaration_member_method_signature_static_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_private$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_private_protected$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -341160,7 +344766,24 @@ const declaration_member_method_signature_static_private_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_protected$300 = (
+const declaration_member_method_signature_static_private_protected$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.static.private.protected',
+			'signature.static.private.protected'
+		>,
+		declaration_member_method_signature_static_private_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_private_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
 		declaration_member_method_signature_static_protected$Slots
@@ -341227,7 +344850,20 @@ const declaration_member_method_signature_static_protected$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_protected_internal$300 = (
+const declaration_member_method_signature_static_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
+		declaration_member_method_signature_static_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_protected_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -341304,7 +344940,24 @@ const declaration_member_method_signature_static_protected_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_public$300 = (
+const declaration_member_method_signature_static_protected_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.static.protected.internal',
+			'signature.static.protected.internal'
+		>,
+		declaration_member_method_signature_static_protected_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_protected_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_public$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 		declaration_member_method_signature_static_public$Slots
@@ -341371,7 +345024,20 @@ const declaration_member_method_signature_static_public$300 = (
 		)
 	});
 };
-const declaration_member_method_signature_static_public_internal$300 = (
+const declaration_member_method_signature_static_public$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
+		declaration_member_method_signature_static_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_public$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_signature_static_public_internal$300$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -341443,7 +345109,24 @@ const declaration_member_method_signature_static_public_internal$300 = (
 		)
 	});
 };
-const declaration_member_method_static$300 = (
+const declaration_member_method_signature_static_public_internal$300 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.method.signature.static.public.internal',
+			'signature.static.public.internal'
+		>,
+		declaration_member_method_signature_static_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_signature_static_public_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static', 'method.static'>,
 		declaration_member_method_static$Slots
@@ -341557,7 +345240,15 @@ const declaration_member_method_static$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.static', input, []);
 };
-const declaration_member_method_static_private$300 = (
+const declaration_member_method_static$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.static', 'method.static'>,
+		declaration_member_method_static$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_private$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.private', 'method.static.private'>,
 		declaration_member_method_static_private$Slots
@@ -341681,7 +345372,15 @@ const declaration_member_method_static_private$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.static.private', input, []);
 };
-const declaration_member_method_static_private_protected$300 = (
+const declaration_member_method_static_private$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.static.private', 'method.static.private'>,
+		declaration_member_method_static_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static_private$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_private_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.private.protected', 'method.static.private.protected'>,
 		declaration_member_method_static_private_protected$Slots
@@ -341811,7 +345510,20 @@ const declaration_member_method_static_private_protected$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.static.private.protected', input, []);
 };
-const declaration_member_method_static_protected$300 = (
+const declaration_member_method_static_private_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.static.private.protected', 'method.static.private.protected'>,
+		declaration_member_method_static_private_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_private_protected$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static_protected$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
 		declaration_member_method_static_protected$Slots
@@ -341935,7 +345647,15 @@ const declaration_member_method_static_protected$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.static.protected', input, []);
 };
-const declaration_member_method_static_protected_internal$300 = (
+const declaration_member_method_static_protected$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
+		declaration_member_method_static_protected$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static_protected$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_protected_internal$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
 		declaration_member_method_static_protected_internal$Slots
@@ -342068,7 +345788,20 @@ const declaration_member_method_static_protected_internal$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.static.protected.internal', input, []);
 };
-const declaration_member_method_static_public$300 = (
+const declaration_member_method_static_protected_internal$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
+		declaration_member_method_static_protected_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_protected_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_method_static_public$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.public', 'method.static.public'>,
 		declaration_member_method_static_public$Slots
@@ -342192,7 +345925,15 @@ const declaration_member_method_static_public$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.static.public', input, []);
 };
-const declaration_member_method_static_public_internal$300 = (
+const declaration_member_method_static_public$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.static.public', 'method.static.public'>,
+		declaration_member_method_static_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static_public$300$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_method_static_public_internal$300$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.public.internal', 'method.static.public.internal'>,
 		declaration_member_method_static_public_internal$Slots
@@ -342320,7 +346061,20 @@ const declaration_member_method_static_public_internal$300 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.method.static.public.internal', input, []);
 };
-const declaration_member_operator_arithmetic_add$292 = (
+const declaration_member_method_static_public_internal$300 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.method.static.public.internal', 'method.static.public.internal'>,
+		declaration_member_method_static_public_internal$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(
+		declaration_member_method_static_public_internal$300$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_add$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add', 'add'>,
 		declaration_member_operator_arithmetic_add$Slots
@@ -342423,7 +346177,15 @@ const declaration_member_operator_arithmetic_add$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.add', input, []);
 };
-const declaration_member_operator_arithmetic_add_public$292 = (
+const declaration_member_operator_arithmetic_add$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add', 'add'>,
+		declaration_member_operator_arithmetic_add$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_arithmetic_add$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_arithmetic_add_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add.public', 'add.public'>,
 		declaration_member_operator_arithmetic_add_public$Slots
@@ -342512,7 +346274,20 @@ const declaration_member_operator_arithmetic_add_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.add.public', input, []);
 };
-const declaration_member_operator_arithmetic_divide$292 = (
+const declaration_member_operator_arithmetic_add_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add.public', 'add.public'>,
+		declaration_member_operator_arithmetic_add_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_add_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_divide$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide', 'divide'>,
 		declaration_member_operator_arithmetic_divide$Slots
@@ -342615,7 +346390,20 @@ const declaration_member_operator_arithmetic_divide$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.divide', input, []);
 };
-const declaration_member_operator_arithmetic_divide_public$292 = (
+const declaration_member_operator_arithmetic_divide$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide', 'divide'>,
+		declaration_member_operator_arithmetic_divide$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_divide$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_divide_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide.public', 'divide.public'>,
 		declaration_member_operator_arithmetic_divide_public$Slots
@@ -342706,7 +346494,20 @@ const declaration_member_operator_arithmetic_divide_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.divide.public', input, []);
 };
-const declaration_member_operator_arithmetic_modulo$292 = (
+const declaration_member_operator_arithmetic_divide_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide.public', 'divide.public'>,
+		declaration_member_operator_arithmetic_divide_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_divide_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_modulo$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo', 'modulo'>,
 		declaration_member_operator_arithmetic_modulo$Slots
@@ -342809,7 +346610,20 @@ const declaration_member_operator_arithmetic_modulo$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.modulo', input, []);
 };
-const declaration_member_operator_arithmetic_modulo_public$292 = (
+const declaration_member_operator_arithmetic_modulo$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo', 'modulo'>,
+		declaration_member_operator_arithmetic_modulo$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_modulo$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_modulo_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo.public', 'modulo.public'>,
 		declaration_member_operator_arithmetic_modulo_public$Slots
@@ -342900,7 +346714,20 @@ const declaration_member_operator_arithmetic_modulo_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.modulo.public', input, []);
 };
-const declaration_member_operator_arithmetic_multiply$292 = (
+const declaration_member_operator_arithmetic_modulo_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo.public', 'modulo.public'>,
+		declaration_member_operator_arithmetic_modulo_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_modulo_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_multiply$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply', 'multiply'>,
 		declaration_member_operator_arithmetic_multiply$Slots
@@ -343007,7 +346834,20 @@ const declaration_member_operator_arithmetic_multiply$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.multiply', input, []);
 };
-const declaration_member_operator_arithmetic_multiply_public$292 = (
+const declaration_member_operator_arithmetic_multiply$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply', 'multiply'>,
+		declaration_member_operator_arithmetic_multiply$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_multiply$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_multiply_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply.public', 'multiply.public'>,
 		declaration_member_operator_arithmetic_multiply_public$Slots
@@ -343099,7 +346939,20 @@ const declaration_member_operator_arithmetic_multiply_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.multiply.public', input, []);
 };
-const declaration_member_operator_arithmetic_subtract$292 = (
+const declaration_member_operator_arithmetic_multiply_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply.public', 'multiply.public'>,
+		declaration_member_operator_arithmetic_multiply_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_multiply_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_subtract$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract', 'subtract'>,
 		declaration_member_operator_arithmetic_subtract$Slots
@@ -343206,7 +347059,20 @@ const declaration_member_operator_arithmetic_subtract$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.subtract', input, []);
 };
-const declaration_member_operator_arithmetic_subtract_public$292 = (
+const declaration_member_operator_arithmetic_subtract$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract', 'subtract'>,
+		declaration_member_operator_arithmetic_subtract$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_subtract$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_arithmetic_subtract_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract.public', 'subtract.public'>,
 		declaration_member_operator_arithmetic_subtract_public$Slots
@@ -343298,7 +347164,20 @@ const declaration_member_operator_arithmetic_subtract_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.arithmetic.subtract.public', input, []);
 };
-const declaration_member_operator_bitwise_and$292 = (
+const declaration_member_operator_arithmetic_subtract_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract.public', 'subtract.public'>,
+		declaration_member_operator_arithmetic_subtract_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_arithmetic_subtract_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_bitwise_and$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and', 'and'>,
 		declaration_member_operator_bitwise_and$Slots
@@ -343401,7 +347280,15 @@ const declaration_member_operator_bitwise_and$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.bitwise.and', input, []);
 };
-const declaration_member_operator_bitwise_and_public$292 = (
+const declaration_member_operator_bitwise_and$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and', 'and'>,
+		declaration_member_operator_bitwise_and$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_bitwise_and$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_bitwise_and_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and.public', 'and.public'>,
 		declaration_member_operator_bitwise_and_public$Slots
@@ -343486,7 +347373,20 @@ const declaration_member_operator_bitwise_and_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.bitwise.and.public', input, []);
 };
-const declaration_member_operator_bitwise_or$292 = (
+const declaration_member_operator_bitwise_and_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and.public', 'and.public'>,
+		declaration_member_operator_bitwise_and_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_bitwise_and_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_bitwise_or$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or', 'or'>,
 		declaration_member_operator_bitwise_or$Slots
@@ -343589,7 +347489,15 @@ const declaration_member_operator_bitwise_or$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.bitwise.or', input, []);
 };
-const declaration_member_operator_bitwise_or_public$292 = (
+const declaration_member_operator_bitwise_or$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or', 'or'>,
+		declaration_member_operator_bitwise_or$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_bitwise_or$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_bitwise_or_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or.public', 'or.public'>,
 		declaration_member_operator_bitwise_or_public$Slots
@@ -343674,7 +347582,20 @@ const declaration_member_operator_bitwise_or_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.bitwise.or.public', input, []);
 };
-const declaration_member_operator_bitwise_xor$292 = (
+const declaration_member_operator_bitwise_or_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or.public', 'or.public'>,
+		declaration_member_operator_bitwise_or_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_bitwise_or_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_bitwise_xor$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor', 'xor'>,
 		declaration_member_operator_bitwise_xor$Slots
@@ -343777,7 +347698,15 @@ const declaration_member_operator_bitwise_xor$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.bitwise.xor', input, []);
 };
-const declaration_member_operator_bitwise_xor_public$292 = (
+const declaration_member_operator_bitwise_xor$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor', 'xor'>,
+		declaration_member_operator_bitwise_xor$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_bitwise_xor$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_bitwise_xor_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor.public', 'xor.public'>,
 		declaration_member_operator_bitwise_xor_public$Slots
@@ -343862,7 +347791,20 @@ const declaration_member_operator_bitwise_xor_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.bitwise.xor.public', input, []);
 };
-const declaration_member_operator_boolean_false$292 = (
+const declaration_member_operator_bitwise_xor_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor.public', 'xor.public'>,
+		declaration_member_operator_bitwise_xor_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_bitwise_xor_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_boolean_false$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.false', 'false'>,
 		declaration_member_operator_boolean_false$Slots
@@ -343965,7 +347907,15 @@ const declaration_member_operator_boolean_false$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.boolean.false', input, []);
 };
-const declaration_member_operator_boolean_false_public$292 = (
+const declaration_member_operator_boolean_false$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.boolean.false', 'false'>,
+		declaration_member_operator_boolean_false$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_boolean_false$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_boolean_false_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.false.public', 'false.public'>,
 		declaration_member_operator_boolean_false_public$Slots
@@ -344054,7 +348004,20 @@ const declaration_member_operator_boolean_false_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.boolean.false.public', input, []);
 };
-const declaration_member_operator_boolean_true$292 = (
+const declaration_member_operator_boolean_false_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.boolean.false.public', 'false.public'>,
+		declaration_member_operator_boolean_false_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_boolean_false_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_boolean_true$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.true', 'true'>,
 		declaration_member_operator_boolean_true$Slots
@@ -344157,7 +348120,15 @@ const declaration_member_operator_boolean_true$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.boolean.true', input, []);
 };
-const declaration_member_operator_boolean_true_public$292 = (
+const declaration_member_operator_boolean_true$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.boolean.true', 'true'>,
+		declaration_member_operator_boolean_true$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_boolean_true$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_boolean_true_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.true.public', 'true.public'>,
 		declaration_member_operator_boolean_true_public$Slots
@@ -344246,7 +348217,20 @@ const declaration_member_operator_boolean_true_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.boolean.true.public', input, []);
 };
-const declaration_member_operator_comparison_equal$292 = (
+const declaration_member_operator_boolean_true_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.boolean.true.public', 'true.public'>,
+		declaration_member_operator_boolean_true_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_boolean_true_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_equal$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal', 'equal'>,
 		declaration_member_operator_comparison_equal$Slots
@@ -344349,7 +348333,15 @@ const declaration_member_operator_comparison_equal$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.equal', input, []);
 };
-const declaration_member_operator_comparison_equal_public$292 = (
+const declaration_member_operator_comparison_equal$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal', 'equal'>,
+		declaration_member_operator_comparison_equal$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_comparison_equal$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_comparison_equal_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal.public', 'equal.public'>,
 		declaration_member_operator_comparison_equal_public$Slots
@@ -344440,7 +348432,20 @@ const declaration_member_operator_comparison_equal_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.equal.public', input, []);
 };
-const declaration_member_operator_comparison_greater$292 = (
+const declaration_member_operator_comparison_equal_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal.public', 'equal.public'>,
+		declaration_member_operator_comparison_equal_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_equal_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_greater$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater', 'greater'>,
 		declaration_member_operator_comparison_greater$Slots
@@ -344543,7 +348548,20 @@ const declaration_member_operator_comparison_greater$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.greater', input, []);
 };
-const declaration_member_operator_comparison_greater_equal$292 = (
+const declaration_member_operator_comparison_greater$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater', 'greater'>,
+		declaration_member_operator_comparison_greater$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_greater$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_greater_equal$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal', 'greater_equal'>,
 		declaration_member_operator_comparison_greater_equal$Slots
@@ -344652,7 +348670,20 @@ const declaration_member_operator_comparison_greater_equal$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.greater_equal', input, []);
 };
-const declaration_member_operator_comparison_greater_equal_public$292 = (
+const declaration_member_operator_comparison_greater_equal$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal', 'greater_equal'>,
+		declaration_member_operator_comparison_greater_equal$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_greater_equal$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_greater_equal_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal.public', 'greater_equal.public'>,
 		declaration_member_operator_comparison_greater_equal_public$Slots
@@ -344750,7 +348781,20 @@ const declaration_member_operator_comparison_greater_equal_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.greater_equal.public', input, []);
 };
-const declaration_member_operator_comparison_greater_public$292 = (
+const declaration_member_operator_comparison_greater_equal_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal.public', 'greater_equal.public'>,
+		declaration_member_operator_comparison_greater_equal_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_greater_equal_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_greater_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater.public', 'greater.public'>,
 		declaration_member_operator_comparison_greater_public$Slots
@@ -344842,7 +348886,20 @@ const declaration_member_operator_comparison_greater_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.greater.public', input, []);
 };
-const declaration_member_operator_comparison_less$292 = (
+const declaration_member_operator_comparison_greater_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater.public', 'greater.public'>,
+		declaration_member_operator_comparison_greater_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_greater_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_less$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less', 'less'>,
 		declaration_member_operator_comparison_less$Slots
@@ -344945,7 +349002,15 @@ const declaration_member_operator_comparison_less$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.less', input, []);
 };
-const declaration_member_operator_comparison_less_equal$292 = (
+const declaration_member_operator_comparison_less$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.less', 'less'>,
+		declaration_member_operator_comparison_less$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_comparison_less$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_comparison_less_equal$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal', 'less_equal'>,
 		declaration_member_operator_comparison_less_equal$Slots
@@ -345052,7 +349117,20 @@ const declaration_member_operator_comparison_less_equal$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.less_equal', input, []);
 };
-const declaration_member_operator_comparison_less_equal_public$292 = (
+const declaration_member_operator_comparison_less_equal$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal', 'less_equal'>,
+		declaration_member_operator_comparison_less_equal$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_less_equal$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_less_equal_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal.public', 'less_equal.public'>,
 		declaration_member_operator_comparison_less_equal_public$Slots
@@ -345144,7 +349222,20 @@ const declaration_member_operator_comparison_less_equal_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.less_equal.public', input, []);
 };
-const declaration_member_operator_comparison_less_public$292 = (
+const declaration_member_operator_comparison_less_equal_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal.public', 'less_equal.public'>,
+		declaration_member_operator_comparison_less_equal_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_less_equal_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_less_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less.public', 'less.public'>,
 		declaration_member_operator_comparison_less_public$Slots
@@ -345233,7 +349324,20 @@ const declaration_member_operator_comparison_less_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.less.public', input, []);
 };
-const declaration_member_operator_comparison_not_equal$292 = (
+const declaration_member_operator_comparison_less_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.less.public', 'less.public'>,
+		declaration_member_operator_comparison_less_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_less_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_not_equal$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal', 'not_equal'>,
 		declaration_member_operator_comparison_not_equal$Slots
@@ -345340,7 +349444,20 @@ const declaration_member_operator_comparison_not_equal$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.not_equal', input, []);
 };
-const declaration_member_operator_comparison_not_equal_public$292 = (
+const declaration_member_operator_comparison_not_equal$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal', 'not_equal'>,
+		declaration_member_operator_comparison_not_equal$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_not_equal$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_comparison_not_equal_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal.public', 'not_equal.public'>,
 		declaration_member_operator_comparison_not_equal_public$Slots
@@ -345432,7 +349549,20 @@ const declaration_member_operator_comparison_not_equal_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.comparison.not_equal.public', input, []);
 };
-const declaration_member_operator_conversion_explicit$293 = (
+const declaration_member_operator_comparison_not_equal_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal.public', 'not_equal.public'>,
+		declaration_member_operator_comparison_not_equal_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_comparison_not_equal_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_conversion_explicit$293$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit', 'explicit'>,
 		declaration_member_operator_conversion_explicit$Slots
@@ -345539,7 +349669,20 @@ const declaration_member_operator_conversion_explicit$293 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.conversion.explicit', input, []);
 };
-const declaration_member_operator_conversion_explicit_public$293 = (
+const declaration_member_operator_conversion_explicit$293 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit', 'explicit'>,
+		declaration_member_operator_conversion_explicit$Slots
+	>
+): ReturnType<typeof b.conversionOperatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_conversion_explicit$293$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_conversion_explicit_public$293$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit.public', 'explicit.public'>,
 		declaration_member_operator_conversion_explicit_public$Slots
@@ -345631,7 +349774,20 @@ const declaration_member_operator_conversion_explicit_public$293 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.conversion.explicit.public', input, []);
 };
-const declaration_member_operator_conversion_implicit$293 = (
+const declaration_member_operator_conversion_explicit_public$293 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit.public', 'explicit.public'>,
+		declaration_member_operator_conversion_explicit_public$Slots
+	>
+): ReturnType<typeof b.conversionOperatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_conversion_explicit_public$293$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_conversion_implicit$293$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit', 'implicit'>,
 		declaration_member_operator_conversion_implicit$Slots
@@ -345738,7 +349894,20 @@ const declaration_member_operator_conversion_implicit$293 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.conversion.implicit', input, []);
 };
-const declaration_member_operator_conversion_implicit_public$293 = (
+const declaration_member_operator_conversion_implicit$293 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit', 'implicit'>,
+		declaration_member_operator_conversion_implicit$Slots
+	>
+): ReturnType<typeof b.conversionOperatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_conversion_implicit$293$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_conversion_implicit_public$293$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit.public', 'implicit.public'>,
 		declaration_member_operator_conversion_implicit_public$Slots
@@ -345830,7 +349999,20 @@ const declaration_member_operator_conversion_implicit_public$293 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.conversion.implicit.public', input, []);
 };
-const declaration_member_operator_shift_left$292 = (
+const declaration_member_operator_conversion_implicit_public$293 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit.public', 'implicit.public'>,
+		declaration_member_operator_conversion_implicit_public$Slots
+	>
+): ReturnType<typeof b.conversionOperatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_conversion_implicit_public$293$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_shift_left$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.left', 'left'>,
 		declaration_member_operator_shift_left$Slots
@@ -345933,7 +350115,15 @@ const declaration_member_operator_shift_left$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.shift.left', input, []);
 };
-const declaration_member_operator_shift_left_public$292 = (
+const declaration_member_operator_shift_left$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.shift.left', 'left'>,
+		declaration_member_operator_shift_left$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_shift_left$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_shift_left_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.left.public', 'left.public'>,
 		declaration_member_operator_shift_left_public$Slots
@@ -346018,7 +350208,20 @@ const declaration_member_operator_shift_left_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.shift.left.public', input, []);
 };
-const declaration_member_operator_shift_right$292 = (
+const declaration_member_operator_shift_left_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.shift.left.public', 'left.public'>,
+		declaration_member_operator_shift_left_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_shift_left_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_shift_right$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right', 'right'>,
 		declaration_member_operator_shift_right$Slots
@@ -346121,7 +350324,15 @@ const declaration_member_operator_shift_right$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.shift.right', input, []);
 };
-const declaration_member_operator_shift_right_public$292 = (
+const declaration_member_operator_shift_right$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.shift.right', 'right'>,
+		declaration_member_operator_shift_right$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_shift_right$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_shift_right_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right.public', 'right.public'>,
 		declaration_member_operator_shift_right_public$Slots
@@ -346206,7 +350417,20 @@ const declaration_member_operator_shift_right_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.shift.right.public', input, []);
 };
-const declaration_member_operator_shift_right_unsigned$292 = (
+const declaration_member_operator_shift_right_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.shift.right.public', 'right.public'>,
+		declaration_member_operator_shift_right_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_shift_right_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_shift_right_unsigned$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned', 'right_unsigned'>,
 		declaration_member_operator_shift_right_unsigned$Slots
@@ -346313,7 +350537,20 @@ const declaration_member_operator_shift_right_unsigned$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.shift.right_unsigned', input, []);
 };
-const declaration_member_operator_shift_right_unsigned_public$292 = (
+const declaration_member_operator_shift_right_unsigned$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned', 'right_unsigned'>,
+		declaration_member_operator_shift_right_unsigned$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_shift_right_unsigned$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_shift_right_unsigned_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned.public', 'right_unsigned.public'>,
 		declaration_member_operator_shift_right_unsigned_public$Slots
@@ -346405,7 +350642,20 @@ const declaration_member_operator_shift_right_unsigned_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.shift.right_unsigned.public', input, []);
 };
-const declaration_member_operator_unary_bitwise_not$292 = (
+const declaration_member_operator_shift_right_unsigned_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned.public', 'right_unsigned.public'>,
+		declaration_member_operator_shift_right_unsigned_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_shift_right_unsigned_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_unary_bitwise_not$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not', 'bitwise_not'>,
 		declaration_member_operator_unary_bitwise_not$Slots
@@ -346508,7 +350758,20 @@ const declaration_member_operator_unary_bitwise_not$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.unary.bitwise_not', input, []);
 };
-const declaration_member_operator_unary_bitwise_not_public$292 = (
+const declaration_member_operator_unary_bitwise_not$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not', 'bitwise_not'>,
+		declaration_member_operator_unary_bitwise_not$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_unary_bitwise_not$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_unary_bitwise_not_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not.public', 'bitwise_not.public'>,
 		declaration_member_operator_unary_bitwise_not_public$Slots
@@ -346599,7 +350862,20 @@ const declaration_member_operator_unary_bitwise_not_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.unary.bitwise_not.public', input, []);
 };
-const declaration_member_operator_unary_not$292 = (
+const declaration_member_operator_unary_bitwise_not_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not.public', 'bitwise_not.public'>,
+		declaration_member_operator_unary_bitwise_not_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_unary_bitwise_not_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_unary_not$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.not', 'not'>,
 		declaration_member_operator_unary_not$Slots
@@ -346702,7 +350978,15 @@ const declaration_member_operator_unary_not$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.unary.not', input, []);
 };
-const declaration_member_operator_unary_not_public$292 = (
+const declaration_member_operator_unary_not$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.unary.not', 'not'>,
+		declaration_member_operator_unary_not$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_unary_not$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_unary_not_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.not.public', 'not.public'>,
 		declaration_member_operator_unary_not_public$Slots
@@ -346787,7 +351071,15 @@ const declaration_member_operator_unary_not_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.unary.not.public', input, []);
 };
-const declaration_member_operator_update_decrement$292 = (
+const declaration_member_operator_unary_not_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.unary.not.public', 'not.public'>,
+		declaration_member_operator_unary_not_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_unary_not_public$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_update_decrement$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.decrement', 'decrement'>,
 		declaration_member_operator_update_decrement$Slots
@@ -346890,7 +351182,15 @@ const declaration_member_operator_update_decrement$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.update.decrement', input, []);
 };
-const declaration_member_operator_update_decrement_public$292 = (
+const declaration_member_operator_update_decrement$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.update.decrement', 'decrement'>,
+		declaration_member_operator_update_decrement$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_update_decrement$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_update_decrement_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.decrement.public', 'decrement.public'>,
 		declaration_member_operator_update_decrement_public$Slots
@@ -346981,7 +351281,20 @@ const declaration_member_operator_update_decrement_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.update.decrement.public', input, []);
 };
-const declaration_member_operator_update_increment$292 = (
+const declaration_member_operator_update_decrement_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.update.decrement.public', 'decrement.public'>,
+		declaration_member_operator_update_decrement_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_update_decrement_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_operator_update_increment$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.increment', 'increment'>,
 		declaration_member_operator_update_increment$Slots
@@ -347084,7 +351397,15 @@ const declaration_member_operator_update_increment$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.update.increment', input, []);
 };
-const declaration_member_operator_update_increment_public$292 = (
+const declaration_member_operator_update_increment$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.update.increment', 'increment'>,
+		declaration_member_operator_update_increment$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(declaration_member_operator_update_increment$292$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_operator_update_increment_public$292$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.increment.public', 'increment.public'>,
 		declaration_member_operator_update_increment_public$Slots
@@ -347175,7 +351496,20 @@ const declaration_member_operator_update_increment_public$292 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.operator.update.increment.public', input, []);
 };
-const declaration_member_property$307 = (
+const declaration_member_operator_update_increment_public$292 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.operator.update.increment.public', 'increment.public'>,
+		declaration_member_operator_update_increment_public$Slots
+	>
+): ReturnType<typeof b.operatorDeclaration> => {
+	return commentedBuild(
+		declaration_member_operator_update_increment_public$292$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property$307$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property', 'property'>, declaration_member_property$Slots>
 ): ReturnType<typeof b.propertyDeclaration> => {
 	refuseUnheld(
@@ -347275,7 +351609,12 @@ const declaration_member_property$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property', input, []);
 };
-const declaration_member_property_extern$307 = (
+const declaration_member_property$307 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property', 'property'>, declaration_member_property$Slots>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_extern$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern', 'property.extern'>,
 		declaration_member_property_extern$Slots
@@ -347358,7 +351697,15 @@ const declaration_member_property_extern$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.extern', input, []);
 };
-const declaration_member_property_extern_private$307 = (
+const declaration_member_property_extern$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.extern', 'property.extern'>,
+		declaration_member_property_extern$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_extern$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_extern_private$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.private', 'property.extern.private'>,
 		declaration_member_property_extern_private$Slots
@@ -347439,7 +351786,15 @@ const declaration_member_property_extern_private$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.extern.private', input, []);
 };
-const declaration_member_property_extern_private_protected$307 = (
+const declaration_member_property_extern_private$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.extern.private', 'property.extern.private'>,
+		declaration_member_property_extern_private$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_extern_private$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_extern_private_protected$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.private.protected', 'property.extern.private.protected'>,
 		declaration_member_property_extern_private_protected$Slots
@@ -347531,7 +351886,20 @@ const declaration_member_property_extern_private_protected$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.extern.private.protected', input, []);
 };
-const declaration_member_property_extern_protected$307 = (
+const declaration_member_property_extern_private_protected$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.extern.private.protected', 'property.extern.private.protected'>,
+		declaration_member_property_extern_private_protected$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_extern_private_protected$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_extern_protected$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.protected', 'property.extern.protected'>,
 		declaration_member_property_extern_protected$Slots
@@ -347613,7 +351981,15 @@ const declaration_member_property_extern_protected$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.extern.protected', input, []);
 };
-const declaration_member_property_extern_protected_internal$307 = (
+const declaration_member_property_extern_protected$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.extern.protected', 'property.extern.protected'>,
+		declaration_member_property_extern_protected$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_extern_protected$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_extern_protected_internal$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.protected.internal', 'property.extern.protected.internal'>,
 		declaration_member_property_extern_protected_internal$Slots
@@ -347706,7 +352082,20 @@ const declaration_member_property_extern_protected_internal$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.extern.protected.internal', input, []);
 };
-const declaration_member_property_extern_public$307 = (
+const declaration_member_property_extern_protected_internal$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.extern.protected.internal', 'property.extern.protected.internal'>,
+		declaration_member_property_extern_protected_internal$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_extern_protected_internal$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_extern_public$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.public', 'property.extern.public'>,
 		declaration_member_property_extern_public$Slots
@@ -347787,7 +352176,15 @@ const declaration_member_property_extern_public$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.extern.public', input, []);
 };
-const declaration_member_property_extern_public_internal$307 = (
+const declaration_member_property_extern_public$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.extern.public', 'property.extern.public'>,
+		declaration_member_property_extern_public$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_extern_public$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_extern_public_internal$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.public.internal', 'property.extern.public.internal'>,
 		declaration_member_property_extern_public_internal$Slots
@@ -347877,7 +352274,20 @@ const declaration_member_property_extern_public_internal$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.extern.public.internal', input, []);
 };
-const declaration_member_property_private$307 = (
+const declaration_member_property_extern_public_internal$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.extern.public.internal', 'property.extern.public.internal'>,
+		declaration_member_property_extern_public_internal$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_extern_public_internal$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_private$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.private', 'property.private'>,
 		declaration_member_property_private$Slots
@@ -347956,7 +352366,15 @@ const declaration_member_property_private$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.private', input, []);
 };
-const declaration_member_property_private_protected$307 = (
+const declaration_member_property_private$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.private', 'property.private'>,
+		declaration_member_property_private$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_private$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_private_protected$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.private.protected', 'property.private.protected'>,
 		declaration_member_property_private_protected$Slots
@@ -348038,7 +352456,20 @@ const declaration_member_property_private_protected$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.private.protected', input, []);
 };
-const declaration_member_property_protected$307 = (
+const declaration_member_property_private_protected$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.private.protected', 'property.private.protected'>,
+		declaration_member_property_private_protected$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_private_protected$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_protected$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.protected', 'property.protected'>,
 		declaration_member_property_protected$Slots
@@ -348117,7 +352548,15 @@ const declaration_member_property_protected$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.protected', input, []);
 };
-const declaration_member_property_protected_internal$307 = (
+const declaration_member_property_protected$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.protected', 'property.protected'>,
+		declaration_member_property_protected$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_protected$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_protected_internal$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.protected.internal', 'property.protected.internal'>,
 		declaration_member_property_protected_internal$Slots
@@ -348201,7 +352640,20 @@ const declaration_member_property_protected_internal$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.protected.internal', input, []);
 };
-const declaration_member_property_public$307 = (
+const declaration_member_property_protected_internal$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.protected.internal', 'property.protected.internal'>,
+		declaration_member_property_protected_internal$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_protected_internal$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_public$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.public', 'property.public'>,
 		declaration_member_property_public$Slots
@@ -348280,7 +352732,15 @@ const declaration_member_property_public$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.public', input, []);
 };
-const declaration_member_property_public_internal$307 = (
+const declaration_member_property_public$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.public', 'property.public'>,
+		declaration_member_property_public$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_public$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_public_internal$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.public.internal', 'property.public.internal'>,
 		declaration_member_property_public_internal$Slots
@@ -348359,7 +352819,15 @@ const declaration_member_property_public_internal$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.public.internal', input, []);
 };
-const declaration_member_property_signature_abstract$307 = (
+const declaration_member_property_public_internal$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.public.internal', 'property.public.internal'>,
+		declaration_member_property_public_internal$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(declaration_member_property_public_internal$307$body(input), input, commentNodes, isStructure);
+};
+const declaration_member_property_signature_abstract$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract', 'property.signature.abstract'>,
 		declaration_member_property_signature_abstract$Slots
@@ -348445,7 +352913,20 @@ const declaration_member_property_signature_abstract$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.signature.abstract', input, []);
 };
-const declaration_member_property_signature_abstract_private$307 = (
+const declaration_member_property_signature_abstract$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.signature.abstract', 'property.signature.abstract'>,
+		declaration_member_property_signature_abstract$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_signature_abstract$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_signature_abstract_private$307$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -348540,7 +353021,24 @@ const declaration_member_property_signature_abstract_private$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.signature.abstract.private', input, []);
 };
-const declaration_member_property_signature_abstract_private_protected$307 = (
+const declaration_member_property_signature_abstract_private$307 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.property.signature.abstract.private',
+			'property.signature.abstract.private'
+		>,
+		declaration_member_property_signature_abstract_private$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_signature_abstract_private$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_signature_abstract_private_protected$307$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -348643,7 +353141,24 @@ const declaration_member_property_signature_abstract_private_protected$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.signature.abstract.private.protected', input, []);
 };
-const declaration_member_property_signature_abstract_protected$307 = (
+const declaration_member_property_signature_abstract_private_protected$307 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.property.signature.abstract.private.protected',
+			'property.signature.abstract.private.protected'
+		>,
+		declaration_member_property_signature_abstract_private_protected$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_signature_abstract_private_protected$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_signature_abstract_protected$307$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -348738,7 +353253,24 @@ const declaration_member_property_signature_abstract_protected$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.signature.abstract.protected', input, []);
 };
-const declaration_member_property_signature_abstract_protected_internal$307 = (
+const declaration_member_property_signature_abstract_protected$307 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.property.signature.abstract.protected',
+			'property.signature.abstract.protected'
+		>,
+		declaration_member_property_signature_abstract_protected$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_signature_abstract_protected$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_signature_abstract_protected_internal$307$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -348841,7 +353373,24 @@ const declaration_member_property_signature_abstract_protected_internal$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.signature.abstract.protected.internal', input, []);
 };
-const declaration_member_property_signature_abstract_public$307 = (
+const declaration_member_property_signature_abstract_protected_internal$307 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.property.signature.abstract.protected.internal',
+			'property.signature.abstract.protected.internal'
+		>,
+		declaration_member_property_signature_abstract_protected_internal$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_signature_abstract_protected_internal$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_signature_abstract_public$307$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.public', 'property.signature.abstract.public'>,
 		declaration_member_property_signature_abstract_public$Slots
@@ -348932,7 +353481,20 @@ const declaration_member_property_signature_abstract_public$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.signature.abstract.public', input, []);
 };
-const declaration_member_property_signature_abstract_public_internal$307 = (
+const declaration_member_property_signature_abstract_public$307 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.public', 'property.signature.abstract.public'>,
+		declaration_member_property_signature_abstract_public$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_signature_abstract_public$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_member_property_signature_abstract_public_internal$307$body = (
 	input: ArmInput<
 		PathInput<
 			CsharpMap,
@@ -349033,7 +353595,24 @@ const declaration_member_property_signature_abstract_public_internal$307 = (
 		});
 	throw noFormBuildsError('csharp', 'declaration.member.property.signature.abstract.public.internal', input, []);
 };
-const declaration_module$267 = (
+const declaration_member_property_signature_abstract_public_internal$307 = (
+	input: ArmInput<
+		PathInput<
+			CsharpMap,
+			'declaration.member.property.signature.abstract.public.internal',
+			'property.signature.abstract.public.internal'
+		>,
+		declaration_member_property_signature_abstract_public_internal$Slots
+	>
+): ReturnType<typeof b.propertyDeclaration> => {
+	return commentedBuild(
+		declaration_member_property_signature_abstract_public_internal$307$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_module$267$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.namespaceDeclaration> => {
 	refuseUnheld('declaration.module', input, ['name', 'statements'], [], [], declaration_module$lacked);
@@ -349050,7 +353629,12 @@ const declaration_module$267 = (
 				)
 	});
 };
-const declaration_module_file_scoped$268 = (
+const declaration_module$267 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.module', 'module'>, declaration_module$Slots>
+): ReturnType<typeof b.namespaceDeclaration> => {
+	return commentedBuild(declaration_module$267$body(input), input, commentNodes, isStructure);
+};
+const declaration_module_file_scoped$268$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.module.file_scoped', 'file_scoped'>,
 		declaration_module_file_scoped$Slots
@@ -349063,7 +353647,15 @@ const declaration_module_file_scoped$268 = (
 			: declaration_module_file_scoped$268_name(input.name)
 	);
 };
-const declaration_parameter$310 = (
+const declaration_module_file_scoped$268 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.module.file_scoped', 'file_scoped'>,
+		declaration_module_file_scoped$Slots
+	>
+): ReturnType<typeof b.fileScopedNamespaceDeclaration> => {
+	return commentedBuild(declaration_module_file_scoped$268$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter$310$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter', 'parameter'>, declaration_parameter$310$Slots>
 ): ReturnType<typeof b.parameter> => {
 	refuseUnheld(
@@ -349083,7 +353675,12 @@ const declaration_parameter$310 = (
 		scoped: (input.$modifiers ?? []).includes('scoped')
 	});
 };
-const declaration_parameter$340 = (
+const declaration_parameter$310 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter', 'parameter'>, declaration_parameter$310$Slots>
+): ReturnType<typeof b.parameter> => {
+	return commentedBuild(declaration_parameter$310$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter$340$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter', 'parameter'>, declaration_parameter$340$Slots>
 ): ReturnType<typeof b.functionPointerParameter> => {
 	refuseUnheld('declaration.parameter', input, ['type'], [], [], declaration_parameter$lacked);
@@ -349091,7 +353688,12 @@ const declaration_parameter$340 = (
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$340_type(input.type)
 	});
 };
-const declaration_parameter_input$310 = (
+const declaration_parameter$340 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter', 'parameter'>, declaration_parameter$340$Slots>
+): ReturnType<typeof b.functionPointerParameter> => {
+	return commentedBuild(declaration_parameter$340$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_input$310$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.input', 'input'>, declaration_parameter_input$310$Slots>
 ): ReturnType<typeof b.parameter> => {
 	refuseUnheld(
@@ -349115,7 +353717,12 @@ const declaration_parameter_input$310 = (
 		scoped: (input.$modifiers ?? []).includes('scoped')
 	});
 };
-const declaration_parameter_input$340 = (
+const declaration_parameter_input$310 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.input', 'input'>, declaration_parameter_input$310$Slots>
+): ReturnType<typeof b.parameter> => {
+	return commentedBuild(declaration_parameter_input$310$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_input$340$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.input', 'input'>, declaration_parameter_input$340$Slots>
 ): ReturnType<typeof b.functionPointerParameter> => {
 	refuseUnheld('declaration.parameter.input', input, ['type'], [], [], declaration_parameter_input$lacked);
@@ -349127,7 +353734,12 @@ const declaration_parameter_input$340 = (
 		operator: 42
 	});
 };
-const declaration_parameter_input_output$310 = (
+const declaration_parameter_input$340 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.input', 'input'>, declaration_parameter_input$340$Slots>
+): ReturnType<typeof b.functionPointerParameter> => {
+	return commentedBuild(declaration_parameter_input$340$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_input_output$310$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.input_output', 'input_output'>,
 		declaration_parameter_input_output$310$Slots
@@ -349154,7 +353766,15 @@ const declaration_parameter_input_output$310 = (
 		scoped: (input.$modifiers ?? []).includes('scoped')
 	});
 };
-const declaration_parameter_input_output$340 = (
+const declaration_parameter_input_output$310 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.parameter.input_output', 'input_output'>,
+		declaration_parameter_input_output$310$Slots
+	>
+): ReturnType<typeof b.parameter> => {
+	return commentedBuild(declaration_parameter_input_output$310$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_input_output$340$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.input_output', 'input_output'>,
 		declaration_parameter_input_output$340$Slots
@@ -349176,7 +353796,15 @@ const declaration_parameter_input_output$340 = (
 		operator: 40
 	});
 };
-const declaration_parameter_input_variable$310 = (
+const declaration_parameter_input_output$340 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.parameter.input_output', 'input_output'>,
+		declaration_parameter_input_output$340$Slots
+	>
+): ReturnType<typeof b.functionPointerParameter> => {
+	return commentedBuild(declaration_parameter_input_output$340$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_input_variable$310$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.input.variable', 'variable'>,
 		declaration_parameter_input_variable$Slots
@@ -349204,7 +353832,15 @@ const declaration_parameter_input_variable$310 = (
 		scoped: (input.$modifiers ?? []).includes('scoped')
 	});
 };
-const declaration_parameter_output$310 = (
+const declaration_parameter_input_variable$310 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.parameter.input.variable', 'variable'>,
+		declaration_parameter_input_variable$Slots
+	>
+): ReturnType<typeof b.parameter> => {
+	return commentedBuild(declaration_parameter_input_variable$310$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_output$310$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.output', 'output'>,
 		declaration_parameter_output$310$Slots
@@ -349231,7 +353867,15 @@ const declaration_parameter_output$310 = (
 		scoped: (input.$modifiers ?? []).includes('scoped')
 	});
 };
-const declaration_parameter_output$340 = (
+const declaration_parameter_output$310 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.parameter.output', 'output'>,
+		declaration_parameter_output$310$Slots
+	>
+): ReturnType<typeof b.parameter> => {
+	return commentedBuild(declaration_parameter_output$310$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_output$340$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.output', 'output'>,
 		declaration_parameter_output$340$Slots
@@ -349246,7 +353890,15 @@ const declaration_parameter_output$340 = (
 		operator: 41
 	});
 };
-const declaration_parameter_variadic$311 = (
+const declaration_parameter_output$340 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.parameter.output', 'output'>,
+		declaration_parameter_output$340$Slots
+	>
+): ReturnType<typeof b.functionPointerParameter> => {
+	return commentedBuild(declaration_parameter_output$340$body(input), input, commentNodes, isStructure);
+};
+const declaration_parameter_variadic$311$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.variadic', 'variadic'>,
 		declaration_parameter_variadic$Slots
@@ -349272,7 +353924,15 @@ const declaration_parameter_variadic$311 = (
 				: declaration_parameter_variadic$311_name(input.name)
 	});
 };
-const declaration_type_class$270 = (
+const declaration_parameter_variadic$311 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.parameter.variadic', 'variadic'>,
+		declaration_parameter_variadic$Slots
+	>
+): ReturnType<typeof b.parameterArray> => {
+	return commentedBuild(declaration_parameter_variadic$311$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class$270$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDeclaration> => {
 	refuseUnheld(
@@ -349338,7 +353998,12 @@ const declaration_type_class$270 = (
 					)
 	});
 };
-const declaration_type_class_private$270 = (
+const declaration_type_class$270 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_private$270$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.private', 'class.private'>,
 		declaration_type_class_private$Slots
@@ -349402,7 +354067,15 @@ const declaration_type_class_private$270 = (
 		)
 	});
 };
-const declaration_type_class_private_file$270 = (
+const declaration_type_class_private$270 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.private', 'class.private'>,
+		declaration_type_class_private$Slots
+	>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class_private$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_private_file$270$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.private.file', 'class.private.file'>,
 		declaration_type_class_private_file$Slots
@@ -349466,7 +354139,15 @@ const declaration_type_class_private_file$270 = (
 		)
 	});
 };
-const declaration_type_class_private_protected$270 = (
+const declaration_type_class_private_file$270 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.private.file', 'class.private.file'>,
+		declaration_type_class_private_file$Slots
+	>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class_private_file$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_private_protected$270$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.private.protected', 'class.private.protected'>,
 		declaration_type_class_private_protected$Slots
@@ -349531,7 +354212,15 @@ const declaration_type_class_private_protected$270 = (
 		)
 	});
 };
-const declaration_type_class_protected$270 = (
+const declaration_type_class_private_protected$270 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.private.protected', 'class.private.protected'>,
+		declaration_type_class_private_protected$Slots
+	>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class_private_protected$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_protected$270$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.protected', 'class.protected'>,
 		declaration_type_class_protected$Slots
@@ -349595,7 +354284,15 @@ const declaration_type_class_protected$270 = (
 		)
 	});
 };
-const declaration_type_class_protected_internal$270 = (
+const declaration_type_class_protected$270 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.protected', 'class.protected'>,
+		declaration_type_class_protected$Slots
+	>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class_protected$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_protected_internal$270$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 		declaration_type_class_protected_internal$Slots
@@ -349660,7 +354357,15 @@ const declaration_type_class_protected_internal$270 = (
 		)
 	});
 };
-const declaration_type_class_public$270 = (
+const declaration_type_class_protected_internal$270 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+		declaration_type_class_protected_internal$Slots
+	>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class_protected_internal$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_public$270$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.public', 'class.public'>,
 		declaration_type_class_public$Slots
@@ -349724,7 +354429,15 @@ const declaration_type_class_public$270 = (
 		)
 	});
 };
-const declaration_type_class_public_internal$270 = (
+const declaration_type_class_public$270 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.public', 'class.public'>,
+		declaration_type_class_public$Slots
+	>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class_public$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_public_internal$270$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.public.internal', 'class.public.internal'>,
 		declaration_type_class_public_internal$Slots
@@ -349788,7 +354501,15 @@ const declaration_type_class_public_internal$270 = (
 		)
 	});
 };
-const declaration_type_class_record$576 = (
+const declaration_type_class_public_internal$270 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.public.internal', 'class.public.internal'>,
+		declaration_type_class_public_internal$Slots
+	>
+): ReturnType<typeof b.classDeclaration> => {
+	return commentedBuild(declaration_type_class_public_internal$270$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_record$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record', 'class.record'>,
 		declaration_type_class_record$Slots
@@ -349859,7 +354580,15 @@ const declaration_type_class_record$576 = (
 					)
 	});
 };
-const declaration_type_class_record_private$576 = (
+const declaration_type_class_record$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record', 'class.record'>,
+		declaration_type_class_record$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(declaration_type_class_record$576$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_record_private$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private', 'class.record.private'>,
 		declaration_type_class_record_private$Slots
@@ -349922,7 +354651,15 @@ const declaration_type_class_record_private$576 = (
 		)
 	});
 };
-const declaration_type_class_record_private_file$576 = (
+const declaration_type_class_record_private$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record.private', 'class.record.private'>,
+		declaration_type_class_record_private$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(declaration_type_class_record_private$576$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_record_private_file$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private.file', 'class.record.private.file'>,
 		declaration_type_class_record_private_file$Slots
@@ -349985,7 +354722,15 @@ const declaration_type_class_record_private_file$576 = (
 		)
 	});
 };
-const declaration_type_class_record_private_protected$576 = (
+const declaration_type_class_record_private_file$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record.private.file', 'class.record.private.file'>,
+		declaration_type_class_record_private_file$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(declaration_type_class_record_private_file$576$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_record_private_protected$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private.protected', 'class.record.private.protected'>,
 		declaration_type_class_record_private_protected$Slots
@@ -350051,7 +354796,20 @@ const declaration_type_class_record_private_protected$576 = (
 		)
 	});
 };
-const declaration_type_class_record_protected$576 = (
+const declaration_type_class_record_private_protected$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record.private.protected', 'class.record.private.protected'>,
+		declaration_type_class_record_private_protected$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(
+		declaration_type_class_record_private_protected$576$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_class_record_protected$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.protected', 'class.record.protected'>,
 		declaration_type_class_record_protected$Slots
@@ -350114,7 +354872,15 @@ const declaration_type_class_record_protected$576 = (
 		)
 	});
 };
-const declaration_type_class_record_protected_internal$576 = (
+const declaration_type_class_record_protected$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record.protected', 'class.record.protected'>,
+		declaration_type_class_record_protected$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(declaration_type_class_record_protected$576$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_record_protected_internal$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.protected.internal', 'class.record.protected.internal'>,
 		declaration_type_class_record_protected_internal$Slots
@@ -350180,7 +354946,20 @@ const declaration_type_class_record_protected_internal$576 = (
 		)
 	});
 };
-const declaration_type_class_record_public$576 = (
+const declaration_type_class_record_protected_internal$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record.protected.internal', 'class.record.protected.internal'>,
+		declaration_type_class_record_protected_internal$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(
+		declaration_type_class_record_protected_internal$576$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_class_record_public$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.public', 'class.record.public'>,
 		declaration_type_class_record_public$Slots
@@ -350243,7 +355022,15 @@ const declaration_type_class_record_public$576 = (
 		)
 	});
 };
-const declaration_type_class_record_public_internal$576 = (
+const declaration_type_class_record_public$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record.public', 'class.record.public'>,
+		declaration_type_class_record_public$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(declaration_type_class_record_public$576$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_class_record_public_internal$576$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.public.internal', 'class.record.public.internal'>,
 		declaration_type_class_record_public_internal$Slots
@@ -350308,7 +355095,20 @@ const declaration_type_class_record_public_internal$576 = (
 		)
 	});
 };
-const declaration_type_delegate$280 = (
+const declaration_type_class_record_public_internal$576 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.class.record.public.internal', 'class.record.public.internal'>,
+		declaration_type_class_record_public_internal$Slots
+	>
+): ReturnType<typeof b.recordDeclarationClass> => {
+	return commentedBuild(
+		declaration_type_class_record_public_internal$576$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_delegate$280$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate', 'delegate'>, declaration_type_delegate$Slots>
 ): ReturnType<typeof b.delegateDeclaration> => {
 	refuseUnheld(
@@ -350354,7 +355154,12 @@ const declaration_type_delegate$280 = (
 					)
 	});
 };
-const declaration_type_delegate_private$280 = (
+const declaration_type_delegate$280 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate', 'delegate'>, declaration_type_delegate$Slots>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_delegate_private$280$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.private', 'delegate.private'>,
 		declaration_type_delegate_private$Slots
@@ -350399,7 +355204,15 @@ const declaration_type_delegate_private$280 = (
 		)
 	});
 };
-const declaration_type_delegate_private_file$280 = (
+const declaration_type_delegate_private$280 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.delegate.private', 'delegate.private'>,
+		declaration_type_delegate_private$Slots
+	>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate_private$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_delegate_private_file$280$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.private.file', 'delegate.private.file'>,
 		declaration_type_delegate_private_file$Slots
@@ -350444,7 +355257,15 @@ const declaration_type_delegate_private_file$280 = (
 		)
 	});
 };
-const declaration_type_delegate_private_protected$280 = (
+const declaration_type_delegate_private_file$280 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.delegate.private.file', 'delegate.private.file'>,
+		declaration_type_delegate_private_file$Slots
+	>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate_private_file$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_delegate_private_protected$280$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.private.protected', 'delegate.private.protected'>,
 		declaration_type_delegate_private_protected$Slots
@@ -350494,7 +355315,15 @@ const declaration_type_delegate_private_protected$280 = (
 		)
 	});
 };
-const declaration_type_delegate_protected$280 = (
+const declaration_type_delegate_private_protected$280 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.delegate.private.protected', 'delegate.private.protected'>,
+		declaration_type_delegate_private_protected$Slots
+	>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate_private_protected$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_delegate_protected$280$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.protected', 'delegate.protected'>,
 		declaration_type_delegate_protected$Slots
@@ -350539,7 +355368,15 @@ const declaration_type_delegate_protected$280 = (
 		)
 	});
 };
-const declaration_type_delegate_protected_internal$280 = (
+const declaration_type_delegate_protected$280 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.delegate.protected', 'delegate.protected'>,
+		declaration_type_delegate_protected$Slots
+	>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate_protected$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_delegate_protected_internal$280$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.protected.internal', 'delegate.protected.internal'>,
 		declaration_type_delegate_protected_internal$Slots
@@ -350589,7 +355426,15 @@ const declaration_type_delegate_protected_internal$280 = (
 		)
 	});
 };
-const declaration_type_delegate_public$280 = (
+const declaration_type_delegate_protected_internal$280 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.delegate.protected.internal', 'delegate.protected.internal'>,
+		declaration_type_delegate_protected_internal$Slots
+	>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate_protected_internal$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_delegate_public$280$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.public', 'delegate.public'>,
 		declaration_type_delegate_public$Slots
@@ -350634,7 +355479,15 @@ const declaration_type_delegate_public$280 = (
 		)
 	});
 };
-const declaration_type_delegate_public_internal$280 = (
+const declaration_type_delegate_public$280 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.delegate.public', 'delegate.public'>,
+		declaration_type_delegate_public$Slots
+	>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate_public$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_delegate_public_internal$280$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.public.internal', 'delegate.public.internal'>,
 		declaration_type_delegate_public_internal$Slots
@@ -350683,7 +355536,15 @@ const declaration_type_delegate_public_internal$280 = (
 		)
 	});
 };
-const declaration_type_enum$572 = (
+const declaration_type_delegate_public_internal$280 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.delegate.public.internal', 'delegate.public.internal'>,
+		declaration_type_delegate_public_internal$Slots
+	>
+): ReturnType<typeof b.delegateDeclaration> => {
+	return commentedBuild(declaration_type_delegate_public_internal$280$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum$572$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
 	refuseUnheld(
@@ -350715,7 +355576,12 @@ const declaration_type_enum$572 = (
 		modifiers: (input.$modifiers ?? []).includes('hiding') ? b.modifiers(26) : undefined
 	});
 };
-const declaration_type_enum$573 = (
+const declaration_type_enum$572 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum$573$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
 	refuseUnheld(
@@ -350736,7 +355602,12 @@ const declaration_type_enum$573 = (
 		modifiers: (input.$modifiers ?? []).includes('hiding') ? b.modifiers(26) : undefined
 	});
 };
-const declaration_type_enum_private$572 = (
+const declaration_type_enum$573 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_private$572$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private', 'enum.private'>,
 		declaration_type_enum_private$Slots
@@ -350771,7 +355642,15 @@ const declaration_type_enum_private$572 = (
 		modifiers: b.modifiers(198, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_private$573 = (
+const declaration_type_enum_private$572 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.private', 'enum.private'>,
+		declaration_type_enum_private$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum_private$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_private$573$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private', 'enum.private'>,
 		declaration_type_enum_private$Slots
@@ -350795,7 +355674,15 @@ const declaration_type_enum_private$573 = (
 		modifiers: b.modifiers(198, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_private_file$572 = (
+const declaration_type_enum_private$573 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.private', 'enum.private'>,
+		declaration_type_enum_private$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum_private$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_private_file$572$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private.file', 'enum.private.file'>,
 		declaration_type_enum_private_file$Slots
@@ -350830,7 +355717,15 @@ const declaration_type_enum_private_file$572 = (
 		modifiers: b.modifiers(194, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_private_file$573 = (
+const declaration_type_enum_private_file$572 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.private.file', 'enum.private.file'>,
+		declaration_type_enum_private_file$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum_private_file$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_private_file$573$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private.file', 'enum.private.file'>,
 		declaration_type_enum_private_file$Slots
@@ -350854,7 +355749,15 @@ const declaration_type_enum_private_file$573 = (
 		modifiers: b.modifiers(194, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_private_protected$572 = (
+const declaration_type_enum_private_file$573 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.private.file', 'enum.private.file'>,
+		declaration_type_enum_private_file$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum_private_file$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_private_protected$572$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private.protected', 'enum.private.protected'>,
 		declaration_type_enum_private_protected$Slots
@@ -350889,7 +355792,15 @@ const declaration_type_enum_private_protected$572 = (
 		modifiers: b.modifiers(198, 199, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_private_protected$573 = (
+const declaration_type_enum_private_protected$572 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.private.protected', 'enum.private.protected'>,
+		declaration_type_enum_private_protected$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum_private_protected$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_private_protected$573$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private.protected', 'enum.private.protected'>,
 		declaration_type_enum_private_protected$Slots
@@ -350913,7 +355824,15 @@ const declaration_type_enum_private_protected$573 = (
 		modifiers: b.modifiers(198, 199, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_protected$572 = (
+const declaration_type_enum_private_protected$573 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.private.protected', 'enum.private.protected'>,
+		declaration_type_enum_private_protected$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum_private_protected$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_protected$572$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.protected', 'enum.protected'>,
 		declaration_type_enum_protected$Slots
@@ -350948,7 +355867,15 @@ const declaration_type_enum_protected$572 = (
 		modifiers: b.modifiers(199, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_protected$573 = (
+const declaration_type_enum_protected$572 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.protected', 'enum.protected'>,
+		declaration_type_enum_protected$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum_protected$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_protected$573$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.protected', 'enum.protected'>,
 		declaration_type_enum_protected$Slots
@@ -350972,7 +355899,15 @@ const declaration_type_enum_protected$573 = (
 		modifiers: b.modifiers(199, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_protected_internal$572 = (
+const declaration_type_enum_protected$573 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.protected', 'enum.protected'>,
+		declaration_type_enum_protected$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum_protected$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_protected_internal$572$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 		declaration_type_enum_protected_internal$Slots
@@ -351007,7 +355942,15 @@ const declaration_type_enum_protected_internal$572 = (
 		modifiers: b.modifiers(199, 200, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_protected_internal$573 = (
+const declaration_type_enum_protected_internal$572 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+		declaration_type_enum_protected_internal$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum_protected_internal$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_protected_internal$573$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 		declaration_type_enum_protected_internal$Slots
@@ -351031,7 +355974,15 @@ const declaration_type_enum_protected_internal$573 = (
 		modifiers: b.modifiers(199, 200, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_public$572 = (
+const declaration_type_enum_protected_internal$573 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+		declaration_type_enum_protected_internal$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum_protected_internal$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_public$572$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.public', 'enum.public'>,
 		declaration_type_enum_public$Slots
@@ -351066,7 +356017,15 @@ const declaration_type_enum_public$572 = (
 		modifiers: b.modifiers(197, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_public$573 = (
+const declaration_type_enum_public$572 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.public', 'enum.public'>,
+		declaration_type_enum_public$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum_public$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_public$573$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.public', 'enum.public'>,
 		declaration_type_enum_public$Slots
@@ -351090,7 +356049,15 @@ const declaration_type_enum_public$573 = (
 		modifiers: b.modifiers(197, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_public_internal$572 = (
+const declaration_type_enum_public$573 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.public', 'enum.public'>,
+		declaration_type_enum_public$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum_public$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_public_internal$572$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
 		declaration_type_enum_public_internal$Slots
@@ -351125,7 +356092,15 @@ const declaration_type_enum_public_internal$572 = (
 		modifiers: b.modifiers(200, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_enum_public_internal$573 = (
+const declaration_type_enum_public_internal$572 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
+		declaration_type_enum_public_internal$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithBody> => {
+	return commentedBuild(declaration_type_enum_public_internal$572$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_enum_public_internal$573$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
 		declaration_type_enum_public_internal$Slots
@@ -351149,7 +356124,15 @@ const declaration_type_enum_public_internal$573 = (
 		modifiers: b.modifiers(200, ...((input.$modifiers ?? []).includes('hiding') ? ([26] as const) : []))
 	});
 };
-const declaration_type_interface$278 = (
+const declaration_type_enum_public_internal$573 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
+		declaration_type_enum_public_internal$Slots
+	>
+): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	return commentedBuild(declaration_type_enum_public_internal$573$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface$278$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
 	refuseUnheld(
@@ -351209,7 +356192,12 @@ const declaration_type_interface$278 = (
 					)
 	});
 };
-const declaration_type_interface_private$278 = (
+const declaration_type_interface$278 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(declaration_type_interface$278$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_private$278$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.private', 'interface.private'>,
 		declaration_type_interface_private$Slots
@@ -351266,7 +356254,15 @@ const declaration_type_interface_private$278 = (
 		)
 	});
 };
-const declaration_type_interface_private_file$278 = (
+const declaration_type_interface_private$278 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.interface.private', 'interface.private'>,
+		declaration_type_interface_private$Slots
+	>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(declaration_type_interface_private$278$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_private_file$278$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.private.file', 'interface.private.file'>,
 		declaration_type_interface_private_file$Slots
@@ -351323,7 +356319,15 @@ const declaration_type_interface_private_file$278 = (
 		)
 	});
 };
-const declaration_type_interface_private_protected$278 = (
+const declaration_type_interface_private_file$278 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.interface.private.file', 'interface.private.file'>,
+		declaration_type_interface_private_file$Slots
+	>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(declaration_type_interface_private_file$278$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_private_protected$278$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.private.protected', 'interface.private.protected'>,
 		declaration_type_interface_private_protected$Slots
@@ -351381,7 +356385,15 @@ const declaration_type_interface_private_protected$278 = (
 		)
 	});
 };
-const declaration_type_interface_protected$278 = (
+const declaration_type_interface_private_protected$278 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.interface.private.protected', 'interface.private.protected'>,
+		declaration_type_interface_private_protected$Slots
+	>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(declaration_type_interface_private_protected$278$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_protected$278$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.protected', 'interface.protected'>,
 		declaration_type_interface_protected$Slots
@@ -351438,7 +356450,15 @@ const declaration_type_interface_protected$278 = (
 		)
 	});
 };
-const declaration_type_interface_protected_internal$278 = (
+const declaration_type_interface_protected$278 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.interface.protected', 'interface.protected'>,
+		declaration_type_interface_protected$Slots
+	>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(declaration_type_interface_protected$278$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_protected_internal$278$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 		declaration_type_interface_protected_internal$Slots
@@ -351496,7 +356516,20 @@ const declaration_type_interface_protected_internal$278 = (
 		)
 	});
 };
-const declaration_type_interface_public$278 = (
+const declaration_type_interface_protected_internal$278 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+		declaration_type_interface_protected_internal$Slots
+	>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(
+		declaration_type_interface_protected_internal$278$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_interface_public$278$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.public', 'interface.public'>,
 		declaration_type_interface_public$Slots
@@ -351553,7 +356586,15 @@ const declaration_type_interface_public$278 = (
 		)
 	});
 };
-const declaration_type_interface_public_internal$278 = (
+const declaration_type_interface_public$278 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.interface.public', 'interface.public'>,
+		declaration_type_interface_public$Slots
+	>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(declaration_type_interface_public$278$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_interface_public_internal$278$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.public.internal', 'interface.public.internal'>,
 		declaration_type_interface_public_internal$Slots
@@ -351610,7 +356651,15 @@ const declaration_type_interface_public_internal$278 = (
 		)
 	});
 };
-const declaration_type_parameter$287 = (
+const declaration_type_interface_public_internal$278 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.interface.public.internal', 'interface.public.internal'>,
+		declaration_type_interface_public_internal$Slots
+	>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	return commentedBuild(declaration_type_interface_public_internal$278$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_parameter$287$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
 	refuseUnheld(
@@ -351631,7 +356680,12 @@ const declaration_type_parameter$287 = (
 		covariant: (input.$modifiers ?? []).includes('covariant')
 	});
 };
-const declaration_type_struct$272 = (
+const declaration_type_parameter$287 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
+): ReturnType<typeof b.typeParameter> => {
+	return commentedBuild(declaration_type_parameter$287$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct$272$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
 ): ReturnType<typeof b.structDeclaration> => {
 	refuseUnheld(
@@ -351696,7 +356750,12 @@ const declaration_type_struct$272 = (
 					)
 	});
 };
-const declaration_type_struct_private$272 = (
+const declaration_type_struct$272 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_private$272$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.private', 'struct.private'>,
 		declaration_type_struct_private$Slots
@@ -351759,7 +356818,15 @@ const declaration_type_struct_private$272 = (
 		byRefLike: (input.$modifiers ?? []).includes('byRefLike')
 	});
 };
-const declaration_type_struct_private_file$272 = (
+const declaration_type_struct_private$272 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.private', 'struct.private'>,
+		declaration_type_struct_private$Slots
+	>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct_private$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_private_file$272$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.private.file', 'struct.private.file'>,
 		declaration_type_struct_private_file$Slots
@@ -351822,7 +356889,15 @@ const declaration_type_struct_private_file$272 = (
 		byRefLike: (input.$modifiers ?? []).includes('byRefLike')
 	});
 };
-const declaration_type_struct_private_protected$272 = (
+const declaration_type_struct_private_file$272 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.private.file', 'struct.private.file'>,
+		declaration_type_struct_private_file$Slots
+	>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct_private_file$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_private_protected$272$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.private.protected', 'struct.private.protected'>,
 		declaration_type_struct_private_protected$Slots
@@ -351890,7 +356965,15 @@ const declaration_type_struct_private_protected$272 = (
 		byRefLike: (input.$modifiers ?? []).includes('byRefLike')
 	});
 };
-const declaration_type_struct_protected$272 = (
+const declaration_type_struct_private_protected$272 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.private.protected', 'struct.private.protected'>,
+		declaration_type_struct_private_protected$Slots
+	>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct_private_protected$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_protected$272$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.protected', 'struct.protected'>,
 		declaration_type_struct_protected$Slots
@@ -351953,7 +357036,15 @@ const declaration_type_struct_protected$272 = (
 		byRefLike: (input.$modifiers ?? []).includes('byRefLike')
 	});
 };
-const declaration_type_struct_protected_internal$272 = (
+const declaration_type_struct_protected$272 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.protected', 'struct.protected'>,
+		declaration_type_struct_protected$Slots
+	>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct_protected$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_protected_internal$272$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.protected.internal', 'struct.protected.internal'>,
 		declaration_type_struct_protected_internal$Slots
@@ -352021,7 +357112,15 @@ const declaration_type_struct_protected_internal$272 = (
 		byRefLike: (input.$modifiers ?? []).includes('byRefLike')
 	});
 };
-const declaration_type_struct_public$272 = (
+const declaration_type_struct_protected_internal$272 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.protected.internal', 'struct.protected.internal'>,
+		declaration_type_struct_protected_internal$Slots
+	>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct_protected_internal$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_public$272$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.public', 'struct.public'>,
 		declaration_type_struct_public$Slots
@@ -352084,7 +357183,15 @@ const declaration_type_struct_public$272 = (
 		byRefLike: (input.$modifiers ?? []).includes('byRefLike')
 	});
 };
-const declaration_type_struct_public_internal$272 = (
+const declaration_type_struct_public$272 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.public', 'struct.public'>,
+		declaration_type_struct_public$Slots
+	>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct_public$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_public_internal$272$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
 		declaration_type_struct_public_internal$Slots
@@ -352147,7 +357254,15 @@ const declaration_type_struct_public_internal$272 = (
 		byRefLike: (input.$modifiers ?? []).includes('byRefLike')
 	});
 };
-const declaration_type_struct_record$577 = (
+const declaration_type_struct_public_internal$272 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
+		declaration_type_struct_public_internal$Slots
+	>
+): ReturnType<typeof b.structDeclaration> => {
+	return commentedBuild(declaration_type_struct_public_internal$272$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_record$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record', 'struct.record'>,
 		declaration_type_struct_record$Slots
@@ -352216,7 +357331,15 @@ const declaration_type_struct_record$577 = (
 					)
 	});
 };
-const declaration_type_struct_record_private$577 = (
+const declaration_type_struct_record$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record', 'struct.record'>,
+		declaration_type_struct_record$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(declaration_type_struct_record$577$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_record_private$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private', 'struct.record.private'>,
 		declaration_type_struct_record_private$Slots
@@ -352278,7 +357401,15 @@ const declaration_type_struct_record_private$577 = (
 		)
 	});
 };
-const declaration_type_struct_record_private_file$577 = (
+const declaration_type_struct_record_private$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record.private', 'struct.record.private'>,
+		declaration_type_struct_record_private$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(declaration_type_struct_record_private$577$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_record_private_file$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private.file', 'struct.record.private.file'>,
 		declaration_type_struct_record_private_file$Slots
@@ -352344,7 +357475,15 @@ const declaration_type_struct_record_private_file$577 = (
 		)
 	});
 };
-const declaration_type_struct_record_private_protected$577 = (
+const declaration_type_struct_record_private_file$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record.private.file', 'struct.record.private.file'>,
+		declaration_type_struct_record_private_file$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(declaration_type_struct_record_private_file$577$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_record_private_protected$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private.protected', 'struct.record.private.protected'>,
 		declaration_type_struct_record_private_protected$Slots
@@ -352413,7 +357552,20 @@ const declaration_type_struct_record_private_protected$577 = (
 		)
 	});
 };
-const declaration_type_struct_record_protected$577 = (
+const declaration_type_struct_record_private_protected$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record.private.protected', 'struct.record.private.protected'>,
+		declaration_type_struct_record_private_protected$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(
+		declaration_type_struct_record_private_protected$577$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_struct_record_protected$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.protected', 'struct.record.protected'>,
 		declaration_type_struct_record_protected$Slots
@@ -352475,7 +357627,15 @@ const declaration_type_struct_record_protected$577 = (
 		)
 	});
 };
-const declaration_type_struct_record_protected_internal$577 = (
+const declaration_type_struct_record_protected$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record.protected', 'struct.record.protected'>,
+		declaration_type_struct_record_protected$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(declaration_type_struct_record_protected$577$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_record_protected_internal$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.protected.internal', 'struct.record.protected.internal'>,
 		declaration_type_struct_record_protected_internal$Slots
@@ -352544,7 +357704,20 @@ const declaration_type_struct_record_protected_internal$577 = (
 		)
 	});
 };
-const declaration_type_struct_record_public$577 = (
+const declaration_type_struct_record_protected_internal$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record.protected.internal', 'struct.record.protected.internal'>,
+		declaration_type_struct_record_protected_internal$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(
+		declaration_type_struct_record_protected_internal$577$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_type_struct_record_public$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.public', 'struct.record.public'>,
 		declaration_type_struct_record_public$Slots
@@ -352606,7 +357779,15 @@ const declaration_type_struct_record_public$577 = (
 		)
 	});
 };
-const declaration_type_struct_record_public_internal$577 = (
+const declaration_type_struct_record_public$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record.public', 'struct.record.public'>,
+		declaration_type_struct_record_public$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(declaration_type_struct_record_public$577$body(input), input, commentNodes, isStructure);
+};
+const declaration_type_struct_record_public_internal$577$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.public.internal', 'struct.record.public.internal'>,
 		declaration_type_struct_record_public_internal$Slots
@@ -352674,7 +357855,20 @@ const declaration_type_struct_record_public_internal$577 = (
 		)
 	});
 };
-const declaration_variable$319 = (
+const declaration_type_struct_record_public_internal$577 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.type.struct.record.public.internal', 'struct.record.public.internal'>,
+		declaration_type_struct_record_public_internal$Slots
+	>
+): ReturnType<typeof b.recordDeclarationStruct> => {
+	return commentedBuild(
+		declaration_type_struct_record_public_internal$577$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const declaration_variable$319$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$319$Slots>
 ): ReturnType<typeof b.variableDeclaration> => {
 	refuseUnheld('declaration.variable', input, ['declarators', 'type'], [], [], declaration_variable$lacked);
@@ -352688,7 +357882,12 @@ const declaration_variable$319 = (
 		)
 	});
 };
-const declaration_variable$320 = (
+const declaration_variable$319 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$319$Slots>
+): ReturnType<typeof b.variableDeclaration> => {
+	return commentedBuild(declaration_variable$319$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable$320$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$320$Slots>
 ): ReturnType<typeof b.usingVariableDeclaration> => {
 	refuseUnheld('declaration.variable', input, ['declarators', 'type'], [], [], declaration_variable$lacked);
@@ -352702,7 +357901,12 @@ const declaration_variable$320 = (
 		)
 	});
 };
-const declaration_variable$321 = (
+const declaration_variable$320 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$320$Slots>
+): ReturnType<typeof b.usingVariableDeclaration> => {
+	return commentedBuild(declaration_variable$320$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable$321$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$321$Slots>
 ): ReturnType<typeof b.variableDeclarator> => {
 	refuseUnheld('declaration.variable', input, ['length', 'name', 'value'], [], [], declaration_variable$lacked);
@@ -352716,7 +357920,12 @@ const declaration_variable$321 = (
 				: b.bracketedArgumentList(b.arguments(declaration_variable$321_length(input.length)))
 	});
 };
-const declaration_variable$322 = (
+const declaration_variable$321 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$321$Slots>
+): ReturnType<typeof b.variableDeclarator> => {
+	return commentedBuild(declaration_variable$321$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable$322$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$322$Slots>
 ): ReturnType<typeof b.usingVariableDeclarator> => {
 	refuseUnheld('declaration.variable', input, ['name', 'value'], [], [], declaration_variable$lacked);
@@ -352725,7 +357934,12 @@ const declaration_variable$322 = (
 		expression: input.value === undefined ? undefined : declaration_variable$322_value(input.value)
 	});
 };
-const declaration_variable$378 = (
+const declaration_variable$322 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$322$Slots>
+): ReturnType<typeof b.usingVariableDeclarator> => {
+	return commentedBuild(declaration_variable$322$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable$378$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$378$Slots>
 ): ReturnType<typeof b.localDeclarationStatement> => {
 	refuseUnheld(
@@ -352757,7 +357971,12 @@ const declaration_variable$378 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_variable$547 = (
+const declaration_variable$378 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$378$Slots>
+): ReturnType<typeof b.localDeclarationStatement> => {
+	return commentedBuild(declaration_variable$378$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable$547$body = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$547$Slots>
 ): ReturnType<typeof b.foreachVariableDeclaration> => {
 	refuseUnheld('declaration.variable', input, ['name', 'type'], [], [], declaration_variable$lacked);
@@ -352766,7 +357985,12 @@ const declaration_variable$547 = (
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$547_name(input.name)
 	});
 };
-const declaration_variable_constant$378 = (
+const declaration_variable$547 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$547$Slots>
+): ReturnType<typeof b.foreachVariableDeclaration> => {
+	return commentedBuild(declaration_variable$547$body(input), input, commentNodes, isStructure);
+};
+const declaration_variable_constant$378$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.variable.constant', 'constant'>,
 		declaration_variable_constant$Slots
@@ -352805,25 +358029,48 @@ const declaration_variable_constant$378 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const element_ordering$551 = (
+const declaration_variable_constant$378 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'declaration.variable.constant', 'constant'>,
+		declaration_variable_constant$Slots
+	>
+): ReturnType<typeof b.localDeclarationStatement> => {
+	return commentedBuild(declaration_variable_constant$378$body(input), input, commentNodes, isStructure);
+};
+const element_ordering$551$body = (
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering', 'ordering'>, element_ordering$Slots>
 ): ReturnType<typeof b.ordering> => {
 	refuseUnheld('element.ordering', input, ['expression']);
 	return b.ordering({ expression: element_ordering$551_expression(input.expression) });
 };
-const element_ordering_ascending$551 = (
+const element_ordering$551 = (
+	input: ArmInput<PathInput<CsharpMap, 'element.ordering', 'ordering'>, element_ordering$Slots>
+): ReturnType<typeof b.ordering> => {
+	return commentedBuild(element_ordering$551$body(input), input, commentNodes, isStructure);
+};
+const element_ordering_ascending$551$body = (
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering.ascending', 'ascending'>, element_ordering_ascending$Slots>
 ): ReturnType<typeof b.ordering> => {
 	refuseUnheld('element.ordering.ascending', input, ['expression']);
 	return b.ordering({ expression: element_ordering_ascending$551_expression(input.expression), direction: 192 });
 };
-const element_ordering_descending$551 = (
+const element_ordering_ascending$551 = (
+	input: ArmInput<PathInput<CsharpMap, 'element.ordering.ascending', 'ascending'>, element_ordering_ascending$Slots>
+): ReturnType<typeof b.ordering> => {
+	return commentedBuild(element_ordering_ascending$551$body(input), input, commentNodes, isStructure);
+};
+const element_ordering_descending$551$body = (
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering.descending', 'descending'>, element_ordering_descending$Slots>
 ): ReturnType<typeof b.ordering> => {
 	refuseUnheld('element.ordering.descending', input, ['expression']);
 	return b.ordering({ expression: element_ordering_descending$551_expression(input.expression), direction: 193 });
 };
-const element_pair$529 = (
+const element_ordering_descending$551 = (
+	input: ArmInput<PathInput<CsharpMap, 'element.ordering.descending', 'descending'>, element_ordering_descending$Slots>
+): ReturnType<typeof b.ordering> => {
+	return commentedBuild(element_ordering_descending$551$body(input), input, commentNodes, isStructure);
+};
+const element_pair$529$body = (
 	input: ArmInput<PathInput<CsharpMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): ReturnType<typeof b.anonymousObjectMemberDeclaratorArm> => {
 	refuseUnheld('element.pair', input, ['key', 'value']);
@@ -352832,7 +358079,12 @@ const element_pair$529 = (
 		value: input.value === undefined ? missing('element.pair.value') : element_pair$529_value(input.value)
 	});
 };
-const element_predicate$289 = (
+const element_pair$529 = (
+	input: ArmInput<PathInput<CsharpMap, 'element.pair', 'pair'>, element_pair$Slots>
+): ReturnType<typeof b.anonymousObjectMemberDeclaratorArm> => {
+	return commentedBuild(element_pair$529$body(input), input, commentNodes, isStructure);
+};
+const element_predicate$289$body = (
 	input: ArmInput<PathInput<CsharpMap, 'element.predicate'>, element_predicate$Slots>
 ): ReturnType<typeof b.typeParameterConstraintsClause> => {
 	refuseUnheld('element.predicate', input, ['bounded', 'bounds'], [], [], element_predicate$lacked);
@@ -352842,7 +358094,12 @@ const element_predicate$289 = (
 		bounds: atLeast('element.predicate.bounds', 1, (input.bounds ?? []).map(element_predicate$289_bounds))
 	});
 };
-const element_spread$460 = (
+const element_predicate$289 = (
+	input: ArmInput<PathInput<CsharpMap, 'element.predicate'>, element_predicate$Slots>
+): ReturnType<typeof b.typeParameterConstraintsClause> => {
+	return commentedBuild(element_predicate$289$body(input), input, commentNodes, isStructure);
+};
+const element_spread$460$body = (
 	input: ArmInput<PathInput<CsharpMap, 'element.spread', 'spread'>, element_spread$Slots>
 ): ReturnType<typeof b.spreadElement> => {
 	refuseUnheld('element.spread', input, ['expression']);
@@ -352852,7 +358109,12 @@ const element_spread$460 = (
 			: element_spread$460_expression(input.expression)
 	);
 };
-const element_struct_field$466 = (
+const element_spread$460 = (
+	input: ArmInput<PathInput<CsharpMap, 'element.spread', 'spread'>, element_spread$Slots>
+): ReturnType<typeof b.spreadElement> => {
+	return commentedBuild(element_spread$460$body(input), input, commentNodes, isStructure);
+};
+const element_struct_field$466$body = (
 	input: ArmInput<PathInput<CsharpMap, 'element.struct.field'>, element_struct_field$Slots>
 ): ReturnType<typeof b.withInitializer> => {
 	refuseUnheld('element.struct.field', input, ['name', 'value'], [], [], element_struct_field$lacked);
@@ -352862,7 +358124,12 @@ const element_struct_field$466 = (
 			input.value === undefined ? missing('element.struct.field.value') : element_struct_field$466_value(input.value)
 	});
 };
-const expression_assignment$403 = (
+const element_struct_field$466 = (
+	input: ArmInput<PathInput<CsharpMap, 'element.struct.field'>, element_struct_field$Slots>
+): ReturnType<typeof b.withInitializer> => {
+	return commentedBuild(element_struct_field$466$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment$403$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
 	refuseUnheld('expression.assignment', input, ['left', 'right'], [], [], expression_assignment$lacked);
@@ -352873,7 +358140,12 @@ const expression_assignment$403 = (
 		operator: 114
 	});
 };
-const expression_assignment_compound_add$403 = (
+const expression_assignment$403 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_add$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.add', 'add' | 'compound.add'>,
 		expression_assignment_compound_add$Slots
@@ -352893,7 +358165,15 @@ const expression_assignment_compound_add$403 = (
 		operator: 180
 	});
 };
-const expression_assignment_compound_bitwise_and$403 = (
+const expression_assignment_compound_add$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.add', 'add' | 'compound.add'>,
+		expression_assignment_compound_add$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_add$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_bitwise_and$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
@@ -352913,7 +358193,15 @@ const expression_assignment_compound_bitwise_and$403 = (
 		operator: 185
 	});
 };
-const expression_assignment_compound_bitwise_or$403 = (
+const expression_assignment_compound_bitwise_and$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+		expression_assignment_compound_bitwise_and$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_bitwise_and$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_bitwise_or$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
@@ -352933,7 +358221,15 @@ const expression_assignment_compound_bitwise_or$403 = (
 		operator: 187
 	});
 };
-const expression_assignment_compound_bitwise_xor$403 = (
+const expression_assignment_compound_bitwise_or$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+		expression_assignment_compound_bitwise_or$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_bitwise_or$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_bitwise_xor$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
@@ -352953,7 +358249,15 @@ const expression_assignment_compound_bitwise_xor$403 = (
 		operator: 186
 	});
 };
-const expression_assignment_compound_coalesce$403 = (
+const expression_assignment_compound_bitwise_xor$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+		expression_assignment_compound_bitwise_xor$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_bitwise_xor$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_coalesce$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.coalesce', 'coalesce' | 'compound.coalesce'>,
 		expression_assignment_compound_coalesce$Slots
@@ -352973,7 +358277,15 @@ const expression_assignment_compound_coalesce$403 = (
 		operator: 191
 	});
 };
-const expression_assignment_compound_divide$403 = (
+const expression_assignment_compound_coalesce$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.coalesce', 'coalesce' | 'compound.coalesce'>,
+		expression_assignment_compound_coalesce$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_coalesce$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_divide$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.divide', 'compound.divide' | 'divide'>,
 		expression_assignment_compound_divide$Slots
@@ -352993,7 +358305,15 @@ const expression_assignment_compound_divide$403 = (
 		operator: 183
 	});
 };
-const expression_assignment_compound_modulo$403 = (
+const expression_assignment_compound_divide$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.divide', 'compound.divide' | 'divide'>,
+		expression_assignment_compound_divide$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_divide$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_modulo$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.modulo', 'compound.modulo' | 'modulo'>,
 		expression_assignment_compound_modulo$Slots
@@ -353013,7 +358333,15 @@ const expression_assignment_compound_modulo$403 = (
 		operator: 184
 	});
 };
-const expression_assignment_compound_multiply$403 = (
+const expression_assignment_compound_modulo$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.modulo', 'compound.modulo' | 'modulo'>,
+		expression_assignment_compound_modulo$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_modulo$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_multiply$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.multiply', 'compound.multiply' | 'multiply'>,
 		expression_assignment_compound_multiply$Slots
@@ -353033,7 +358361,15 @@ const expression_assignment_compound_multiply$403 = (
 		operator: 182
 	});
 };
-const expression_assignment_compound_shift_left$403 = (
+const expression_assignment_compound_multiply$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.multiply', 'compound.multiply' | 'multiply'>,
+		expression_assignment_compound_multiply$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_multiply$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_shift_left$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 		expression_assignment_compound_shift_left$Slots
@@ -353053,7 +358389,15 @@ const expression_assignment_compound_shift_left$403 = (
 		operator: 188
 	});
 };
-const expression_assignment_compound_shift_right$403 = (
+const expression_assignment_compound_shift_left$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+		expression_assignment_compound_shift_left$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_shift_left$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_shift_right$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 		expression_assignment_compound_shift_right$Slots
@@ -353073,7 +358417,15 @@ const expression_assignment_compound_shift_right$403 = (
 		operator: 189
 	});
 };
-const expression_assignment_compound_shift_right_unsigned$403 = (
+const expression_assignment_compound_shift_right$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+		expression_assignment_compound_shift_right$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_shift_right$403$body(input), input, commentNodes, isStructure);
+};
+const expression_assignment_compound_shift_right_unsigned$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 		expression_assignment_compound_shift_right_unsigned$Slots
@@ -353093,7 +358445,20 @@ const expression_assignment_compound_shift_right_unsigned$403 = (
 		operator: 190
 	});
 };
-const expression_assignment_compound_subtract$403 = (
+const expression_assignment_compound_shift_right_unsigned$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+		expression_assignment_compound_shift_right_unsigned$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(
+		expression_assignment_compound_shift_right_unsigned$403$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const expression_assignment_compound_subtract$403$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.subtract', 'compound.subtract' | 'subtract'>,
 		expression_assignment_compound_subtract$Slots
@@ -353113,13 +358478,26 @@ const expression_assignment_compound_subtract$403 = (
 		operator: 181
 	});
 };
-const expression_await$432 = (
+const expression_assignment_compound_subtract$403 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.assignment.compound.subtract', 'compound.subtract' | 'subtract'>,
+		expression_assignment_compound_subtract$Slots
+	>
+): ReturnType<typeof b.assignmentExpression> => {
+	return commentedBuild(expression_assignment_compound_subtract$403$body(input), input, commentNodes, isStructure);
+};
+const expression_await$432$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.await', 'await'>, expression_await$Slots>
 ): ReturnType<typeof b.awaitExpression> => {
 	refuseUnheld('expression.await', input, ['expression']);
 	return b.awaitExpression(expression_await$432_expression(input.expression));
 };
-const expression_binary_arithmetic_add$404 = (
+const expression_await$432 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.await', 'await'>, expression_await$Slots>
+): ReturnType<typeof b.awaitExpression> => {
+	return commentedBuild(expression_await$432$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_add$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 		expression_binary_arithmetic_add$Slots
@@ -353138,7 +358516,15 @@ const expression_binary_arithmetic_add$404 = (
 		operator: 101
 	});
 };
-const expression_binary_arithmetic_divide$404 = (
+const expression_binary_arithmetic_add$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+		expression_binary_arithmetic_add$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_add$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_divide$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 		expression_binary_arithmetic_divide$Slots
@@ -353157,7 +358543,15 @@ const expression_binary_arithmetic_divide$404 = (
 		operator: 103
 	});
 };
-const expression_binary_arithmetic_modulo$404 = (
+const expression_binary_arithmetic_divide$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+		expression_binary_arithmetic_divide$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_divide$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_modulo$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 		expression_binary_arithmetic_modulo$Slots
@@ -353176,7 +358570,15 @@ const expression_binary_arithmetic_modulo$404 = (
 		operator: 104
 	});
 };
-const expression_binary_arithmetic_multiply$404 = (
+const expression_binary_arithmetic_modulo$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+		expression_binary_arithmetic_modulo$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_modulo$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_multiply$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
@@ -353195,7 +358597,15 @@ const expression_binary_arithmetic_multiply$404 = (
 		operator: 49
 	});
 };
-const expression_binary_arithmetic_subtract$404 = (
+const expression_binary_arithmetic_multiply$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+		expression_binary_arithmetic_multiply$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_multiply$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_arithmetic_subtract$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
@@ -353214,7 +358624,15 @@ const expression_binary_arithmetic_subtract$404 = (
 		operator: 102
 	});
 };
-const expression_binary_bitwise_and$404 = (
+const expression_binary_arithmetic_subtract$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+		expression_binary_arithmetic_subtract$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_subtract$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_bitwise_and$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 		expression_binary_bitwise_and$Slots
@@ -353233,7 +358651,15 @@ const expression_binary_bitwise_and$404 = (
 		operator: 98
 	});
 };
-const expression_binary_bitwise_or$404 = (
+const expression_binary_bitwise_and$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+		expression_binary_bitwise_and$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_and$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_bitwise_or$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.bitwise.or', 'bitwise.or'>,
 		expression_binary_bitwise_or$Slots
@@ -353252,7 +358678,15 @@ const expression_binary_bitwise_or$404 = (
 		operator: 100
 	});
 };
-const expression_binary_bitwise_xor$404 = (
+const expression_binary_bitwise_or$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.bitwise.or', 'bitwise.or'>,
+		expression_binary_bitwise_or$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_or$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_bitwise_xor$404$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.bitwise.xor', input, ['left', 'right']);
@@ -353268,7 +358702,12 @@ const expression_binary_bitwise_xor$404 = (
 		operator: 99
 	});
 };
-const expression_binary_coalesce$404 = (
+const expression_binary_bitwise_xor$404 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_xor$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_coalesce$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 		expression_binary_coalesce$Slots
@@ -353287,7 +358726,15 @@ const expression_binary_coalesce$404 = (
 		operator: 107
 	});
 };
-const expression_binary_comparison_equal$404 = (
+const expression_binary_coalesce$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.coalesce', 'binary.coalesce'>,
+		expression_binary_coalesce$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_coalesce$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_equal$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.equal', 'equal'>,
 		expression_binary_comparison_equal$Slots
@@ -353306,7 +358753,15 @@ const expression_binary_comparison_equal$404 = (
 		operator: 105
 	});
 };
-const expression_binary_comparison_greater$404 = (
+const expression_binary_comparison_equal$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.comparison.equal', 'equal'>,
+		expression_binary_comparison_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_equal$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_greater$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.greater', 'greater'>,
 		expression_binary_comparison_greater$Slots
@@ -353325,7 +358780,15 @@ const expression_binary_comparison_greater$404 = (
 		operator: 24
 	});
 };
-const expression_binary_comparison_greater_equal$404 = (
+const expression_binary_comparison_greater$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.comparison.greater', 'greater'>,
+		expression_binary_comparison_greater$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_greater$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_greater_equal$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
@@ -353344,7 +358807,15 @@ const expression_binary_comparison_greater_equal$404 = (
 		operator: 89
 	});
 };
-const expression_binary_comparison_less$404 = (
+const expression_binary_comparison_greater_equal$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+		expression_binary_comparison_greater_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_greater_equal$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_less$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.less', 'less'>,
 		expression_binary_comparison_less$Slots
@@ -353363,7 +358834,15 @@ const expression_binary_comparison_less$404 = (
 		operator: 23
 	});
 };
-const expression_binary_comparison_less_equal$404 = (
+const expression_binary_comparison_less$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.comparison.less', 'less'>,
+		expression_binary_comparison_less$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_less$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_less_equal$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 		expression_binary_comparison_less_equal$Slots
@@ -353382,7 +358861,15 @@ const expression_binary_comparison_less_equal$404 = (
 		operator: 88
 	});
 };
-const expression_binary_comparison_not_equal$404 = (
+const expression_binary_comparison_less_equal$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+		expression_binary_comparison_less_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_less_equal$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_comparison_not_equal$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 		expression_binary_comparison_not_equal$Slots
@@ -353401,7 +358888,15 @@ const expression_binary_comparison_not_equal$404 = (
 		operator: 106
 	});
 };
-const expression_binary_logical_and$404 = (
+const expression_binary_comparison_not_equal$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+		expression_binary_comparison_not_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_not_equal$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_logical_and$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.logical.and', 'logical.and'>,
 		expression_binary_logical_and$Slots
@@ -353420,7 +358915,15 @@ const expression_binary_logical_and$404 = (
 		operator: 93
 	});
 };
-const expression_binary_logical_or$404 = (
+const expression_binary_logical_and$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.logical.and', 'logical.and'>,
+		expression_binary_logical_and$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_logical_and$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_logical_or$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.logical.or', 'logical.or'>,
 		expression_binary_logical_or$Slots
@@ -353439,7 +358942,15 @@ const expression_binary_logical_or$404 = (
 		operator: 94
 	});
 };
-const expression_binary_membership_instanceof$424 = (
+const expression_binary_logical_or$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.logical.or', 'logical.or'>,
+		expression_binary_logical_or$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_logical_or$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_membership_instanceof$424$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.membership.instanceof', 'instanceof' | 'membership.instanceof'>,
 		expression_binary_membership_instanceof$Slots
@@ -353457,7 +358968,15 @@ const expression_binary_membership_instanceof$424 = (
 				: expression_binary_membership_instanceof$424_right(input.right)
 	});
 };
-const expression_binary_shift_left$404 = (
+const expression_binary_membership_instanceof$424 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.membership.instanceof', 'instanceof' | 'membership.instanceof'>,
+		expression_binary_membership_instanceof$Slots
+	>
+): ReturnType<typeof b.isExpression> => {
+	return commentedBuild(expression_binary_membership_instanceof$424$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_shift_left$404$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.shift.left', input, ['count', 'operand']);
@@ -353473,7 +358992,12 @@ const expression_binary_shift_left$404 = (
 		operator: 97
 	});
 };
-const expression_binary_shift_right$404 = (
+const expression_binary_shift_left$404 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_shift_left$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_shift_right$404$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.shift.right', input, ['count', 'operand']);
@@ -353489,7 +359013,12 @@ const expression_binary_shift_right$404 = (
 		operator: 95
 	});
 };
-const expression_binary_shift_right_unsigned$404 = (
+const expression_binary_shift_right$404 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_shift_right$404$body(input), input, commentNodes, isStructure);
+};
+const expression_binary_shift_right_unsigned$404$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 		expression_binary_shift_right_unsigned$Slots
@@ -353508,7 +359037,15 @@ const expression_binary_shift_right_unsigned$404 = (
 		operator: 96
 	});
 };
-const expression_call$312 = (
+const expression_binary_shift_right_unsigned$404 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+		expression_binary_shift_right_unsigned$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_shift_right_unsigned$404$body(input), input, commentNodes, isStructure);
+};
+const expression_call$312$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call', 'call'>, expression_call$312$Slots>
 ): ReturnType<typeof b.constructorInitializer> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee']);
@@ -353529,7 +359066,12 @@ const expression_call$312 = (
 				: expression_call$312_arguments(input.arguments)
 	});
 };
-const expression_call$427 = (
+const expression_call$312 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.call', 'call'>, expression_call$312$Slots>
+): ReturnType<typeof b.constructorInitializer> => {
+	return commentedBuild(expression_call$312$body(input), input, commentNodes, isStructure);
+};
+const expression_call$427$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call', 'call'>, expression_call$427$Slots>
 ): ReturnType<typeof b.invocationExpression> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee', 'typeArguments']);
@@ -353583,7 +359125,12 @@ const expression_call$427 = (
 	}
 	throw noFormBuildsError('csharp', 'expression.call', input, []);
 };
-const expression_call_construct$285 = (
+const expression_call$427 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.call', 'call'>, expression_call$427$Slots>
+): ReturnType<typeof b.invocationExpression> => {
+	return commentedBuild(expression_call$427$body(input), input, commentNodes, isStructure);
+};
+const expression_call_construct$285$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct', 'construct'>, expression_call_construct$285$Slots>
 ): ReturnType<typeof b.primaryConstructorBaseType> => {
 	refuseUnheld('expression.call.construct', input, ['arguments', 'callee'], [], [], expression_call_construct$lacked);
@@ -353600,7 +359147,12 @@ const expression_call_construct$285 = (
 				)
 	});
 };
-const expression_call_construct$444 = (
+const expression_call_construct$285 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct', 'construct'>, expression_call_construct$285$Slots>
+): ReturnType<typeof b.primaryConstructorBaseType> => {
+	return commentedBuild(expression_call_construct$285$body(input), input, commentNodes, isStructure);
+};
+const expression_call_construct$444$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct', 'construct'>, expression_call_construct$444$Slots>
 ): ReturnType<typeof b.objectCreationExpression> => {
 	refuseUnheld(
@@ -353632,7 +359184,12 @@ const expression_call_construct$444 = (
 					)
 	});
 };
-const expression_call_construct_inferred$455 = (
+const expression_call_construct$444 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct', 'construct'>, expression_call_construct$444$Slots>
+): ReturnType<typeof b.objectCreationExpression> => {
+	return commentedBuild(expression_call_construct$444$body(input), input, commentNodes, isStructure);
+};
+const expression_call_construct_inferred$455$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.call.construct.inferred', 'construct.inferred'>,
 		expression_call_construct_inferred$Slots
@@ -353671,7 +359228,15 @@ const expression_call_construct_inferred$455 = (
 					)
 	});
 };
-const expression_call_member$427 = (
+const expression_call_construct_inferred$455 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.call.construct.inferred', 'construct.inferred'>,
+		expression_call_construct_inferred$Slots
+	>
+): ReturnType<typeof b.implicitObjectCreationExpression> => {
+	return commentedBuild(expression_call_construct_inferred$455$body(input), input, commentNodes, isStructure);
+};
+const expression_call_member$427$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.call.member', 'call.member' | 'member'>,
 		expression_call_member$Slots
@@ -353693,7 +359258,15 @@ const expression_call_member$427 = (
 			: expression_call_member$427_arguments(input.arguments)
 	});
 };
-const expression_cast$425 = (
+const expression_call_member$427 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.call.member', 'call.member' | 'member'>,
+		expression_call_member$Slots
+	>
+): ReturnType<typeof b.invocationExpression> => {
+	return commentedBuild(expression_call_member$427$body(input), input, commentNodes, isStructure);
+};
+const expression_cast$425$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast', 'cast'>, expression_cast$Slots>
 ): ReturnType<typeof b.castExpression> => {
 	refuseUnheld('expression.cast', input, ['expression', 'type']);
@@ -353705,7 +359278,12 @@ const expression_cast$425 = (
 				: expression_cast$425_expression(input.expression)
 	});
 };
-const expression_cast_conditional$423 = (
+const expression_cast$425 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.cast', 'cast'>, expression_cast$Slots>
+): ReturnType<typeof b.castExpression> => {
+	return commentedBuild(expression_cast$425$body(input), input, commentNodes, isStructure);
+};
+const expression_cast_conditional$423$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.cast.conditional', 'cast.conditional'>,
 		expression_cast_conditional$Slots
@@ -353717,19 +359295,37 @@ const expression_cast_conditional$423 = (
 		type: expression_cast_conditional$423_type(input.type)
 	});
 };
-const expression_cast_non_null$563 = (
+const expression_cast_conditional$423 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.cast.conditional', 'cast.conditional'>,
+		expression_cast_conditional$Slots
+	>
+): ReturnType<typeof b.asExpression> => {
+	return commentedBuild(expression_cast_conditional$423$body(input), input, commentNodes, isStructure);
+};
+const expression_cast_non_null$563$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 ): ReturnType<typeof b.postfixUnaryExpressionNonNull> => {
 	refuseUnheld('expression.cast.non_null', input, ['expression']);
 	return b.postfixUnaryExpressionNonNull(expression_cast_non_null$563_expression(input.expression));
 };
-const expression_checked$426 = (
+const expression_cast_non_null$563 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+): ReturnType<typeof b.postfixUnaryExpressionNonNull> => {
+	return commentedBuild(expression_cast_non_null$563$body(input), input, commentNodes, isStructure);
+};
+const expression_checked$426$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.checked', 'checked'>, expression_checked$Slots>
 ): ReturnType<typeof b.checkedExpression> => {
 	refuseUnheld('expression.checked', input, ['expression']);
 	return b.checkedExpression({ expression: expression_checked$426_expression(input.expression), operator: 70 });
 };
-const expression_collection_list$450 = (
+const expression_checked$426 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.checked', 'checked'>, expression_checked$Slots>
+): ReturnType<typeof b.checkedExpression> => {
+	return commentedBuild(expression_checked$426$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list$450$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.arrayCreationExpression> => {
 	refuseUnheld(
@@ -353784,7 +359380,12 @@ const expression_collection_list$450 = (
 					)
 	});
 };
-const expression_collection_list$457 = (
+const expression_collection_list$450 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+): ReturnType<typeof b.arrayCreationExpression> => {
+	return commentedBuild(expression_collection_list$450$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list$457$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.collectionExpression> => {
 	refuseUnheld('expression.collection.list', input, ['elements'], [], [], expression_collection_list$lacked);
@@ -353799,7 +359400,12 @@ const expression_collection_list$457 = (
 				)
 	);
 };
-const expression_collection_list_bare$461 = (
+const expression_collection_list$457 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+): ReturnType<typeof b.collectionExpression> => {
+	return commentedBuild(expression_collection_list$457$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list_bare$461$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.bare', 'bare'>,
 		expression_collection_list_bare$Slots
@@ -353817,7 +359423,15 @@ const expression_collection_list_bare$461 = (
 				)
 	);
 };
-const expression_collection_list_inferred$454 = (
+const expression_collection_list_bare$461 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.collection.list.bare', 'bare'>,
+		expression_collection_list_bare$Slots
+	>
+): ReturnType<typeof b.initializerExpression> => {
+	return commentedBuild(expression_collection_list_bare$461$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list_inferred$454$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.inferred', 'list.inferred'>,
 		expression_collection_list_inferred$Slots
@@ -353852,7 +359466,15 @@ const expression_collection_list_inferred$454 = (
 		)
 	});
 };
-const expression_collection_list_stack_allocated$456 = (
+const expression_collection_list_inferred$454 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.collection.list.inferred', 'list.inferred'>,
+		expression_collection_list_inferred$Slots
+	>
+): ReturnType<typeof b.implicitArrayCreationExpression> => {
+	return commentedBuild(expression_collection_list_inferred$454$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list_stack_allocated$456$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.stack_allocated', 'stack_allocated'>,
 		expression_collection_list_stack_allocated$Slots
@@ -353879,7 +359501,15 @@ const expression_collection_list_stack_allocated$456 = (
 		)
 	);
 };
-const expression_collection_list_stack_allocated$473 = (
+const expression_collection_list_stack_allocated$456 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.collection.list.stack_allocated', 'stack_allocated'>,
+		expression_collection_list_stack_allocated$Slots
+	>
+): ReturnType<typeof b.implicitStackallocExpression> => {
+	return commentedBuild(expression_collection_list_stack_allocated$456$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_list_stack_allocated$473$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.stack_allocated', 'stack_allocated'>,
 		expression_collection_list_stack_allocated$Slots
@@ -353941,7 +359571,15 @@ const expression_collection_list_stack_allocated$473 = (
 					)
 	});
 };
-const expression_collection_object$452 = (
+const expression_collection_list_stack_allocated$473 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.collection.list.stack_allocated', 'stack_allocated'>,
+		expression_collection_list_stack_allocated$Slots
+	>
+): ReturnType<typeof b.stackallocExpression> => {
+	return commentedBuild(expression_collection_list_stack_allocated$473$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_object$452$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
 ): ReturnType<typeof b.anonymousObjectCreationExpression> => {
 	refuseUnheld('expression.collection.object', input, ['properties']);
@@ -353956,7 +359594,12 @@ const expression_collection_object$452 = (
 				)
 	);
 };
-const expression_collection_tuple$475 = (
+const expression_collection_object$452 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+): ReturnType<typeof b.anonymousObjectCreationExpression> => {
+	return commentedBuild(expression_collection_object$452$body(input), input, commentNodes, isStructure);
+};
+const expression_collection_tuple$475$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 ): ReturnType<typeof b.tupleExpression> => {
 	refuseUnheld('expression.collection.tuple', input, ['elements']);
@@ -353969,7 +359612,12 @@ const expression_collection_tuple$475 = (
 		)
 	);
 };
-const expression_comprehension_query$408 = (
+const expression_collection_tuple$475 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
+): ReturnType<typeof b.tupleExpression> => {
+	return commentedBuild(expression_collection_tuple$475$body(input), input, commentNodes, isStructure);
+};
+const expression_comprehension_query$408$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.comprehension.query', 'query'>, expression_comprehension_query$Slots>
 ): ReturnType<typeof b.queryExpression> => {
 	refuseUnheld('expression.comprehension.query', input, ['body', 'clauses', 'continuations']);
@@ -353984,7 +359632,12 @@ const expression_comprehension_query$408 = (
 		continuations: (input.continuations ?? []).map(expression_comprehension_query$408_continuations)
 	});
 };
-const expression_conditional$421 = (
+const expression_comprehension_query$408 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.comprehension.query', 'query'>, expression_comprehension_query$Slots>
+): ReturnType<typeof b.queryExpression> => {
+	return commentedBuild(expression_comprehension_query$408$body(input), input, commentNodes, isStructure);
+};
+const expression_conditional$421$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.conditionalExpression> => {
 	refuseUnheld('expression.conditional', input, ['alternative', 'condition', 'consequence']);
@@ -353994,7 +359647,12 @@ const expression_conditional$421 = (
 		alternative: expression_conditional$421_alternative(input.alternative)
 	});
 };
-const expression_declaration$462 = (
+const expression_conditional$421 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.conditional'>, expression_conditional$Slots>
+): ReturnType<typeof b.conditionalExpression> => {
+	return commentedBuild(expression_conditional$421$body(input), input, commentNodes, isStructure);
+};
+const expression_declaration$462$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.declaration', 'declaration'>, expression_declaration$Slots>
 ): ReturnType<typeof b.declarationExpression> => {
 	refuseUnheld('expression.declaration', input, ['name', 'type']);
@@ -354003,7 +359661,12 @@ const expression_declaration$462 = (
 		name: expression_declaration$462_name(input.name)
 	});
 };
-const expression_function$451 = (
+const expression_declaration$462 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.declaration', 'declaration'>, expression_declaration$Slots>
+): ReturnType<typeof b.declarationExpression> => {
+	return commentedBuild(expression_declaration$462$body(input), input, commentNodes, isStructure);
+};
+const expression_function$451$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.anonymousMethodExpression> => {
 	refuseUnheld(
@@ -354032,7 +359695,12 @@ const expression_function$451 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const expression_interpolation$439 = (
+const expression_function$451 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.function', 'function'>, expression_function$Slots>
+): ReturnType<typeof b.anonymousMethodExpression> => {
+	return commentedBuild(expression_function$451$body(input), input, commentNodes, isStructure);
+};
+const expression_interpolation$439$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
 ): ReturnType<typeof b.interpolation> => {
 	refuseUnheld('expression.interpolation', input, ['alignment', 'expression', 'formatSpec']);
@@ -354048,7 +359716,12 @@ const expression_interpolation$439 = (
 				: b.interpolationAlignmentClause(expression_interpolation$439_alignment(input.alignment))
 	});
 };
-const expression_interpolation_format$441 = (
+const expression_interpolation$439 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
+): ReturnType<typeof b.interpolation> => {
+	return commentedBuild(expression_interpolation$439$body(input), input, commentNodes, isStructure);
+};
+const expression_interpolation_format$441$body = (
 	input: PathInput<CsharpMap, 'expression.interpolation.format'>
 ): ReturnType<typeof b.interpolationFormatClause> => {
 	refuseUnheld('expression.interpolation.format', input, ['elements']);
@@ -354059,7 +359732,12 @@ const expression_interpolation_format$441 = (
 		throw new Error('expression.interpolation.format.elements holds one value, not ' + (input.elements ?? []).length);
 	throw noFormBuildsError('csharp', 'expression.interpolation.format', input, []);
 };
-const expression_lambda$447 = (
+const expression_interpolation_format$441 = (
+	input: PathInput<CsharpMap, 'expression.interpolation.format'>
+): ReturnType<typeof b.interpolationFormatClause> => {
+	return commentedBuild(expression_interpolation_format$441$body(input), input, commentNodes, isStructure);
+};
+const expression_lambda$447$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambdaExpression> => {
 	refuseUnheld(
@@ -354169,13 +359847,23 @@ const expression_lambda$447 = (
 	}
 	throw noFormBuildsError('csharp', 'expression.lambda', input, []);
 };
-const expression_makeref$469 = (
+const expression_lambda$447 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+): ReturnType<typeof b.lambdaExpression> => {
+	return commentedBuild(expression_lambda$447$body(input), input, commentNodes, isStructure);
+};
+const expression_makeref$469$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.makeref', 'makeref'>, expression_makeref$Slots>
 ): ReturnType<typeof b.makerefExpression> => {
 	refuseUnheld('expression.makeref', input, ['expression']);
 	return b.makerefExpression(expression_makeref$469_expression(input.expression));
 };
-const expression_member$442 = (
+const expression_makeref$469 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.makeref', 'makeref'>, expression_makeref$Slots>
+): ReturnType<typeof b.makerefExpression> => {
+	return commentedBuild(expression_makeref$469$body(input), input, commentNodes, isStructure);
+};
+const expression_member$442$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.member', 'member'>, expression_member$Slots>
 ): ReturnType<typeof b.memberAccessExpression> => {
 	refuseUnheld('expression.member', input, ['object', 'property']);
@@ -354185,7 +359873,12 @@ const expression_member$442 = (
 		operator: 38
 	});
 };
-const expression_member$578 = (
+const expression_member$442 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.member', 'member'>, expression_member$Slots>
+): ReturnType<typeof b.memberAccessExpression> => {
+	return commentedBuild(expression_member$442$body(input), input, commentNodes, isStructure);
+};
+const expression_member$578$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.member', 'member'>, expression_member$Slots>
 ): ReturnType<typeof b.conditionalAccessExpressionMember> => {
 	refuseUnheld('expression.member', input, ['object', 'property'], ['optionalChain']);
@@ -354194,7 +359887,12 @@ const expression_member$578 = (
 		memberBindingExpression: b.memberBindingExpression(expression_member$578_property(input.property))
 	});
 };
-const expression_member_pointer$442 = (
+const expression_member$578 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.member', 'member'>, expression_member$Slots>
+): ReturnType<typeof b.conditionalAccessExpressionMember> => {
+	return commentedBuild(expression_member$578$body(input), input, commentNodes, isStructure);
+};
+const expression_member_pointer$442$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.member.pointer', 'member.pointer' | 'pointer'>,
 		expression_member_pointer$Slots
@@ -354207,19 +359905,37 @@ const expression_member_pointer$442 = (
 		operator: 125
 	});
 };
-const expression_parenthesized$445 = (
+const expression_member_pointer$442 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.member.pointer', 'member.pointer' | 'pointer'>,
+		expression_member_pointer$Slots
+	>
+): ReturnType<typeof b.memberAccessExpression> => {
+	return commentedBuild(expression_member_pointer$442$body(input), input, commentNodes, isStructure);
+};
+const expression_parenthesized$445$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
 	refuseUnheld('expression.parenthesized', input, ['expression']);
 	return b.parenthesizedExpression(expression_parenthesized$445_expression(input.expression));
 };
-const expression_parenthesized$446 = (
+const expression_parenthesized$445 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+): ReturnType<typeof b.parenthesizedExpression> => {
+	return commentedBuild(expression_parenthesized$445$body(input), input, commentNodes, isStructure);
+};
+const expression_parenthesized$446$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedLvalueExpression> => {
 	refuseUnheld('expression.parenthesized', input, ['expression']);
 	return b.parenthesizedLvalueExpression(expression_parenthesized$446_expression(input.expression));
 };
-const expression_range_exclusive$474 = (
+const expression_parenthesized$446 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+): ReturnType<typeof b.parenthesizedLvalueExpression> => {
+	return commentedBuild(expression_parenthesized$446$body(input), input, commentNodes, isStructure);
+};
+const expression_range_exclusive$474$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
 ): ReturnType<typeof b.rangeExpression> => {
 	refuseUnheld('expression.range.exclusive', input, ['end', 'start']);
@@ -354228,25 +359944,45 @@ const expression_range_exclusive$474 = (
 		end: input.end === undefined ? undefined : expression_range_exclusive$474_end(input.end)
 	});
 };
-const expression_reference$470 = (
+const expression_range_exclusive$474 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
+): ReturnType<typeof b.rangeExpression> => {
+	return commentedBuild(expression_range_exclusive$474$body(input), input, commentNodes, isStructure);
+};
+const expression_reference$470$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.reference', 'reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.refExpression> => {
 	refuseUnheld('expression.reference', input, ['argument']);
 	return b.refExpression(expression_reference$470_argument(input.argument));
 };
-const expression_reference$566 = (
+const expression_reference$470 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+): ReturnType<typeof b.refExpression> => {
+	return commentedBuild(expression_reference$470$body(input), input, commentNodes, isStructure);
+};
+const expression_reference$566$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.reference', 'reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionReference> => {
 	refuseUnheld('expression.reference', input, ['argument'], ['raw']);
 	return b.prefixUnaryExpressionReference(expression_reference$566_argument(input.argument));
 };
-const expression_reftype$471 = (
+const expression_reference$566 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+): ReturnType<typeof b.prefixUnaryExpressionReference> => {
+	return commentedBuild(expression_reference$566$body(input), input, commentNodes, isStructure);
+};
+const expression_reftype$471$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.reftype', 'reftype'>, expression_reftype$Slots>
 ): ReturnType<typeof b.reftypeExpression> => {
 	refuseUnheld('expression.reftype', input, ['expression']);
 	return b.reftypeExpression(expression_reftype$471_expression(input.expression));
 };
-const expression_refvalue$472 = (
+const expression_reftype$471 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.reftype', 'reftype'>, expression_reftype$Slots>
+): ReturnType<typeof b.reftypeExpression> => {
+	return commentedBuild(expression_reftype$471$body(input), input, commentNodes, isStructure);
+};
+const expression_refvalue$472$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.refvalue', 'refvalue'>, expression_refvalue$Slots>
 ): ReturnType<typeof b.refvalueExpression> => {
 	refuseUnheld('expression.refvalue', input, ['type', 'value']);
@@ -354255,7 +359991,12 @@ const expression_refvalue$472 = (
 		type: expression_refvalue$472_type(input.type)
 	});
 };
-const expression_subscript$434 = (
+const expression_refvalue$472 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.refvalue', 'refvalue'>, expression_refvalue$Slots>
+): ReturnType<typeof b.refvalueExpression> => {
+	return commentedBuild(expression_refvalue$472$body(input), input, commentNodes, isStructure);
+};
+const expression_subscript$434$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.elementAccessExpression> => {
 	refuseUnheld('expression.subscript', input, ['index', 'object']);
@@ -354268,7 +360009,12 @@ const expression_subscript$434 = (
 		)
 	});
 };
-const expression_subscript$579 = (
+const expression_subscript$434 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+): ReturnType<typeof b.elementAccessExpression> => {
+	return commentedBuild(expression_subscript$434$body(input), input, commentNodes, isStructure);
+};
+const expression_subscript$579$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.conditionalAccessExpressionSubscript> => {
 	refuseUnheld('expression.subscript', input, ['index', 'object'], ['optionalChain']);
@@ -354281,7 +360027,12 @@ const expression_subscript$579 = (
 		)
 	});
 };
-const expression_subscript_implicit$637 = (
+const expression_subscript$579 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+): ReturnType<typeof b.conditionalAccessExpressionSubscript> => {
+	return commentedBuild(expression_subscript$579$body(input), input, commentNodes, isStructure);
+};
+const expression_subscript_implicit$637$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.subscript.implicit', 'implicit'>,
 		expression_subscript_implicit$Slots
@@ -354296,7 +360047,15 @@ const expression_subscript_implicit$637 = (
 		)
 	);
 };
-const expression_switch$428 = (
+const expression_subscript_implicit$637 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.subscript.implicit', 'implicit'>,
+		expression_subscript_implicit$Slots
+	>
+): ReturnType<typeof b.elementBindingExpression> => {
+	return commentedBuild(expression_subscript_implicit$637$body(input), input, commentNodes, isStructure);
+};
+const expression_switch$428$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.switch', 'switch'>, expression_switch$Slots>
 ): ReturnType<typeof b.switchExpression> => {
 	refuseUnheld('expression.switch', input, ['cases', 'value']);
@@ -354310,13 +360069,23 @@ const expression_switch$428 = (
 			: b.switchExpressionArms(expression_switch$428_cases(cases$first), ...cases$rest.map(expression_switch$428_cases))
 	});
 };
-const expression_throw$433 = (
+const expression_switch$428 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.switch', 'switch'>, expression_switch$Slots>
+): ReturnType<typeof b.switchExpression> => {
+	return commentedBuild(expression_switch$428$body(input), input, commentNodes, isStructure);
+};
+const expression_throw$433$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.throw', 'throw'>, expression_throw$Slots>
 ): ReturnType<typeof b.throwExpression> => {
 	refuseUnheld('expression.throw', input, ['expression']);
 	return b.throwExpression(expression_throw$433_expression(input.expression));
 };
-const expression_unary_bitwise_not$564 = (
+const expression_throw$433 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.throw', 'throw'>, expression_throw$Slots>
+): ReturnType<typeof b.throwExpression> => {
+	return commentedBuild(expression_throw$433$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_bitwise_not$564$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 		expression_unary_bitwise_not$Slots
@@ -354328,13 +360097,26 @@ const expression_unary_bitwise_not$564 = (
 		operator: 30
 	});
 };
-const expression_unary_deref$407 = (
+const expression_unary_bitwise_not$564 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+		expression_unary_bitwise_not$Slots
+	>
+): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+	return commentedBuild(expression_unary_bitwise_not$564$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_deref$407$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
 ): ReturnType<typeof b.pointerIndirectionExpression> => {
 	refuseUnheld('expression.unary.deref', input, ['argument']);
 	return b.pointerIndirectionExpression(expression_unary_deref$407_argument(input.argument));
 };
-const expression_unary_from_end$564 = (
+const expression_unary_deref$407 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
+): ReturnType<typeof b.pointerIndirectionExpression> => {
+	return commentedBuild(expression_unary_deref$407$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_from_end$564$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.from_end', 'from_end'>, expression_unary_from_end$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseUnheld('expression.unary.from_end', input, ['argument']);
@@ -354343,7 +360125,12 @@ const expression_unary_from_end$564 = (
 		operator: 99
 	});
 };
-const expression_unary_negation$564 = (
+const expression_unary_from_end$564 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.unary.from_end', 'from_end'>, expression_unary_from_end$Slots>
+): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+	return commentedBuild(expression_unary_from_end$564$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_negation$564$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseUnheld('expression.unary.negation', input, ['argument']);
@@ -354352,7 +360139,12 @@ const expression_unary_negation$564 = (
 		operator: 102
 	});
 };
-const expression_unary_not$564 = (
+const expression_unary_negation$564 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+	return commentedBuild(expression_unary_negation$564$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_not$564$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseUnheld('expression.unary.not', input, ['argument']);
@@ -354361,7 +360153,12 @@ const expression_unary_not$564 = (
 		operator: 148
 	});
 };
-const expression_unary_plus$564 = (
+const expression_unary_not$564 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+	return commentedBuild(expression_unary_not$564$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_plus$564$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseUnheld('expression.unary.plus', input, ['argument']);
@@ -354370,19 +360167,34 @@ const expression_unary_plus$564 = (
 		operator: 101
 	});
 };
-const expression_unary_sizeof$467 = (
+const expression_unary_plus$564 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+	return commentedBuild(expression_unary_plus$564$body(input), input, commentNodes, isStructure);
+};
+const expression_unary_sizeof$467$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.sizeof', 'sizeof'>, expression_unary_sizeof$Slots>
 ): ReturnType<typeof b.sizeofExpression> => {
 	refuseUnheld('expression.unary.sizeof', input, ['argument']);
 	return b.sizeofExpression(expression_unary_sizeof$467_argument(input.argument));
 };
-const expression_unchecked$426 = (
+const expression_unary_sizeof$467 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.unary.sizeof', 'sizeof'>, expression_unary_sizeof$Slots>
+): ReturnType<typeof b.sizeofExpression> => {
+	return commentedBuild(expression_unary_sizeof$467$body(input), input, commentNodes, isStructure);
+};
+const expression_unchecked$426$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unchecked', 'unchecked'>, expression_unchecked$Slots>
 ): ReturnType<typeof b.checkedExpression> => {
 	refuseUnheld('expression.unchecked', input, ['expression']);
 	return b.checkedExpression({ expression: expression_unchecked$426_expression(input.expression), operator: 71 });
 };
-const expression_update_decrement$562 = (
+const expression_unchecked$426 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.unchecked', 'unchecked'>, expression_unchecked$Slots>
+): ReturnType<typeof b.checkedExpression> => {
+	return commentedBuild(expression_unchecked$426$body(input), input, commentNodes, isStructure);
+};
+const expression_update_decrement$562$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
 ): ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
 	refuseUnheld('expression.update.decrement', input, ['argument']);
@@ -354391,7 +360203,12 @@ const expression_update_decrement$562 = (
 		operator: 179
 	});
 };
-const expression_update_decrement$565 = (
+const expression_update_decrement$562 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+): ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
+	return commentedBuild(expression_update_decrement$562$body(input), input, commentNodes, isStructure);
+};
+const expression_update_decrement$565$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionUpdate> => {
 	refuseUnheld('expression.update.decrement', input, ['argument'], ['prefix']);
@@ -354400,7 +360217,12 @@ const expression_update_decrement$565 = (
 		operator: 179
 	});
 };
-const expression_update_increment$562 = (
+const expression_update_decrement$565 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+): ReturnType<typeof b.prefixUnaryExpressionUpdate> => {
+	return commentedBuild(expression_update_decrement$565$body(input), input, commentNodes, isStructure);
+};
+const expression_update_increment$562$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 ): ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
 	refuseUnheld('expression.update.increment', input, ['argument']);
@@ -354409,7 +360231,12 @@ const expression_update_increment$562 = (
 		operator: 178
 	});
 };
-const expression_update_increment$565 = (
+const expression_update_increment$562 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+): ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
+	return commentedBuild(expression_update_increment$562$body(input), input, commentNodes, isStructure);
+};
+const expression_update_increment$565$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionUpdate> => {
 	refuseUnheld('expression.update.increment', input, ['argument'], ['prefix']);
@@ -354418,7 +360245,12 @@ const expression_update_increment$565 = (
 		operator: 178
 	});
 };
-const expression_with$464 = (
+const expression_update_increment$565 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+): ReturnType<typeof b.prefixUnaryExpressionUpdate> => {
+	return commentedBuild(expression_update_increment$565$body(input), input, commentNodes, isStructure);
+};
+const expression_with$464$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.with', 'with'>, expression_with$Slots>
 ): ReturnType<typeof b.withExpression> => {
 	refuseUnheld('expression.with', input, ['fields', 'object']);
@@ -354431,7 +360263,12 @@ const expression_with$464 = (
 			: b.withInitializers(expression_with$464_fields(fields$first), ...fields$rest.map(expression_with$464_fields))
 	});
 };
-const expression_yield$569 = (
+const expression_with$464 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.with', 'with'>, expression_with$Slots>
+): ReturnType<typeof b.withExpression> => {
+	return commentedBuild(expression_with$464$body(input), input, commentNodes, isStructure);
+};
+const expression_yield$569$body = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.yield', 'yield'>, expression_yield$Slots>
 ): ReturnType<typeof b.yieldStatementReturn> => {
 	refuseUnheld('expression.yield', input, ['expression']);
@@ -354441,14 +360278,24 @@ const expression_yield$569 = (
 			: expression_yield$569_expression(input.expression)
 	);
 };
-const file$256 = (input: ArmInput<PathInput<CsharpMap, 'file'>, file$Slots>): ReturnType<typeof b.compilationUnit> => {
+const expression_yield$569 = (
+	input: ArmInput<PathInput<CsharpMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+): ReturnType<typeof b.yieldStatementReturn> => {
+	return commentedBuild(expression_yield$569$body(input), input, commentNodes, isStructure);
+};
+const file$256$body = (
+	input: ArmInput<PathInput<CsharpMap, 'file'>, file$Slots>
+): ReturnType<typeof b.compilationUnit> => {
 	refuseUnheld('file', input, ['shebang', 'statements']);
 	return b.compilationUnit({
 		shebang: input.shebang === undefined ? undefined : b.shebangDirective(file$256_shebang(input.shebang)),
 		statements: (input.statements ?? []).map(file$256_statements)
 	});
 };
-const identifier_qualified$327 = (
+const file$256 = (input: ArmInput<PathInput<CsharpMap, 'file'>, file$Slots>): ReturnType<typeof b.compilationUnit> => {
+	return commentedBuild(file$256$body(input), input, commentNodes, isStructure);
+};
+const identifier_qualified$327$body = (
 	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
 ): ReturnType<typeof b.qualifiedName> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -354460,7 +360307,12 @@ const identifier_qualified$327 = (
 		name: identifier_qualified$327_name(input.name)
 	});
 };
-const identifier_qualified_alias$325 = (
+const identifier_qualified$327 = (
+	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
+): ReturnType<typeof b.qualifiedName> => {
+	return commentedBuild(identifier_qualified$327$body(input), input, commentNodes, isStructure);
+};
+const identifier_qualified_alias$325$body = (
 	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified.alias', 'alias'>, identifier_qualified_alias$Slots>
 ): ReturnType<typeof b.aliasQualifiedName> => {
 	refuseUnheld('identifier.qualified.alias', input, ['name', 'qualifier']);
@@ -354472,33 +360324,61 @@ const identifier_qualified_alias$325 = (
 		name: identifier_qualified_alias$325_name(input.name)
 	});
 };
-const identifier_receiver$37 = (input: PathInput<CsharpMap, 'identifier.receiver'>) => {
+const identifier_qualified_alias$325 = (
+	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified.alias', 'alias'>, identifier_qualified_alias$Slots>
+): ReturnType<typeof b.aliasQualifiedName> => {
+	return commentedBuild(identifier_qualified_alias$325$body(input), input, commentNodes, isStructure);
+};
+const identifier_receiver$37$body = (input: PathInput<CsharpMap, 'identifier.receiver'>) => {
 	refuseUnheld('identifier.receiver', input, ['$value']);
 	refuseOtherValue('identifier.receiver', input, 'this');
 	return 37;
 };
-const identifier_simple$1 = (
+const identifier_receiver$37 = (input: PathInput<CsharpMap, 'identifier.receiver'>) => {
+	return commentedBuild(identifier_receiver$37$body(input), input, commentNodes, isStructure, 'identifier.receiver');
+};
+const identifier_simple$1$body = (
 	input: PathInput<CsharpMap, 'identifier.simple', 'identifier' | 'simple'>
 ): ReturnType<typeof b.identifier> => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
-const identifier_super$44 = (input: PathInput<CsharpMap, 'identifier.super'>) => {
+const identifier_simple$1 = (
+	input: PathInput<CsharpMap, 'identifier.simple', 'identifier' | 'simple'>
+): ReturnType<typeof b.identifier> => {
+	return commentedBuild(identifier_simple$1$body(input), input, commentNodes, isStructure);
+};
+const identifier_super$44$body = (input: PathInput<CsharpMap, 'identifier.super'>) => {
 	refuseUnheld('identifier.super', input, ['$value']);
 	refuseOtherValue('identifier.super', input, 'base');
 	return 44;
 };
-const literal_boolean_false$141 = (input: PathInput<CsharpMap, 'literal.boolean.false', 'false'>) => {
+const identifier_super$44 = (input: PathInput<CsharpMap, 'identifier.super'>) => {
+	return commentedBuild(identifier_super$44$body(input), input, commentNodes, isStructure, 'identifier.super');
+};
+const literal_boolean_false$141$body = (input: PathInput<CsharpMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
 	refuseOtherValue('literal.boolean.false', input, false);
 	return 141;
 };
-const literal_boolean_true$140 = (input: PathInput<CsharpMap, 'literal.boolean.true', 'true'>) => {
+const literal_boolean_false$141 = (input: PathInput<CsharpMap, 'literal.boolean.false', 'false'>) => {
+	return commentedBuild(
+		literal_boolean_false$141$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'literal.boolean.false'
+	);
+};
+const literal_boolean_true$140$body = (input: PathInput<CsharpMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
 	refuseOtherValue('literal.boolean.true', input, true);
 	return 140;
 };
-const literal_character$223 = (
+const literal_boolean_true$140 = (input: PathInput<CsharpMap, 'literal.boolean.true', 'true'>) => {
+	return commentedBuild(literal_boolean_true$140$body(input), input, commentNodes, isStructure, 'literal.boolean.true');
+};
+const literal_character$223$body = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralPlain> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -354506,7 +360386,12 @@ const literal_character$223 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$223_content(input.content)
 	);
 };
-const literal_character$224 = (
+const literal_character$223 = (
+	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.characterLiteralPlain> => {
+	return commentedBuild(literal_character$223$body(input), input, commentNodes, isStructure);
+};
+const literal_character$224$body = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralEscapedSimple> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -354514,7 +360399,12 @@ const literal_character$224 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$224_content(input.content)
 	);
 };
-const literal_character$225 = (
+const literal_character$224 = (
+	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.characterLiteralEscapedSimple> => {
+	return commentedBuild(literal_character$224$body(input), input, commentNodes, isStructure);
+};
+const literal_character$225$body = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralEscapedHex> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -354522,7 +360412,12 @@ const literal_character$225 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$225_content(input.content)
 	);
 };
-const literal_character$226 = (
+const literal_character$225 = (
+	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.characterLiteralEscapedHex> => {
+	return commentedBuild(literal_character$225$body(input), input, commentNodes, isStructure);
+};
+const literal_character$226$body = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralEscapedUnicodeFixed> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -354530,7 +360425,12 @@ const literal_character$226 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$226_content(input.content)
 	);
 };
-const literal_character$227 = (
+const literal_character$226 = (
+	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.characterLiteralEscapedUnicodeFixed> => {
+	return commentedBuild(literal_character$226$body(input), input, commentNodes, isStructure);
+};
+const literal_character$227$body = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralEscapedUnicodeWide> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -354538,23 +360438,41 @@ const literal_character$227 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$227_content(input.content)
 	);
 };
-const literal_class$468 = (
+const literal_character$227 = (
+	input: ArmInput<PathInput<CsharpMap, 'literal.character', 'character'>, literal_character$Slots>
+): ReturnType<typeof b.characterLiteralEscapedUnicodeWide> => {
+	return commentedBuild(literal_character$227$body(input), input, commentNodes, isStructure);
+};
+const literal_class$468$body = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.class', 'class'>, literal_class$Slots>
 ): ReturnType<typeof b.typeofExpression> => {
 	refuseUnheld('literal.class', input, ['type']);
 	return b.typeofExpression(literal_class$468_type(input.type));
 };
-const literal_default$463 = (
+const literal_class$468 = (
+	input: ArmInput<PathInput<CsharpMap, 'literal.class', 'class'>, literal_class$Slots>
+): ReturnType<typeof b.typeofExpression> => {
+	return commentedBuild(literal_class$468$body(input), input, commentNodes, isStructure);
+};
+const literal_default$463$body = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.default', 'default'>, literal_default$Slots>
 ): ReturnType<typeof b.defaultExpression> => {
 	refuseUnheld('literal.default', input, ['type']);
 	return b.defaultExpression(input.type === undefined ? undefined : literal_default$463_type(input.type));
 };
-const literal_null$135 = (input: PathInput<CsharpMap, 'literal.null', 'null'>) => {
+const literal_default$463 = (
+	input: ArmInput<PathInput<CsharpMap, 'literal.default', 'default'>, literal_default$Slots>
+): ReturnType<typeof b.defaultExpression> => {
+	return commentedBuild(literal_default$463$body(input), input, commentNodes, isStructure);
+};
+const literal_null$135$body = (input: PathInput<CsharpMap, 'literal.null', 'null'>) => {
 	refuseUnheld('literal.null', input);
 	return 135;
 };
-const literal_number_float$213 = (
+const literal_null$135 = (input: PathInput<CsharpMap, 'literal.null', 'null'>) => {
+	return commentedBuild(literal_null$135$body(input), input, commentNodes, isStructure, 'literal.null');
+};
+const literal_number_float$213$body = (
 	input: PathInput<CsharpMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.realLiteralPoint> => {
 	refuseUnheld('literal.number.float', input, ['$value', 'suffix']);
@@ -354581,7 +360499,12 @@ const literal_number_float$213 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float$216 = (
+const literal_number_float$213 = (
+	input: PathInput<CsharpMap, 'literal.number.float', 'float'>
+): ReturnType<typeof b.realLiteralPoint> => {
+	return commentedBuild(literal_number_float$213$body(input), input, commentNodes, isStructure);
+};
+const literal_number_float$216$body = (
 	input: PathInput<CsharpMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.realLiteralSuffixed> => {
 	refuseUnheld('literal.number.float', input, ['$value', 'suffix']);
@@ -354593,7 +360516,12 @@ const literal_number_float$216 = (
 		content: input.$value
 	});
 };
-const literal_number_float_leading_point$214 = (
+const literal_number_float$216 = (
+	input: PathInput<CsharpMap, 'literal.number.float', 'float'>
+): ReturnType<typeof b.realLiteralSuffixed> => {
+	return commentedBuild(literal_number_float$216$body(input), input, commentNodes, isStructure);
+};
+const literal_number_float_leading_point$214$body = (
 	input: PathInput<CsharpMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.realLiteralLeadingPoint> => {
 	refuseUnheld('literal.number.float.leading_point', input, ['$value', 'suffix']);
@@ -354618,7 +360546,12 @@ const literal_number_float_leading_point$214 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float_scientific$215 = (
+const literal_number_float_leading_point$214 = (
+	input: PathInput<CsharpMap, 'literal.number.float.leading_point', 'leading_point'>
+): ReturnType<typeof b.realLiteralLeadingPoint> => {
+	return commentedBuild(literal_number_float_leading_point$214$body(input), input, commentNodes, isStructure);
+};
+const literal_number_float_scientific$215$body = (
 	input: PathInput<CsharpMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.realLiteralScientific> => {
 	refuseUnheld('literal.number.float.scientific', input, ['$value', 'suffix']);
@@ -354636,7 +360569,12 @@ const literal_number_float_scientific$215 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_integer$210 = (
+const literal_number_float_scientific$215 = (
+	input: PathInput<CsharpMap, 'literal.number.float.scientific', 'scientific'>
+): ReturnType<typeof b.realLiteralScientific> => {
+	return commentedBuild(literal_number_float_scientific$215$body(input), input, commentNodes, isStructure);
+};
+const literal_number_integer$210$body = (
 	input: PathInput<CsharpMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.integerLiteralDecimal> => {
 	refuseUnheld('literal.number.integer', input, ['$value', 'suffix']);
@@ -354645,7 +360583,12 @@ const literal_number_integer$210 = (
 		content: input.$value
 	});
 };
-const literal_number_integer_binary$212 = (
+const literal_number_integer$210 = (
+	input: PathInput<CsharpMap, 'literal.number.integer', 'integer'>
+): ReturnType<typeof b.integerLiteralDecimal> => {
+	return commentedBuild(literal_number_integer$210$body(input), input, commentNodes, isStructure);
+};
+const literal_number_integer_binary$212$body = (
 	input: PathInput<CsharpMap, 'literal.number.integer.binary', 'binary'>
 ): ReturnType<typeof b.integerLiteralBinary> => {
 	refuseUnheld('literal.number.integer.binary', input, ['$value', 'suffix']);
@@ -354654,7 +360597,12 @@ const literal_number_integer_binary$212 = (
 		content: input.$value
 	});
 };
-const literal_number_integer_hex$211 = (
+const literal_number_integer_binary$212 = (
+	input: PathInput<CsharpMap, 'literal.number.integer.binary', 'binary'>
+): ReturnType<typeof b.integerLiteralBinary> => {
+	return commentedBuild(literal_number_integer_binary$212$body(input), input, commentNodes, isStructure);
+};
+const literal_number_integer_hex$211$body = (
 	input: PathInput<CsharpMap, 'literal.number.integer.hex', 'hex'>
 ): ReturnType<typeof b.integerLiteralHex> => {
 	refuseUnheld('literal.number.integer.hex', input, ['$value', 'suffix']);
@@ -354663,13 +360611,23 @@ const literal_number_integer_hex$211 = (
 		content: input.$value
 	});
 };
-const literal_string$480 = (
+const literal_number_integer_hex$211 = (
+	input: PathInput<CsharpMap, 'literal.number.integer.hex', 'hex'>
+): ReturnType<typeof b.integerLiteralHex> => {
+	return commentedBuild(literal_number_integer_hex$211$body(input), input, commentNodes, isStructure);
+};
+const literal_string$480$body = (
 	input: PathInput<CsharpMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringLiteral> => {
 	refuseUnheld('literal.string', input, ['elements']);
 	return b.stringLiteral({ elements: (input.elements ?? []).map(literal_string$480_elements) });
 };
-const literal_string_bytes$480 = (
+const literal_string$480 = (
+	input: PathInput<CsharpMap, 'literal.string', 'string'>
+): ReturnType<typeof b.stringLiteral> => {
+	return commentedBuild(literal_string$480$body(input), input, commentNodes, isStructure);
+};
+const literal_string_bytes$480$body = (
 	input: PathInput<CsharpMap, 'literal.string.bytes', 'bytes'>
 ): ReturnType<typeof b.stringLiteral> => {
 	refuseUnheld('literal.string.bytes', input, ['elements']);
@@ -354678,7 +360636,12 @@ const literal_string_bytes$480 = (
 		stringLiteralEncoding: b.stringLiteralEncoding({})
 	});
 };
-const literal_string_bytes_raw$483 = (
+const literal_string_bytes$480 = (
+	input: PathInput<CsharpMap, 'literal.string.bytes', 'bytes'>
+): ReturnType<typeof b.stringLiteral> => {
+	return commentedBuild(literal_string_bytes$480$body(input), input, commentNodes, isStructure);
+};
+const literal_string_bytes_raw$483$body = (
 	input: PathInput<CsharpMap, 'literal.string.bytes.raw', 'bytes.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseUnheld('literal.string.bytes.raw', input, ['$value']);
@@ -354688,42 +360651,72 @@ const literal_string_bytes_raw$483 = (
 		rawStringLiteralText: b.rawStringLiteralText({})
 	});
 };
-const literal_string_bytes_verbatim$233 = (
+const literal_string_bytes_raw$483 = (
+	input: PathInput<CsharpMap, 'literal.string.bytes.raw', 'bytes.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	return commentedBuild(literal_string_bytes_raw$483$body(input), input, commentNodes, isStructure);
+};
+const literal_string_bytes_verbatim$233$body = (
 	input: PathInput<CsharpMap, 'literal.string.bytes.verbatim', 'bytes.verbatim'>
 ): ReturnType<typeof b.verbatimStringLiteralBytes> => {
 	refuseUnheld('literal.string.bytes.verbatim', input, ['$value']);
 	const text = input.$value;
 	return b.verbatimStringLiteralBytes(text === '' ? undefined : text);
 };
-const literal_string_escape$228 = (
+const literal_string_bytes_verbatim$233 = (
+	input: PathInput<CsharpMap, 'literal.string.bytes.verbatim', 'bytes.verbatim'>
+): ReturnType<typeof b.verbatimStringLiteralBytes> => {
+	return commentedBuild(literal_string_bytes_verbatim$233$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$228$body = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceSimple(text);
 };
-const literal_string_escape$229 = (
+const literal_string_escape$228 = (
+	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceSimple> => {
+	return commentedBuild(literal_string_escape$228$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$229$body = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
 };
-const literal_string_escape$230 = (
+const literal_string_escape$229 = (
+	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceHex> => {
+	return commentedBuild(literal_string_escape$229$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$230$body = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
-const literal_string_escape$231 = (
+const literal_string_escape$230 = (
+	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
+	return commentedBuild(literal_string_escape$230$body(input), input, commentNodes, isStructure);
+};
+const literal_string_escape$231$body = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeWide(text);
 };
-const literal_string_interpolated$559 = (
+const literal_string_escape$231 = (
+	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
+	return commentedBuild(literal_string_escape$231$body(input), input, commentNodes, isStructure);
+};
+const literal_string_interpolated$559$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'literal.string.interpolated', 'interpolated'>,
 		literal_string_interpolated$Slots
@@ -354732,7 +360725,15 @@ const literal_string_interpolated$559 = (
 	refuseUnheld('literal.string.interpolated', input, ['elements']);
 	return b.interpolatedStringExpressionRegular(...(input.elements ?? []).map(literal_string_interpolated$559_elements));
 };
-const literal_string_interpolated_raw$561 = (
+const literal_string_interpolated$559 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'literal.string.interpolated', 'interpolated'>,
+		literal_string_interpolated$Slots
+	>
+): ReturnType<typeof b.interpolatedStringExpressionRegular> => {
+	return commentedBuild(literal_string_interpolated$559$body(input), input, commentNodes, isStructure);
+};
+const literal_string_interpolated_raw$561$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 		literal_string_interpolated_raw$Slots
@@ -354743,7 +360744,15 @@ const literal_string_interpolated_raw$561 = (
 		elements: (input.elements ?? []).map(literal_string_interpolated_raw$561_elements)
 	});
 };
-const literal_string_interpolated_verbatim$560 = (
+const literal_string_interpolated_raw$561 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+		literal_string_interpolated_raw$Slots
+	>
+): ReturnType<typeof b.interpolatedStringExpressionRaw> => {
+	return commentedBuild(literal_string_interpolated_raw$561$body(input), input, commentNodes, isStructure);
+};
+const literal_string_interpolated_verbatim$560$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'literal.string.interpolated.verbatim', 'interpolated.verbatim'>,
 		literal_string_interpolated_verbatim$Slots
@@ -354754,39 +360763,72 @@ const literal_string_interpolated_verbatim$560 = (
 		elements: (input.elements ?? []).map(literal_string_interpolated_verbatim$560_elements)
 	});
 };
-const literal_string_raw$483 = (
+const literal_string_interpolated_verbatim$560 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'literal.string.interpolated.verbatim', 'interpolated.verbatim'>,
+		literal_string_interpolated_verbatim$Slots
+	>
+): ReturnType<typeof b.interpolatedStringExpressionVerbatim> => {
+	return commentedBuild(literal_string_interpolated_verbatim$560$body(input), input, commentNodes, isStructure);
+};
+const literal_string_raw$483$body = (
 	input: PathInput<CsharpMap, 'literal.string.raw', 'string.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseUnheld('literal.string.raw', input, ['$value']);
 	const text = input.$value;
 	return b.rawStringLiteral({ rawStringContent: b.rawStringContent(text) });
 };
-const literal_string_text$137 = (
+const literal_string_raw$483 = (
+	input: PathInput<CsharpMap, 'literal.string.raw', 'string.raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	return commentedBuild(literal_string_raw$483$body(input), input, commentNodes, isStructure);
+};
+const literal_string_text$137$body = (
 	input: PathInput<CsharpMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringLiteralContent> => {
 	refuseUnheld('literal.string.text', input, ['$value'], [], [], literal_string_text$lacked);
 	return b.stringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
-const literal_string_text$244 = (
+const literal_string_text$137 = (
+	input: PathInput<CsharpMap, 'literal.string.text', 'text'>
+): ReturnType<typeof b.stringLiteralContent> => {
+	return commentedBuild(literal_string_text$137$body(input), input, commentNodes, isStructure);
+};
+const literal_string_text$244$body = (
 	input: PathInput<CsharpMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringContent> => {
 	refuseUnheld('literal.string.text', input, ['$value'], [], [], literal_string_text$lacked);
 	return b.stringContent(typeof input === 'string' ? input : input.$value);
 };
-const literal_string_verbatim$232 = (
+const literal_string_text$244 = (
+	input: PathInput<CsharpMap, 'literal.string.text', 'text'>
+): ReturnType<typeof b.stringContent> => {
+	return commentedBuild(literal_string_text$244$body(input), input, commentNodes, isStructure);
+};
+const literal_string_verbatim$232$body = (
 	input: PathInput<CsharpMap, 'literal.string.verbatim', 'string.verbatim'>
 ): ReturnType<typeof b.verbatimStringLiteralText> => {
 	refuseUnheld('literal.string.verbatim', input, ['$value']);
 	const text = input.$value;
 	return b.verbatimStringLiteralText(text === '' ? undefined : text);
 };
-const pattern_declaration_variable$385 = (
+const literal_string_verbatim$232 = (
+	input: PathInput<CsharpMap, 'literal.string.verbatim', 'string.verbatim'>
+): ReturnType<typeof b.verbatimStringLiteralText> => {
+	return commentedBuild(literal_string_verbatim$232$body(input), input, commentNodes, isStructure);
+};
+const pattern_declaration_variable$385$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.varPattern> => {
 	refuseUnheld('pattern.declaration.variable', input, ['name']);
 	return b.varPattern(pattern_declaration_variable$385_name(input.name));
 };
-const pattern_declaration_variable$396 = (
+const pattern_declaration_variable$385 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
+): ReturnType<typeof b.varPattern> => {
+	return commentedBuild(pattern_declaration_variable$385$body(input), input, commentNodes, isStructure);
+};
+const pattern_declaration_variable$396$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.declarationPattern> => {
 	refuseUnheld('pattern.declaration.variable', input, ['name', 'type']);
@@ -354798,13 +360840,23 @@ const pattern_declaration_variable$396 = (
 		variableDesignation: pattern_declaration_variable$396_name(input.name)
 	});
 };
-const pattern_element_spread$537 = (
+const pattern_declaration_variable$396 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
+): ReturnType<typeof b.declarationPattern> => {
+	return commentedBuild(pattern_declaration_variable$396$body(input), input, commentNodes, isStructure);
+};
+const pattern_element_spread$537$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
 ): ReturnType<typeof b.slicePattern> => {
 	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.slicePattern(pattern_element_spread$537_pattern(input.pattern));
 };
-const pattern_element_struct_field$391 = (
+const pattern_element_spread$537 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
+): ReturnType<typeof b.slicePattern> => {
+	return commentedBuild(pattern_element_spread$537$body(input), input, commentNodes, isStructure);
+};
+const pattern_element_struct_field$391$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.subpattern> => {
 	refuseUnheld(
@@ -354823,7 +360875,12 @@ const pattern_element_struct_field$391 = (
 				: pattern_element_struct_field$391_pattern(input.pattern)
 	});
 };
-const pattern_expression_binary_comparison_greater$392 = (
+const pattern_element_struct_field$391 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
+): ReturnType<typeof b.subpattern> => {
+	return commentedBuild(pattern_element_struct_field$391$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_binary_comparison_greater$392$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater'>,
 		pattern_expression_binary_comparison_greater$Slots
@@ -354835,7 +360892,15 @@ const pattern_expression_binary_comparison_greater$392 = (
 		operator: 24
 	});
 };
-const pattern_expression_binary_comparison_greater_equal$392 = (
+const pattern_expression_binary_comparison_greater$392 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater'>,
+		pattern_expression_binary_comparison_greater$Slots
+	>
+): ReturnType<typeof b.relationalPattern> => {
+	return commentedBuild(pattern_expression_binary_comparison_greater$392$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_binary_comparison_greater_equal$392$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater_equal'>,
 		pattern_expression_binary_comparison_greater_equal$Slots
@@ -354847,7 +360912,20 @@ const pattern_expression_binary_comparison_greater_equal$392 = (
 		operator: 89
 	});
 };
-const pattern_expression_binary_comparison_less$392 = (
+const pattern_expression_binary_comparison_greater_equal$392 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater_equal'>,
+		pattern_expression_binary_comparison_greater_equal$Slots
+	>
+): ReturnType<typeof b.relationalPattern> => {
+	return commentedBuild(
+		pattern_expression_binary_comparison_greater_equal$392$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const pattern_expression_binary_comparison_less$392$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less'>,
 		pattern_expression_binary_comparison_less$Slots
@@ -354856,7 +360934,15 @@ const pattern_expression_binary_comparison_less$392 = (
 	refuseUnheld('pattern.expression.binary.comparison.less', input, ['right']);
 	return b.relationalPattern({ right: pattern_expression_binary_comparison_less$392_right(input.right), operator: 23 });
 };
-const pattern_expression_binary_comparison_less_equal$392 = (
+const pattern_expression_binary_comparison_less$392 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less'>,
+		pattern_expression_binary_comparison_less$Slots
+	>
+): ReturnType<typeof b.relationalPattern> => {
+	return commentedBuild(pattern_expression_binary_comparison_less$392$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_binary_comparison_less_equal$392$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less_equal'>,
 		pattern_expression_binary_comparison_less_equal$Slots
@@ -354868,7 +360954,20 @@ const pattern_expression_binary_comparison_less_equal$392 = (
 		operator: 88
 	});
 };
-const pattern_expression_binary_logical_and$394 = (
+const pattern_expression_binary_comparison_less_equal$392 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less_equal'>,
+		pattern_expression_binary_comparison_less_equal$Slots
+	>
+): ReturnType<typeof b.relationalPattern> => {
+	return commentedBuild(
+		pattern_expression_binary_comparison_less_equal$392$body(input),
+		input,
+		commentNodes,
+		isStructure
+	);
+};
+const pattern_expression_binary_logical_and$394$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.logical.and'>,
 		pattern_expression_binary_logical_and$Slots
@@ -354884,7 +360983,15 @@ const pattern_expression_binary_logical_and$394 = (
 		)
 	);
 };
-const pattern_expression_binary_logical_or$395 = (
+const pattern_expression_binary_logical_and$394 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'pattern.expression.binary.logical.and'>,
+		pattern_expression_binary_logical_and$Slots
+	>
+): ReturnType<typeof b.andPattern> => {
+	return commentedBuild(pattern_expression_binary_logical_and$394$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_binary_logical_or$395$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.logical.or'>,
 		pattern_expression_binary_logical_or$Slots
@@ -354900,7 +361007,15 @@ const pattern_expression_binary_logical_or$395 = (
 		)
 	);
 };
-const pattern_expression_call_construct$382 = (
+const pattern_expression_binary_logical_or$395 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'pattern.expression.binary.logical.or'>,
+		pattern_expression_binary_logical_or$Slots
+	>
+): ReturnType<typeof b.orPattern> => {
+	return commentedBuild(pattern_expression_binary_logical_or$395$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_call_construct$382$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 ): ReturnType<typeof b.parenthesizedPatternWithDesignation> => {
 	refuseUnheld('pattern.expression.call.construct', input, ['arguments', 'name']);
@@ -354920,7 +361035,12 @@ const pattern_expression_call_construct$382 = (
 		);
 	throw noFormBuildsError('csharp', 'pattern.expression.call.construct', input, []);
 };
-const pattern_expression_call_construct$388 = (
+const pattern_expression_call_construct$382 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
+): ReturnType<typeof b.parenthesizedPatternWithDesignation> => {
+	return commentedBuild(pattern_expression_call_construct$382$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_call_construct$388$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 ): ReturnType<typeof b.recursivePattern> => {
 	refuseUnheld('pattern.expression.call.construct', input, ['fields', 'name', 'type']);
@@ -354940,7 +361060,12 @@ const pattern_expression_call_construct$388 = (
 		)
 	});
 };
-const pattern_expression_call_construct$388$1 = (
+const pattern_expression_call_construct$388 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
+): ReturnType<typeof b.recursivePattern> => {
+	return commentedBuild(pattern_expression_call_construct$388$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_call_construct$388$1$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 ): ReturnType<typeof b.recursivePattern> => {
 	refuseUnheld('pattern.expression.call.construct', input, ['arguments', 'fields', 'name', 'type']);
@@ -354965,7 +361090,12 @@ const pattern_expression_call_construct$388$1 = (
 				)
 	});
 };
-const pattern_expression_collection_list$387 = (
+const pattern_expression_call_construct$388$1 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
+): ReturnType<typeof b.recursivePattern> => {
+	return commentedBuild(pattern_expression_call_construct$388$1$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_collection_list$387$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 ): ReturnType<typeof b.listPattern> => {
 	refuseUnheld('pattern.expression.collection.list', input, ['elements', 'name']);
@@ -354981,7 +361111,12 @@ const pattern_expression_collection_list$387 = (
 				)
 	});
 };
-const pattern_expression_collection_tuple$314 = (
+const pattern_expression_collection_list$387 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
+): ReturnType<typeof b.listPattern> => {
+	return commentedBuild(pattern_expression_collection_list$387$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_collection_tuple$314$body = (
 	input: PathInput<CsharpMap, 'pattern.expression.collection.tuple', 'tuple'>
 ): ReturnType<typeof b.tuplePattern> => {
 	refuseUnheld('pattern.expression.collection.tuple', input, ['elements']);
@@ -354994,7 +361129,12 @@ const pattern_expression_collection_tuple$314 = (
 		)
 	);
 };
-const pattern_expression_collection_tuple$398 = (
+const pattern_expression_collection_tuple$314 = (
+	input: PathInput<CsharpMap, 'pattern.expression.collection.tuple', 'tuple'>
+): ReturnType<typeof b.tuplePattern> => {
+	return commentedBuild(pattern_expression_collection_tuple$314$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_collection_tuple$398$body = (
 	input: PathInput<CsharpMap, 'pattern.expression.collection.tuple', 'tuple'>
 ): ReturnType<typeof b.parenthesizedVariableDesignation> => {
 	refuseUnheld('pattern.expression.collection.tuple', input, ['elements']);
@@ -355002,35 +361142,63 @@ const pattern_expression_collection_tuple$398 = (
 		...(input.elements ?? []).map(pattern_expression_collection_tuple$398_elements)
 	);
 };
-const pattern_expression_parenthesized$384 = (
+const pattern_expression_collection_tuple$398 = (
+	input: PathInput<CsharpMap, 'pattern.expression.collection.tuple', 'tuple'>
+): ReturnType<typeof b.parenthesizedVariableDesignation> => {
+	return commentedBuild(pattern_expression_collection_tuple$398$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_parenthesized$384$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedPattern> => {
 	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
 	return b.parenthesizedPattern(pattern_expression_parenthesized$384_pattern(input.pattern));
 };
-const pattern_expression_unary_not$393 = (
+const pattern_expression_parenthesized$384 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
+): ReturnType<typeof b.parenthesizedPattern> => {
+	return commentedBuild(pattern_expression_parenthesized$384$body(input), input, commentNodes, isStructure);
+};
+const pattern_expression_unary_not$393$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.unary.not'>, pattern_expression_unary_not$Slots>
 ): ReturnType<typeof b.negatedPattern> => {
 	refuseUnheld('pattern.expression.unary.not', input, ['argument']);
 	return b.negatedPattern(pattern_expression_unary_not$393_argument(input.argument));
 };
-const pattern_instanceof$386 = (
+const pattern_expression_unary_not$393 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.unary.not'>, pattern_expression_unary_not$Slots>
+): ReturnType<typeof b.negatedPattern> => {
+	return commentedBuild(pattern_expression_unary_not$393$body(input), input, commentNodes, isStructure);
+};
+const pattern_instanceof$386$body = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.instanceof'>, pattern_instanceof$Slots>
 ): ReturnType<typeof b.typePattern> => {
 	refuseUnheld('pattern.instanceof', input, ['type']);
 	return b.typePattern(pattern_instanceof$386_type(input.type));
 };
-const pattern_wildcard$87 = (input: PathInput<CsharpMap, 'pattern.wildcard'>) => {
+const pattern_instanceof$386 = (
+	input: ArmInput<PathInput<CsharpMap, 'pattern.instanceof'>, pattern_instanceof$Slots>
+): ReturnType<typeof b.typePattern> => {
+	return commentedBuild(pattern_instanceof$386$body(input), input, commentNodes, isStructure);
+};
+const pattern_wildcard$87$body = (input: PathInput<CsharpMap, 'pattern.wildcard'>) => {
 	refuseUnheld('pattern.wildcard', input);
 	return 87;
 };
-const statement_block$316 = (
+const pattern_wildcard$87 = (input: PathInput<CsharpMap, 'pattern.wildcard'>) => {
+	return commentedBuild(pattern_wildcard$87$body(input), input, commentNodes, isStructure, 'pattern.wildcard');
+};
+const statement_block$316$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block', 'block'>, statement_block$Slots>
 ): ReturnType<typeof b.block> => {
 	refuseUnheld('statement.block', input, ['statements']);
 	return b.block(...(input.statements ?? []).map(statement_block$316_statements));
 };
-const statement_block_checked$350 = (
+const statement_block$316 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.block', 'block'>, statement_block$Slots>
+): ReturnType<typeof b.block> => {
+	return commentedBuild(statement_block$316$body(input), input, commentNodes, isStructure);
+};
+const statement_block_checked$350$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.checked', 'checked'>, statement_block_checked$Slots>
 ): ReturnType<typeof b.checkedStatement> => {
 	refuseUnheld('statement.block.checked', input, ['statements']);
@@ -355046,7 +361214,12 @@ const statement_block_checked$350 = (
 		operator: 70
 	});
 };
-const statement_block_unchecked$350 = (
+const statement_block_checked$350 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.block.checked', 'checked'>, statement_block_checked$Slots>
+): ReturnType<typeof b.checkedStatement> => {
+	return commentedBuild(statement_block_checked$350$body(input), input, commentNodes, isStructure);
+};
+const statement_block_unchecked$350$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.unchecked', 'unchecked'>, statement_block_unchecked$Slots>
 ): ReturnType<typeof b.checkedStatement> => {
 	refuseUnheld('statement.block.unchecked', input, ['statements']);
@@ -355062,7 +361235,12 @@ const statement_block_unchecked$350 = (
 		operator: 71
 	});
 };
-const statement_block_unsafe$370 = (
+const statement_block_unchecked$350 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.block.unchecked', 'unchecked'>, statement_block_unchecked$Slots>
+): ReturnType<typeof b.checkedStatement> => {
+	return commentedBuild(statement_block_unchecked$350$body(input), input, commentNodes, isStructure);
+};
+const statement_block_unsafe$370$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
 ): ReturnType<typeof b.unsafeStatement> => {
 	refuseUnheld('statement.block.unsafe', input, ['statements']);
@@ -355077,19 +361255,33 @@ const statement_block_unsafe$370 = (
 				)
 	);
 };
-const statement_break$349 = (input: PathInput<CsharpMap, 'statement.break'>) => {
+const statement_block_unsafe$370 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
+): ReturnType<typeof b.unsafeStatement> => {
+	return commentedBuild(statement_block_unsafe$370$body(input), input, commentNodes, isStructure);
+};
+const statement_break$349$body = (input: PathInput<CsharpMap, 'statement.break'>) => {
 	refuseUnheld('statement.break', input);
 	return 349;
 };
-const statement_continue$351 = (input: PathInput<CsharpMap, 'statement.continue'>) => {
+const statement_break$349 = (input: PathInput<CsharpMap, 'statement.break'>) => {
+	return commentedBuild(statement_break$349$body(input), input, commentNodes, isStructure, 'statement.break');
+};
+const statement_continue$351$body = (input: PathInput<CsharpMap, 'statement.continue'>) => {
 	refuseUnheld('statement.continue', input);
 	return 351;
 };
-const statement_empty$353 = (input: PathInput<CsharpMap, 'statement.empty'>) => {
+const statement_continue$351 = (input: PathInput<CsharpMap, 'statement.continue'>) => {
+	return commentedBuild(statement_continue$351$body(input), input, commentNodes, isStructure, 'statement.continue');
+};
+const statement_empty$353$body = (input: PathInput<CsharpMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 353;
 };
-const statement_fixed$355 = (
+const statement_empty$353 = (input: PathInput<CsharpMap, 'statement.empty'>) => {
+	return commentedBuild(statement_empty$353$body(input), input, commentNodes, isStructure, 'statement.empty');
+};
+const statement_fixed$355$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.fixed', 'fixed'>, statement_fixed$Slots>
 ): ReturnType<typeof b.fixedStatement> => {
 	refuseUnheld('statement.fixed', input, ['declaration', 'statements']);
@@ -355106,23 +361298,47 @@ const statement_fixed$355 = (
 				)
 	});
 };
-const statement_goto$582 = (
+const statement_fixed$355 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.fixed', 'fixed'>, statement_fixed$Slots>
+): ReturnType<typeof b.fixedStatement> => {
+	return commentedBuild(statement_fixed$355$body(input), input, commentNodes, isStructure);
+};
+const statement_goto$582$body = (
 	input: PathInput<CsharpMap, 'statement.goto', 'goto'>
 ): ReturnType<typeof b.gotoStatementLabel> => {
 	refuseUnheld('statement.goto', input, ['label']);
 	return b.gotoStatementLabel(statement_goto$582_label(input.label));
 };
-const statement_goto_case$583 = (
+const statement_goto$582 = (
+	input: PathInput<CsharpMap, 'statement.goto', 'goto'>
+): ReturnType<typeof b.gotoStatementLabel> => {
+	return commentedBuild(statement_goto$582$body(input), input, commentNodes, isStructure);
+};
+const statement_goto_case$583$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.goto.case', 'case'>, statement_goto_case$Slots>
 ): ReturnType<typeof b.gotoStatementCase> => {
 	refuseUnheld('statement.goto.case', input, ['expression']);
 	return b.gotoStatementCase(statement_goto_case$583_expression(input.expression));
 };
-const statement_goto_default$584 = (input: PathInput<CsharpMap, 'statement.goto.default'>) => {
+const statement_goto_case$583 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.goto.case', 'case'>, statement_goto_case$Slots>
+): ReturnType<typeof b.gotoStatementCase> => {
+	return commentedBuild(statement_goto_case$583$body(input), input, commentNodes, isStructure);
+};
+const statement_goto_default$584$body = (input: PathInput<CsharpMap, 'statement.goto.default'>) => {
 	refuseUnheld('statement.goto.default', input);
 	return 584;
 };
-const statement_if$376 = (
+const statement_goto_default$584 = (input: PathInput<CsharpMap, 'statement.goto.default'>) => {
+	return commentedBuild(
+		statement_goto_default$584$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'statement.goto.default'
+	);
+};
+const statement_if$376$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.if', 'if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifStatement> => {
 	refuseUnheld('statement.if', input, ['alternative', 'condition', 'statements']);
@@ -355151,7 +361367,12 @@ const statement_if$376 = (
 				: b.block(...(input.alternative ?? []).map(statement_if$376_alternative$1))
 	});
 };
-const statement_import$260 = (
+const statement_if$376 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.if', 'if'>, statement_if$Slots>
+): ReturnType<typeof b.ifStatement> => {
+	return commentedBuild(statement_if$376$body(input), input, commentNodes, isStructure);
+};
+const statement_import$260$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.usingDirective> => {
 	refuseUnheld('statement.import', input, ['argument'], ['global', 'static', 'unsafe'], [], statement_import$lacked);
@@ -355165,7 +361386,12 @@ const statement_import$260 = (
 		unsafe: (input.$modifiers ?? []).includes('unsafe')
 	});
 };
-const statement_labeled$375 = (
+const statement_import$260 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.import', 'import'>, statement_import$Slots>
+): ReturnType<typeof b.usingDirective> => {
+	return commentedBuild(statement_import$260$body(input), input, commentNodes, isStructure);
+};
+const statement_labeled$375$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 ): ReturnType<typeof b.labeledStatement> => {
 	refuseUnheld('statement.labeled', input, ['body', 'label']);
@@ -355174,7 +361400,12 @@ const statement_labeled$375 = (
 		body: input.body === undefined ? missing('statement.labeled.body') : statement_labeled$375_body(input.body)
 	});
 };
-const statement_lock$359 = (
+const statement_labeled$375 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
+): ReturnType<typeof b.labeledStatement> => {
+	return commentedBuild(statement_labeled$375$body(input), input, commentNodes, isStructure);
+};
+const statement_lock$359$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.lock', 'lock'>, statement_lock$Slots>
 ): ReturnType<typeof b.lockStatement> => {
 	refuseUnheld('statement.lock', input, ['statements', 'value']);
@@ -355188,7 +361419,12 @@ const statement_lock$359 = (
 			: b.block(statement_lock$359_statements(statements$first), ...statements$rest.map(statement_lock$359_statements))
 	});
 };
-const statement_loop_counted$356 = (
+const statement_lock$359 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.lock', 'lock'>, statement_lock$Slots>
+): ReturnType<typeof b.lockStatement> => {
+	return commentedBuild(statement_lock$359$body(input), input, commentNodes, isStructure);
+};
+const statement_loop_counted$356$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatement> => {
 	refuseUnheld('statement.loop.counted', input, ['condition', 'increments', 'initializers', 'statements']);
@@ -355229,7 +361465,12 @@ const statement_loop_counted$356 = (
 				)
 	});
 };
-const statement_loop_do_while$352 = (
+const statement_loop_counted$356 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
+): ReturnType<typeof b.forStatement> => {
+	return commentedBuild(statement_loop_counted$356$body(input), input, commentNodes, isStructure);
+};
+const statement_loop_do_while$352$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
 ): ReturnType<typeof b.doStatement> => {
 	refuseUnheld('statement.loop.do_while', input, ['condition', 'statements']);
@@ -355246,7 +361487,12 @@ const statement_loop_do_while$352 = (
 				)
 	});
 };
-const statement_loop_for_each$372 = (
+const statement_loop_do_while$352 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
+): ReturnType<typeof b.doStatement> => {
+	return commentedBuild(statement_loop_do_while$352$body(input), input, commentNodes, isStructure);
+};
+const statement_loop_for_each$372$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.foreachStatement> => {
 	refuseUnheld(
@@ -355278,7 +361524,12 @@ const statement_loop_for_each$372 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const statement_loop_while$377 = (
+const statement_loop_for_each$372 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+): ReturnType<typeof b.foreachStatement> => {
+	return commentedBuild(statement_loop_for_each$372$body(input), input, commentNodes, isStructure);
+};
+const statement_loop_while$377$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
 	refuseUnheld('statement.loop.while', input, ['condition', 'statements'], [], [], statement_loop_while$lacked);
@@ -355295,7 +361546,12 @@ const statement_loop_while$377 = (
 				)
 	});
 };
-const statement_resource$371 = (
+const statement_loop_while$377 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+): ReturnType<typeof b.whileStatement> => {
+	return commentedBuild(statement_loop_while$377$body(input), input, commentNodes, isStructure);
+};
+const statement_resource$371$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.resource', 'resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.usingStatement> => {
 	refuseUnheld('statement.resource', input, ['resources', 'statements'], ['async'], [], statement_resource$lacked);
@@ -355319,7 +361575,12 @@ const statement_resource$371 = (
 		throw new Error('statement.resource.resources holds one value, not ' + (input.resources ?? []).length);
 	throw noFormBuildsError('csharp', 'statement.resource', input, []);
 };
-const statement_return$358 = (
+const statement_resource$371 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.resource', 'resource'>, statement_resource$Slots>
+): ReturnType<typeof b.usingStatement> => {
+	return commentedBuild(statement_resource$371$body(input), input, commentNodes, isStructure);
+};
+const statement_return$358$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
 	refuseUnheld('statement.return', input, ['expression'], [], [], statement_return$lacked);
@@ -355327,11 +361588,25 @@ const statement_return$358 = (
 		input.expression === undefined ? undefined : statement_return$358_expression(input.expression)
 	);
 };
-const statement_return_generator$570 = (input: PathInput<CsharpMap, 'statement.return.generator'>) => {
+const statement_return$358 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.return', 'return'>, statement_return$Slots>
+): ReturnType<typeof b.returnStatement> => {
+	return commentedBuild(statement_return$358$body(input), input, commentNodes, isStructure);
+};
+const statement_return_generator$570$body = (input: PathInput<CsharpMap, 'statement.return.generator'>) => {
 	refuseUnheld('statement.return.generator', input, [], [], [], statement_return_generator$lacked);
 	return 570;
 };
-const statement_switch$552 = (
+const statement_return_generator$570 = (input: PathInput<CsharpMap, 'statement.return.generator'>) => {
+	return commentedBuild(
+		statement_return_generator$570$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'statement.return.generator'
+	);
+};
+const statement_switch$552$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.switch', 'switch'>, statement_switch$Slots>
 ): ReturnType<typeof b.switchStatementParenthesized> => {
 	refuseUnheld('statement.switch', input, ['cases', 'value']);
@@ -355345,7 +361620,12 @@ const statement_switch$552 = (
 			: b.switchBody(statement_switch$552_cases$item(cases$first), ...cases$rest.map(statement_switch$552_cases$item))
 	});
 };
-const statement_switch$553 = (
+const statement_switch$552 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.switch', 'switch'>, statement_switch$Slots>
+): ReturnType<typeof b.switchStatementParenthesized> => {
+	return commentedBuild(statement_switch$552$body(input), input, commentNodes, isStructure);
+};
+const statement_switch$553$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.switch', 'switch'>, statement_switch$Slots>
 ): ReturnType<typeof b.switchStatementTuple> => {
 	refuseUnheld('statement.switch', input, ['cases', 'value']);
@@ -355359,7 +361639,12 @@ const statement_switch$553 = (
 			: b.switchBody(statement_switch$553_cases$item(cases$first), ...cases$rest.map(statement_switch$553_cases$item))
 	});
 };
-const statement_throw$364 = (
+const statement_switch$553 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.switch', 'switch'>, statement_switch$Slots>
+): ReturnType<typeof b.switchStatementTuple> => {
+	return commentedBuild(statement_switch$553$body(input), input, commentNodes, isStructure);
+};
+const statement_throw$364$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.throw', 'throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.throwStatement> => {
 	refuseUnheld('statement.throw', input, ['expression']);
@@ -355367,7 +361652,12 @@ const statement_throw$364 = (
 		input.expression === undefined ? undefined : statement_throw$364_expression(input.expression)
 	);
 };
-const statement_try$365 = (
+const statement_throw$364 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.throw', 'throw'>, statement_throw$Slots>
+): ReturnType<typeof b.throwStatement> => {
+	return commentedBuild(statement_throw$364$body(input), input, commentNodes, isStructure);
+};
+const statement_try$365$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.try', 'try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
 	refuseUnheld('statement.try', input, ['finalizer', 'handlers', 'statements'], [], [], statement_try$lacked);
@@ -355384,13 +361674,23 @@ const statement_try$365 = (
 				: b.finallyClause(b.block(...(input.finalizer ?? []).map(statement_try$365_finalizer)))
 	});
 };
-const type_element_dimension$334 = (
+const statement_try$365 = (
+	input: ArmInput<PathInput<CsharpMap, 'statement.try', 'try'>, statement_try$Slots>
+): ReturnType<typeof b.tryStatement> => {
+	return commentedBuild(statement_try$365$body(input), input, commentNodes, isStructure);
+};
+const type_element_dimension$334$body = (
 	input: ArmInput<PathInput<CsharpMap, 'type.element.dimension'>, type_element_dimension$Slots>
 ): ReturnType<typeof b.arrayRankSpecifier> => {
 	refuseUnheld('type.element.dimension', input, ['lengths'], [], [], type_element_dimension$lacked);
 	return b.arrayRankSpecifier(...(input.lengths ?? []).map(type_element_dimension$334_lengths));
 };
-const type_element_tuple_member$347 = (
+const type_element_dimension$334 = (
+	input: ArmInput<PathInput<CsharpMap, 'type.element.dimension'>, type_element_dimension$Slots>
+): ReturnType<typeof b.arrayRankSpecifier> => {
+	return commentedBuild(type_element_dimension$334$body(input), input, commentNodes, isStructure);
+};
+const type_element_tuple_member$347$body = (
 	input: ArmInput<PathInput<CsharpMap, 'type.element.tuple.member', 'member'>, type_element_tuple_member$Slots>
 ): ReturnType<typeof b.tupleElement> => {
 	refuseUnheld('type.element.tuple.member', input, ['name', 'type']);
@@ -355402,7 +361702,12 @@ const type_element_tuple_member$347 = (
 				: type_element_tuple_member$347_name(input.name)
 	});
 };
-const type_expression_collection_list$332 = (
+const type_element_tuple_member$347 = (
+	input: ArmInput<PathInput<CsharpMap, 'type.element.tuple.member', 'member'>, type_element_tuple_member$Slots>
+): ReturnType<typeof b.tupleElement> => {
+	return commentedBuild(type_element_tuple_member$347$body(input), input, commentNodes, isStructure);
+};
+const type_expression_collection_list$332$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.collection.list', 'list'>,
 		type_expression_collection_list$Slots
@@ -355432,7 +361737,15 @@ const type_expression_collection_list$332 = (
 				)
 	});
 };
-const type_expression_collection_tuple$346 = (
+const type_expression_collection_list$332 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'type.expression.collection.list', 'list'>,
+		type_expression_collection_list$Slots
+	>
+): ReturnType<typeof b.arrayType> => {
+	return commentedBuild(type_expression_collection_list$332$body(input), input, commentNodes, isStructure);
+};
+const type_expression_collection_tuple$346$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.collection.tuple', 'tuple'>,
 		type_expression_collection_tuple$Slots
@@ -355448,7 +361761,15 @@ const type_expression_collection_tuple$346 = (
 		)
 	);
 };
-const type_expression_function_pointer$338 = (
+const type_expression_collection_tuple$346 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'type.expression.collection.tuple', 'tuple'>,
+		type_expression_collection_tuple$Slots
+	>
+): ReturnType<typeof b.tupleType> => {
+	return commentedBuild(type_expression_collection_tuple$346$body(input), input, commentNodes, isStructure);
+};
+const type_expression_function_pointer$338$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.function.pointer', 'function.pointer' | 'pointer'>,
 		type_expression_function_pointer$Slots
@@ -355479,7 +361800,15 @@ const type_expression_function_pointer$338 = (
 		returnType: type_expression_function_pointer$338_returnType(input.returnType)
 	});
 };
-const type_expression_instantiation$328 = (
+const type_expression_function_pointer$338 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'type.expression.function.pointer', 'function.pointer' | 'pointer'>,
+		type_expression_function_pointer$Slots
+	>
+): ReturnType<typeof b.functionPointerType> => {
+	return commentedBuild(type_expression_function_pointer$338$body(input), input, commentNodes, isStructure);
+};
+const type_expression_instantiation$328$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.instantiation', 'instantiation'>,
 		type_expression_instantiation$Slots
@@ -355506,7 +361835,15 @@ const type_expression_instantiation$328 = (
 				)
 	});
 };
-const type_expression_instantiation_nullable$335 = (
+const type_expression_instantiation$328 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'type.expression.instantiation', 'instantiation'>,
+		type_expression_instantiation$Slots
+	>
+): Built$GenericName.Bound => {
+	return commentedBuild(type_expression_instantiation$328$body(input), input, commentNodes, isStructure);
+};
+const type_expression_instantiation_nullable$335$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.instantiation.nullable', 'nullable'>,
 		type_expression_instantiation_nullable$Slots
@@ -355515,7 +361852,15 @@ const type_expression_instantiation_nullable$335 = (
 	refuseUnheld('type.expression.instantiation.nullable', input, ['type']);
 	return b.nullableType(type_expression_instantiation_nullable$335_type(input.type));
 };
-const type_expression_reference$342 = (
+const type_expression_instantiation_nullable$335 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'type.expression.instantiation.nullable', 'nullable'>,
+		type_expression_instantiation_nullable$Slots
+	>
+): ReturnType<typeof b.nullableType> => {
+	return commentedBuild(type_expression_instantiation_nullable$335$body(input), input, commentNodes, isStructure);
+};
+const type_expression_reference$342$body = (
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
 ): ReturnType<typeof b.refType> => {
 	refuseUnheld('type.expression.reference', input, ['type'], ['readonly']);
@@ -355524,7 +361869,12 @@ const type_expression_reference$342 = (
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const type_expression_reference_raw$336 = (
+const type_expression_reference$342 = (
+	input: ArmInput<PathInput<CsharpMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
+): ReturnType<typeof b.refType> => {
+	return commentedBuild(type_expression_reference$342$body(input), input, commentNodes, isStructure);
+};
+const type_expression_reference_raw$336$body = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>,
 		type_expression_reference_raw$Slots
@@ -355533,159 +361883,385 @@ const type_expression_reference_raw$336 = (
 	refuseUnheld('type.expression.reference.raw', input, ['type']);
 	return b.pointerType(type_expression_reference_raw$336_type(input.type));
 };
-const type_inferred$331 = (input: PathInput<CsharpMap, 'type.inferred'>) => {
+const type_expression_reference_raw$336 = (
+	input: ArmInput<
+		PathInput<CsharpMap, 'type.expression.reference.raw', 'raw' | 'reference.raw'>,
+		type_expression_reference_raw$Slots
+	>
+): ReturnType<typeof b.pointerType> => {
+	return commentedBuild(type_expression_reference_raw$336$body(input), input, commentNodes, isStructure);
+};
+const type_inferred$331$body = (input: PathInput<CsharpMap, 'type.inferred'>) => {
 	refuseUnheld('type.inferred', input);
 	return 331;
 };
-const type_primitive$51 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_inferred$331 = (input: PathInput<CsharpMap, 'type.inferred'>) => {
+	return commentedBuild(type_inferred$331$body(input), input, commentNodes, isStructure, 'type.inferred');
+};
+const type_primitive$51$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 51;
 };
-const type_primitive$52 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$51 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$51$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$52$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 52;
 };
-const type_primitive$53 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$52 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$52$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$53$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 53;
 };
-const type_primitive$54 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$53 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$53$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$54$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 54;
 };
-const type_primitive$55 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$54 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$54$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$55$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 55;
 };
-const type_primitive$56 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$55 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$55$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$56$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 56;
 };
-const type_primitive$57 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$56 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$56$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$57$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 57;
 };
-const type_primitive$58 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$57 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$57$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$58$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 58;
 };
-const type_primitive$59 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$58 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$58$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$59$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 59;
 };
-const type_primitive$60 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$59 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$59$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$60$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 60;
 };
-const type_primitive$61 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$60 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$60$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$61$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 61;
 };
-const type_primitive$62 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$61 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$61$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$62$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 62;
 };
-const type_primitive$63 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$62 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$62$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$63$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 63;
 };
-const type_primitive$64 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$63 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$63$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$64$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 64;
 };
-const type_primitive$65 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$64 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$64$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$65$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 65;
 };
-const type_primitive$66 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$65 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$65$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$66$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 66;
 };
-const type_primitive$67 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$66 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$66$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$67$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 67;
 };
-const type_primitive$68 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+const type_primitive$67 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$67$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive$68$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 68;
 };
-const type_primitive_boolean$51 = (input: PathInput<CsharpMap, 'type.primitive.boolean'>) => {
+const type_primitive$68 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$68$body(input), input, commentNodes, isStructure, 'type.primitive');
+};
+const type_primitive_boolean$51$body = (input: PathInput<CsharpMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 51;
 };
-const type_primitive_character$53 = (input: PathInput<CsharpMap, 'type.primitive.character'>) => {
+const type_primitive_boolean$51 = (input: PathInput<CsharpMap, 'type.primitive.boolean'>) => {
+	return commentedBuild(
+		type_primitive_boolean$51$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.boolean'
+	);
+};
+const type_primitive_character$53$body = (input: PathInput<CsharpMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 53;
 };
-const type_primitive_decimal$54 = (input: PathInput<CsharpMap, 'type.primitive.decimal'>) => {
+const type_primitive_character$53 = (input: PathInput<CsharpMap, 'type.primitive.character'>) => {
+	return commentedBuild(
+		type_primitive_character$53$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.character'
+	);
+};
+const type_primitive_decimal$54$body = (input: PathInput<CsharpMap, 'type.primitive.decimal'>) => {
 	refuseUnheld('type.primitive.decimal', input);
 	return 54;
 };
-const type_primitive_floating_float32$56 = (input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) => {
+const type_primitive_decimal$54 = (input: PathInput<CsharpMap, 'type.primitive.decimal'>) => {
+	return commentedBuild(
+		type_primitive_decimal$54$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.decimal'
+	);
+};
+const type_primitive_floating_float32$56$body = (input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 56;
 };
-const type_primitive_floating_float64$55 = (input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) => {
+const type_primitive_floating_float32$56 = (input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) => {
+	return commentedBuild(
+		type_primitive_floating_float32$56$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.floating.float32'
+	);
+};
+const type_primitive_floating_float64$55$body = (input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 55;
 };
-const type_primitive_integral_int16$61 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
+const type_primitive_floating_float64$55 = (input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) => {
+	return commentedBuild(
+		type_primitive_floating_float64$55$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.floating.float64'
+	);
+};
+const type_primitive_integral_int16$61$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 61;
 };
-const type_primitive_integral_int16$65 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
+const type_primitive_integral_int16$61 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
+	return commentedBuild(
+		type_primitive_integral_int16$61$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int16'
+	);
+};
+const type_primitive_integral_int16$65$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 65;
 };
-const type_primitive_integral_int32$57 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
+const type_primitive_integral_int16$65 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
+	return commentedBuild(
+		type_primitive_integral_int16$65$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int16'
+	);
+};
+const type_primitive_integral_int32$57$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 57;
 };
-const type_primitive_integral_int32$63 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
+const type_primitive_integral_int32$57 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
+	return commentedBuild(
+		type_primitive_integral_int32$57$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int32'
+	);
+};
+const type_primitive_integral_int32$63$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 63;
 };
-const type_primitive_integral_int64$58 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
+const type_primitive_integral_int32$63 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
+	return commentedBuild(
+		type_primitive_integral_int32$63$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int32'
+	);
+};
+const type_primitive_integral_int64$58$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 58;
 };
-const type_primitive_integral_int64$64 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
+const type_primitive_integral_int64$58 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
+	return commentedBuild(
+		type_primitive_integral_int64$58$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int64'
+	);
+};
+const type_primitive_integral_int64$64$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 64;
 };
-const type_primitive_integral_int8$52 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
+const type_primitive_integral_int64$64 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
+	return commentedBuild(
+		type_primitive_integral_int64$64$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int64'
+	);
+};
+const type_primitive_integral_int8$52$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 52;
 };
-const type_primitive_integral_int8$60 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
+const type_primitive_integral_int8$52 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
+	return commentedBuild(
+		type_primitive_integral_int8$52$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int8'
+	);
+};
+const type_primitive_integral_int8$60$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 60;
 };
-const type_primitive_integral_size$66 = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
+const type_primitive_integral_int8$60 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
+	return commentedBuild(
+		type_primitive_integral_int8$60$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.int8'
+	);
+};
+const type_primitive_integral_size$66$body = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 66;
 };
-const type_primitive_integral_size$67 = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
+const type_primitive_integral_size$66 = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
+	return commentedBuild(
+		type_primitive_integral_size$66$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.size'
+	);
+};
+const type_primitive_integral_size$67$body = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 67;
 };
-const type_primitive_object$59 = (input: PathInput<CsharpMap, 'type.primitive.object'>) => {
+const type_primitive_integral_size$67 = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
+	return commentedBuild(
+		type_primitive_integral_size$67$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.integral.size'
+	);
+};
+const type_primitive_object$59$body = (input: PathInput<CsharpMap, 'type.primitive.object'>) => {
 	refuseUnheld('type.primitive.object', input);
 	return 59;
 };
-const type_primitive_string$62 = (input: PathInput<CsharpMap, 'type.primitive.string'>) => {
+const type_primitive_object$59 = (input: PathInput<CsharpMap, 'type.primitive.object'>) => {
+	return commentedBuild(
+		type_primitive_object$59$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.object'
+	);
+};
+const type_primitive_string$62$body = (input: PathInput<CsharpMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 62;
 };
-const type_primitive_void$68 = (input: PathInput<CsharpMap, 'type.primitive.void'>) => {
+const type_primitive_string$62 = (input: PathInput<CsharpMap, 'type.primitive.string'>) => {
+	return commentedBuild(
+		type_primitive_string$62$body(input),
+		input,
+		commentNodes,
+		isStructure,
+		'type.primitive.string'
+	);
+};
+const type_primitive_void$68$body = (input: PathInput<CsharpMap, 'type.primitive.void'>) => {
 	refuseUnheld('type.primitive.void', input);
 	return 68;
 };
-const type_scoped$344 = (
+const type_primitive_void$68 = (input: PathInput<CsharpMap, 'type.primitive.void'>) => {
+	return commentedBuild(type_primitive_void$68$body(input), input, commentNodes, isStructure, 'type.primitive.void');
+};
+const type_scoped$344$body = (
 	input: ArmInput<PathInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
 ): ReturnType<typeof b.scopedType> => {
 	refuseUnheld('type.scoped', input, ['type']);
 	return b.scopedType(type_scoped$344_type(input.type));
+};
+const type_scoped$344 = (
+	input: ArmInput<PathInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
+): ReturnType<typeof b.scopedType> => {
+	return commentedBuild(type_scoped$344$body(input), input, commentNodes, isStructure);
 };
 const argument_input = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.input'>, argument_input$Slots>
@@ -360649,15 +367225,18 @@ function identifier(input: PathInput<CsharpMap, 'identifier'> | identifier$Name,
 	refuseOtherPath('identifier', one, true);
 	refuseUnheld('identifier', one, ['$value']);
 	if (typeof one === 'string') return identifier_simple(one);
-	if (typeof one.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: one.$value });
+	if (typeof one.$value === 'string')
+		return identifier_simple({ $path: 'identifier.simple', $value: one.$value, $trivia: one.$trivia });
 	throw noFormBuildsError('csharp', 'identifier', one, []);
 }
 
 const literal_boolean = (input: PathInput<CsharpMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
-	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
-	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	if (input.$value === true)
+		return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value, $trivia: input.$trivia });
+	if (input.$value === false)
+		return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('csharp', 'literal.boolean', input, []);
 };
 counted(literal_boolean, 1);
@@ -360665,12 +367244,302 @@ const literal_number = (input: PathInput<CsharpMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
-		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
+		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value, $trivia: input.$trivia });
 	if (typeof input.$value === 'number')
-		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
+		return literal_number_float({ $path: 'literal.number.float', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('csharp', 'literal.number', input, []);
 };
 counted(literal_number, 1);
+const readsAsDoc_comment_line = (text: string) => {
+	return text.startsWith('/') && !text.startsWith('//');
+};
+const readsAsDoc_comment_block = (text: string) => {
+	const whole = text + '*/';
+	return whole.startsWith('*') && !whole.startsWith('**') && !whole.startsWith('*/');
+};
+const isStructure = (kind: number) => {
+	switch (kind) {
+		case 1:
+		case 37:
+		case 44:
+		case 51:
+		case 52:
+		case 53:
+		case 54:
+		case 55:
+		case 56:
+		case 57:
+		case 58:
+		case 59:
+		case 60:
+		case 61:
+		case 62:
+		case 63:
+		case 64:
+		case 65:
+		case 66:
+		case 67:
+		case 68:
+		case 87:
+		case 135:
+		case 137:
+		case 140:
+		case 141:
+		case 210:
+		case 211:
+		case 212:
+		case 213:
+		case 214:
+		case 215:
+		case 216:
+		case 223:
+		case 224:
+		case 225:
+		case 226:
+		case 227:
+		case 228:
+		case 229:
+		case 230:
+		case 231:
+		case 232:
+		case 233:
+		case 244:
+		case 247:
+		case 256:
+		case 259:
+		case 260:
+		case 261:
+		case 262:
+		case 267:
+		case 268:
+		case 270:
+		case 272:
+		case 277:
+		case 278:
+		case 280:
+		case 285:
+		case 287:
+		case 289:
+		case 291:
+		case 292:
+		case 293:
+		case 296:
+		case 297:
+		case 299:
+		case 300:
+		case 301:
+		case 302:
+		case 304:
+		case 305:
+		case 307:
+		case 310:
+		case 311:
+		case 312:
+		case 314:
+		case 316:
+		case 319:
+		case 320:
+		case 321:
+		case 322:
+		case 325:
+		case 327:
+		case 328:
+		case 331:
+		case 332:
+		case 334:
+		case 335:
+		case 336:
+		case 338:
+		case 340:
+		case 342:
+		case 344:
+		case 346:
+		case 347:
+		case 349:
+		case 350:
+		case 351:
+		case 352:
+		case 353:
+		case 355:
+		case 356:
+		case 358:
+		case 359:
+		case 364:
+		case 365:
+		case 366:
+		case 370:
+		case 371:
+		case 372:
+		case 375:
+		case 376:
+		case 377:
+		case 378:
+		case 379:
+		case 382:
+		case 384:
+		case 385:
+		case 386:
+		case 387:
+		case 388:
+		case 391:
+		case 392:
+		case 393:
+		case 394:
+		case 395:
+		case 396:
+		case 398:
+		case 403:
+		case 404:
+		case 407:
+		case 408:
+		case 409:
+		case 411:
+		case 415:
+		case 416:
+		case 417:
+		case 419:
+		case 421:
+		case 423:
+		case 424:
+		case 425:
+		case 426:
+		case 427:
+		case 428:
+		case 430:
+		case 432:
+		case 433:
+		case 434:
+		case 439:
+		case 441:
+		case 442:
+		case 444:
+		case 445:
+		case 446:
+		case 447:
+		case 450:
+		case 451:
+		case 452:
+		case 454:
+		case 455:
+		case 456:
+		case 457:
+		case 460:
+		case 461:
+		case 462:
+		case 463:
+		case 464:
+		case 466:
+		case 467:
+		case 468:
+		case 469:
+		case 470:
+		case 471:
+		case 472:
+		case 473:
+		case 474:
+		case 475:
+		case 480:
+		case 483:
+		case 529:
+		case 532:
+		case 537:
+		case 540:
+		case 541:
+		case 542:
+		case 543:
+		case 546:
+		case 547:
+		case 548:
+		case 549:
+		case 551:
+		case 552:
+		case 553:
+		case 554:
+		case 555:
+		case 556:
+		case 557:
+		case 559:
+		case 560:
+		case 561:
+		case 562:
+		case 563:
+		case 564:
+		case 565:
+		case 566:
+		case 568:
+		case 569:
+		case 570:
+		case 572:
+		case 573:
+		case 576:
+		case 577:
+		case 578:
+		case 579:
+		case 580:
+		case 581:
+		case 582:
+		case 583:
+		case 584:
+		case 586:
+		case 637:
+			return true;
+		default:
+			return false;
+	}
+};
+const commentNodes = (comment: any) => {
+	if (comment.$path === undefined) return [comment];
+	switch (comment.$path) {
+		case 'comment.line':
+			return [comment_line(comment)];
+		case 'comment.block':
+			return firstWritten(
+				() => [comment_block(comment)],
+				() =>
+					blockLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.line.doc':
+			return firstWritten(
+				() => [comment_line_doc(comment)],
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+				() =>
+					commentLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.block.doc':
+			return firstWritten(
+				() => [comment_block_doc(comment)],
+				() =>
+					blockLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.line.doc.inner':
+			return firstWritten(
+				() => [comment_line_doc({ $path: 'comment.line.doc', $value: comment.$value })],
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+				() =>
+					commentLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.block.doc.inner':
+			return firstWritten(
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
+				() =>
+					blockLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
+			);
+		case 'comment.html':
+			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
+		default:
+			return unbuilt('$trivia', comment);
+	}
+};
 export const portableBuild = {
 	argument: {
 		input: argument_input as StatedBuild<typeof argument_input, CsharpMap, 'argument.input'>,

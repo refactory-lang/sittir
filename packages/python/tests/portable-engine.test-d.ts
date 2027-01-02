@@ -1,7 +1,7 @@
 import { describe, expectTypeOf, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
 import type { ParseOptions, PortableCarry, Rendered, WithFeatures } from '@semmetree/types';
-import type { File, ReadOf } from '@semmetree/types/vocabulary';
+import type { CommentStructure, Read, ReadOf } from '@semmetree/types/vocabulary';
 import typescript from '@semmetree/typescript';
 import python from '../src/index.ts';
 import type { PortableIs, PortableKinds } from '../src/portable/index.ts';
@@ -23,7 +23,14 @@ describe('the portable surface', async () => {
 	});
 
 	it('parses source into the whole file as the map types it', () => {
-		expectTypeOf(engine.parse).toEqualTypeOf<(source: string | Uint8Array, options?: ParseOptions) => File<PythonMap>>();
+		expectTypeOf(engine.parse).toEqualTypeOf<(source: string | Uint8Array, options?: ParseOptions) => Read<PythonMap, 'file'>>();
+		expectTypeOf(engine.parse('').$trivia?.inner).toEqualTypeOf<readonly CommentStructure[] | undefined>();
+	});
+
+	it('takes a comment structure only at a path a comment has', () => {
+		engine.build.file({ statements: [], $trivia: { inner: [{ $path: 'comment.line', $value: 'a' }] } });
+		// @ts-expect-error no comment has this path, so no build could write it
+		engine.build.file({ statements: [], $trivia: { inner: [{ $path: 'comment.typo', $value: 'a' }] } });
 	});
 
 	it("projects a node of its language, and reports each node it keeps", () => {

@@ -21,7 +21,7 @@ import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { UtilsEmitInput } from './inputs/utils.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { addressTablesFor, optionsEmitInput } from './options.ts';
-import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
+import { collectSitePreferences, type SitePreference } from '../compiler/model/site-preferences.ts';
 import { isEmitInput } from './is.ts';
 import type { IsEmitInput } from './inputs/guards.ts';
 import { nodeTestsEmitInput } from './test.ts';
@@ -88,6 +88,7 @@ export interface EmitAllResult {
 	renderModule?: RenderModuleDraft;
 	rootTreeTypeName?: string;
 	kindEntries: readonly KindEnumEntry[];
+	sitePreferences: readonly SitePreference[];
 }
 
 type RenderModuleEmission = { tag: 'emit'; validGrammar: GrammarName } | { tag: 'skip' };
@@ -298,7 +299,8 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		slots,
 		renderModule,
 		rootTreeTypeName: wrapEmitter.rootTreeTypeName,
-		kindEntries
+		kindEntries,
+		sitePreferences
 	};
 }
 

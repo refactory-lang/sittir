@@ -78,6 +78,7 @@ const armsOf = (read: PortableReadTable, querySlots: SlotTable, table: PortableB
 			modifiers: Object.fromEntries(Object.entries(read.modifiers[arm.kind] ?? {}).flatMap(([modifier, plan]) => (plan === null ? [] : [[modifier, plan]]))),
 			facts: read.facts[arm.kind] ?? [],
 			textBuilt: textBuilt(table, arm),
+			...(table.commentTexts?.[path]?.[arm.kind] === undefined ? {} : { commentText: table.commentTexts[path]![arm.kind]! }),
 			heldSlots,
 			tested: testedSlots(read, querySlots, path, arm.kind)
 		}));

@@ -993,6 +993,49 @@ pub trait Backing<G: EngineGrammar>: Sized {
         crate::layout::StoredLayout { slots: count(slots) }
     }
 
+    /// The nodes under `index` and `index` itself, in pre-order, that may
+    /// hold a side: every one, unless the backer can name fewer without
+    /// asking each.
+    ///
+    /// # Errors
+    ///
+    /// What the walk of the nodes under `index` refuses.
+    fn side_candidates(&self, index: NodeIndex) -> Result<Vec<Kid>, String> {
+        let mut nodes = self.nodes();
+        let mut found = vec![nodes.kid(index)];
+        self.each_descendant_under(&mut nodes, index, false, &[], None, None, u32::MAX, None, &mut |_, _, item| {
+            if let Descendant::Node(kid) = item {
+                found.push(kid);
+            }
+        })?;
+        Ok(found)
+    }
+
+    /// The byte spans, as `[start, end, …]` in pre-order, of the node at
+    /// `index` and of each node under it that holds a comment or `ERROR` on a
+    /// side of its own or of a unit child. A side of layout alone is none.
+    ///
+    /// # Errors
+    ///
+    /// What the walk of the nodes under `index` refuses.
+    fn side_owners_under(&self, index: NodeIndex) -> Result<Vec<u32>, String> {
+        let found = self.side_candidates(index)?;
+        let mut lookups = lookups(self);
+        let ctx = self.read_ctx();
+        let mut owners = Vec::new();
+        for kid in found {
+            if self.holds_no_side(kid.index) {
+                continue;
+            }
+            let own = [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].into_iter().any(|side| !lookups.seated(kid.index, side, false).is_empty());
+            if own || !self.unit_sides(kid.index).is_empty() {
+                let span = ctx.span_at(kid.index, kid.span());
+                owners.extend([span.start, span.end]);
+            }
+        }
+        Ok(owners)
+    }
+
     /// The entries of `side` of the node at `index`, each as a value. An
     /// extra is its coordinate, an
     /// `ERROR` its kind and source text, and a layout run its whitespace
@@ -1031,6 +1074,29 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     const KEEPS_BLANK_ROWS: bool = true;
     const PLACED_AT_PARSE: bool = false;
     const OVER_RECORDS: bool = false;
+
+    /// The nodes the placement gave an entry, and their parents, which hold
+    /// the sides of their unit children; none for a source that holds no
+    /// extra. Only the layout owners around the extras and `ERROR`s are
+    /// placed.
+    fn side_candidates(&self, index: NodeIndex) -> Result<Vec<Kid>, String> {
+        let (entries, holds_extra) = self.entries_met();
+        if !holds_extra {
+            return Ok(Vec::new());
+        }
+        let grammar = self.grammar;
+        self.trivia.place_around(crate::trivia_table::Source { nodes: &mut self.nodes(), routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at), separates: &|list: &Kid, child: &Kid| grammar.separates(list, child) }, &entries);
+        let placement = &self.trivia;
+        let mut nodes = self.nodes();
+        let under = nodes.kid(index);
+        let within = under.index..under.index + under.count;
+        let mut held = std::collections::BTreeSet::new();
+        for ((at, _), _) in placement.tables().flat_map(crate::trivia_table::Table::sides) {
+            held.insert(at);
+            held.extend(nodes.parent(at));
+        }
+        Ok(held.into_iter().filter(|at| within.contains(at)).map(|at| nodes.kid(at)).collect())
+    }
 
     fn grammar(&self) -> G {
         self.grammar
@@ -1157,6 +1223,15 @@ pub struct Records<'a, G: EngineGrammar> {
 
 #[cfg(feature = "arena")]
 impl<G: EngineGrammar> Records<'_, G> {
+    /// `Backing::side_owners_under`.
+    ///
+    /// # Errors
+    ///
+    /// As `Backing::side_owners_under`.
+    pub fn side_owners(&self, index: NodeIndex) -> Result<Vec<u32>, String> {
+        Backing::side_owners_under(self, index)
+    }
+
     /// The id this call gives the node `name` names; none for a name no
     /// record of the source holds a node of.
     #[must_use]
@@ -1804,8 +1879,39 @@ impl<G: EngineGrammar> ParsedTree<G> {
     pub fn error_regions(&self) -> Vec<ErrorRegion> {
         error_regions(&mut self.tree_nodes())
     }
-}
 
+    /// `Backing::side_owners_under` of the root.
+    ///
+    /// # Errors
+    ///
+    /// As `side_owners_under`.
+    pub fn side_owners(&self) -> Result<Vec<u32>, String> {
+        Backing::side_owners_under(self, NodeIndex::ROOT)
+    }
+
+    /// The extras and `ERROR`s no other of them holds, in pre-order, and
+    /// whether one is an extra.
+    fn entries_met(&self) -> (Vec<NodeIndex>, bool) {
+        let (mut met, mut holds_extra) = (Vec::new(), false);
+        let mut cursor = self.tree().walk();
+        loop {
+            let node = cursor.node();
+            let entry = node.is_extra() || crate::nodes::shown_as_error(crate::read::display_id(&node));
+            if entry {
+                met.push(crate::read::index_of(&cursor));
+                holds_extra |= node.is_extra();
+            }
+            if !entry && cursor.goto_first_child() {
+                continue;
+            }
+            while !cursor.goto_next_sibling() {
+                if !cursor.goto_parent() {
+                    return (met, holds_extra);
+                }
+            }
+        }
+    }
+}
 
 impl<G: EngineGrammar> ParsedTree<G> {
     /// The node at `index` read into `T`, `depth` levels down, seating no
@@ -2858,6 +2964,7 @@ impl<G: EngineGrammar> Engine<G> {
         };
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options).with_missing(&missing);
+        let mut extras = false;
         let root = if root.is_error() {
             let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
                 Ok(root) => Some(root),
@@ -2874,13 +2981,14 @@ impl<G: EngineGrammar> Engine<G> {
             if let Some(kept) = kept {
                 kept.extend_from_slice(&placed);
             }
+            extras = !placed.is_empty();
             if let Err(refusal) = Self::place_extras(grammar, &self.options, &self.written, &mut writer, placed, apart) {
                 return Err(Self::given_back(refusal.to_string(), writer.abandon(entry)));
             }
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         };
-        Ok(ParsedRecords { root, source: entry, read, allocation, errors })
+        Ok(ParsedRecords { root, source: entry, read, allocation, errors, extras })
     }
 
     /// Parses `source` twice, as a tree and as the records a read of it
@@ -2923,8 +3031,8 @@ impl<G: EngineGrammar> Engine<G> {
 /// What an arena parse leaves: the root's record, none for a root its
 /// reader writes none for, the source's entry, the read's own side record,
 /// whose one count the root's holder gives back with the root's, the
-/// allocation identity of the chunk that holds it, and the parse's `ERROR`
-/// and `MISSING` regions.
+/// allocation identity of the chunk that holds it, the parse's `ERROR`
+/// and `MISSING` regions, and whether the read placed any extra.
 #[cfg(feature = "arena")]
 #[derive(Debug)]
 pub struct ParsedRecords {
@@ -2933,6 +3041,7 @@ pub struct ParsedRecords {
     pub read: crate::arena::Address,
     pub allocation: crate::arena::AllocationIdentity,
     pub errors: Vec<ErrorRegion>,
+    pub extras: bool,
 }
 
 #[cfg(feature = "arena")]
@@ -3970,6 +4079,19 @@ mod tests {
         assert_eq!(tree.trivia.heap_bytes(), tree.trivia.walked_bytes(), "some layout owners placed");
         let _ = tree.placed_trivia();
         assert_eq!(tree.trivia.heap_bytes(), tree.trivia.walked_bytes(), "every layout owner placed");
+    }
+
+    #[test]
+    fn a_tree_names_the_owners_a_full_placement_gives_and_places_only_around_its_comments() {
+        let plain = "fn plain(a: u8) -> u8 {\n    let x = [a, 2, 3];\n    x.len();\n    a\n}\n".repeat(8);
+        let source = format!("// a\nfn f() {{\n    let v = [\n        1, // b\n        /* c */ 2,\n    ];\n    g(/* d */)\n        .h(); // e\n}}\n{plain}mod m {{\n    fn b() -> u8 {{ 0 }} // f\n    // g\n}}\n");
+        let (around, _) = parsed(&source);
+        let owners = around.side_owners().expect("owners");
+        let (whole, _) = parsed(&source);
+        let _ = whole.placed_trivia();
+        assert_ne!(owners, [] as [u32; 0]);
+        assert_eq!(owners, whole.side_owners().expect("owners"));
+        assert!(around.trivia.steps() < whole.trivia.steps(), "{} of {} children stepped through", around.trivia.steps(), whole.trivia.steps());
     }
 
     #[test]

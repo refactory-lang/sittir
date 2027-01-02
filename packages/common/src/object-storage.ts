@@ -1,7 +1,7 @@
 import type { AnyUntypedNode, ByteSpan, CommitScope, NodeCoordinate, UnitSidesWire } from '@semmetree/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { ListChange, type DraftPlace } from './draft-list.ts';
-import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
+import { admitChild, pendingLeaves, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
 	dataOf,
@@ -242,6 +242,7 @@ export class ObjectStorage {
 		const moved = this.#movedCount;
 		const claims = this.#claims.length;
 		const notedLeaves = this.#notedLeafCount;
+		const commented = pendingLeaves.length;
 		const staged = this.#staged.length;
 		if (this.#scopes === 0) this.time++;
 		this.#scopes++;
@@ -256,6 +257,7 @@ export class ObjectStorage {
 			if (this.#scopes === 1 && this.#staged.length > 0) for (const { table, holder, from } of this.#staged.splice(0)) table.settle(holder, from, holder);
 			return built;
 		} catch (error) {
+			pendingLeaves.length = commented;
 			for (const { table, holder } of this.#staged.splice(staged)) table.drop(holder);
 			this.#claims.length = claims;
 			this.#settleNotedLeaves(notedLeaves, false);
@@ -321,6 +323,10 @@ export class ObjectStorage {
 			const { held } = start;
 			if (held !== undefined && !(held instanceof WeakRef)) this.#hold(start, held);
 		}
+	}
+
+	get building(): boolean {
+		return this.#scopes > 0;
 	}
 
 	refuseUpdateInBuild(): void {
@@ -767,6 +773,17 @@ export class ObjectStorage {
 			});
 			data.$_layout = layout;
 		});
+	}
+
+	writePlacedSides(place: LeafPlace, sides: TriviaSides<unknown>): void {
+		const { data, steps } = this.leafRoute(place);
+		let held: unknown = data;
+		for (const step of steps) {
+			const cell = cellAt(held as NodeData, step, undefined)!;
+			held = (cell.holder as Readonly<Record<PropertyKey, unknown>>)[cell.key];
+		}
+		const { holder, at, item } = place;
+		this.writeSides(this.#handle!.view(held as NodeData, this.#handle, linked(holder as ObjectLink, at as string, item)) as Held, sides);
 	}
 
 	writeUnitSides(node: Held, units: readonly UnitSidesWire[]): void {
