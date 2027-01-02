@@ -1,8 +1,10 @@
 import { entriesHolding, readableEntries } from '../../../bindings/read-entries.ts';
+import { liesUnder } from '@semmetree/model/path-facts';
 import type { PlanItems } from '@semmetree/model/plan-holds';
 import type { PortableCondition } from '@semmetree/model/portable-read-table';
 import type { QueryPlan, QuerySubject } from '@semmetree/types';
 import type { ReadEntry } from '../../../bindings/routes.ts';
+import { namesOnly } from '../../../bindings/vocabulary.ts';
 import { emitShapeFailures, type EmitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, isUnresolvedRef, type NodeRef } from '../../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
@@ -155,7 +157,7 @@ type Readable = ReturnType<typeof readableOf>[number];
 export const readableOf = (list: readonly ReadEntry[], readTest: PortableMapInput['readTest']) =>
 	readableEntries(list.map((entry) => ({ entry, path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) })));
 
-function coverageOf(kind: string, base: Readable, readable: readonly Readable[], nodeMap: NodeMap): Covering {
+function coverageOf(kind: string, base: Readable, readable: readonly Readable[], nodeMap: NodeMap, whole: boolean): Covering {
 	let cases: readonly Case[];
 	try {
 		cases = casesOf(kind, nodeMap, testedOf(readable.flatMap(({ test }) => test)));
@@ -166,10 +168,11 @@ function coverageOf(kind: string, base: Readable, readable: readonly Readable[],
 	if (cases.length === 0) return { cases: 0, uncovered: [`${kind} has no case its slots allow`], overlapping: [] };
 	const uncovered: string[] = [];
 	const overlapping: string[] = [];
+	const covers = (path: string | undefined): boolean => path !== base.path && (!whole || (path !== undefined && liesUnder(path, base.path)));
 	for (const value of cases)
 		try {
 			const read = [...new Set(entriesHolding(readable, value, caseItems).map(({ path }) => path))];
-			if (read[0] === base.path) uncovered.push(describe(value));
+			if (!covers(read[0])) uncovered.push(describe(value));
 			if (read.filter((path) => path !== base.path).length > 1) overlapping.push(`${describe(value)} reads as ${read.join(' and ')}`);
 		} catch (error) {
 			if (!(error instanceof Undecided)) throw error;
@@ -178,7 +181,7 @@ function coverageOf(kind: string, base: Readable, readable: readonly Readable[],
 	return { cases: cases.length, uncovered, overlapping };
 }
 
-export function familyCoverageOf({ routes, nodeMap, table, readTest, kindEntries }: Pick<PortableMapInput, 'routes' | 'nodeMap' | 'table' | 'readTest' | 'kindEntries'>): readonly FamilyCoverage[] {
+export function familyCoverageOf({ routes, input, nodeMap, table, readTest, kindEntries }: Pick<PortableMapInput, 'routes' | 'input' | 'nodeMap' | 'table' | 'readTest' | 'kindEntries'>): readonly FamilyCoverage[] {
 	const out: FamilyCoverage[] = [];
 	const refused: EmitShapeFailure[] = [];
 	for (const [kind, list] of [...routes.readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
@@ -190,7 +193,7 @@ export function familyCoverageOf({ routes, nodeMap, table, readTest, kindEntries
 			if (arms.some((arm) => arm.kind === id)) continue;
 			const refinements = [...new Set(readable.flatMap(({ path, refines }) => (refines.includes(base.path) ? [path] : [])))].sort();
 			if (arms.length > 0 && refinements.length === 0) continue;
-			const { cases, uncovered, overlapping } = coverageOf(kind, base, readable, nodeMap);
+			const { cases, uncovered, overlapping } = coverageOf(kind, base, readable, nodeMap, namesOnly(input.vocabulary, base.entry.claim));
 			if (arms.length > 0 && uncovered.length > 0) continue;
 			if (uncovered.length > 0)
 				refused.push({

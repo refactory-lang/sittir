@@ -82,6 +82,7 @@ export namespace Type {
 		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	export namespace Primitive {
+		export type Unique<G extends GrammarMap> = V.Type.Expression.Unary.Unique<G>;
 		export namespace Integral {
 			// claimed by t
 			export type Big<G extends GrammarMap> = Text<G, 'type.primitive.integral.big'>;

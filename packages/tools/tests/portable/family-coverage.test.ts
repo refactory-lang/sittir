@@ -94,7 +94,7 @@ describe('a family path no build takes', () => {
 				})
 			);
 			const readEntries = new Map([...routes.readEntries].map(([kind, list]) => [kind, kind === 'binary_operator' ? list.filter((entry) => entry.vocab !== 'expression.binary.arithmetic.add') : list]));
-			expect(() => familyCoverageOf({ routes: { ...routes, readEntries }, nodeMap, table: pythonTable, readTest: (entry) => tests.get(entry)!, kindEntries: collectKindEntries(nodeMap, generatedIdTables) })).toThrow(
+			expect(() => familyCoverageOf({ routes: { ...routes, readEntries }, input: input!, nodeMap, table: pythonTable, readTest: (entry) => tests.get(entry)!, kindEntries: collectKindEntries(nodeMap, generatedIdTables) })).toThrow(
 				'portable-family-uncovered: binary_operator reads as expression.binary, a path no build takes, when no refinement of it holds: binary_operator { operator: "+" }'
 			);
 		},

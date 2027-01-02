@@ -1,5 +1,5 @@
 import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
-import { byCodepoint, compositionOf, declaredModifiers, headOf, isDefaultForm, takesLists, textKind, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, declaredModifiers, headOf, isDefaultForm, namesOnly, takesLists, textKind, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -122,7 +122,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), headOf: (path) => headOf(input.vocabulary, path), isDefault: (claim) => isDefaultForm(input.vocabulary, claim), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), headOf: (path) => headOf(input.vocabulary, path), isDefault: (claim) => isDefaultForm(input.vocabulary, claim), namesOnly: (claim) => namesOnly(input.vocabulary, claim), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
 	const textsOf = fixedTextsOf(fixedText, literals, kindIdOf, claimedTextsOf(build.table));
 	const namedKinds = [...routes.readEntries.keys(), ...nodeMap.nodes.keys()];
 	const kindNames = new Map(namedKinds.toReversed().flatMap((kind) => { const id = typeOf(kind); return id === undefined ? [] : [[id, kind] as const]; }));
@@ -141,7 +141,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	});
 	if (uncovered.length > 0)
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
-	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
+	const coverage = familyCoverageOf({ routes, input, nodeMap, table: build.table, readTest, kindEntries });
 	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	const table = withHeldSlots(build.table, map.slots);
 	return {

@@ -349,7 +349,7 @@ export const pathOf233 = (node: any): any => {
 	if (held6) return 'expression.collection.struct';
 	const held7 = holds2(node_type_items);
 	if (held7) return 'expression.collection.struct';
-	return undefined;
+	return 'expression.collection';
 };
 
 export const pathOf238 = (node: any): any => {

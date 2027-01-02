@@ -562,6 +562,56 @@ describe('canonicalFacts', () => {
 		]);
 	});
 
+	it('reads a claim on an alias, or beneath one, as the target, and keeps the path the claim named', async () => {
+		const vocabulary = await vocabularyIn(
+			"export interface Declaration<G, K = 'declaration'> { readonly $path: K; }",
+			'export namespace Declaration {',
+			"\texport interface Struct<G, K = 'declaration.struct'> extends SubKindOf<V.Declaration<G>> { readonly $path: K; readonly packed?: Modifier; }",
+			'\texport namespace Struct {',
+			"\t\texport interface Public<G, K = 'declaration.struct.public'> extends SubKindOf<V.Declaration.Struct<G>> { readonly $path: K; }",
+			'\t}',
+			"\texport interface Definition<G, K = 'declaration.definition'> extends SubKindOf<V.Declaration<G>> { readonly $path: K; }",
+			'\texport namespace Definition {',
+			'\t\texport type Struct<G extends GrammarMap> = V.Declaration.Struct.Any<G>;',
+			'\t}',
+			'\texport namespace Member {',
+			'\t\texport type Definition<G extends GrammarMap> = V.Declaration.Definition.Any<G>;',
+			'\t}',
+			'}'
+		);
+		const written = ['declaration.definition', 'declaration.definition.struct', 'declaration.definition.struct.public', 'declaration.definition.struct.packed', 'declaration.member.definition.struct', 'declaration.struct'];
+		const facts: BindingFacts = { claims: written.map((vocab) => ({ ...claim(vocab), kind: 'type_spec' })), slots: [], containers: [], templates: [{ vocabs: ['declaration.definition.struct'], target: 'type_spec', template: '', holes: [], match: '^$' }], unclaimed: [] };
+		const spec: ModelNode = { kind: 'type_spec', modelType: 'branch', unit: false, layout: false, seated: false, anon: false, hidden: false, clone: false, slots: [], subtypes: [], defaultSubtype: null, elementKinds: [], enumMembers: [], text: null, pattern: null, variantOf: null, splitFrom: null, aliasStorage: null, interiorPart: null, textLeavesThrough: [], shownAs: [], spells: [] };
+		const canonical = canonicalFacts(facts, vocabulary, new Map([['type_spec', spec]]));
+		expect(canonical.claims.map(({ vocab, named }) => [vocab, named])).toEqual([
+			['declaration.definition', undefined],
+			['declaration.struct', 'declaration.definition.struct'],
+			['declaration.struct.public', 'declaration.definition.struct.public'],
+			['declaration.struct.packed', 'declaration.definition.struct.packed'],
+			['declaration.struct', 'declaration.member.definition.struct'],
+			['declaration.struct', undefined]
+		]);
+		expect(canonical.templates.map(({ vocabs }) => vocabs)).toEqual([['declaration.struct']]);
+	});
+
+	it('reads an alias before a synonym that is spelled alike', async () => {
+		const vocabulary = await vocabularyFiles({
+			'declaration.ts': [
+				...SYNONYM_KINDS,
+				'export namespace Declaration {',
+				'\texport namespace Parameter {',
+				'\t\texport type Self<G extends GrammarMap> = V.Declaration.Method<G>;',
+				'\t}',
+				'}',
+				'export interface DeclarationSynonyms {',
+				"\treadonly receiver: 'self';",
+				'}'
+			]
+		});
+		const facts: BindingFacts = { claims: [claim('declaration.parameter.self')], slots: [], containers: [], templates: [], unclaimed: [] };
+		expect(canonicalFacts(facts, vocabulary, new Map()).claims.map(({ vocab, named }) => [vocab, named])).toEqual([['declaration.method', 'declaration.parameter.self']]);
+	});
+
 	it("hands on canonical claim paths, template paths and modifier captures, so resolveModifiers reads canonical names", async () => {
 		const vocabulary = await synonymVocabulary();
 		const facts: BindingFacts = {

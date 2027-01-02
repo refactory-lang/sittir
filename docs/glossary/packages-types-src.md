@@ -3818,6 +3818,14 @@ The parameter's member under Go's declarations: `names`, the identifiers declare
 
 The `Type` namespace of Go's declarations. Its `Definition` kind, `declaration.type.definition`, is a type definition, a new named type (Go's `type Celsius float64`): `name`, optional `typeParameters`, and the type it is defined as in `value`, as go/ast's `TypeSpec` without `Assign`. Its refinements `.public` and `.private` say whether the name starts with an upper-case letter, as a struct's do. Its `List` kind, `declaration.type.list`, is a type declaration with its specs in `declarators`, each a definition, an alias, a struct or an interface (Go's `type ( A int; B = C )`), as go/ast's `GenDecl`.
 
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Type::Definition::Interface`
+
+The alias `declaration.type.definition.interface`, of `declaration.type.interface`: `type B interface { … }` is a type definition in go's specification.
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Type::Definition::Struct`
+
+The alias `declaration.type.definition.struct`, of `declaration.type.struct`: `type B struct { … }` is a type definition in go's specification.
+
 ### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::TypeParameter`
 
 The type parameter's member under Go's declarations: `names`, the type parameters declared together with one constraint (Go's `[K, V any]`).
@@ -3865,6 +3873,10 @@ The `Binary` namespace of Go's expressions. Its `Bitwise` namespace holds `expre
 ### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Collection`
 
 The `Collection` namespace of Go's expressions. Its `Elided` kind, `expression.collection.elided`, is a composite literal written without its type inside another one (Go's `{1, 2}` in `[][]int{{1, 2}}`), its elements in `elements`; "elided" is the Go spec's word, and go/ast holds it as a `CompositeLit` with no type. Its `Map` member adds `type` to `expression.collection.map`, the type a map literal names.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Composite`
+
+The alias `expression.composite`, of `expression.collection`: a composite literal, go/ast's `CompositeLit`, is a list, a map or a struct. It is an alias of a namespace, so a claim on it only names the kind.
 
 ### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Slice`
 
@@ -4001,6 +4013,14 @@ The java-patterns pattern of the vocabulary.
 ### `packages/types/src/vocabulary/features/java-patterns/pattern.ts::Pattern::Declaration`
 
 The `Declaration` namespace of Java's patterns, beneath `pattern.declaration`. Its `Variable.Constant` kind, `pattern.declaration.variable.constant`, is a type pattern declared `final` (Java's `final String s`). The namespace declares no slots of its own.
+
+### `packages/types/src/vocabulary/features/java-types/index.ts::JavaTypes`
+
+Java's types: `char` is one of its integral types (`type.primitive.integral.character`). Rust's `char` is no integer, so rust doesn't compose the feature.
+
+### `packages/types/src/vocabulary/features/java-types/type.ts::Type::Primitive::Integral::Character`
+
+The alias `type.primitive.integral.character`, of `type.primitive.character`: the Java Language Specification counts `char` among the integral types, and java's grammar has one kind for them all.
 
 ### `packages/types/src/vocabulary/features/java-statements/index.ts::JavaStatements`
 
@@ -4729,6 +4749,10 @@ The `type.expression.unary.readonly` node: `readonly T[]` or `readonly [A, B]`, 
 ### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Unique`
 
 The `type.expression.unary.unique` kind: `unique symbol`, the type of one particular symbol value. Typescript's grammar reads it as a predefined type, so the kind is its text, with no operand slot, though tsc reads it as the `unique` operator applied to `symbol`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Primitive::Unique`
+
+The alias `type.primitive.unique`, of `type.expression.unary.unique`: typescript's grammar has `unique symbol` in its one kind of primitive types, and it is a symbol.
 
 ### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Primitive::Symbol`
 

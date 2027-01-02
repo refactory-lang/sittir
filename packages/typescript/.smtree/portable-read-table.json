@@ -4906,7 +4906,8 @@
 				"literal",
 				"type.expression.binary.logical.and",
 				"type.expression.binary.logical.or",
-				"type.expression.comprehension.map"
+				"type.expression.comprehension.map",
+				"type.expression.unary.unique"
 			]
 		},
 		"type.declaration": {
@@ -5522,10 +5523,14 @@
 			],
 			"structurePaths": {
 				"under": [
+					"type.expression.unary.unique",
 					"type.primitive"
 				],
 				"also": []
-			}
+			},
+			"targets": [
+				"type.expression.unary.unique"
+			]
 		},
 		"type.primitive.boolean": {
 			"ids": [
@@ -5636,6 +5641,22 @@
 				],
 				"also": []
 			}
+		},
+		"type.primitive.unique": {
+			"ids": [
+				127
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.unary.unique",
+					"type.primitive.unique"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"type.expression.unary.unique"
+			]
 		},
 		"type.primitive.unknown": {
 			"ids": [

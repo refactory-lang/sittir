@@ -55,6 +55,7 @@ export type LeadLeadMatch = { readonly line: number } & MatchRead;
 
 export interface ClaimFact {
 	readonly vocab: string;
+	readonly named?: string;
 	readonly kind: string | null;
 	readonly field: string | null;
 	readonly predicates: readonly PredicateFact[];
@@ -74,6 +75,9 @@ export interface ClaimFact {
 	readonly place?: string;
 	readonly token?: string;
 }
+
+export const claimTests = (claim: ClaimFact): number =>
+	Object.keys(claim.fieldLiterals).length + claim.tokens.length + claim.children.length + claim.predicates.length + claim.within.length;
 
 export interface EmptySlotFact {
 	readonly owner: string;

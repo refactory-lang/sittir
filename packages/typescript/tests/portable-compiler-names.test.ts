@@ -341,4 +341,6 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 it('N28: unique symbol is the unique type operator', async () => {
 	using portable = await createEngine(language, { api: 'portable' });
 	expect(portable.is.type.expression.unary.unique('unique symbol')).toBe(true);
+	expect(portable.is.type.primitive.unique('unique symbol')).toBe(true);
+	expect(portable.is.type.primitive.unique('symbol')).toBe(false);
 });

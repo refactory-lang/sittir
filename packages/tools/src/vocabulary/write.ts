@@ -1,5 +1,6 @@
+import { liesUnder } from '@semmetree/model/path-facts';
 import { type LanguagePaths, withheldBuilds } from './builds.ts';
-import { composes, type Owned, type Plan, stubAlias, under } from './plan.ts';
+import { composes, type Owned, type Plan, stubAlias } from './plan.ts';
 import { AUGMENTATION, EMPTY_LISTS_KEPT_APART, FEATURES, REFINED_BY, SUB_KIND_OF, aliasTargets, type FactValue, type Feature, type VocabularySource, byCodepoint, headOf, portableKindOfPath, portableRowHasFacts } from '@semmetree/codegen/bindings';
 
 export const FEATURES_INDEX = `${FEATURES}/index.ts`;
@@ -292,7 +293,7 @@ export function augmentation(source: VocabularySource, p: Plan, unfit: UnfitRest
 	if (stated.length > 0) throw new Error(`vocabulary: TextPaths lists ${stated.join(', ')}, which the vocabulary declares as Text; list only kinds a token may also read as`);
 	for (const [ns, arms] of p.levels) {
 		const path = pathOf.get(ns);
-		const texts = path === undefined ? [] : mixed.filter((key) => under(key, path)).map((key) => gatedBy(p.kinds.get(key)?.qname ?? '', `Text<G, '${key}'>`));
+		const texts = path === undefined ? [] : mixed.filter((key) => liesUnder(key, path)).map((key) => gatedBy(p.kinds.get(key)?.qname ?? '', `Text<G, '${key}'>`));
 		add(`${ns}.Any`, [`type Any<G extends GrammarMap> = ${[...arms.map((q) => `V.${q}<G>`), ...texts].join(' | ')};`]);
 	}
 	const factValues = factModule(source.facts.values, (name) => alias(p.features.get(name)!));

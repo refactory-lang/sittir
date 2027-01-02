@@ -81,12 +81,12 @@
 ((type_spec name: (identifier) @_n value: (_) @value) @declaration.type.definition.public (#match? @_n "^[A-Z]"))
 ((type_spec name: (identifier) @_n value: (_) @value) @declaration.type.definition.private (#match? @_n "^[a-z_]"))
 (type_spec type_parameters: (_) @typeParameters)
-(type_spec value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct
-((type_spec name: (identifier) @_n value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct.public (#match? @_n "^[A-Z]"))
-((type_spec name: (identifier) @_n value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.struct.private (#match? @_n "^[a-z_]"))
-(type_spec value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface
-((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface.public (#match? @_n "^[A-Z]"))
-((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface.private (#match? @_n "^[a-z_]"))
+(type_spec value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.definition.struct
+((type_spec name: (identifier) @_n value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.definition.struct.public (#match? @_n "^[A-Z]"))
+((type_spec name: (identifier) @_n value: (struct_type field_declaration_list: (field_declaration_list (field_declarations item: (_)* @fields)?))) @declaration.type.definition.struct.private (#match? @_n "^[a-z_]"))
+(type_spec value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.definition.interface
+((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.definition.interface.public (#match? @_n "^[A-Z]"))
+((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.definition.interface.private (#match? @_n "^[a-z_]"))
 (type_alias) @declaration.type.alias
 ((type_alias name: (identifier) @_n) @declaration.type.alias.public (#match? @_n "^[A-Z]"))
 ((type_alias name: (identifier) @_n) @declaration.type.alias.private (#match? @_n "^[a-z_]"))
@@ -100,6 +100,7 @@
 (field_declaration_embedded type: (_) @type)
 
 ; ── declaration: imports ───────────────────────────────────────────────────────
+(import_spec) @declaration.import
 (import_spec) @declaration.import.namespace
 (import_spec path: (_) @module)
 (import_spec name: (dot)) @declaration.import.wildcard
@@ -233,6 +234,7 @@
 (literal_element (_) @element)
 (elided_literal_value) @expression.collection.elided
 (elided_literal_value (literal_value_elements item: (_) @elements))
+(composite_literal) @expression.composite
 (composite_literal type: (map_type) body: (literal_value (literal_value_elements item: (_)* @elements)?)) @expression.collection.map
 (composite_literal type: (slice_type) body: (literal_value (literal_value_elements item: (_)* @elements)?)) @expression.collection.list
 (composite_literal type: (array_type) body: (literal_value (literal_value_elements item: (_)* @elements)?)) @expression.collection.list

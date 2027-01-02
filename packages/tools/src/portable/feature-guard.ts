@@ -1,9 +1,10 @@
+import { liesUnder } from '@semmetree/model/path-facts';
 import { byCodepoint, compositionOf, declaredModifiers, derive, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, snake, VOCABULARY_DIR, type Vocabulary, wrappedSlots } from '@semmetree/codegen/bindings';
 import { readPortableTable } from '@semmetree/codegen/grammars';
 import type { GrammarName } from '@semmetree/model/grammars';
 import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import { loadInputs } from '../inventory/index.ts';
-import { composes, plan, under, type Plan } from '../vocabulary/plan.ts';
+import { composes, plan, type Plan } from '../vocabulary/plan.ts';
 
 export interface GuardRow {
 	readonly feature: string;
@@ -25,12 +26,12 @@ export const UNHELD_SLOTS: readonly string[] = [
 	'declaration.type_parameter.variadic.bounds'
 ];
 
-export const holdsPath = (held: Held, path: string): boolean => [...held.paths].some((claimed) => under(claimed, path));
+export const holdsPath = (held: Held, path: string): boolean => [...held.paths].some((claimed) => liesUnder(claimed, path));
 
 export const holdsSlot = (held: Held, path: string, slot: string): boolean =>
 	[...held.slots].some((key) => {
 		const at = key.slice(0, key.lastIndexOf('.'));
-		return key.slice(at.length + 1) === slot && under(at, path);
+		return key.slice(at.length + 1) === slot && liesUnder(at, path);
 	});
 
 const splitCountsOf = (table: PortableBuildTable): string[] =>

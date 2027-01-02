@@ -107,10 +107,6 @@ The alias under which the augmentation imports a feature's stubs: its folder's b
 
 A feature together with every feature it extends, transitively.
 
-### `packages/tools/src/vocabulary/plan.ts::under`
-
-Whether a path is at or below another, compared by whole dotted segments.
-
 ### `packages/tools/src/vocabulary/write.ts::GENERATED_FILES`
 
 The files the tool generates whole, relative to the vocabulary directory. It also rewrites the restated keys of authored `SubKindOf` heritages and writes each grammar's restated-member test, which lives outside the directory. Everything else in the vocabulary is authored, and the inventory's test checks that no other file says it is generated.
@@ -174,7 +170,7 @@ Plans the vocabulary. When the plan has no issues, it renders both generated fil
 
 ### `packages/tools/src/vocabulary/index.ts::unclaimedDefaultForms`
 
-Each default form the vocabulary gives by name (`Path`) that no portable language's bindings give to a claim of that path, their synonyms resolved. `generate` refuses the vocabulary with them: such a name says nothing, and where every language has one kind on the path, no generation would miss it. A vocabulary that no language composes isn't checked.
+Each default form the vocabulary gives by name (`Path`) that no portable language's bindings give to a claim of that path, their synonyms and aliases resolved (`claimedPaths`). `generate` refuses the vocabulary with them: such a name says nothing, and where every language has one kind on the path, no generation would miss it. A vocabulary that no language composes isn't checked.
 
 ### `packages/tools/src/vocabulary/index.ts::drift`
 

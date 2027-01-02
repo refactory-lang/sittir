@@ -57921,6 +57921,7 @@
 		"JavaModules",
 		"JavaPatterns",
 		"JavaStatements",
+		"JavaTypes",
 		"LabeledControlFlow",
 		"LabeledStatements",
 		"LiteralFacets",

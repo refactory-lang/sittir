@@ -1391,7 +1391,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.predicate':
 			return { kinds: [333, 348] };
 		case 'type.primitive':
-			return { kinds: [39, 58, 59, 60, 61, 62, 63, 72, 128, 129] };
+			return { kinds: [39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129] };
 		case 'type.primitive.boolean':
 			return { kinds: [60] };
 		case 'type.primitive.floating':
@@ -1412,6 +1412,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [62] };
 		case 'type.primitive.unchecked':
 			return { kinds: [58] };
+		case 'type.primitive.unique':
+			return { kinds: [127] };
 		case 'type.primitive.unknown':
 			return { kinds: [128] };
 		case 'type.primitive.void':

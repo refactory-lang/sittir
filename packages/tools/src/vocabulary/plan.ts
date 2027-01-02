@@ -1,3 +1,4 @@
+import { liesUnder } from '@semmetree/model/path-facts';
 import { posix } from 'node:path';
 import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type PathFacts, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, type DefaultForm, HOST_NAMESPACES, isKind, lineageOf, namePaths, NEVER, pathChildren, SUB_GRAMMARS } from '@semmetree/codegen/bindings';
 
@@ -38,7 +39,6 @@ type Declaration =
 
 export const RESERVED_ALIASES: ReadonlySet<string> = new Set(['features', 'gate', 'V']);
 
-export const under = (path: string, at: string): boolean => path === at || path.startsWith(`${at}.`);
 export const stubAlias = (feature: Feature): string => posix.basename(feature.dir).replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
 const owner = (feature: Feature | undefined): string => feature?.name ?? 'the base';
 
@@ -102,7 +102,7 @@ export function plan(source: VocabularySource): Plan {
 		}
 		const parent = d.parent === undefined ? undefined : pathOf.get(d.parent)?.path;
 		if (d.parent !== undefined && parent === undefined) issues.push(`${d.path} extends ${d.parent}, which is not a kind`);
-		if (parent !== undefined && (parent === d.path || !under(d.path, parent))) issues.push(`${d.path} extends ${parent}, which is not a level above it`);
+		if (parent !== undefined && (parent === d.path || !liesUnder(d.path, parent))) issues.push(`${d.path} extends ${parent}, which is not a level above it`);
 		const defaultForm = source.defaultForms.get(d.path);
 		const kind: Kind = { qname: d.qname, path: d.path, parent, feature, gates: [], ...(value === undefined ? {} : { value }), text: d.text === true, ...(defaultForm === undefined ? {} : { defaultForm }), restated: [] };
 		kinds.set(d.path, kind);
@@ -124,7 +124,7 @@ export function plan(source: VocabularySource): Plan {
 	const valueNames = new Set(source.facts.values.map(({ qname }) => qname));
 	for (const line of source.facts.lines) for (const name of line.values) if (!valueNames.has(name)) issues.push(`${line.path} says it takes ${name}, which no feature declares as a value of ${line.fact}`);
 	for (const line of source.facts.lines)
-		if (!line.takes && !source.facts.lines.some((above) => above.takes && above.fact === line.fact && under(line.path, above.path))) issues.push(`${line.path} says it takes no ${line.fact}, and no kind above it takes one`);
+		if (!line.takes && !source.facts.lines.some((above) => above.takes && above.fact === line.fact && liesUnder(line.path, above.path))) issues.push(`${line.path} says it takes no ${line.fact}, and no kind above it takes one`);
 	for (const feature of features.values()) {
 		for (const stub of feature.stubs) {
 			if (isKind(stub) || stub.target !== undefined || stub.shared === true) continue;
@@ -143,7 +143,8 @@ export function plan(source: VocabularySource): Plan {
 	const flagsAt = flagsAtOf(kinds, flags);
 	issues.push(...flagSegments(kinds, flagsAt));
 	issues.push(...flagOwners(declarations, owned, lines, features));
-	issues.push(...synonymCollisions(source.synonyms, kinds, declarations, lines, flagsAt));
+	const aliases = declaredAliases(source);
+	issues.push(...synonymCollisions(source.synonyms, kinds, aliases, declarations, lines, flagsAt));
 	for (const [path, slots] of owned) {
 		for (const [name, o] of slots) {
 			for (const [other, byName] of declarations) {
@@ -170,7 +171,6 @@ export function plan(source: VocabularySource): Plan {
 		if (left.length > 0) notes.push(`${name} is gated at some kinds and stays in the base at ${left.length}: ${left.join(', ')}`);
 	}
 
-	const aliases = declaredAliases(source);
 	issues.push(...aliasIssues(aliases, kinds));
 	const crossings = crossingsOf(aliases, declarations, namePaths(declaredKinds.map(({ d }) => d)));
 	const levelArms = levels([...kinds.values()], aliases);
@@ -217,7 +217,7 @@ function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<str
 		const named = alias.targetName.replace(/\.Any$/, '');
 		const expected = holds(alias.target) ? `${named}.Any` : named;
 		if (alias.targetName !== expected) out.push(`${alias.path}: its target is written V.${alias.targetName}; write V.${expected}, which covers what lies beneath ${alias.target}`);
-		if ([alias.target, ...aliasTargets(alias.target, aliases)].some((at) => under(alias.path, at))) out.push(`${alias.path}: the alias to ${alias.target} closes a cycle; inclusion is a DAG`);
+		if ([alias.target, ...aliasTargets(alias.target, aliases)].some((at) => liesUnder(alias.path, at))) out.push(`${alias.path}: the alias to ${alias.target} closes a cycle; inclusion is a DAG`);
 	}
 	return out;
 }
@@ -369,7 +369,7 @@ function flagOwners(
 			const at = holders.get(name) ?? new Map<string, Feature | undefined>();
 			holders.set(name, at.set(path, owned.get(path)?.get(name)?.feature ?? list.find((d) => !d.gated)?.by));
 		}
-	const beneathOnly = (path: string, above: string): boolean => path !== above && under(path, above) && lines.get(path)?.includes(above) !== true;
+	const beneathOnly = (path: string, above: string): boolean => path !== above && liesUnder(path, above) && lines.get(path)?.includes(above) !== true;
 	return [...holders].flatMap(([name, at]) =>
 		[...at].flatMap(([path, by]) =>
 			[...at]
@@ -396,12 +396,13 @@ const SEGMENT = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/;
 function synonymCollisions(
 	synonyms: Synonyms,
 	kinds: ReadonlyMap<string, Kind>,
+	aliases: readonly VocabularyAlias[],
 	declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>,
 	lines: ReadonlyMap<string, readonly string[]>,
 	modifiersAt: (prefix: string) => ReadonlySet<string>
 ): string[] {
 	const out: string[] = [];
-	const children = pathChildren(kinds.keys());
+	const children = pathChildren([...kinds.keys(), ...aliases.map(({ path }) => path)]);
 	const positionsOf = (level: string, canonical: string): string[] =>
 		[...children].flatMap(([parent, segments]) => (topSegment(parent) === level && segments.has(canonical) ? [`${parent}.${canonical}`] : []));
 	const spelling = (owner: string, word: string): void => {
@@ -464,7 +465,7 @@ function levels(kinds: readonly { readonly qname: string; readonly path: string 
 	return new Map(
 		[...namespaces].sort(byCodepoint).map((ns) => {
 			const at = levelPath(ns);
-			return [ns, sorted.filter((k) => under(k.path, at)).map((k) => k.qname)] as const;
+			return [ns, sorted.filter((k) => liesUnder(k.path, at)).map((k) => k.qname)] as const;
 		})
 	);
 }

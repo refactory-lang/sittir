@@ -3629,7 +3629,8 @@
 				"identifier",
 				"literal",
 				"type.expression.binary.logical.and",
-				"type.expression.binary.logical.or"
+				"type.expression.binary.logical.or",
+				"type.primitive.character"
 			]
 		},
 		"type.element": {
@@ -3860,7 +3861,10 @@
 					"type.primitive"
 				],
 				"also": []
-			}
+			},
+			"targets": [
+				"type.primitive.character"
+			]
 		},
 		"type.primitive.boolean": {
 			"ids": [
@@ -3928,10 +3932,30 @@
 			],
 			"structurePaths": {
 				"under": [
+					"type.primitive.character",
 					"type.primitive.integral"
 				],
 				"also": []
-			}
+			},
+			"targets": [
+				"type.primitive.character"
+			]
+		},
+		"type.primitive.integral.character": {
+			"ids": [
+				106
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.character",
+					"type.primitive.integral.character"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"type.primitive.character"
+			]
 		},
 		"type.primitive.integral.int16": {
 			"ids": [

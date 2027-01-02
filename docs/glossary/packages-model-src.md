@@ -2493,6 +2493,10 @@ The first code point of a set, the pick that makes `shortestPathFrom` answer the
 
 A shortest string that leads from `start` to an accepting state, found breadth first, or `undefined` when none is reachable. `pick` chooses the character written for each edge, so a caller can ask for the lowest code point or for a printable one.
 
+### `packages/model/src/path-facts.ts::liesUnder`
+
+Whether a path is another or lies under it, by whole segments: `statement.returns` does not lie under `statement.return`. The runtime has its own (`guards.ts::liesUnder`), since the model publishes only what `@semmetree/common` forwards.
+
 ### `packages/model/src/path-facts.ts::kindOfPath`
 
 The part of a path that names its kind, as `pathHasFacts` reads it: the root segment, the namespaces after it and the segment that names the kind. What follows are facts.

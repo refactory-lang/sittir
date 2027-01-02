@@ -78,3 +78,49 @@ describe("go's function literal is a declaration too, by its alias", () => {
 		expect(is.declaration!.function_expression!(literal)).toBe(true);
 	});
 });
+
+describe('the aliases that keep the readings of one Go kind together', () => {
+	type Guards = { (node: unknown): boolean; readonly [name: string]: Guards };
+
+	const guardsAt = async (source: string, kind: string) => {
+		const engine = engines.arena;
+		const node = [...engine.parse(`package p\n${source}\n`).$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0]!;
+		using portable = await createEngine(language, { api: 'portable' });
+		const is = portable.is as unknown as Guards;
+		return { path: (((await portableOn(engine)).read(node) as { readonly $path: string }).$path), type: is.declaration!.type!, expression: is.expression!, imports: is.declaration!.import!, node };
+	};
+
+	it.each([
+		['type B struct{}', 'declaration.type.struct.public', 'struct'],
+		['type b interface{}', 'declaration.type.interface.private', 'interface']
+	])('%s is a type definition, and reads as %s', async (source, expected, word) => {
+		const { node, path, type } = await guardsAt(source, 'TypeSpec');
+		expect(path).toBe(expected);
+		expect(type.definition!(node)).toBe(true);
+		expect(type.definition![word]!(node)).toBe(true);
+		expect(type[word]!(node)).toBe(true);
+		expect(type.definition![word === 'struct' ? 'interface' : 'struct']!(node)).toBe(false);
+	});
+
+	it('type T []int is a type definition, and neither a struct nor an interface', async () => {
+		const { node, type } = await guardsAt('type T []int', 'TypeSpec');
+		expect([type.definition!(node), type.definition!.struct!(node), type.definition!.interface!(node)]).toEqual([true, false, false]);
+	});
+
+	it.each([
+		['var x = []int{1}', 'expression.collection.list'],
+		['var x = map[string]int{}', 'expression.collection.map'],
+		['var x = B{}', 'expression.collection.struct']
+	])('%s is a composite, and reads as %s', async (source, expected) => {
+		const { node, path, expression } = await guardsAt(source, 'CompositeLiteral');
+		expect(path).toBe(expected);
+		expect(expression.composite!(node)).toBe(true);
+		expect(expression.collection!(node)).toBe(true);
+	});
+
+	it('an import reads as its form, which is an import', async () => {
+		const { node, path, imports } = await guardsAt('import "fmt"', 'ImportSpec');
+		expect(path).toBe('declaration.import.namespace');
+		expect([imports(node), imports.namespace!(node), imports.wildcard!(node)]).toEqual([true, true, false]);
+	});
+});

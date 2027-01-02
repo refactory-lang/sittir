@@ -4763,11 +4763,13 @@ export const portableStructures = (is: any, kinds: any) =>
 							})
 						}),
 						definition: unreadGuard(pathsUnder('declaration.type.definition'), {
+							interface: unreadGuard(pathsUnder('declaration.type.definition.interface')),
 							private: unreadGuard(pathsUnder('declaration.type.definition.private')),
 							public: unreadGuard(pathsUnder('declaration.type.definition.public'), {
 								internal: unreadGuard(pathsUnder('declaration.type.definition.public.internal')),
 								restricted: unreadGuard(pathsUnder('declaration.type.definition.public.restricted'))
-							})
+							}),
+							struct: unreadGuard(pathsUnder('declaration.type.definition.struct'))
 						}),
 						list: unreadGuard(pathsUnder('declaration.type.list')),
 						union: unreadGuard(pathsUnder('declaration.type.union'), {
@@ -5123,6 +5125,7 @@ export const portableStructures = (is: any, kinds: any) =>
 					block: unreadGuard(pathsUnder('expression.block')),
 					break: unreadGuard(pathsUnder('expression.break')),
 					class: unreadGuard(pathsUnder('expression.class')),
+					composite: unreadGuard(pathsUnder('expression.composite')),
 					continue: unreadGuard(pathsUnder('expression.continue')),
 					if: unreadGuard(pathsUnder('expression.if')),
 					instantiation: unreadGuard(pathsUnder('expression.instantiation')),
@@ -5673,6 +5676,7 @@ export const portableStructures = (is: any, kinds: any) =>
 							int8: structureGuard(is.type.primitive.integral.int8, pathsUnder('type.primitive.integral.int8')),
 							size: structureGuard(is.type.primitive.integral.size, pathsUnder('type.primitive.integral.size')),
 							big: unreadGuard(pathsUnder('type.primitive.integral.big')),
+							character: unreadGuard(pathsUnder('type.primitive.integral.character')),
 							int128: unreadGuard(pathsUnder('type.primitive.integral.int128'))
 						}),
 						object: structureGuard(is.type.primitive.object, pathsUnder('type.primitive.object')),
@@ -5681,6 +5685,7 @@ export const portableStructures = (is: any, kinds: any) =>
 						never: unreadGuard(pathsUnder('type.primitive.never')),
 						symbol: unreadGuard(pathsUnder('type.primitive.symbol')),
 						unchecked: unreadGuard(pathsUnder('type.primitive.unchecked')),
+						unique: unreadGuard(pathsUnder('type.primitive.unique')),
 						unknown: unreadGuard(pathsUnder('type.primitive.unknown'))
 					}),
 					scoped: structureGuard(is.type.scoped, pathsUnder('type.scoped')),
@@ -6823,11 +6828,13 @@ export const portableStructures = (is: any, kinds: any) =>
 						})
 					}),
 					definition: pathKind('declaration.type.definition', {
+						interface: namespaceKind('declaration.type.definition.interface'),
 						private: pathKind('declaration.type.definition.private'),
 						public: pathKind('declaration.type.definition.public', {
 							internal: pathKind('declaration.type.definition.public.internal'),
 							restricted: pathKind('declaration.type.definition.public.restricted')
-						})
+						}),
+						struct: namespaceKind('declaration.type.definition.struct')
 					}),
 					list: pathKind('declaration.type.list'),
 					union: pathKind('declaration.type.union', {
@@ -7011,6 +7018,7 @@ export const portableStructures = (is: any, kinds: any) =>
 				block: namespaceKind('expression.block'),
 				break: namespaceKind('expression.break'),
 				class: pathKind('expression.class'),
+				composite: namespaceKind('expression.composite'),
 				continue: namespaceKind('expression.continue'),
 				if: namespaceKind('expression.if'),
 				instantiation: pathKind('expression.instantiation'),
@@ -7261,11 +7269,13 @@ export const portableStructures = (is: any, kinds: any) =>
 					integral: Object.freeze({
 						...kinds.type.primitive.integral,
 						big: pathKind('type.primitive.integral.big'),
+						character: namespaceKind('type.primitive.integral.character'),
 						int128: pathKind('type.primitive.integral.int128')
 					}),
 					never: pathKind('type.primitive.never'),
 					symbol: pathKind('type.primitive.symbol'),
 					unchecked: pathKind('type.primitive.unchecked'),
+					unique: namespaceKind('type.primitive.unique'),
 					unknown: pathKind('type.primitive.unknown')
 				}),
 				abstract: pathKind('type.abstract'),

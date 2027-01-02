@@ -71,7 +71,7 @@ expect(found(typescript, `import('m'); f(1);`, P.expression.call)).toEqual([`imp
 	The space after the dots is today's print; no spacing option reaches it ([issue 1981](https://github.com/refactory-lang/sittir/issues/1981)). The bindings build the dots from `level`.
 
 	The last line fails today: the query also finds the bare word `import`.
-- [ ] **Step 2: Claims on aliases, failing tests first.** The vocabulary gets the four aliases of the bindings spec, section 4.5, each in the feature its table names. Java's `character` alias goes into a feature that java composes and rust doesn't.
+- [x] **Step 2: Claims on aliases, failing tests first.** The vocabulary gets the four aliases of the bindings spec, section 4.5, each in the feature its table names. Java's `character` alias goes into a feature that java composes and rust doesn't.
 
 ```scheme
 ((integral_type) @type.primitive.integral.character (#eq? @type.primitive.integral.character "char"))

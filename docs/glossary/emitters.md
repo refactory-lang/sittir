@@ -12892,6 +12892,10 @@ The keywords no claim accounts for (`routes.ts::unreadTokens`), stamped on the a
 
 Whether the vocabulary declares a slot on a path. The table emitter asks it for the `split` count that a list slot needs when two of its routes reach places that hold one kind.
 
+### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildInput::namesOnly`
+
+Whether a claim only names its kind (`vocabulary.ts::namesOnly`). Its path is a namespace, so it gets no arm, also where the kind could be built with no slot filled.
+
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::PortableBuildOutput`
 
 The portable build table and the diagnostics raised while building it.

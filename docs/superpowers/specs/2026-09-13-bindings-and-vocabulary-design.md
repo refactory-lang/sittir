@@ -803,7 +803,7 @@ The maintainer, 2026-11-21: "The vocabulary should be content based by default",
   | `declaration.function_expression` | `expression.function` | the feature that owns the target | typescript, go |
   | `declaration.class_expression` | `expression.class` | the feature that owns the target | typescript |
   | `declaration.type_switch` | `statement.switch.type` | the feature that owns the target | go |
-  | `type.primitive.integral.character` | `type.primitive.character` | a feature of java's | java |
+  | `type.primitive.integral.character` | `type.primitive.character` | `java-types` | java |
   | `type.primitive.unique` | `type.expression.unary.unique` | the feature that owns the target | typescript |
   | `declaration.type.definition.struct`, `.interface` | `declaration.type.struct`, `declaration.type.interface` | `go-declarations` | go |
   | `expression.composite` | `expression.collection` | `go-expressions` | go |

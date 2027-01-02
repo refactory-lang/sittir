@@ -87,6 +87,7 @@ export interface PortableBuildInput {
 	readonly readsText: (path: string) => boolean;
 	readonly headOf: (path: string) => string | undefined;
 	readonly isDefault: (claim: ClaimFact) => boolean;
+	readonly namesOnly: (claim: ClaimFact) => boolean;
 	readonly declares: (path: string, slot: string) => boolean;
 	readonly bodies: ReadonlyMap<string, Body>;
 }
@@ -361,7 +362,7 @@ const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)
 const disjoint = (sets: readonly ReadonlySet<number>[]): boolean =>
 	sets.every((a, i) => sets.every((b, j) => i === j || [...a].every((id) => !b.has(id))));
 
-export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, headOf, isDefault, declares, bodies }: PortableBuildInput): PortableBuildOutput {
+export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, headOf, isDefault, namesOnly, declares, bodies }: PortableBuildInput): PortableBuildOutput {
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
@@ -1741,7 +1742,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const arms = byPath.get(entry.vocab) ?? byPath.set(entry.vocab, []).get(entry.vocab)!;
 			const held = arms.length;
 			const noted = formDiagnostics.length;
-			const fresh = armsOf(kind, entry).filter((arm) => {
+			const fresh = (namesOnly(entry.claim) ? [] : armsOf(kind, entry)).filter((arm) => {
 				const alike = arms.slice(0, held).flatMap((other, at) => (other.kind === kind && buildsAlike(other, arm) ? [at] : []));
 				for (const at of alike) arms[at] = joinedArm(arms[at]!, arm);
 				return alike.length === 0;

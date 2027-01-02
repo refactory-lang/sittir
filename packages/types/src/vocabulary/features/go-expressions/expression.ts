@@ -24,6 +24,7 @@ export namespace Expression {
 			}
 		}
 	}
+	export type Composite<G extends GrammarMap> = V.Expression.Collection.Any<G>;
 	export namespace Collection {
 		export interface Elided<G extends GrammarMap, K extends Under<'expression.collection.elided'> = 'expression.collection.elided'> extends SubKindOf<V.Expression<G, K>> {
 			readonly $path: K;
