@@ -283,11 +283,6 @@
 				"import": "./dist/plan-holds.js",
 				"default": "./dist/plan-holds.js"
 			},
-			"./slot-rows": {
-				"types": "./dist/slot-rows.d.ts",
-				"import": "./dist/slot-rows.js",
-				"default": "./dist/slot-rows.js"
-			},
 			"./error-kind": {
 				"types": "./dist/error-kind.d.ts",
 				"import": "./dist/error-kind.js",
