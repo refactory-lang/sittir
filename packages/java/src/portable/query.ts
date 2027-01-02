@@ -412,69 +412,73 @@ const plan50: QueryPlan = {
 	]
 };
 const plan51: QueryPlan = {
-	op: 'or',
+	op: 'and',
 	of: [
 		{
-			op: 'and',
+			op: 'or',
 			of: [
-				{ op: 'is', types: [203], slots: { '296': 8 } },
 				{
-					op: 'child',
-					slots: { '296': 0 },
-					of: {
-						op: 'and',
-						of: [
-							{ op: 'eq', text: 'private', slots: { '251': 0 } },
-							{ op: 'not', of: { op: 'eq', text: 'public', slots: { '251': 0 } } },
-							{ op: 'not', of: { op: 'eq', text: 'protected', slots: { '251': 0 } } }
-						]
-					}
-				}
-			]
-		},
-		{
-			op: 'and',
-			of: [
-				{ op: 'absent', slots: { '296': 8 } },
+					op: 'and',
+					of: [
+						{ op: 'is', types: [203], slots: { '296': 8 } },
+						{ op: 'child', slots: { '296': 0 }, of: { op: 'eq', text: 'private', slots: { '251': 0 } } }
+					]
+				},
 				{
-					op: 'child',
-					slots: { '296': 0 },
-					of: {
-						op: 'and',
-						of: [
-							{
-								op: 'or',
+					op: 'and',
+					of: [
+						{ op: 'absent', slots: { '296': 8 } },
+						{
+							op: 'child',
+							slots: { '296': 0 },
+							of: {
+								op: 'and',
 								of: [
-									{ op: 'eq', text: 'static', slots: { '251': 0 } },
-									{ op: 'eq', text: 'native', slots: { '251': 0 } }
+									{
+										op: 'or',
+										of: [
+											{ op: 'eq', text: 'static', slots: { '251': 0 } },
+											{ op: 'eq', text: 'native', slots: { '251': 0 } }
+										]
+									},
+									{ op: 'eq', text: 'private', slots: { '251': 0 } }
 								]
-							},
-							{ op: 'eq', text: 'private', slots: { '251': 0 } },
-							{ op: 'not', of: { op: 'eq', text: 'public', slots: { '251': 0 } } },
-							{ op: 'not', of: { op: 'eq', text: 'protected', slots: { '251': 0 } } }
-						]
-					}
+							}
+						}
+					]
+				},
+				{
+					op: 'and',
+					of: [
+						{ op: 'absent', slots: { '296': 8 } },
+						{
+							op: 'child',
+							slots: { '296': 0 },
+							of: {
+								op: 'and',
+								of: [
+									{ op: 'eq', text: 'private', slots: { '251': 0 } },
+									{ op: 'not', of: { op: 'eq', text: 'abstract', slots: { '251': 0 } } }
+								]
+							}
+						}
+					]
 				}
 			]
 		},
 		{
-			op: 'and',
-			of: [
-				{ op: 'absent', slots: { '296': 8 } },
-				{
-					op: 'child',
-					slots: { '296': 0 },
-					of: {
-						op: 'and',
-						of: [
-							{ op: 'eq', text: 'private', slots: { '251': 0 } },
-							{ op: 'not', of: { op: 'eq', text: 'abstract', slots: { '251': 0 } } },
-							{ op: 'not', of: { op: 'eq', text: 'public', slots: { '251': 0 } } },
-							{ op: 'not', of: { op: 'eq', text: 'protected', slots: { '251': 0 } } }
-						]
-					}
+			op: 'not',
+			of: {
+				op: 'child',
+				slots: { '296': 0 },
+				of: {
+					op: 'or',
+					of: [
+						{ op: 'eq', text: 'public', slots: { '251': 0 } },
+						{ op: 'eq', text: 'protected', slots: { '251': 0 } }
+					]
 				}
-			]
+			}
 		}
 	]
 };

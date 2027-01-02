@@ -9,4 +9,4 @@ export { storedSlotRead } from '../stored-slot.ts';
 export type { SeatAgain } from './structures.ts';
 export { counted } from '../engine-scope.ts';
 export { nameOfParts } from '../name-parts.ts';
-export { listing, type PathBuild, steps, unstepped } from './steps.ts';
+export { listing, type PathBuild, steps, type Unlisted, unstepped } from './steps.ts';

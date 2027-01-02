@@ -1,5 +1,7 @@
 import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { SlotCondition } from '@semmetree/model/portable-unread';
 import type { QueryPlan, QuerySubject, SlotModifierRefusal, SlotModifierTest, SlotSubject } from '@semmetree/types';
+import type { ItemPlace, PortableStep, StepAnchor } from '@semmetree/types/query-plan';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD } from '../../../bindings/facts.ts';
 import { capturedKinds, type SlotRoute } from '../../../bindings/routes.ts';
@@ -44,6 +46,28 @@ export const isNative = (plan: QueryPlan<QuerySubject>): plan is QueryPlan => {
 	}
 };
 
+export type Refuse = (why: string) => never;
+
+const PLACE_OF: Readonly<Record<Exclude<StepAnchor, 'rest'>, number>> = { first: 0, last: -1, only: 0 };
+
+function placeOf({ anchor }: PortableStep, refuse: Refuse): ItemPlace {
+	if (anchor === undefined) return {};
+	return anchor === 'rest' ? refuse('its test steps to every item of a slot but the first, which no condition names') : { at: PLACE_OF[anchor] };
+}
+
+const heldAlone = <S extends QuerySubject>({ anchor, slots }: PortableStep, of: QueryPlan<S>): QueryPlan<S> => (anchor === 'only' ? { op: 'and', of: [{ op: 'count', min: 1, below: 2, slots }, of] } : of);
+
+const throughStep = <S extends QuerySubject>(step: PortableStep, of: QueryPlan<S>, refuse: Refuse): QueryPlan<S> => heldAlone(step, { op: 'child', slots: step.slots, ...placeOf(step, refuse), of });
+
+export const conditionPlanOf = ({ via, plan }: SlotCondition, refuse: Refuse): QueryPlan<QuerySubject> =>
+	loweredPlan(via, plan, (steps, leaf) => {
+		const through = (taken: readonly PortableStep[], of: QueryPlan<QuerySubject>): QueryPlan<QuerySubject> => taken.reduceRight((inner, step) => throughStep(step, inner, refuse), of);
+		const last = steps.at(-1);
+		if (last === undefined || (leaf.op !== 'eq' && leaf.op !== 'match') || !('self' in leaf)) return through(steps, leaf);
+		const { self: _self, ...compared } = leaf;
+		return through(steps.slice(0, -1), heldAlone(last, { ...compared, slots: last.slots, ...placeOf(last, refuse) }));
+	});
+
 export function modifierPlansOf(input: ModifierPlansInput): Map<string, QueryPlan | null> {
 	const { kind, subjectOf, presenceOf, typesOf } = input;
 	const refuse = (flag: string, why: string): never => {
@@ -71,7 +95,7 @@ export function modifierPlansOf(input: ModifierPlansInput): Map<string, QueryPla
 	const planOf = (route: SlotRoute): QueryPlan => {
 		if (route.spelled === true) return ALWAYS;
 		const into = (steps: readonly SlotStep[], of: QueryPlan): QueryPlan =>
-			steps.reduceRight<QueryPlan>((inner, step) => ({ op: 'child', ...subjectAt(route.name, step), ...(step.anchor === undefined ? {} : { anchor: step.anchor }), of: inner }), of);
+			steps.reduceRight<QueryPlan>((inner, step) => throughStep({ ...subjectAt(route.name, step), ...(step.anchor === undefined ? {} : { anchor: step.anchor }) }, inner, (why) => refuse(route.name, why)), of);
 		if (route.route === 'delimiter') {
 			const stamped: QueryPlan = { op: 'delimiter', delimiter: route.delimiter };
 			if (route.items === undefined) return into(route.path ?? [], stamped);
@@ -84,7 +108,6 @@ export function modifierPlansOf(input: ModifierPlansInput): Map<string, QueryPla
 		const last = route.path.at(-1) ?? refuse(route.name, 'its route has no step');
 		return into(route.path.slice(0, -1), leafOf(route, last));
 	};
-	const conditionPlan = (condition: PortableCondition): QueryPlan<QuerySubject> => loweredPlan(condition.via, condition.plan);
 	const alternatives = new Map<string, QueryPlan[]>();
 	const add = (flag: string, plan: QueryPlan): void => {
 		const known = alternatives.get(flag) ?? alternatives.set(flag, []).get(flag)!;
@@ -93,7 +116,7 @@ export function modifierPlansOf(input: ModifierPlansInput): Map<string, QueryPla
 	for (const route of input.slots) if (route.modifier === true) add(route.name, planOf(route));
 	const contextual = new Set<string>();
 	for (const { modifier: flag, test, placed } of input.claimModifiers) {
-		const lowered = test.map(conditionPlan);
+		const lowered = test.map((condition) => conditionPlanOf(condition, (why) => refuse(flag, why)));
 		if (placed || test.some((condition) => condition.up > 0)) contextual.add(flag);
 		else if (!lowered.every(isNative)) refuse(flag, 'its claim compares the node\'s own text, which only a kind with fixed text decides');
 		else add(flag, lowered.length === 1 ? lowered[0]! : { op: 'and', of: lowered });

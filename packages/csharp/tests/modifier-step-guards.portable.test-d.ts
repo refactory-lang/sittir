@@ -16,3 +16,5 @@ export function protectedStandsForTheLevelItNarrows(one: Method, other: Method) 
 
 // @ts-expect-error one access level
 void method.protected.async.private;
+// No getter keeps `public` alone, so what it lists is asked of the paths beneath.
+void csharp.declaration.member.accessor.getter.readonly.public.internal;

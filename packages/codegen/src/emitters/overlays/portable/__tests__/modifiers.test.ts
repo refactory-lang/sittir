@@ -45,9 +45,9 @@ describe('modifierPlansOf', () => {
 		expect(plans([computed]).get('computed')).toEqual({ op: 'is', types: [41, 42], ...SLOTS['method.name'] });
 	});
 
-	it('keeps a step\'s anchor on the child step', () => {
+	it('steps to the place of a list that the route names, counting every item as the read does', () => {
 		const marked: SlotRoute = { route: 'presence', name: 'marked', via: [], token: 'marker', modifier: true, path: [{ owner: 'list', slot: 'items', anchor: 'first' }, { owner: 'item', slot: 'marker' }] };
-		expect(plans([marked]).get('marked')).toEqual({ op: 'child', ...SLOTS['list.items'], anchor: 'first', of: { op: 'present', ...SLOTS['item.marker'] } });
+		expect(plans([marked]).get('marked')).toEqual({ op: 'child', ...SLOTS['list.items'], at: 0, of: { op: 'present', ...SLOTS['item.marker'] } });
 	});
 
 	it('tests a list\'s trailing separator by its delimiter stamp, and by two items when one item always writes it', () => {

@@ -128,7 +128,8 @@ function* orders<T>(items: readonly T[]): Iterable<readonly T[]> {
 }
 
 describe.each(LANGUAGES)('the steps of %s', (grammar) => {
-	const every = kindModifiersOf(vocabulary.composedAs(compositionOf(grammar)), modifiersByPath(generatedTable<PortableBuildTable>(grammar, PORTABLE_TABLE_FILE)));
+	const lists = modifiersByPath(generatedTable<PortableBuildTable>(grammar, PORTABLE_TABLE_FILE));
+	const every = kindModifiersOf(vocabulary.composedAs(compositionOf(grammar)), lists);
 	const { build } = engines.get(`${grammar} object`);
 	const builds = (path: string): boolean => typeof at(build, path) === 'function';
 	const kinds = [...every].filter(([, { values, listed, cases }]) => (values.length > 1 || listed.length > 0) && cases.some(({ path }) => builds(path)));
@@ -144,18 +145,25 @@ describe.each(LANGUAGES)('the steps of %s', (grammar) => {
 			}
 	});
 
-	it('take the names a kind lists on every path that builds, in every order of two', () => {
+	it('take a name on every path that lists it, in every order of two, and refuse it on the others', () => {
+		const wrong: string[] = [];
 		for (const [kind, { values, cases, listed }] of kinds)
 			for (const { held, path } of cases) {
 				if (!builds(path)) continue;
 				const own = held.map((place) => values[place]!.segment);
-				for (const name of listed)
-					for (let place = 0; place <= own.length; place++) {
-						const names = own.toSpliced(place, 0, name);
-						expect(typeof through(kind, names), `${kind}: ${names.join('.')}`).toBe('function');
+				const chains = [...listed.flatMap((name) => Array.from({ length: own.length + 1 }, (_, place) => [[name], own.toSpliced(place, 0, name)] as const)), ...listed.flatMap((one) => listed.filter((two) => two !== one).map((two) => [[one, two], [one, ...own, two]] as const))];
+				for (const [names, chain] of chains) {
+					const unlisted = names.filter((name) => !lists.get(path)!.includes(name));
+					let found: string;
+					try {
+						found = typeof through(kind, chain);
+					} catch (error) {
+						found = String((error as Error).message);
 					}
-				for (const [name, other] of listed.flatMap((one) => listed.filter((two) => two !== one).map((two) => [one, two] as const))) expect(typeof through(kind, [name, ...own, other]), `${kind}: ${[name, ...own, other].join('.')}`).toBe('function');
+					if (unlisted.length === 0 ? found !== 'function' : !unlisted.some((name) => found.endsWith(` builds no modifier ${name}`))) wrong.push(`${kind}: ${chain.join('.')} gives ${found}`);
+				}
 			}
+		expect(wrong).toEqual([]);
 	});
 
 	it('refuse after several steps what the path refuses, in its words, and take what it takes', () => {
@@ -170,7 +178,9 @@ describe.each(LANGUAGES)('the steps of %s', (grammar) => {
 		for (const [kind, { values, cases, listed }] of kinds)
 			for (const { held, path } of cases) {
 				if (!builds(path) || listed.length === 0) continue;
-				const names = [listed[0]!, ...held.map((place) => values[place]!.segment), ...listed.slice(1, 3)];
+				const [first, ...more] = listed.filter((name) => lists.get(path)!.includes(name));
+				if (first === undefined) continue;
+				const names = [first, ...held.map((place) => values[place]!.segment), ...more.slice(0, 2)];
 				for (const input of [undefined, null, [], 'x', 1.5, true, { $type: 1 }]) expect(outcome(through(kind, names), input), `${kind}.${names.join('.')} given ${JSON.stringify(input)}`).toBe(outcome(at(build, path), input));
 			}
 	});

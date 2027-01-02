@@ -240,7 +240,30 @@ const plan9: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -249,13 +272,7 @@ const plan9: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -272,16 +289,6 @@ const plan9: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -382,7 +389,30 @@ const plan13: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -391,13 +421,7 @@ const plan13: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -414,16 +438,6 @@ const plan13: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -524,7 +538,30 @@ const plan17: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -533,13 +570,7 @@ const plan17: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -556,16 +587,6 @@ const plan17: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -666,7 +687,30 @@ const plan21: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -675,13 +719,7 @@ const plan21: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -698,16 +736,6 @@ const plan21: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -808,7 +836,30 @@ const plan25: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -817,13 +868,7 @@ const plan25: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -840,16 +885,6 @@ const plan25: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -950,7 +985,30 @@ const plan29: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -959,13 +1017,7 @@ const plan29: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -982,16 +1034,6 @@ const plan29: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -1096,7 +1138,30 @@ const plan37: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -1105,13 +1170,7 @@ const plan37: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -1128,16 +1187,6 @@ const plan37: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -1238,7 +1287,30 @@ const plan41: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -1247,13 +1319,7 @@ const plan41: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -1270,16 +1336,6 @@ const plan41: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -1384,7 +1440,30 @@ const plan49: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -1393,13 +1472,7 @@ const plan49: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -1416,16 +1489,6 @@ const plan49: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -1531,7 +1594,30 @@ const plan58: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -1540,13 +1626,7 @@ const plan58: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -1563,16 +1643,6 @@ const plan58: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -1676,7 +1746,30 @@ const plan65: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -1685,13 +1778,7 @@ const plan65: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -1708,16 +1795,6 @@ const plan65: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -1819,7 +1896,30 @@ const plan70: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -1828,13 +1928,7 @@ const plan70: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -1851,16 +1945,6 @@ const plan70: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -1978,7 +2062,30 @@ const plan91: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -1987,13 +2094,7 @@ const plan91: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -2010,16 +2111,6 @@ const plan91: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -2120,7 +2211,30 @@ const plan95: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -2129,13 +2243,7 @@ const plan95: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -2152,16 +2260,6 @@ const plan95: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -2266,7 +2364,30 @@ const plan103: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -2275,13 +2396,7 @@ const plan103: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -2298,16 +2413,6 @@ const plan103: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -2408,7 +2513,30 @@ const plan107: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -2417,13 +2545,7 @@ const plan107: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -2440,16 +2562,6 @@ const plan107: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -2550,7 +2662,30 @@ const plan111: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -2559,13 +2694,7 @@ const plan111: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -2582,16 +2711,6 @@ const plan111: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -2692,7 +2811,30 @@ const plan115: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -2701,13 +2843,7 @@ const plan115: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -2724,16 +2860,6 @@ const plan115: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -2840,7 +2966,30 @@ const plan125: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -2849,13 +2998,7 @@ const plan125: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -2872,16 +3015,6 @@ const plan125: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}
@@ -2992,7 +3125,30 @@ const plan136: QueryPlan = {
 			{
 				op: 'and',
 				of: [
-					{ op: 'is', types: [391], slots: { '237': 0 } },
+					{
+						op: 'or',
+						of: [
+							{
+								op: 'and',
+								of: [
+									{ op: 'is', types: [391], slots: { '237': 0 } },
+									{
+										op: 'not',
+										of: {
+											op: 'child',
+											slots: { '237': 0 },
+											of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [504], slots: { '390': 0 } } }
+										}
+									}
+								]
+							},
+							{
+								op: 'child',
+								slots: { '237': 0 },
+								of: { op: 'child', slots: { '391': 0 }, of: { op: 'is', types: [389], slots: { '390': 0 } } }
+							}
+						]
+					},
 					{
 						op: 'not',
 						of: {
@@ -3001,13 +3157,7 @@ const plan136: QueryPlan = {
 							of: {
 								op: 'child',
 								slots: { '391': 0 },
-								of: {
-									op: 'or',
-									of: [
-										{ op: 'is', types: [504], slots: { '390': 0 } },
-										{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									]
-								}
+								of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
 							}
 						}
 					}
@@ -3024,16 +3174,6 @@ const plan136: QueryPlan = {
 						of: [
 							{ op: 'is', types: [130], slots: { '390': 0 } },
 							{ op: 'is', types: [129], slots: { '390': 0 } },
-							{
-								op: 'and',
-								of: [
-									{ op: 'is', types: [389], slots: { '390': 0 } },
-									{
-										op: 'not',
-										of: { op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'self', slots: { '389': 0 } } }
-									}
-								]
-							},
 							{ op: 'child', slots: { '390': 0 }, of: { op: 'eq', text: 'crate', slots: { '389': 0 } } }
 						]
 					}

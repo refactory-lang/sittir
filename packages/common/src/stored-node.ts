@@ -21,8 +21,13 @@ export abstract class StoredNode {
 	}
 
 	abstract slot(accessor: string): unknown;
-	abstract length(accessor: string): number;
+	abstract lengthAt(accessor: string, key: string, slot: number): number;
 	abstract item(accessor: string, at: number): unknown;
+
+	length(accessor: string): number {
+		const slot = this.slots.slotNamed(this.kind, accessor)!;
+		return this.lengthAt(accessor, this.slots.slotKey(this.kind, slot)!, slot);
+	}
 
 	get opaqueText(): string | undefined {
 		return opaqueText(this.node);
@@ -79,8 +84,8 @@ export class ObjectNode extends StoredNode {
 		return this.#read(this.data[key], key, -1);
 	}
 
-	length(accessor: string): number {
-		const stored = this.data[this.#keyOf(accessor)];
+	lengthAt(_accessor: string, key: string): number {
+		const stored = this.data[key];
 		return Array.isArray(stored) ? stored.length : stored === undefined || stored === null ? 0 : 1;
 	}
 
@@ -113,6 +118,8 @@ export class ObjectNode extends StoredNode {
 		return new ObjectNode(value, this.slots, this.#handle, this.#link === null ? null : linked(this.#link, key, at), undefined, stored as object);
 	}
 }
+
+const cellPlaceOf = (place: BuiltPlaceRow | undefined): readonly [word: number, run: boolean] | undefined => (place === undefined || !isCellPlace(place) ? undefined : [place[0], place[1]]);
 
 export class RecordNode extends StoredNode {
 	readonly #position: RecordPosition;
@@ -154,13 +161,13 @@ export class RecordNode extends StoredNode {
 		return child === undefined ? hydrateWith(recordSlot(this.#position, place[0]), this.#position.$tree, viewOn) : recordNodeOf(child, this.slots, this.#arena);
 	}
 
-	length(accessor: string): number {
-		const place = this.#cellPlace(accessor);
+	lengthAt(_accessor: string, _key: string, slot: number): number {
+		const place = cellPlaceOf(this.#places[slot]);
 		return place === undefined ? 0 : recordLength(this.#position, ...place);
 	}
 
 	item(accessor: string, at: number): unknown {
-		const [word, run] = this.#cellPlace(accessor)!;
+		const [word, run] = cellPlaceOf(this.#placeOf(accessor))!;
 		if (!run) return this.slot(accessor);
 		const child = childPosition(this.#position, word, at);
 		return child === undefined ? hydrateWith(recordItem(this.#position, word, at), this.#position.$tree, viewOn) : recordNodeOf(child, this.slots, this.#arena);
@@ -168,11 +175,6 @@ export class RecordNode extends StoredNode {
 
 	#placeOf(accessor: string): BuiltPlaceRow | undefined {
 		return this.#places[this.slots.slotNamed(this.kind, accessor)!];
-	}
-
-	#cellPlace(accessor: string): readonly [word: number, run: boolean] | undefined {
-		const place = this.#placeOf(accessor);
-		return place === undefined || !isCellPlace(place) ? undefined : [place[0], place[1]];
 	}
 }
 
@@ -198,7 +200,7 @@ export class AccessorNode extends StoredNode {
 		return (this.node as unknown as Accessors)[accessor]?.call(this.node);
 	}
 
-	length(accessor: string): number {
+	lengthAt(accessor: string): number {
 		return (this.slot(accessor) as readonly unknown[] | undefined)?.length ?? 0;
 	}
 

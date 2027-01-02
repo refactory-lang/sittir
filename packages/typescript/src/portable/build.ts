@@ -70,7 +70,7 @@ import {
 	unrouted,
 	unstepped
 } from '@semmetree/common/portable/utils';
-import type { PathBuild, SeatAgain } from '@semmetree/common/portable/utils';
+import type { Unlisted, PathBuild, SeatAgain } from '@semmetree/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3, refusedWords4 } from '../refused-words.js';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode, withSidesOf } from '@semmetree/common/utils';
@@ -185071,9 +185071,23 @@ const declaration_member_field$steps = (build: PathBuild, values: number, names:
 		static: () => declaration_member_field$step(values, [...names, 'static'])
 	});
 };
+const declaration_member_field$unlisted = (values: number): Unlisted | undefined => {
+	switch (values) {
+		case 18:
+			return ['declaration.member.field.definite.private_name', ['abstract', 'ambient']];
+		case 34:
+			return ['declaration.member.field.optional.private_name', ['abstract', 'ambient']];
+		case 2:
+			return ['declaration.member.field.private_name', ['abstract', 'ambient']];
+		default:
+			return undefined;
+	}
+};
 const declaration_member_field$step = (values: number, names: readonly string[]): PathBuild => {
 	const build = declaration_member_field$path(values);
-	return names.length === 0 ? build : declaration_member_field$steps(listing(build, names), values, names);
+	return names.length === 0
+		? build
+		: declaration_member_field$steps(listing(build, names, declaration_member_field$unlisted(values)), values, names);
 };
 const declaration_member_field_signature$path = (values: number): PathBuild => {
 	switch (values) {
@@ -185285,9 +185299,31 @@ const declaration_member_property$steps = (build: PathBuild, values: number, nam
 		static: () => declaration_member_property$step(values, [...names, 'static'])
 	});
 };
+const declaration_member_property$unlisted = (values: number): Unlisted | undefined => {
+	switch (values) {
+		case 16:
+			return ['declaration.member.property.definite', ['static']];
+		case 17:
+			return ['declaration.member.property.definite.private', ['static']];
+		case 18:
+			return ['declaration.member.property.definite.private_name', ['static']];
+		case 20:
+			return ['declaration.member.property.definite.protected', ['static']];
+		case 24:
+			return ['declaration.member.property.definite.public', ['static']];
+		default:
+			return undefined;
+	}
+};
 const declaration_member_property$step = (values: number, names: readonly string[]): PathBuild => {
 	const build = declaration_member_property$path(values);
-	return names.length === 0 ? build : declaration_member_property$steps(listing(build, names), values, names);
+	return names.length === 0
+		? build
+		: declaration_member_property$steps(
+				listing(build, names, declaration_member_property$unlisted(values)),
+				values,
+				names
+			);
 };
 const declaration_member_property_signature_abstract$path = (values: number): PathBuild => {
 	switch (values) {

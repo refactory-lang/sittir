@@ -7,6 +7,7 @@ export interface PathValue {
 export interface PathCase {
 	readonly held: readonly number[];
 	readonly path: string;
+	readonly unlisted?: readonly string[];
 }
 
 export interface KindModifiers {

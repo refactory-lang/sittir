@@ -6,10 +6,16 @@ const isStructure = (input: unknown): input is { readonly $modifiers?: readonly 
 
 export function withModifiers(input: unknown, names: readonly string[]): unknown {
 	if (!isStructure(input)) return input;
-	return { ...input, $modifiers: input.$modifiers?.length ? [...new Set([...input.$modifiers, ...names])] : names };
+	const stated = { ...input, $modifiers: input.$modifiers?.length ? [...new Set([...input.$modifiers, ...names])] : names };
+	const prototype = Object.getPrototypeOf(input) as unknown;
+	return prototype === Object.prototype || prototype === null ? stated : Object.create(input, Object.getOwnPropertyDescriptors(stated));
 }
 
-export function listing(build: PathBuild, names: readonly string[]): PathBuild {
+export type Unlisted = readonly [path: string, names: readonly string[]];
+
+export function listing(build: PathBuild, names: readonly string[], unlisted?: Unlisted): PathBuild {
+	const refused = unlisted?.[1].find((name) => names.includes(name));
+	if (refused !== undefined) throw new Error(`portable build: ${unlisted![0]} builds no modifier ${refused}`);
 	if (typeof build !== 'function') return {};
 	const own = build as (input: never) => unknown;
 	const once = [...new Set(names)];

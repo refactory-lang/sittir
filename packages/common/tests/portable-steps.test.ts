@@ -14,6 +14,21 @@ describe('a structure with the modifiers of steps', () => {
 		expect(given).toEqual({ name: 'm', $modifiers: ['override'] });
 	});
 
+	it('reads what the given structure has from its prototype, as the build does', () => {
+		class Method {
+			name = 'm';
+			get parameters() {
+				return ['a'];
+			}
+		}
+		const given = Object.assign(new Method(), { $path: 'm.private' });
+		const stepped = withModifiers(given, ['async']) as Method & { $path: string; $modifiers: readonly string[] };
+		expect([stepped.name, stepped.parameters, stepped.$path, stepped.$modifiers]).toEqual(['m', ['a'], 'm.private', ['async']]);
+		expect(Object.keys(stepped)).toEqual(['name', '$path', '$modifiers']);
+		const frozen = Object.freeze(Object.assign(Object.create(Object.freeze({ $path: 'm.private', $modifiers: ['static'] })), { name: 'm' })) as object;
+		expect(withModifiers(frozen, ['async'])).toMatchObject({ $path: 'm.private', $modifiers: ['static', 'async'], name: 'm' });
+	});
+
 	it.each([[undefined], [null], ['m'], [1.5], [true], [['a']], [{ $type: 1 }]])('is what was given, for %j, which the build itself refuses', (given) => {
 		expect(withModifiers(given, ['async'])).toBe(given);
 	});
@@ -25,6 +40,11 @@ describe('a build that lists the modifiers of steps', () => {
 		const listed = listing(build, ['async']) as typeof build;
 		expect(listed({ name: 'm' })).toEqual({ name: 'm', $modifiers: ['async'] });
 		expect(builderCountOf(listed)).toEqual(builderCountOf(build));
+	});
+
+	it('is refused where the path does not take a modifier the kind has elsewhere', () => {
+		expect(() => listing(() => 'built', ['override', 'static'], ['m.definite', ['static']])).toThrow('portable build: m.definite builds no modifier static');
+		expect(typeof listing(() => 'built', ['override'], ['m.definite', ['static']])).toBe('function');
 	});
 
 	it('lists a modifier once that untyped code chose twice', () => {

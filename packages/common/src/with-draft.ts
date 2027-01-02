@@ -10,7 +10,7 @@ import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, commentOncePlaced, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, whileEditing, type RouteStep } from './handle.ts';
-import { accessorStoredAs, slotsOf } from './language-slots.ts';
+import { accessorStoredAs } from './language-slots.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
 import { addRun, type ItemRun } from './list-runs.ts';
@@ -984,9 +984,16 @@ export class DraftEdit implements PartEdit {
 		if (!this.#hasSlots(item.kind)) return Object.preventExtensions(this.#isLeaf(item) && !isUnit(item) ? new DraftLeafView(this.#token) : new DraftView(this.#token));
 		const classes = viewClasses.get(slots) ?? new Map<number, new (token: DraftToken) => DraftView>();
 		viewClasses.set(slots, classes);
-		const View = classes.get(item.kind) ?? viewClassOf(new Set([...slotsOf(slots, item.kind).map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]));
+		const View = classes.get(item.kind) ?? viewClassOf(this.#viewNames(item.kind));
 		classes.set(item.kind, View);
 		return Object.preventExtensions(new View(this.#token));
+	}
+
+	#viewNames(kind: number): ReadonlySet<string> {
+		const names = new Set<string>();
+		this.#handle.slots.visitSlots(kind, (accessor) => names.add(accessor).size > 0);
+		for (const name of this.#kinds.shownNames(kind)) names.add(name);
+		return names;
 	}
 
 	#arrayOf(list: DraftList, face = (): DraftArrayFace => this.#slotFace(list)): unknown[] {
@@ -1118,12 +1125,15 @@ export class DraftEdit implements PartEdit {
 		const { base, cells, kind } = item;
 		if (base.form === 'options') return [base.node, ...Object.values(base.options)];
 		if (base.form !== 'slots') return [];
-		const entries = TRIVIA_SIDES.flatMap((side) => (item.sides?.[side] === undefined ? (base.sides?.[side] ?? []) : []));
-		return [...entries, ...slotsOf(this.#handle.slots, kind).flatMap(([slot, key]) => {
+		const unread: unknown[] = TRIVIA_SIDES.flatMap((side) => (item.sides?.[side] === undefined ? (base.sides?.[side] ?? []) : []));
+		this.#handle.slots.visitSlots(kind, (slot, key) => {
 			const held = cells.get(slot);
-			if (held instanceof DraftList) return Array.from(held.places()).flatMap((place) => (place?.value === UNREAD ? [this.#storedItem(item, slot, place.original!)] : []));
-			return cells.has(slot) ? [] : [base.slots[key]];
-		})];
+			if (held instanceof DraftList) {
+				for (const place of held.places()) if (place?.value === UNREAD) unread.push((base.slots[key] as readonly unknown[])[place.original!]);
+			} else if (!cells.has(slot)) unread.push(base.slots[key]);
+			return true;
+		});
+		return unread;
 	}
 
 	#made(value: unknown): unknown {
@@ -1172,14 +1182,16 @@ export class DraftEdit implements PartEdit {
 		const { base, kind } = item;
 		if (base.form !== 'slots') return [];
 		const isPart = (value: unknown): boolean => this.#session.partOf(value) !== undefined;
-		return slotsOf(this.#handle.slots, kind).flatMap(([slot, key]) => {
+		const read: string[] = [];
+		this.#handle.slots.visitSlots(kind, (slot, key) => {
 			const value = base.slots[key];
 			const places = Array.isArray(value) && !isPart(value) ? value.flatMap((entry, at) => (isPart(entry) ? [at] : [])) : [];
-			if (places.length === 0 && !isPart(value)) return [];
+			if (places.length === 0 && !isPart(value)) return true;
 			const held = this.#cell(item, slot);
 			if (held instanceof DraftList) for (const at of places) held.at(at);
-			return [slot];
+			return read.push(slot) > 0;
 		});
+		return read;
 	}
 
 	#itemsMade(item: DraftItem, slot: string, list: DraftList, copies: CopyTokens | undefined): unknown[] {
@@ -1477,14 +1489,24 @@ export class DraftEdit implements PartEdit {
 		if (row === undefined) return;
 		checkFilled(stored, row, (key) => key in stored && !(stored[key] instanceof ListChange));
 		if (row.arms === undefined) return;
-		const unread = slotsOf(this.#handle.slots, item.kind).filter(([, key]) => !(key in stored) && row.arms!.some(([holds]) => holds.some(([held]) => held === key)));
-		const lengths = Object.entries(stored).map(([key, value]) => [key, value instanceof ListChange ? value.length : value] as const);
-		checkArms({ ...Object.fromEntries(unread.map(([slot, key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot)])), ...Object.fromEntries(lengths) }, row);
+		const { arms } = row;
+		const filled: Record<string, unknown> = {};
+		this.#handle.slots.visitSlots(item.kind, (slot, key) => {
+			if (!(key in stored) && arms.some(([holds]) => holds.some(([held]) => held === key))) filled[key] = this.#kinds.isRepeated(item.kind, slot) ? this.#storedLength(item, slot) : this.#stored(item, slot);
+			return true;
+		});
+		for (const [key, value] of Object.entries(stored)) filled[key] = value instanceof ListChange ? value.length : value;
+		checkArms(filled, row);
 	}
 
 	#storedSlots(item: DraftItem): Slots {
 		const items = (slot: string): unknown[] => Array.from({ length: this.#storedLength(item, slot) }, (_, at) => this.#settled(this.#storedItem(item, slot, at)));
-		return Object.fromEntries(slotsOf(this.#handle.slots, item.kind).map(([slot, key]) => [key, this.#kinds.isRepeated(item.kind, slot) ? items(slot) : this.#settled(this.#stored(item, slot))]));
+		const slots: Record<string, unknown> = {};
+		this.#handle.slots.visitSlots(item.kind, (slot, key) => {
+			slots[key] = this.#kinds.isRepeated(item.kind, slot) ? items(slot) : this.#settled(this.#stored(item, slot));
+			return true;
+		});
+		return slots;
 	}
 
 	#ends(item: DraftItem, slot: string, value: unknown): readonly [first: DraftPlace | undefined, last: DraftPlace | undefined] {

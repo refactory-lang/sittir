@@ -130,6 +130,8 @@ A read entry's test, as the `PortableCondition`s that must all hold, lowered fro
 
 A condition's steps and its plan as one plan, each step a `child` around what follows. A condition speaks of all the nodes its steps reach together, so a `not` stays outside the steps: it holds where no reached node passes, and also where the steps reach none. Python's comparison chain is such a case: its claim denies one kind to the only operator there is, and two operators are a chain too.
 
+How a part without `not`, `and` or `or` goes behind the steps is the caller's (`lowers`). A generated reader keeps the steps' anchors, which it reads over all items of a slot; a condition names places (`modifiers.ts::conditionPlanOf`).
+
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::slotsTestedPresent`
 
 The slots a read entry's own tests prove to be there, named as a route names them (`camel` of the capture): `#eq?`, `#match?` and `#kind-eq?` on a capture fail where the node lacks it, so the entry never reads such a node. The check on required slots counts such a slot as given, though the grammar makes its field optional.
@@ -256,11 +258,21 @@ For each comment path and kind, what stands in the kind's content that is no par
 
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::modifierPlansOf`
 
-One kind's flags, each as the plan that tests it on a node of the kind. A member flag lowers its route: each step before the last becomes a `child` step over that step's slot by its number, keeping its anchor, and the last slot gives the leaf, presence for a flag slot, `keywordTestOf` for a keyword, and an `is` over the slot for a captured kind. A `delimiter` route tests the list's Trailing stamp; where one element alone still writes the separator (`SlotRoute.items`), the stamp counts only beside two items or more, or beside one item of a kind the list writes alone without it (`SlotRoute.singleElementNoTrailingKinds`, an `is` over the items). The `is` exists only on a list that has such kinds, and runs only when the count fails. A flag the kind's own form spells (`SlotRoute.spelled`) always holds, `{ op: 'and', of: [] }`; any other route with no path is refused. A claim flag lowers its read test when the test is node-local (no placement, no context condition); otherwise it depends on the node's context and is `null`, which a query refuses by name. A claim flag whose test still compares the node's own text, one no fixed text decided, is refused: a where plan reads no node's own text. A flag declared by several routes lists each distinct plan once and `or`s them. A flag both declared on the node and by a contextual claim is refused, as is a route that reaches no slot.
+One kind's flags, each as the plan that tests it on a node of the kind. A member flag lowers its route: each step before the last becomes a `child` step over that step's slot by its number, at the place its anchor names (`throughStep`), and the last slot gives the leaf, presence for a flag slot, `keywordTestOf` for a keyword, and an `is` over the slot for a captured kind. A `delimiter` route tests the list's Trailing stamp; where one element alone still writes the separator (`SlotRoute.items`), the stamp counts only beside two items or more, or beside one item of a kind the list writes alone without it (`SlotRoute.singleElementNoTrailingKinds`, an `is` over the items). The `is` exists only on a list that has such kinds, and runs only when the count fails. A flag the kind's own form spells (`SlotRoute.spelled`) always holds, `{ op: 'and', of: [] }`; any other route with no path is refused. A claim flag lowers its read test when the test is node-local (no placement, no context condition); otherwise it depends on the node's context and is `null`, which a query refuses by name. A claim flag whose test still compares the node's own text, one no fixed text decided, is refused: a where plan reads no node's own text. A flag declared by several routes lists each distinct plan once and `or`s them. A flag both declared on the node and by a contextual claim is refused, as is a route that reaches no slot.
 
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::ModifierPlansInput`
 
 What `modifierPlansOf` plans one kind's modifiers from: its slot routes, the modifiers its claims declare, and how a slot's subject, a keyword's presence and a kind's type ids are read.
+
+### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::conditionPlanOf`
+
+A read test's condition as a plan that a query's condition asks. It names an item of a list by its place (`at`) and not by an anchor, because the two count differently: a query's anchored step counts the nodes of a slot, as tree-sitter does, and the read counts every item, a text or a hole included. A step to the only item also counts the items. No plan can name every item but the first, so a test with such a step is refused.
+
+A comparison of a reached item's own text becomes one on the slot that holds it, which the native walk can evaluate.
+
+### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::Refuse`
+
+Stops the generation because no plan can test a modifier, and says why.
 
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::isNative`
 
@@ -334,11 +346,17 @@ The plan that holds on a node whose path one of the kept paths is, for one kind'
 
 Written out, that repeats itself a lot, so the plan leaves out what something else in it already decides: a claim that can't hold beside the value's own (`areApart`), a condition that another implies (`looksInto`), and a claim that a wider one covers. What the remaining claims share is written once (`factored`), and so is each step into a slot (`joined`).
 
-It returns `undefined` where no order exists: a claim then wins over another only when a third one holds as well. Without `holdsOne` every slot counts as a list, which makes the plan longer and never wrong. The unit test compares plan and read over claims taken at random.
+An exclusion that several claims share is written once around them (`sharedIn`, `planOfRows`). So claims that alternate between keeping the value and not give a plan as long as the claims, where one exclusion list per claim would grow with the square of their number.
+
+It is refused where no order exists: a claim then wins over another only when a third one holds as well. Where `holdsOne` says no, a slot counts as a list, which makes the plan longer and never wrong. The unit test compares plan and read over claims taken at random.
 
 ### `packages/codegen/src/emitters/overlays/portable/path-values.ts::HoldsOne`
 
 Whether a slot holds at most one value, for every kind the subject names. One value has one text and one kind, so two different texts can't both hold there, and two questions about that value can be asked in one step. In a list they can be about two items.
+
+### `packages/codegen/src/emitters/overlays/portable/path-values.ts::Asked`
+
+What `pathValuePlan` needs beside the claims: whether a slot holds one value, and how to refuse.
 
 ### `packages/codegen/src/emitters/overlays/portable/path-values.ts::withPathValues`
 

@@ -1,10 +1,9 @@
 import type { ModifierPlans, PortableReadTable } from '@semmetree/model/portable-read-table';
 import type { SlotClaim, SlotCondition } from '@semmetree/model/portable-unread';
-import type { PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
+import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@semmetree/types/query-plan';
 import { portablePathHasFacts } from '../../../bindings/read-entries.ts';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
-import { isNative } from './modifiers.ts';
-import { loweredPlan } from './read-tests.ts';
+import { conditionPlanOf, isNative, type Refuse } from './modifiers.ts';
 
 export type HoldsOne = (subject: SlotSubject) => boolean;
 
@@ -22,30 +21,11 @@ interface TakenRow {
 
 type Plan = QueryPlan<QuerySubject>;
 
-const PLACE_OF_ANCHOR: Partial<Record<StepAnchor, number>> = { first: 0, last: -1 };
-
-function onSlot({ via, plan }: SlotCondition): SlotCondition {
-	if (plan.op === 'not') {
-		const { via: to, plan: of } = onSlot({ via, plan: plan.of });
-		return { via: to, plan: { op: 'not', of } };
-	}
-	const last = via.at(-1);
-	const at = last?.anchor === undefined ? undefined : PLACE_OF_ANCHOR[last.anchor];
-	if (last === undefined || (plan.op !== 'eq' && plan.op !== 'match') || !('self' in plan) || (last.anchor !== undefined && at === undefined)) return { via, plan };
-	const { self: _self, ...compared } = plan;
-	return { via: via.slice(0, -1), plan: { ...compared, slots: last.slots, ...(at === undefined ? {} : { at }) } };
-}
-
-function slotPlanOf(condition: SlotCondition): Plan {
-	const { via, plan } = onSlot(condition);
-	return loweredPlan(via, plan);
-}
-
 const sameJson = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 
 const subjectOf = (plan: Plan): unknown => ['slots' in plan ? plan.slots : null, 'at' in plan ? plan.at : null];
 
-const holdsOneAt = (step: PortableStep, holdsOne: HoldsOne): boolean => (step.anchor !== undefined && step.anchor !== 'rest') || holdsOne(step);
+const holdsOneAt = ({ anchor, at, slots }: PortableStep & ItemPlace, holdsOne: HoldsOne): boolean => at !== undefined || (anchor !== undefined && anchor !== 'rest') || holdsOne({ slots });
 
 const denies = (a: SlotCondition, b: SlotCondition): boolean => a.plan.op === 'not' && sameJson(a.plan.of, b.plan);
 
@@ -105,7 +85,7 @@ const childOf = (plan: Plan): ChildPlan | undefined => (plan.op === 'child' ? pl
 const stepOf = ({ slots, anchor, at }: ChildPlan): string => JSON.stringify([slots, anchor, at]);
 
 function joined(op: 'and' | 'or', plans: readonly Plan[], holdsOne: HoldsOne): Plan {
-	const parts = plans.flatMap((plan) => (plan.op === op ? plan.of : [plan]));
+	const parts = [...new Map(plans.flatMap((plan) => (plan.op === op ? plan.of : [plan])).map((plan) => [JSON.stringify(plan), plan])).values()];
 	const entered = [...Map.groupBy(parts.filter((plan) => childOf(plan) !== undefined), (plan) => stepOf(childOf(plan)!)).values()].flatMap((group): readonly Plan[] => {
 		const step = childOf(group[0]!)!;
 		const within = (inner: 'and' | 'or', of: readonly Plan[]): Plan => ({ ...step, of: joined(inner, of, holdsOne) });
@@ -139,9 +119,33 @@ function factored(rows: readonly FactoredRow[]): readonly FactoredRow[] {
 	return rows;
 }
 
+function sharedIn(rows: readonly FactoredRow[]): Conditions | undefined {
+	const all = rows.flatMap(({ unless }) => unless);
+	const rowsOf = new Map(all.map((one) => [one, all.filter((other) => isSame(one, other)).length]));
+	const [most] = [...rowsOf].toSorted(([, a], [, b]) => b - a);
+	return most !== undefined && most[1] > 1 ? most[0] : undefined;
+}
+
+function planOfRows(given: readonly FactoredRow[], planOf: (condition: SlotCondition) => Plan, holdsOne: HoldsOne): Plan {
+	const rows = factored(given);
+	const any = (plans: readonly Plan[]): Plan => joined('or', plans, holdsOne);
+	const all = (plans: readonly Plan[]): Plan => joined('and', plans, holdsOne);
+	const denied = (conditions: Conditions): Plan => ({ op: 'not', of: all([...conditions].map(planOf)) });
+	const shared = sharedIn(rows);
+	if (shared === undefined) return any(rows.map(({ either, unless }) => all([...either.map((conditions) => any([...conditions].map(planOf))), ...unless.map(denied)])));
+	const { behind = [], beside = [] } = Object.groupBy(rows, ({ unless }) => (unless.some((one) => isSame(one, shared)) ? 'behind' : 'beside'));
+	const within = behind.map(({ either, unless }) => ({ either, unless: unless.filter((one) => !isSame(one, shared)) }));
+	return any([planOfRows(beside, planOf, holdsOne), all([denied(shared), planOfRows(within, planOf, holdsOne)])]);
+}
+
 const NOTHING: Conditions = new Set();
 
-export function pathValuePlan(claims: readonly SlotClaim[], keeps: (path: string) => boolean, holdsOne: HoldsOne = () => false): Plan | undefined {
+export interface Asked {
+	readonly holdsOne: HoldsOne;
+	readonly refuse: Refuse;
+}
+
+export function pathValuePlan(claims: readonly SlotClaim[], keeps: (path: string) => boolean, { holdsOne, refuse }: Asked): Plan {
 	const known = new Map(claims.flatMap(({ test }) => test.map((condition) => [JSON.stringify(condition), condition] as const)));
 	const { apart, implied, rest } = reasoningOver([...known.values()], holdsOne);
 	const rows = claims.map(({ path, test }): ClaimRow => ({ kept: keeps(path), holds: new Set(test.map((condition) => known.get(JSON.stringify(condition))!)) }));
@@ -153,7 +157,7 @@ export function pathValuePlan(claims: readonly SlotClaim[], keeps: (path: string
 			return ![...claims[at]!.refinedBy, ...claims[i]!.refinedBy].some((by) => implied(rows[by]!.holds, row.holds, later.holds));
 		})
 	);
-	if (undecided) return undefined;
+	if (undecided) return refuse('two claims can hold of one node, and neither refines the other');
 	const inOrder = order.map((at) => rows[at]!);
 	const taken = inOrder.flatMap(({ kept, holds }, place): TakenRow[] => {
 		if (!kept) return [];
@@ -164,17 +168,7 @@ export function pathValuePlan(claims: readonly SlotClaim[], keeps: (path: string
 	const covers = (wider: TakenRow, row: TakenRow): boolean =>
 		implied(wider.holds, row.holds) && wider.unless.every((other) => apart(other, row.holds) || row.unless.some((ruledOut) => implied(ruledOut, other, row.holds)));
 	const kept = withoutCovered(taken, ({ holds, unless }) => holds.size + unless.reduce((sum, { size }) => sum + size, 0), covers);
-	const plans = factored(kept.map(({ holds, unless }) => ({ either: [...holds].map((one) => new Set([one])), unless }))).map(({ either, unless }) =>
-		joined(
-			'and',
-			[
-				...either.map((any) => joined('or', [...any].map(slotPlanOf), holdsOne)),
-				...unless.map((other): Plan => ({ op: 'not', of: joined('and', [...other].map(slotPlanOf), holdsOne) }))
-			],
-			holdsOne
-		)
-	);
-	return joined('or', plans, holdsOne);
+	return planOfRows(kept.map(({ holds, unless }) => ({ either: [...holds].map((one) => new Set([one])), unless })), (condition) => conditionPlanOf(condition, refuse), holdsOne);
 }
 
 export interface PathValueInput {
@@ -195,10 +189,11 @@ export function pathValuePlansOf({ claims, placed, valuesOf, holdsOne }: PathVal
 	const planOf = (id: number, name: string): QueryPlan | null => {
 		const keeps = (path: string): boolean => portablePathHasFacts(`${valuesOf(path).kind}.${name}`, path);
 		if (placed.get(id)?.some(keeps) === true) return null;
-		const plan = pathValuePlan(claims.get(id) ?? [], keeps, holdsOne);
-		if (plan !== undefined && isNative(plan)) return plan;
-		const why = plan === undefined ? 'two claims can hold of one node, and neither refines the other' : "a claim compares the node's own text";
-		throw emitShapeFailure({ code: 'portable-modifier-untestable', message: `cannot test ${name}, which the path of kind ${id} keeps: ${why}`, details: { modifier: name, why } });
+		const refuse = (why: string): never => {
+			throw emitShapeFailure({ code: 'portable-modifier-untestable', message: `cannot test ${name}, which the path of kind ${id} keeps: ${why}`, details: { modifier: name, why } });
+		};
+		const plan = pathValuePlan(claims.get(id) ?? [], keeps, { holdsOne, refuse });
+		return isNative(plan) ? plan : refuse("a claim compares the node's own text");
 	};
 	return Object.fromEntries(
 		ids.flatMap((id) => {

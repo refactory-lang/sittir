@@ -18,9 +18,12 @@ type SteppedBuild<Builds, Wraps, G extends GrammarMap, P, Listed> = P extends ke
 		: Builds[P]
 	: unknown;
 
+/** Whether a path builds with the chosen names listed. A path that has no build of its own leaves that to the ones beneath it. */
+type Takes<Builds, G extends GrammarMap, P, Listed> = P extends keyof Builds ? ([Listed] extends [ModifiersAt<G, P>] ? true : false) : true;
+
 /**
- * A kind's build function with its modifiers as steps: `method.private.static(…)`. Each step leaves out what no longer goes with it: itself, and
- * the other values of its fact.
+ * A kind's build function with its modifiers as steps: `method.private.static(…)`. Each step leaves out what no longer goes with it: itself,
+ * the other values of its fact, and a value whose path doesn't list what is chosen.
  *
  * @typeParam Builds - The build function of each path.
  * @typeParam Leads - For each path the values that can follow, each with the path it leads to.
@@ -31,7 +34,9 @@ type SteppedBuild<Builds, Wraps, G extends GrammarMap, P, Listed> = P extends ke
  */
 export type ModifierSteps<Builds, Leads, Wraps, G extends GrammarMap, P, Listed = never> = SteppedBuild<Builds, Wraps, G, P, Listed> & {
 	readonly [M in Exclude<ModifiersAt<G, P>, Listed>]: ModifierSteps<Builds, Leads, Wraps, G, P, Listed | M>;
-} & { readonly [S in keyof Leads[P & keyof Leads]]: ModifierSteps<Builds, Leads, Wraps, G, Leads[P & keyof Leads][S], Listed> };
+} & {
+	readonly [S in keyof Leads[P & keyof Leads] as Takes<Builds, G, Leads[P & keyof Leads][S], Listed> extends true ? S : never]: ModifierSteps<Builds, Leads, Wraps, G, Leads[P & keyof Leads][S], Listed>;
+};
 
 type SegmentsMayMeet<A extends string, B extends string> = [A & B] extends [never]
 	? false
@@ -139,9 +144,13 @@ export type PortableGuardAt<G extends PortableGuardTypes, P extends string, List
 	Listed
 >;
 
+/** Whether a path lists the chosen names. One that no build function makes leaves that to the paths beneath it. */
+type ListsAll<ByPath, P, Listed> = P extends keyof ByPath ? ([Listed] extends [ByPath[P]] ? true : false) : true;
+
 /**
  * A kind's guard with its modifiers as steps: `is.declaration.member.method.async.private(x)`. Each step asks for one modifier more, in any
- * order, and leaves out what no longer goes with it. A step that fails doesn't rule out the kind.
+ * order, and leaves out what no longer goes with it: itself, the other values of its fact, and a value whose path doesn't list what is
+ * chosen. A step that fails doesn't rule out the kind.
  *
  * A node is read by itself. A modifier that a node around it writes (typescript's `declare`, python's `@override`) is found only on a
  * structure, which lists it in `$modifiers`. The step is false for every node, until the grammar makes them one node. So is the step for what
@@ -153,7 +162,9 @@ export type PortableGuardAt<G extends PortableGuardTypes, P extends string, List
  */
 export type PortableGuardSteps<G extends PortableGuardTypes, P extends string, Listed extends string = never> = PortableGuardAt<G, P, Listed> & {
 	readonly [M in Exclude<HeldAt<G['modifiers'], P>, Listed> & string]: PortableGuardSteps<G, P, Listed | M>;
-} & { readonly [S in keyof HeldAt<G['leads'], P>]: PortableGuardSteps<G, HeldAt<G['leads'], P>[S] & string, Listed> };
+} & {
+	readonly [S in keyof HeldAt<G['leads'], P> as ListsAll<G['modifiers'], HeldAt<G['leads'], P>[S], Listed> extends true ? S : never]: PortableGuardSteps<G, HeldAt<G['leads'], P>[S] & string, Listed>;
+};
 
 type StepsAt<G extends PortableGuardTypes, P> = P extends keyof G['leads'] ? HeldAt<G['modifiers'], P> | keyof G['leads'][P] : never;
 

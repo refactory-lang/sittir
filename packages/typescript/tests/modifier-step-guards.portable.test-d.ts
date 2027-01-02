@@ -49,3 +49,10 @@ void method.private.static.async.public;
 void method.async.signature;
 // @ts-expect-error a kind beneath has modifiers of its own
 void portable.declaration.member.method.signature.abstract.static;
+// @ts-expect-error a definite accessor is no static one, in either order
+void portable.declaration.member.property.static.definite;
+// @ts-expect-error
+void portable.declaration.member.property.definite.static;
+void portable.declaration.member.property.override.definite.private;
+// @ts-expect-error a private name is never abstract
+void portable.declaration.member.field.abstract.private_name;
