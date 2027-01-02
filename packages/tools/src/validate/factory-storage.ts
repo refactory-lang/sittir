@@ -552,7 +552,7 @@ export async function validateFactoryStorage(
 		// left child fields as unresolved stubs — the root cause of the
 		// native node's "Missing field" errors once render was fixed
 		// to use the native engine).
-		const read = readRoot(await loadNativeEngine(grammar), readNode, entry.source);
+		using read = readRoot(await loadNativeEngine(grammar), readNode, entry.source);
 		const handle = read.tree;
 		const wrappedRoot = read.root() as TypedNode;
 		const candidatesByKind = new Map<string, { start: number; end: number; node: TypedNode }[]>();

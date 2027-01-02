@@ -295,13 +295,13 @@ export function parseNativeTree(engine: NativeEngine, source: string, options?: 
 	return engine.diagnostics.parseTree(source, options) as TreeHandle;
 }
 
-export function readRoot(engine: NativeEngine, readNode: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown, source: string, options?: ParseOptions): { readonly tree: TreeHandle; readonly readable: boolean; readonly root: (depth?: number) => unknown } {
+export function readRoot(engine: NativeEngine, readNode: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown, source: string, options?: ParseOptions): { readonly tree: TreeHandle; readonly readable: boolean; readonly root: (depth?: number) => unknown } & Disposable {
 	if (validationStorage() === 'arena') {
 		const root = engine.parse(source, options) as object;
-		return { tree: treeOf(root)!, readable: true, root: () => root };
+		return { tree: treeOf(root)!, readable: true, root: () => root, [Symbol.dispose]: () => disposeBuilt(root) };
 	}
 	const tree = parseNativeTree(engine, source, options);
-	return { tree, readable: tree.read !== undefined, root: (depth) => readNode(tree, undefined, depth) };
+	return { tree, readable: tree.read !== undefined, root: (depth) => readNode(tree, undefined, depth), [Symbol.dispose]: () => {} };
 }
 
 export async function buildReadHandle(grammar: string, source: string): Promise<TreeHandle> {

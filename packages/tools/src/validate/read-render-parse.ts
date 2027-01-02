@@ -826,6 +826,7 @@ export function renderReparse(
 	dumpLabel?: string,
 	printReparsed = false
 ): RenderReparseOutcome {
+	const given = data;
 	let copy: AnyUntypedNode | undefined;
 	using _releasesCopy = { [Symbol.dispose]: () => disposeBuilt(copy) };
 	const rendered = measureRoundtrip(ctx.profile, 'render', () => {
@@ -836,7 +837,7 @@ export function renderReparse(
 	});
 	ctx.profile?.output(renderedKind, targetKind, rendered);
 	if (dumpLabel !== undefined) {
-		writeSync(2, `[dump-render] ${dumpLabel} data=${JSON.stringify(typeof data !== 'function' && recordOf(data) !== undefined ? (data as unknown as { $snapshot(): unknown }).$snapshot() : data)}\n`);
+		writeSync(2, `[dump-render] ${dumpLabel} data=${JSON.stringify(typeof given !== 'function' && recordOf(given) !== undefined ? (given as unknown as { $snapshot(): unknown }).$snapshot() : data)}\n`);
 		writeSync(2, `[dump-render] ${dumpLabel} rendered=${JSON.stringify(rendered)}\n`);
 	}
 	const hostKind = reparseHostKind(renderedKind, source, ctx);
@@ -1075,9 +1076,11 @@ export async function validateReadRenderParse(
 			// wrappers; display names are resolved per candidate below, only at
 			// the WASM `.type` seams. Build the native read handle and walk the
 			// WRAPPED tree ONCE.
-			const read = readRoot(nativeEngine, readNode, entry.source, { adoptStyle: true });
-			const deepRoot =
-				recursive === true && read.readable ? measureRoundtrip(options.profile, 'read', () => read.root(Infinity) as TypedNode) : undefined;
+			const { read, deepRoot } = measureRoundtrip(options.profile, 'read', () => {
+				const read = readRoot(nativeEngine, readNode, entry.source, { adoptStyle: true });
+				return { read, deepRoot: recursive === true && read.readable ? (read.root(Infinity) as TypedNode) : undefined };
+			});
+			using _releasesRead = read;
 			const candidatesByKind = new Map<
 				string,
 				{
