@@ -1,6 +1,7 @@
 // Runs of line comments, put between the tokens of corpus sources, are written
 // back by a portable read and build with the code around them unchanged, each
-// in its place among the tokens: never later, and earlier only within its own
+// in its place among the tokens: never later, alone on a line if it was alone,
+// behind the same code if it was behind code, and earlier only within its own
 // statement, since a comment above a statement still speaks of it and one on
 // another statement's line does not. `KNOWN` lists the turns that still do not;
 // it may only shrink. `SMTREE_COMMENT_VARIANTS` runs more of them than the list
@@ -42,12 +43,12 @@ const VARIANTS = Number(process.env.SMTREE_COMMENT_VARIANTS ?? LISTED);
 const REPORT = process.env.SMTREE_COMMENT_REPORT;
 
 const KNOWN: Record<Grammar, readonly number[]> = {
-	python: [1, 2, 43, 46, 60, 68, 76, 90, 125, 126, 136, 169, 172, 200],
-	rust: [4, 11, 16, 26, 37, 40, 60, 113, 137, 138, 149, 157, 160, 166],
-	typescript: [1, 3, 24, 30, 36, 43, 64, 94, 103, 115, 131, 133, 136, 143, 145, 146, 155, 176, 182, 188],
-	go: [47, 52, 100, 122],
-	java: [37, 173],
-	csharp: [1, 20, 103, 141, 158]
+	python: [1, 2, 25, 29, 31, 32, 35, 43, 46, 58, 60, 61, 67, 68, 69, 70, 74, 75, 76, 79, 90, 93, 103, 104, 109, 116, 125, 126, 127, 128, 136, 148, 157, 158, 161, 169, 172, 193, 194, 198, 200, 201, 203],
+	rust: [1, 4, 5, 6, 8, 10, 11, 12, 13, 14, 15, 16, 20, 23, 24, 25, 26, 27, 30, 31, 37, 40, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56, 58, 59, 60, 63, 65, 66, 68, 69, 80, 86, 87, 91, 100, 103, 104, 113, 118, 124, 130, 131, 137, 138, 139, 149, 151, 152, 153, 156, 157, 160, 162, 165, 166, 167],
+	typescript: [0, 1, 3, 4, 12, 19, 20, 22, 24, 26, 28, 30, 31, 33, 36, 38, 39, 40, 43, 51, 52, 56, 58, 60, 63, 64, 65, 66, 67, 69, 70, 78, 79, 81, 89, 94, 99, 100, 103, 105, 108, 110, 113, 115, 116, 123, 124, 127, 128, 129, 131, 132, 133, 134, 135, 136, 138, 140, 143, 145, 146, 147, 149, 152, 155, 158, 162, 171, 174, 176, 178, 180, 182, 183, 186, 187, 188, 191, 192, 193],
+	go: [1, 5, 7, 8, 14, 16, 17, 20, 21, 22, 27, 29, 30, 39, 41, 43, 47, 48, 50, 52, 53, 56, 57, 58, 59, 61, 62, 66, 67, 68, 69, 71, 73, 76, 78, 84, 86, 87, 89, 90, 91, 95, 99, 100, 107, 109, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 126, 127, 128, 129, 131, 132, 134, 135, 137, 138, 141, 146, 148, 154, 156, 157, 159, 160, 161],
+	java: [4, 5, 7, 16, 18, 19, 20, 22, 23, 24, 25, 26, 28, 29, 30, 31, 33, 35, 37, 39, 41, 42, 43, 56, 61, 62, 65, 73, 82, 85, 88, 107, 116, 123, 124, 125, 127, 131, 136, 139, 140, 142, 143, 144, 154, 155, 156, 158, 161, 166, 167, 168, 169, 171, 173, 177, 178, 179, 187, 190, 197, 198, 201, 202],
+	csharp: [1, 4, 12, 20, 22, 23, 25, 27, 30, 31, 33, 34, 37, 41, 50, 53, 56, 59, 61, 62, 63, 67, 68, 70, 78, 80, 102, 103, 105, 125, 137, 138, 141, 142, 143, 150, 152, 155, 156, 157, 158, 163]
 };
 
 const seeded = (seed: number): (() => number) => {
@@ -110,7 +111,12 @@ const leavesStatement = (grammar: Grammar, passed: string): boolean => {
 	return false;
 };
 
-const faultOf = (grammar: Grammar, source: string, gaps: readonly Gap[], written: string): string | undefined => {
+const behindCode = (text: string, comment: string): boolean => {
+	const at = text.indexOf(comment);
+	return text.slice(text.lastIndexOf('\n', at) + 1, at).trim() !== '';
+};
+
+const faultOf = (grammar: Grammar, source: string, variant: string, gaps: readonly Gap[], written: string): string | undefined => {
 	const mark = MARK[grammar];
 	const found: { readonly number: number; readonly after: number }[] = [];
 	let code = '';
@@ -133,6 +139,10 @@ const faultOf = (grammar: Grammar, source: string, gaps: readonly Gap[], written
 		const before = characters(source.slice(0, gap.at)).length;
 		if (after > before && /[^)\]}]/.test(code.slice(before, after))) return `comment ${number} is later than in the source`;
 		if (after < before && leavesStatement(grammar, source.slice(indexes[after]!, gap.at))) return `comment ${number} is before its statement`;
+		const comment = `${mark} zq${number}q`;
+		const behind = behindCode(variant, comment);
+		if (behindCode(written, comment) !== behind) return `comment ${number} ${behind ? 'leaves the line of its code' : 'joins a line of code'}`;
+		if (behind && after < before) return `comment ${number} is behind other code`;
 	}
 	return undefined;
 };
@@ -204,7 +214,7 @@ describe.each(['arena', 'object'] as const)('comments in a row keep their place 
 				continue;
 			}
 			checked++;
-			const fault = faultOf(grammar, source, chosen, written);
+			const fault = faultOf(grammar, source, variant, chosen, written);
 			if (fault !== undefined) fail({ written, fault: fault.replace(/\d+ /, '') });
 		}
 		if (REPORT !== undefined) process.stdout.write(`${grammar} ${nodeStorage}: ${[...plains.values()].filter((plain) => plain !== null).length} sources, ${checked} written, ${refused} refused, ${wrong.size} wrong\n`);

@@ -312,7 +312,7 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 	it.each([
 		['x = 1\npass  # c\ny = 2\n', 'x = 1\npass\n# c\ny = 2\n'],
 		['def f():\n    pass  # c\n    x = 1\n', 'def f():\n    pass\n    # c\n    x = 1\n'],
-		['x = 1\n# c\nbreak\ny = 2\n', 'x = 1 # c\nbreak\ny = 2\n']
+		['x = 1\n# c\nbreak\ny = 2\n', '# c\nx = 1\nbreak\ny = 2\n']
 	])('gives a comment on a word that cannot hold it to the neighbour on its side, in %j', (source, written) => {
 		expect(rebuilt(other, source)).toBe(written);
 	});
@@ -748,6 +748,24 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	])('moves no comment past a later statement or a keyword, in %s: %j', (grammar, source, written) => {
 		const engine = engines.get(grammar);
 		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
+	});
+
+	it.each([
+		['python', 'def f():\n    g()\n    # type: ignore\n    pass\n', '# type: ignore\ndef f():\n    g()\n    pass\n'],
+		['typescript', 'function f() {\n    g();\n    // c\n    ;\n}\n', '// c\nfunction f() {\n  g();;\n}\n'],
+		['rust', 'fn f() {\n    g();\n    // c\n    ;\n}\n', '// c\nfn f() {\n    g();;\n}\n'],
+		['go', 'package p\n\nfunc f() {\n\tg()\n\t// c\n\t;\n}\n', 'package p\n\n// c\nfunc f() {\n\tg()\n\t;\n}\n'],
+		['java', 'class A {\n    void f() {\n        g();\n        // c\n        ;\n    }\n}\n', 'class A {\n    // c\n    void f() {\n        g();;\n    }\n}\n'],
+		['csharp', 'class A\n{\n    void f()\n    {\n        g();\n        // c\n        break;\n    }\n}\n', 'class A\n{\n    // c\n    void f()\n    {\n        g();\n        break;\n    }\n}\n']
+	])('puts no comment in front of a fixed token behind the statement before it, in %s: %j', (grammar, source, written) => {
+		const engine = engines.get(grammar);
+		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
+	});
+
+	it('keeps a comment in front of a fixed token behind an item a comma lists it with', () => {
+		const rust = engines.get('rust');
+		const source = 'fn f() {\n    match x {\n        D {\n            f: g,\n            // c\n            ..\n        } => g,\n    }\n}\n';
+		expect(String(rust.render(rust.build.file(rust.parse(source))))).toBe('fn f() {\n    match x {\n        D { f: g // c\n        , .. } => g\n    }\n}\n');
 	});
 
 	it.each([
