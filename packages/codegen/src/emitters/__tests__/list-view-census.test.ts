@@ -63,7 +63,7 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 		it(`${grammar}: the list views the model finds are the interfaces stamped $listView and the nodes that install one`, () => {
 			const nodeMap = nodeMaps[grammar]!;
 			const types = typeSources(grammar);
-			const raw = read(grammar, 'factories/objects.ts');
+			const raw = read(grammar, 'objects/build.ts');
 			const views = [...nodeMap.nodes.values()].filter((node) => listViewHint(node, nodeMap, kindEntriesOf[grammar]!) !== undefined);
 			if (['rust', 'python', 'typescript'].includes(grammar)) expect(views.length).toBeGreaterThan(0);
 			const stamped = [...types.matchAll(/export interface (\w+) \{(?:(?!\n\}\n)[\s\S])*?\$listView: ListViewHint</g)].map((m) => m[1]!);
@@ -78,8 +78,8 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 				expect(compact(interfaceBlock(types, node.typeName)), `${node.kind} view element`).toContain(`$listView:ListViewHint<${element}`);
 			}
 			const named = views.map((node) => node.typeName).sort();
-			expect(listViewsIn(raw, /^function object(\w+)\$view\(/), 'factories/objects.ts').toEqual(named);
-			expect(listViewsIn(read(grammar, 'wrap.ts'), /^function view(\w+)\(/), 'wrap.ts').toEqual(named);
+			expect(listViewsIn(read(grammar, 'objects/views.ts'), /^(?:export )?function object(\w+)\$view\(/), 'objects/views.ts').toEqual(named);
+			expect(listViewsIn(read(grammar, 'records/views.ts'), /^function view(\w+)\(/), 'records/views.ts').toEqual(named);
 		});
 
 		it(`${grammar}: every slot that holds a list is stamped with its held kind's builder arguments and wired to its builder`, () => {

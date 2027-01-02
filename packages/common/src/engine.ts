@@ -670,10 +670,9 @@ export interface RenderEngine<O extends object = RenderOptionValues, IndentChar 
 }
 
 /**
- * The parse half of the public surface: source in, a WRAPPED tree out.
+ * The parse half of the public surface: source in, the root node out.
  * `TTree` is the grammar's own root surface, so this is implemented per
- * grammar rather than by the shared native binding — the wrapping is what
- * makes it public, and what makes it need `wrap.ts`.
+ * grammar rather than by the shared native binding.
  */
 export interface ParseEngine<TTree> {
 	parse(source: string | Uint8Array, options?: ParseOptions): TTree;

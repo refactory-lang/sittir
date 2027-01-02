@@ -47,6 +47,7 @@ Before Task 1, in a pull request of its own. Python's `@staticmethod`, `@classme
 
 **Files:**
 - Modify: `packages/types/src/query-plan.ts` (`PortableFact`: no `container`, and `same` compares two places of one node), `packages/codegen/src/emitters/overlays/portable/read-tests.ts` (`comparisonOf`, `readTestOf`, `portableFactOf`), `packages/codegen/src/emitters/overlays/portable/build.ts` (the refusal "compares … with texts beside a test a build of … cannot make"), `packages/codegen/src/emitters/pinned/portable-build.ts` (where a build writes the facts), and the query's refusal "depends on the node's context" in `packages/common/src/query.ts`, if nothing else reaches it
+- Modify, for conditions: the step into a child in `rust/crates/semmetree-core/src/query.rs` and in the JavaScript evaluator. It takes `same`, which compares the text at a place in that child with the text at a place in the node itself. Without it `m.is('private_name')` can't leave out `@x.setter def __x(self, v)`, since a condition compares with fixed texts only. Both evaluators answer the same, and a condition that doesn't use it pays nothing.
 - Test: `packages/codegen/src/emitters/overlays/portable/__tests__/read-table.test.ts` and the build's tests beside it
 
 **Interfaces:**
@@ -57,7 +58,7 @@ Before Task 1, in a pull request of its own. Python's `@staticmethod`, `@classme
 ```
 
 - [ ] **Step 1: Failing tests,** with a grammar of the test's own: a fact in the node's own list reads as the path's value and as a modifier; two captures of one node are compared; a build of the path writes the item into the node's own list, in front of the ones given; what a build does today with a given decorator that states another path's fact stays as it is.
-- [ ] **Step 2: The change.** It is finished when python's patch applied to the branch runs through `gen --all` with no claim left out. Python on master still has the surrounding node, so the old way goes in the pull request of Task 1, if both can't be there at once.
+- [ ] **Step 2: The change.** All tests of a claim on an item of a list are about one and the same item, so `@a.setter @x.foo def x(self, v)` is no setter. A claim that tests such an item is tried before one that looks only at the method. It is finished when python's patch applied to the branch runs through `gen --all` with no claim left out. Python on master still has the surrounding node, so the old way goes in the pull request of Task 1, if both can't be there at once.
 - [ ] **Step 3: Measure** python's reads and builds of methods in a paired run. The test on a method's own list runs for each method that is read, where the container's ran for each decorated one.
 
 ### Task 1: Python's decorators

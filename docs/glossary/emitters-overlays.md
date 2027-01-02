@@ -730,11 +730,11 @@ The nodes a route passes on its way to what it reads are checked too (`portable-
 
 What the emitters of a grammar's portable read modules share: `codeKit` with constant folding, the import bookkeeping, kind sets of more than three kinds as shared `switch` functions, called in a test (`kindIn`) or named as one (`kindTest`), the slot reads, and query plans compiled into plain expressions over the value helpers. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
 
-A slot only a native reader reaches is read through `nativeSlots` where the module names the source of it (`imports.natives`), and through `storedSlotRead` where it does not, so a module that a descriptor loads does not load the wrap module.
+A slot only a native reader reaches is read through `storedSlotRead`, which asks the node's storage for the reader, so the module imports no storage module and one module serves both storages.
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::ReadImports`
 
-The modules an emitted read module imports from: the value helpers, and, where it uses them, the native slot readers and the path module.
+The modules an emitted read module imports from: the value helpers, and, where it uses it, the path module.
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::Reached`
 

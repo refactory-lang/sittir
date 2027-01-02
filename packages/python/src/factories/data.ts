@@ -167,6 +167,46 @@ export const _slotRe_buildStringEnd_content =
 	/^(?:(?:(?:\\[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]\r?\n?)*))$/u;
 export const _slotRe_buildStringEnd_quote = _slotRe_buildStringStart_quote;
 
+export const buildWildcardImport: TSKindId.WildcardImport = TSKindId.WildcardImport;
+
+export const buildPassStatement: TSKindId.PassStatement = TSKindId.PassStatement;
+
+export const buildBreakStatement: TSKindId.BreakStatement = TSKindId.BreakStatement;
+
+export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.ContinueStatement;
+
+export const buildEllipsis: TSKindId.Ellipsis = TSKindId.Ellipsis;
+
+export const buildNotEscapeSequence: TSKindId.NotEscapeSequence = TSKindId.NotEscapeSequence;
+
+export const buildTrue: TSKindId.True = TSKindId.True;
+
+export const buildFalse: TSKindId.False = TSKindId.False;
+
+export const buildNone: TSKindId.None = TSKindId.None;
+
+export const buildPositionalSeparator: TSKindId.PositionalSeparator = TSKindId.PositionalSeparator;
+
+export const buildKeywordSeparator: TSKindId.KeywordSeparator = TSKindId.KeywordSeparator;
+
+export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
 export function buildModule$data(children: Admit<T.Statement[]>): Pick<T.Module, '_statements'> {
 	const _statements = rejectBareText(children, 'Module.statements', 'a built Statement');
 	return { _statements } as unknown as Pick<T.Module, '_statements'>;

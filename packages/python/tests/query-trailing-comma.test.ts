@@ -4,7 +4,6 @@ import { nodeAddressOf, treeOf } from '@semmetree/common/utils';
 import { routeReadOf } from '../../common/src/record-view.ts';
 import type { QueryPlan } from '@semmetree/types';
 import python from '../src/index.ts';
-import { hooks } from '../src/api.ts';
 import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
 import { querySlots } from '../src/utils.ts';
@@ -55,16 +54,17 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 		selects(source, [...lists()], [...lists().where((c) => c.is('trailingComma'))], [...lists().where((c) => c.is('trailingComma').not())], trailing);
 	});
 
-	it('pushes the modifier\'s plan down with the kind', () => {
-		const { root: data, tree: native } = py.diagnostics.parseAndRead('x = 1, 2,\ny = 3, 4\n');
+	it.each(['arena', 'object'] as const)('pushes the modifier\'s plan down with the kind, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const root = engine.parse('x = 1, 2,\ny = 3, 4\n');
 		const steps: { kinds?: readonly number[]; plan?: unknown }[] = [];
-		const query = (native as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }): unknown } }).query!;
+		const query = (treeOf(root) as unknown as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }, read?: unknown): unknown } }).query!;
 		const walk = query.descendants;
-		query.descendants = (step) => {
+		query.descendants = (step, read) => {
 			steps.push(step);
-			return walk(step);
+			return walk(step, read);
 		};
-		expect([...hooks.wrap(data, native).$query().$descendants.ofType(py.kinds.ExpressionList).where((c) => c.is('trailingComma'))]).toHaveLength(1);
+		expect([...root.$query().$descendants.ofType(engine.kinds.ExpressionList).where((c) => c.is('trailingComma'))]).toHaveLength(1);
 		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.ExpressionList], plan: queryModifiers.planOf(TSKindId.ExpressionList, 'trailingComma') }));
 	});
 });
