@@ -44,7 +44,7 @@ fn named(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
 }
 
 fn record_span(built: &ArenaChunks, at: Address) -> Span {
-    semmetree_core::arena::record_bytes(built, at).expect("a parsed record's span").span
+    semmetree_core::arena::record_bytes(built, semmetree_core::arena::Holder::NONE, at).expect("a parsed record's span").span
 }
 
 /// The first parsed leaf of `kind` a record under the record at `root`
@@ -98,7 +98,7 @@ fn object_render(engine: &Engine<PythonGrammar>, coordinate: NodeCoordinate) -> 
 /// The record at `at` as the arena's own render renders it (`arena_render_at`'s route).
 fn arena_render(engine: &Engine<PythonGrammar>, at: Address) -> Result<String, String> {
     let options = engine.options().clone();
-    engine.render_at(engine.built(), at, ChangedEdges::default(), &options, false, |_| Ok(())).map(semmetree_parity_tests::rendered_text).map_err(|e| e.to_string())
+    engine.render_at(engine.built(), at, None, ChangedEdges::default(), &options, false, |_| Ok(())).map(semmetree_parity_tests::rendered_text).map_err(|e| e.to_string())
 }
 
 #[test]

@@ -65,7 +65,7 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
         let options = engine.options().clone();
         let Some(root) = engine.parse_records::<N>(source)?.root else { return Ok(None) };
         let built = engine.built();
-        engine.render_at(built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(|bytes| Some(semmetree_parity_tests::rendered_text(bytes))).map_err(|e| e.to_string())
+        engine.render_at(built, root, None, ChangedEdges::default(), &options, true, |_| Ok(())).map(|bytes| Some(semmetree_parity_tests::rendered_text(bytes))).map_err(|e| e.to_string())
     }
 
     /// Whether `arena` is `object` less what lies inside a unit of several
@@ -142,7 +142,7 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
         let arena_sources = ReadSources::over(&trees);
         let arena_through = ThroughTemplates(&arena_sources);
         let records = trees.holding(NodeIdOrCoordinate::of(NodeId::record(root.0))).ok_or("records: no tree over the root")?;
-        let root_index = records.index_named(NodeId::record(root.0)).ok_or("records: no index for the root")?;
+        let root_index = records.index_named(NodeId::record(root.0), None).ok_or("records: no index for the root")?;
         let kids = records.nodes().kids(root_index);
         let mut rendered = Vec::new();
         for kid in kids.iter().filter(|kid| kid.named && !kid.extra) {
@@ -264,7 +264,7 @@ fn holders_have_records<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCell
         let trees = SourceRecords::new(&engine, built, |_| Ok(()));
         let records = trees.holding(NodeIdOrCoordinate::of(NodeId::record(root.0))).expect("records over the root");
         let mut nodes = records.nodes();
-        let mut pending = vec![nodes.kid(records.index_named(NodeId::record(root.0)).expect("a root index"))];
+        let mut pending = vec![nodes.kid(records.index_named(NodeId::record(root.0), None).expect("a root index"))];
         while let Some(node) = pending.pop() {
             if node.error() || node.extra {
                 continue;

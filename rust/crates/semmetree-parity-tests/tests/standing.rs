@@ -69,18 +69,18 @@ impl<N: RecordCells> Positions<'_, N> {
     /// Each value of the record at `at`: its site, where it stood, its record
     /// if it has one, and whether it has a text of its own.
     fn values(&self, at: Address) -> Vec<(CellSite, Option<Span>, Option<Address>, bool)> {
-        let holder = record_bytes(self.arena, at).expect("its bytes").entry;
+        let holder = record_bytes(self.arena, semmetree_core::arena::Holder::NONE, at).expect("its bytes").entry;
         let mut values = Vec::new();
         slots_into(self.arena, (N::shape, |_| true), at, &mut |node| {
             values.push(match node.site {
                 NodeSite::Record(child) => {
                     let step = self.site_of(at, child);
-                    (step, Some(stood(self.arena, self.read, child)), Some(child), record_bytes(self.arena, child)?.entry != holder)
+                    (step, Some(stood(self.arena, self.read, child)), Some(child), record_bytes(self.arena, semmetree_core::arena::Holder::NONE, child)?.entry != holder)
                 }
                 NodeSite::Leaf(site) => {
                     let cell = CellSite { word: site.word, item: site.item.0 };
                     let text = self.leaf_at(at, cell);
-                    (cell, Some(semmetree_parity_tests::leaf_stood(self.arena, self.read, text)), None, leaf_bytes(self.arena, text)?.entry != holder)
+                    (cell, Some(semmetree_parity_tests::leaf_stood(self.arena, self.read, text)), None, leaf_bytes(self.arena, semmetree_core::arena::Holder::NONE, text)?.entry != holder)
                 }
                 NodeSite::Unit(site) => (CellSite { word: site.word, item: site.item.0 }, None, None, false),
                 NodeSite::Flag { word, bit, .. } => (CellSite { word, item: u32::from(bit) }, None, None, false),
@@ -176,7 +176,7 @@ fn compared<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, o
         let positions = Positions::<N> { source, arena: built, read, node: std::marker::PhantomData };
         for at in semmetree_parity_tests::records_under(built, root, N::shape) {
             records += 1;
-            let own = record_bytes(built, at).expect("its bytes").span;
+            let own = record_bytes(built, semmetree_core::arena::Holder::NONE, at).expect("its bytes").span;
             let shift = i64::from(stood(built, read, at).start) - i64::from(own.start);
             let moved = |byte: u32| u32::try_from(i64::from(byte) + shift).expect("a byte of the source");
             let expected = positions.parts(at);

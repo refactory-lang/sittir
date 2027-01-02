@@ -5,7 +5,9 @@
 //! The record's sides and its unit and leaf sites' are in a side record of
 //! rows (`RowFields`) written over it, which names it.
 
-use super::cell::{CellWord, ListCell};
+use super::cell::CellWord;
+#[cfg(feature = "read-debug-checks")]
+use super::cell::ListCell;
 use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, RecordSpace, TextRef};
 use crate::options::{EdgeArm, Edges};
@@ -1174,7 +1176,22 @@ impl SideFacts {
 
     /// `text_at`, with the mask in place of what it says of the text.
     fn marked_text_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<(TextRef, u32)>, ArenaError> {
-        let Some((mut fields, _, flags)) = Self::fields_at(arena, at)? else { return Ok(None) };
+        let Some((fields, _, flags)) = Self::fields_at(arena, at)? else { return Ok(None) };
+        Self::marked_text(fields, flags)
+    }
+
+    /// `marked_text_at`, for a reader that has `written`, the words from the
+    /// side record on, where it read them with its record's header
+    /// (`header_side_words`): with no other lookup, unless the side record is
+    /// one of rows, over the one with the text.
+    fn text_in(arena: &dyn ArenaRead, at: Address, written: Option<&[u32]>) -> Result<Option<(TextRef, u32)>, ArenaError> {
+        let Some(written) = written.filter(|words| words.first().is_some_and(|flags| flags & mask::ROWS == 0)) else { return Self::marked_text_at(arena, at) };
+        let mut fields = Fields { arena, at, offset: 0, written };
+        let flags = read_mask(&mut fields)?;
+        Self::marked_text(fields, flags)
+    }
+
+    fn marked_text(mut fields: Fields<'_>, flags: u32) -> Result<Option<(TextRef, u32)>, ArenaError> {
         if flags & mask::AT == 0 {
             return Ok(None);
         }
@@ -1662,30 +1679,32 @@ impl Holder {
     ///
     /// What reading its side record refuses.
     pub fn of(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<Holder, ArenaError> {
-        Self::of_side(arena, holder, at, super::side_of(arena, at)?)
+        let (_, side, written) = super::header_side_words(arena, at)?;
+        Self::of_side(arena, holder, at, (side, written))
     }
 
-    /// `of`, for a reader that has the address of the record's side record,
-    /// `side`.
+    /// `of`, for a reader that read the record's header: `side` is the side
+    /// record it names, and `written` the words from that one on when it lies
+    /// in the record's chunk (`header_side_words`).
     ///
     /// # Errors
     ///
     /// As `of`.
-    pub(super) fn of_side(arena: &dyn ArenaRead, holder: Holder, at: Address, side: Address) -> Result<Holder, ArenaError> {
-        let held = SideFacts::marked_text_at(arena, side)?;
+    pub(super) fn of_side(arena: &dyn ArenaRead, holder: Holder, at: Address, (side, written): (Address, Option<&[u32]>)) -> Result<Holder, ArenaError> {
+        let held = SideFacts::text_in(arena, side, written)?;
         let found = Self::of_text(at, held.map(|(text, _)| text))?;
         holder.check(arena, at, found.bytes);
         Ok(found)
     }
 
-    /// Checks, in a build with debug assertions, that this record holds
+    /// Checks, under `read-debug-checks`, that this record holds
     /// `value`, the address of a record or a leaf's `TextRef`, whose own words
     /// say that it is `stored`: a cell of it names the value, or an item of a
     /// list does; and for a record named alone, that it starts where its
     /// namer says.
-    #[cfg_attr(not(debug_assertions), allow(unused_variables))]
+    #[cfg_attr(not(feature = "read-debug-checks"), allow(unused_variables, clippy::unused_self, reason = "only the feature compares"))]
     fn check(self, arena: &dyn ArenaRead, value: Address, stored: Option<Bytes>) {
-        #[cfg(debug_assertions)]
+        #[cfg(feature = "read-debug-checks")]
         if self.at == Address::NONE {
             let starts = |bytes: Option<Bytes>| bytes.map(|bytes| (bytes.entry, bytes.span.start));
             assert!(self.bytes.is_none() || starts(self.bytes) == starts(stored), "the record at {value:?} is {stored:?}, and its namer said {:?}", self.bytes);
@@ -1718,8 +1737,8 @@ pub fn record_bytes(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Resul
 ///
 /// As `record_bytes`.
 pub(super) fn bytes_and_kept(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<(Bytes, bool), ArenaError> {
-    let side = super::side_of(arena, at)?;
-    let (text, flags) = SideFacts::marked_text_at(arena, side)?.ok_or(malformed("a record with no bytes", at.0))?;
+    let (_, side, written) = super::header_side_words(arena, at)?;
+    let (text, flags) = SideFacts::text_in(arena, side, written)?.ok_or(malformed("a record with no bytes", at.0))?;
     let entry = text.entry();
     let span = super::text_span(text).ok_or(malformed("parsed record span", at.0))?;
     holder.check(arena, at, Some(Bytes { entry, span }));

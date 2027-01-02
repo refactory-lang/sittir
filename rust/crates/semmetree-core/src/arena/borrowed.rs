@@ -196,12 +196,23 @@ pub(crate) fn side_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, Are
 ///
 /// As `side_of`.
 pub(crate) fn header_side_mask(arena: &dyn ArenaRead, at: Address) -> Result<(u32, Address, Option<u32>), ArenaError> {
+    let (header, side, written) = header_side_words(arena, at)?;
+    Ok((header, side, written.and_then(|words| words.first().copied())))
+}
+
+/// `header_side_mask`, with the chunk's written words from the side record
+/// on in place of its mask alone.
+///
+/// # Errors
+///
+/// As `side_of`.
+pub(crate) fn header_side_words(arena: &dyn ArenaRead, at: Address) -> Result<(u32, Address, Option<&[u32]>), ArenaError> {
     let at = at.record()?;
     let words = arena.chunk(at.chunk()).ok_or_else(|| if arena.freed(at.chunk()) { ArenaError::Released(at) } else { ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: HEADER_WORDS } })?;
     let header = &words[word_range(at, HEADER_WORDS, words.len())?];
     let side = side_in(header);
-    let mask = if side != Address::NONE && side.chunk() == at.chunk() { words.get(side.word() as usize).copied() } else { None };
-    Ok((header_word(header), side, mask))
+    let written = if side != Address::NONE && side.chunk() == at.chunk() { words.get(side.word() as usize..) } else { None };
+    Ok((header_word(header), side, written))
 }
 
 /// Names `side` as the side record of the record at `at`, written through

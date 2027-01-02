@@ -56,7 +56,7 @@ use crate::types::KindId;
 pub(crate) use batch_routes::RouteWriter;
 pub use admit::{admit, BodySlot, CellShape, EdgePart, RecordCells, RecordShape};
 pub use borrowed::{ArenaRead, BorrowedArena};
-pub(crate) use borrowed::{header_side_mask, kind_of, record_words, rewrite_layout, set_side_of, side_of};
+pub(crate) use borrowed::{header_side_mask, header_side_words, kind_of, record_words, rewrite_layout, set_side_of, side_of};
 pub use built::{render_entry_at, render_record_entry, RecordRoot};
 pub(crate) use built::{named_root, render_named_at};
 pub use built_write::{BuiltWriter, ParsedWriter};

@@ -97,10 +97,13 @@ impl<'a, T> RecordCtx<'a, T> {
         Self { holder, ..self }
     }
 
-    /// This context, reading the cells of the record at `at`, which the
-    /// record it reads now holds.
-    fn within(self, at: Address) -> Result<Self, ArenaError> {
-        Ok(self.held_by(Holder::of(self.arena, self.holder, at)?))
+    /// The context the record at `at`, which the record this one reads
+    /// holds, is read in (`child`): `side` is the side record its header
+    /// names and `written` the words from that one on (`header_side_words`).
+    fn at_header(self, at: Address, side: Address, written: Option<&[u32]>) -> Result<Self, ArenaError> {
+        let read = self.node.is_none() && super::side::side_stands_as_read(self.arena, side, written.and_then(|words| words.first().copied()))?;
+        let ctx = if read { self.of_source(NodeId::record(at.0))? } else { self };
+        Ok(ctx.held_by(Holder::of_side(self.arena, self.holder, at, (side, written))?))
     }
 
     /// The side record at `at`, the default for address 0.
@@ -170,10 +173,8 @@ impl<'a, T> RecordCtx<'a, T> {
     /// `ArenaError::Malformed` when the render reaches no arena of the
     /// record.
     pub fn child(self, at: Address) -> Result<Self, ArenaError> {
-        if self.node.is_none() && super::side::stands_as_read(self.arena, at)? {
-            return self.of_source(NodeId::record(at.0))?.within(at);
-        }
-        self.within(at)
+        let (_, side, written) = super::header_side_words(self.arena, at)?;
+        self.at_header(at, side, written)
     }
 
     /// The context the record of `kind` a child cell names at `at` is read
@@ -184,14 +185,12 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// As `child`, and `ArenaError::Malformed` for a header of another kind.
     pub(super) fn child_header(self, at: Address, kind: KindId) -> Result<(Self, u32, Address), ArenaError> {
-        let (header, side, mask) = super::header_side_mask(self.arena, at)?;
+        let (header, side, written) = super::header_side_words(self.arena, at)?;
         let found = super::kind_of(header)?;
         if found != kind {
             return Err(malformed("record kind", u32::from(found.0)));
         }
-        let read = self.node.is_none() && super::side::side_stands_as_read(self.arena, side, mask)?;
-        let ctx = if read { self.of_source(NodeId::record(at.0))? } else { self };
-        let ctx = ctx.held_by(Holder::of_side(self.arena, self.holder, at, side)?);
+        let ctx = self.at_header(at, side, written)?;
         ctx.refuse_released(at)?;
         Ok((ctx, header, side))
     }

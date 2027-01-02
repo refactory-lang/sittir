@@ -64,7 +64,7 @@ fn walked<G: RecordGrammar + EngineGrammar, N: RecordCells>(engine: &Engine<G>, 
     let (mut entries, mut items, mut records) = (0, 0, Vec::new());
     let (mut from, mut resume) = (start, None);
     loop {
-        let batch = engine.descendants_of(read, NamedAddress::Own(from), &[], None, resume.as_deref(), limit, None).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}"));
+        let batch = engine.descendants_of(read, (NamedAddress::Own(from), None), &[], None, resume.as_deref(), limit, None).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}"));
         let built = engine.built();
         let counted = check::<N>(built, &batch, Address(start.address()), source);
         entries += counted.0;
@@ -114,11 +114,12 @@ fn names_in(items: &[NamedItem]) -> Vec<Result<NodeId, KindId>> {
 /// What a walk over `starts` finds in batches of `limit`: each start, and
 /// what is under it, every batch's routes checked.
 fn walked_each<G: RecordGrammar + EngineGrammar, N: RecordCells>(engine: &Engine<G>, starts: &[Address], limit: u32, source: &str) -> Vec<Result<NodeId, KindId>> {
+    let named: Vec<_> = starts.iter().map(|&start| (start, None)).collect();
     let mut found = Vec::new();
     let mut resume: Option<StartsResume> = None;
     loop {
         let at = resume.as_ref().map(|resume| (resume.start, resume.path.as_slice()));
-        let batch = engine.descendants_of_each(starts, &[], None, at, limit).unwrap_or_else(|refusal| panic!("a walk over {} starts of {source:?}: {refusal}", starts.len()));
+        let batch = engine.descendants_of_each(&named, &[], None, at, limit).unwrap_or_else(|refusal| panic!("a walk over {} starts of {source:?}: {refusal}", starts.len()));
         assert!(batch.parts.iter().map(|part| part.items.len() + usize::from(part.own)).sum::<usize>() <= limit as usize, "a batch of {source:?} holds at most {limit} items");
         for StartHits { start, own, items, prefixes, routes } in batch.parts {
             let start = starts[start as usize];
@@ -141,7 +142,7 @@ fn several_starts_find_what_each_finds<G: RecordGrammar + EngineGrammar + Copy, 
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let parsed = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"));
         let Some(root) = parsed.root else { continue };
-        let under = |from: NodeId, depth| engine.descendants_of(parsed.identity(), NamedAddress::Own(from), &[], None, None, u32::MAX, depth).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}")).items;
+        let under = |from: NodeId, depth| engine.descendants_of(parsed.identity(), (NamedAddress::Own(from), None), &[], None, None, u32::MAX, depth).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}")).items;
         let starts: Vec<Address> = names_in(&under(NodeId::record(root.0), Some(1)))
             .into_iter()
             .filter_map(|name| name.ok().filter(|name| name.site().is_none()).map(|name| Address(name.address())))

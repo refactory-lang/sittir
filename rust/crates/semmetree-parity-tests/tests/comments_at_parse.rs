@@ -43,7 +43,7 @@ fn placed_apart<G: semmetree_core::arena::RecordGrammar, N: HydrateNode>(name: &
     let built = engine.built();
     let records = semmetree_parity_tests::records_of(&engine, built, parse.identity(), root).expect("a tree over the records");
     let table = RunTable::default();
-    let mut runs = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, parse.identity()), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+    let mut runs = RunNodes::holding(built, semmetree_parity_tests::source_bytes(built, parse.identity()), (root, None), &table, <G as EngineGrammar>::read_shape()).expect("its root");
     let placement = tree.placed_trivia();
     let (mut ours, mut theirs) = (records.nodes(), tree.nodes());
     let (mut apart, mut assigned) = (Vec::new(), 0);
