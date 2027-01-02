@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadCorpusEntries, loadLanguageForGrammar, treeParser } from '../common.ts';
-import { runPortableRoundTrip, watchedTokens } from '../portable-round-trip.ts';
+import { loadCorpusEntries, loadDefaultWords, loadLanguageForGrammar, treeParser } from '../common.ts';
+import { keepsTokens, runPortableRoundTrip, watchedTokens } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
 	csharp: 16,
@@ -55,6 +55,14 @@ describe('the portable round trip', () => {
 			{ name: 'written semicolon', source: 'x = 1;\n' }
 		]);
 		expect(result).toMatchObject({ total: 3, pass: 3, astMatchPass: 3, errors: [], astMismatches: [] });
+	});
+
+	it('matches a tree that writes the default word of a slot for another word its grammar declares as the same', async () => {
+		const result = await runPortableRoundTrip('typescript', [
+			{ name: 'import attribute', source: "import a from 'b' assert { type: 'json' };\n" },
+			{ name: 'constraint', source: 'type A<T: B> = T;\n' }
+		]);
+		expect(result).toMatchObject({ total: 2, pass: 2, astMatchPass: 2, spellingNormalized: 2, errors: [], astMismatches: [] });
 	});
 
 	it('counts a differing tree that loses a token or gains one, though the two read as one structure', async () => {
@@ -114,7 +122,7 @@ describe('the tokens a differing tree must keep', () => {
 	const tokensOf = async (grammar: string, source: string): Promise<readonly string[]> => {
 		using parser = treeParser(await loadLanguageForGrammar(grammar));
 		using tree = parser.parse(source);
-		return watchedTokens(tree.root);
+		return watchedTokens(tree.root).map(({ text }) => text);
 	};
 
 	it('are kept in order, so a comment that changes place counts', async () => {
@@ -144,4 +152,34 @@ describe.each(Object.entries(CARRIED_CEILING))('the portable round trip over the
 		expect(result?.armless).toEqual([]);
 		expect(result?.excluded.map(({ reason }) => reason)).toEqual(Array(PARSE_ERRORS[grammar as keyof typeof CARRIED_CEILING]).fill('parse-error'));
 	}, 300_000);
+});
+
+describe('a word the built code may write for another', () => {
+	const keeps = async (grammar: string, source: string, built: string): Promise<boolean> => {
+		const defaultWords = await loadDefaultWords(grammar);
+		using parser = treeParser(await loadLanguageForGrammar(grammar));
+		using from = parser.parse(source);
+		using to = parser.parse(built);
+		return keepsTokens(watchedTokens(from.root, defaultWords), watchedTokens(to.root));
+	};
+	const importing = (word: string): string => `import a from 'b' ${word} { type: 'json' };\n`;
+
+	it('is the default of the slot the source fills with another of its words', async () => {
+		expect(await keeps('typescript', importing('assert'), importing('with'))).toBe(true);
+		expect(await keeps('typescript', importing('assert'), importing('assert'))).toBe(true);
+	});
+
+	it('is never the other word: the default the source writes stays', async () => {
+		expect(await keeps('typescript', importing('with'), importing('assert'))).toBe(false);
+	});
+
+	it('is no word the grammar leaves without a default, though one slot takes both', async () => {
+		expect((await loadDefaultWords('typescript')).lexical_declaration).toBeUndefined();
+		expect(await keeps('typescript', 'let a = 1;\n', 'const a = 1;\n')).toBe(false);
+		expect(await keeps('typescript', 'const a = 1;\n', 'let a = 1;\n')).toBe(false);
+	});
+
+	it('is the other word only in its own slot: a key spelled like it stays', async () => {
+		expect(await keeps('typescript', "import a from 'b' with { assert: 'json' };\n", "import a from 'b' with { with: 'json' };\n")).toBe(false);
+	});
 });

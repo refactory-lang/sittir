@@ -70,7 +70,7 @@ import {
 	type Hydrate
 } from '../grammar-internals.ts';
 import { readableEntries, resolvedModelNodes } from '@semmetree/codegen/bindings';
-import type { NodeModelRecord } from '@semmetree/model/node-model';
+import type { NodeModelRecord, NodeModelSlot } from '@semmetree/model/node-model';
 import { onlyPathOf, slotClaimsOf } from '@semmetree/model/portable-unread';
 import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, readPortableReadTable, readPortableTable, semmetreeDirOf } from '@semmetree/codegen/grammars';
 import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
@@ -507,6 +507,7 @@ export interface LoadedNodeModel {
 	readonly delimiterTokens: ReadonlySet<string>;
 	readonly delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>>;
 	readonly flagTokens: Record<string, FlagTokens>;
+	readonly slotWords: Record<string, readonly SlotWords[]>;
 	readonly leafKinds: ReadonlySet<string>;
 	readonly admitsOnlyWhitespace: ReadonlySet<string>;
 	/** Whether a node is a relaxed keyword or a fixed name of the word, which reads as its display kind. */
@@ -514,6 +515,11 @@ export interface LoadedNodeModel {
 	readonly folds: ReadonlyMap<string, readonly string[]>;
 	readonly foldedKindIds: ReadonlyMap<string, number>;
 	readonly besideSourceKindIds: ReadonlySet<number>;
+}
+
+export interface SlotWords {
+	readonly optionDefault: string | number;
+	readonly textOf: Readonly<Record<string, string>>;
 }
 
 export interface FlagTokens {
@@ -575,6 +581,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	delimiterTokens: new Set(),
 	delimiterFacets: {},
 	flagTokens: {},
+	slotWords: {},
 	leafKinds: new Set(),
 	admitsOnlyWhitespace: new Set(),
 	relaxes: () => false,
@@ -639,6 +646,16 @@ export async function loadFlagTokens(grammar: string): Promise<Readonly<Record<s
 	return (await loadNodeModel(grammar)).flagTokens;
 }
 
+export async function loadDefaultWords(grammar: string): Promise<Readonly<Record<string, ReadonlyMap<string, string>>>> {
+	const { slotWords } = await loadNodeModel(grammar);
+	const kindIdFromName = await loadKindIdFromName(grammar);
+	const defaulted = ({ optionDefault, textOf }: SlotWords): readonly (readonly [string, string])[] => {
+		const preferred = Object.entries(textOf).find(([kind]) => kindIdFromName(kind) === optionDefault)?.[1];
+		return preferred === undefined ? [] : Object.values(textOf).flatMap((text) => (text === preferred ? [] : [[text, preferred] as const]));
+	};
+	return Object.fromEntries(Object.entries(slotWords).map(([kind, slots]) => [kind, new Map(slots.flatMap(defaulted))] as const));
+}
+
 export function sameSpelledMeaning(left: string, right: string, kind: string, spelling: DelimiterSpelling): boolean {
 	const a = projectInterior(left, spelling.interior, kind);
 	const b = projectInterior(right, spelling.interior, kind);
@@ -685,6 +702,12 @@ export async function loadCoercers(grammar: string): Promise<Readonly<Record<str
 
 export async function loadBoundNameOf(grammar: string): Promise<(name: string) => string> {
 	return invoke('bind', 'boundNameOf', (await loadNodeModel(grammar)).renamedFrom);
+}
+
+function slotWordsOf({ optionDefaultArm, values }: NodeModelSlot): readonly SlotWords[] {
+	if (optionDefaultArm === undefined) return [];
+	const words = values.flatMap((value) => (value.kind === 'terminal' && value.parseKind !== undefined && value.value !== undefined ? [[value.parseKind, value.value] as const] : []));
+	return words.length < 2 ? [] : [{ optionDefault: optionDefaultArm, textOf: Object.fromEntries(words) }];
 }
 
 export function parseNodeModel(text: string): LoadedNodeModel {
@@ -734,6 +757,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const delimiterTokens = new Set<string>();
 	const delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>> = {};
 	const flagTokens: Record<string, FlagTokens> = {};
+	const slotWords: Record<string, readonly SlotWords[]> = {};
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	const folds = new Map<string, readonly string[]>();
 	const foldedKindIds = new Map<string, number>();
@@ -761,6 +785,8 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		const derived = (slots ?? []).filter((slot) => isDerivedRole(slot.delimiterRole)).map((slot) => storageKeyOf(slot.name));
 		if (derived.length > 0) derivedSlots[node.kind] = new Set(derived);
 		if (slots !== undefined) {
+			const worded = slots.flatMap(slotWordsOf);
+			if (worded.length > 0) slotWords[node.kind] = worded;
 			for (const slot of slots) {
 				for (const value of slot.values) {
 					if (value.kind !== 'node-ref') continue;
@@ -853,6 +879,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterTokens,
 		delimiterFacets,
 		flagTokens,
+		slotWords,
 		relaxes: relaxesOf(model.relaxedKeywords),
 		folds,
 		foldedKindIds,
