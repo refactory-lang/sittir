@@ -1653,6 +1653,24 @@
               }
             }
           ]
+        },
+        {
+          "vocab": "expression.collection",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "covered": [
+        {
+          "path": "expression.collection",
+          "cases": 8,
+          "refinements": [
+            "expression.collection.list",
+            "expression.collection.map",
+            "expression.collection.struct"
+          ]
         }
       ],
       "slots": [
@@ -4160,7 +4178,7 @@
       ]
     },
     "import_spec": {
-      "vocab": "declaration.import.namespace",
+      "vocab": "declaration.import",
       "read": [
         {
           "vocab": "declaration.import.wildcard",
@@ -4182,6 +4200,13 @@
               }
             }
           ]
+        },
+        {
+          "vocab": "declaration.import",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
         },
         {
           "vocab": "declaration.import.namespace",
@@ -7823,14 +7848,14 @@
       {
         "depth": 2,
         "paths": 55,
-        "kinds": 75,
+        "kinds": 77,
         "refinements": 0
       },
       {
         "depth": 3,
         "paths": 67,
         "kinds": 55,
-        "refinements": 35
+        "refinements": 41
       },
       {
         "depth": 4,

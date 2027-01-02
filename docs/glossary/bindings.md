@@ -166,7 +166,7 @@ A single-value `Resolution` over the given tokens; it is a scalar only when it h
 
 ### `packages/codegen/src/bindings/derive.ts::collect`
 
-Folds one grammar's templates and claims into the derivation's path set: each template's target and holes become the holes of the paths it serves, every claimed path is recorded, and a claim with predicates marks its path as content-derived for that grammar.
+Folds one grammar's templates and claims into the derivation's path set: each template's target and holes become the holes of the paths it serves, every claimed path is recorded, and a claim with predicates marks its path as content-derived for that grammar. A claim on an alias of a namespace gives no path (`vocabulary.ts::namesOnly`) and is left out.
 
 ### `packages/codegen/src/bindings/derive.ts::KEY_SEPARATOR`
 
@@ -1329,7 +1329,7 @@ The slots from an owner kind outward through the `via` steps (walked farthest fi
 
 ### `packages/codegen/src/bindings/routes.ts::resolveRoutes`
 
-Resolves one grammar's routes. A claim on a kind reaches the kind and each of its forms (`formsOf`), a form with claims of its own included: a refinement path extends its parent path and never replaces it, so a supertype's claim stays every form's least specific entry, and a form whose own claims all test something still reads by the supertype's path when none holds. Slot names (`SlotNames`: renames, a claim's `@dropped` slots, and the slots a capture names through a list container, `slotNamedThroughContainer`, whose facts then route no slot of their own) are collected first on every kind their claim reaches, since a pin's member name and a slot route's name both follow them, so a supertype claim's field rename or drop applies to the field on each form. An unfielded dropped token finds its slot through `slotHoldingText`, the same lookup used for literal pins; a fielded capture keeps its explicit slot selector. A claim's read entries go on the kinds the reader produces for each kind it reaches (`readKinds`), so a claim on an enum kind is entered on its members' kinds; an entry's `claimed` is the kind the claim names. A kind's default vocabulary kind is its own first top-level claim with no predicate, no pin and no child test, in file order; else the first such claim it inherits as a form of a supertype; else the parent its own refining claims' paths share (`refinedParent`), or its inherited ones' when it has none of its own. The read entries are then sorted by `specificity`. Member routes are resolved for each read entry of every claimed kind, from the kind's sorted read entries and the entry's own guarantees (`guaranteedBy`); the kind's member routes are their union, the first entry's routes as they are and then each route another entry adds, since several routes may share a member's name; and container unwraps for every kind of the model. A container whose kind, or a slot fact whose owner, has no form in the model is not checked for what it selects or captures: the bindings inventory resolves the routes over the unbound model, which has none of the kinds the bindings make.
+Resolves one grammar's routes. A claim on a kind reaches the kind and each of its forms (`formsOf`), a form with claims of its own included: a refinement path extends its parent path and never replaces it, so a supertype's claim stays every form's least specific entry, and a form whose own claims all test something still reads by the supertype's path when none holds. Slot names (`SlotNames`: renames, a claim's `@dropped` slots, and the slots a capture names through a list container, `slotNamedThroughContainer`, whose facts then route no slot of their own) are collected first on every kind their claim reaches, since a pin's member name and a slot route's name both follow them, so a supertype claim's field rename or drop applies to the field on each form. An unfielded dropped token finds its slot through `slotHoldingText`, the same lookup used for literal pins; a fielded capture keeps its explicit slot selector. A claim's read entries go on the kinds the reader produces for each kind it reaches (`readKinds`), so a claim on an enum kind is entered on its members' kinds; an entry's `claimed` is the kind the claim names. A kind's default vocabulary kind is its own first top-level claim with no predicate, no pin and no child test, in file order; else the first such claim it inherits as a form of a supertype; else the parent its own refining claims' paths share (`refinedParent`), or its inherited ones' when it has none of its own. The read entries are then sorted by `specificity`. Member routes are resolved for each read entry of every claimed kind, from the kind's sorted read entries and the entry's own guarantees (`guaranteedBy`); the kind's member routes are their union, the first entry's routes as they are and then each route another entry adds, since several routes may share a member's name; and container unwraps for every kind of the model. A container whose kind, or a slot fact whose owner, has no form in the model is not checked for what it selects or captures: the bindings inventory resolves the routes over the unbound model, which has none of the kinds the bindings make. An entry that only names its kind keeps the slots its path declares and no others. That is a claim on an alias of a namespace (`vocabulary.ts::namesOnly`), which declares none, and an entry that a claim without a test refines, since no node reads as it: go's `import_spec` is claimed as `declaration.import` and as `declaration.import.namespace`, and only the second has a `name` and a `module`.
 
 ### `packages/codegen/src/bindings/routes.ts::refinedParent`
 
@@ -2069,7 +2069,15 @@ A read the derivation stopped at, with the reason.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::canonicalFacts`
 
-The facts of a vocabulary member in its canonical spelling.
+The bindings' facts with every path in the vocabulary's own spelling: a synonym becomes the word it stands for, and an alias becomes its target (`aliasedPath`). So a claim on java's `type.primitive.integral.character` reads as `type.primitive.character`, as if it had named that. A claim that named an alias keeps the alias's path in `ClaimFact::named`.
+
+### `packages/codegen/src/bindings/vocabulary.ts::aliasedPath`
+
+The path a path written with an alias stands for, or undefined where it names a kind or no alias. The longest alias in front of the path counts, and what follows it stays: go's `declaration.type.definition.struct.public` is `declaration.type.struct.public`. A target that is itself written with an alias is followed, and the vocabulary check refuses a circle of aliases.
+
+### `packages/codegen/src/bindings/vocabulary.ts::namesOnly`
+
+Whether a claim only names its kind: it named an alias of a namespace, and a namespace is no path a node reads as. Go's `composite_literal` is claimed as `expression.composite`, an alias of `expression.collection`, and each of its forms has a claim of its own beneath `expression.collection`. Such a claim adds no path to the derivation (`derive.ts::collect`), has no slots (`routes.ts::resolveRoutes`) and no build (`PortableBuildInput::namesOnly`), so generation stops at a form without a claim (`covered.ts::familyCoverageOf`).
 
 ### `packages/codegen/src/bindings/vocabulary.ts::canonicalPaths`
 
@@ -2232,6 +2240,10 @@ The namespaces a bound name leaves out: each of `vocabularyNamespaces` whose eve
 ### `packages/codegen/src/bindings/facts.ts::ModelNode::unit`
 
 Whether the model node is a unit.
+
+### `packages/codegen/src/bindings/facts.ts::ClaimFact::named`
+
+The path the claim wrote, where that is an alias of the vocabulary or lies beneath one. `vocab` is then the alias's target (`vocabulary.ts::canonicalFacts`).
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::value`
 

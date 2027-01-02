@@ -55,6 +55,7 @@ export type LeadLeadMatch = { readonly line: number } & MatchRead;
 
 export interface ClaimFact {
 	readonly vocab: string;
+	readonly named?: string;
 	readonly kind: string | null;
 	readonly field: string | null;
 	readonly predicates: readonly PredicateFact[];

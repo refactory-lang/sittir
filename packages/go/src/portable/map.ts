@@ -14799,6 +14799,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.function.signature': never;
 		readonly 'declaration.function.signature.private': never;
 		readonly 'declaration.function.signature.public': never;
+		readonly 'declaration.import': never;
 		readonly 'declaration.import.namespace': never;
 		readonly 'declaration.import.wildcard': never;
 		readonly 'declaration.member.field': never;
@@ -14868,6 +14869,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'expression.call.member': never;
 		readonly 'expression.cast.assertion': never;
 		readonly 'expression.cast.conversion': never;
+		readonly 'expression.collection': never;
 		readonly 'expression.collection.elided': never;
 		readonly 'expression.collection.list': never;
 		readonly 'expression.collection.map': never;

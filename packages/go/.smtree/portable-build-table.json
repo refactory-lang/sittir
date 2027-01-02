@@ -5492,6 +5492,10 @@
 				}
 			]
 		},
+		"declaration.import": {
+			"root": false,
+			"arms": []
+		},
 		"declaration.import.namespace": {
 			"root": true,
 			"arms": [
@@ -22594,6 +22598,10 @@
 					"valueless": true
 				}
 			]
+		},
+		"expression.collection": {
+			"root": false,
+			"arms": []
 		},
 		"expression.collection.elided": {
 			"root": true,

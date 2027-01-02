@@ -1327,6 +1327,7 @@ export interface PortableIds {
 	'type.primitive.string': TSKindId.StringKeyword;
 	'type.primitive.symbol': TSKindId.SymbolKeyword;
 	'type.primitive.unchecked': TSKindId.AnyKeyword;
+	'type.primitive.unique': TSKindId.Unique;
 	'type.primitive.unknown': TSKindId.UnknownKeyword;
 	'type.primitive.void': TSKindId.VoidKeyword;
 	'type.receiver': TSKindId.ThisType;
@@ -1728,6 +1729,7 @@ export interface PortableTexts {
 	'type.primitive.string': 'string';
 	'type.primitive.symbol': 'symbol';
 	'type.primitive.unchecked': 'any';
+	'type.primitive.unique': 'unique symbol';
 	'type.primitive.unknown': 'unknown';
 	'type.primitive.void': 'void';
 	'type.receiver': 'this';
@@ -2873,7 +2875,11 @@ export interface PortableStructurePaths {
 		| 'type.mapped'
 		| `type.mapped.${string}`;
 	'type.predicate': 'type.predicate' | `type.predicate.${string}`;
-	'type.primitive': 'type.primitive' | `type.primitive.${string}`;
+	'type.primitive':
+		| 'type.expression.unary.unique'
+		| `type.expression.unary.unique.${string}`
+		| 'type.primitive'
+		| `type.primitive.${string}`;
 	'type.primitive.boolean': 'type.primitive.boolean' | `type.primitive.boolean.${string}`;
 	'type.primitive.floating': 'type.primitive.floating' | `type.primitive.floating.${string}`;
 	'type.primitive.floating.float64': 'type.primitive.floating.float64' | `type.primitive.floating.float64.${string}`;
@@ -2884,6 +2890,11 @@ export interface PortableStructurePaths {
 	'type.primitive.string': 'type.primitive.string' | `type.primitive.string.${string}`;
 	'type.primitive.symbol': 'type.primitive.symbol' | `type.primitive.symbol.${string}`;
 	'type.primitive.unchecked': 'type.primitive.unchecked' | `type.primitive.unchecked.${string}`;
+	'type.primitive.unique':
+		| 'type.expression.unary.unique'
+		| `type.expression.unary.unique.${string}`
+		| 'type.primitive.unique'
+		| `type.primitive.unique.${string}`;
 	'type.primitive.unknown': 'type.primitive.unknown' | `type.primitive.unknown.${string}`;
 	'type.primitive.void': 'type.primitive.void' | `type.primitive.void.${string}`;
 	'type.receiver': 'type.receiver' | `type.receiver.${string}`;
@@ -3872,6 +3883,7 @@ export interface PortableKindsAt {
 		readonly string: PortableKindsAt['type.primitive.string'];
 		readonly symbol: PortableKindsAt['type.primitive.symbol'];
 		readonly unchecked: PortableKindsAt['type.primitive.unchecked'];
+		readonly unique: PortableKindsAt['type.primitive.unique'];
 		readonly unknown: PortableKindsAt['type.primitive.unknown'];
 		readonly void: PortableKindsAt['type.primitive.void'];
 	};
@@ -3891,6 +3903,7 @@ export interface PortableKindsAt {
 	'type.primitive.string': { readonly $path: 'type.primitive.string' };
 	'type.primitive.symbol': { readonly $path: 'type.primitive.symbol' };
 	'type.primitive.unchecked': { readonly $path: 'type.primitive.unchecked' };
+	'type.primitive.unique': { readonly $namespace: 'type.primitive.unique' };
 	'type.primitive.unknown': { readonly $path: 'type.primitive.unknown' };
 	'type.primitive.void': { readonly $path: 'type.primitive.void' };
 	'type.receiver': { readonly $path: 'type.receiver' };
@@ -6376,6 +6389,7 @@ export interface PortableIsAt {
 		readonly string: PortableIsAt['type.primitive.string'];
 		readonly symbol: PortableIsAt['type.primitive.symbol'];
 		readonly unchecked: PortableIsAt['type.primitive.unchecked'];
+		readonly unique: PortableIsAt['type.primitive.unique'];
 		readonly unknown: PortableIsAt['type.primitive.unknown'];
 		readonly void: PortableIsAt['type.primitive.void'];
 	};
@@ -6438,6 +6452,12 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['type.primitive.unchecked']
+	> & {};
+	'type.primitive.unique': PortableGuard<
+		PortableIds['type.primitive.unique'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['type.primitive.unique']
 	> & {};
 	'type.primitive.unknown': PortableGuard<
 		PortableIds['type.primitive.unknown'],

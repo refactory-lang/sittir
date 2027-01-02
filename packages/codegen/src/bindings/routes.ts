@@ -5,7 +5,7 @@ import { type EnumMember } from '@semmetree/model/node-model-members';
 import { Delimiter } from '@semmetree/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '@semmetree/model/rule-patterns';
-import { leavesOut, takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
+import { leavesOut, namesOnly, takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
 import type { Pin, SlotStep } from '@semmetree/model/node-model-portable';
 import { isSymbolLayout } from '../compiler/merge-shape.ts';
 import type { ContainerUnwrap, ContainerDataSlot } from '@semmetree/model/node-model-portable';
@@ -2265,7 +2265,11 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
 	stateEmptySlots(input, readEntries);
-	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath));
+	for (const [kind, entries] of readEntries) {
+		const stamped = stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath);
+		const namesKind = (entry: ReadEntry): boolean => namesOnly(input.vocabulary, entry.claim) || (input.vocabulary.kinds.has(entry.vocab) && stamped.some((other) => unconditional(other) && other.refines.includes(entry.vocab)));
+		readEntries.set(kind, stamped.map((entry) => (namesKind(entry) ? { ...entry, slots: entry.slots.filter((route) => declares(entry.vocab, route.name)) } : entry)));
+	}
 
 	for (const entries of readEntries.values()) for (const entry of entries) refuseAnchoredCaptures(input.model, entry);
 

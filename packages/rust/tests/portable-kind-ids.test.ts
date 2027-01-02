@@ -15,6 +15,11 @@ describe('rust\'s portable guards read a kind id of rust', () => {
 		expect(is.type.primitive.integral.int8(K.BoolKeyword)).toBe(false);
 	});
 
+	it('keep a char out of the integral types, as rust does', () => {
+		expect(is.type.primitive.character(K.CharKeyword)).toBe(true);
+		expect(is.type.primitive.integral(K.CharKeyword)).toBe(false);
+	});
+
 	it('classify a keyword leaf by its fixed text', () => {
 		expect(is.literal.boolean.true(K.TrueKeyword)).toBe(true);
 		expect(is.literal.boolean.false(K.TrueKeyword)).toBe(false);

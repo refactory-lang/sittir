@@ -41,6 +41,10 @@ export namespace Declaration {
 			readonly value: Slot<G, K, 'value', V.Type.Any<G>>;
 			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 		}
+		export namespace Definition {
+			export type Interface<G extends GrammarMap> = V.Declaration.Type.Interface.Any<G>;
+			export type Struct<G extends GrammarMap> = V.Declaration.Type.Struct.Any<G>;
+		}
 		export interface List<G extends GrammarMap, K extends Under<'declaration.type.list'> = 'declaration.type.list'> extends SubKindOf<V.Declaration<G, K>> {
 			readonly $path: K;
 			readonly declarators: Slot<

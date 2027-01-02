@@ -865,6 +865,7 @@ const kinds30 = (kind: number): any => {
 		case 62:
 		case 63:
 		case 72:
+		case 127:
 		case 128:
 		case 129:
 			return true;
@@ -2375,6 +2376,7 @@ const tree = (path: any, namespace: any) => ({
 			string: path('type.primitive.string', (kind: number) => kind === 61),
 			symbol: path('type.primitive.symbol', (kind: number) => kind === 62),
 			unchecked: path('type.primitive.unchecked', (kind: number) => kind === 58),
+			unique: namespace('type.primitive.unique', (kind: number) => kind === 127),
 			unknown: path('type.primitive.unknown', (kind: number) => kind === 128),
 			void: path('type.primitive.void', (kind: number) => kind === 39)
 		}),

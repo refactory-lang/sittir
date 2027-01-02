@@ -194,6 +194,7 @@ export type { JavaScriptModules } from './modules/javascript-modules/index.ts';
 export type { JavaScriptOperators } from './javascript-operators/index.ts';
 export type { JavaScriptStatements } from './javascript-statements/index.ts';
 export type { JavaStatements } from './java-statements/index.ts';
+export type { JavaTypes } from './java-types/index.ts';
 export type { KeyValuePairs } from './key-value-pairs/index.ts';
 export type { KeyValuePatterns } from './key-value-patterns/index.ts';
 export type { LabeledControlFlow } from './labeled-control-flow/index.ts';

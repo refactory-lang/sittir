@@ -649,11 +649,26 @@ function canonicalCapture(vocabulary: Vocabulary, paths: readonly string[], name
 	return slotPath !== undefined ? name : (flags[0] ?? name);
 }
 
+export function aliasedPath(vocabulary: Pick<Vocabulary, 'kinds' | 'aliases'>, path: string): string | undefined {
+	if (vocabulary.kinds.has(path)) return undefined;
+	const [nearest] = vocabulary.aliases.filter((alias) => path === alias.path || path.startsWith(`${alias.path}.`)).sort((a, b) => b.path.length - a.path.length);
+	if (nearest === undefined) return undefined;
+	const target = `${nearest.target}${path.slice(nearest.path.length)}`;
+	return aliasedPath(vocabulary, target) ?? target;
+}
+
+export const namesOnly = ({ namespaces }: Pick<Vocabulary, 'namespaces'>, { vocab, named }: Pick<ClaimFact, 'vocab' | 'named'>): boolean => named !== undefined && namespaces.has(vocab);
+
 export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, model: SlotModel): BindingFacts {
 	const canonical = canonicalPaths(vocabulary);
+	const read = (path: string): { readonly vocab: string; readonly named?: string } => {
+		const named = canonical(path);
+		const target = aliasedPath(vocabulary, named);
+		return target === undefined ? { vocab: named } : { vocab: canonical(target), named };
+	};
 	const claims = facts.claims.map((claim) => {
-		const vocab = canonical(claim.vocab);
-		return vocab === claim.vocab ? claim : { ...claim, vocab };
+		const at = read(claim.vocab);
+		return at.vocab === claim.vocab ? claim : { ...claim, ...at };
 	});
 	const reads = readsByKind(model, flagResolved(vocabulary, claims), vocabulary);
 	const vocabs = kindVocabs(model, reads, refinedContainers(model, reads, facts.containers));
@@ -667,7 +682,7 @@ export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, mode
 	return {
 		...facts,
 		claims,
-		templates: facts.templates.map((template) => ({ ...template, vocabs: template.vocabs.map(canonical) })),
+		templates: facts.templates.map((template) => ({ ...template, vocabs: template.vocabs.map((path) => read(path).vocab) })),
 		slots: facts.slots.flatMap((slot): SlotFact[] => {
 			if (!isNamedSlot(slot)) return [slot];
 			const paths = pathsOf(slot);

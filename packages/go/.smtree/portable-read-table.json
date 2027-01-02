@@ -150,6 +150,8 @@
 			},
 			"targets": [
 				"declaration.constant",
+				"declaration.type.interface",
+				"declaration.type.struct",
 				"expression.function",
 				"statement.switch.type"
 			]
@@ -615,7 +617,11 @@
 				],
 				"also": []
 			},
-			"namespace": true
+			"namespace": true,
+			"targets": [
+				"declaration.type.interface",
+				"declaration.type.struct"
+			]
 		},
 		"declaration.type.alias": {
 			"ids": [
@@ -656,10 +662,32 @@
 			],
 			"structurePaths": {
 				"under": [
-					"declaration.type.definition"
+					"declaration.type.definition",
+					"declaration.type.interface",
+					"declaration.type.struct"
 				],
 				"also": []
-			}
+			},
+			"targets": [
+				"declaration.type.interface",
+				"declaration.type.struct"
+			]
+		},
+		"declaration.type.definition.interface": {
+			"ids": [
+				168
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.definition.interface",
+					"declaration.type.interface"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"declaration.type.interface"
+			]
 		},
 		"declaration.type.definition.private": {
 			"ids": [
@@ -682,6 +710,22 @@
 				],
 				"also": []
 			}
+		},
+		"declaration.type.definition.struct": {
+			"ids": [
+				168
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.definition.struct",
+					"declaration.type.struct"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"declaration.type.struct"
+			]
 		},
 		"declaration.type.interface": {
 			"ids": [
@@ -964,6 +1008,7 @@
 				"also": []
 			},
 			"targets": [
+				"expression.collection",
 				"identifier",
 				"literal"
 			]
@@ -1505,6 +1550,23 @@
 				],
 				"also": []
 			}
+		},
+		"expression.composite": {
+			"ids": [
+				233,
+				300
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection",
+					"expression.composite"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"expression.collection"
+			]
 		},
 		"expression.function": {
 			"ids": [
@@ -2424,7 +2486,10 @@
 			"targets": [
 				"declaration",
 				"declaration.constant",
+				"declaration.type.interface",
+				"declaration.type.struct",
 				"expression",
+				"expression.collection",
 				"expression.function",
 				"identifier",
 				"literal",
@@ -2503,6 +2568,8 @@
 			"targets": [
 				"declaration",
 				"declaration.constant",
+				"declaration.type.interface",
+				"declaration.type.struct",
 				"expression.function",
 				"statement.switch.type"
 			]
@@ -2602,6 +2669,7 @@
 			"namespace": true,
 			"targets": [
 				"expression",
+				"expression.collection",
 				"identifier",
 				"literal"
 			]
@@ -3879,13 +3947,21 @@
 					}
 				],
 				"refines": [
-					"declaration.import.namespace"
+					"declaration.import"
 				]
+			},
+			{
+				"path": "declaration.import",
+				"within": [],
+				"test": []
 			},
 			{
 				"path": "declaration.import.namespace",
 				"within": [],
-				"test": []
+				"test": [],
+				"refines": [
+					"declaration.import"
+				]
 			}
 		],
 		"154": [
@@ -4816,6 +4892,9 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
 			},
 			{
@@ -4835,6 +4914,9 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
 			},
 			{
@@ -4854,6 +4936,9 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
 			},
 			{
@@ -4873,6 +4958,9 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
 			},
 			{
@@ -4892,6 +4980,9 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
 			},
 			{
@@ -4911,6 +5002,9 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
 			},
 			{
@@ -4930,6 +5024,9 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
 			},
 			{
@@ -4949,7 +5046,15 @@
 							}
 						}
 					}
+				],
+				"refines": [
+					"expression.collection"
 				]
+			},
+			{
+				"path": "expression.collection",
+				"within": [],
+				"test": []
 			}
 		],
 		"236": [

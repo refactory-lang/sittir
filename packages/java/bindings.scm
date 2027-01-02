@@ -433,7 +433,7 @@
 ((integral_type) @type.primitive.integral.int16 (#eq? @type.primitive.integral.int16 "short"))
 ((integral_type) @type.primitive.integral.int32 (#eq? @type.primitive.integral.int32 "int"))
 ((integral_type) @type.primitive.integral.int64 (#eq? @type.primitive.integral.int64 "long"))
-((integral_type) @type.primitive.character (#eq? @type.primitive.character "char"))
+((integral_type) @type.primitive.integral.character (#eq? @type.primitive.integral.character "char"))
 (floating_point_type) @type.primitive.floating
 ((floating_point_type) @type.primitive.floating.float32 (#eq? @type.primitive.floating.float32 "float"))
 ((floating_point_type) @type.primitive.floating.float64 (#eq? @type.primitive.floating.float64 "double"))

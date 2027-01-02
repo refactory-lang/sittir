@@ -856,6 +856,7 @@ export interface PortableIds {
 		| TSKindId.IntKeyword
 		| TSKindId.LongKeyword
 		| TSKindId.ShortKeyword;
+	'type.primitive.integral.character': TSKindId.CharKeyword;
 	'type.primitive.integral.int16': TSKindId.ShortKeyword;
 	'type.primitive.integral.int32': TSKindId.IntKeyword;
 	'type.primitive.integral.int64': TSKindId.LongKeyword;
@@ -1128,6 +1129,7 @@ export interface PortableTexts {
 	'type.primitive.floating.float32': 'float';
 	'type.primitive.floating.float64': 'double';
 	'type.primitive.integral': 'byte' | 'char' | 'int' | 'long' | 'short';
+	'type.primitive.integral.character': 'char';
 	'type.primitive.integral.int16': 'short';
 	'type.primitive.integral.int32': 'int';
 	'type.primitive.integral.int64': 'long';
@@ -1939,7 +1941,16 @@ export interface PortableStructurePaths {
 	'type.primitive.floating': 'type.primitive.floating' | `type.primitive.floating.${string}`;
 	'type.primitive.floating.float32': 'type.primitive.floating.float32' | `type.primitive.floating.float32.${string}`;
 	'type.primitive.floating.float64': 'type.primitive.floating.float64' | `type.primitive.floating.float64.${string}`;
-	'type.primitive.integral': 'type.primitive.integral' | `type.primitive.integral.${string}`;
+	'type.primitive.integral':
+		| 'type.primitive.character'
+		| `type.primitive.character.${string}`
+		| 'type.primitive.integral'
+		| `type.primitive.integral.${string}`;
+	'type.primitive.integral.character':
+		| 'type.primitive.character'
+		| `type.primitive.character.${string}`
+		| 'type.primitive.integral.character'
+		| `type.primitive.integral.character.${string}`;
 	'type.primitive.integral.int16': 'type.primitive.integral.int16' | `type.primitive.integral.int16.${string}`;
 	'type.primitive.integral.int32': 'type.primitive.integral.int32' | `type.primitive.integral.int32.${string}`;
 	'type.primitive.integral.int64': 'type.primitive.integral.int64' | `type.primitive.integral.int64.${string}`;
@@ -2667,11 +2678,13 @@ export interface PortableKindsAt {
 	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
 	'type.primitive.integral': {
 		readonly $path: 'type.primitive.integral';
+		readonly character: PortableKindsAt['type.primitive.integral.character'];
 		readonly int16: PortableKindsAt['type.primitive.integral.int16'];
 		readonly int32: PortableKindsAt['type.primitive.integral.int32'];
 		readonly int64: PortableKindsAt['type.primitive.integral.int64'];
 		readonly int8: PortableKindsAt['type.primitive.integral.int8'];
 	};
+	'type.primitive.integral.character': { readonly $namespace: 'type.primitive.integral.character' };
 	'type.primitive.integral.int16': { readonly $path: 'type.primitive.integral.int16' };
 	'type.primitive.integral.int32': { readonly $path: 'type.primitive.integral.int32' };
 	'type.primitive.integral.int64': { readonly $path: 'type.primitive.integral.int64' };
@@ -4411,11 +4424,18 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.primitive.integral']
 	> & {
+		readonly character: PortableIsAt['type.primitive.integral.character'];
 		readonly int16: PortableIsAt['type.primitive.integral.int16'];
 		readonly int32: PortableIsAt['type.primitive.integral.int32'];
 		readonly int64: PortableIsAt['type.primitive.integral.int64'];
 		readonly int8: PortableIsAt['type.primitive.integral.int8'];
 	};
+	'type.primitive.integral.character': PortableGuard<
+		PortableIds['type.primitive.integral.character'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.character']
+	> & {};
 	'type.primitive.integral.int16': PortableGuard<
 		PortableIds['type.primitive.integral.int16'],
 		JavaNode,

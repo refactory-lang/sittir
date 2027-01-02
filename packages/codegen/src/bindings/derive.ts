@@ -1,7 +1,7 @@
 import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, SUB_GRAMMARS, WILDCARD, isFixedText } from './facts.ts';
 import { type ModelSlot } from '@semmetree/model/node-model-portable';
 import { camel, snake } from './names.ts';
-import { defaultPlaceOf, HOST_NAMESPACES, type Vocabulary } from './vocabulary.ts';
+import { defaultPlaceOf, HOST_NAMESPACES, namesOnly, type Vocabulary } from './vocabulary.ts';
 import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, spelledMemberText, uncapturedKinds, uncapturedKindsText, unenteredForms, unreadClaims, unreadClaimText } from './routes.ts';
 
@@ -125,6 +125,7 @@ function collect(
 		}
 	}
 	for (const claim of input.bindings.claims) {
+		if (namesOnly(input.vocabulary, claim)) continue;
 		allvocab.add(claim.vocab);
 		if (claim.predicates.length > 0)
 			(contentDerived.get(claim.vocab) ?? contentDerived.set(claim.vocab, new Set<string>()).get(claim.vocab))?.add(

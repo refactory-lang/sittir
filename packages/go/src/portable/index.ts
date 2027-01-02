@@ -89,8 +89,10 @@ export interface PortableIds {
 	'declaration.type.alias.private': TSKindId.TypeAlias;
 	'declaration.type.alias.public': TSKindId.TypeAlias;
 	'declaration.type.definition': TSKindId.TypeSpec;
+	'declaration.type.definition.interface': TSKindId.TypeSpec;
 	'declaration.type.definition.private': TSKindId.TypeSpec;
 	'declaration.type.definition.public': TSKindId.TypeSpec;
+	'declaration.type.definition.struct': TSKindId.TypeSpec;
 	'declaration.type.interface': TSKindId.TypeSpec;
 	'declaration.type.interface.private': TSKindId.TypeSpec;
 	'declaration.type.interface.public': TSKindId.TypeSpec;
@@ -221,6 +223,7 @@ export interface PortableIds {
 	'expression.collection.list': TSKindId.CompositeLiteral;
 	'expression.collection.map': TSKindId.CompositeLiteral;
 	'expression.collection.struct': TSKindId.CompositeLiteral;
+	'expression.composite': TSKindId.CompositeLiteral | TSKindId.ElidedLiteralValue;
 	'expression.function': TSKindId.FuncLiteral;
 	'expression.identifier': TSKindId.Identifier | TSKindId.Iota | TSKindId.QualifiedType;
 	'expression.instantiation': TSKindId.TypeInstantiationExpression;
@@ -915,8 +918,10 @@ export interface PortableTexts {
 	'declaration.type.alias.private': never;
 	'declaration.type.alias.public': never;
 	'declaration.type.definition': never;
+	'declaration.type.definition.interface': never;
 	'declaration.type.definition.private': never;
 	'declaration.type.definition.public': never;
+	'declaration.type.definition.struct': never;
 	'declaration.type.interface': never;
 	'declaration.type.interface.private': never;
 	'declaration.type.interface.public': never;
@@ -981,6 +986,7 @@ export interface PortableTexts {
 	'expression.collection.list': never;
 	'expression.collection.map': never;
 	'expression.collection.struct': never;
+	'expression.composite': never;
 	'expression.function': never;
 	'expression.identifier': 'iota';
 	'expression.instantiation': never;
@@ -1327,13 +1333,29 @@ export interface PortableStructurePaths {
 	'declaration.type.alias': 'declaration.type.alias' | `declaration.type.alias.${string}`;
 	'declaration.type.alias.private': 'declaration.type.alias.private' | `declaration.type.alias.private.${string}`;
 	'declaration.type.alias.public': 'declaration.type.alias.public' | `declaration.type.alias.public.${string}`;
-	'declaration.type.definition': 'declaration.type.definition' | `declaration.type.definition.${string}`;
+	'declaration.type.definition':
+		| 'declaration.type.definition'
+		| `declaration.type.definition.${string}`
+		| 'declaration.type.interface'
+		| `declaration.type.interface.${string}`
+		| 'declaration.type.struct'
+		| `declaration.type.struct.${string}`;
+	'declaration.type.definition.interface':
+		| 'declaration.type.definition.interface'
+		| `declaration.type.definition.interface.${string}`
+		| 'declaration.type.interface'
+		| `declaration.type.interface.${string}`;
 	'declaration.type.definition.private':
 		| 'declaration.type.definition.private'
 		| `declaration.type.definition.private.${string}`;
 	'declaration.type.definition.public':
 		| 'declaration.type.definition.public'
 		| `declaration.type.definition.public.${string}`;
+	'declaration.type.definition.struct':
+		| 'declaration.type.definition.struct'
+		| `declaration.type.definition.struct.${string}`
+		| 'declaration.type.struct'
+		| `declaration.type.struct.${string}`;
 	'declaration.type.interface': 'declaration.type.interface' | `declaration.type.interface.${string}`;
 	'declaration.type.interface.private':
 		| 'declaration.type.interface.private'
@@ -1490,6 +1512,11 @@ export interface PortableStructurePaths {
 	'expression.collection.list': 'expression.collection.list' | `expression.collection.list.${string}`;
 	'expression.collection.map': 'expression.collection.map' | `expression.collection.map.${string}`;
 	'expression.collection.struct': 'expression.collection.struct' | `expression.collection.struct.${string}`;
+	'expression.composite':
+		| 'expression.collection'
+		| `expression.collection.${string}`
+		| 'expression.composite'
+		| `expression.composite.${string}`;
 	'expression.function': 'expression.function' | `expression.function.${string}`;
 	'expression.identifier':
 		| 'expression.identifier'
@@ -1789,11 +1816,15 @@ export interface PortableKindsAt {
 	'declaration.type.alias.public': { readonly $path: 'declaration.type.alias.public' };
 	'declaration.type.definition': {
 		readonly $path: 'declaration.type.definition';
+		readonly interface: PortableKindsAt['declaration.type.definition.interface'];
 		readonly private: PortableKindsAt['declaration.type.definition.private'];
 		readonly public: PortableKindsAt['declaration.type.definition.public'];
+		readonly struct: PortableKindsAt['declaration.type.definition.struct'];
 	};
+	'declaration.type.definition.interface': { readonly $namespace: 'declaration.type.definition.interface' };
 	'declaration.type.definition.private': { readonly $path: 'declaration.type.definition.private' };
 	'declaration.type.definition.public': { readonly $path: 'declaration.type.definition.public' };
+	'declaration.type.definition.struct': { readonly $namespace: 'declaration.type.definition.struct' };
 	'declaration.type.interface': {
 		readonly $path: 'declaration.type.interface';
 		readonly private: PortableKindsAt['declaration.type.interface.private'];
@@ -1832,6 +1863,7 @@ export interface PortableKindsAt {
 		readonly call: PortableKindsAt['expression.call'];
 		readonly cast: PortableKindsAt['expression.cast'];
 		readonly collection: PortableKindsAt['expression.collection'];
+		readonly composite: PortableKindsAt['expression.composite'];
 		readonly function: PortableKindsAt['expression.function'];
 		readonly identifier: PortableKindsAt['expression.identifier'];
 		readonly instantiation: PortableKindsAt['expression.instantiation'];
@@ -1956,6 +1988,7 @@ export interface PortableKindsAt {
 	'expression.collection.list': { readonly $path: 'expression.collection.list' };
 	'expression.collection.map': { readonly $path: 'expression.collection.map' };
 	'expression.collection.struct': { readonly $path: 'expression.collection.struct' };
+	'expression.composite': { readonly $namespace: 'expression.composite' };
 	'expression.function': { readonly $path: 'expression.function' };
 	'expression.identifier': { readonly $namespace: 'expression.identifier' };
 	'expression.instantiation': { readonly $path: 'expression.instantiation' };
@@ -2490,9 +2523,17 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.type.definition']
 	> & {
+		readonly interface: PortableIsAt['declaration.type.definition.interface'];
 		readonly private: PortableIsAt['declaration.type.definition.private'];
 		readonly public: PortableIsAt['declaration.type.definition.public'];
+		readonly struct: PortableIsAt['declaration.type.definition.struct'];
 	};
+	'declaration.type.definition.interface': PortableGuard<
+		PortableIds['declaration.type.definition.interface'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.definition.interface']
+	> & {};
 	'declaration.type.definition.private': PortableGuard<
 		PortableIds['declaration.type.definition.private'],
 		GoNode,
@@ -2504,6 +2545,12 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.type.definition.public']
+	> & {};
+	'declaration.type.definition.struct': PortableGuard<
+		PortableIds['declaration.type.definition.struct'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.definition.struct']
 	> & {};
 	'declaration.type.interface': PortableGuard<
 		PortableIds['declaration.type.interface'],
@@ -2603,6 +2650,7 @@ export interface PortableIsAt {
 		readonly call: PortableIsAt['expression.call'];
 		readonly cast: PortableIsAt['expression.cast'];
 		readonly collection: PortableIsAt['expression.collection'];
+		readonly composite: PortableIsAt['expression.composite'];
 		readonly function: PortableIsAt['expression.function'];
 		readonly identifier: PortableIsAt['expression.identifier'];
 		readonly instantiation: PortableIsAt['expression.instantiation'];
@@ -2952,6 +3000,12 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['expression.collection.struct']
+	> & {};
+	'expression.composite': PortableGuard<
+		PortableIds['expression.composite'],
+		GoNode,
+		TSKindId,
+		PortableTexts['expression.composite']
 	> & {};
 	'expression.function': PortableGuard<
 		PortableIds['expression.function'],

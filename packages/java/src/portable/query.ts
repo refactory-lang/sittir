@@ -877,7 +877,9 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.primitive.floating.float64':
 			return { kinds: [108] };
 		case 'type.primitive.integral':
-			return { kinds: [102, 103, 104, 105] };
+			return { kinds: [102, 103, 104, 105, 106] };
+		case 'type.primitive.integral.character':
+			return { kinds: [106] };
 		case 'type.primitive.integral.int16':
 			return { kinds: [103] };
 		case 'type.primitive.integral.int32':

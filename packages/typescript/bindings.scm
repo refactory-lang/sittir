@@ -470,7 +470,7 @@
 ((predefined_type) @type.primitive.boolean (#eq? @type.primitive.boolean "boolean"))
 ((predefined_type) @type.primitive.string (#eq? @type.primitive.string "string"))
 ((predefined_type) @type.primitive.symbol (#eq? @type.primitive.symbol "symbol"))
-((predefined_type) @type.expression.unary.unique (#match? @type.expression.unary.unique "^unique"))
+((predefined_type) @type.primitive.unique (#match? @type.primitive.unique "^unique"))
 ((predefined_type) @type.primitive.void (#eq? @type.primitive.void "void"))
 ((predefined_type) @type.primitive.unknown (#eq? @type.primitive.unknown "unknown"))
 ((predefined_type) @type.primitive.never (#eq? @type.primitive.never "never"))

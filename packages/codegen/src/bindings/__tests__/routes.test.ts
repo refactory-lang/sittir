@@ -3190,20 +3190,34 @@ describe('vocabularyDiagnostics', () => {
 		emptyListsKeptApart: new Map(),
 		composedAs: () => vocabulary
 	};
-	const diagnosticsOf = async (bindings: string) =>
+	const diagnosticsOf = async (bindings: string, known: Vocabulary = vocabulary) =>
 		vocabularyDiagnostics({
 			grammar: 'g',
-			bindings: resolveModifiers(canonicalFacts(await readBindings(bindings), vocabulary, model), vocabulary, model),
+			bindings: resolveModifiers(canonicalFacts(await readBindings(bindings), known, model), known, model),
 			model,
 			textTokens: new Set(),
 			layoutSlots: [],
-			vocabulary
+			vocabulary: known
 		}).map(({ code, severity, canProceed, message }) => ({ code, severity, canProceed, message }));
 
 	it('refuses a claim on a path the vocabulary does not declare', async () => {
 		expect(await diagnosticsOf('(call) @expression.nowhere')).toEqual([
 			{ code: 'vocabulary-disagreement', severity: 'error', canProceed: false, message: 'expression.nowhere: claimed, but no vocabulary interface has this kind' }
 		]);
+	});
+
+	it('leaves the slots a path does not declare to the claims that refine it, where the claim on it only names the kind', async () => {
+		const undeclared = { code: 'vocabulary-disagreement', severity: 'warning', canProceed: true, message: 'expression.callee: routed, but its interface does not declare it' };
+		expect(await diagnosticsOf('(call) @expression\n(call) @expression.call\n(call function: (_) @callee)')).toEqual([]);
+		expect(await diagnosticsOf('(call) @expression\n((call) @expression.call (#eq? @expression.call "f()"))\n(call function: (_) @callee)')).toEqual([undeclared]);
+		expect(await diagnosticsOf('(call) @expression\n(call function: (_) @callee)')).toEqual([undeclared]);
+	});
+
+	it('takes a claim on an alias of a namespace, which gives no path, and refuses one on the namespace itself', async () => {
+		const aliased = { ...vocabulary, namespaces: new Set(['expression.operation']), aliases: [{ name: 'Expression.Operator', path: 'expression.operator', targetName: 'Expression.Operation.Any', target: 'expression.operation', feature: undefined }] };
+		expect(await diagnosticsOf('(call) @expression.operator', aliased)).toEqual([]);
+		expect(await diagnosticsOf('(call) @expression.operator\n(call function: (_) @callee)', aliased)).toEqual([]);
+		expect((await diagnosticsOf('(call) @expression.operation', aliased)).map(({ message }) => message)).toEqual(['expression.operation: claimed, but no vocabulary interface has this kind']);
 	});
 
 	it('takes a claim spelled by a synonym as the path it resolves to', async () => {

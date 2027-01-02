@@ -11315,6 +11315,7 @@ declare module './declaration.ts' {
 				K extends gate.Under<'declaration.type.definition'> = 'declaration.type.definition'
 			> extends goDeclarations.Declaration.Type.Definition<G, K> {}
 			namespace Definition {
+				type Interface<G extends GrammarMap> = gate.In<G, features.GoDeclarations, V.Declaration.Type.Interface.Any<G>>;
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.definition.private'> = 'declaration.type.definition.private'
@@ -11347,12 +11348,15 @@ declare module './declaration.ts' {
 						| V.Declaration.Type.Definition.Public.Internal<G>
 						| V.Declaration.Type.Definition.Public.Restricted<G>;
 				}
+				type Struct<G extends GrammarMap> = gate.In<G, features.GoDeclarations, V.Declaration.Type.Struct.Any<G>>;
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Type.Definition<G>
+					| V.Declaration.Type.Definition.Interface<G>
 					| V.Declaration.Type.Definition.Private<G>
 					| V.Declaration.Type.Definition.Public<G>
 					| V.Declaration.Type.Definition.Public.Internal<G>
-					| V.Declaration.Type.Definition.Public.Restricted<G>;
+					| V.Declaration.Type.Definition.Public.Restricted<G>
+					| V.Declaration.Type.Definition.Struct<G>;
 			}
 			interface Delegate<
 				G extends GrammarMap,
@@ -12458,10 +12462,12 @@ declare module './declaration.ts' {
 				| V.Declaration.Type.Class.Record.Public.Internal<G>
 				| V.Declaration.Type.Class.Record.Public.Restricted<G>
 				| V.Declaration.Type.Definition<G>
+				| V.Declaration.Type.Definition.Interface<G>
 				| V.Declaration.Type.Definition.Private<G>
 				| V.Declaration.Type.Definition.Public<G>
 				| V.Declaration.Type.Definition.Public.Internal<G>
 				| V.Declaration.Type.Definition.Public.Restricted<G>
+				| V.Declaration.Type.Definition.Struct<G>
 				| V.Declaration.Type.Delegate<G>
 				| V.Declaration.Type.Delegate.Private<G>
 				| V.Declaration.Type.Delegate.Private.File<G>
@@ -13476,10 +13482,12 @@ declare module './declaration.ts' {
 			| V.Declaration.Type.Class.Record.Public.Internal<G>
 			| V.Declaration.Type.Class.Record.Public.Restricted<G>
 			| V.Declaration.Type.Definition<G>
+			| V.Declaration.Type.Definition.Interface<G>
 			| V.Declaration.Type.Definition.Private<G>
 			| V.Declaration.Type.Definition.Public<G>
 			| V.Declaration.Type.Definition.Public.Internal<G>
 			| V.Declaration.Type.Definition.Public.Restricted<G>
+			| V.Declaration.Type.Definition.Struct<G>
 			| V.Declaration.Type.Delegate<G>
 			| V.Declaration.Type.Delegate.Private<G>
 			| V.Declaration.Type.Delegate.Private.File<G>
@@ -14320,6 +14328,7 @@ declare module './expression.ts' {
 				| V.Expression.Collection.Tuple<G>
 				| V.Expression.Collection.Tuple.Bare<G>;
 		}
+		type Composite<G extends GrammarMap> = gate.In<G, features.GoExpressions, V.Expression.Collection.Any<G>>;
 		interface Comprehension<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.comprehension'> = 'expression.comprehension'
@@ -14741,6 +14750,7 @@ declare module './expression.ts' {
 			| V.Expression.Collection.Struct<G>
 			| V.Expression.Collection.Tuple<G>
 			| V.Expression.Collection.Tuple.Bare<G>
+			| V.Expression.Composite<G>
 			| V.Expression.Comprehension<G>
 			| V.Expression.Comprehension.Generator<G>
 			| V.Expression.Comprehension.List<G>
@@ -16774,6 +16784,7 @@ declare module './type.ts' {
 			type Integral<G extends GrammarMap> = primitiveIntegerTypes.Type.Primitive.Integral<G>;
 			namespace Integral {
 				type Big<G extends GrammarMap> = typeAlgebra.Type.Primitive.Integral.Big<G>;
+				type Character<G extends GrammarMap> = gate.In<G, features.JavaTypes, V.Type.Primitive.Character<G>>;
 				type Int128<G extends GrammarMap> = primitiveWideIntegerTypes.Type.Primitive.Integral.Int128<G>;
 				type Int16<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral.Int16<G>;
 				type Int32<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral.Int32<G>;
@@ -16783,6 +16794,7 @@ declare module './type.ts' {
 				type Any<G extends GrammarMap> =
 					| V.Type.Primitive.Integral<G>
 					| V.Type.Primitive.Integral.Big<G>
+					| V.Type.Primitive.Integral.Character<G>
 					| V.Type.Primitive.Integral.Int128<G>
 					| V.Type.Primitive.Integral.Int16<G>
 					| V.Type.Primitive.Integral.Int32<G>
@@ -16795,6 +16807,7 @@ declare module './type.ts' {
 			type String<G extends GrammarMap> = primitiveStringTypes.Type.Primitive.String<G>;
 			type Symbol<G extends GrammarMap> = typeAlgebra.Type.Primitive.Symbol<G>;
 			type Unchecked<G extends GrammarMap> = typeAlgebra.Type.Primitive.Unchecked<G>;
+			type Unique<G extends GrammarMap> = gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Unique<G>>;
 			type Unknown<G extends GrammarMap> = typeAlgebra.Type.Primitive.Unknown<G>;
 			type Void<G extends GrammarMap> = primitiveVoidTypes.Type.Primitive.Void<G>;
 			type Any<G extends GrammarMap> =
@@ -16807,6 +16820,7 @@ declare module './type.ts' {
 				| V.Type.Primitive.Floating.Float64<G>
 				| V.Type.Primitive.Integral<G>
 				| V.Type.Primitive.Integral.Big<G>
+				| V.Type.Primitive.Integral.Character<G>
 				| V.Type.Primitive.Integral.Int128<G>
 				| V.Type.Primitive.Integral.Int16<G>
 				| V.Type.Primitive.Integral.Int32<G>
@@ -16818,6 +16832,7 @@ declare module './type.ts' {
 				| V.Type.Primitive.String<G>
 				| V.Type.Primitive.Symbol<G>
 				| V.Type.Primitive.Unchecked<G>
+				| V.Type.Primitive.Unique<G>
 				| V.Type.Primitive.Unknown<G>
 				| V.Type.Primitive.Void<G>;
 		}
@@ -16905,6 +16920,7 @@ declare module './type.ts' {
 			| V.Type.Primitive.Floating.Float64<G>
 			| V.Type.Primitive.Integral<G>
 			| V.Type.Primitive.Integral.Big<G>
+			| V.Type.Primitive.Integral.Character<G>
 			| V.Type.Primitive.Integral.Int128<G>
 			| V.Type.Primitive.Integral.Int16<G>
 			| V.Type.Primitive.Integral.Int32<G>
@@ -16916,6 +16932,7 @@ declare module './type.ts' {
 			| V.Type.Primitive.String<G>
 			| V.Type.Primitive.Symbol<G>
 			| V.Type.Primitive.Unchecked<G>
+			| V.Type.Primitive.Unique<G>
 			| V.Type.Primitive.Unknown<G>
 			| V.Type.Primitive.Void<G>
 			| V.Type.Receiver<G>
@@ -29268,6 +29285,7 @@ declare module './contract.ts' {
 		readonly 'java-modules': features.JavaModules;
 		readonly 'java-patterns': features.JavaPatterns;
 		readonly 'java-statements': features.JavaStatements;
+		readonly 'java-types': features.JavaTypes;
 		readonly 'javascript-bindings': features.JavaScriptBindings;
 		readonly 'javascript-classes': features.JavaScriptClasses;
 		readonly 'javascript-expressions': features.JavaScriptExpressions;
@@ -29812,6 +29830,7 @@ declare module './contract.ts' {
 			| 'java-modules'
 			| 'java-patterns'
 			| 'java-statements'
+			| 'java-types'
 			| 'labeled-control-flow'
 			| 'labeled-statements'
 			| 'literal-facets'
@@ -30603,6 +30622,7 @@ declare module './contract.ts' {
 		readonly 'type.primitive.floating.float64': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'type.primitive.integral': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'type.primitive.integral.big': 'typescript';
+		readonly 'type.primitive.integral.character': 'java';
 		readonly 'type.primitive.integral.int128': 'rust';
 		readonly 'type.primitive.integral.int16': 'csharp' | 'go' | 'java' | 'rust';
 		readonly 'type.primitive.integral.int32': 'csharp' | 'go' | 'java' | 'rust';
@@ -30614,6 +30634,7 @@ declare module './contract.ts' {
 		readonly 'type.primitive.string': 'csharp' | 'go' | 'python' | 'rust' | 'typescript';
 		readonly 'type.primitive.symbol': 'typescript';
 		readonly 'type.primitive.unchecked': 'typescript';
+		readonly 'type.primitive.unique': 'typescript';
 		readonly 'type.primitive.unknown': 'typescript';
 		readonly 'type.primitive.void': 'csharp' | 'java' | 'typescript';
 		readonly 'type.receiver': 'typescript';
@@ -30727,6 +30748,10 @@ declare module './contract.ts' {
 			| `declaration.type.${string}`
 			| 'declaration.type.alias'
 			| `declaration.type.alias.${string}`
+			| 'declaration.type.interface'
+			| `declaration.type.interface.${string}`
+			| 'declaration.type.struct'
+			| `declaration.type.struct.${string}`
 			| `expression.call.${string}`
 			| 'expression.class'
 			| `expression.class.${string}`
@@ -30912,6 +30937,10 @@ declare module './contract.ts' {
 				| `declaration.type.${string}`
 				| 'declaration.type.alias'
 				| `declaration.type.alias.${string}`
+				| 'declaration.type.interface'
+				| `declaration.type.interface.${string}`
+				| 'declaration.type.struct'
+				| `declaration.type.struct.${string}`
 				| `expression.call.${string}`
 			> & {
 				readonly accessor: SpaceAt<G, 'declaration.member.accessor', M, `declaration.member.accessor.${string}`> & {
@@ -34737,7 +34766,13 @@ declare module './contract.ts' {
 							G,
 							'declaration.member.type',
 							M,
-							`declaration.member.type.${string}` | 'declaration.type' | `declaration.type.${string}`
+							| `declaration.member.type.${string}`
+							| 'declaration.type'
+							| `declaration.type.${string}`
+							| 'declaration.type.interface'
+							| `declaration.type.interface.${string}`
+							| 'declaration.type.struct'
+							| `declaration.type.struct.${string}`
 						>
 					>
 				>;
@@ -35008,7 +35043,16 @@ declare module './contract.ts' {
 					readonly constant: PathAt<G, 'declaration.parameter.variadic.constant', M, `declaration.parameter.${string}`>;
 				};
 			};
-			readonly type: SpaceAt<G, 'declaration.type', M, `declaration.type.${string}`> & {
+			readonly type: SpaceAt<
+				G,
+				'declaration.type',
+				M,
+				| `declaration.type.${string}`
+				| 'declaration.type.interface'
+				| `declaration.type.interface.${string}`
+				| 'declaration.type.struct'
+				| `declaration.type.struct.${string}`
+			> & {
 				readonly alias: PathAt<
 					G,
 					'declaration.type.alias',
@@ -35127,8 +35171,29 @@ declare module './contract.ts' {
 					G,
 					'declaration.type.definition',
 					M,
-					'declaration.type.definition' | `declaration.type.definition.${string}`
+					| 'declaration.type.definition'
+					| `declaration.type.definition.${string}`
+					| 'declaration.type.interface'
+					| `declaration.type.interface.${string}`
+					| 'declaration.type.struct'
+					| `declaration.type.struct.${string}`
 				> & {
+					readonly interface: gate.In<
+						G,
+						features.GoDeclarations,
+						AliasAt<
+							'declaration.type.definition.interface',
+							M,
+							PathAt<
+								G,
+								'declaration.type.interface',
+								M,
+								| `declaration.type.definition.${string}`
+								| 'declaration.type.interface'
+								| `declaration.type.interface.${string}`
+							>
+						>
+					>;
 					readonly private: PathAt<
 						G,
 						'declaration.type.definition.private',
@@ -35154,6 +35219,22 @@ declare module './contract.ts' {
 							`declaration.type.definition.${string}`
 						>;
 					};
+					readonly struct: gate.In<
+						G,
+						features.GoDeclarations,
+						AliasAt<
+							'declaration.type.definition.struct',
+							M,
+							PathAt<
+								G,
+								'declaration.type.struct',
+								M,
+								| `declaration.type.definition.${string}`
+								| 'declaration.type.struct'
+								| `declaration.type.struct.${string}`
+							>
+						>
+					>;
 				};
 				readonly delegate: PathAt<
 					G,
@@ -35750,6 +35831,8 @@ declare module './contract.ts' {
 			M,
 			| 'expression'
 			| `expression.${string}`
+			| 'expression.collection'
+			| `expression.collection.${string}`
 			| 'identifier'
 			| `identifier.${string}`
 			| 'literal'
@@ -36036,6 +36119,20 @@ declare module './contract.ts' {
 					readonly bare: PathAt<G, 'expression.collection.tuple.bare', M, `expression.collection.tuple.${string}`>;
 				};
 			};
+			readonly composite: gate.In<
+				G,
+				features.GoExpressions,
+				AliasAt<
+					'expression.composite',
+					M,
+					SpaceAt<
+						G,
+						'expression.composite',
+						M,
+						`expression.composite.${string}` | 'expression.collection' | `expression.collection.${string}`
+					>
+				>
+			>;
 			readonly comprehension: PathAt<
 				G,
 				'expression.comprehension',
@@ -36496,6 +36593,8 @@ declare module './contract.ts' {
 			| `pattern.${string}`
 			| 'expression'
 			| `expression.${string}`
+			| 'expression.collection'
+			| `expression.collection.${string}`
 			| 'identifier'
 			| `identifier.${string}`
 			| 'literal'
@@ -36532,6 +36631,8 @@ declare module './contract.ts' {
 						| `pattern.constant.${string}`
 						| 'expression'
 						| `expression.${string}`
+						| 'expression.collection'
+						| `expression.collection.${string}`
 						| 'identifier'
 						| `identifier.${string}`
 						| 'literal'
@@ -36828,11 +36929,17 @@ declare module './contract.ts' {
 			| `declaration.type.${string}`
 			| 'declaration.type.alias'
 			| `declaration.type.alias.${string}`
+			| 'declaration.type.interface'
+			| `declaration.type.interface.${string}`
+			| 'declaration.type.struct'
+			| `declaration.type.struct.${string}`
 			| 'expression'
 			| `expression.${string}`
 			| `expression.call.${string}`
 			| 'expression.class'
 			| `expression.class.${string}`
+			| 'expression.collection'
+			| `expression.collection.${string}`
 			| 'expression.function'
 			| `expression.function.${string}`
 			| 'identifier'
@@ -36901,6 +37008,10 @@ declare module './contract.ts' {
 					| `declaration.type.${string}`
 					| 'declaration.type.alias'
 					| `declaration.type.alias.${string}`
+					| 'declaration.type.interface'
+					| `declaration.type.interface.${string}`
+					| 'declaration.type.struct'
+					| `declaration.type.struct.${string}`
 					| `expression.call.${string}`
 					| 'expression.class'
 					| `expression.class.${string}`
@@ -36932,6 +37043,8 @@ declare module './contract.ts' {
 					| `statement.expression.${string}`
 					| 'expression'
 					| `expression.${string}`
+					| 'expression.collection'
+					| `expression.collection.${string}`
 					| 'identifier'
 					| `identifier.${string}`
 					| 'literal'
@@ -37014,7 +37127,8 @@ declare module './contract.ts' {
 			| `identifier.${string}`
 			| 'literal'
 			| `literal.${string}`
-			| `type.expression.${string}`,
+			| `type.expression.${string}`
+			| `type.primitive.${string}`,
 			'$value'
 		> & {
 			readonly abstract: PathAt<G, 'type.abstract', M, 'type.abstract' | `type.abstract.${string}`>;
@@ -37183,7 +37297,12 @@ declare module './contract.ts' {
 				>
 			>;
 			readonly predicate: PathAt<G, 'type.predicate', M, 'type.predicate' | `type.predicate.${string}`>;
-			readonly primitive: PathAt<G, 'type.primitive', M, 'type.primitive' | `type.primitive.${string}`> & {
+			readonly primitive: PathAt<
+				G,
+				'type.primitive',
+				M,
+				'type.primitive' | `type.primitive.${string}` | `type.expression.${string}`
+			> & {
 				readonly boolean: PathAt<G, 'type.primitive.boolean', M, `type.primitive.${string}`>;
 				readonly character: PathAt<G, 'type.primitive.character', M, `type.primitive.${string}`>;
 				readonly decimal: PathAt<G, 'type.primitive.decimal', M, `type.primitive.${string}`>;
@@ -37193,6 +37312,15 @@ declare module './contract.ts' {
 				};
 				readonly integral: PathAt<G, 'type.primitive.integral', M, `type.primitive.${string}`> & {
 					readonly big: PathAt<G, 'type.primitive.integral.big', M, `type.primitive.${string}`>;
+					readonly character: gate.In<
+						G,
+						features.JavaTypes,
+						AliasAt<
+							'type.primitive.integral.character',
+							M,
+							PathAt<G, 'type.primitive.character', M, `type.primitive.${string}`>
+						>
+					>;
 					readonly int128: PathAt<G, 'type.primitive.integral.int128', M, `type.primitive.${string}`>;
 					readonly int16: PathAt<G, 'type.primitive.integral.int16', M, `type.primitive.${string}`>;
 					readonly int32: PathAt<G, 'type.primitive.integral.int32', M, `type.primitive.${string}`>;
@@ -37205,6 +37333,15 @@ declare module './contract.ts' {
 				readonly string: PathAt<G, 'type.primitive.string', M, `type.primitive.${string}`>;
 				readonly symbol: PathAt<G, 'type.primitive.symbol', M, `type.primitive.${string}`>;
 				readonly unchecked: PathAt<G, 'type.primitive.unchecked', M, `type.primitive.${string}`>;
+				readonly unique: gate.In<
+					G,
+					features.TypeAlgebra,
+					AliasAt<
+						'type.primitive.unique',
+						M,
+						PathAt<G, 'type.expression.unary.unique', M, `type.primitive.${string}` | `type.expression.${string}`>
+					>
+				>;
 				readonly unknown: PathAt<G, 'type.primitive.unknown', M, `type.primitive.${string}`>;
 				readonly void: PathAt<G, 'type.primitive.void', M, `type.primitive.${string}`>;
 			};

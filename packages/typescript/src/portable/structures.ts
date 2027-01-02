@@ -3936,11 +3936,13 @@ export const portableStructures = (is: any, kinds: any) =>
 							})
 						}),
 						definition: unreadGuard(pathsUnder('declaration.type.definition'), {
+							interface: unreadGuard(pathsUnder('declaration.type.definition.interface')),
 							private: unreadGuard(pathsUnder('declaration.type.definition.private')),
 							public: unreadGuard(pathsUnder('declaration.type.definition.public'), {
 								internal: unreadGuard(pathsUnder('declaration.type.definition.public.internal')),
 								restricted: unreadGuard(pathsUnder('declaration.type.definition.public.restricted'))
-							})
+							}),
+							struct: unreadGuard(pathsUnder('declaration.type.definition.struct'))
 						}),
 						delegate: unreadGuard(pathsUnder('declaration.type.delegate'), {
 							private: unreadGuard(pathsUnder('declaration.type.delegate.private'), {
@@ -4424,6 +4426,7 @@ export const portableStructures = (is: any, kinds: any) =>
 					block: unreadGuard(pathsUnder('expression.block')),
 					break: unreadGuard(pathsUnder('expression.break')),
 					checked: unreadGuard(pathsUnder('expression.checked')),
+					composite: unreadGuard(pathsUnder('expression.composite')),
 					comprehension: unreadGuard(pathsUnder('expression.comprehension'), {
 						generator: unreadGuard(pathsUnder('expression.comprehension.generator')),
 						list: unreadGuard(pathsUnder('expression.comprehension.list')),
@@ -4970,34 +4973,44 @@ export const portableStructures = (is: any, kinds: any) =>
 						(path: any) => liesUnder(path, 'type.expression.comprehension.map') || liesUnder(path, 'type.mapped')
 					),
 					predicate: structureGuard(is.type.predicate, pathsUnder('type.predicate')),
-					primitive: structureGuard(is.type.primitive, pathsUnder('type.primitive'), {
-						boolean: structureGuard(is.type.primitive.boolean, pathsUnder('type.primitive.boolean')),
-						floating: structureGuard(is.type.primitive.floating, pathsUnder('type.primitive.floating'), {
-							float64: structureGuard(
-								is.type.primitive.floating.float64,
-								pathsUnder('type.primitive.floating.float64')
+					primitive: structureGuard(
+						is.type.primitive,
+						(path: any) => liesUnder(path, 'type.expression.unary.unique') || liesUnder(path, 'type.primitive'),
+						{
+							boolean: structureGuard(is.type.primitive.boolean, pathsUnder('type.primitive.boolean')),
+							floating: structureGuard(is.type.primitive.floating, pathsUnder('type.primitive.floating'), {
+								float64: structureGuard(
+									is.type.primitive.floating.float64,
+									pathsUnder('type.primitive.floating.float64')
+								),
+								float32: unreadGuard(pathsUnder('type.primitive.floating.float32'))
+							}),
+							integral: structureGuard(is.type.primitive.integral, pathsUnder('type.primitive.integral'), {
+								big: structureGuard(is.type.primitive.integral.big, pathsUnder('type.primitive.integral.big')),
+								character: unreadGuard(pathsUnder('type.primitive.integral.character')),
+								int128: unreadGuard(pathsUnder('type.primitive.integral.int128')),
+								int16: unreadGuard(pathsUnder('type.primitive.integral.int16')),
+								int32: unreadGuard(pathsUnder('type.primitive.integral.int32')),
+								int64: unreadGuard(pathsUnder('type.primitive.integral.int64')),
+								int8: unreadGuard(pathsUnder('type.primitive.integral.int8')),
+								size: unreadGuard(pathsUnder('type.primitive.integral.size'))
+							}),
+							never: structureGuard(is.type.primitive.never, pathsUnder('type.primitive.never')),
+							object: structureGuard(is.type.primitive.object, pathsUnder('type.primitive.object')),
+							string: structureGuard(is.type.primitive.string, pathsUnder('type.primitive.string')),
+							symbol: structureGuard(is.type.primitive.symbol, pathsUnder('type.primitive.symbol')),
+							unchecked: structureGuard(is.type.primitive.unchecked, pathsUnder('type.primitive.unchecked')),
+							unique: structureGuard(
+								is.type.primitive.unique,
+								(path: any) =>
+									liesUnder(path, 'type.expression.unary.unique') || liesUnder(path, 'type.primitive.unique')
 							),
-							float32: unreadGuard(pathsUnder('type.primitive.floating.float32'))
-						}),
-						integral: structureGuard(is.type.primitive.integral, pathsUnder('type.primitive.integral'), {
-							big: structureGuard(is.type.primitive.integral.big, pathsUnder('type.primitive.integral.big')),
-							int128: unreadGuard(pathsUnder('type.primitive.integral.int128')),
-							int16: unreadGuard(pathsUnder('type.primitive.integral.int16')),
-							int32: unreadGuard(pathsUnder('type.primitive.integral.int32')),
-							int64: unreadGuard(pathsUnder('type.primitive.integral.int64')),
-							int8: unreadGuard(pathsUnder('type.primitive.integral.int8')),
-							size: unreadGuard(pathsUnder('type.primitive.integral.size'))
-						}),
-						never: structureGuard(is.type.primitive.never, pathsUnder('type.primitive.never')),
-						object: structureGuard(is.type.primitive.object, pathsUnder('type.primitive.object')),
-						string: structureGuard(is.type.primitive.string, pathsUnder('type.primitive.string')),
-						symbol: structureGuard(is.type.primitive.symbol, pathsUnder('type.primitive.symbol')),
-						unchecked: structureGuard(is.type.primitive.unchecked, pathsUnder('type.primitive.unchecked')),
-						unknown: structureGuard(is.type.primitive.unknown, pathsUnder('type.primitive.unknown')),
-						void: structureGuard(is.type.primitive.void, pathsUnder('type.primitive.void')),
-						character: unreadGuard(pathsUnder('type.primitive.character')),
-						decimal: unreadGuard(pathsUnder('type.primitive.decimal'))
-					}),
+							unknown: structureGuard(is.type.primitive.unknown, pathsUnder('type.primitive.unknown')),
+							void: structureGuard(is.type.primitive.void, pathsUnder('type.primitive.void')),
+							character: unreadGuard(pathsUnder('type.primitive.character')),
+							decimal: unreadGuard(pathsUnder('type.primitive.decimal'))
+						}
+					),
 					receiver: structureGuard(is.type.receiver, pathsUnder('type.receiver')),
 					template: structureGuard(is.type.template, pathsUnder('type.template')),
 					union: structureGuard(
@@ -6284,11 +6297,13 @@ export const portableStructures = (is: any, kinds: any) =>
 						})
 					}),
 					definition: pathKind('declaration.type.definition', {
+						interface: namespaceKind('declaration.type.definition.interface'),
 						private: pathKind('declaration.type.definition.private'),
 						public: pathKind('declaration.type.definition.public', {
 							internal: pathKind('declaration.type.definition.public.internal'),
 							restricted: pathKind('declaration.type.definition.public.restricted')
-						})
+						}),
+						struct: namespaceKind('declaration.type.definition.struct')
 					}),
 					delegate: pathKind('declaration.type.delegate', {
 						private: pathKind('declaration.type.delegate.private', {
@@ -6528,6 +6543,7 @@ export const portableStructures = (is: any, kinds: any) =>
 				block: namespaceKind('expression.block'),
 				break: namespaceKind('expression.break'),
 				checked: pathKind('expression.checked'),
+				composite: namespaceKind('expression.composite'),
 				comprehension: pathKind('expression.comprehension', {
 					generator: pathKind('expression.comprehension.generator'),
 					list: pathKind('expression.comprehension.list'),
@@ -6767,6 +6783,7 @@ export const portableStructures = (is: any, kinds: any) =>
 					}),
 					integral: Object.freeze({
 						...kinds.type.primitive.integral,
+						character: namespaceKind('type.primitive.integral.character'),
 						int128: pathKind('type.primitive.integral.int128'),
 						int16: pathKind('type.primitive.integral.int16'),
 						int32: pathKind('type.primitive.integral.int32'),

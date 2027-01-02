@@ -587,6 +587,7 @@ const kinds24 = (kind: number): any => {
 		case 103:
 		case 104:
 		case 105:
+		case 106:
 			return true;
 		default:
 			return false;
@@ -1691,6 +1692,7 @@ const tree = (path: any, namespace: any) => ({
 				float64: path('type.primitive.floating.float64', (kind: number) => kind === 108)
 			}),
 			integral: path('type.primitive.integral', kinds24, {
+				character: namespace('type.primitive.integral.character', (kind: number) => kind === 106),
 				int16: path('type.primitive.integral.int16', (kind: number) => kind === 103),
 				int32: path('type.primitive.integral.int32', (kind: number) => kind === 104),
 				int64: path('type.primitive.integral.int64', (kind: number) => kind === 105),
