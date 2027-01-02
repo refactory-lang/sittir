@@ -106,6 +106,14 @@ describe('a narrower value', () => {
 		expect(typeof field.protected).toBe('object');
 	});
 
+	it('is refused in any other order, with the one that exists', () => {
+		const { field } = engines.get('csharp object').build.declaration.member;
+		expect(() => field.protected.private).toThrow('declaration.member.field takes protected only after private');
+		expect(() => field.protected.static.private).toThrow('declaration.member.field takes protected only after private');
+		expect(() => field.private.internal).toThrow('declaration.member.field takes internal only after protected');
+		expect(() => field.protected.internal.private).toThrow('declaration.member.field takes private or protected.internal, not both');
+	});
+
 	it('is refused without it', () => {
 		expect(() => build.declaration.function.restricted({ ...given, path: 'super' })).toThrow('declaration.function takes restricted only after public');
 	});
@@ -146,6 +154,23 @@ describe.each(LANGUAGES)('the steps of %s', (grammar) => {
 						expect(typeof through(kind, names), `${kind}: ${names.join('.')}`).toBe('function');
 					}
 				for (const [name, other] of listed.flatMap((one) => listed.filter((two) => two !== one).map((two) => [one, two] as const))) expect(typeof through(kind, [name, ...own, other]), `${kind}: ${[name, ...own, other].join('.')}`).toBe('function');
+			}
+	});
+
+	it('refuse after several steps what the path refuses, in its words, and take what it takes', () => {
+		const outcome = (from: (input: unknown) => unknown, input: unknown): string => {
+			try {
+				from(input);
+				return 'builds';
+			} catch (err) {
+				return String((err as Error).message);
+			}
+		};
+		for (const [kind, { values, cases, listed }] of kinds)
+			for (const { held, path } of cases) {
+				if (!builds(path) || listed.length === 0) continue;
+				const names = [listed[0]!, ...held.map((place) => values[place]!.segment), ...listed.slice(1, 3)];
+				for (const input of [undefined, null, [], 'x', 1.5, true, { $type: 1 }]) expect(outcome(through(kind, names), input), `${kind}.${names.join('.')} given ${JSON.stringify(input)}`).toBe(outcome(at(build, path), input));
 			}
 	});
 });
