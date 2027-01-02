@@ -1591,11 +1591,17 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Hands the gap `run` stopped at (`copy_run`) to what is written next:
     /// it is written before the first text, no seam is written there unless
     /// a whitespace entry writes it (`Glued`), and a whitespace entry takes
-    /// its place (`tail`).
-    fn meet_run_gap(&mut self, run: &mut Run<'a>) {
+    /// its place (`tail`). An empty gap before a range whose own bytes
+    /// `opens_a_line` is none: the break that stood there went with those
+    /// bytes, so the seams of what fills the range apply, as they do to a
+    /// built node.
+    fn meet_run_gap(&mut self, run: &mut Run<'a>, opens_a_line: bool) {
         let Some((gap, alone)) = run.gap.take() else { return };
         if alone {
             self.meet_text_break(&gap);
+        }
+        if opens_a_line && gap.is_empty() {
+            return;
         }
         self.tail = (!gap.is_empty()).then_some(gap);
         self.glued = Some(Glued::Replaced);
@@ -1607,6 +1613,19 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     fn indent_fill(&mut self, run: &Run<'_>, line: u32, toward: usize) {
         let levels = self.levels();
         self.fill_indent = Some(([Shift::line_indent(run.shift.as_ref(), run.source, line as usize), self.indent.repeat(toward).into_bytes()].concat(), levels));
+    }
+
+    /// A template's seam whose every kind breaks the line is a break the
+    /// grammar requires. The gap before a replaced range otherwise stands and
+    /// takes no seam (`Glued::Replaced`); where that gap breaks no line, what
+    /// fills the range can't follow on it, and the break takes the gap's
+    /// place.
+    fn break_replaced_gap(&mut self, kinds: LayoutKinds) {
+        let stays_on_its_line = !self.tail.as_deref().is_some_and(|gap| gap.contains(&b'\n'));
+        if self.glued == Some(Glued::Replaced) && kinds.only_breaks() && stays_on_its_line && !self.at_line_start() {
+            self.glued = None;
+            self.tail = None;
+        }
     }
 
     /// Holds a line break before what is written next, as a declared seam
