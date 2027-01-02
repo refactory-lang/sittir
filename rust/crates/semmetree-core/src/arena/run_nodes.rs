@@ -10,7 +10,7 @@
 use std::collections::HashMap;
 
 use super::site::CellSite;
-use super::side::{leaf_bytes, position_of, record_bytes, Bytes, SideFacts};
+use super::side::{leaf_bytes, position_of, record_bytes, Bytes, Holder, SideFacts};
 use super::{Address, ArenaError, ArenaRead, BodySlot, Cell, CellShape, CellWord, EdgePart, ListCell, RecordShape, RowFields, SideRecord};
 use crate::nodes::{Kid, Kids, Nodes};
 use crate::options::Side;
@@ -42,6 +42,9 @@ enum Parent {
 
 struct Met {
     site: NodeSite,
+    /// The bytes a record is, in whichever text they lie: what its own
+    /// values' bytes are told from (`Walk::holder`).
+    own: Option<Bytes>,
     kid: Kid,
     parent: Parent,
     kids: Option<Kids>,
@@ -181,10 +184,10 @@ struct Walk<'a> {
 /// leaf a cell names, by its site, with its `TextRef`'s kind and its slot's
 /// field; or a unit or a presence slot's keyword, by its site and kind. A
 /// record and a leaf have their place in the navigation's bytes, none where
-/// nothing tells it (`NamedBytes::place`).
+/// nothing tells it (`NamedBytes::place`), and a record the bytes it is.
 #[derive(Clone, Copy)]
 enum Listed {
-    Record { at: Address, cell: Option<(CellShape, u32)>, span: Option<Span> },
+    Record { at: Address, cell: Option<(CellShape, u32)>, span: Option<Span>, own: Bytes },
     Leaf { site: crate::trivia_store::Site<Address>, kind: KindId, span: Option<Span>, field: Option<FieldId> },
     Unit { site: NodeSite, kind: KindId, alias: Option<KindId>, field: Option<FieldId>, listed: bool },
 }
@@ -258,7 +261,7 @@ pub enum SlotHit<'a> {
 ///
 /// What [`slot_into`] refuses.
 pub fn slots_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
-    let Some(held) = HeldSlots::of(arena, shape, at)? else { return Ok(true) };
+    let Some(held) = HeldSlots::of(arena, shape, Holder { at, bytes: None })? else { return Ok(true) };
     held.each(&mut |value| value.node().map_or(Ok(true), &mut *visit))
 }
 
@@ -274,7 +277,7 @@ pub fn slots_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, v
 /// `ArenaError::Malformed` for a slot word or cell the shape names that
 /// the record lacks, and what reading a cell, list or side record refuses.
 pub fn slot_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, slot: BodySlot, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
-    match HeldSlots::of(arena, shape, at)? {
+    match HeldSlots::of(arena, shape, Holder { at, bytes: None })? {
         Some(held) => held.visit(slot, visit),
         None => Ok(true),
     }
@@ -294,7 +297,7 @@ pub fn slot_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, sl
 /// refuses.
 #[cfg(any(test, feature = "read-counts"))]
 pub fn slot_values_into<'a>(arena: &'a dyn ArenaRead, shape: super::ReadShape, at: Address, number: crate::types::SlotId, visit: &mut dyn FnMut(SlotHit<'a>) -> Result<bool, ArenaError>) -> Result<Option<bool>, ArenaError> {
-    let Some(held) = HeldSlots::of(arena, shape, at)? else { return Ok(None) };
+    let Some(held) = HeldSlots::of(arena, shape, Holder::of(arena, Holder::NONE, at)?)? else { return Ok(None) };
     let Some(slot) = held.available(number)? else { return Ok(None) };
     held.values(slot, true, &mut |value| visit(value.hit())).map(Some)
 }
@@ -321,14 +324,17 @@ impl Held<'_> {
         }
     }
 
-    /// The child as its holder's listing names it (`Listed`): a record by
+    /// The child as the listing of `holder`, which holds it, names it (`Listed`): a record by
     /// the cell that names it, a leaf by its site, each with its place in
     /// `bytes`, a unit by its site, and a flag's or count's keyword as its
     /// token shown as the slot's kind; none for a text and a hole.
-    fn listed(self, arena: &dyn ArenaRead, bytes: NamedBytes<'_>) -> Result<Option<Listed>, ArenaError> {
+    fn listed(self, arena: &dyn ArenaRead, bytes: NamedBytes<'_>, holder: Holder) -> Result<Option<Listed>, ArenaError> {
         Ok(Some(match self {
-            Held::Cell { node: SlotNode { site: NodeSite::Record(at), .. }, cell, item, .. } => Listed::Record { at, cell: Some((cell, item)), span: bytes.place(arena, at, record_bytes(arena, at)?)? },
-            Held::Cell { node: SlotNode { site: NodeSite::Leaf(site), kind, field, .. }, text: Some(text), .. } => Listed::Leaf { site, kind, span: bytes.place(arena, text, leaf_bytes(arena, text)?)?, field },
+            Held::Cell { node: SlotNode { site: NodeSite::Record(at), .. }, cell, item, .. } => {
+                let own = record_bytes(arena, holder, at)?;
+                Listed::Record { at, cell: Some((cell, item)), span: bytes.place(arena, at, own)?, own }
+            }
+            Held::Cell { node: SlotNode { site: NodeSite::Leaf(site), kind, field, .. }, text: Some(text), .. } => Listed::Leaf { site, kind, span: bytes.place(arena, text, leaf_bytes(arena, holder, text)?)?, field },
             Held::Cell { node: SlotNode { site, kind, field, named }, .. } => Listed::Unit { site, kind, alias: None, field, listed: named },
             Held::Keyword { node: SlotNode { site, kind, field, .. }, token } => Listed::Unit { site, kind: token, alias: (token != kind).then_some(kind), field, listed: false },
             Held::Text(_) | Held::Hole => return Ok(None),
@@ -352,7 +358,7 @@ impl<'a> Held<'a> {
 /// words, read once however many of its slots are visited.
 struct HeldSlots<'a> {
     arena: &'a dyn ArenaRead,
-    at: Address,
+    holder: Holder,
     record: RecordShape,
     named: fn(KindId) -> bool,
     own: Option<CellSite>,
@@ -360,11 +366,14 @@ struct HeldSlots<'a> {
 }
 
 impl<'a> HeldSlots<'a> {
-    fn of(arena: &'a dyn ArenaRead, (shape_of, named): super::ReadShape, at: Address) -> Result<Option<Self>, ArenaError> {
+    /// The slots of the record `holder`, whose bytes only a slot's text is
+    /// told from: none needs to be known for the nodes alone.
+    fn of(arena: &'a dyn ArenaRead, (shape_of, named): super::ReadShape, holder: Holder) -> Result<Option<Self>, ArenaError> {
+        let at = holder.at;
         let Some(record) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
         let own = SideFacts::at_site_at(arena, super::side_of(arena, at)?)?;
         let words = arena.words(at, record.words)?;
-        Ok(Some(Self { arena, at, record, named, own, words }))
+        Ok(Some(Self { arena, holder, record, named, own, words }))
     }
 
     /// The slot numbered `number`, when it is available: the record's kind
@@ -380,7 +389,7 @@ impl<'a> HeldSlots<'a> {
         if !self.record.interior() {
             return Ok(false);
         }
-        SideFacts::opaque_at(self.arena, super::side_of(self.arena, self.at)?)
+        SideFacts::opaque_at(self.arena, super::side_of(self.arena, self.holder.at)?)
     }
 
     fn visit(&self, slot: BodySlot, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
@@ -402,7 +411,7 @@ impl<'a> HeldSlots<'a> {
     /// them each hole of a list and each text a text cell or a set text flag
     /// holds, whose `TextRef` is read only then.
     fn values<V: FnMut(Held<'a>) -> Result<bool, ArenaError> + ?Sized>(&self, slot: BodySlot, all: bool, visit: &mut V) -> Result<bool, ArenaError> {
-        let (arena, at) = (self.arena, self.at);
+        let (arena, at) = (self.arena, self.holder.at);
         let word = |word: u32, what: &'static str| self.words.get(word as usize).copied().ok_or(malformed(what, at));
         let token = |tokens: &[KindId]| tokens.first().copied().ok_or(malformed("flag keyword", at));
         match slot {
@@ -454,12 +463,12 @@ impl<'a> HeldSlots<'a> {
 
     fn held_by(&self, cell: CellShape, item: usize, held: Cell, texts: bool) -> Result<Option<Held<'a>>, ArenaError> {
         let item = crate::types::narrow(item);
-        let site = crate::trivia_store::Site { holder: self.at, word: cell.word, item: crate::types::ItemIndex(item) };
+        let site = crate::trivia_store::Site { holder: self.holder.at, word: cell.word, item: crate::types::ItemIndex(item) };
         let (site, kind, named, text) = match held {
             Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind, cell.shows_named(kind, self.named), None),
             Cell::Leaf { kind, text, .. } if self.own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind, true, Some(text)),
             Cell::Child { at: child, .. } => (NodeSite::Record(child), self.arena.header_kind(child)?, true, None),
-            Cell::Text { text } if texts => return Ok(Some(Held::Text(self.arena.resolve_text(text)?))),
+            Cell::Text { text } if texts => return Ok(Some(Held::Text(leaf_bytes(self.arena, self.holder, text)?.text(self.arena)?))),
             _ => return Ok(None),
         };
         Ok(Some(Held::Cell { node: SlotNode { site, kind, field: cell.field, named }, cell, item, text }))
@@ -478,9 +487,9 @@ impl<'t> RunNodes<'t> {
     /// # Errors
     ///
     /// What reading the record refuses.
-    pub fn holding(arena: &'t dyn ArenaRead, bytes: NamedBytes<'t>, record: Address, table: &'t RunTable, shape: super::ReadShape) -> Result<Self, ArenaError> {
+    pub fn holding(arena: &'t dyn ArenaRead, bytes: NamedBytes<'t>, (record, own): (Address, Option<Bytes>), table: &'t RunTable, shape: super::ReadShape) -> Result<Self, ArenaError> {
         let nodes = Self { arena, bytes, table, shape };
-        nodes.answering(|walk| walk.named_record(record))?;
+        nodes.answering(|walk| walk.named_record(record, own))?;
         Ok(nodes)
     }
 
@@ -519,14 +528,14 @@ impl<'t> RunNodes<'t> {
         self.answering(|walk| walk.record_place(at))
     }
 
-    /// Where the leaf whose `TextRef` is at `text` lies in the navigation's
-    /// bytes, or stood in the source its live read has.
+    /// Where the leaf whose `TextRef` is at `text`, which `holder` holds, lies
+    /// in the navigation's bytes, or stood in the source its live read has.
     ///
     /// # Errors
     ///
     /// What reading the `TextRef` refuses.
-    pub(super) fn leaf_place(&self, text: Address) -> Result<Option<Span>, ArenaError> {
-        self.bytes.place(self.arena, text, leaf_bytes(self.arena, text)?)
+    pub(super) fn leaf_place(&self, holder: Holder, text: Address) -> Result<Option<Span>, ArenaError> {
+        self.bytes.place(self.arena, text, leaf_bytes(self.arena, holder, text)?)
     }
 
     /// The id of the node whose record is at `at`.
@@ -535,16 +544,17 @@ impl<'t> RunNodes<'t> {
     ///
     /// What reading the record refuses.
     pub fn index_of(&mut self, at: Address) -> Result<NodeIndex, ArenaError> {
-        self.answering(|walk| walk.named_record(at))
+        self.answering(|walk| walk.named_record(at, None))
     }
 
-    /// The id of the node kept at `site`; none, with the refusal noted
-    /// (`refused`), for a site no record of the arena holds.
-    pub fn index_at(&mut self, site: NodeSite) -> Option<NodeIndex> {
+    /// The id of the node kept at `site`, whose record, its own or a leaf's
+    /// holder's, is `bytes` where its namer knew them; none, with the refusal
+    /// noted (`refused`), for a site no record of the arena holds.
+    pub fn index_at(&mut self, site: NodeSite, bytes: Option<Bytes>) -> Option<NodeIndex> {
         self.answering(|walk| {
             let met = match site {
-                NodeSite::Record(at) => walk.named_record(at),
-                NodeSite::Leaf(site) => walk.leaf_index(site),
+                NodeSite::Record(at) => walk.named_record(at, bytes),
+                NodeSite::Leaf(site) => walk.leaf_index(site, bytes),
                 NodeSite::Unit(crate::trivia_store::Site { holder, .. }) | NodeSite::Flag { holder, .. } | NodeSite::Count { holder, .. } => Err(malformed("a unit's site, which has no place in the source", holder)),
             };
             walk.answer(met.map(Some), None)
@@ -607,7 +617,7 @@ impl<'t> NamedBytes<'t> {
     pub fn hold(self, arena: &dyn ArenaRead, at: Address) -> Result<bool, ArenaError> {
         match self.read {
             Some(read) => super::side::read_holds(arena, read, at),
-            None => Ok(record_bytes(arena, at)?.entry == self.entry),
+            None => Ok(record_bytes(arena, Holder::NONE, at)?.entry == self.entry),
         }
     }
 
@@ -693,11 +703,21 @@ impl Walk<'_> {
         self.table.met.get(index.0 as usize).map(|met| met.site)
     }
 
-    /// The id of the node of the record at `at`, named on its own: nothing
-    /// above it is read.
-    fn named_record(&mut self, at: Address) -> Result<NodeIndex, ArenaError> {
+    /// The id of the node of the record at `at`, named on its own, by who
+    /// knew it to be `own` where it says so: nothing above it is read.
+    fn named_record(&mut self, at: Address, own: Option<Bytes>) -> Result<NodeIndex, ArenaError> {
+        if let Some(&index) = self.table.ids.get(&NodeSite::Record(at)) {
+            return Ok(index);
+        }
         let span = self.record_place(at)?.ok_or(malformed("a record's bytes", at))?;
-        self.record(at, Parent::Root, None, span)
+        let own = Holder::of(self.arena, Holder::alone(own), at)?.bytes.ok_or(malformed("a record's bytes", at))?;
+        self.record(at, Parent::Root, None, span, own)
+    }
+
+    /// The record at `at` of the node at `index`, as the holder of its own
+    /// values.
+    fn holder(&self, index: NodeIndex, at: Address) -> Holder {
+        Holder { at, bytes: self.table.met.get(index.0 as usize).and_then(|met| met.own) }
     }
 
     /// Where the record at `at` lies in the navigation's bytes
@@ -708,11 +728,12 @@ impl Walk<'_> {
         if let Some(span) = held.filter(|_| self.table.sides.get(&at).is_some_and(|&read| self.table.read[read].table.is_none())).and_then(super::text_span) {
             return Ok(Some(span));
         }
-        self.bytes.place(self.arena, at, record_bytes(self.arena, at)?)
+        self.bytes.place(self.arena, at, record_bytes(self.arena, Holder::NONE, at)?)
     }
 
-    /// The id of the leaf its holder's cell at `site` names.
-    fn leaf_index(&mut self, site: crate::trivia_store::Site<Address>) -> Result<NodeIndex, ArenaError> {
+    /// The id of the leaf its holder's cell at `site` names, the holder being
+    /// `bytes` where the leaf's namer knew them.
+    fn leaf_index(&mut self, site: crate::trivia_store::Site<Address>, bytes: Option<Bytes>) -> Result<NodeIndex, ArenaError> {
         if let Some(&index) = self.table.ids.get(&NodeSite::Leaf(site)) {
             return Ok(index);
         }
@@ -723,7 +744,7 @@ impl Walk<'_> {
         let Some(Cell::Leaf { kind, text, .. }) = super::site::cell_at(self.arena, holder, shape_of, CellSite { word: site.word, item: site.item.0 })? else {
             return Err(malformed("a leaf's site", holder));
         };
-        let span = self.bytes.place(self.arena, text, leaf_bytes(self.arena, text)?)?.ok_or(malformed("a leaf's bytes", text))?;
+        let span = self.bytes.place(self.arena, text, leaf_bytes(self.arena, Holder { at: holder, bytes }, text)?)?.ok_or(malformed("a leaf's bytes", text))?;
         Ok(self.meet(NodeSite::Leaf(site), Shown { kind, span, field: cell.field, named: true, entry: false }, CHILDLESS, Parent::Unknown))
     }
 
@@ -763,7 +784,7 @@ impl Walk<'_> {
             return Ok(children);
         }
         let NodeSite::Record(at) = met.site else { return Err(ArenaError::Malformed { what: "a node met with no count that has no record", word: index.0 }) };
-        let children = match HeldSlots::of(self.arena, self.shape, at)? {
+        let children = match HeldSlots::of(self.arena, self.shape, Holder { at, bytes: None })? {
             Some(held) => !held.each(&mut |_| Ok(false))?,
             None => false,
         };
@@ -783,78 +804,79 @@ impl Walk<'_> {
         let index = NodeIndex(crate::types::narrow(table.met.len()));
         let Shown { kind, span, field, named, entry } = shown;
         let kid = Kid { index, start: span.start, end: span.end, count, grammar: kind, display: kind, field, named, extra: entry };
-        table.met.push(Met { site, kid, parent, kids: None, children: None, step: None, entry: None });
+        table.met.push(Met { site, own: None, kid, parent, kids: None, children: None, step: None, entry: None });
         table.ids.insert(site, index);
         index
     }
 
     /// The id of the node whose record is at `at`, over `span` of the
-    /// navigation's bytes, met under `parent`: of its
+    /// navigation's bytes and itself the bytes `own`, met under `parent`: of its
     /// header's kind, named, with the field of `cell`, the slot naming it at
     /// its item there, which stays its step from its holder (`Met::step`). A
     /// record a listing meets by no cell is an entry of a side, and one named
     /// on its own has no field until a listing of its holder meets it.
-    fn record(&mut self, at: Address, parent: Parent, cell: Option<(CellShape, u32)>, span: Span) -> Result<NodeIndex, ArenaError> {
+    fn record(&mut self, at: Address, parent: Parent, cell: Option<(CellShape, u32)>, span: Span, own: Bytes) -> Result<NodeIndex, ArenaError> {
         let kind = self.arena.header_kind(at)?;
         let entry = cell.is_none() && matches!(parent, Parent::Node(_));
         let index = self.meet(NodeSite::Record(at), Shown { kind, span, field: None, named: true, entry }, UNCOUNTED, parent);
+        let met = &mut self.table.met[index.0 as usize];
+        met.own = Some(own);
         if let Some((cell, item)) = cell {
-            let met = &mut self.table.met[index.0 as usize];
             met.kid.field = cell.field;
             met.step = Some(CellSite { word: cell.word, item });
         }
         Ok(index)
     }
 
-    /// Tells `visit` each child of the node whose record is at `at`, as its
+    /// Tells `visit` each child of the node whose record is `holder`, as its
     /// slots hold them (`HeldSlots::each`), until it answers false. False
     /// when `visit` ended it.
-    fn listed_into(&self, at: Address, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+    fn listed_into(&self, holder: Holder, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
         let (arena, bytes) = (self.arena, self.bytes);
-        let Some(held) = HeldSlots::of(arena, self.shape, at)? else { return Ok(true) };
-        held.each(&mut |value| value.listed(arena, bytes)?.map_or(Ok(true), &mut *visit))
+        let Some(held) = HeldSlots::of(arena, self.shape, holder)? else { return Ok(true) };
+        held.each(&mut |value| value.listed(arena, bytes, holder)?.map_or(Ok(true), &mut *visit))
     }
 
-    /// The first child of the record at `at`, whose node's bytes are
+    /// The first child of the record `of`, whose node's bytes are
     /// `holder`, from its edge on `side` that a cell names, with the cell's
     /// site and the child's bytes (`NamedBytes::near`): no unit, and with
     /// `spelled` none without bytes. A cell at `own` names the record's own
     /// node. A list's items are met from that side, so none past the one
     /// found is read.
-    fn placed_edge(&self, at: Address, own: Option<CellSite>, holder: Span, side: Side, spelled: bool) -> Result<Option<(CellSite, Listed, Option<Span>)>, ArenaError> {
+    fn placed_edge(&self, of: Holder, own: Option<CellSite>, holder: Span, side: Side, spelled: bool) -> Result<Option<(CellSite, Listed, Option<Span>)>, ArenaError> {
         let (shape_of, _) = self.shape;
-        let (arena, bytes) = (self.arena, self.bytes);
+        let (arena, bytes, at) = (self.arena, self.bytes, of.at);
         let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
         from_edge(arena, at, shape, side, |site, held| {
-            let of = match held {
-                Some((_, Cell::Leaf { text, .. })) if own != Some(site) => leaf_bytes(arena, text)?,
-                Some((_, Cell::Child { at: child, .. })) => record_bytes(arena, child)?,
+            let value = match held {
+                Some((_, Cell::Leaf { text, .. })) if own != Some(site) => leaf_bytes(arena, of, text)?,
+                Some((_, Cell::Child { at: child, .. })) => record_bytes(arena, of, child)?,
                 _ => return Ok(None),
             };
-            if spelled && of.span.start == of.span.end {
+            if spelled && value.span.start == value.span.end {
                 return Ok(None);
             }
-            let span = bytes.near(arena, of, holder, side)?;
+            let span = bytes.near(arena, value, holder, side)?;
             let listed = match held {
                 Some((cell, Cell::Leaf { kind, .. })) => Listed::leaf(at, cell, site.item, kind, span),
-                Some((cell, Cell::Child { at: child, .. })) => Listed::Record { at: child, cell: Some((cell, site.item)), span },
+                Some((cell, Cell::Child { at: child, .. })) => Listed::Record { at: child, cell: Some((cell, site.item)), span, own: value },
                 _ => return Ok(None),
             };
             Ok(Some((site, listed, span)))
         })
     }
 
-    /// The child at the edge on `side` of the record at `at`, whose node's
+    /// The child at the edge on `side` of the record `of`, whose node's
     /// bytes are `holder`: the one its cells place there, or, where that one
     /// stops short of the edge by more than blank space, the extra or `ERROR`
     /// beside it (`entry_at_edge`).
-    fn record_edge(&mut self, at: Address, holder: Span, side: Side, spelled: bool) -> Result<Option<Listed>, ArenaError> {
-        let own = self.side(at)?.at_site;
-        let placed = self.placed_edge(at, own, holder, side, spelled)?;
+    fn record_edge(&mut self, of: Holder, holder: Span, side: Side, spelled: bool) -> Result<Option<Listed>, ArenaError> {
+        let own = self.side(of.at)?.at_site;
+        let placed = self.placed_edge(of, own, holder, side, spelled)?;
         match placed {
             Some((_, listed, Some(span))) if span.at_edge(holder, side) => Ok(Some(listed)),
             Some((_, _, Some(span))) if self.blank_beside(span, holder, side) => Ok(None),
-            placed => self.entry_at_edge(at, placed.map(|(site, listed, _)| (site, listed)), holder, side),
+            placed => self.entry_at_edge(of, placed.map(|(site, listed, _)| (site, listed)), holder, side),
         }
     }
 
@@ -865,14 +887,14 @@ impl Walk<'_> {
         self.bytes.text.get(beside.range()).is_some_and(|bytes| bytes.iter().all(u8::is_ascii_whitespace))
     }
 
-    /// The extra or `ERROR` at the edge on `side` of the record at `at`,
+    /// The extra or `ERROR` at the edge on `side` of the record `of`,
     /// whose node's bytes are `holder`, past `placed`, the child its cells
     /// place nearest that edge: the entry nearest the edge on a side of a
     /// unit past that child, on the child's own side or that of the item the
     /// child passes it to, or on the record's inner side, where it stands at
     /// the edge.
-    fn entry_at_edge(&self, at: Address, placed: Option<(CellSite, Listed)>, holder: Span, side: Side) -> Result<Option<Listed>, ArenaError> {
-        let arena = self.arena;
+    fn entry_at_edge(&self, of: Holder, placed: Option<(CellSite, Listed)>, holder: Span, side: Side) -> Result<Option<Listed>, ArenaError> {
+        let (arena, at) = (self.arena, of.at);
         let (_, _, rows) = RowFields::of_record(arena, at)?;
         let rows = rows.unwrap_or_default();
         let (far, near) = if side == Side::Before { (TriviaSide::Leading, TriviaSide::Trailing) } else { (TriviaSide::Trailing, TriviaSide::Leading) };
@@ -896,8 +918,8 @@ impl Walk<'_> {
                 return Ok(Some(entry));
             }
         }
-        if let Some((_, Listed::Record { at: child, .. })) = placed {
-            if let Some(entry) = self.entry_beside(child, holder, side, far)? {
+        if let Some((_, Listed::Record { at: child, own, .. })) = placed {
+            if let Some(entry) = self.entry_beside(Holder { at: child, bytes: Some(own) }, holder, side, far)? {
                 return Ok(Some(entry));
             }
         }
@@ -905,33 +927,34 @@ impl Walk<'_> {
     }
 
     /// The entry at the edge on `side` of `holder` that the side `far` of the
-    /// record at `at` holds, or that of the item it passes the side to: the
+    /// record `of` holds, or that of the item it passes the side to: the
     /// child or unit at its own edge there, and so on down.
-    fn entry_beside(&self, mut at: Address, holder: Span, side: Side, far: TriviaSide) -> Result<Option<Listed>, ArenaError> {
+    fn entry_beside(&self, mut of: Holder, holder: Span, side: Side, far: TriviaSide) -> Result<Option<Listed>, ArenaError> {
         let (shape_of, _) = self.shape;
         let arena = self.arena;
         loop {
+            let at = of.at;
             let (_, _, rows) = RowFields::of_record(arena, at)?;
             let rows = rows.unwrap_or_default();
             if let Some(row) = rows.side_row(far).filter(|row| row.0 != 0) {
                 return self.entry_of_row(Some(row), holder, side);
             }
-            let own = record_bytes(arena, at)?;
+            let own = of.bytes.ok_or(malformed("a record's bytes", at))?;
             let within = NamedBytes::of(arena, own.entry, None)?;
             let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
             let passed = from_edge(arena, at, shape, side, |site, held| {
                 Ok(match held {
                     Some((_, Cell::Child { at: child, .. })) => {
-                        let of = record_bytes(arena, child)?;
-                        let there = within.near(arena, of, own.span, side)?.is_some_and(|span| span.at_edge(own.span, side));
-                        (of.span.start < of.span.end).then_some((site, there.then_some(child)))
+                        let value = record_bytes(arena, of, child)?;
+                        let there = within.near(arena, value, own.span, side)?.is_some_and(|span| span.at_edge(own.span, side));
+                        (value.span.start < value.span.end).then_some((site, there.then_some(Holder { at: child, bytes: Some(value) })))
                     }
                     Some((_, Cell::Leaf { .. } | Cell::Unit { .. })) | None => Some((site, None)),
                     Some(_) => None,
                 })
             })?;
             match passed {
-                Some((_, Some(child))) => at = child,
+                Some((_, Some(child))) => of = child,
                 Some((site, None)) => return self.entry_of_row(rows.at_site(site.word, site.item, far), holder, side),
                 None => return Ok(None),
             }
@@ -948,18 +971,19 @@ impl Walk<'_> {
         let mut entries = ListCell::of_word(row, arena)?.cells(arena)?;
         while let Some(entry) = next_from(side, &mut entries) {
             if let Cell::Child { at, .. } = Cell::decode(entry, arena)? {
-                let span = self.bytes.near(arena, record_bytes(arena, at)?, holder, side)?.filter(|span| span.at_edge(holder, side));
-                return Ok(span.map(|span| Listed::Record { at, cell: None, span: Some(span) }));
+                let own = record_bytes(arena, Holder::NONE, at)?;
+                let span = self.bytes.near(arena, own, holder, side)?.filter(|span| span.at_edge(holder, side));
+                return Ok(span.map(|span| Listed::Record { at, cell: None, span: Some(span), own }));
             }
         }
         Ok(None)
     }
 
-    /// Tells `visit` each child of the node kept at `site`, until it answers
-    /// false.
-    fn list(&mut self, site: NodeSite, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+    /// Tells `visit` each child of the node at `index`, kept at `site`, until
+    /// it answers false.
+    fn list(&mut self, index: NodeIndex, site: NodeSite, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
         match site {
-            NodeSite::Record(at) => self.listed_into(at, visit),
+            NodeSite::Record(at) => self.listed_into(self.holder(index, at), visit),
             NodeSite::Leaf(_) | NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(true),
         }
     }
@@ -971,7 +995,7 @@ impl Walk<'_> {
         let named = self.shape.1;
         let none = Span { start: after, end: after };
         let kid = match one {
-            Listed::Record { at, cell, span } => self.record(at, Parent::Node(parent), cell, span.unwrap_or(none))?,
+            Listed::Record { at, cell, span, own } => self.record(at, Parent::Node(parent), cell, span.unwrap_or(none), own)?,
             Listed::Leaf { site, kind, span, field } => self.meet(NodeSite::Leaf(site), Shown { kind, span: span.unwrap_or(none), field, named: true, entry: false }, CHILDLESS, Parent::Node(parent)),
             Listed::Unit { site, kind, alias, field, listed } => {
                 let shown = Shown { kind, span: none, field, named: listed || named(alias.unwrap_or(kind)), entry: false };
@@ -995,7 +1019,7 @@ impl Walk<'_> {
     fn kids_of(&mut self, index: NodeIndex) -> Result<Kids, ArenaError> {
         let site = self.site(index).ok_or(ArenaError::Malformed { what: "node id", word: index.0 })?;
         let mut listed = Vec::new();
-        self.list(site, &mut |one| {
+        self.list(index, site, &mut |one| {
             listed.push(one);
             Ok(true)
         })?;
@@ -1019,7 +1043,8 @@ impl Walk<'_> {
     fn slot_values<'t>(&mut self, arena: &'t dyn ArenaRead, index: NodeIndex, number: crate::types::SlotId, visit: &mut dyn FnMut(crate::nodes::SlotContent<'t>)) -> Result<Option<bool>, ArenaError> {
         use crate::nodes::SlotContent;
         let Some(NodeSite::Record(at)) = self.site(index) else { return Ok(None) };
-        let Some(held) = HeldSlots::of(arena, self.shape, at)? else { return Ok(None) };
+        let holder = self.holder(index, at);
+        let Some(held) = HeldSlots::of(arena, self.shape, holder)? else { return Ok(None) };
         let Some(slot) = held.available(number)? else { return Ok(Some(false)) };
         self.kids(index);
         let mut end = self.table.met[index.0 as usize].kid.start;
@@ -1037,7 +1062,7 @@ impl Walk<'_> {
                 Held::Cell { node, .. } => (node.kind, false),
                 Held::Keyword { token, .. } => (token, true),
             };
-            let Some(one) = value.listed(arena, self.bytes)? else { return Ok(true) };
+            let Some(one) = value.listed(arena, self.bytes, holder)? else { return Ok(true) };
             let kid = self.listed_kid(index, one, end)?;
             end = kid.end;
             visit(SlotContent::Node { kid, kind, unit });
@@ -1052,7 +1077,7 @@ impl Walk<'_> {
         let site = self.site(index).ok_or(ArenaError::Malformed { what: "node id", word: index.0 })?;
         let mut end = self.table.met[index.0 as usize].kid.start;
         let mut found = None;
-        self.list(site, &mut |one| {
+        self.list(index, site, &mut |one| {
             let past = Self::listed_end(one, end);
             if past > byte {
                 found = Some((one, end));
@@ -1168,7 +1193,7 @@ impl Walk<'_> {
         }
         match site {
             NodeSite::Leaf(site) => {
-                let holder = self.named_record(site.holder)?;
+                let holder = self.named_record(site.holder, None)?;
                 self.table.met[index.0 as usize].parent = Parent::Node(holder);
                 Ok(Some(holder))
             }
@@ -1223,7 +1248,7 @@ impl Walk<'_> {
     fn edge_kid(&mut self, holder: &Kid, side: Side, spelled: bool) -> Result<Option<Kid>, ArenaError> {
         let bytes = holder.span();
         let found = match self.site(holder.index).ok_or(ArenaError::Malformed { what: "node id", word: holder.index.0 })? {
-            NodeSite::Record(at) => self.record_edge(at, bytes, side, spelled)?,
+            NodeSite::Record(at) => self.record_edge(self.holder(holder.index, at), bytes, side, spelled)?,
             NodeSite::Leaf(_) | NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => None,
         };
         found.map(|one| self.listed_kid(holder.index, one, 0)).transpose()

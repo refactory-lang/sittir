@@ -999,12 +999,14 @@ macro_rules! napi_engine {
             /// holds: the engine that built the arena, which its records'
             /// side writes went to. Its options are `options` over this
             /// engine's; its layout's line breaks take their newline. `read` is the read the
-            /// record's route starts at (`RouteRead`). Refuses an address
+            /// record's route starts at (`RouteRead`), and `text` and `start`
+            /// say where its bytes lie (`named_bytes`). Refuses an address
             /// naming no record its words admit, a read that did not write
             /// the record (`refuse_other_read`), a `source` no read wrote,
             /// and a record whose render refuses.
-            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined | null, read: readonly [number, number] | undefined", ts_return_type = "string")]
-            pub fn arena_render(engine: &::napi::bindgen_prelude::External<EngineHandle>, owner: &::napi::bindgen_prelude::External<EngineHandle>, address: f64, leading: bool, trailing: bool, options: Option<$options>, read: $crate::napi_engine::RouteRead) -> ::napi::Result<$crate::boundary::RenderedText> {
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined | null, read: readonly [number, number] | undefined, text: number | undefined, start: number | undefined", ts_return_type = "string")]
+            #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
+            pub fn arena_render(engine: &::napi::bindgen_prelude::External<EngineHandle>, owner: &::napi::bindgen_prelude::External<EngineHandle>, address: f64, leading: bool, trailing: bool, options: Option<$options>, read: $crate::napi_engine::RouteRead, text: Option<f64>, start: Option<f64>) -> ::napi::Result<$crate::boundary::RenderedText> {
                 let engine = engine.enter("arenaRender")?;
                 let owner = owner.beside(&engine, "arenaRender")?;
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
@@ -1012,8 +1014,9 @@ macro_rules! napi_engine {
                 let chunks = owner.built();
                 let built = chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
                 $crate::napi_engine::refuse_other_read(built, read, at)?;
+                let own = $crate::napi_engine::named_bytes(text, start)?;
                 let table = render_options(&engine, options)?;
-                let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_at(built, at, changed, &table, false, $crate::napi_engine::admit_entry::<$grammar>)))
+                let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_at(built, at, own, changed, &table, false, $crate::napi_engine::admit_entry::<$grammar>)))
                     .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "arena_render panicked")))?
                     .map_err(|e| ::napi::Error::from_reason(format!("arena_render failed: {e}")))?;
                 Ok($crate::boundary::RenderedText(canonical))
@@ -1123,7 +1126,8 @@ macro_rules! napi_engine {
             }
 
             /// Runs `f` on the node the key `node` names (`NodeId::key`) in
-            /// the read its route starts at (`supplied_read`): the
+            /// the read its route starts at (`supplied_read`), in a record
+            /// whose bytes lie where `own` says (`named_bytes`): the
             /// tree over the read's records, made for this call, and the id
             /// the call gives the node. Refuses an engine already disposed, a
             /// number that is no key, a read no longer the one named, and a
@@ -1133,13 +1137,14 @@ macro_rules! napi_engine {
                 call: &'static str,
                 node: f64,
                 read: $crate::napi_engine::RouteRead,
+                own: (Option<f64>, Option<f64>),
                 f: impl FnOnce(&$crate::engine::Records<'_, $grammar>, $crate::types::NodeIndex) -> ::napi::Result<R>,
             ) -> ::napi::Result<R> {
                 let engine = engine.enter(call)?;
                 let name = $crate::napi_engine::named_key(node)?;
                 let read = $crate::napi_engine::supplied_read(name, read)?;
                 engine
-                    .read_named(read, name, f)
+                    .read_named(read, name, $crate::napi_engine::named_bytes(own.0, own.1)?, f)
                     .map_err(|e| ::napi::Error::from_reason(e.to_string()))?
                     .ok_or_else(|| ::napi::Error::from_reason(format!("the read at {} wrote no record at {}", read.at.0, name.address())))?
             }
@@ -1149,14 +1154,17 @@ macro_rules! napi_engine {
             /// `leading` and `trailing` edges have no neighbour, under
             /// `options` over the engine's, from the arena alone; `templates`
             /// as `renderAt`. `read` is the read the node's route starts at
-            /// (`RouteRead`). Refuses an engine already disposed, a number
+            /// (`RouteRead`), and `text` and `start` say where the bytes of
+            /// the record it names lie (`named_bytes`). Refuses an engine
+            /// already disposed, a number
             /// that is no key, a read no longer the one named or that did not
             /// write the name's record, a name no read's record holds, and a
             /// node whose render refuses.
-            #[::napi_derive::napi(ts_args_type = "engine: object, node: number, leading: boolean, trailing: boolean, options: object | undefined | null, templates: boolean | undefined | null, read: readonly [number, number] | undefined", ts_return_type = "string")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, node: number, leading: boolean, trailing: boolean, options: object | undefined | null, templates: boolean | undefined | null, read: readonly [number, number] | undefined, text: number | undefined, start: number | undefined", ts_return_type = "string")]
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
-            pub fn arena_render_at(engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, leading: bool, trailing: bool, options: Option<$options>, templates: Option<bool>, read: $crate::napi_engine::RouteRead) -> ::napi::Result<$crate::boundary::RenderedText> {
+            pub fn arena_render_at(engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, leading: bool, trailing: bool, options: Option<$options>, templates: Option<bool>, read: $crate::napi_engine::RouteRead, text: Option<f64>, start: Option<f64>) -> ::napi::Result<$crate::boundary::RenderedText> {
                 let engine = engine.enter("arenaRenderAt")?;
+                let own = $crate::napi_engine::named_bytes(text, start)?;
                 let name = $crate::napi_engine::named_key(node)?;
                 let built = engine.built();
                 built.readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
@@ -1165,7 +1173,7 @@ macro_rules! napi_engine {
                 let table = render_options(&engine, options)?;
                 let changed = $crate::slot::ChangedEdges { leading, trailing };
                 if name.site().is_none() {
-                    let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| engine.render_at(&built, $crate::arena::Address(name.address()), changed, &table, templates == Some(true), $crate::napi_engine::admit_entry::<$grammar>)))
+                    let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| engine.render_at(&built, $crate::arena::Address(name.address()), own, changed, &table, templates == Some(true), $crate::napi_engine::admit_entry::<$grammar>)))
                         .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "render_at panicked")))?
                         .map_err(|e| ::napi::Error::from_reason(format!("render_at failed: {e}")))?;
                     return Ok($crate::boundary::RenderedText(canonical));
@@ -1173,8 +1181,8 @@ macro_rules! napi_engine {
                 let trees = $crate::engine::SourceRecords::new(&engine, &built, $crate::napi_engine::admit_entry::<$grammar>);
                 let read = $crate::engine::ReadSources::over(&trees);
                 let no_node = || ::napi::Error::from_reason(format!("no read wrote a node named {name:?}"));
-                let at = $crate::slot::NodeIdOrCoordinate::NodeId { id: name, edges: None, changed, facet: None };
-                read.holding(at).and_then(|tree| tree.index_named(name)).ok_or_else(no_node)?;
+                let at = $crate::slot::NodeIdOrCoordinate::NodeId { id: name, bytes: own, edges: None, changed, facet: None };
+                read.holding(at).and_then(|tree| tree.index_named(name, own)).ok_or_else(no_node)?;
                 let through = $crate::render::ThroughTemplates(&read);
                 let sources: &dyn $crate::render::SourceTable = if templates == Some(true) { &through } else { &read };
                 let ctx = $crate::prepare::RenderContext::new(&table, sources);
@@ -1188,9 +1196,9 @@ macro_rules! napi_engine {
             /// node a record or a slot names by its key (`NodeId::key`). Refuses as
             /// `with_read_node` and as `snapshotLayouts`.
             #[::napi_derive::napi(ts_return_type = "[number, object][]")]
-            pub fn arena_snapshot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, holder_byte: Option<f64>, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<Vec<(f64, Box<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>>)>> {
+            pub fn arena_snapshot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, holder_byte: Option<f64>, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead, text: Option<f64>, start: Option<f64>) -> ::napi::Result<Vec<(f64, Box<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>>)>> {
                 let holder_byte = holder_byte.map(|byte| $crate::napi_engine::checked_whole::<u32>(byte, "holderByte")).transpose()?;
-                with_read_node(engine, "arenaSnapshotLayouts", node, read, |tree, index| {
+                with_read_node(engine, "arenaSnapshotLayouts", node, read, (text, start), |tree, index| {
                     Ok($crate::napi_engine::answered(tree, index, "snapshot panicked", || tree.snapshot_layouts(index, holder_byte))?
                         .into_iter()
                         .filter_map(|(index, layout)| $crate::napi_engine::node_key(tree, index).map(|key| (key, layout)))
@@ -1200,21 +1208,21 @@ macro_rules! napi_engine {
 
             /// `slotLayouts` for the node a read left that the key `node` names.
             #[::napi_derive::napi(ts_return_type = "import('@semmetree/types').SlotLayoutWire[]")]
-            pub fn arena_slot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<Vec<$crate::layout::SlotLayout>> {
-                with_read_node(engine, "arenaSlotLayouts", node, read, |tree, index| Ok(tree.slot_layouts(index)))
+            pub fn arena_slot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead, text: Option<f64>, start: Option<f64>) -> ::napi::Result<Vec<$crate::layout::SlotLayout>> {
+                with_read_node(engine, "arenaSlotLayouts", node, read, (text, start), |tree, index| Ok(tree.slot_layouts(index)))
             }
 
             /// `storedLayout` for the records of the source of the node a read
             /// left that the key `node` names: `{ slots }`. A diagnostic.
             #[::napi_derive::napi(ts_return_type = "{ slots: number }")]
-            pub fn arena_stored_layout(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<$crate::layout::StoredLayout> {
-                with_read_node(engine, "arenaStoredLayout", node, read, |tree, _| Ok(tree.stored_layout()))
+            pub fn arena_stored_layout(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead, text: Option<f64>, start: Option<f64>) -> ::napi::Result<$crate::layout::StoredLayout> {
+                with_read_node(engine, "arenaStoredLayout", node, read, (text, start), |tree, _| Ok(tree.stored_layout()))
             }
 
             /// `slotSeparator` for the node a read left that the key `node` names.
             #[::napi_derive::napi(ts_return_type = "import('../src/types.ts').TSKindId | null")]
-            pub fn arena_slot_separator(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<Option<$crate::types::KindId>> {
-                with_read_node(engine, "arenaSlotSeparator", node, read, |tree, index| Ok(tree.slot_separator(index)))
+            pub fn arena_slot_separator(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead, text: Option<f64>, start: Option<f64>) -> ::napi::Result<Option<$crate::types::KindId>> {
+                with_read_node(engine, "arenaSlotSeparator", node, read, (text, start), |tree, index| Ok(tree.slot_separator(index)))
             }
 
             /// `descendants` for a node a read left records of in the built
@@ -1223,7 +1231,9 @@ macro_rules! napi_engine {
             /// finds and its start the same way (`query::NamedBatch`), with
             /// the route from the start to each (`query::BatchRoutes`), as
             /// JSON `{ items, resume, origin, prefixes, routes }`. `read` is
-            /// the read the node's route starts at (`supplied_read`).
+            /// the read the node's route starts at (`supplied_read`), and
+            /// `text` and `start` say where the bytes of the record `from`
+            /// names lie (`named_bytes`).
             /// Refuses an engine already disposed, a read no longer live, a
             /// name of a record it did not leave, and a plan whose pattern
             /// the native matcher cannot compile.
@@ -1238,6 +1248,8 @@ macro_rules! napi_engine {
                 plan: Option<String>,
                 depth: Option<f64>,
                 #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead,
+                text: Option<f64>,
+                start: Option<f64>,
             ) -> ::napi::Result<String> {
                 let engine = engine.enter("arenaDescendants")?;
                 let limit: u32 = $crate::napi_engine::checked_whole(limit, "limit")?;
@@ -1246,7 +1258,7 @@ macro_rules! napi_engine {
                 let from: $crate::query::NamedAddress = ::serde_json::from_str(&from).map_err(|e| ::napi::Error::from_reason(format!("not a node address: {e}")))?;
                 let read = $crate::napi_engine::supplied_read(from.name(), read)?;
                 let batch = engine
-                    .descendants_of(read, from, &kinds.unwrap_or_default(), plan.as_ref(), resume.as_deref(), limit.max(1), depth)
+                    .descendants_of(read, (from, $crate::napi_engine::named_bytes(text, start)?), &kinds.unwrap_or_default(), plan.as_ref(), resume.as_deref(), limit.max(1), depth)
                     .map_err(::napi::Error::from_reason)?;
                 ::serde_json::to_string(&batch).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
@@ -1254,7 +1266,8 @@ macro_rules! napi_engine {
             /// `descendantsOfEach` for parts of a built or changed tree in
             /// the built arena that stand as they were read: `starts` (a
             /// JSON array of `query::NamedAddress`) names each by its record,
-            /// of one read or several, and the batch names what it finds as
+            /// of one read or several, whose bytes lie where `places` says
+            /// (`placed_bytes`), and the batch names what it finds as
             /// `arenaDescendants` does. Refuses an engine already disposed,
             /// a record that is no such part, and a plan whose pattern the
             /// native matcher cannot compile.
@@ -1268,12 +1281,13 @@ macro_rules! napi_engine {
                 resume_path: Option<Vec<$crate::types::ChildPosition>>,
                 limit: f64,
                 plan: Option<String>,
+                places: Option<Vec<u32>>,
             ) -> ::napi::Result<String> {
                 let engine = engine.enter("arenaDescendantsOfEach")?;
                 let limit: u32 = $crate::napi_engine::checked_whole(limit, "limit")?;
                 let plan = plan.map(|json| $crate::napi_engine::compile_plan(&json)).transpose()?;
                 let starts: Vec<$crate::query::NamedAddress> = ::serde_json::from_str(&starts).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
-                let starts: Vec<$crate::arena::Address> = starts.iter().map(|start| $crate::arena::Address(start.name().address())).collect();
+                let starts: Vec<_> = starts.iter().enumerate().map(|(n, start)| ($crate::arena::Address(start.name().address()), $crate::napi_engine::placed_bytes(places.as_deref(), n))).collect();
                 let batch = engine
                     .descendants_of_each(&starts, &kinds.unwrap_or_default(), plan.as_ref(), resume_start.zip(resume_path.as_deref()), limit.max(1))
                     .map_err(::napi::Error::from_reason)?;
@@ -1283,16 +1297,18 @@ macro_rules! napi_engine {
             /// `planHolds` for nodes a read left records of in the built
             /// arena: `addresses` (a JSON array of `query::NamedAddress`)
             /// names each past the call, all in `read`, the read their
-            /// routes start at (`supplied_read`). Refuses an engine already
+            /// routes start at (`supplied_read`), in records whose bytes lie
+            /// where `places` says (`placed_bytes`). Refuses an engine already
             /// disposed, a read no longer live, a name of a record it did
             /// not leave, and a plan whose pattern the native matcher cannot
             /// compile.
             #[::napi_derive::napi]
-            pub fn arena_plan_holds(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, addresses: String, plan: String, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<Vec<bool>> {
+            pub fn arena_plan_holds(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, addresses: String, plan: String, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead, places: Option<Vec<u32>>) -> ::napi::Result<Vec<bool>> {
                 let engine = engine.enter("arenaPlanHolds")?;
                 let plan = $crate::napi_engine::compile_plan(&plan)?;
                 let addresses: Vec<$crate::query::NamedAddress> = ::serde_json::from_str(&addresses).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
-                let Some(first) = addresses.first() else { return Ok(Vec::new()) };
+                let addresses: Vec<_> = addresses.into_iter().enumerate().map(|(n, address)| (address, $crate::napi_engine::placed_bytes(places.as_deref(), n))).collect();
+                let Some((first, _)) = addresses.first() else { return Ok(Vec::new()) };
                 let read = $crate::napi_engine::supplied_read(first.name(), read)?;
                 engine.plan_holds_of(read, &addresses, &plan).map_err(::napi::Error::from_reason)
             }
@@ -1364,10 +1380,10 @@ macro_rules! napi_engine {
 
             /// `arena_render`'s text written to `path` (`save_rendered`),
             /// answering whether it wrote.
-            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined | null, read: readonly [number, number] | undefined")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined | null, read: readonly [number, number] | undefined, text: number | undefined, start: number | undefined")]
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
-            pub fn arena_render_to_file(engine: &::napi::bindgen_prelude::External<EngineHandle>, owner: &::napi::bindgen_prelude::External<EngineHandle>, address: f64, leading: bool, trailing: bool, path: String, create: bool, options: Option<$options>, read: $crate::napi_engine::RouteRead) -> ::napi::Result<bool> {
-                let rendered = arena_render(engine, owner, address, leading, trailing, options, read)?;
+            pub fn arena_render_to_file(engine: &::napi::bindgen_prelude::External<EngineHandle>, owner: &::napi::bindgen_prelude::External<EngineHandle>, address: f64, leading: bool, trailing: bool, path: String, create: bool, options: Option<$options>, read: $crate::napi_engine::RouteRead, text: Option<f64>, start: Option<f64>) -> ::napi::Result<bool> {
+                let rendered = arena_render(engine, owner, address, leading, trailing, options, read, text, start)?;
                 $crate::napi_engine::save_rendered(&path, &rendered.0, create)
             }
 
@@ -1568,24 +1584,26 @@ macro_rules! napi_engine {
             /// that has a text of its own. Last, only where there is such a
             /// side, one word for the sides on which a read leaves out of the
             /// record's bytes what its first or last value holds there: 1 for
-            /// the leading and 2 for the trailing side. Refuses an engine
+            /// the leading and 2 for the trailing side. `text` and `start` say
+            /// where the record's bytes lie (`named_bytes`). Refuses an engine
             /// already disposed, and a record that names no bytes.
             #[::napi_derive::napi]
-            pub fn arena_standing(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64, values: bool) -> ::napi::Result<Vec<u32>> {
+            pub fn arena_standing(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64, values: bool, text: Option<f64>, start: Option<f64>) -> ::napi::Result<Vec<u32>> {
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
                 let mut engine = engine.enter("arenaStanding")?;
-                engine.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+                engine.standing_words(at, $crate::napi_engine::named_bytes(text, start)?, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
             /// The bytes of the record at `at` from where its first value
             /// starts to where its last one ends, in the text its own bytes
             /// are of: on a side where a token of the record's own stands past
-            /// that value, the record's own edge. Refuses an engine already
+            /// that value, the record's own edge. `text` and `start` are as
+            /// `arenaStanding` takes them. Refuses an engine already
             /// disposed, and a record that names no bytes.
             #[::napi_derive::napi]
-            pub fn arena_reach(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64) -> ::napi::Result<Vec<u32>> {
+            pub fn arena_reach(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64, text: Option<f64>, start: Option<f64>) -> ::napi::Result<Vec<u32>> {
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
-                engine.enter("arenaReach")?.reach_words(at).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+                engine.enter("arenaReach")?.reach_words(at, $crate::napi_engine::named_bytes(text, start)?).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
             /// The bytes the built arena's chunks take, of them the bytes
@@ -3046,6 +3064,34 @@ pub fn entry_text(env: &napi::Env, chunks: &crate::arena::ArenaChunks, entry: cr
 #[cfg(feature = "arena")]
 pub fn named_key(key: f64) -> napi::Result<crate::types::NodeId> {
     crate::types::NodeId::from_key(key).ok_or_else(|| napi::Error::from_reason(format!("{key} names no node a read left")))
+}
+
+/// Where the bytes of a record a call names lie, as JavaScript told it from
+/// the records that hold that one: the pool entry `text` they are in and the
+/// byte `start` they start at; none for a caller that says neither, and for a
+/// record with no bytes of its own (0).
+///
+/// # Errors
+///
+/// A number that is no address or no byte.
+#[cfg(feature = "arena")]
+pub fn named_bytes(text: Option<f64>, start: Option<f64>) -> napi::Result<Option<crate::arena::Bytes>> {
+    let Some((text, start)) = text.zip(start).filter(|&(text, _)| text != 0.0) else { return Ok(None) };
+    Ok(Some(bytes_from(checked_whole(text, "text")?, checked_whole(start, "start")?)))
+}
+
+/// `named_bytes` of the record a call names at `n` of several, two numbers of
+/// `places` for each.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn placed_bytes(places: Option<&[u32]>, n: usize) -> Option<crate::arena::Bytes> {
+    let &[text, start] = places?.get(2 * n..2 * n + 2)? else { return None };
+    (text != 0).then(|| bytes_from(text, start))
+}
+
+#[cfg(feature = "arena")]
+fn bytes_from(text: u32, start: u32) -> crate::arena::Bytes {
+    crate::arena::Bytes { entry: crate::arena::Address(text), span: crate::types::Span { start, end: start } }
 }
 
 /// The read the route to a call's node starts at, as an entry takes it:

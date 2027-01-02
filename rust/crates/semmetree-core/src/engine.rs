@@ -1159,11 +1159,12 @@ pub struct Records<'a, G: EngineGrammar> {
 
 #[cfg(feature = "arena")]
 impl<G: EngineGrammar> Records<'_, G> {
-    /// The id this call gives the node `name` names; none for a name no
-    /// record of the source holds a node of.
+    /// The id this call gives the node `name` names, in a record that is `own`
+    /// where its namer knew it; none for a name no record of the source holds
+    /// a node of.
     #[must_use]
-    pub fn index_named(&self, name: crate::types::NodeId) -> Option<NodeIndex> {
-        self.index_at(self.named(name)?)
+    pub fn index_named(&self, name: crate::types::NodeId, own: Option<crate::arena::Bytes>) -> Option<NodeIndex> {
+        self.index_at(self.named(name)?, own)
     }
 
     /// Where the engine's store keeps the sides of the node at `index`; none
@@ -1184,11 +1185,12 @@ impl<G: EngineGrammar> Records<'_, G> {
         (self.slot_key)(kind, word, item).map(|(slot, item)| (slot, crate::types::ItemIndex(item)))
     }
 
-    /// The id this call gives the node kept at `site`; none for a site no
-    /// record of the source holds.
+    /// The id this call gives the node kept at `site`, whose record is
+    /// `bytes` where its namer knew them (`RunNodes::index_at`); none for a
+    /// site no record of the source holds.
     #[must_use]
-    pub fn index_at(&self, site: crate::arena::NodeSite) -> Option<NodeIndex> {
-        crate::arena::RunNodes::over(self.built, self.bytes, &self.table, self.shape).index_at(site)
+    pub fn index_at(&self, site: crate::arena::NodeSite, bytes: Option<crate::arena::Bytes>) -> Option<NodeIndex> {
+        crate::arena::RunNodes::over(self.built, self.bytes, &self.table, self.shape).index_at(site, bytes)
     }
 }
 
@@ -1308,16 +1310,20 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn node_index(&self, nodes: &mut Navigation<'_>, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<NodeIndex> {
-        let crate::slot::NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
+        let crate::slot::NodeIdOrCoordinate::NodeId { id, bytes, .. } = at else { return None };
         let site = self.named(id)?;
         match nodes {
-            Navigation::Runs(runs) => runs.index_at(site),
+            Navigation::Runs(runs) => runs.index_at(site, bytes),
             Navigation::Tree(_) => None,
         }
     }
 
     fn holds(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        matches!(at, crate::slot::NodeIdOrCoordinate::NodeId { id, .. } if self.bytes.hold(self.built, crate::arena::Address(id.address())).is_ok_and(|held| held))
+        match at {
+            crate::slot::NodeIdOrCoordinate::NodeId { bytes: Some(bytes), .. } if self.bytes.read.is_none() => bytes.entry == self.bytes.entry,
+            crate::slot::NodeIdOrCoordinate::NodeId { id, .. } => self.bytes.hold(self.built, crate::arena::Address(id.address())).is_ok_and(|held| held),
+            crate::slot::NodeIdOrCoordinate::Coordinate(_) => false,
+        }
     }
 
     fn is_source_root(&self, nodes: &mut Navigation<'_>, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -1383,7 +1389,8 @@ impl<G: EngineGrammar> crate::read::NodeNames for Records<'_, G> {
 #[cfg(feature = "arena")]
 impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// The records the read `read` left in `built`, as one call reads them
-    /// through `engine`, the node of `record` the first the call names
+    /// through `engine`, the node of `record`, which is `own` where its namer
+    /// knew it, the first the call names
     /// (`NodeIndex::ROOT`), once `read` is still the read its holder
     /// named and `record` lies in its spans; `None` for a record outside
     /// them, which the read did not write.
@@ -1393,16 +1400,17 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// `ArenaError::Released` for a read released, or whose directory's
     /// chunk was freed or handed out again, and what reading the read
     /// refuses.
-    pub fn in_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::ReadIdentity, record: crate::arena::Address) -> Result<Option<Self>, crate::arena::ArenaError> {
+    pub fn in_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::ReadIdentity, record: crate::arena::Address, own: Option<crate::arena::Bytes>) -> Result<Option<Self>, crate::arena::ArenaError> {
         if !built.read_wrote(read, record)? {
             return Ok(None);
         }
         let records = Self::of_read(engine, built, read.at)?;
-        crate::arena::RunNodes::holding(built, records.bytes, record, &records.table, records.shape)?;
+        crate::arena::RunNodes::holding(built, records.bytes, (record, own), &records.table, records.shape)?;
         Ok(Some(records))
     }
 
-    /// The records of the source the record at `record` was read from, as one
+    /// The records of the source the record at `record`, which is `own` where
+    /// its namer knew it, was read from, as one
     /// call reads them through `engine`, that record's node the first the
     /// call names (`NodeIndex::ROOT`): a part an edit left as its read made
     /// it, or a copy of one, all of it in one text (`reads_in_one_text`).
@@ -1411,12 +1419,12 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// # Errors
     ///
     /// What reading the record and its source's entry refuses.
-    pub fn of_part(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address) -> Result<Option<Self>, crate::arena::ArenaError> {
+    pub fn of_part(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address, own: Option<crate::arena::Bytes>) -> Result<Option<Self>, crate::arena::ArenaError> {
         if !crate::arena::ArenaRead::entry_at(built, record) || !crate::arena::reads_in_one_text(built, record)? {
             return Ok(None);
         }
-        let records = Self::of_bytes(engine, built, crate::arena::record_bytes(built, record)?.entry, None)?;
-        crate::arena::RunNodes::holding(built, records.bytes, record, &records.table, records.shape)?;
+        let records = Self::of_bytes(engine, built, crate::arena::record_bytes(built, crate::arena::Holder::alone(own), record)?.entry, None)?;
+        crate::arena::RunNodes::holding(built, records.bytes, (record, own), &records.table, records.shape)?;
         Ok(Some(records))
     }
 
@@ -1453,20 +1461,21 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
         })
     }
 
-    /// The index the call gives the node `address` names.
+    /// The index the call gives the node `address` names, in a record that is
+    /// `own` where its namer knew it.
     ///
     /// # Errors
     ///
     /// A name of another read, whose nodes this call does not read,
     /// a name no record of the source holds a node of, and a child past its
     /// parent's last.
-    pub fn address_index(&self, nodes: &mut Navigation<'_>, address: crate::query::NamedAddress) -> Result<NodeIndex, String> {
+    pub fn address_index(&self, nodes: &mut Navigation<'_>, (address, own): (crate::query::NamedAddress, Option<crate::arena::Bytes>)) -> Result<NodeIndex, String> {
         use crate::query::NamedAddress;
         let index = |name: crate::types::NodeId| {
             if !self.bytes.hold(self.built, crate::arena::Address(name.address())).map_err(|e| e.to_string())? {
                 return Err(format!("{name:?} names a node of another read than the one this call reads"));
             }
-            self.index_named(name).ok_or_else(|| format!("{name:?} names no node its source's records hold"))
+            self.index_named(name, own).ok_or_else(|| format!("{name:?} names no node its source's records hold"))
         };
         match address {
             NamedAddress::Own(name) => index(name),
@@ -3126,8 +3135,8 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
     }
 
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
-        let crate::slot::NodeIdOrCoordinate::NodeId { id, facet, .. } = at else { return Err(at.unknown().into()) };
-        crate::arena::render_named_at(self.engine.grammar(), self.built, id, facet, self.engine.written(), &crate::prepare::RenderContext::new(options, table), w)
+        let crate::slot::NodeIdOrCoordinate::NodeId { id, bytes, facet, .. } = at else { return Err(at.unknown().into()) };
+        crate::arena::render_named_at(self.engine.grammar(), self.built, (id, bytes), facet, self.engine.written(), &crate::prepare::RenderContext::new(options, table), w)
     }
 
     fn built_kind(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
@@ -3141,7 +3150,7 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
     }
 
     fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
-        let root = crate::arena::named_root::<G>(self.built, id).ok()?;
+        let root = crate::arena::named_root::<G>(self.built, id, None).ok()?;
         Some(crate::arena::RecordRoot { root, arena: self.built, store: self.engine.written() })
     }
 
@@ -3150,14 +3159,17 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
     }
 
     fn holding(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&Records<'a, G>> {
-        let crate::slot::NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
+        let crate::slot::NodeIdOrCoordinate::NodeId { id, bytes, .. } = at else { return None };
         let record = id.address();
         if let Some((known, place)) = self.last.get() {
             if known == record {
                 return self.made.get(place);
             }
         }
-        let entry = crate::arena::record_bytes(self.built, crate::arena::Address(record)).ok()?.entry;
+        let entry = match bytes {
+            Some(bytes) => bytes.entry,
+            None => crate::arena::record_bytes(self.built, crate::arena::Holder::NONE, crate::arena::Address(record)).ok()?.entry,
+        };
         let found = self.at.borrow().get(&entry).copied();
         let place = if let Some(place) = found {
             place

@@ -4802,7 +4802,7 @@ mod sink_tests {
         let renamed = ReplacedRows { slots: vec![row("name", 0, ReplacedPart::All, 1, 2)], ..ReplacedRows::default() };
         let named = crate::types::NodeId::record(8);
         let of_list = BaseSlice { at: (&list).into(), span: list.span, rows: &twice, flanks: crate::layout_kinds::Flanks::default() };
-        let of_item = BaseSlice { at: NodeIdOrCoordinate::NodeId { id: named, edges: None, changed: crate::slot::ChangedEdges::default(), facet: None }, span: item.span, rows: &renamed, flanks: crate::layout_kinds::Flanks::default() };
+        let of_item = BaseSlice { at: NodeIdOrCoordinate::NodeId { id: named, bytes: None, edges: None, changed: crate::slot::ChangedEdges::default(), facet: None }, span: item.span, rows: &renamed, flanks: crate::layout_kinds::Flanks::default() };
         let mut out = Vec::new();
         let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_sources(&tokens).with_copies();
         w.splice(of_list, &mut |w| {

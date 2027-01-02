@@ -51458,7 +51458,7 @@ fn with_record_node<R>(
     body: impl FnOnce(&AnyNodeRecord<'_>) -> Result<R, ::semmetree_core::render::RenderError>,
 ) -> Result<R, ::semmetree_core::render::RenderError> {
     let prepared = ::semmetree_core::arena::prepare_root::<TriviaNode, AnyNode>(reads, built, store, root, ctx)?;
-    let view = ::semmetree_core::arena::RecordCtx::of(root.node, built, reads, ctx.sources, store, &prepared).map_err(::semmetree_core::render::RenderError::Record)?;
+    let view = ::semmetree_core::arena::RecordCtx::of(root.node, root.holder, built, reads, ctx.sources, store, &prepared).map_err(::semmetree_core::render::RenderError::Record)?;
     let node = <AnyNodeRecord<'_> as ::semmetree_core::arena::RecordView<'_, TriviaNode>>::from_cell(view, root.cell, None).map_err(::semmetree_core::render::RenderError::Record)?;
     body(&node)
 }

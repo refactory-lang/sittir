@@ -390,11 +390,10 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     ::semmetree_core::arena::Cell::Child { kind, at, changed } if #accepts => {
                         let ctx = ctx.child(at)?;
                         let (_, side) = ::semmetree_core::arena::record_of(ctx, at, ::semmetree_core::record::HEADER_WORDS, kind)?;
-                        let span = side.at.and_then(::semmetree_core::arena::text_span).ok_or(#refused)?;
                         let place = ::semmetree_core::arena::place_of(ctx, at);
                         ::core::result::Result::Ok(Self {
                             __layout: ::semmetree_core::arena::RecordLayout::new(ctx, place, site, ::semmetree_core::options::Edges::default(), ::semmetree_core::arena::held_changed(site.is_some(), changed, &side)),
-                            #text: ctx.source_text(span)?,
+                            #text: ctx.own_text()?,
                             #(#inits)*
                         })
                     }

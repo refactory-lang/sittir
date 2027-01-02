@@ -404,7 +404,7 @@ export function slotsOf(node: object): readonly unknown[] | undefined {
 	if (held !== undefined) return held;
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	return index === undefined ? undefined : tree?.slotLayouts?.(index, tree.arena?.readOfView(node));
+	return index === undefined ? undefined : tree?.slotLayouts?.(index, tree.arena?.readOfView(node), tree.arena?.placeOfView(node));
 }
 
 export function layoutOf(node: object): CarriedLayout {
@@ -427,7 +427,7 @@ export function layoutOf(node: object): CarriedLayout {
 export function slotSeparatorOf(node: object): number | undefined {
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.slotSeparator !== undefined && index !== undefined) return tree.slotSeparator(index, tree.arena?.readOfView(node));
+	if (tree?.slotSeparator !== undefined && index !== undefined) return tree.slotSeparator(index, tree.arena?.readOfView(node), tree.arena?.placeOfView(node));
 	const arena = arenaRefOf(node);
 	return arena?.at === undefined ? storedSeparator(layoutIn(node)?.slots) : arena.arena.storedSeparatorAt(arena.at);
 }

@@ -3063,7 +3063,11 @@ The member under which a parsed leaf's coordinate holds the last link of its rou
 
 ### `packages/common/src/handle.ts::Link`
 
-One holder on the routes of the children it hydrates: the holder's own last step (`link`, `word`, `item`), its address with its chunk's allocation identity, what its children are read under (`read`: the identity of a read, or `BUILT_OWNER`), and the route's root. A holder makes one at its first child hydration and all its children share it (`holderLink`), so a cached accessor read makes none; a root's is its own start (`RouteRoot`). It holds addresses, never a view, so a child kept past its parent keeps no parent view alive.
+One holder on the routes of the children it hydrates: the holder's own last step (`link`, `word`, `item`), its address with its chunk's allocation identity, what its children are read under (`read`: the identity of a read, or `BUILT_OWNER`), and the route's root. A holder makes one at its first child hydration and all its children share it (`holderLink`), so a cached accessor read makes none; a root's is its own start (`RouteRoot`). It holds addresses, never a view, so a child kept past its parent keeps no parent view alive. `text` and `start` say where the holder's own bytes lie, the pool entry they are in and the byte they start at there; both are 0 until the arena is asked (`Arena.placed`).
+
+### `packages/common/src/handle.ts::TextPlace`
+
+Where a record's bytes start: the pool entry that holds their text and the byte there. A `Link` is one. A record with no bytes, one a builder made of values alone, has the entry 0. A native entry that takes a record by its bare address takes this with it, since the record's own words don't name its holder.
 
 ### `packages/common/src/handle.ts::RouteRoot`
 
@@ -4804,6 +4808,18 @@ A copy of `length` words from word `at`, which a later write to the chunk does n
 ### `packages/common/src/built-arena.ts::publication`
 
 Whether a print publishes (`Arena.publish`, `Arena.publishToFile`), and whether an `$update` writes over a record of a parsed tree that stands as its read left it and has one holder; off, an edit gives such a record a copy. The two go together: writing over it is allowed only with publication. Off by default; its own tests turn it on.
+
+### `packages/common/src/built-arena.ts::placement`
+
+Whether the arena checks, at each read of a value's bytes, that the holder its reader came through is the one that holds the value (`checked`): the holder's cell at the value's word and item names it, and an entry of a side has a text of its own, an `ERROR` apart. Off by default; a test run turns it on.
+
+### `packages/common/src/built-arena.ts::Arena::placed`
+
+Where the bytes of the record a link names lie (`TextPlace`). A read's link keeps the answer, since a read's records never move; a built record's is read each time, since an edit can write over the record.
+
+### `packages/common/src/built-arena.ts::Arena::placeOfView`
+
+`Arena.placed` for the record a view names, its own or a leaf's holder's: what a native entry takes beside the name. `undefined` for a view no route reached.
 
 ### `packages/common/src/built-arena.ts::Arena::publish`
 

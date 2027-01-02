@@ -4,7 +4,7 @@
 //! prepared overlay; every word it reads is bounds-checked, and a cell no
 //! writer writes renders as a record refusal (`RenderError::Record`).
 
-use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode};
+use super::{Address, ArenaRead, ArenaError, Bytes, Cell, Holder, CellShape, CellWord, ListCell, Prepared, PreparedNode};
 use super::site::CellSite;
 use crate::layout::{render_framed, BodyLayout, TriviaRole};
 use crate::options::Edges;
@@ -13,7 +13,7 @@ use crate::slot::{ChangedEdges, CoordinateEdges, NodeIdOrCoordinate, NodeIdOrOwn
 use crate::trivia::{NodeTrivia, TriviaSeam};
 use super::PrepPlace;
 use crate::trivia_store::{Place, Site, TriviaStore};
-use crate::types::{ItemIndex, KindId, NodeId, Span};
+use crate::types::{ItemIndex, KindId, NodeId};
 use crate::view::{KindOf, KindTest, Slot};
 
 /// The node a render's root record renders as: its own, for a parsed record
@@ -28,7 +28,7 @@ use crate::view::{KindOf, KindTest, Slot};
 /// parsed record whose source the render does not hold.
 pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<&dyn ArenaRead>, store: &TriviaStore<T>, sources: &dyn SourceTable) -> Result<Option<NodeIdOrCoordinate<'static>>, ArenaError> {
     let prepared = Prepared::new();
-    let ctx = RecordCtx::of(root.node, built, reads, sources, store, &prepared)?;
+    let ctx = RecordCtx::of(root.node, root.holder, built, reads, sources, store, &prepared)?;
     let Some(node) = ctx.parsed_node(root.cell)? else { return Ok(None) };
     let at = node.at(None);
     sources.source_of(at).ok_or(malformed("record source", node.id.address()))?;
@@ -50,6 +50,9 @@ pub fn through_record(sources: &dyn SourceTable, cell: Cell) -> bool {
 pub struct RecordCtx<'a, T> {
     arena: &'a dyn ArenaRead,
     node: Option<NodeId>,
+    /// The record whose cells this context reads: where their bytes lie is
+    /// told from it.
+    holder: Holder,
     /// The built arena that holds the records reads left of their sources,
     /// when the render reaches one.
     reads: Option<&'a dyn ArenaRead>,
@@ -74,7 +77,7 @@ impl<'a, T> RecordCtx<'a, T> {
     /// The context of the built arena.
     #[must_use]
     pub fn built(arena: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Self {
-        Self { arena, node: None, reads, sources, store, prepared }
+        Self { arena, node: None, holder: Holder::NONE, reads, sources, store, prepared }
     }
 
     /// The context of the records a read left of the source `node` lies in,
@@ -85,7 +88,19 @@ impl<'a, T> RecordCtx<'a, T> {
     /// `ArenaError::Malformed` when the render reaches no such arena.
     pub fn parsed(node: NodeId, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Result<Self, ArenaError> {
         let arena = reads.ok_or(malformed("record source", node.address()))?;
-        Ok(Self { arena, node: Some(node), reads, sources, store, prepared })
+        Ok(Self { arena, node: Some(node), holder: Holder::NONE, reads, sources, store, prepared })
+    }
+
+    /// This context, reading the cells of the record `holder`.
+    #[must_use]
+    pub(super) fn held_by(self, holder: Holder) -> Self {
+        Self { holder, ..self }
+    }
+
+    /// This context, reading the cells of the record at `at`, which the
+    /// record it reads now holds.
+    fn within(self, at: Address) -> Result<Self, ArenaError> {
+        Ok(self.held_by(Holder::of(self.arena, self.holder, at)?))
     }
 
     /// The side record at `at`, the default for address 0.
@@ -123,16 +138,18 @@ impl<'a, T> RecordCtx<'a, T> {
     }
 
     /// The context of the source `node` lies in, the built arena `built`
-    /// for none.
+    /// for none, reading the cells of the record `holder`
+    /// (`Holder::NONE` for a root).
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of `node`.
-    pub fn of(node: Option<NodeId>, built: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Result<Self, ArenaError> {
-        match node {
-            None => Ok(Self::built(built, reads, sources, store, prepared)),
-            Some(node) => Self::parsed(node, reads, sources, store, prepared),
-        }
+    pub fn of(node: Option<NodeId>, holder: Holder, built: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Result<Self, ArenaError> {
+        let ctx = match node {
+            None => Self::built(built, reads, sources, store, prepared),
+            Some(node) => Self::parsed(node, reads, sources, store, prepared)?,
+        };
+        Ok(ctx.held_by(holder))
     }
 
     /// The context of the source `node` lies in.
@@ -141,12 +158,12 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of `node`.
     pub fn of_source(self, node: NodeId) -> Result<Self, ArenaError> {
-        Self::parsed(node, self.reads, self.sources, self.store, self.prepared)
+        Ok(Self::parsed(node, self.reads, self.sources, self.store, self.prepared)?.held_by(self.holder))
     }
 
     /// The context the record a child cell names at `at` is read in: that of
     /// the text a record that stands as its read left it names; else this
-    /// one.
+    /// one; and in either reading that record's cells.
     ///
     /// # Errors
     ///
@@ -154,9 +171,9 @@ impl<'a, T> RecordCtx<'a, T> {
     /// record.
     pub fn child(self, at: Address) -> Result<Self, ArenaError> {
         if self.node.is_none() && super::side::stands_as_read(self.arena, at)? {
-            return self.of_source(NodeId::record(at.0));
+            return self.of_source(NodeId::record(at.0))?.within(at);
         }
-        Ok(self)
+        self.within(at)
     }
 
     /// The context the record of `kind` a child cell names at `at` is read
@@ -174,6 +191,7 @@ impl<'a, T> RecordCtx<'a, T> {
         }
         let read = self.node.is_none() && super::side::side_stands_as_read(self.arena, side, mask)?;
         let ctx = if read { self.of_source(NodeId::record(at.0))? } else { self };
+        let ctx = ctx.held_by(Holder::of_side(self.arena, self.holder, at, side)?);
         ctx.refuse_released(at)?;
         Ok((ctx, header, side))
     }
@@ -250,13 +268,29 @@ impl<'a, T> RecordCtx<'a, T> {
         self.arena.words(at, len)
     }
 
-    /// The text the `TextRef` at `text` names (`ArenaRead::resolve_text`).
+    /// The record whose cells this context reads.
+    #[must_use]
+    pub(super) fn holder(self) -> Holder {
+        self.holder
+    }
+
+    /// The text the `TextRef` at `text`, which the record this context reads
+    /// holds, names.
     ///
     /// # Errors
     ///
     /// What resolving the `TextRef` refuses.
     pub fn text(self, text: Address) -> Result<&'a [u8], ArenaError> {
-        self.arena.resolve_text(text)
+        super::leaf_bytes(self.arena, self.holder, text)?.text(self.arena)
+    }
+
+    /// The bytes of the record this context reads.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Malformed` for a record with none.
+    pub fn own_text(self) -> Result<&'a [u8], ArenaError> {
+        self.holder.bytes.ok_or(malformed("a record with no bytes", self.holder.at.0))?.text(self.arena)
     }
 
     /// The text `text` names (`text`), less the `\r` that ends it before a
@@ -269,24 +303,11 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// What resolving the `TextRef` refuses.
     pub fn text_at_whole_breaks(self, text: Address) -> Result<&'a [u8], ArenaError> {
-        let named = self.arena.text_ref_at(text)?;
-        let bytes = self.arena.text_of(named)?;
-        let super::TextRef::Slice { entry, offset, len, .. } = named else { return Ok(bytes) };
-        let end = (offset + len) as usize;
-        let swallowed = len > 0 && crate::line_endings::break_start(self.arena.entry_text(entry)?, end) < end;
+        let Bytes { entry, span } = super::leaf_bytes(self.arena, self.holder, text)?;
+        let bytes = Bytes { entry, span }.text(self.arena)?;
+        let end = span.end as usize;
+        let swallowed = span.start < span.end && crate::line_endings::break_start(self.arena.entry_text(entry)?, end) < end;
         Ok(&bytes[..bytes.len() - usize::from(swallowed)])
-    }
-
-    /// The text a parsed cell's span names in its tree's source.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Malformed` for a built arena, a node the render holds no
-    /// source of, or a span that is no character range of it.
-    pub fn source_text(self, span: Span) -> Result<&'a [u8], ArenaError> {
-        let node = self.node.ok_or(malformed("parsed span in a built record", span.start))?;
-        let source: &'a [u8] = self.sources.source_of(NodeIdOrCoordinate::of(node)).ok_or(malformed("record source", node.address()))?;
-        source.get(span.range()).ok_or(malformed("cell span end", span.end))
     }
 
     /// The text a leaf's or a captured string's cell names.
@@ -311,10 +332,19 @@ impl<'a, T> RecordCtx<'a, T> {
     /// What reading a child's record or reaching its arena refuses.
     pub fn parsed_node(self, cell: Cell) -> Result<Option<ParsedNode>, ArenaError> {
         Ok(match cell {
-            Cell::NamedLeaf { kind, id, .. } => Some(ParsedNode { id, kind, changed: ChangedEdges::default() }),
-            Cell::Child { kind, at, changed } => self.child_header(at, kind)?.0.node.map(|_| ParsedNode { id: NodeId::record(at.0), kind, changed }),
+            Cell::NamedLeaf { kind, id, .. } => Some(ParsedNode { id, bytes: self.holder.bytes, kind, changed: ChangedEdges::default() }),
+            Cell::Child { kind, at, changed } => {
+                let (ctx, ..) = self.child_header(at, kind)?;
+                ctx.node.map(|_| ParsedNode { id: NodeId::record(at.0), bytes: ctx.holder.bytes, kind, changed })
+            }
             _ => None,
         })
+    }
+
+    /// The bytes of the record `id` holds the address of, where that is the
+    /// one this context reads.
+    pub(super) fn bytes_of(self, id: NodeId) -> Option<Bytes> {
+        self.holder.bytes.filter(|_| self.holder.at == Address(id.address()))
     }
 
     /// The id of the node at `place`, this context the one its record is read
@@ -336,6 +366,8 @@ impl<'a, T> RecordCtx<'a, T> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ParsedNode {
     pub id: NodeId,
+    /// The bytes of the record `id` holds the address of.
+    pub bytes: Option<Bytes>,
     pub kind: KindId,
     pub changed: ChangedEdges,
 }
@@ -344,7 +376,7 @@ impl ParsedNode {
     /// The node, between the seams `edges`.
     #[must_use]
     pub fn at(self, edges: Option<CoordinateEdges>) -> NodeIdOrCoordinate<'static> {
-        NodeIdOrCoordinate::NodeId { id: self.id, edges, changed: self.changed, facet: None }
+        NodeIdOrCoordinate::NodeId { id: self.id, bytes: self.bytes, edges, changed: self.changed, facet: None }
     }
 }
 
@@ -411,7 +443,7 @@ impl<'a, T> RecordLayout<'a, T> {
     /// an envelope's content's envelope.
     fn origin(self) -> Option<NodeIdOrOwnedCoordinate> {
         self.node?;
-        self.ctx.read_node(self.place).map(NodeIdOrOwnedCoordinate::NodeId)
+        self.ctx.read_node(self.place).map(|id| NodeIdOrOwnedCoordinate::NodeId(id, self.ctx.bytes_of(id)))
     }
 
     fn trivia(self) -> Option<&'a NodeTrivia<T>> {
@@ -1114,13 +1146,13 @@ mod tests {
     }
 
     #[test]
-    fn a_parsed_span_reads_its_tree_s_source_and_a_built_arena_has_none() {
+    fn a_context_answers_the_text_of_the_record_it_reads_and_refuses_one_with_no_bytes() {
         let mut fixture = Fixture::new();
-        fixture.sources.0.insert(NodeId::record(4), Arc::from("let x = 1;"));
+        let entry = fixture.arena.entry("let x = 1;");
         let ctx = fixture.ctx();
-        assert!(matches!(ctx.source_text(Span { start: 4, end: 5 }), Err(ArenaError::Malformed { what: "parsed span in a built record", .. })));
-        let parsed = RecordCtx { node: Some(NodeId::record(4)), ..ctx };
-        assert_eq!(parsed.source_text(Span { start: 4, end: 5 }), Ok(&b"x"[..]));
-        assert!(matches!(parsed.source_text(Span { start: 4, end: 40 }), Err(ArenaError::Malformed { what: "cell span end", .. })));
+        let own = |start, end| ctx.held_by(Holder { at: Address(4), bytes: Some(Bytes { entry, span: crate::types::Span { start, end } }) }).own_text();
+        assert_eq!(own(4, 5), Ok(&b"x"[..]));
+        assert!(matches!(own(4, 40), Err(ArenaError::Malformed { what: "TextRef slice", .. })));
+        assert!(matches!(ctx.own_text(), Err(ArenaError::Malformed { what: "a record with no bytes", .. })));
     }
 }

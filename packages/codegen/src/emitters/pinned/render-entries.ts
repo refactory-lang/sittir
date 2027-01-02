@@ -214,7 +214,7 @@ export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =
 							'prepared',
 							t.tryExpression(call(t.genericFunction({ function: inCore('arena', 'prepare_root'), typeArguments: [trivia, node] }), 'reads', 'built', 'store', 'root', 'ctx'))
 						),
-						bind('view', recorded(call(coreMember('arena', 'RecordCtx', 'of'), at('root', 'node'), 'built', 'reads', sources, 'store', ref('prepared')))),
+						bind('view', recorded(call(coreMember('arena', 'RecordCtx', 'of'), at('root', 'node'), at('root', 'holder'), 'built', 'reads', sources, 'store', ref('prepared')))),
 						bind('node', recorded(call(fromCell, 'view', at('root', 'cell'), 'None')))
 					],
 					call('body', ref('node'))

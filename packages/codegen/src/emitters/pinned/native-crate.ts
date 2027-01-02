@@ -1255,20 +1255,10 @@ export function emitLibRs(
 									t.delimTokenTree.brace(
 										...modulePath('render', 'node', 'render_record'),
 										t.delimTokenTree.paren(
-											...modulePath('semmetree_core', 'arena', 'CellAt'),
-											t.delimTokenTree.brace(
-												t.identifier('cell'),
-												kinds.Colon,
+											...modulePath('semmetree_core', 'arena', 'CellAt', 'root'),
+											t.delimTokenTree.paren(
 												...modulePath('semmetree_core', 'arena', 'Cell', 'Unit'),
-												t.delimTokenTree.brace(t.identifier('kind')),
-												kinds.Comma,
-												t.identifier('node'),
-												kinds.Colon,
-												t.identifier('None'),
-												kinds.Comma,
-												t.identifier('site'),
-												kinds.Colon,
-												t.identifier('None')
+												t.delimTokenTree.brace(t.identifier('kind'))
 											),
 											kinds.Comma,
 											t.identifier('None'),

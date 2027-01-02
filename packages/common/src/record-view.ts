@@ -91,7 +91,7 @@ function sideWordsAt(records: RecordWords, side: number): { readonly words: Chun
 export function parsedPosition(tree: TreeHandle, at: number, read: ReadIdentity, link: Link | null, word: number, item: number): RecordPosition {
 	const records = recordsOf(tree);
 	const kind = records.kindAt(at);
-	const coordinate = { $node: at, $span: records.recordSpan(at, read), $type: kind } as unknown as NodeCoordinate;
+	const coordinate = { $node: at, $span: records.recordSpan(at, read, link, word, item), $type: kind } as unknown as NodeCoordinate;
 	return { $type: kind, $tree: tree, $at: at, $_layout: { at: coordinate }, $link: link, $cellWord: word, $item: item };
 }
 
@@ -167,11 +167,11 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 			const link = route === undefined ? holderLink(holder, arena) : route;
 			const read = readOfLink(link);
 			if (read === undefined) return arena.leafAt(cell.kind, cell.text, holder.$at, word, item, positionAllocation(holder), link);
-			const text = arena.textRefFields(cell.text);
+			const text = arena.textRefFields(cell.text, link, word, item);
 			return parsedLeaf(arena, holder.$at, cell.kind, arena.leafSpan(cell.text, read, text), arena.namesOwnNode(holder.$at, word, item) ? undefined : [word, item], positionAllocation(holder), arena.releaseCount, text, link);
 		}
 		case 'text':
-			return arena.textOf(cell.text);
+			return arena.textOf(cell.text, route === undefined ? holderLink(holder, arena) : route, word, item);
 		case 'child':
 			return arena.node(cell.at, route === undefined ? holderLink(holder, arena) : route, word, item);
 		case 'unit':

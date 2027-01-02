@@ -327,7 +327,7 @@ fn read_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: cra
     let [word, item] = name.site().or(own).ok_or(ArenaError::Unwritable("a read's record named at a kind not its own, which names no own node at a site"))?;
     let site = crate::types::NodeId::leaf(holder.0, word, item);
     let text = super::cell::site_text_ref(chunks, site)?.ok_or(ArenaError::Unwritable("a read's node at a site whose cell names no text"))?;
-    if crate::read::DEBUG_READ_CHECKS && super::leaf_bytes(chunks, text)?.span.range().len() != span.range().len() {
+    if crate::read::DEBUG_READ_CHECKS && super::leaf_bytes(chunks, super::Holder { at: holder, bytes: None }, text)?.span.range().len() != span.range().len() {
         return Err(ArenaError::Unwritable("a placed leaf whose span is not its holder's cell's"));
     }
     let place = if own == Some([word, item]) { Place::record(holder) } else { Place::Node(site) };

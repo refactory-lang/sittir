@@ -101,7 +101,7 @@ function snapshotStep({ value, measure }: SnapshotTask, walk: SnapshotWalk): unk
 
 function measureOf(tree: SnapshotTree, row: number, value: object): Measure {
 	const arena = tree.arena;
-	const pairs = tree.snapshotLayouts(row, arena?.readOfView(value)) as Iterable<readonly [number, Record<string, unknown>]>;
+	const pairs = tree.snapshotLayouts(row, arena?.readOfView(value), undefined, arena?.placeOfView(value)) as Iterable<readonly [number, Record<string, unknown>]>;
 	return { tree, own: treeTokenOf(value), rows: new Map(pairs), link: arena === undefined ? null : linkUnder(value, arena) };
 }
 

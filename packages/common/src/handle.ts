@@ -28,7 +28,11 @@ export interface Link {
 	readonly allocation: number;
 	readonly read: ReadIdentity | typeof BUILT_OWNER;
 	readonly root: RouteRoot;
+	text: number;
+	start: number;
 }
+
+export type TextPlace = Pick<Link, 'text' | 'start'>;
 
 export function readOfLink(link: Link | null | undefined): ReadIdentity | undefined {
 	return link == null || typeof link.read === 'string' ? undefined : link.read;

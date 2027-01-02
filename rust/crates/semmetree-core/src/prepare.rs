@@ -439,7 +439,7 @@ fn edges_seated(mut edges: Option<CoordinateEdges>, seated: Option<CoordinateEdg
 pub fn prepared_source<'c>(at: crate::slot::NodeIdOrCoordinate<'c>, ctx: &RenderContext<'_>) -> Result<crate::slot::NodeIdOrCoordinate<'c>, RenderError> {
     at.resolve(ctx.sources)?;
     Ok(match at {
-        crate::slot::NodeIdOrCoordinate::NodeId { id, edges, changed, facet } => crate::slot::NodeIdOrCoordinate::NodeId { id, edges: coordinate_edges(at, edges, ctx), changed, facet },
+        crate::slot::NodeIdOrCoordinate::NodeId { id, bytes, edges, changed, facet } => crate::slot::NodeIdOrCoordinate::NodeId { id, bytes, edges: coordinate_edges(at, edges, ctx), changed, facet },
         coordinate @ crate::slot::NodeIdOrCoordinate::Coordinate(_) => coordinate,
     })
 }
