@@ -5,6 +5,7 @@ import { coordinateOf, nodeText, parseErrorsOf, sidesOf, sourceTextOf, unitSides
 import { sideHeld, unitSideRead } from '../sides.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
+import { sliceSpan, type ByteSpan } from '../span.ts';
 import { owners } from '../side-owners.ts';
 import { handleOf, isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
@@ -342,6 +343,11 @@ const edgeShown = (node: { readonly $type: number }, edge: 0 | -1): Structured |
 	return item === undefined ? undefined : edgeShown(item, edge);
 };
 
+const sourcePart = (node: object, span: ByteSpan): string | undefined => {
+	const text = sourceTextOf(node);
+	return text === undefined ? undefined : sliceSpan(text, span);
+};
+
 const startsAtItsStructure = (node: { readonly $type: number }, isComment: (kind: number) => boolean): boolean => {
 	const opening: { readonly $type: number }[] = [node];
 	while (!shownAs.has(opening.at(-1)!)) {
@@ -352,7 +358,7 @@ const startsAtItsStructure = (node: { readonly $type: number }, isComment: (kind
 	const from = coordinateOf(node)?.$span?.start;
 	const to = coordinateOf(opening.at(-1)!)?.$span?.start;
 	if (from === undefined || to === undefined || from === to) return true;
-	let passed = sourceTextOf(node)?.slice(0, to - from);
+	let passed = sourcePart(node, { start: 0, end: to - from });
 	for (const comment of opening.flatMap((item) => ownCommentsOn(item, isComment)?.leading ?? [])) passed = passed?.replace(sourceTextOf(comment as object) ?? '', '');
 	return passed?.trim() === '';
 };
@@ -385,7 +391,7 @@ const listedAfter = (node: object, previous: unknown, comment: unknown): boolean
 	const end = hasKind(previous) ? coordinateOf(previous)?.$span?.end : undefined;
 	const at = coordinateOf(comment as object)?.$span?.start;
 	if (from === undefined || end === undefined || at === undefined) return false;
-	return sourceTextOf(node)?.slice(end - from, at - from).includes(',') === true;
+	return sourcePart(node, { start: end - from, end: at - from })?.includes(',') === true;
 };
 
 const takeUnitComments = (node: object, unit: UnitSidesWire, previous: unknown, beside: Beside, holder: Structured, atEnd: boolean, isComment: (kind: number) => boolean, read: ReadComment): void => {

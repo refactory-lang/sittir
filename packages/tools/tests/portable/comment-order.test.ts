@@ -5,7 +5,9 @@
 // statement, since a comment above a statement still speaks of it and one on
 // another statement's line does not. `KNOWN` lists the turns that still do not;
 // it may only shrink. `SMTREE_COMMENT_VARIANTS` runs more of them than the list
-// covers, and `SMTREE_COMMENT_REPORT` names the file they are written to.
+// covers, and `SMTREE_COMMENT_REPORT` names the file they are written to. Each
+// comment holds text that is wider in bytes than in characters, so an offset
+// counted in one and used as the other moves a comment.
 import { writeFileSync } from 'node:fs';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
@@ -27,6 +29,8 @@ interface Engine extends Disposable {
 
 const MARK = { python: '#', rust: '//', typescript: '//', go: '//', java: '//', csharp: '//' } as const;
 type Grammar = keyof typeof MARK;
+
+const WIDE = '中中中中中中中中';
 
 const OWN: Partial<Record<Grammar, readonly string[]>> = {
 	python: ['def f():\n    pass\n    pass\n    missing()\n', 'def f():\n    break\n    continue\n    missing()\n', 'if x:\n    pass\nelse:\n    g(a, b)\n'],
@@ -81,7 +85,7 @@ const withComments = (source: string, gaps: readonly Gap[], mark: string): strin
 	let out = '';
 	let from = 0;
 	for (const [number, gap] of gaps.entries()) {
-		out += source.slice(from, gap.at) + gap.write(`${mark} zq${number}q`);
+		out += source.slice(from, gap.at) + gap.write(`${mark} zq${number}q ${WIDE}`);
 		from = gap.at;
 	}
 	return out + source.slice(from);
@@ -122,7 +126,7 @@ const faultOf = (grammar: Grammar, source: string, variant: string, gaps: readon
 	let code = '';
 	let from = 0;
 	const stripped = characters(written);
-	for (const match of stripped.matchAll(new RegExp(`${mark}zq(\\d+)q`, 'g'))) {
+	for (const match of stripped.matchAll(new RegExp(`${mark}zq(\\d+)q${WIDE}`, 'g'))) {
 		code += stripped.slice(from, match.index);
 		found.push({ number: Number(match[1]), after: code.length });
 		from = match.index + match[0].length;

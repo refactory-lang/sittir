@@ -769,6 +769,15 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	});
 
 	it.each([
+		['python', 'def f():\n    g("中中中")\n    # a, b\n    pass\n', '# a, b\ndef f():\n    g("中中中")\n    pass\n'],
+		['rust', 'fn f() {\n    match x {\n        D {\n            f: "中中中中中中中中",\n            // c\n            ..\n        } => g,\n    }\n}\n', 'fn f() {\n    match x {\n        D { f: "中中中中中中中中" // c\n        , .. } => g\n    }\n}\n'],
+		['python', 'try:  # 中中中中中中中中\n    # 中中中中中中中中\n    g()\nfinally:\n    h()\n', 'try:\n    # 中中中中中中中中\n    # 中中中中中中中中\n    g()\nfinally:\n    h()\n']
+	])('places a comment the same when the text before it is wider in bytes than in characters, in %s: %j', (grammar, source, written) => {
+		const engine = engines.get(grammar);
+		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
+	});
+
+	it.each([
 		['python', 'class A:\n    x = 1\n\n    @property  # type: ignore[misc]\n    def f(self):\n        return 1\n', 'class A:\n    x = 1\n    # type: ignore[misc]\n    @property\n    def f(self):\n        return 1\n'],
 		['python', 'class A:\n    @staticmethod  # one\n    def f():\n        return 1\n', 'class A:\n    # one\n    @staticmethod\n    def f():\n        return 1\n'],
 		['python', 'class A:\n    @a  # one\n    # between\n    @b  # two\n    def f(self):\n        return 1\n', 'class A:\n    # one\n    # between\n    # two\n    @a\n    @b\n    def f(self):\n        return 1\n'],
