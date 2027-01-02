@@ -13259,7 +13259,7 @@ Parses type-checker output into one diagnostic per `error TS` line. Each indente
 
 ### `packages/codegen/src/typecheck.ts::typeCheckOutput`
 
-Runs a type-checker command in a directory and returns its output. A non-zero exit that still prints `error TS` lines counts as a result; any other failure is rethrown. The output is requested without colour.
+Runs a type-checker command in a directory and returns its output. A non-zero exit that still prints `error TS` lines counts as a result; any other failure throws with everything the command printed, since a runner that lacks the command says so on its output alone. The output is requested without colour.
 
 ### `packages/codegen/src/typecheck.ts::tsrsOutput`
 
