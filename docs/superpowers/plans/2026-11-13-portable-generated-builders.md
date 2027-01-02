@@ -603,7 +603,7 @@ expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toTh
 
 ### Task 15: A word is a structure and carries its comment
 
-**Status:** not started. Executor: smtree-tooling. It answers [issue 1895](https://github.com/refactory-lang/sittir/issues/1895) for every language and comes after the pull request that carries comments through the portable read and build. Reviewer: smtree-design. Spec: [section 3, Texts](../specs/2026-12-25-portable-api-design.md#3-what-a-structure-holds).
+**Status:** built and in review as [pull request 1933](https://github.com/refactory-lang/sittir/pull/1933); the paired run of step 5 is not done. One difference from step 1's table: a kind with a read modifier is no word, because `{ $path }` can't state the modifier, so rust's `u8` stays text and the rust row uses `i8`. Executor: smtree-tooling. It answers [issue 1895](https://github.com/refactory-lang/sittir/issues/1895) for every language and comes after the pull request that carries comments through the portable read and build. Reviewer: smtree-design. Spec: [section 3, Texts](../specs/2026-12-25-portable-api-design.md#3-what-a-structure-holds).
 
 **Today** a comment beside a word leaves it: `f(node, /*isFlags*/ false, /*other*/ undefined)` is built from its read as `/*isFlags*/ /*other*/ f(node, false, undefined)`. In typescript's own compiler 4,424 of 5,425 comments in front of an argument or another name stand before `null`, `true`, `false`, `undefined` or `this`.
 
@@ -611,7 +611,7 @@ expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toTh
 - Modify: `packages/codegen/src/emitters/pinned/portable-project.ts` (what a seat makes of a word), `packages/codegen/src/emitters/pinned/portable-build.ts` (each slot that takes a word takes its structure), `packages/codegen/src/emitters/overlays/portable/exact.ts` and `grammar-map.ts` (the read and input types), `packages/common/src/portable/project-values.ts` (`takeUnitComments`) and `structures.ts` (`attachGiven`)
 - Test: `packages/tools/tests/portable/comments.test.ts` and `packages/tools/tests/portable/words.test.ts`
 
-- [ ] **Step 1: Failing tests.** Each source reads as given and is built as it stands:
+- [x] **Step 1: Failing tests.** Each source reads as given and is built as it stands:
 
 | language | source | the word reads |
 |---|---|---|
@@ -625,11 +625,11 @@ expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toTh
 | python | `if x:⏎    break  # c⏎else:⏎    g()` `def f():⏎    # d⏎    pass` | `statement.break` with `trailing`, `statement.empty` with `leading` |
 
 	And between languages: a parameter `let x: string` read from typescript is built in rust with `str`, where today it is a type named `string`.
-- [ ] **Step 2: The read.** A seat returns the structure of a word that has a path. A comment beside the word goes to that structure and no longer to its holder. The stand-ins that turn a `pass` without a comment back into text (`lined`, `standIns`, `bareWords` on `feat/bare-statement-comments`) go: the word is a structure either way.
-- [ ] **Step 3: The build.** Every slot that takes the word takes its structure, with or without `$trivia`, and the text as today. A word is stored as a kind id, which has nothing to hang a comment on. So with a comment the arm returns a leaf for the word that holds its sides until it is placed, as a name's leaf does (`commentOncePlaced`). Where it lands, the slot stores the plain kind id, and the sides go on as the holder's unit sides at that place, as for a parsed word. A plain leaf of a word's kind does not work: neither storage has a writer or a view for it. Tried in both storages with typescript, rust, java and python words. Without a comment the arm returns the kind id as today, so nothing is added there.
-- [ ] **Step 4: The types.** In the read types a slot's words need no text arm any more. If one arm per word costs too many types, a slot has one for all its words: `{ readonly $path: 'type.primitive.string' | 'type.primitive.void' | …; readonly $trivia?: … }`. The count is a finding for the report, not a reason to loosen a type.
+- [x] **Step 2: The read.** A seat returns the structure of a word that has a path. A comment beside the word goes to that structure and no longer to its holder. The stand-ins that turn a `pass` without a comment back into text (`lined`, `standIns`, `bareWords` on `feat/bare-statement-comments`) go: the word is a structure either way.
+- [x] **Step 3: The build.** Every slot that takes the word takes its structure, with or without `$trivia`, and the text as today. A word is stored as a kind id, which has nothing to hang a comment on. So with a comment the arm returns a leaf for the word that holds its sides until it is placed, as a name's leaf does (`commentOncePlaced`). Where it lands, the slot stores the plain kind id, and the sides go on as the holder's unit sides at that place, as for a parsed word. A plain leaf of a word's kind does not work: neither storage has a writer or a view for it. Tried in both storages with typescript, rust, java and python words. Without a comment the arm returns the kind id as today, so nothing is added there.
+- [x] **Step 4: The types.** In the read types a slot's words need no text arm any more. If one arm per word costs too many types, a slot has one for all its words: `{ readonly $path: 'type.primitive.string' | 'type.primitive.void' | …; readonly $trivia?: … }`. The count is a finding for the report, not a reason to loosen a type.
 - [ ] **Step 5: Measure** a paired run on ARM64, reading and building files without comments: a file such as `with-draft.ts` gets 15 % more objects (1,109 words beside 7,411 structures), python's `argparse.py` 2 %.
-- [ ] **Step 6: API rows.** What reads change from text to a structure, per language: `identifier.receiver`, `identifier.super`, `pattern.wildcard`, `statement.empty`, `statement.break`, `statement.continue`, the unit `()`, every `type.primitive` path, and the single ones such as c#'s `type.inferred`. Code that compares a read with `'this'` or `'string'` changes.
+- [x] **Step 6: API rows.** What reads change from text to a structure, per language: `identifier.receiver`, `identifier.super`, `pattern.wildcard`, `statement.empty`, `statement.break`, `statement.continue`, the unit `()`, every `type.primitive` path, and the single ones such as c#'s `type.inferred`. Code that compares a read with `'this'` or `'string'` changes.
 
 ## Follow-ups
 
