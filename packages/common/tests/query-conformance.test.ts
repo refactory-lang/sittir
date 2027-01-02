@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import type { PortableCondition } from '@semmetree/model/portable-read-table';
-import type { QueryPlan, SlotSubject, StepAnchor } from '@semmetree/types';
+import type { Cond, QueryPlan, SlotSubject, StepAnchor } from '@semmetree/types';
 import rust from '@semmetree/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { sourceTextOf } from '../src/node-data.ts';
@@ -14,9 +14,9 @@ import { slotSubjects } from './support/slot-subjects.ts';
 
 type KindName = Extract<keyof typeof TSKindId, string>;
 type Facet = { readonly $children: View; readonly $descendants: View };
-type Texts = { eq(value: string | boolean): unknown; match(pattern: RegExp): unknown };
+type Texts = { eq(value: string | boolean): Cond; match(pattern: RegExp): Cond };
 type Comparison = 'eq' | 'lt' | 'lte' | 'gt' | 'gte';
-type Slot = Texts & { at(index: number): Texts; count(): Record<Comparison, (count: number) => unknown> };
+type Slot = Texts & { at(index: number): Texts; count(): Record<Comparison, (count: number) => Cond>; some(condition: (c: Record<string, Slot>) => unknown): Cond };
 type View = Iterable<unknown> & {
 	ofType(kind: number): View;
 	where(condition: (c: Record<string, Slot>) => unknown): View;
@@ -554,7 +554,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 		});
 
 		it('does not change what is said of a condition that returns none', () => {
-			expect(() => found(((c: Tests) => void isT(c)) as unknown as Condition)).toThrow(/where takes a callback returning a recorded condition/);
+			expect(() => found((c) => void isT(c))).toThrow(/where takes a callback returning a recorded condition/);
 		});
 	});
 
