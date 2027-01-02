@@ -3114,7 +3114,7 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 				case 'key':
 					return kinds113;
 				case 'value':
-					return kinds32;
+					return kinds93;
 				default:
 					return [];
 			}
@@ -3732,9 +3732,9 @@ export const visitStored: VisitStored = (kind, stored, slot, word) => {
 		case 296:
 			return slot('_lhs_expression', stored._lhs_expression, words6);
 		case 298:
-		case 475:
 			return slot('_key', stored._key, NO_WORDS) && slot('_value', stored._value, words2);
 		case 299:
+		case 475:
 			return slot('_key', stored._key, NO_WORDS) && slot('_value', stored._value, NO_WORDS);
 		case 307:
 			return (
@@ -4227,6 +4227,7 @@ export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
 		case 444:
 		case 446:
 		case 462:
+		case 475:
 		case 477:
 		case 484:
 		case 485:
@@ -4336,7 +4337,6 @@ export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
 		case 298:
 		case 325:
 		case 441:
-		case 475:
 			return cell(0, 2, NO_WORDS) && cell(1, 3, words2);
 		case 247:
 		case 277:
@@ -5986,7 +5986,15 @@ export const structure: StructureTable = Object.freeze({
 			['_key', 'Pair.key', 'buildIdentifier(\u2026)', [1, 116, 278, 282, 301]],
 			['_value', 'Pair.value', 'a built Expression', [240]]
 		],
-		narrowings: [['a pair whose key is identifier / string', [['key', [1, 278], true]]]],
+		narrowings: [
+			[
+				'a pair whose key is identifier / string and whose value is string',
+				[
+					['key', [1, 278], true],
+					['value', [278], true]
+				]
+			]
+		],
 		config: ['key', 'value']
 	},
 	299: {
@@ -7176,7 +7184,14 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_attribute_elements',
 		nonEmpty: [['_item', 'import_attribute_elements.elements']],
 		nodeOnly: [['_item', 'ImportAttributeElements.items', 'a built Pair', [298]]],
-		folds: [['_item', 'import_attribute_elements.elements', 298, ['a pair whose key is identifier / string']]],
+		folds: [
+			[
+				'_item',
+				'import_attribute_elements.elements',
+				298,
+				['a pair whose key is identifier / string and whose value is string']
+			]
+		],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},

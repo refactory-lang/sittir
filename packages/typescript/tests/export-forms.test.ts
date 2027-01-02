@@ -7,6 +7,7 @@ type Read = { readonly $path: string; readonly [member: string]: unknown };
 
 const fromModule = expect.objectContaining({ $path: 'literal.string' });
 const json = { $path: 'element.pair', key: 'type', value: fromModule };
+const resolutionMode = { $path: 'element.pair', key: fromModule, value: fromModule };
 const specifier = (members: Omit<Read, '$path'>): Read => ({ $path: 'declaration.export.specifier', ...members });
 
 const EXPORTS: readonly (readonly [source: string, read: Read])[] = [
@@ -17,7 +18,7 @@ const EXPORTS: readonly (readonly [source: string, read: Read])[] = [
 	['export {} from "m";', { $path: 'statement.export', names: [], module: fromModule, attributes: [] }],
 	['export * from "m";', { $path: 'statement.export', module: fromModule, attributes: [] }],
 	['export * from "m" with { type: "json" };', { $path: 'statement.export', module: fromModule, attributes: [json] }],
-	['export type { T } from "m" with { type: "json" };', { $path: 'statement.export', $modifiers: ['typeOnly'], names: [specifier({ name: 'T' })], module: fromModule, attributes: [json] }],
+	['export type { T } from "m" with { "resolution-mode": "import" };', { $path: 'statement.export', $modifiers: ['typeOnly'], names: [specifier({ name: 'T' })], module: fromModule, attributes: [resolutionMode] }],
 	['export * as ns from "m" with { type: "json" };', { $path: 'statement.export', names: [{ $path: 'declaration.export.namespace', name: 'ns' }], module: fromModule, attributes: [json] }],
 	['export * as ns from "m";', { $path: 'statement.export', names: [{ $path: 'declaration.export.namespace', name: 'ns' }], module: fromModule, attributes: [] }],
 	['export default x;', { $path: 'statement.export.assignment', attributes: [], value: 'x' }],
@@ -33,6 +34,18 @@ describe.each(['object', 'arena'] as const)("exports read in tsc's shape and bui
 		const structure = read(source);
 		expect(structure).toEqual(expected);
 		expect(String(runtime.engine.render(runtime.build(structure as never) as never))).toBe(source);
+	});
+
+	it.each(['export * from "m" with { type: 1 };', 'export * as ns from "m" with { type: `json` };', 'export { a } from "m" with { type: json };', 'import j from "m" with { type: 1 };'])('refuses %s, whose attribute is no string, as tsc and node do', (source) => {
+		expect((engine.parse(source) as { readonly $errors: readonly unknown[] }).$errors).not.toHaveLength(0);
+	});
+
+	it('builds an attribute from a string alone', () => {
+		const written = read('export * from "m" with { type: "json" };');
+		const [attribute] = written.attributes as readonly Read[];
+		const valued = (value: unknown) => runtime.build({ ...written, attributes: [{ ...attribute!, value }] } as never);
+		expect(String(runtime.engine.render(valued(attribute!.value) as never))).toBe('export * from "m" with { type: "json" };');
+		expect(() => valued(1)).toThrow('element.pair.value');
 	});
 
 	it('takes no attributes without a module, as tsc', () => {

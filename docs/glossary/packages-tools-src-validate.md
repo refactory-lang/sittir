@@ -1824,9 +1824,29 @@ The tokens a kind's flags are written as in a parse: the anonymous tokens by tex
 
 Loads each flag-holding kind's flag tokens for a grammar, from the loaded node model. The AST comparison reads them to accept the same flags of one kind in another order.
 
+### `packages/tools/src/validate/common.ts::SlotWords`
+
+The words one slot may hold when its grammar prefers one of them, as in TypeScript's `with` and `assert` before an import's attributes.
+
+### `packages/tools/src/validate/common.ts::SlotWords::optionDefault`
+
+The preferred word as the node model states it: the kind id of its token.
+
+### `packages/tools/src/validate/common.ts::SlotWords::textOf`
+
+Each word's text by the kind of its token.
+
+### `packages/tools/src/validate/common.ts::loadDefaultWords`
+
+Loads, by node kind, the word a build writes for each other word of the same slot: `assert` gives `with` inside a TypeScript `import_attribute`. The pairs come from the slot defaults in the node model, so no word is listed by hand, and a slot without a default gives none. The parts of a lexed token, such as `0X` and `0x`, aren't tokens of a parse tree and have no entry.
+
 ### `packages/tools/src/validate/common.ts::LoadedNodeModel::flagTokens`
 
 Each kind's flag tokens, from the loaded node model, by kind.
+
+### `packages/tools/src/validate/common.ts::LoadedNodeModel::slotWords`
+
+Each kind's slots that take one of several words and state a default among them, from the loaded node model, by kind (see `SlotWords`).
 
 ### `packages/tools/src/validate/common.ts::LoadedNodeModel::delimiterFacets`
 
@@ -1944,15 +1964,31 @@ The failures that stopped an entry. Each is a `portable-round-trip-error` row of
 
 The entries whose syntax tree did not match. Each is a `portable-round-trip-ast-mismatch` row of the validation report.
 
+### `packages/tools/src/validate/portable-round-trip.ts::WatchedToken`
+
+A token a differing tree must keep.
+
+### `packages/tools/src/validate/portable-round-trip.ts::WatchedToken::text`
+
+The token's exact text, without the quote characters when it opens or closes a delimiter pair.
+
+### `packages/tools/src/validate/portable-round-trip.ts::WatchedToken::defaultWord`
+
+The word a build may write in this token's place: the default of the slot it stands in, when the source fills that slot with another of its words.
+
 ### `packages/tools/src/validate/portable-round-trip.ts::watchedTokens`
 
-The tokens of a parse tree that a differing tree must keep, in order (see `runPortableRoundTrip`).
+The tokens of a parse tree that a differing tree must keep, in order (see `runPortableRoundTrip`). With the words of `loadDefaultWords`, each token that stands for a default word names it.
+
+### `packages/tools/src/validate/portable-round-trip.ts::keepsTokens`
+
+Whether the built tree has the source's tokens in the source's order, each with its own text or as the default word it stands for. Only the source's tokens name a default, so the default word turning into another one is a difference.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::runPortableRoundTrip`
 
 Runs the round trip over a grammar's corpus entries and returns the result. The portable surface parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
 
-An entry's tree matches when the reparsed render gives the same tree, or when a differing tree reads as an equal portable structure and has the same tokens in the same order; the second kind counts as spelling-normalized too. The tokens are the leaves of each parse tree with their exact text, a whitespace or line-break leaf included and a zero-width one not, without the grammar's unnamed `,` and `;` tokens and without the quote characters of a delimiter pair, which is a node's first and last token carrying the same quote; a prefix stays, and a quote that opens no pair, such as a rust lifetime's, stays. A token gained counts against the match as a lost one does, since a change of spelling such as rust's `crate` built as `pub(crate)` loses none. Comments are tokens, so a dropped or moved comment counts.
+An entry's tree matches when the reparsed render gives the same tree, or when a differing tree reads as an equal portable structure and has the same tokens in the same order; the second kind counts as spelling-normalized too. The tokens are the leaves of each parse tree with their exact text, a whitespace or line-break leaf included and a zero-width one not, without the grammar's unnamed `,` and `;` tokens and without the quote characters of a delimiter pair, which is a node's first and last token carrying the same quote; a prefix stays, and a quote that opens no pair, such as a rust lifetime's, stays. A token gained counts against the match as a lost one does, since a change of spelling such as rust's `crate` built as `pub(crate)` loses none. Comments are tokens, so a dropped or moved comment counts. A word may become the default word of its slot, as `assert` becomes `with`: the grammar declares the two equal, so they read as one structure and the build writes the preferred one. The other direction counts.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripArmless`
 

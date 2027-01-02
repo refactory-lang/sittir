@@ -160005,7 +160005,7 @@
     "wrappedText": "export { default as c } from \"m\";"
   },
   {
-    "expectedOutput": "\nclass A<B, C,> {}\n\nclass D extends A<X, Y,> {}\n\nclass E extends funThatEvalsToClass()<X, Y,> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n",
+    "expectedOutput": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n",
     "grammar": "typescript",
     "input": {
       "$_layout": {},
@@ -160035,10 +160035,10 @@
             "$type": 364,
             "_elements": {
               "$_layout": {
-                "trailing": true
+                "trailing": false
               },
               "$type": 384,
-              "_delimiter": 2,
+              "_delimiter": 0,
               "_item": [
                 {
                   "$type": 365,
@@ -160094,10 +160094,10 @@
                     "$type": 360,
                     "_types": {
                       "$_layout": {
-                        "trailing": true
+                        "trailing": false
                       },
                       "$type": 383,
-                      "_delimiter": 2,
+                      "_delimiter": 0,
                       "_item": [
                         {
                           "$text": "X",
@@ -160157,10 +160157,10 @@
                     "$type": 360,
                     "_types": {
                       "$_layout": {
-                        "trailing": true
+                        "trailing": false
                       },
                       "$type": 383,
-                      "_delimiter": 2,
+                      "_delimiter": 0,
                       "_item": [
                         {
                           "$text": "X",
@@ -160384,21 +160384,21 @@
     },
     "kind": "render",
     "pattern": "program",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(program statements: (class_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (instantiation_expression function: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (generic_type type: (qualified_identifier qualifier: (identifier) name: (identifier)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))) (implements_clause type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))))) body: (class_body) terminator: (automatic_semicolon)))",
-    "expectedSourceOut": "\nclass A<B, C,> {}\n\nclass D extends A<X, Y,> {}\n\nclass E extends funThatEvalsToClass()<X, Y,> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n",
+    "expectedSourceOut": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
-    "sourceIn": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n",
+    "sourceIn": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nclass A<B, C,> {}\n\nclass D extends A<X, Y,> {}\n\nclass E extends funThatEvalsToClass()<X, Y,> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "wrappedText": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
-    "expectedOutput": "class A<B, C,> {}\n",
+    "expectedOutput": "class A<B, C> {}\n",
     "grammar": "typescript",
     "input": {
       "$type": 251,
@@ -160416,10 +160416,10 @@
         "$type": 364,
         "_elements": {
           "$_layout": {
-            "trailing": true
+            "trailing": false
           },
           "$type": 384,
-          "_delimiter": 2,
+          "_delimiter": 0,
           "_item": [
             {
               "$type": 365,
@@ -160447,21 +160447,21 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "class A<B, C,> {}\n",
+    "expectedSourceOut": "class A<B, C> {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_declaration",
-    "sourceIn": "class A<\n  B,\n  C,\n> {}",
+    "sourceIn": "class A<B, C> {}",
     "wrappedOffset": 0,
-    "wrappedText": "class A<B, C,> {}\n"
+    "wrappedText": "class A<B, C> {}\n"
   },
   {
-    "expectedOutput": "class D extends A<X, Y,> {}\n",
+    "expectedOutput": "class D extends A<X, Y> {}\n",
     "grammar": "typescript",
     "input": {
       "$type": 251,
@@ -160486,10 +160486,10 @@
                 "$type": 360,
                 "_types": {
                   "$_layout": {
-                    "trailing": true
+                    "trailing": false
                   },
                   "$type": 383,
-                  "_delimiter": 2,
+                  "_delimiter": 0,
                   "_item": [
                     {
                       "$text": "X",
@@ -160514,21 +160514,21 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "class D extends A<X, Y,> {}\n",
+    "expectedSourceOut": "class D extends A<X, Y> {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_declaration",
-    "sourceIn": "class D extends A<\n  X,\n  Y,\n> {}",
+    "sourceIn": "class D extends A<X, Y> {}",
     "wrappedOffset": 0,
-    "wrappedText": "class D extends A<X, Y,> {}\n"
+    "wrappedText": "class D extends A<X, Y> {}\n"
   },
   {
-    "expectedOutput": "class E extends funThatEvalsToClass()<X, Y,> {}\n",
+    "expectedOutput": "class E extends funThatEvalsToClass()<X, Y> {}\n",
     "grammar": "typescript",
     "input": {
       "$type": 251,
@@ -160560,10 +160560,10 @@
                 "$type": 360,
                 "_types": {
                   "$_layout": {
-                    "trailing": true
+                    "trailing": false
                   },
                   "$type": 383,
-                  "_delimiter": 2,
+                  "_delimiter": 0,
                   "_item": [
                     {
                       "$text": "X",
@@ -160588,18 +160588,18 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (instantiation_expression function: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "class E extends funThatEvalsToClass()<X, Y,> {}\n",
+    "expectedSourceOut": "class E extends funThatEvalsToClass()<X, Y> {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_declaration",
-    "sourceIn": "class E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}",
+    "sourceIn": "class E extends funThatEvalsToClass()<X, Y> {}",
     "wrappedOffset": 0,
-    "wrappedText": "class E extends funThatEvalsToClass()<X, Y,> {}\n"
+    "wrappedText": "class E extends funThatEvalsToClass()<X, Y> {}\n"
   },
   {
     "expectedOutput": "class F extends H<T> {}\n",
@@ -160651,7 +160651,7 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -160753,7 +160753,7 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -160825,7 +160825,7 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -160839,16 +160839,16 @@
     "wrappedText": "class J extends Mixin<T>(H) {}\n"
   },
   {
-    "expectedOutput": "<B, C,>",
+    "expectedOutput": "<B, C>",
     "grammar": "typescript",
     "input": {
       "$type": 364,
       "_elements": {
         "$_layout": {
-          "trailing": true
+          "trailing": false
         },
         "$type": 384,
-        "_delimiter": 2,
+        "_delimiter": 0,
         "_item": [
           {
             "$type": 365,
@@ -160875,28 +160875,28 @@
     },
     "kind": "render",
     "pattern": "type_parameters",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier))))",
-    "expectedSourceOut": "<B, C,>",
+    "expectedSourceOut": "<B, C>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters",
-    "sourceIn": "<\n  B,\n  C,\n>",
+    "sourceIn": "<B, C>",
     "wrappedOffset": 11,
-    "wrappedText": "function _f<B, C,>() {}"
+    "wrappedText": "function _f<B, C>() {}"
   },
   {
-    "expectedOutput": "B, C,",
+    "expectedOutput": "B, C",
     "grammar": "typescript",
     "input": {
       "$_layout": {
-        "trailing": true
+        "trailing": false
       },
       "$type": 384,
-      "_delimiter": 2,
+      "_delimiter": 0,
       "_item": [
         {
           "$type": 365,
@@ -160922,18 +160922,18 @@
     },
     "kind": "render",
     "pattern": "type_parameters_elements",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "B, C,",
+    "expectedSourceOut": "B, C",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
-    "sourceIn": "B,\n  C,",
+    "sourceIn": "B, C",
     "wrappedOffset": 12,
-    "wrappedText": "function _f<B, C,>() {}"
+    "wrappedText": "function _f<B, C>() {}"
   },
   {
     "expectedOutput": "B",
@@ -160950,7 +160950,7 @@
     },
     "kind": "render",
     "pattern": "type_parameter",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -160978,7 +160978,7 @@
     },
     "kind": "render",
     "pattern": "type_parameter",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161000,7 +161000,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161022,7 +161022,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161044,7 +161044,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161066,7 +161066,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161088,7 +161088,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161110,7 +161110,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161124,7 +161124,7 @@
     "wrappedText": "class _C {}"
   },
   {
-    "expectedOutput": "extends A<X, Y,>",
+    "expectedOutput": "extends A<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 252,
@@ -161142,10 +161142,10 @@
               "$type": 360,
               "_types": {
                 "$_layout": {
-                  "trailing": true
+                  "trailing": false
                 },
                 "$type": 383,
-                "_delimiter": 2,
+                "_delimiter": 0,
                 "_item": [
                   {
                     "$text": "X",
@@ -161164,21 +161164,21 @@
     },
     "kind": "render",
     "pattern": "class_heritage",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))))",
-    "expectedSourceOut": "extends A<X, Y,>",
+    "expectedSourceOut": "extends A<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_heritage",
-    "sourceIn": "extends A<\n  X,\n  Y,\n>",
+    "sourceIn": "extends A<X, Y>",
     "wrappedOffset": 8,
-    "wrappedText": "class D extends A<X, Y,> {}"
+    "wrappedText": "class D extends A<X, Y> {}"
   },
   {
-    "expectedOutput": "extends funThatEvalsToClass()<X, Y,>",
+    "expectedOutput": "extends funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 252,
@@ -161203,10 +161203,10 @@
               "$type": 360,
               "_types": {
                 "$_layout": {
-                  "trailing": true
+                  "trailing": false
                 },
                 "$type": 383,
-                "_delimiter": 2,
+                "_delimiter": 0,
                 "_item": [
                   {
                     "$text": "X",
@@ -161225,18 +161225,18 @@
     },
     "kind": "render",
     "pattern": "class_heritage",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause value: (instantiation_expression function: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))))",
-    "expectedSourceOut": "extends funThatEvalsToClass()<X, Y,>",
+    "expectedSourceOut": "extends funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_heritage",
-    "sourceIn": "extends funThatEvalsToClass()<\n  X,\n  Y,\n>",
+    "sourceIn": "extends funThatEvalsToClass()<X, Y>",
     "wrappedOffset": 8,
-    "wrappedText": "class D extends funThatEvalsToClass()<X, Y,> {}"
+    "wrappedText": "class D extends funThatEvalsToClass()<X, Y> {}"
   },
   {
     "expectedOutput": "extends H<T>",
@@ -161275,7 +161275,7 @@
     },
     "kind": "render",
     "pattern": "class_heritage",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161364,7 +161364,7 @@
     },
     "kind": "render",
     "pattern": "class_heritage",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161423,7 +161423,7 @@
     },
     "kind": "render",
     "pattern": "class_heritage",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161437,7 +161437,7 @@
     "wrappedText": "class D extends Mixin<T>(H) {}"
   },
   {
-    "expectedOutput": "extends A<X, Y,>",
+    "expectedOutput": "extends A<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 443,
@@ -161453,10 +161453,10 @@
             "$type": 360,
             "_types": {
               "$_layout": {
-                "trailing": true
+                "trailing": false
               },
               "$type": 383,
-              "_delimiter": 2,
+              "_delimiter": 0,
               "_item": [
                 {
                   "$text": "X",
@@ -161474,21 +161474,21 @@
     },
     "kind": "render",
     "pattern": "class_heritage_extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))",
-    "expectedSourceOut": "extends A<X, Y,>",
+    "expectedSourceOut": "extends A<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_heritage_extends_clause",
-    "sourceIn": "extends A<\n  X,\n  Y,\n>",
+    "sourceIn": "extends A<X, Y>",
     "wrappedOffset": 8,
-    "wrappedText": "class D extends A<X, Y,> {}"
+    "wrappedText": "class D extends A<X, Y> {}"
   },
   {
-    "expectedOutput": "extends funThatEvalsToClass()<X, Y,>",
+    "expectedOutput": "extends funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 443,
@@ -161511,10 +161511,10 @@
             "$type": 360,
             "_types": {
               "$_layout": {
-                "trailing": true
+                "trailing": false
               },
               "$type": 383,
-              "_delimiter": 2,
+              "_delimiter": 0,
               "_item": [
                 {
                   "$text": "X",
@@ -161532,18 +161532,18 @@
     },
     "kind": "render",
     "pattern": "class_heritage_extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause value: (instantiation_expression function: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))",
-    "expectedSourceOut": "extends funThatEvalsToClass()<X, Y,>",
+    "expectedSourceOut": "extends funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_heritage_extends_clause",
-    "sourceIn": "extends funThatEvalsToClass()<\n  X,\n  Y,\n>",
+    "sourceIn": "extends funThatEvalsToClass()<X, Y>",
     "wrappedOffset": 8,
-    "wrappedText": "class D extends funThatEvalsToClass()<X, Y,> {}"
+    "wrappedText": "class D extends funThatEvalsToClass()<X, Y> {}"
   },
   {
     "expectedOutput": "extends H<T>",
@@ -161579,7 +161579,7 @@
     },
     "kind": "render",
     "pattern": "class_heritage_extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161665,7 +161665,7 @@
     },
     "kind": "render",
     "pattern": "class_heritage_extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161721,7 +161721,7 @@
     },
     "kind": "render",
     "pattern": "class_heritage_extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161735,7 +161735,7 @@
     "wrappedText": "class D extends Mixin<T>(H) {}"
   },
   {
-    "expectedOutput": "extends A<X, Y,>",
+    "expectedOutput": "extends A<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 312,
@@ -161749,10 +161749,10 @@
           "$type": 360,
           "_types": {
             "$_layout": {
-              "trailing": true
+              "trailing": false
             },
             "$type": 383,
-            "_delimiter": 2,
+            "_delimiter": 0,
             "_item": [
               {
                 "$text": "X",
@@ -161769,21 +161769,21 @@
     },
     "kind": "render",
     "pattern": "extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(extends_clause value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))",
-    "expectedSourceOut": "extends A<X, Y,>",
+    "expectedSourceOut": "extends A<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "extends_clause",
-    "sourceIn": "extends A<\n  X,\n  Y,\n>",
+    "sourceIn": "extends A<X, Y>",
     "wrappedOffset": 8,
-    "wrappedText": "class D extends A<X, Y,> {}"
+    "wrappedText": "class D extends A<X, Y> {}"
   },
   {
-    "expectedOutput": "extends funThatEvalsToClass()<X, Y,>",
+    "expectedOutput": "extends funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 312,
@@ -161804,10 +161804,10 @@
           "$type": 360,
           "_types": {
             "$_layout": {
-              "trailing": true
+              "trailing": false
             },
             "$type": 383,
-            "_delimiter": 2,
+            "_delimiter": 0,
             "_item": [
               {
                 "$text": "X",
@@ -161824,18 +161824,18 @@
     },
     "kind": "render",
     "pattern": "extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(extends_clause value: (instantiation_expression function: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))",
-    "expectedSourceOut": "extends funThatEvalsToClass()<X, Y,>",
+    "expectedSourceOut": "extends funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "extends_clause",
-    "sourceIn": "extends funThatEvalsToClass()<\n  X,\n  Y,\n>",
+    "sourceIn": "extends funThatEvalsToClass()<X, Y>",
     "wrappedOffset": 8,
-    "wrappedText": "class D extends funThatEvalsToClass()<X, Y,> {}"
+    "wrappedText": "class D extends funThatEvalsToClass()<X, Y> {}"
   },
   {
     "expectedOutput": "extends H<T>",
@@ -161868,7 +161868,7 @@
     },
     "kind": "render",
     "pattern": "extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161923,7 +161923,7 @@
     },
     "kind": "render",
     "pattern": "extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161976,7 +161976,7 @@
     },
     "kind": "render",
     "pattern": "extends_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -161990,7 +161990,7 @@
     "wrappedText": "class D extends Mixin<T>(H) {}"
   },
   {
-    "expectedOutput": "A<X, Y,>",
+    "expectedOutput": "A<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 347,
@@ -162002,10 +162002,10 @@
         "$type": 360,
         "_types": {
           "$_layout": {
-            "trailing": true
+            "trailing": false
           },
           "$type": 383,
-          "_delimiter": 2,
+          "_delimiter": 0,
           "_item": [
             {
               "$text": "X",
@@ -162021,18 +162021,18 @@
     },
     "kind": "render",
     "pattern": "generic_type",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))",
-    "expectedSourceOut": "A<X, Y,>",
+    "expectedSourceOut": "A<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "generic_type",
-    "sourceIn": "A<\n  X,\n  Y,\n>",
+    "sourceIn": "A<X, Y>",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = A<X, Y,>;"
+    "wrappedText": "type _X = A<X, Y>;"
   },
   {
     "expectedOutput": "H<T>",
@@ -162062,7 +162062,7 @@
     },
     "kind": "render",
     "pattern": "generic_type",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162114,7 +162114,7 @@
     },
     "kind": "render",
     "pattern": "generic_type",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162155,7 +162155,7 @@
     },
     "kind": "render",
     "pattern": "generic_type",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162169,16 +162169,16 @@
     "wrappedText": "type _X = I<T>;"
   },
   {
-    "expectedOutput": "<X, Y,>",
+    "expectedOutput": "<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 360,
       "_types": {
         "$_layout": {
-          "trailing": true
+          "trailing": false
         },
         "$type": 383,
-        "_delimiter": 2,
+        "_delimiter": 0,
         "_item": [
           {
             "$text": "X",
@@ -162193,30 +162193,30 @@
     },
     "kind": "render",
     "pattern": "type_arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(type_arguments (types item: (identifier) item: (identifier)))",
-    "expectedSourceOut": "<X, Y,>",
+    "expectedSourceOut": "<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_arguments",
-    "sourceIn": "<\n  X,\n  Y,\n>",
+    "sourceIn": "<X, Y>",
     "wrappedOffset": 11,
-    "wrappedText": "type _X = A<X, Y,>;"
+    "wrappedText": "type _X = A<X, Y>;"
   },
   {
-    "expectedOutput": "<X, Y,>",
+    "expectedOutput": "<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 360,
       "_types": {
         "$_layout": {
-          "trailing": true
+          "trailing": false
         },
         "$type": 383,
-        "_delimiter": 2,
+        "_delimiter": 0,
         "_item": [
           {
             "$text": "X",
@@ -162231,18 +162231,18 @@
     },
     "kind": "render",
     "pattern": "type_arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(type_arguments (types item: (identifier) item: (identifier)))",
-    "expectedSourceOut": "<X, Y,>",
+    "expectedSourceOut": "<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_arguments",
-    "sourceIn": "<\n  X,\n  Y,\n>",
+    "sourceIn": "<X, Y>",
     "wrappedOffset": 11,
-    "wrappedText": "type _X = A<X, Y,>;"
+    "wrappedText": "type _X = A<X, Y>;"
   },
   {
     "expectedOutput": "<T>",
@@ -162265,7 +162265,7 @@
     },
     "kind": "render",
     "pattern": "type_arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162303,7 +162303,7 @@
     },
     "kind": "render",
     "pattern": "type_arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162337,7 +162337,7 @@
     },
     "kind": "render",
     "pattern": "type_arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162371,7 +162371,7 @@
     },
     "kind": "render",
     "pattern": "type_arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162385,14 +162385,14 @@
     "wrappedText": "type _X = A<T>;"
   },
   {
-    "expectedOutput": "X, Y,",
+    "expectedOutput": "X, Y",
     "grammar": "typescript",
     "input": {
       "$_layout": {
-        "trailing": true
+        "trailing": false
       },
       "$type": 383,
-      "_delimiter": 2,
+      "_delimiter": 0,
       "_item": [
         {
           "$text": "X",
@@ -162406,28 +162406,28 @@
     },
     "kind": "render",
     "pattern": "types",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(types item: (identifier) item: (identifier))",
-    "expectedSourceOut": "X, Y,",
+    "expectedSourceOut": "X, Y",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "types",
-    "sourceIn": "X,\n  Y,",
+    "sourceIn": "X, Y",
     "wrappedOffset": 12,
-    "wrappedText": "type _X = A<X, Y,>;"
+    "wrappedText": "type _X = A<X, Y>;"
   },
   {
-    "expectedOutput": "X, Y,",
+    "expectedOutput": "X, Y",
     "grammar": "typescript",
     "input": {
       "$_layout": {
-        "trailing": true
+        "trailing": false
       },
       "$type": 383,
-      "_delimiter": 2,
+      "_delimiter": 0,
       "_item": [
         {
           "$text": "X",
@@ -162441,18 +162441,18 @@
     },
     "kind": "render",
     "pattern": "types",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(types item: (identifier) item: (identifier))",
-    "expectedSourceOut": "X, Y,",
+    "expectedSourceOut": "X, Y",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "types",
-    "sourceIn": "X,\n  Y,",
+    "sourceIn": "X, Y",
     "wrappedOffset": 12,
-    "wrappedText": "type _X = A<X, Y,>;"
+    "wrappedText": "type _X = A<X, Y>;"
   },
   {
     "expectedOutput": "T",
@@ -162472,7 +162472,7 @@
     },
     "kind": "render",
     "pattern": "types",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162507,7 +162507,7 @@
     },
     "kind": "render",
     "pattern": "types",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162538,7 +162538,7 @@
     },
     "kind": "render",
     "pattern": "types",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162569,7 +162569,7 @@
     },
     "kind": "render",
     "pattern": "types",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162583,7 +162583,7 @@
     "wrappedText": "type _X = A<T>;"
   },
   {
-    "expectedOutput": "funThatEvalsToClass()<X, Y,>",
+    "expectedOutput": "funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "input": {
       "$type": 311,
@@ -162602,10 +162602,10 @@
         "$type": 360,
         "_types": {
           "$_layout": {
-            "trailing": true
+            "trailing": false
           },
           "$type": 383,
-          "_delimiter": 2,
+          "_delimiter": 0,
           "_item": [
             {
               "$text": "X",
@@ -162621,18 +162621,18 @@
     },
     "kind": "render",
     "pattern": "instantiation_expression",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(instantiation_expression function: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))",
-    "expectedSourceOut": "funThatEvalsToClass()<X, Y,>",
+    "expectedSourceOut": "funThatEvalsToClass()<X, Y>",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "instantiation_expression",
-    "sourceIn": "funThatEvalsToClass()<\n  X,\n  Y,\n>",
+    "sourceIn": "funThatEvalsToClass()<X, Y>",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = funThatEvalsToClass()<X, Y,>;"
+    "wrappedText": "let _ = funThatEvalsToClass()<X, Y>;"
   },
   {
     "expectedOutput": "funThatEvalsToClass()",
@@ -162650,7 +162650,7 @@
     },
     "kind": "render",
     "pattern": "call_expression_call",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162700,7 +162700,7 @@
     },
     "kind": "render",
     "pattern": "call_expression_call",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162722,7 +162722,7 @@
     },
     "kind": "render",
     "pattern": "arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162749,7 +162749,7 @@
     },
     "kind": "render",
     "pattern": "arguments",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162778,7 +162778,7 @@
     },
     "kind": "render",
     "pattern": "qualified_identifier",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],
@@ -162824,7 +162824,7 @@
     },
     "kind": "render",
     "pattern": "implements_clause",
-    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
+    "source": "\nclass A<B, C> {}\n\nclass D extends A<X, Y> {}\n\nclass E extends funThatEvalsToClass()<X, Y> {}\n\nclass F extends H<T> {}\n\nclass G extends ns.H<T, U> implements I<T> {}\n\nclass J extends Mixin<T>(H) {}\n"
   },
   {
     "edits": [],

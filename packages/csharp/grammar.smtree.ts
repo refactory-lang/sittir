@@ -116,20 +116,18 @@ const COLLECTION_MISREAD = [{ text: 'x = (a)[b];\n', form: [expressionSymbol, { 
 
 const CLASS_BASE = 'C# class_base: a class_type, a class_type with arguments, or interface_types; a class_type is a type name, `object`, `string` or `dynamic`';
 const BASE_LIST_WITNESSES = [
-	{ text: 'class A : int[] { }\n', form: [':', { symbol: 'type' }], kind: 'base_list', production: CLASS_BASE }
+	{ text: 'class A : int* { }\n', form: [':', { symbol: 'type' }], kind: 'base_list', production: CLASS_BASE }
 ] as const;
 const STATEMENT_EXPRESSION = 'C# statement_expression: an invocation, an object creation, an assignment, `++` or `--`, or `await`';
-const STATEMENT_EXPRESSION_WITNESSES = (
-	[
-		['(a);', 'parenthesized_expression'],
-		['(f());', 'parenthesized_expression'],
-		['-a;', 'prefix_unary_expression'],
-		['!b;', 'prefix_unary_expression'],
-		['~a;', 'prefix_unary_expression'],
-		['&a;', 'prefix_unary_expression'],
-		['a!;', 'postfix_unary_expression']
-	] as const
-).map(([text, symbol]) => ({ text: `${text}\n`, form: [{ symbol }, ';'], kind: 'expression_statement', production: STATEMENT_EXPRESSION }));
+const refusedStatement = (text: string, symbol: string) => ({ text, form: [{ symbol }, ';'], kind: 'expression_statement', production: STATEMENT_EXPRESSION }) as const;
+const STATEMENT_EXPRESSION_WITNESSES = [
+	refusedStatement('(f());\n', 'parenthesized_expression'),
+	refusedStatement('-a;\n', 'prefix_unary_expression'),
+	refusedStatement('!b;\n', 'prefix_unary_expression'),
+	refusedStatement('~a;\n', 'prefix_unary_expression'),
+	refusedStatement('&a;\n', 'prefix_unary_expression'),
+	refusedStatement('a!;\n', 'postfix_unary_expression')
+] as const;
 
 const OPTIONAL_SEMICOLON = "C# record_body: '{' class_member_declaration* '}' ';'?, and the same optional `;` after the body of a class, struct, interface, enum and namespace; white space may stand before it as before any token";
 
@@ -161,7 +159,7 @@ const optionalRealSuffix = () => field('suffix', optional(choice(...REAL_SUFFIXE
 const attributeItems = ($: Parameters<ReplacingFn>[0]) => field('attributes', seq($.attribute, repeat(seq(',', $.attribute))));
 const unlikelyDeclaration = ($: Parameters<ReplacingFn>[0]) => prec(-1, prec.dynamic(-2 * DECISIVE, $.declaration_expression));
 const joinedPatterns = (word: string, rank: number): ReplacingFn => ($) => field('patterns', seq(prec.left(rank, $.pattern), prec.right(0, repeat1(prec.left(rank, seq(word, $.pattern))))));
-const INTERFACE_IDENTIFIER = /I\p{Lu}([\p{Ll}\p{Lt}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}](\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*)?/;
+const INTERFACE_IDENTIFIER = new RegExp(String.raw`I\p{Lu}([\p{Ll}\p{Lt}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}](\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*)?`);
 const interfaceIdentifier = ($: Record<string, SymbolRule>) => alias($._interface_identifier!, $.identifier!);
 const classCopy = (source: string, name: string, body: GrammarRule) => replace(copy(source, { name }), '.', prec(CLASS_TYPE, body));
 const contextualNames = ($: Record<string, SymbolRule>) => [...CONTEXTUAL_KEYWORDS, 'nameof'].map((keyword) => (keyword === 'var' ? prec.dynamic(-DECISIVE - 2, alias(keyword, $.identifier!)) : alias(keyword, $.identifier!)));

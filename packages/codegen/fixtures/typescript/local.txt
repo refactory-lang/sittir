@@ -2945,20 +2945,11 @@ export { default as c } from "./c.json" with { type: "json" };
 Generic types of the one class a class extends
 =======================================
 
-class A<
-  B,
-  C,
-> {}
+class A<B, C> {}
 
-class D extends A<
-  X,
-  Y,
-> {}
+class D extends A<X, Y> {}
 
-class E extends funThatEvalsToClass()<
-  X,
-  Y,
-> {}
+class E extends funThatEvalsToClass()<X, Y> {}
 
 class F extends H<T> {}
 

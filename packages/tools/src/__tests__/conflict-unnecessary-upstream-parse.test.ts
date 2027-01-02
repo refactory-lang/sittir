@@ -514,7 +514,32 @@ const DIFFERENTIALS: readonly Differential[] = [
 			'class C : A {}', 'class C : A, I {}', 'class C(int x) : A(x) {}', 'class C(int x) : N.A(x), I {}', 'class C : A(1);', 'class C<T> : A<T>, I where T : J {}',
 			'struct S(int x) : I {}', 'interface I : J, K {}', 'enum E : byte {}', 'record R(int x) : A(x), I;'
 		].map(line),
-		reshapes: [{ kind: 'primary_constructor_base_type', in: 'base_list' }, { kind: 'argument', in: 'argument_list', by: 'argument' }]
+		reshapes: [
+			{ kind: 'primary_constructor_base_type', in: 'base_list_class', by: 'base_list' },
+			{ kind: 'base_list', in: 'struct_declaration', by: '_struct_declaration_initializer' },
+			{ kind: 'base_list', in: 'interface_declaration', by: '_interface_declaration_initializer' },
+			{ kind: 'base_list', in: 'enum_declaration', by: '_enum_declaration_initializer' },
+			{ kind: 'argument', in: 'argument_list', by: 'argument' }
+		]
+	},
+	{
+		grammar: 'csharp',
+		conflict: ['_simple_name', 'generic_name'],
+		reads: [
+			...['G<T> x;', 'G<T>.H y;', 'var x = f<T>(1);', 'var x = a < b;', 'var x = G<T>.P;', 'var x = new G<T>();'].map(inMethod),
+			...['class C : G<T> {}', 'class C : N.G<T>, IG<T> {}', 'using A = N.G<T>;'].map(line)
+		],
+		reshapes: [{ kind: 'argument', in: 'argument_list', by: 'argument' }]
+	},
+	{
+		grammar: 'csharp',
+		conflict: ['_simple_name', 'type_parameter'],
+		reads: [
+			...['void f<T>() {}', 'T f<T, U>(T a) { return a; }', 'f<T>();', 'f<T, U>(a);'].map(inMethod),
+			...['void M<T>() {}', 'void I.M<T>() {}', 'delegate void D<T>();'].map(inClass),
+			...['class C<T> {}', 'interface I<in T, out U> {}'].map(line)
+		],
+		reshapes: [{ kind: 'argument', in: 'argument_list', by: 'argument' }]
 	},
 	{
 		grammar: 'csharp',
@@ -824,7 +849,8 @@ const DIFFERENTIALS: readonly Differential[] = [
 		reads: [
 			'let x: A.B;', 'let x: A.B.C<D>;', 'class C extends A.B<D> {}', 'class C implements A.B {}', 'interface I extends A.B {}', 'let x = y as A.B;',
 			'import x = a.b;', 'enum E { A = B.C }'
-		].map(line)
+		].map(line),
+		reshapes: [{ kind: 'generic_type', in: 'extends_clause' }, { kind: 'member_expression', in: 'extends_clause' }]
 	},
 	{
 		grammar: 'typescript',

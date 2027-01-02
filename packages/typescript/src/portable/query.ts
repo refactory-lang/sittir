@@ -1959,7 +1959,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 298:
 			case 312:
 			case 325:
-			case 475:
 			case 507:
 			case 508:
 				switch (slot) {

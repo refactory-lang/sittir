@@ -2128,7 +2128,13 @@ export function buildModuleBlock$data(
 }
 
 export function buildImportAttributeElements$data(
-	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
+	elements: NonEmptyArray<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
+	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ImportAttributeElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'ImportAttributeElements.items', 'a built Pair');

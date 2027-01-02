@@ -15,3 +15,5 @@ export const byString = ir.importAttributeElements(ir.pair({ key: value, value }
 export const byNumber = ir.importAttributeElements(ir.pair({ key: ir.number('1'), value }));
 // @ts-expect-error tsc refuses a computed name there too
 export const byComputedName = ir.importAttributeElements(ir.pair({ key: ir.computedPropertyName(ir.identifier('k')), value }));
+// @ts-expect-error its value is a string: tsc refuses another expression (TS2858)
+export const ofNumber = ir.importAttributeElements(ir.pair({ key: ir.identifier('type'), value: ir.number('1') }));

@@ -6,7 +6,11 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type Pair$475 = { readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String };
+export type Pair$475 = {
+	readonly $type: TSKindId.Pair;
+	readonly key: () => T.Identifier | T.String;
+	readonly value: () => T.String;
+};
 
 export type CallSignature$482 = {
 	readonly $type: TSKindId.CallSignature;
@@ -18420,13 +18424,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				  >;
 			readonly $arms: {
 				readonly pair$475: V.Form<
-					'value',
+					never,
 					never,
 					{
 						readonly key:
 							| V.Read<TypeScriptMap, 'identifier.simple'>
 							| V.Text<TypeScriptMap, 'identifier.simple'>
 							| V.Read<TypeScriptMap, 'literal.string'>;
+						readonly value: V.Read<TypeScriptMap, 'literal.string'>;
 					}
 				>;
 				readonly pair: V.Form<
