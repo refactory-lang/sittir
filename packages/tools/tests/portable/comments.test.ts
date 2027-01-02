@@ -716,3 +716,37 @@ describe.each(['arena', 'object'] as const)('a commented structure built in an e
 		expect(String(edited)).toContain('// n');
 	});
 });
+
+describe.each(['arena', 'object'] as const)('comments handed on by two nodes keep their order, and an edit takes what a build takes, in %s storage', (nodeStorage) => {
+	const engines = new Map<string, any>();
+	beforeAll(async () => {
+		for (const grammar of ['python', 'csharp']) engines.set(grammar, await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage }));
+	});
+	afterAll(() => engines.forEach((engine) => engine[Symbol.dispose]()));
+
+	const rebuild = (source: string): string => {
+		const python = engines.get('python');
+		return String(python.render(python.build.file(python.parse(source))));
+	};
+
+	it.each([
+		['def f():\n    pass  # FIRST\n    # LAST\n', 'def f():\n    pass # FIRST\n# LAST\n'],
+		['if x:\n    pass  # noqa\n    # last\ny\n', 'if x:\n    pass # noqa\n# last\ny\n'],
+		['if x:\n    pass  # noqa\n    # last\nelse:\n    y\n', '# noqa\n# last\nif x:\n    pass\nelse:\n    y\n'],
+		['if x:\n    pass\nelif y:  # head\n    # first\n    a  # tail\n', 'if x:\n    pass\nelif y:\n    # head\n    # first\n    a # tail\n'],
+		['if x:\n    g()  # noqa\n    # last\ny\n', 'if x:\n    g() # noqa\n    # last\ny\n']
+	])('writes the comments of %j in their order', (source, written) => {
+		expect(rebuild(source)).toBe(written);
+	});
+
+	it('edits in a parsed statement whose comment a node takes only after its opening part', () => {
+		const csharp = engines.get('csharp');
+		const source = 'class C { string M() { return $"X{ /* keep */ 1}"; } }\n';
+		const statement = csharp.parse(source).statements[0].members[0].statements[0];
+		const method = csharp.build.declaration.member.method(csharp.parse('class C { void M() { } }\n').statements[0].members[0]);
+		method.$update((draft: any, drafting: any) => {
+			draft.body.statements.push(drafting.statement.return(statement));
+		});
+		expect(String(method)).toContain('$"X{ /* keep */1}"');
+	});
+});

@@ -306,11 +306,18 @@ const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comm
 	return found;
 };
 
-const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): (() => void) => {
+type Place = 'start' | 'end' | 'ahead';
+
+const leadingAhead = new WeakMap<Structured, number>();
+
+const attach = (to: Structured, side: Side, comments: readonly unknown[], place: Place): (() => void) => {
 	const trivia = (to.$trivia ??= {});
 	const held = trivia[side] ?? [];
-	trivia[side] = outside ? [...comments, ...held] : [...held, ...comments];
+	const ahead = leadingAhead.get(to) ?? 0;
+	if (place === 'ahead') leadingAhead.set(to, ahead + comments.length);
+	trivia[side] = held.toSpliced(place === 'start' ? 0 : place === 'end' ? held.length : ahead, 0, ...comments);
 	return () => {
+		if (place === 'ahead') leadingAhead.set(to, (leadingAhead.get(to) ?? 0) - comments.length);
 		const left = to.$trivia?.[side]?.filter((comment) => !comments.includes(comment)) ?? [];
 		if (left.length > 0) to.$trivia![side] = left;
 		else delete to.$trivia?.[side];
@@ -340,7 +347,7 @@ const takeUnitComments = (node: object, holder: Structured, isComment: (kind: nu
 		for (const side of UNIT_SIDES) {
 			if (unit[side] === undefined) continue;
 			const comments = commentViews(unitSideRead(node, handleOf(node)!, unit.slot, unit.item, side), isComment);
-			if (comments.length > 0) attach(holder, side, comments.map(read), false);
+			if (comments.length > 0) attach(holder, side, comments.map(read), 'end');
 		}
 	}
 };
@@ -371,22 +378,20 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 			const beside = items.length > 1 ? besideOf(items, at, around) : around;
 			takeBack(item);
 			const comments = unlent(item, ownCommentsOn(item, isComment));
-			if (comments !== undefined) {
-				const undone: (() => void)[] = [];
-				if (comments.leading !== undefined) {
-					const first = edgeShown(item, 0);
-					const [to, side, outside] = first !== undefined ? ([first, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
-					undone.push(attach(to, side, comments.leading.map(read), outside));
-				}
-				if (comments.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), false));
-				if (comments.trailing !== undefined) {
-					const last = edgeShown(item, -1);
-					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, atEnd ? 'trailing' : 'leading', false] as const);
-					undone.push(attach(to, side, comments.trailing.map(read), outside));
-				}
-				takenFrom.set(item, undone);
+			const undone: (() => void)[] = [];
+			if (comments?.leading !== undefined) {
+				const first = edgeShown(item, 0);
+				const [to, side, place] = first !== undefined ? ([first, 'leading', 'ahead'] as const) : beside.before !== undefined ? ([beside.before, 'trailing', 'end'] as const) : ([holder, 'leading', 'end'] as const);
+				undone.push(attach(to, side, comments.leading.map(read), place));
 			}
+			if (comments?.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), 'end'));
 			takeConsumed(item, holder, isComment, read, beside, atEnd);
+			if (comments?.trailing !== undefined) {
+				const last = edgeShown(item, -1);
+				const [to, side, place] = last !== undefined ? ([last, 'trailing', 'end'] as const) : beside.after !== undefined ? ([beside.after, 'leading', 'ahead'] as const) : ([holder, atEnd ? 'trailing' : 'leading', 'end'] as const);
+				undone.push(attach(to, side, comments.trailing.map(read), place));
+			}
+			if (comments !== undefined) takenFrom.set(item, undone);
 		}
 	}
 };
@@ -409,7 +414,7 @@ export const commented = <T>(node: { readonly $type: number }, result: T, isComm
 	const own = commentsOn(node, isComment);
 	if (own !== undefined) {
 		const taken = lent.get(node);
-		for (const side of TRIVIA_SIDES) if (own[side] !== undefined && taken?.has(side) !== true) attach(result, side, own[side].map(readComment), side === 'leading');
+		for (const side of TRIVIA_SIDES) if (own[side] !== undefined && taken?.has(side) !== true) attach(result, side, own[side].map(readComment), side === 'leading' ? 'start' : 'end');
 		for (const { wrapper, sides } of lentTo.get(node) ?? []) lent.set(wrapper, new Set([...(lent.get(wrapper) ?? []), ...sides]));
 	}
 	shownAs.set(node, result);
