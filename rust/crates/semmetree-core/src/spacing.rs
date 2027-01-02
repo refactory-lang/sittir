@@ -2168,7 +2168,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// whether it held one, and writes nothing where it does not.
     fn try_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
         use crate::render::SideEntries;
-        let spaced = self.seam.is_some() && !self.payload_text(self.held_payload()).is_empty();
+        // A held comment stands a space from the code before it: the one the
+        // waiting seam writes, or, with no seam waiting, as behind copied
+        // source, one of its own.
+        let spaced = match self.seam {
+            Some(_) => !self.payload_text(self.held_payload()).is_empty(),
+            None => !self.last.is_some_and(char::is_whitespace),
+        };
         let Some(mut comment) = self.comment_to_hold(render)? else {
             return Ok(false);
         };

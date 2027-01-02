@@ -56,6 +56,12 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 		expect(String(py.build.ifStatement({ condition: py.build.identifier('x'), consequence: body as never }).$render())).toBe('if x: # c\n    foo\n    bar\n');
 	});
 
+	it('stands behind the `:` of a parsed block, whose lines stay where they stood', () => {
+		const root = py.parse('if a:\n    x = 1\n    foo()\n') as any;
+		root.statements()[0].consequence().$update((draft: any) => void draft.$trivia.leading.push('# c'));
+		expect(String(root.$render())).toBe('if a: # c\n    x = 1\n    foo()\n');
+	});
+
 	it('is written on the first line of a statement over several lines', () => {
 		expect(commented('x = y + [\n    1,\n]\n', 'y', 'leading', '# c')).toBe('x = y + [ # c\n    1,\n]\n');
 	});
