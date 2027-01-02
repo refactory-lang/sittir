@@ -1864,7 +1864,7 @@ The cached native engine the read-render-parse check uses. Its parses adopt each
 
 ### `packages/tools/src/validate/common.ts::LoadedNodeModel::admitsOnlyWhitespace`
 
-The kinds whose pattern leaf the node model stamps `admitsOnlyWhitespace` (`compiler/model/line-endings.ts::admitsOnlyWhitespace`, from the rule tree-sitter sees). Empty when the grammar has no node model.
+The kinds whose pattern leaf or line-break token the node model stamps `admitsOnlyWhitespace` (`compiler/model/line-endings.ts::admitsOnlyWhitespace`, from the rule tree-sitter sees). Empty when the grammar has no node model.
 
 ### `packages/tools/src/validate/common.ts::disposeBuilt`
 

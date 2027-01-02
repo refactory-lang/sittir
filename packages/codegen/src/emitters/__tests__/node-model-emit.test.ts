@@ -6,6 +6,7 @@ import {
 	AssembledList,
 	AssembledNonterminal,
 	AssembledPattern,
+	AssembledPunctuation,
 	type AssembledNode,
 	type SeparatedListElementRule
 } from '../../compiler/model/node-map.ts';
@@ -29,20 +30,22 @@ describe('node-model emitter', () => {
 				{ displayUnions }
 			)
 		);
-	it("stamps a pattern leaf that admits only the grammar's whitespace, and no other", () => {
+	it("stamps a pattern leaf or a fixed token that admits only the grammar's whitespace, and no other", () => {
 		const lineEndings = admittedLineEndings({ name: 'lines', rules: {}, extras: [{ type: PATTERN, value: '\\s' }] }, null);
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables((kindEntries) =>
 			({
 				...makeNodeMapWith(
 				new Map<string, AssembledNode>([
 					['line_end', new AssembledPattern('line_end', { type: PATTERN, value: '\\n+' }, { kindEntries })],
-					['name', new AssembledPattern('name', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
+					['name', new AssembledPattern('name', { type: PATTERN, value: '[a-z]+' }, { kindEntries })],
+					['line_break', new AssembledPunctuation('line_break', { type: STRING, value: '\n' }, { kindEntries })],
+					['semi', new AssembledPunctuation('semi', { type: STRING, value: ';' }, { kindEntries })]
 				])),
 				lineEndings
 			})
 		);
 		const stamped = Object.fromEntries(buildNodeModel(nodeMap, generatedIdTables).nodes.map((node) => [node.kind, 'admitsOnlyWhitespace' in node ? node.admitsOnlyWhitespace : undefined]));
-		expect(stamped).toEqual({ line_end: true, name: undefined });
+		expect(stamped).toEqual({ line_end: true, name: undefined, line_break: true, semi: undefined });
 	});
 	it('serializes the canonical display family without deriving aliases again', () => {
 		const { nodeMap, generatedIdTables } = patternNodes(['string_content', 'raw_string_literal_content']);

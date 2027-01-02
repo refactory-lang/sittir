@@ -13,6 +13,7 @@ import { wrapperChainOfSlot } from './wrapper-chain.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
+import { spellsLineBreak } from './trivia.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves, kindsRefusingBareNodes } from './from.ts';
 import { stampBareRoutes } from './bare-text.ts';
@@ -155,7 +156,9 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 			elementSeats: elementSeatsOf(node, seatAt),
 			layout: nodeMap.layout.has(kind),
 			anon: findKindEntry(kindEntries, kind)?.anon === true,
-			admitsOnlyWhitespace: node.modelType === 'pattern' && node.pattern !== undefined && admitsOnlyWhitespace(node.pattern, lineEndingsOf(nodeMap).whitespace)
+			admitsOnlyWhitespace:
+				(node.modelType === 'pattern' && node.pattern !== undefined && admitsOnlyWhitespace(node.pattern, lineEndingsOf(nodeMap).whitespace)) ||
+				spellsLineBreak(nodeMap, findKindEntry(kindEntries, kind))
 		});
 	}
 	stampSlotFactoryFacts(nodeMap, factory);

@@ -181,6 +181,11 @@ impl KindFlags {
     /// its slots (`NodeLayout::text`, a parsed record's `SideRecord::at`),
     /// which is what it prints until a slot of it changes.
     pub const KEEPS_TEXT: Self = Self(1 << 8);
+    /// A token whose fixed text is a line break (go's `line_break`), which
+    /// its template writes as the gap it stands for: a parsed unit of it,
+    /// holding no bytes of its source, writes the break as its text, so a
+    /// render that ends there keeps it as the source's bytes would be kept.
+    pub const SPELLS_LINE_BREAK: Self = Self(1 << 9);
 
     /// Whether the set holds any flag of `other`.
     #[must_use]

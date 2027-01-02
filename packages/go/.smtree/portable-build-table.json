@@ -35518,7 +35518,8 @@
 		}
 	},
 	"admitsOnlyWhitespace": [
-		2
+		2,
+		89
 	],
 	"features": [
 		"AnnotatedConstants",
