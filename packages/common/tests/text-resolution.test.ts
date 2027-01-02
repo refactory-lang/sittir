@@ -65,7 +65,8 @@ const arenaOf = (): Arena =>
 				query: { descendants: never, planHolds: never },
 				snapshotLayouts: never,
 				slotLayouts: never,
-				slotSeparator: never
+				slotSeparator: never,
+				sideOwners: never
 			},
 			never
 		),

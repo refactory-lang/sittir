@@ -27,6 +27,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		t, id, dot, call, str, num, binary, paren, ternary, ret, block, when, constant, constantOf, lambda, not, or, and, value, fromPaths, fixed, kindIn, valueKind, valueIn, kindSetFunctions, kindsReading, rowOf, slotFacts, single, directRead, scoped,
 		readingList, slotRead, itemsIn, listOf, textOf, anchored, planOf, reachedBy, rootFactsOf, spread, strings, numbers, object, pair, heldOrEmpty, optional, itemKind, moduleOf
 	} = readKitOf(builders, input, input.imports, pin, kinds);
+	const commentKinds = [...new Set(input.arms.flatMap((arm) => (arm.path === 'comment' || arm.path.startsWith('comment.') ? [arm.kind] : [])))].sort((a, b) => a - b);
 	const onlyPath = (kind: number): string | undefined => onlyPathOf(input.entries[kind] ?? []);
 	const pathOf = (kind: number, at: string): Primary => {
 		const only = onlyPath(kind);
@@ -179,7 +180,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		for (const [kind, text] of tokens) spelled = call(value('spelledToken'), spelled, num(kind), str(text));
 		const leaves = [...new Set(route.seats.flatMap((seat) => (seat.pattern === undefined || (seat.texts ?? []).length === 0 ? [] : [seat.texts!.join(',')])))];
 		if (leaves.length > 1) throw new Error(`portable projection: slot ${route.name} takes two different text leaves (${leaves.join(' and ')}), which the reader doesn't generate yet`);
-		if (leaves.length === 1) spelled = call(value('leafText'), spelled, numbers(leaves[0]!.split(',').map(Number)));
+		if (leaves.length === 1) spelled = call(value('leafText'), spelled, numbers(leaves[0]!.split(',').map(Number)), ...(commentKinds.length === 0 ? [] : [id('isComment')]));
 		const contents = new Map(route.seats.flatMap((seat) => Object.entries(seat.contents ?? {})));
 		for (const [kind, accessor] of contents) {
 			const read = call(value('contentText'), id('held'), directRead('held', Number(kind), accessor));
@@ -464,6 +465,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			body.push(ret(keep(reason('scalar'))));
 			return;
 		}
+		const rule = arm.commentText;
+		const bare = (text: Expression): Expression => (rule === undefined ? text : call(value('betweenMarks'), text, str(rule.mark ?? ''), rule.lineEnd === true ? t.true : t.false));
 		if (built.content !== undefined) {
 			const content = built.content;
 			const { statements, last } = hopsOf(content, 'node', arm.kind, 'content');
@@ -473,10 +476,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const opened = seatKeysOf(pendingSeatsOf(content.seats)).length === 0 ? present : seatedValue(present, content, arm.kind);
 			const texts = call(dot(call(value('asList'), opened), 'map'), lambda(call(value('valueText'), id('item'), fixed()), 'item'));
 			body.push(constant('content_texts', closers.length === 0 ? texts : t.array(spread(texts), spread(closerTextsOf(arm.kind, closers)))));
-			body.push(ret(ternary(call(dot(id('content_texts'), 'every'), lambda(binary(id('text'), '!==', id('undefined')), 'text')), object(pair('$path', str(arm.path)), pair('$value', call(dot(id('content_texts'), 'join'), str('')))), keep(reason('text')))));
+			body.push(ret(ternary(call(dot(id('content_texts'), 'every'), lambda(binary(id('text'), '!==', id('undefined')), 'text')), object(pair('$path', str(arm.path)), pair('$value', bare(call(dot(id('content_texts'), 'join'), str(''))))), keep(reason('text')))));
 			return;
 		}
-		const spelledText = (text: Expression) => call(value('spelledText'), id('node'), text, id('mode'), arm.textBuilt ? t.true : t.false, str(arm.path), id('carried'));
+		const spelledText = (text: Expression) => call(value('spelledText'), id('node'), bare(text), id('mode'), arm.textBuilt ? t.true : t.false, str(arm.path), id('carried'), ...(commentKinds.length === 0 ? [] : [id('isComment')]));
 		if (built.scalar === undefined) {
 			body.push(constant('own', call(value('nodeText'), id('node'))));
 			body.push(when(binary(id('own'), '!==', id('undefined')), ret(spelledText(id('own')))));
@@ -807,8 +810,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				);
 			if (container.held.length === 0) {
 				const pending = containerSeatsOf(container.seats);
-				body.push(constant('opened', call(id(openerOf(pending, [container.kind], container.kind)), id('node'))));
-				body.push(constant('found', ternary(or([binary(id('opened'), '===', value('unfit')), call(dot(id('Array'), 'isArray'), id('opened'))]), id('undefined'), id('opened'))));
+				body.push(constant('opened', call(value('openedOr'), id('node'), id(openerOf(pending, [container.kind], container.kind)))));
+				body.push(constant('found', ternary(or([binary(id('opened'), '===', id('node')), call(dot(id('Array'), 'isArray'), id('opened'))]), id('undefined'), id('opened'))));
 				body.push(constant('unwrapped', ternary(binary(id('found'), 'instanceof', value('Carrying')), dot(id('found'), 'element'), id('found'))));
 				body.push(constant('seated', ternary(binary(id('found'), '===', id('undefined')), id('undefined'), spellingOf(unwrapping, id('unwrapped')))));
 				const unread = unreadSlot(unreadInContainer(container.kind, pending), (accessor) => slotRead('node', container.kind, accessor));
@@ -908,7 +911,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const kept_ = ret(call(value('kept'), id('node'), object(pair('reason', id('blocked'))), id('carried')));
 			guards.push(
 				constant('blocked', blocked),
-				...(input.tokens[kind] === undefined ? [when(binary(id('blocked'), '===', str('opaque')), opaqueError(input.kindNames[kind] ?? `kind ${kind}`))] : []),
+				...(input.tokens[kind] === undefined && !commentKinds.includes(kind) ? [when(binary(id('blocked'), '===', str('opaque')), opaqueError(input.kindNames[kind] ?? `kind ${kind}`))] : []),
 				when(binary(id('blocked'), '!==', id('undefined')), kept_)
 			);
 		});
@@ -976,7 +979,16 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const settledBy = (at: Expression, result: Expression) => call(value('settled'), at, result, id('carried'), ...(throughCases.length === 0 ? [] : [id('readThrough')]));
 	const isWrapper = (): Operand => paren(kindIn(dot(id('node'), '$type'), wrappers));
 	const dispatched = (node: Expression) => call(id('dispatchNode'), node, id('container'), id('held'), id('carried'), id('mode'), id('fold'), id('extra'));
-	const settledNode = settledBy(id('node'), dispatched(call(value('handed'), id('node'))));
+	const settledRead = () => settledBy(id('node'), dispatched(call(value('handed'), id('node'))));
+	const builtAsPlainObject = [...armsByKind].flatMap(([kind, arms]) => (arms.every(({ arm }) => arm.builder === undefined && arm.seated === 'config') ? [kind] : [])).sort((a, b) => a - b);
+	const commentedRead = () => call(value('commented'), id('node'), settledRead(), id('isComment'), id('read'), id('carried'));
+	const settledNode =
+		commentKinds.length === 0
+			? settledRead()
+			: builtAsPlainObject.length === 0
+				? commentedRead()
+				: ternary(paren(kindIn(dot(id('node'), '$type'), builtAsPlainObject)), settledRead(), commentedRead());
+	const commentTest = commentKinds.length === 0 ? [] : [constant('isComment', lambda(kindIn(id('kind'), commentKinds), 'kind'))];
 	const readNode = constant(
 		'readNode',
 		lambda(
@@ -1062,7 +1074,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(call(value('withRead'), t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: answered })), 'node', 'carried')) });
 
 	return {
-		root: moduleOf([...kindSetFunctions, ...foldFunctions, readOnly, ...facetStatements, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...unreadFunctions, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readThrough, dispatchNode, readNode, readId, readAny, ...(kindsAlone.length === 0 ? [] : [readAlone]), project], input.retain),
+		root: moduleOf([...kindSetFunctions, ...foldFunctions, readOnly, ...facetStatements, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...unreadFunctions, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, ...commentTest, readThrough, dispatchNode, readNode, readId, readAny, ...(kindsAlone.length === 0 ? [] : [readAlone]), project], input.retain),
 		diagnostics
 	};
 }

@@ -58,8 +58,8 @@ describe('the portable round trip', () => {
 	});
 
 	it('counts a differing tree that loses a token or gains one, though the two read as one structure', async () => {
-		const python = await runPortableRoundTrip('python', [{ name: 'comment', source: 'x = 1  # one\n' }]);
-		expect(python).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'comment', stage: 'ast' }] });
+		const python = await runPortableRoundTrip('python', [{ name: 'empty bases', source: 'class A():\n    pass\n' }]);
+		expect(python).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'empty bases', stage: 'ast' }] });
 		const rust = await runPortableRoundTrip('rust', [{ name: 'crate visibility', source: 'crate mod foo;\n' }]);
 		expect(rust).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'crate visibility', stage: 'ast' }] });
 	});

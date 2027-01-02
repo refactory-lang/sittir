@@ -37,6 +37,13 @@ const sameRead = (a: unknown, b: unknown): boolean => {
 	return a === b;
 };
 
+const readAsInItsFile = (alone: unknown, inFile: unknown): boolean => {
+	if (typeof alone !== 'object' || alone === null || typeof inFile !== 'object' || inFile === null || hasKind(alone) || hasKind(inFile)) return sameRead(alone, inFile);
+	const { $trivia: own = {}, ...rest } = alone as Record<string, unknown> & { readonly $trivia?: Record<string, readonly unknown[]> };
+	const { $trivia: around = {}, ...inRest } = inFile as Record<string, unknown> & { readonly $trivia?: Record<string, readonly unknown[]> };
+	return sameRead(rest, inRest) && Object.entries(own).every(([side, comments]) => comments.every((comment) => around[side]?.some((found) => sameRead(comment, found)) === true));
+};
+
 const firstDifference = (a: unknown, b: unknown, kindName: (kind: number) => string | undefined, at = ''): string | undefined => {
 	if (sameRead(a, b)) return undefined;
 	if (Array.isArray(a) && Array.isArray(b)) {
@@ -294,7 +301,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 						continue;
 					}
 					projected += 1;
-					if (!sameRead(alone, reached.get(node)!.result)) differing.set(kind, (differing.get(kind) ?? 0) + 1);
+					if (!readAsInItsFile(alone, reached.get(node)!.result)) differing.set(kind, (differing.get(kind) ?? 0) + 1);
 				}
 			}
 		}

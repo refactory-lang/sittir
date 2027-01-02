@@ -9,6 +9,17 @@ export function refuseInnerSide(facts: TriviaFacts, kind: string): void {
 	if (!facts.innerKinds.has(kind)) throw new Error(`trivia: ${kind} has no inner site; attach to a child with leading/trailing`);
 }
 
+export function refuseUnreadableComments(facts: TriviaFacts, refused: readonly number[], kind: number, side: 'leading' | 'trailing', entries: readonly unknown[]): void {
+	if (refused.length === 0) return;
+	const name = (type: number): string => facts.kindName(type) ?? String(type);
+	for (const entry of entries) {
+		const comment = typeof entry === 'number' ? entry : isNode(entry) ? entry.$type : undefined;
+		if (typeof comment !== 'number' || !refused.includes(comment)) continue;
+		const place = side === 'leading' ? 'before' : 'after';
+		throw new TypeError(`trivia: ${name(kind)} holds no comment of the kind ${name(comment)} ${place} it: there the text would not be read as a comment. Set it beside a node further out instead`);
+	}
+}
+
 export function triviaEntryOf(item: unknown, handle: EngineHandle): TriviaEntry {
 	const facts: TriviaFacts = handle.trivia ?? handle.current.trivia;
 	if (typeof item === 'string') return textEntryOf(item, facts);
