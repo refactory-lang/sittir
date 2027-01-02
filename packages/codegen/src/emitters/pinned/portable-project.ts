@@ -636,6 +636,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		};
 		const heldOwners = (name: string) => routes.filter((route) => route.name === name);
 		const inline = built.scalar !== undefined || hasFallback || joinedNames.size > 0;
+		if (own.some((fact) => routes.some((route) => route.name === fact.slot && route.seats.some((seat) => seat.within?.some((container) => container.flatten === true) === true))))
+			throw new Error(`portable projection: an item of ${arm.path}'s own list states what it is, and one item there may hold several, so the reader doesn't generate it yet`);
 		if (inline && own.length > 0) throw new Error(`portable projection: an item of ${arm.path}'s own list states what it is, beside slots it reads by several routes, so the reader doesn't generate it yet`);
 		if (inline) section(allNames, body, routeMembers, absent, true);
 		else {

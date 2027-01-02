@@ -9,6 +9,10 @@
 // compared with the ones a parse of the whole print spans. C# reads `nameof(…)`
 // as another form than a call of any other name, so that name is not the one
 // edited.
+//
+// A step that compares a text in its value with one in the node is asked of each
+// kind of value with the places one and two steps into it, against some of the
+// node's own slots, empty ones included.
 import { expect, it } from 'vitest';
 import type { QueryPlan, SlotSubject } from '@semmetree/types';
 import { createEngine } from '@semmetree/common';
@@ -29,13 +33,25 @@ import { slotRowsOf } from '@semmetree/model/slot-rows';
 const ANCHORS = [undefined, 'first', 'last', 'only', 'rest'] as const;
 const PLACES = [undefined, 0, 1, -1, -2] as const;
 const TEXTS_ASKED = 4;
+const PLACES_COMPARED = 3;
 
 const quoted = (text: string): string => text.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
 
-function plansOf(slot: SlotSubject, subjects: readonly PlanSubjects[], slotsOf: (kind: number) => readonly SlotSubject[]): readonly QueryPlan[] {
+const typesAt = (subjects: readonly PlanSubjects[], slot: SlotSubject): readonly number[] => [...new Set(subjects.flatMap((held) => held.types!(slot)))];
+
+/** Steps into `slot` that compare a place in its values with some of the node's slots, other ones for each place. */
+function comparingPlansOf(slot: SlotSubject, subjects: readonly PlanSubjects[], slotsOf: (kind: number) => readonly SlotSubject[], own: readonly SlotSubject[]): readonly QueryPlan[] {
+	const held = subjects.flatMap((subject) => subject.children!(slot).flatMap((child) => child ?? []));
+	const places = typesAt(subjects, slot).slice(0, TEXTS_ASKED).flatMap((type) => slotsOf(type).flatMap((below): (readonly SlotSubject[])[] => [[below], ...typesAt(held, below).slice(0, 1).flatMap((inner) => slotsOf(inner).map((deeper) => [below, deeper]))]));
+	return places.flatMap((item, i) =>
+		Array.from({ length: Math.min(PLACES_COMPARED, own.length) }, (_, j): QueryPlan => ({ op: 'child', ...slot, of: { op: 'and', of: [] }, same: { item, node: [own[(i + j) % own.length]!] } }))
+	);
+}
+
+function plansOf(slot: SlotSubject, subjects: readonly PlanSubjects[], slotsOf: (kind: number) => readonly SlotSubject[], own: readonly SlotSubject[]): readonly QueryPlan[] {
 	const texts = [...new Set(subjects.flatMap((held) => held.texts(slot)))].slice(0, TEXTS_ASKED);
 	const counts = [...new Set([0, 1, ...subjects.flatMap((held) => held.count!(slot) ?? [])])];
-	const types = [...new Set(subjects.flatMap((held) => held.types!(slot)))];
+	const types = typesAt(subjects, slot);
 	const inner = types.slice(0, TEXTS_ASKED).flatMap((type): QueryPlan[] => [
 		{ op: 'is', self: true, types: [type] },
 		{ op: 'not', of: { op: 'is', self: true, types: [type] } },
@@ -60,6 +76,7 @@ function plansOf(slot: SlotSubject, subjects: readonly PlanSubjects[], slotsOf: 
 				...inner.map((of): QueryPlan => ({ op: 'child', ...place, of }))
 			];
 		}),
+		...comparingPlansOf(slot, subjects, slotsOf, own),
 		...ANCHORS.flatMap((anchor) => inner.map((of): QueryPlan => ({ op: 'child', ...slot, ...(anchor === undefined ? {} : { anchor }), of })))
 	];
 }
@@ -87,8 +104,9 @@ async function askingOf(grammar: string, nodeStorage: Storage) {
 		for (const [kind, places] of Map.groupBy(here.keys(), (at): number => here[at].$type)) {
 			const subjects = subjectsOf(places.map((at) => here[at]));
 			const addresses = places.map((at) => nodeAddressOf(there[at])!);
-			for (const [at, slot] of slotsOf(kind).entries()) {
-				for (const plan of plansOf(slot, subjects, slotsOf)) {
+			const own = slotsOf(kind);
+			for (const [at, slot] of own.entries()) {
+				for (const plan of plansOf(slot, subjects, slotsOf, own)) {
 					const native = tree.planHolds(addresses, plan, read);
 					subjects.forEach((held, i) => {
 						asked++;
@@ -102,7 +120,7 @@ async function askingOf(grammar: string, nodeStorage: Storage) {
 			}
 		}
 	};
-	return { engine, ask, differing, askedOf: () => asked };
+	return { engine, ask, subjectsOf, slots: hooks.slots, differing, askedOf: () => asked };
 }
 
 it.each(CASES)('%s, %s storage: Rust and JavaScript answer every condition on every slot alike', async (grammar, nodeStorage) => {
@@ -144,3 +162,25 @@ it.each(CASES)('%s, %s storage: an edited tree answers every condition as its pr
 	expect([...differing].slice(0, 20)).toEqual([]);
 	expect(askedOf()).toBeGreaterThan(0);
 }, 120_000);
+
+it.each(['object', 'arena'] as const)('a class and its decorators, %s storage: one decorator holds every test of a step, and its text is compared with the name', async (nodeStorage) => {
+	const { engine: opened, subjectsOf, slots } = await askingOf('typescript', nodeStorage);
+	using engine = opened;
+	const slotOf = (kind: number, accessor: string): SlotSubject => ({ slots: { [kind]: slotRowsOf(slots, kind).find(([name]) => name === accessor)![1] } });
+	const { ClassDeclaration, Decorator, QualifiedIdentifier } = engine.kinds;
+	const inPath = (of: QueryPlan): QueryPlan => ({ op: 'child', ...slotOf(Decorator, 'expression'), of });
+	const setter: QueryPlan = {
+		op: 'child',
+		...slotOf(ClassDeclaration, 'attributes'),
+		of: inPath({ op: 'eq', ...slotOf(QualifiedIdentifier, 'name'), text: 'setter' }),
+		same: { item: [slotOf(Decorator, 'expression'), slotOf(QualifiedIdentifier, 'qualifier')], node: [slotOf(ClassDeclaration, 'name')] }
+	};
+	const written = ['@b', '@b.setter', '@c.setter', '@b.other', '@a.b.setter', '@b.setter()'];
+	const lists = [[], ...written.map((one) => [one]), ...written.flatMap((one) => written.map((two) => [one, two])), ['@a', '@b.other', '@b.setter', '@c.setter']];
+	const root = engine.parse(lists.map((decorators) => `${[...decorators, 'class b {}'].join(' ')}\n`).join(''));
+	const classes = holdersOf(root).filter((node) => node.$type === ClassDeclaration);
+	const expected = lists.map((decorators) => decorators.includes('@b.setter'));
+	const native = treeOf(root)!.query!.planHolds(classes.map((node) => nodeAddressOf(node)!), setter, routeReadOf(root));
+	const answers = subjectsOf(classes).map((held) => holds(setter, held));
+	expect({ native, answers }).toEqual({ native: expected, answers: expected });
+});
