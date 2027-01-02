@@ -329,7 +329,8 @@ export class BaseRows {
 	}
 
 	noteItems(word: number, before: number, after: number, runs: readonly ItemRun[], formerOf: (item: number) => FormerValue | undefined, noted?: NotedRange): boolean {
-		if (before === after && runs.every(({ from, item }) => from === item)) return true;
+		const inPlace = before === after && runs.every(({ from, item }) => from === item);
+		if (inPlace && noted === undefined) return true;
 		const placeOf = oncePerItem((item): ItemPlace | undefined => {
 			const stood = this.#stoodAt(word, item)!;
 			const whole = this.#wholeAt(word, stood)?.span;
@@ -339,11 +340,13 @@ export class BaseRows {
 			return { start: found.range.start, end: found.range.end, node: found.node.start };
 		});
 		const list = this.#listAt(word) ?? wholeList(before, placeOf);
-		const kept = list === undefined ? undefined : keptItems(list.runs, runs, placeOf);
-		if (list === undefined || kept === undefined || kept.length === 0) return false;
+		if (list === undefined) return false;
+		if (noted !== undefined) noted.span = spanOver(noted.span, list.over);
+		if (inPlace) return true;
+		const kept = keptItems(list.runs, runs, placeOf);
+		if (kept === undefined || kept.length === 0) return false;
 		const stands = after === list.stood && kept.length === 1 && kept[0]!.length === after;
 		this.#putList(word, stands ? undefined : { ...list, length: after, runs: kept });
-		if (noted !== undefined) noted.span = spanOver(noted.span, list.over);
 		return true;
 	}
 
