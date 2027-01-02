@@ -41,9 +41,10 @@ describe.each(['object', 'arena'] as const)("exports read in tsc's shape and bui
 	});
 
 	it('builds an attribute from a string alone', () => {
-		const written = read('export * from "m" with { type: "json" };') as { readonly attributes: readonly Read[] };
-		const valued = (value: unknown) => runtime.build({ ...written, attributes: [{ ...written.attributes[0]!, value }] } as never);
-		expect(String(runtime.engine.render(valued(written.attributes[0]!.value) as never))).toBe('export * from "m" with { type: "json" };');
+		const written = read('export * from "m" with { type: "json" };');
+		const [attribute] = written.attributes as readonly Read[];
+		const valued = (value: unknown) => runtime.build({ ...written, attributes: [{ ...attribute!, value }] } as never);
+		expect(String(runtime.engine.render(valued(attribute!.value) as never))).toBe('export * from "m" with { type: "json" };');
 		expect(() => valued(1)).toThrow('element.pair.value');
 	});
 
