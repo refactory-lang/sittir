@@ -1093,7 +1093,7 @@ Refuses a kind that is no extra of the grammar, an `ERROR` excepted. A draft ask
 
 ### `packages/common/src/trivia-entry.ts::textEntryOf`
 
-A string as an entry. Whitespace names the whitespace kind spelled exactly so. Any other text is a comment's: where the grammar has several comment kinds told apart by how they open, text spelled in full is the kind it opens as, and other text is the content of the default kind.
+A string as an entry. Whitespace names the whitespace kind spelled exactly so. Any other text is a comment's: where the grammar has several comment kinds told apart by how they open, text spelled in full is the kind it opens as, and other text is the content of the default kind. A grammar whose facts bind no comment builder takes no comment text: the refusal says to pass a comment node, which its comment builders and a parse give.
 
 ### `packages/common/src/utils.ts::isEmptyNode`
 
