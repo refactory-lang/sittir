@@ -1,6 +1,6 @@
 import type { LanguageSlots } from '@semmetree/types';
-import { stripTypeScriptTypes } from 'node:module';
 import { describe, expect, it } from 'vitest';
+import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import type { QuerySlotInput } from '../inputs/utils.ts';
 import { slotsModule } from '../slots-module.ts';
 
@@ -14,7 +14,7 @@ const sign: readonly QuerySlotInput[] = [
 	{ accessor: 'key', slot: 1, storageKey: '_key', spellings: { and: '&&', '&': '&&', or: '||' } }
 ];
 
-const loaded = async (rows: Parameters<typeof slotsModule>[0]): Promise<LanguageSlots> => (await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(slotsModule(rows, [])))}`)) as LanguageSlots;
+const loaded = async (rows: Parameters<typeof slotsModule>[0]): Promise<LanguageSlots> => (await import(`data:text/javascript,${encodeURIComponent(stripTypes(slotsModule(rows, [])))}`)) as LanguageSlots;
 
 describe('the functions that answer for the slots of a kind', () => {
 	const functions = loaded([[PAIR, pair], [TWIN, pair], [SIGN, sign]]);
