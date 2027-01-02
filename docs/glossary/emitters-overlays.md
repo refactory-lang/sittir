@@ -448,7 +448,7 @@ For each build arm of a path and each of its forms, the slots that take a list a
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapArmsOf`
 
-The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, or as `V.Structure` where the slot reads no bare text (`ExactSet::structured`), a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the map states a form for each of them and the slot holds only some of the path's arms, or an arm of the path is picked by its holder. A builder takes such an arm apart from the path's others, so a slot that holds them all reads them apart too: a java constructor's body holds method calls (`f(x)`) and constructor calls (`<T>this(x)`), and one record of both would not say which of them takes type arguments, nor be the builder's input. `held` collects those reads by their text, and `namesOf` gives the same names per path a slot takes, which the build's item types use.
+The type of each thing a slot's exact set holds: a word path that reads as text as `V.Read` alone, which gives the word's structure, and with its `V.Text` and `V.Word` arms where a kind that is no word also reads as it; any other path as `V.Read`, `V.Text` or both, or as `V.Structure` where the slot reads no bare text (`ExactSet::structured`), a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the map states a form for each of them and the slot holds only some of the path's arms, or an arm of the path is picked by its holder. A builder takes such an arm apart from the path's others, so a slot that holds them all reads them apart too: a java constructor's body holds method calls (`f(x)`) and constructor calls (`<T>this(x)`), and one record of both would not say which of them takes type arguments, nor be the builder's input. `held` collects those reads by their text, and `namesOf` gives the same names per path a slot takes, which the build's item types use.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapArms::held`
 
@@ -523,6 +523,10 @@ The wrappers the portable map holds per path: for each slot, the kinds of the no
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapWrappersOf`
 
 Collects `MapWrappers` from the build table, through the seats the build itself places a built wrapper by (`kindsWithWrappers`), so the types and the run time take the same nodes. A kind that one of the slot's paths already builds is left out.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::wordArmOf`
+
+The map type of a word path's structure, `V.Word`, with the path's texts for a shared path.
 
 ### `packages/codegen/src/emitters/pinned/portable-build.ts::emitPortableBuild`
 
@@ -732,7 +736,7 @@ The nodes a route passes on its way to what it reads are checked too (`portable-
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::readKitOf`
 
-What the emitters of a grammar's portable read modules share: `codeKit` with constant folding, the import bookkeeping, kind sets of more than three kinds as shared `switch` functions, called in a test (`kindIn`) or named as one (`kindTest`), the slot reads, and query plans compiled into plain expressions over the value helpers. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
+What the emitters of a grammar's portable read modules share, with an optional `WrapRead` over every direct slot read: `codeKit` with constant folding, the import bookkeeping, kind sets of more than three kinds as shared `switch` functions, called in a test (`kindIn`) or named as one (`kindTest`), the slot reads, and query plans compiled into plain expressions over the value helpers. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
 
 A slot only a native reader reaches is read through `storedSlotRead`, which asks the node's storage for the reader, so the module imports no storage module and one module serves both storages.
 
@@ -744,6 +748,10 @@ The modules an emitted read module imports from: the value helpers, and, where i
 
 What a compiled test reads from: a node by its name in the emitted code, with its kind when that is known, or a list expression.
 
+### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::WrapRead`
+
+A hook on every direct slot read of a generated reader. It gets the holder's expression, its kind, the accessor and the read expression, and returns the expression to use. The portable projection uses it to give a word the comments beside it.
+
 ### `packages/codegen/src/emitters/pinned/portable-paths.ts::emitPortablePaths`
 
 Writes a grammar's path module: `fixedText`, and one `pathOf<Kind>` per kind whose nodes have to be tested. A function names the path of the first entry that holds and that no held entry refines, and binds a hold only where a pick needs it, so an early pick skips the later tests. The tests of one entry on one slot are one test over the slot's items; where several entries or kinds make the same one, it is one shared `holds<N>` function (rust's visibility tests, which some twenty item kinds make). The generated reader and the portable guards both classify through these functions.
@@ -751,6 +759,22 @@ Writes a grammar's path module: `fixedText`, and one `pathOf<Kind>` per kind who
 ### `packages/codegen/src/emitters/overlays/portable/id-paths.ts::idPathOf`
 
 The path a bare kind id reads as: the first of its entries that hold on the id's own kind and fixed text and that no held entry refines. An id shows no slot, so an entry whose test reads one is passed over (`classify.ts::decidesKindId`). It is decided at generation, since nothing about a bare id is left to test at run time.
+
+### `packages/codegen/src/emitters/overlays/portable/id-paths.ts::wordPathsOf`
+
+The words of a language: each kind that has a fixed text and a path of its own, keyed by kind id. A path that a kind without a fixed text also reads as is left out, because a name stays text. So is a kind with a read modifier: a bare `{ $path }` can't state the modifier, as with rust's `u8`.
+
+### `packages/codegen/src/emitters/overlays/portable/id-paths.ts::idPathsOf`
+
+Every kind that has a path by its id alone, with that path.
+
+### `packages/codegen/src/emitters/overlays/portable/id-paths.ts::WordType`
+
+What a map type needs to know about a word's path. `shared` means more than one word reads as the path, so the structure carries `$value`. `textToo` means a kind that is no word also reads as the path, so a place keeps its text arm beside the structure.
+
+### `packages/codegen/src/emitters/overlays/portable/id-paths.ts::wordTypesOf`
+
+The `WordType` of every word path, for the grammar map.
 
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 

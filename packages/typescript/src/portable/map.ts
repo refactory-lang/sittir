@@ -330,7 +330,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -344,10 +344,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -433,7 +433,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -448,10 +448,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -527,18 +527,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -567,7 +567,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'clause.case.switch': {
 			readonly labels:
-				| V.Text<TypeScriptMap, 'clause.case.label.default'>
+				| V.Word<'clause.case.label.default'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -627,7 +627,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -642,10 +642,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -745,7 +745,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -760,10 +760,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -786,7 +786,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
@@ -891,7 +891,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -906,10 +906,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -932,7 +932,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -1003,18 +1003,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -1094,18 +1094,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -1228,19 +1228,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -1333,7 +1333,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -1348,10 +1348,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -1374,7 +1374,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -1456,19 +1456,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -1615,7 +1615,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -1630,10 +1630,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -1656,7 +1656,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -1727,19 +1727,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -1856,7 +1856,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -1871,10 +1871,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -1897,7 +1897,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -1968,19 +1968,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -2078,7 +2078,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -2093,10 +2093,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -2119,7 +2119,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -2190,19 +2190,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -2319,7 +2319,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -2334,10 +2334,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -2360,7 +2360,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -2431,19 +2431,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -2560,7 +2560,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -2575,10 +2575,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -2601,7 +2601,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -2672,19 +2672,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -2773,19 +2773,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -2874,19 +2874,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -2975,19 +2975,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -3076,19 +3076,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -3177,19 +3177,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -3279,19 +3279,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -3362,19 +3362,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -3464,19 +3464,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -3566,19 +3566,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -3699,7 +3699,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -3714,10 +3714,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3740,7 +3740,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -3868,7 +3868,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -3883,10 +3883,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -3909,7 +3909,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -4018,7 +4018,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -4033,10 +4033,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -4059,7 +4059,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -4187,7 +4187,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -4202,10 +4202,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -4228,7 +4228,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -4356,7 +4356,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -4371,10 +4371,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -4397,7 +4397,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -4751,7 +4751,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -4766,10 +4766,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -4792,7 +4792,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -4899,7 +4899,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -4914,10 +4914,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -4940,7 +4940,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -5047,7 +5047,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -5062,10 +5062,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -5088,7 +5088,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -5195,7 +5195,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -5210,10 +5210,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -5236,7 +5236,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -5379,7 +5379,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -5393,10 +5393,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -5491,18 +5491,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -5581,7 +5581,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -5595,10 +5595,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -5694,18 +5694,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -5784,7 +5784,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -5798,10 +5798,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -5897,18 +5897,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -5987,7 +5987,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -6001,10 +6001,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -6081,18 +6081,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -6171,7 +6171,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -6185,10 +6185,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -6284,18 +6284,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -6374,7 +6374,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -6388,10 +6388,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -6487,18 +6487,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -6577,7 +6577,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -6591,10 +6591,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -6690,18 +6690,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -6780,7 +6780,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -6794,10 +6794,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -6893,18 +6893,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -6983,7 +6983,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -6997,10 +6997,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7077,18 +7077,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -7167,7 +7167,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -7181,10 +7181,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7280,18 +7280,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -7370,7 +7370,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -7384,10 +7384,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7483,18 +7483,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -7573,7 +7573,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -7587,10 +7587,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7686,18 +7686,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -7776,7 +7776,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -7790,10 +7790,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -7870,18 +7870,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -7960,7 +7960,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -7974,10 +7974,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -8073,18 +8073,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -8163,7 +8163,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -8177,10 +8177,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -8276,18 +8276,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -8366,7 +8366,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -8380,10 +8380,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -8478,18 +8478,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -8579,18 +8579,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -8661,18 +8661,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -8762,18 +8762,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -8863,18 +8863,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -8969,19 +8969,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -9074,7 +9074,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -9089,10 +9089,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -9115,7 +9115,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -9217,19 +9217,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -9322,7 +9322,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -9337,10 +9337,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -9363,7 +9363,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -9446,19 +9446,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -9551,7 +9551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -9566,10 +9566,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -9592,7 +9592,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -9694,19 +9694,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -9799,7 +9799,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -9814,10 +9814,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -9840,7 +9840,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -9942,19 +9942,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10047,7 +10047,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -10062,10 +10062,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -10088,7 +10088,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -10189,19 +10189,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10297,19 +10297,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10405,19 +10405,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10513,19 +10513,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10621,19 +10621,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10730,19 +10730,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10820,19 +10820,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -10929,19 +10929,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11038,19 +11038,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11146,19 +11146,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11255,19 +11255,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11345,19 +11345,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11454,19 +11454,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11563,19 +11563,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11671,19 +11671,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -11776,7 +11776,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -11791,10 +11791,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -11817,7 +11817,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -11919,19 +11919,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -12024,7 +12024,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -12039,10 +12039,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12065,7 +12065,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -12148,19 +12148,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -12253,7 +12253,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -12268,10 +12268,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12294,7 +12294,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -12396,19 +12396,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -12501,7 +12501,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -12516,10 +12516,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12542,7 +12542,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -12644,19 +12644,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -12749,7 +12749,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -12764,10 +12764,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -12790,7 +12790,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -12885,18 +12885,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -12975,7 +12975,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -12989,10 +12989,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13087,18 +13087,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -13188,18 +13188,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -13270,18 +13270,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -13371,18 +13371,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -13472,18 +13472,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -13573,18 +13573,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -13663,7 +13663,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -13677,10 +13677,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13757,18 +13757,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -13847,7 +13847,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -13861,10 +13861,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -13960,18 +13960,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -14050,7 +14050,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -14064,10 +14064,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14163,18 +14163,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -14253,7 +14253,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -14267,10 +14267,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14366,18 +14366,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -14456,7 +14456,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -14470,10 +14470,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14569,18 +14569,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -14659,7 +14659,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -14673,10 +14673,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14772,18 +14772,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -14862,7 +14862,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -14876,10 +14876,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -14975,18 +14975,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -15065,7 +15065,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -15079,10 +15079,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -15179,19 +15179,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -15264,18 +15264,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -15343,18 +15343,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -15420,18 +15420,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -15527,7 +15527,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -15542,10 +15542,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -15568,7 +15568,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -15674,7 +15674,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -15689,10 +15689,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -15715,7 +15715,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -15822,7 +15822,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -15837,10 +15837,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -15863,7 +15863,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -15966,7 +15966,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -15981,10 +15981,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16007,7 +16007,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -16095,7 +16095,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -16109,10 +16109,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16142,7 +16142,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -16196,18 +16196,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -16284,7 +16284,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 							| V.Read<TypeScriptMap, 'expression.member'>
 							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<TypeScriptMap, 'identifier.simple'>
 							| V.Text<TypeScriptMap, 'identifier.simple'>
 							| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -16357,7 +16357,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -16371,10 +16371,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16404,7 +16404,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -16458,18 +16458,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -16546,7 +16546,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 							| V.Read<TypeScriptMap, 'expression.member'>
 							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<TypeScriptMap, 'identifier.simple'>
 							| V.Text<TypeScriptMap, 'identifier.simple'>
 							| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -16619,7 +16619,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -16633,10 +16633,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16666,7 +16666,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -16720,18 +16720,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -16808,7 +16808,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 							| V.Read<TypeScriptMap, 'expression.member'>
 							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<TypeScriptMap, 'identifier.simple'>
 							| V.Text<TypeScriptMap, 'identifier.simple'>
 							| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -16881,7 +16881,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -16895,10 +16895,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -16928,7 +16928,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -16982,18 +16982,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -17070,7 +17070,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 							| V.Read<TypeScriptMap, 'expression.member'>
 							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<TypeScriptMap, 'identifier.simple'>
 							| V.Text<TypeScriptMap, 'identifier.simple'>
 							| V.Read<TypeScriptMap, 'literal.null.undefined'>
@@ -17143,7 +17143,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -17157,10 +17157,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -17232,18 +17232,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -17312,18 +17312,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -17532,18 +17532,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -17611,18 +17611,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -17687,18 +17687,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -17775,18 +17775,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -17865,7 +17865,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -17879,10 +17879,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18124,18 +18124,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -18214,7 +18214,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -18228,10 +18228,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18516,7 +18516,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -18530,10 +18530,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18696,7 +18696,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -18710,10 +18710,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -18788,18 +18788,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -18891,7 +18891,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -18905,10 +18905,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19004,7 +19004,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19018,10 +19018,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19116,7 +19116,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19130,10 +19130,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19229,7 +19229,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19243,10 +19243,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19342,7 +19342,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19356,10 +19356,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19455,7 +19455,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19469,10 +19469,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19568,7 +19568,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19582,10 +19582,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19681,7 +19681,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19695,10 +19695,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19794,7 +19794,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19808,10 +19808,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -19907,7 +19907,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -19921,10 +19921,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20020,7 +20020,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20034,10 +20034,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20133,7 +20133,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20147,10 +20147,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20246,7 +20246,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20260,10 +20260,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20359,7 +20359,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20373,10 +20373,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20472,7 +20472,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20486,10 +20486,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20585,7 +20585,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20599,10 +20599,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20698,7 +20698,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20712,10 +20712,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20804,7 +20804,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20818,10 +20818,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -20910,7 +20910,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -20924,10 +20924,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21014,7 +21014,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21028,10 +21028,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21119,7 +21119,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21133,10 +21133,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21222,7 +21222,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21236,10 +21236,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21328,7 +21328,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21342,10 +21342,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21431,7 +21431,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21445,10 +21445,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21537,7 +21537,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21551,10 +21551,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21640,7 +21640,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21654,10 +21654,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21746,7 +21746,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21760,10 +21760,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21849,7 +21849,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21863,10 +21863,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -21955,7 +21955,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -21969,10 +21969,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22058,7 +22058,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22072,10 +22072,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22164,7 +22164,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22178,10 +22178,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22267,7 +22267,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22281,10 +22281,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22373,7 +22373,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22387,10 +22387,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22476,7 +22476,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22490,10 +22490,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22582,7 +22582,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22596,10 +22596,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22685,7 +22685,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22699,10 +22699,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22791,7 +22791,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22805,10 +22805,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -22894,7 +22894,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -22908,10 +22908,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23000,7 +23000,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23014,10 +23014,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23103,7 +23103,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23117,10 +23117,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23209,7 +23209,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23223,10 +23223,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23312,7 +23312,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23326,10 +23326,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23418,7 +23418,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23432,10 +23432,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23521,7 +23521,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23535,10 +23535,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23627,7 +23627,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23641,10 +23641,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23730,7 +23730,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23744,10 +23744,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23836,7 +23836,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23850,10 +23850,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -23939,7 +23939,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -23953,10 +23953,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24045,7 +24045,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24059,10 +24059,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24148,7 +24148,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24162,10 +24162,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24254,7 +24254,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24268,10 +24268,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24357,7 +24357,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24371,10 +24371,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24463,7 +24463,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24477,10 +24477,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24566,7 +24566,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24580,10 +24580,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24672,7 +24672,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24686,10 +24686,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24775,7 +24775,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24789,10 +24789,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24881,7 +24881,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24895,10 +24895,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -24984,7 +24984,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -24998,10 +24998,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25090,7 +25090,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25104,10 +25104,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25193,7 +25193,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25207,10 +25207,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25299,7 +25299,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25313,10 +25313,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25403,7 +25403,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25417,10 +25417,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25509,7 +25509,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25523,10 +25523,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25612,7 +25612,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25626,10 +25626,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25718,7 +25718,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25732,10 +25732,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25821,7 +25821,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25835,10 +25835,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -25927,7 +25927,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -25941,10 +25941,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26030,7 +26030,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -26044,10 +26044,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26136,7 +26136,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -26150,10 +26150,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26239,7 +26239,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -26253,10 +26253,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26346,7 +26346,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -26360,10 +26360,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26393,7 +26393,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.call'>
 				| V.Read<TypeScriptMap, 'expression.call.construct'>
 				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
-				| V.Text<TypeScriptMap, 'expression.call.import'>
+				| V.Word<'expression.call.import'>
 				| V.Read<TypeScriptMap, 'expression.call.member'>
 				| V.Read<TypeScriptMap, 'expression.call.template'>
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
@@ -26402,13 +26402,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26481,18 +26481,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -26575,7 +26575,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -26589,10 +26589,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26630,13 +26630,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26708,18 +26708,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -26753,13 +26753,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -26831,18 +26831,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -26928,7 +26928,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -26942,10 +26942,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -27018,18 +27018,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -27064,13 +27064,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -27160,7 +27160,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -27174,10 +27174,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -27249,18 +27249,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -27342,7 +27342,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -27356,10 +27356,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -27431,18 +27431,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -27477,13 +27477,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -27572,7 +27572,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -27586,10 +27586,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -27661,18 +27661,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -27742,18 +27742,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -27931,7 +27931,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -27945,10 +27945,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28064,7 +28064,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -28078,10 +28078,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28167,7 +28167,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -28181,10 +28181,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28270,7 +28270,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -28284,10 +28284,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28369,19 +28369,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -28474,7 +28474,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -28489,10 +28489,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28515,7 +28515,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -28555,14 +28555,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28635,18 +28635,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -28683,13 +28683,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'expression.collection.object'>
 							| V.Read<TypeScriptMap, 'expression.function'>
 							| V.Read<TypeScriptMap, 'expression.member'>
-							| V.Text<TypeScriptMap, 'expression.meta'>
+							| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 							| V.Read<TypeScriptMap, 'expression.parenthesized'>
 							| V.Read<TypeScriptMap, 'expression.subscript'>
-							| V.Text<TypeScriptMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<TypeScriptMap, 'identifier.simple'>
 							| V.Text<TypeScriptMap, 'identifier.simple'>
-							| V.Text<TypeScriptMap, 'identifier.super'>
+							| V.Word<'identifier.super'>
 							| V.Read<TypeScriptMap, 'literal.boolean.false'>
 							| V.Read<TypeScriptMap, 'literal.boolean.true'>
 							| V.Read<TypeScriptMap, 'literal.null'>
@@ -28793,7 +28793,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -28808,10 +28808,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28900,7 +28900,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -28914,10 +28914,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -28996,19 +28996,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -29101,7 +29101,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -29116,10 +29116,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29142,7 +29142,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -29177,7 +29177,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.call'>
 				| V.Read<TypeScriptMap, 'expression.call.construct'>
 				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
-				| V.Text<TypeScriptMap, 'expression.call.import'>
+				| V.Word<'expression.call.import'>
 				| V.Read<TypeScriptMap, 'expression.call.member'>
 				| V.Read<TypeScriptMap, 'expression.call.template'>
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
@@ -29186,13 +29186,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29287,7 +29287,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -29302,10 +29302,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29394,7 +29394,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -29408,10 +29408,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29500,7 +29500,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -29515,10 +29515,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29556,13 +29556,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.collection.object'>
 				| V.Read<TypeScriptMap, 'expression.function'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29651,7 +29651,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -29665,10 +29665,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29756,7 +29756,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -29770,10 +29770,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29862,7 +29862,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -29876,10 +29876,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -29968,7 +29968,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -29982,10 +29982,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30074,7 +30074,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30088,10 +30088,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30180,7 +30180,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30194,10 +30194,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30286,7 +30286,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30300,10 +30300,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30392,7 +30392,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30406,10 +30406,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30498,7 +30498,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30512,10 +30512,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30603,7 +30603,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30617,10 +30617,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30709,7 +30709,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30723,10 +30723,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30815,7 +30815,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30829,10 +30829,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -30920,7 +30920,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -30934,10 +30934,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -31040,7 +31040,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -31055,10 +31055,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -31081,7 +31081,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -31168,7 +31168,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -31182,10 +31182,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -31220,7 +31220,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Unmapped<'typescript:private_property_identifier'>;
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
 				| 'this'
@@ -31494,7 +31494,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -31508,10 +31508,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -31703,7 +31703,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -31718,10 +31718,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -31744,7 +31744,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -31881,7 +31881,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'expression.unary.bitwise_not'>
@@ -31895,10 +31895,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32013,7 +32013,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32028,10 +32028,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32054,7 +32054,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -32154,7 +32154,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32169,10 +32169,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32195,7 +32195,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -32291,7 +32291,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32306,10 +32306,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32332,7 +32332,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
@@ -32417,7 +32417,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32432,10 +32432,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32454,7 +32454,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.regex'>
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| 'import.meta'
 				| 'new.target'
@@ -32523,7 +32523,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32538,10 +32538,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32631,7 +32631,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32646,10 +32646,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32668,7 +32668,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.regex'>
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'literal.string.interpolated'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| 'import.meta'
 				| 'new.target'
@@ -32752,7 +32752,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32767,10 +32767,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32793,7 +32793,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -32897,7 +32897,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -32912,10 +32912,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -32938,7 +32938,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -33026,7 +33026,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33041,10 +33041,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -33145,7 +33145,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33160,10 +33160,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -33186,7 +33186,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -33288,7 +33288,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33303,10 +33303,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -33407,7 +33407,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33422,10 +33422,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -33448,7 +33448,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -33566,7 +33566,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33581,10 +33581,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -33607,7 +33607,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -33695,7 +33695,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33710,10 +33710,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -33806,7 +33806,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33821,10 +33821,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -33847,7 +33847,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
@@ -33937,7 +33937,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -33952,10 +33952,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -34058,7 +34058,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -34073,10 +34073,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -34099,7 +34099,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -34199,7 +34199,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>
 				| V.Read<TypeScriptMap, 'expression.lambda'>
 				| V.Read<TypeScriptMap, 'expression.member'>
-				| V.Text<TypeScriptMap, 'expression.meta'>
+				| V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.sequence'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
@@ -34214,10 +34214,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.update.increment'>
 				| V.Read<TypeScriptMap, 'expression.yield'>
 				| V.Read<TypeScriptMap, 'expression.yield.delegate'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -34240,7 +34240,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.break'>
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
-				| V.Text<TypeScriptMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.assignment'>
 				| V.Read<TypeScriptMap, 'statement.export.default'>
@@ -34314,18 +34314,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34395,18 +34395,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34478,18 +34478,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34558,18 +34558,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34632,18 +34632,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34707,18 +34707,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34792,18 +34792,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34864,18 +34864,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -34977,18 +34977,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35055,18 +35055,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35131,18 +35131,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35211,18 +35211,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35287,18 +35287,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35367,18 +35367,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35443,18 +35443,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35523,18 +35523,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35599,18 +35599,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35679,18 +35679,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35755,18 +35755,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35835,18 +35835,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35911,18 +35911,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -35991,18 +35991,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36067,18 +36067,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36147,18 +36147,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36223,18 +36223,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36303,18 +36303,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36379,18 +36379,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36459,18 +36459,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36535,18 +36535,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36611,18 +36611,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36687,18 +36687,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36772,19 +36772,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Word<'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36860,18 +36860,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -36944,18 +36944,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -37023,18 +37023,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -37102,18 +37102,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -37171,18 +37171,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -37245,18 +37245,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -37319,18 +37319,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -37355,7 +37355,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly expression:
 				| V.Read<TypeScriptMap, 'expression.instantiation', 'type_query_instantiation_expression'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -37368,20 +37368,20 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.predicate': {
 			readonly parameter:
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
 				| 'any'
 				| 'bigint'
 				| 'boolean'
@@ -37440,18 +37440,18 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.integral.big'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Word<'type.expression.unary.unique'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.big'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.object'>
+				| V.Word<'type.primitive.string'>
+				| V.Word<'type.primitive.symbol'>
+				| V.Word<'type.primitive.unchecked'>
+				| V.Word<'type.primitive.unknown'>
+				| V.Word<'type.primitive.void'>
+				| V.Word<'type.receiver'>
 				| V.Read<TypeScriptMap, 'type.template'>
 				| 'any'
 				| 'bigint'
@@ -67523,6 +67523,26 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 	};
 	readonly bareTexts: {};
+	readonly words: {
+		readonly 'clause.case.label.default': V.Word<'clause.case.label.default'>;
+		readonly 'expression.call.import': V.Word<'expression.call.import'>;
+		readonly 'expression.meta': V.Word<'expression.meta', V.Text<TypeScriptMap, 'expression.meta'>>;
+		readonly 'identifier.receiver': V.Word<'identifier.receiver'>;
+		readonly 'identifier.super': V.Word<'identifier.super'>;
+		readonly 'statement.empty': V.Word<'statement.empty'>;
+		readonly 'type.expression.unary.unique': V.Word<'type.expression.unary.unique'>;
+		readonly 'type.primitive.boolean': V.Word<'type.primitive.boolean'>;
+		readonly 'type.primitive.floating.float64': V.Word<'type.primitive.floating.float64'>;
+		readonly 'type.primitive.integral.big': V.Word<'type.primitive.integral.big'>;
+		readonly 'type.primitive.never': V.Word<'type.primitive.never'>;
+		readonly 'type.primitive.object': V.Word<'type.primitive.object'>;
+		readonly 'type.primitive.string': V.Word<'type.primitive.string'>;
+		readonly 'type.primitive.symbol': V.Word<'type.primitive.symbol'>;
+		readonly 'type.primitive.unchecked': V.Word<'type.primitive.unchecked'>;
+		readonly 'type.primitive.unknown': V.Word<'type.primitive.unknown'>;
+		readonly 'type.primitive.void': V.Word<'type.primitive.void'>;
+		readonly 'type.receiver': V.Word<'type.receiver'>;
+	};
 	readonly onlyTexts: {
 		readonly 'expression.meta': PortableTexts['expression.meta'];
 	};

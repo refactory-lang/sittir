@@ -1,6 +1,6 @@
 import type { AtMostOneArray, LeafLiteral, NamedWords, NodeMarker, RefusedWord } from '../index.ts';
 import type { DefaultForms } from './contract.ts';
-import type { Formed, FormsRead, GrammarMap, NodeInput, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
+import type { Formed, FormsRead, GrammarMap, NodeInput, NodesAt, OnlyText, Paths, Read, Text, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
 
 type Extra<G extends GrammarMap, P> = P extends keyof G['inputs'] ? Exclude<G['inputs'][P], string> : never;
@@ -28,7 +28,7 @@ type MemberInput<T, G extends GrammarMap, D, S, N, W, B> = T extends readonly un
 		? AtMostOneInput<MemberInput<T[number], G, D, S, N, W, B>>
 		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, W, B> }
 	: T extends { readonly $path: infer P }
-		? T | _Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodeInput<G, P>) | W
+		? T | _Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodeInput<G, P>) | (P extends keyof G['words'] & string ? Text<G, P> : never) | W
 		: T;
 
 type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>, Wrappers<G, R, M>, BareText<G, R, M>>;
@@ -51,9 +51,11 @@ export type StructureInput<G extends GrammarMap, P extends keyof Paths<G>, A ext
 
 type DefaultFormOf<G extends GrammarMap, P extends keyof DefaultForms> = DefaultForms[P] & keyof Paths<G>;
 
-export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = P extends keyof DefaultForms
-	? TailInput<G, DefaultFormOf<G, P>, P> | Valued<G, Paths<G>[DefaultFormOf<G, P>]> | OnlyText<G, DefaultFormOf<G, P>>
-	: StructureInput<G, P, A> | Valued<G, Paths<G>[P]> | OnlyText<G, P>;
+export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
+	| (P extends keyof G['words'] ? G['words'][P] : never)
+	| (P extends keyof DefaultForms
+			? TailInput<G, DefaultFormOf<G, P>, P> | Valued<G, Paths<G>[DefaultFormOf<G, P>]> | OnlyText<G, DefaultFormOf<G, P>>
+			: StructureInput<G, P, A> | Valued<G, Paths<G>[P]> | OnlyText<G, P>);
 
 export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S, A extends string = never> = Tailed<NamedModifiers<G, FormsRead<G, P, A>>, G, S>;
 
@@ -122,7 +124,19 @@ type RefusingText<V, G extends GrammarMap, Words> = V extends unknown ? (NameTex
 
 type PathsOf<V> = V extends { readonly $path: infer S } ? S : never;
 
-type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V ? V : V extends string | NodeMarker ? RefusingText<V, G, Words> : V extends object ? RefusingWithin<V, G, Path, Words, Root> : V;
+type WordText<V, G extends GrammarMap> = V extends { readonly $path: infer P } ? (P extends keyof G['words'] & string ? (V extends { readonly $value: infer T } ? T : Text<G, P>) : never) : never;
+
+type RefusingWord<V, Text, Words> = string extends Text ? V : Text extends Words & string ? RefusedWord<Text, ''> : V;
+
+type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V
+	? V
+	: V extends string | NodeMarker
+		? RefusingText<V, G, Words>
+		: V extends object
+			? [WordText<V, G>] extends [never]
+				? RefusingWithin<V, G, Path, Words, Root>
+				: RefusingWord<V, WordText<V, G>, Words>
+			: V;
 
 type RefusingAt<V, G extends GrammarMap, P, M, Words, Several = IsUnion<PathsOf<V>>> = 0 extends 1 & V
 	? V

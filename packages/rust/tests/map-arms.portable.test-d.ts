@@ -7,7 +7,10 @@ interface WithArms<P extends string, Arms> extends Omit<RustMap, 'overrides'> {
 type MisfitOf<P extends string, Arms> = V.Fits<WithArms<P, Arms>>;
 type Variable = 'declaration.variable';
 type Repetition = 'macro.repetition.one_or_more';
-type Token = NonNullable<V.Read<RustMap, Repetition>['tokens']>[number];
+interface Unoverridden extends Omit<RustMap, 'overrides'> {
+	readonly overrides: {};
+}
+type Token = NonNullable<V.Paths<Unoverridden>[Repetition]['tokens']>[number];
 
 export const anArmOfItsPathFits: MisfitOf<Variable, { readonly let_declaration: V.Form<'name'> }> = true;
 export const anArmTakesNoMemberItsPathLacks: MisfitOf<Variable, { readonly let_declaration: V.Form<never, never, { readonly colour: 'red' }> }> = { fitsNoDefault: 'declaration.variable.colour' };

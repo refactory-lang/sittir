@@ -42,5 +42,11 @@ export function admittedStructure<S extends { readonly $value?: unknown }>(struc
 	return structure;
 }
 
+export const namesWord = (input: unknown, word?: string): boolean => {
+	if (typeof input !== 'object' || input === null || !('$path' in input)) return false;
+	const { $value, $modifiers } = input as { readonly $value?: unknown; readonly $modifiers?: unknown };
+	return word === undefined ? $modifiers === undefined && $value === undefined : $value === word;
+};
+
 export const statesOnly = (structure: object, text: string): boolean =>
 	Object.entries(structure).every(([key, member]) => (key === '$value' ? member === text : key.startsWith('$') || member === undefined));

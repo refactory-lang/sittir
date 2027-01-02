@@ -1087,7 +1087,7 @@ The entries for the sides given to a leaf, refused (`refuseUnreadableComments`) 
 
 ### `packages/common/src/sides.ts::writePlacedSides`
 
-Writes the comment sides of a leaf at the place a build first put it, after `refuseUnreadableComments`: in object storage on the leaf's own data (`ObjectStorage::writePlacedSides`), in an arena as the unit's rows on the holder's record (`Arena::writePlacedSides`). Only a build calls it, on nodes nothing else has read yet.
+Writes the comment sides of a leaf at the place a build first put it, after `refuseUnreadableComments`: in object storage on the leaf's own data (`ObjectStorage::writePlacedSides`), or for a `WordLiteral`, whose slot holds only the kind id, as a unit entry on the holder (`ObjectStorage::writeWordSides`), in an arena as the unit's rows on the holder's record (`Arena::writePlacedSides`). Only a build calls it, on nodes nothing else has read yet.
 
 ### `packages/common/src/trivia-entry.ts::refuseUnreadableComments`
 
@@ -2555,6 +2555,10 @@ The nodes of the first form whose builder takes the text. A comment form a targe
 
 The content a doc comment's builder takes for a stated text: the doc mark before it. A value that is no text is left for the builder to refuse.
 
+### `packages/common/src/portable/structures.ts::commentedText`
+
+Builds a word that a slot takes only as text, from its structure with comments: seats the text, then attaches the comments to what that built. It returns `never` to the type checker, so a generated slot function keeps the return type of its other branches.
+
 ### `packages/common/src/portable/facts.ts::literalValueIs`
 
 Whether a structure's `$value` is the value a literal arm declares (`PortableBuildArm.literal.value`): the same boolean, number or text, or a bigint equal to an integer literal, since an integer read can give a bigint. The generated build picks a literal arm with it, and refuses another value at a path of one value with it (`refuseOtherValue`).
@@ -3097,6 +3101,10 @@ Whether a leaf literal has noted a place. Both storages ask at each placement of
 
 Notes a place in a leaf literal, or with no holder takes the note back, as a build that fails does (`#settleNotedLeaves`).
 
+### `packages/common/src/leaf-literal.ts::WordLiteral`
+
+A built word that carries comments, before it is placed. Where it is placed, the slot stores the plain kind id, and the comments are written as unit sides of the holder at that place. A plain leaf literal of a word's kind is no substitute: neither storage writes or shows a record of that kind.
+
 ### `packages/common/src/handle.ts::isLeafLiteral`
 
 Whether a value is a leaf literal, a leaf builder's result (`leafLiteral`): it carries `LEAF_TEXT`. A view of a placed leaf is not one. It sits with the handle guards so that engine admission (`admitChildren`), which takes a literal from any engine of its language, imports it without a cycle.
@@ -3592,6 +3600,26 @@ The values a node holds at one slot row, read the way that row's slot is read: t
 
 A comment's text as it stands between its marks: without the doc mark its kind's content begins with, and, for a kind that ends at a line break, without that break.
 
+### `packages/common/src/portable/project-values.ts::wordAt`
+
+The structure registered for the word at one slot and item of a holder, if the read gave it one.
+
+### `packages/common/src/portable/project-values.ts::ShownItem`
+
+An item of a holder's slot as the comment walk sees it: a node, or a registered word, with the slot and item it stands at.
+
+### `packages/common/src/portable/project-values.ts::heldItemsAt`
+
+The items of one slot that a comment can stand beside: its nodes and its registered words.
+
+### `packages/common/src/portable/project-values.ts::besideWord`
+
+Whether only space stands between a word and the comments on one of its sides. A parse records a side by slot and item, which doesn't say where a fixed token stands: `int[ // c` before `]` and `int // c` before `[]` are the same entry. So the holder's text decides. A range outside the holder holds none of its tokens and counts as adjacent.
+
+### `packages/common/src/portable/project-values.ts::worded`
+
+Gives each word in a slot read its structure, and moves the comments beside the word from the holder onto it. Every read of a slot that can hold a word goes through it. A read that skips it loses a comment that another read of the same slot already took. The structure is registered once for each holder, slot and item, so a second read returns the same one. A source without comments returns the value unchanged.
+
 ### `packages/common/src/portable/slot-values.ts::ReadNode`
 
 A node as a generated reader sees it: its kind id and any accessor, each typed `any` because the accessors are the kind's own and the reader reaches them by a name its table fixed.
@@ -3599,6 +3627,18 @@ A node as a generated reader sees it: its kind id and any accessor, each typed `
 ### `packages/common/src/portable/slot-values.ts::isNode`
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
+
+### `packages/common/src/portable/slot-values.ts::WordValue`
+
+A read word that has a structure of its own: the kind id as `$type`, so a seat treats it as the word, and the structure as `$word`, which the read returns.
+
+### `packages/common/src/portable/slot-values.ts::isWordValue`
+
+Whether a value is a `WordValue`. It has `$type`, so a check for a node accepts it too: test this first where the two differ.
+
+### `packages/common/src/portable/slot-values.ts::isWord`
+
+Whether a value stands for a word: its kind id, or a `WordValue`.
 
 ### `packages/common/src/draft.ts::DraftNode`
 
@@ -4623,6 +4663,10 @@ What a builder or a setter stores in a slot: a node as `ObjectStorage::place` gi
 
 `[Symbol.dispose]` of an object-storage node (`ObjectStorage::release`).
 
+### `packages/common/src/object-storage.ts::ObjectStorage::writeWordSides`
+
+Writes a placed word's comments as a unit entry on its holder. A slot that takes one value has no item index, so the entry is written for item 0.
+
 ### `packages/common/src/utils.ts::setSlot`
 
 A record with one slot replaced: the writer of the direct setters in arena storage. It checks the value's engine and goes through `setSlots`.
@@ -4654,6 +4698,10 @@ The part of `checkRow` that asks only whether slots are filled: required ones pr
 ### `packages/common/src/portable/facts.ts::statedTextOf`
 
 The text a slot's value states, however it is given: a string as it is, a structure by its `$value`, a built node by its `$text()`. Every check that reads a slot's text goes through it, so a name given as a node is picked, spelled and refused as the same name given as text.
+
+### `packages/common/src/portable/facts.ts::namesWord`
+
+Whether an input is the structure of a word: of the word a shared path's `$value` names when one is given, otherwise of the path's own word, which takes no modifiers and no `$value`. A path builder that picks its form by a word's text uses it to take the word's structure too.
 
 ### `packages/common/src/base-slice.ts::module`
 

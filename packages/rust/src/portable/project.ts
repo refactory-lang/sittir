@@ -14,6 +14,8 @@ import {
 	heldItems,
 	integerFrom,
 	isNode,
+	isWord,
+	isWordValue,
 	joinedText,
 	kept,
 	keptWhole,
@@ -37,7 +39,8 @@ import {
 	valueKind,
 	valueText,
 	withHeld,
-	withRead
+	withRead,
+	worded
 } from '@semmetree/common/portable/utils';
 import {
 	fixedText,
@@ -630,6 +633,26 @@ const kinds15 = (kind: number): any => {
 };
 const kinds16 = (kind: number): any => {
 	switch (kind) {
+		case 62:
+		case 64:
+		case 66:
+		case 68:
+		case 70:
+		case 71:
+		case 73:
+		case 74:
+		case 75:
+		case 76:
+		case 77:
+		case 244:
+		case 254:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds17 = (kind: number): any => {
+	switch (kind) {
 		case 1:
 		case 61:
 		case 62:
@@ -680,7 +703,7 @@ const kinds16 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds17 = (kind: number): any => {
+const kinds18 = (kind: number): any => {
 	switch (kind) {
 		case 377:
 		case 433:
@@ -692,7 +715,7 @@ const kinds17 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds18 = (kind: number): any => {
+const kinds19 = (kind: number): any => {
 	switch (kind) {
 		case 157:
 		case 167:
@@ -706,7 +729,7 @@ const kinds18 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds19 = (kind: number): any => {
+const kinds20 = (kind: number): any => {
 	switch (kind) {
 		case 431:
 		case 432:
@@ -756,7 +779,7 @@ const route0 = (node: any): any => {
 	return attributes_seated;
 };
 const route1 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const value0_0 = node_expression;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat1, false, false, false);
@@ -801,7 +824,7 @@ const route6 = (node: any): any => {
 	return type_seated;
 };
 const route7 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat7, false, false, false);
@@ -855,7 +878,7 @@ const route13 = (node: any): any => {
 	return attributes_seated;
 };
 const route14 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const body0_0 = node_body;
 	const body_value = presentValue(body0_0);
 	const body_seated = body_value === undefined ? undefined : slotValue(body_value, seat14, false, false, false);
@@ -870,7 +893,7 @@ const route15 = (node: any): any => {
 	return attributes_seated;
 };
 const route16 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const body0_0 = node_body;
 	const body_value = presentValue(body0_0);
 	const body_seated = body_value === undefined ? undefined : slotValue(body_value, seat16, false, false, false);
@@ -907,7 +930,7 @@ const route20 = (node: any): any => {
 	return path_seated;
 };
 const route21 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -915,21 +938,21 @@ const route21 = (node: any): any => {
 	return pattern_seated;
 };
 const route22 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat22, false, false, false);
 	return value_seated;
 };
 const route23 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat23, false, false, false);
 	return left_seated;
 };
 const route24 = (node: any): any => {
-	const node_rights = node.rights();
+	const node_rights = worded(node, 'rights', node.rights(), readId, fixedText, isComment, read);
 	const rights0_0 = node_rights;
 	const rights_value = presentValue(rights0_0);
 	const rights_seated = rights_value === undefined ? undefined : slotValue(rights_value, seat24, true, true, true);
@@ -943,14 +966,14 @@ const route25 = (node: any): any => {
 	return name_seated;
 };
 const route26 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat30, false, false, false);
 	return type_seated;
 };
 const route27 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat31, false, false, false);
@@ -1034,7 +1057,7 @@ const route29 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route30 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat36, false, false, false);
@@ -1106,7 +1129,7 @@ const route35 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route36 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -1208,7 +1231,7 @@ const route43 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route44 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -1216,7 +1239,7 @@ const route44 = (node: any): any => {
 	return returnType_seated;
 };
 const route45 = (node: any): any => {
-	const node_module = node.module();
+	const node_module = worded(node, 'module', node.module(), readId, fixedText, isComment, read);
 	const module0_0 = node_module;
 	const module_value = presentValue(module0_0);
 	const module_seated = module_value === undefined ? undefined : slotValue(module_value, seat52, false, false, false);
@@ -1293,7 +1316,7 @@ const route55 = (node: any): any => {
 	return name_seated;
 };
 const route56 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat63, false, false, false);
@@ -1325,7 +1348,7 @@ const route59 = (node: any): any => {
 	return name_seated;
 };
 const route60 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat67, false, false, false);
@@ -1340,7 +1363,7 @@ const route61 = (node: any): any => {
 	return attributes_seated;
 };
 const route62 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat69, false, false, false);
@@ -1362,7 +1385,7 @@ const route64 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route65 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -1476,7 +1499,7 @@ const route70 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route71 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -1522,28 +1545,28 @@ const route76 = (node: any): any => {
 	return abi_seated;
 };
 const route77 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat80, false, false, false);
 	return type_seated;
 };
 const route78 = (node: any): any => {
-	const node_content = node.content();
+	const node_content = worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 	const name0_0 = node_content;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat81, false, false, false);
 	return name_seated;
 };
 const route79 = (node: any): any => {
-	const node_name = node.name();
+	const node_name = worded(node, 'name', node.name(), readId, fixedText, isComment, read);
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat82, false, false, false);
 	return name_seated;
 };
 const route80 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat83, false, false, false);
@@ -1558,7 +1581,7 @@ const route81 = (node: any): any => {
 	return attributes_seated;
 };
 const route82 = (node: any): any => {
-	const node_content = node.content();
+	const node_content = worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 	const type0_0 = node_content;
 	const type_value = presentValue(
 		asList(type0_0).filter((at: any) => kinds5(valueKind(at)) || kinds5(valueKind(seat85(at))))
@@ -1575,7 +1598,7 @@ const route83 = (node: any): any => {
 	return lifetime_seated;
 };
 const route84 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -1729,7 +1752,7 @@ const route104 = (node: any): any => {
 	return bounds_seated;
 };
 const route105 = (node: any): any => {
-	const node_default = node.default();
+	const node_default = worded(node, 'default', node.default(), readId, fixedText, isComment, read);
 	const default0_0 = node_default;
 	const default_value = presentValue(default0_0);
 	const default_seated =
@@ -1758,14 +1781,14 @@ const route108 = (node: any): any => {
 	return name_seated;
 };
 const route109 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat120, false, false, false);
 	return type_seated;
 };
 const route110 = (node: any): any => {
-	const node_default = node.default();
+	const node_default = worded(node, 'default', node.default(), readId, fixedText, isComment, read);
 	const default0_0 = node_default;
 	const default_value = presentValue(default0_0);
 	const default_seated =
@@ -1780,35 +1803,35 @@ const route111 = (node: any): any => {
 	return name_seated;
 };
 const route112 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat123, false, false, false);
 	return type_seated;
 };
 const route113 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat124, false, false, false);
 	return value_seated;
 };
 const route114 = (node: any): any => {
-	const node_name = node.name();
+	const node_name = worded(node, 'name', node.name(), readId, fixedText, isComment, read);
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat125, false, false, false);
 	return name_seated;
 };
 const route115 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat126, false, false, false);
 	return type_seated;
 };
 const route116 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat127, false, false, false);
@@ -1831,7 +1854,7 @@ const route118 = (node: any): any => {
 	return attributes_seated;
 };
 const route119 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const value0_0 = node_expression;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat130, false, false, false);
@@ -1846,7 +1869,7 @@ const route120 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route121 = (node: any): any => {
-	const node_bounded = node.bounded();
+	const node_bounded = worded(node, 'bounded', node.bounded(), readId, fixedText, isComment, read);
 	const bounded0_0 = node_bounded;
 	const bounded_value = presentValue(bounded0_0);
 	const bounded_seated =
@@ -1876,7 +1899,7 @@ const route124 = (node: any): any => {
 	return bounds_seated;
 };
 const route125 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat136, false, false, false);
@@ -1913,14 +1936,14 @@ const route129 = (node: any): any => {
 	return name_seated;
 };
 const route130 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat141, false, false, false);
 	return value_seated;
 };
 const route131 = (node: any): any => {
-	const node_content = node.content();
+	const node_content = worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 	const argument0_0 = node_content;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -1952,42 +1975,42 @@ const route134 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route135 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat146, false, false, false);
 	return type_seated;
 };
 const route136 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat147, false, false, false);
 	return left_seated;
 };
 const route137 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat148, false, false, false);
 	return right_seated;
 };
 const route138 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat149, false, false, false);
 	return left_seated;
 };
 const route139 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat150, false, false, false);
 	return right_seated;
 };
 const route140 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -1995,21 +2018,21 @@ const route140 = (node: any): any => {
 	return expression_seated;
 };
 const route141 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat152, false, false, false);
 	return left_seated;
 };
 const route142 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat153, false, false, false);
 	return right_seated;
 };
 const route143 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const operand0_0 = node_left;
 	const operand_value = presentValue(operand0_0);
 	const operand_seated =
@@ -2017,14 +2040,14 @@ const route143 = (node: any): any => {
 	return operand_seated;
 };
 const route144 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const count0_0 = node_right;
 	const count_value = presentValue(count0_0);
 	const count_seated = count_value === undefined ? undefined : slotValue(count_value, seat153, false, false, false);
 	return count_seated;
 };
 const route145 = (node: any): any => {
-	const node_function = node.function();
+	const node_function = worded(node, 'function', node.function(), readId, fixedText, isComment, read);
 	const callee0_0_read = node_function;
 	const callee0_0 = valueKind(callee0_0_read) === 245 ? callee0_0_read : undefined;
 	const callee0_1 = isNode(callee0_0) ? callee0_0.function() : undefined;
@@ -2066,7 +2089,7 @@ const route146 = (node: any): any => {
 	return arguments_seated;
 };
 const route147 = (node: any): any => {
-	const node_function = node.function();
+	const node_function = worded(node, 'function', node.function(), readId, fixedText, isComment, read);
 	const typeArguments0_0_read = node_function;
 	const typeArguments0_0 = valueKind(typeArguments0_0_read) === 245 ? typeArguments0_0_read : undefined;
 	const typeArguments0_1 = isNode(typeArguments0_0)
@@ -2093,7 +2116,7 @@ const route149 = (node: any): any => {
 	return arguments_seated;
 };
 const route150 = (node: any): any => {
-	const node_function = node.function();
+	const node_function = worded(node, 'function', node.function(), readId, fixedText, isComment, read);
 	const callee0_0_read = node_function;
 	const callee0_0 = valueKind(callee0_0_read) === 245 ? callee0_0_read : undefined;
 	const callee0_1 = isNode(callee0_0) ? callee0_0.function() : undefined;
@@ -2127,7 +2150,7 @@ const route150 = (node: any): any => {
 	return callee_seated;
 };
 const route151 = (node: any): any => {
-	const node_function = node.function();
+	const node_function = worded(node, 'function', node.function(), readId, fixedText, isComment, read);
 	const callee0_0_read = node_function;
 	const callee0_0 = valueKind(callee0_0_read) === 245 ? callee0_0_read : undefined;
 	const callee0_1 = isNode(callee0_0) ? callee0_0.function() : undefined;
@@ -2169,7 +2192,7 @@ const route152 = (node: any): any => {
 	return arguments_seated;
 };
 const route153 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2177,7 +2200,7 @@ const route153 = (node: any): any => {
 	return expression_seated;
 };
 const route154 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat165, false, false, false);
@@ -2192,7 +2215,7 @@ const route155 = (node: any): any => {
 	return elements_seated;
 };
 const route156 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -2200,7 +2223,7 @@ const route156 = (node: any): any => {
 	return element_seated;
 };
 const route157 = (node: any): any => {
-	const node_length = node.length();
+	const node_length = worded(node, 'length', node.length(), readId, fixedText, isComment, read);
 	const length0_0 = node_length;
 	const length_value = presentValue(length0_0);
 	const length_seated = length_value === undefined ? undefined : slotValue(length_value, seat168, false, false, false);
@@ -2253,7 +2276,7 @@ const route163 = (node: any): any => {
 	return parameters_seated;
 };
 const route164 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const body0_0 = node_body;
 	const body_value = presentValue(
 		asList(body0_0).filter((at: any) => kinds9(valueKind(at)) || kinds9(valueKind(seat174(at))))
@@ -2262,10 +2285,12 @@ const route164 = (node: any): any => {
 	return body_seated;
 };
 const route165 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const statements0_0_read = node_body;
 	const statements0_0 = valueKind(statements0_0_read) === 313 ? statements0_0_read : undefined;
-	const statements0_1 = isNode(statements0_0) ? statements0_0.statements() : undefined;
+	const statements0_1 = isNode(statements0_0)
+		? worded(statements0_0, 'statements', statements0_0.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const statements_value =
 		Array.isArray(statements0_1) && statements0_1.length === 0 ? [] : presentValue(statements0_1);
 	const statements_seated =
@@ -2277,10 +2302,20 @@ const route165 = (node: any): any => {
 	return statements_seated;
 };
 const route166 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const trailingExpression0_0_read = node_body;
 	const trailingExpression0_0 = valueKind(trailingExpression0_0_read) === 313 ? trailingExpression0_0_read : undefined;
-	const trailingExpression0_1 = isNode(trailingExpression0_0) ? trailingExpression0_0.trailingExpression() : undefined;
+	const trailingExpression0_1 = isNode(trailingExpression0_0)
+		? worded(
+				trailingExpression0_0,
+				'trailingExpression',
+				trailingExpression0_0.trailingExpression(),
+				readId,
+				fixedText,
+				isComment,
+				read
+			)
+		: undefined;
 	const trailingExpression_value = presentValue(trailingExpression0_1);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
@@ -2297,7 +2332,7 @@ const route167 = (node: any): any => {
 	return parameters_seated;
 };
 const route168 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -2305,7 +2340,7 @@ const route168 = (node: any): any => {
 	return returnType_seated;
 };
 const route169 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat177, false, false, false);
@@ -2320,7 +2355,7 @@ const route170 = (node: any): any => {
 	return property_seated;
 };
 const route171 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2328,7 +2363,7 @@ const route171 = (node: any): any => {
 	return expression_seated;
 };
 const route172 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2336,35 +2371,35 @@ const route172 = (node: any): any => {
 	return argument_seated;
 };
 const route173 = (node: any): any => {
-	const node_start = node.start();
+	const node_start = worded(node, 'start', node.start(), readId, fixedText, isComment, read);
 	const start0_0 = node_start;
 	const start_value = presentValue(start0_0);
 	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat181, false, false, false);
 	return start_seated;
 };
 const route174 = (node: any): any => {
-	const node_end = node.end();
+	const node_end = worded(node, 'end', node.end(), readId, fixedText, isComment, read);
 	const end0_0 = node_end;
 	const end_value = presentValue(end0_0);
 	const end_seated = end_value === undefined ? undefined : slotValue(end_value, seat182, false, false, false);
 	return end_seated;
 };
 const route175 = (node: any): any => {
-	const node_start = node.start();
+	const node_start = worded(node, 'start', node.start(), readId, fixedText, isComment, read);
 	const start0_0 = node_start;
 	const start_value = presentValue(start0_0);
 	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat183, false, false, false);
 	return start_seated;
 };
 const route176 = (node: any): any => {
-	const node_end = node.end();
+	const node_end = worded(node, 'end', node.end(), readId, fixedText, isComment, read);
 	const end0_0 = node_end;
 	const end_value = presentValue(end0_0);
 	const end_seated = end_value === undefined ? undefined : slotValue(end_value, seat184, false, false, false);
 	return end_seated;
 };
 const route177 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2372,7 +2407,7 @@ const route177 = (node: any): any => {
 	return argument_seated;
 };
 const route178 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2380,7 +2415,7 @@ const route178 = (node: any): any => {
 	return argument_seated;
 };
 const route179 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2388,7 +2423,7 @@ const route179 = (node: any): any => {
 	return argument_seated;
 };
 const route180 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2396,21 +2431,21 @@ const route180 = (node: any): any => {
 	return argument_seated;
 };
 const route181 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat189, false, false, false);
 	return object_seated;
 };
 const route182 = (node: any): any => {
-	const node_index = node.index();
+	const node_index = worded(node, 'index', node.index(), readId, fixedText, isComment, read);
 	const index0_0 = node_index;
 	const index_value = presentValue(index0_0);
 	const index_seated = index_value === undefined ? undefined : slotValue(index_value, seat190, false, false, false);
 	return index_seated;
 };
 const route183 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2418,7 +2453,7 @@ const route183 = (node: any): any => {
 	return argument_seated;
 };
 const route184 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2435,7 +2470,7 @@ const route185 = (node: any): any => {
 	return shebang_seated;
 };
 const route186 = (node: any): any => {
-	const node_statements = node.statements();
+	const node_statements = worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -2644,7 +2679,7 @@ const route213 = (node: any): any => {
 	return name_seated;
 };
 const route214 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -2659,7 +2694,7 @@ const route215 = (node: any): any => {
 	return name_seated;
 };
 const route216 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -2674,7 +2709,7 @@ const route217 = (node: any): any => {
 	return name_seated;
 };
 const route218 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -2712,7 +2747,7 @@ const route222 = (node: any): any => {
 	return member_seated;
 };
 const route223 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -2804,7 +2839,7 @@ const route234 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route235 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -2812,35 +2847,35 @@ const route235 = (node: any): any => {
 	return pattern_seated;
 };
 const route236 = (node: any): any => {
-	const node_start = node.start();
+	const node_start = worded(node, 'start', node.start(), readId, fixedText, isComment, read);
 	const start0_0 = node_start;
 	const start_value = presentValue(start0_0);
 	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat260, false, false, false);
 	return start_seated;
 };
 const route237 = (node: any): any => {
-	const node_end = node.end();
+	const node_end = worded(node, 'end', node.end(), readId, fixedText, isComment, read);
 	const end0_0 = node_end;
 	const end_value = presentValue(end0_0);
 	const end_seated = end_value === undefined ? undefined : slotValue(end_value, seat261, false, false, false);
 	return end_seated;
 };
 const route238 = (node: any): any => {
-	const node_start = node.start();
+	const node_start = worded(node, 'start', node.start(), readId, fixedText, isComment, read);
 	const start0_0 = node_start;
 	const start_value = presentValue(start0_0);
 	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat262, false, false, false);
 	return start_seated;
 };
 const route239 = (node: any): any => {
-	const node_end = node.end();
+	const node_end = worded(node, 'end', node.end(), readId, fixedText, isComment, read);
 	const end0_0 = node_end;
 	const end_value = presentValue(end0_0);
 	const end_seated = end_value === undefined ? undefined : slotValue(end_value, seat263, false, false, false);
 	return end_seated;
 };
 const route240 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -2868,7 +2903,7 @@ const route242 = (node: any): any => {
 	return trailingExpression_seated;
 };
 const route243 = (node: any): any => {
-	const node_statements = node.statements();
+	const node_statements = worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -2876,7 +2911,15 @@ const route243 = (node: any): any => {
 	return statements_seated;
 };
 const route244 = (node: any): any => {
-	const node_trailingExpression = node.trailingExpression();
+	const node_trailingExpression = worded(
+		node,
+		'trailingExpression',
+		node.trailingExpression(),
+		readId,
+		fixedText,
+		isComment,
+		read
+	);
 	const trailingExpression0_0 = node_trailingExpression;
 	const trailingExpression_value = presentValue(trailingExpression0_0);
 	const trailingExpression_seated =
@@ -2900,7 +2943,7 @@ const route246 = (node: any): any => {
 	return label_seated;
 };
 const route247 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2915,7 +2958,7 @@ const route248 = (node: any): any => {
 	return label_seated;
 };
 const route249 = (node: any): any => {
-	const node_condition = node.condition();
+	const node_condition = worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 	const condition0_0 = node_condition;
 	const condition_value = presentValue(condition0_0);
 	const condition_seated =
@@ -2974,14 +3017,14 @@ const route255 = (node: any): any => {
 	return label_seated;
 };
 const route256 = (node: any): any => {
-	const node_target = node.target();
+	const node_target = worded(node, 'target', node.target(), readId, fixedText, isComment, read);
 	const target0_0 = node_target;
 	const target_value = presentValue(target0_0);
 	const target_seated = target_value === undefined ? undefined : slotValue(target_value, seat274, false, false, false);
 	return target_seated;
 };
 const route257 = (node: any): any => {
-	const node_iterable = node.iterable();
+	const node_iterable = worded(node, 'iterable', node.iterable(), readId, fixedText, isComment, read);
 	const iterable0_0 = node_iterable;
 	const iterable_value = presentValue(iterable0_0);
 	const iterable_seated =
@@ -2996,7 +3039,7 @@ const route258 = (node: any): any => {
 	return label_seated;
 };
 const route259 = (node: any): any => {
-	const node_condition = node.condition();
+	const node_condition = worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 	const condition0_0 = node_condition;
 	const condition_value = presentValue(condition0_0);
 	const condition_seated =
@@ -3004,7 +3047,7 @@ const route259 = (node: any): any => {
 	return condition_seated;
 };
 const route260 = (node: any): any => {
-	const node_subject = node.subject();
+	const node_subject = worded(node, 'subject', node.subject(), readId, fixedText, isComment, read);
 	const subject0_0 = node_subject;
 	const subject_value = presentValue(subject0_0);
 	const subject_seated =
@@ -3021,7 +3064,7 @@ const route261 = (node: any): any => {
 	return arms_seated;
 };
 const route262 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -3068,7 +3111,7 @@ const route267 = (node: any): any => {
 	return arguments_seated;
 };
 const route268 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -3076,7 +3119,7 @@ const route268 = (node: any): any => {
 	return element_seated;
 };
 const route269 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -3084,7 +3127,7 @@ const route269 = (node: any): any => {
 	return element_seated;
 };
 const route270 = (node: any): any => {
-	const node_length = node.length();
+	const node_length = worded(node, 'length', node.length(), readId, fixedText, isComment, read);
 	const length0_0 = node_length;
 	const length_value = presentValue(length0_0);
 	const length_seated = length_value === undefined ? undefined : slotValue(length_value, seat288, false, false, false);
@@ -3107,7 +3150,7 @@ const route272 = (node: any): any => {
 	return trait_seated;
 };
 const route273 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -3133,7 +3176,7 @@ const route275 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route276 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -3171,14 +3214,14 @@ const route280 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route281 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat299, false, false, false);
 	return type_seated;
 };
 const route282 = (node: any): any => {
-	const node_trait = node.trait();
+	const node_trait = worded(node, 'trait', node.trait(), readId, fixedText, isComment, read);
 	const trait0_0 = node_trait;
 	const trait_value = presentValue(trait0_0);
 	const trait_seated = trait_value === undefined ? undefined : slotValue(trait_value, seat300, false, false, false);
@@ -3192,7 +3235,7 @@ const route283 = (node: any): any => {
 	return type_seated;
 };
 const route284 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat302, false, false, false);
@@ -3207,21 +3250,21 @@ const route285 = (node: any): any => {
 	return lifetime_seated;
 };
 const route286 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat304, false, false, false);
 	return type_seated;
 };
 const route287 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat305, false, false, false);
 	return type_seated;
 };
 const route288 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat306, false, false, false);
@@ -3231,25 +3274,25 @@ const read_value = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 203:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 208:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 209:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 210:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 225:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 285:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 286:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 288:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		case 330:
 			return node.value();
 		case 380:
-			return node.value();
+			return worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -3277,25 +3320,25 @@ const read_pattern = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 234:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 288:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 296:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 322:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 324:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 325:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 326:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 424:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 441:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		case 445:
-			return node.pattern();
+			return worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -3304,11 +3347,11 @@ const read_condition = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 287:
-			return node.condition();
+			return worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 		case 296:
-			return node.condition();
+			return worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 		case 297:
-			return node.condition();
+			return worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -3341,11 +3384,11 @@ const read_items = (node: any): any => {
 		case 353:
 			return node.items();
 		case 354:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 355:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 357:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 362:
 			return node.items();
 		case 363:
@@ -3353,15 +3396,15 @@ const read_items = (node: any): any => {
 		case 364:
 			return node.items();
 		case 366:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 372:
 			return node.items();
 		case 375:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 376:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 446:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 448:
 			return node.items();
 		default:
@@ -3421,7 +3464,7 @@ const read_content = (node: any): any => {
 		case 182:
 			return node.content();
 		case 192:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		case 237:
 			return node.content();
 		case 337:
@@ -3429,19 +3472,19 @@ const read_content = (node: any): any => {
 		case 340:
 			return node.content();
 		case 377:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		case 390:
 			return node.content();
 		case 435:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		case 449:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		case 456:
 			return node.content();
 		case 460:
 			return node.content();
 		case 497:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -3504,9 +3547,9 @@ const read_statements = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 179:
-			return node.statements();
+			return worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 		case 313:
-			return node.statements();
+			return worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -3515,7 +3558,7 @@ const read_trailingExpression = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 313:
-			return node.trailingExpression();
+			return worded(node, 'trailingExpression', node.trailingExpression(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -3537,7 +3580,7 @@ const read_bounds = (node: any): any => {
 		case 217:
 			return storedSlotRead(node, 'bounds', '_bounds');
 		case 218:
-			return node.bounds();
+			return worded(node, 'bounds', node.bounds(), readId, fixedText, isComment, read);
 		case 223:
 			return storedSlotRead(node, 'bounds', '_bounds');
 		case 224:
@@ -3585,7 +3628,7 @@ const read_body = (node: any): any => {
 		case 292:
 			return storedSlotRead(node, 'body', '_body');
 		case 295:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 297:
 			return node.body();
 		case 298:
@@ -3607,11 +3650,11 @@ const read_body = (node: any): any => {
 		case 381:
 			return node.body();
 		case 382:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 397:
 			return storedSlotRead(node, 'body', '_body');
 		case 406:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 407:
 			return node.body();
 		case 453:
@@ -3644,9 +3687,9 @@ const read_arms = (node: any): any => {
 			return undefined;
 	}
 };
-const open0 = (item: any) => (typeof item === 'number' || isNode(item) ? item : unfit);
+const open0 = (item: any) => (isWord(item) || isNode(item) ? item : unfit);
 const open1 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 193:
@@ -3683,7 +3726,7 @@ const open4 = (item: any): any => {
 	}
 };
 const open5 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 350:
@@ -3693,7 +3736,7 @@ const open5 = (item: any): any => {
 	}
 };
 const open6 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 193:
@@ -3705,19 +3748,19 @@ const open6 = (item: any): any => {
 	}
 };
 const open7 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds0(item.$type)) return item;
 	switch (item.$type) {
 		case 445:
-			return openedIn(item.pattern(), open0, false);
+			return openedIn(worded(item, 'pattern', item.pattern(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
-const open8 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 167) ? item : unfit);
+const open8 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 167) ? item : unfit);
 const open9 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 411:
@@ -3729,7 +3772,7 @@ const open9 = (item: any): any => {
 	}
 };
 const open10 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 409:
@@ -3740,9 +3783,9 @@ const open10 = (item: any): any => {
 			return unfit;
 	}
 };
-const open11 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 129) ? item : unfit);
+const open11 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 129) ? item : unfit);
 const open12 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds2(item.$type)) return item;
 	switch (item.$type) {
@@ -3755,21 +3798,29 @@ const open12 = (item: any): any => {
 	}
 };
 const open13 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 458:
-			return openedIn(item.declarations(), open12, true);
+			return openedIn(
+				worded(item, 'declarations', item.declarations(), readId, fixedText, isComment, read),
+				open12,
+				true
+			);
 		default:
 			return unfit;
 	}
 };
 const open14 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 377:
-			return pathOf377(item) === undefined ? (openedIn(item.content(), open0, false) === unfit ? unfit : item) : item;
+			return pathOf377(item) === undefined
+				? openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false) === unfit
+					? unfit
+					: item
+				: item;
 		default:
 			return unfit;
 	}
@@ -3784,18 +3835,22 @@ const open15 = (item: any): any => {
 	}
 };
 const open16 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds3(item.$type)) return item;
 	switch (item.$type) {
 		case 405:
-			return carry(openedIn(item.expression(), open0, false), item, sets1);
+			return carry(
+				openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false),
+				item,
+				sets1
+			);
 		default:
 			return unfit;
 	}
 };
 const open17 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds4(item.$type)) return item;
 	switch (item.$type) {
@@ -3810,7 +3865,7 @@ const open17 = (item: any): any => {
 	}
 };
 const open18 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 342:
@@ -3838,7 +3893,7 @@ const open20 = (item: any): any => {
 	}
 };
 const open21 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 345:
@@ -3848,7 +3903,7 @@ const open21 = (item: any): any => {
 	}
 };
 const open22 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds4(item.$type)) return item;
 	switch (item.$type) {
@@ -3861,11 +3916,15 @@ const open22 = (item: any): any => {
 	}
 };
 const open23 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 198:
-			return openedIn(item.declarations(), open22, true);
+			return openedIn(
+				worded(item, 'declarations', item.declarations(), readId, fixedText, isComment, read),
+				open22,
+				true
+			);
 		default:
 			return unfit;
 	}
@@ -3898,17 +3957,17 @@ const open26 = (item: any): any => {
 	}
 };
 const open27 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 218:
-			return listed(item.bounds(), true);
+			return listed(worded(item, 'bounds', item.bounds(), readId, fixedText, isComment, read), true);
 		default:
 			return unfit;
 	}
 };
 const open28 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds6(item.$type)) return item;
 	switch (item.$type) {
@@ -3921,11 +3980,15 @@ const open28 = (item: any): any => {
 	}
 };
 const open29 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 457:
-			return openedIn(item.declarations(), open28, true);
+			return openedIn(
+				worded(item, 'declarations', item.declarations(), readId, fixedText, isComment, read),
+				open28,
+				true
+			);
 		default:
 			return unfit;
 	}
@@ -3975,14 +4038,16 @@ const open34 = (item: any): any => {
 			return unfit;
 	}
 };
-const open35 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 1) ? item : unfit);
-const open36 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds8(item.$type)) ? item : unfit);
+const open35 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 1) ? item : unfit);
+const open36 = (item: any) => (isWord(item) || (isNode(item) && kinds8(item.$type)) ? item : unfit);
 const open37 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 433:
-			return pathOf433(item) === undefined ? openedIn(item.expression(), open0, false) : item;
+			return pathOf433(item) === undefined
+				? openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false)
+				: item;
 		default:
 			return unfit;
 	}
@@ -4005,14 +4070,14 @@ const open39 = (item: any): any => {
 			return unfit;
 	}
 };
-const open40 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 308) ? item : unfit);
-const open41 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 263) ? item : unfit);
+const open40 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 308) ? item : unfit);
+const open41 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 263) ? item : unfit);
 const open42 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 375:
-			return listed(item.items(), true);
+			return listed(worded(item, 'items', item.items(), readId, fixedText, isComment, read), true);
 		default:
 			return unfit;
 	}
@@ -4036,11 +4101,11 @@ const open44 = (item: any): any => {
 	}
 };
 const open45 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 376:
-			return listed(item.items(), true);
+			return listed(worded(item, 'items', item.items(), readId, fixedText, isComment, read), true);
 		default:
 			return unfit;
 	}
@@ -4063,89 +4128,97 @@ const open47 = (item: any): any => {
 			return unfit;
 	}
 };
-const open48 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds10(item.$type)) ? item : unfit);
+const open48 = (item: any) => (isWord(item) || (isNode(item) && kinds10(item.$type)) ? item : unfit);
 const open49 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds11(item.$type)) return item;
 	switch (item.$type) {
 		case 192:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open50 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds12(item.$type)) return item;
 	switch (item.$type) {
 		case 192:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open51 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds13(item.$type)) return item;
 	switch (item.$type) {
 		case 192:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open52 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 355:
-			return listed(item.items(), true);
+			return listed(worded(item, 'items', item.items(), readId, fixedText, isComment, read), true);
 		default:
 			return unfit;
 	}
 };
 const open53 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 354:
-			return openedIn(item.items(), open7, true);
+			return openedIn(worded(item, 'items', item.items(), readId, fixedText, isComment, read), open7, true);
 		default:
 			return unfit;
 	}
 };
 const open54 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 446:
-			return openedIn(item.items(), open7, true);
+			return openedIn(worded(item, 'items', item.items(), readId, fixedText, isComment, read), open7, true);
 		default:
 			return unfit;
 	}
 };
 const open55 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds14(item.$type)) return item;
 	switch (item.$type) {
 		case 445:
-			return openedIn(item.pattern(), open0, false);
+			return openedIn(worded(item, 'pattern', item.pattern(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open56 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 377:
-			return pathOf377(item) === undefined ? (openedIn(item.content(), open0, false) === unfit ? unfit : item) : item;
+			return pathOf377(item) === undefined
+				? openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false) === unfit
+					? unfit
+					: item
+				: item;
 		case 449:
-			return pathOf449(item) === undefined ? (openedIn(item.content(), open0, false) === unfit ? unfit : item) : item;
+			return pathOf449(item) === undefined
+				? openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false) === unfit
+					? unfit
+					: item
+				: item;
 		default:
 			return unfit;
 	}
@@ -4172,7 +4245,7 @@ const open59 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 445:
-			return openedIn(item.pattern(), open0, false);
+			return openedIn(worded(item, 'pattern', item.pattern(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -4190,7 +4263,11 @@ const open61 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 405:
-			return carry(openedIn(item.expression(), open0, false), item, sets1);
+			return carry(
+				openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false),
+				item,
+				sets1
+			);
 		default:
 			return unfit;
 	}
@@ -4199,7 +4276,7 @@ const open62 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 433:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -4208,20 +4285,18 @@ const open63 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 192:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const seat0 = (item: any) => openedOr(item, open1);
-const seat1 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat1 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat2 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 504, 'self'), 129, 'super'), [1], isComment)
 	);
-const seat3 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat3 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat4 = (item: any) => item;
 const seat5 = (item: any) => openedOr(item, open4);
 const seat6 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -4230,63 +4305,7 @@ const seat7 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4300,18 +4319,12 @@ const seat7 = (item: any) =>
 const seat8 = (item: any) => mapped(openedOr(item, open5), (held: any) => leafText(held, [1], isComment));
 const seat9 = (item: any) => openedOr(item, open6);
 const seat10 = (item: any) => item;
-const seat11 = (item: any) =>
-	mapped(openedOr(item, open7), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
-const seat12 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat11 = (item: any) => mapped(openedOr(item, open7), (held: any) => leafText(held, [1], isComment));
+const seat12 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat13 = (item: any) => openedOr(item, open6);
-const seat14 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat14 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat15 = (item: any) => openedOr(item, open6);
-const seat16 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat16 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat17 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 504, 'self'), 129, 'super'), [1], isComment)
@@ -4325,16 +4338,10 @@ const seat20 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 504, 'self'), 129, 'super'), [1], isComment)
 	);
-const seat21 = (item: any) =>
-	mapped(openedOr(item, open7), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
-const seat22 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat23 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat24 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat21 = (item: any) => mapped(openedOr(item, open7), (held: any) => leafText(held, [1], isComment));
+const seat22 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat23 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat24 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat25 = (item: any) => mapped(openedOr(item, open9), (held: any) => leafText(held, [167], isComment));
 const seat26 = (item: any) => mapped(openedOr(item, open9), (held: any) => leafText(held, [167], isComment));
 const seat27 = (item: any) => mapped(openedOr(item, open10), (held: any) => leafText(held, [168], isComment));
@@ -4345,63 +4352,7 @@ const seat30 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4412,8 +4363,7 @@ const seat30 = (item: any) =>
 			isComment
 		)
 	);
-const seat31 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat31 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat32 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 504, 'self'), 129, 'super'), [1], isComment)
@@ -4426,63 +4376,7 @@ const seat36 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4493,7 +4387,7 @@ const seat36 = (item: any) =>
 			isComment
 		)
 	);
-const seat37 = (item: any) => mapped(openedOr(item, open13), (held: any) => spelledToken(held, 181, ';'));
+const seat37 = (item: any) => openedOr(item, open13);
 const seat38 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat39 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat40 = (item: any) => item;
@@ -4504,63 +4398,7 @@ const seat43 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4577,63 +4415,7 @@ const seat44 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 136, '_'),
-																				75,
-																				'bool'
-																			),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
+						spelledToken(spelledToken(spelledToken(spelledToken(held, 136, '_'), 69, 'u128'), 63, 'u16'), 65, 'u32'),
 						67,
 						'u64'
 					),
@@ -4648,12 +4430,8 @@ const seat44 = (item: any) =>
 		)
 	);
 const seat45 = (item: any) => openedOr(item, open15);
-const seat46 = (item: any) =>
-	mapped(openedOr(item, open17), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 181, ';'), 281, '()'), 128, 'self'), [1], isComment)
-	);
-const seat47 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat46 = (item: any) => mapped(openedOr(item, open17), (held: any) => leafText(held, [1], isComment));
+const seat47 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat48 = (item: any) => item;
 const seat49 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat50 = (item: any) => openedOr(item, open4);
@@ -4662,63 +4440,7 @@ const seat51 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4729,7 +4451,7 @@ const seat51 = (item: any) =>
 			isComment
 		)
 	);
-const seat52 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 128, 'self'), [1], isComment));
+const seat52 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat53 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat54 = (item: any) =>
 	mapped(item, (held: any) =>
@@ -4743,8 +4465,7 @@ const seat59 = (item: any) => openedOr(item, open18);
 const seat60 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat61 = (item: any) => openedOr(item, open18);
 const seat62 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat63 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat63 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat64 = (item: any) => openedOr(item, open20);
 const seat65 = (item: any) => openedOr(item, open21);
 const seat66 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -4753,63 +4474,7 @@ const seat67 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4826,63 +4491,7 @@ const seat69 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4900,63 +4509,7 @@ const seat72 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -4974,63 +4527,7 @@ const seat75 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5043,70 +4540,14 @@ const seat75 = (item: any) =>
 	);
 const seat76 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat77 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat78 = (item: any) => mapped(openedOr(item, open23), (held: any) => spelledToken(held, 181, ';'));
-const seat79 = (item: any) => mapped(openedOr(item, open23), (held: any) => spelledToken(held, 181, ';'));
+const seat78 = (item: any) => openedOr(item, open23);
+const seat79 = (item: any) => openedOr(item, open23);
 const seat80 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5117,72 +4558,14 @@ const seat80 = (item: any) =>
 			isComment
 		)
 	);
-const seat81 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
-const seat82 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
+const seat81 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat82 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat83 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5199,63 +4582,7 @@ const seat84 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 136, '_'),
-																				75,
-																				'bool'
-																			),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
+						spelledToken(spelledToken(spelledToken(spelledToken(held, 136, '_'), 69, 'u128'), 63, 'u16'), 65, 'u32'),
 						67,
 						'u64'
 					),
@@ -5275,63 +4602,7 @@ const seat85 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 136, '_'),
-																				75,
-																				'bool'
-																			),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
+						spelledToken(spelledToken(spelledToken(spelledToken(held, 136, '_'), 69, 'u128'), 63, 'u16'), 65, 'u32'),
 						67,
 						'u64'
 					),
@@ -5348,8 +4619,7 @@ const seat85 = (item: any) =>
 const seat86 = (item: any) => openedOr(item, open1);
 const seat87 = (item: any) => openedOr(item, open1);
 const seat88 = (item: any) => item;
-const seat89 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
+const seat89 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat90 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat91 = (item: any) => openedOr(item, open4);
 const seat92 = (item: any) => openedOr(item, open26);
@@ -5360,63 +4630,7 @@ const seat95 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5427,7 +4641,7 @@ const seat95 = (item: any) =>
 			isComment
 		)
 	);
-const seat96 = (item: any) => mapped(openedOr(item, open29), (held: any) => spelledToken(held, 181, ';'));
+const seat96 = (item: any) => openedOr(item, open29);
 const seat97 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat98 = (item: any) => openedOr(item, open4);
 const seat99 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -5443,63 +4657,7 @@ const seat107 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5517,63 +4675,7 @@ const seat110 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5593,63 +4695,7 @@ const seat115 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5665,63 +4711,7 @@ const seat116 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5738,63 +4728,7 @@ const seat118 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5811,63 +4745,7 @@ const seat120 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5885,63 +4763,7 @@ const seat123 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -5952,74 +4774,14 @@ const seat123 = (item: any) =>
 			isComment
 		)
 	);
-const seat124 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat125 = (item: any) =>
-	mapped(openedOr(item, open7), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
+const seat124 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat125 = (item: any) => mapped(openedOr(item, open7), (held: any) => leafText(held, [1], isComment));
 const seat126 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6030,75 +4792,17 @@ const seat126 = (item: any) =>
 			isComment
 		)
 	);
-const seat127 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat127 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat128 = (item: any) => item;
 const seat129 = (item: any) => openedOr(item, open1);
-const seat130 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat130 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat131 = (item: any) => openedOr(item, open4);
 const seat132 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6114,63 +4818,7 @@ const seat133 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6187,63 +4835,7 @@ const seat135 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6254,76 +4846,18 @@ const seat135 = (item: any) =>
 			isComment
 		)
 	);
-const seat136 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat136 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat137 = (item: any) => openedOr(item, open1);
 const seat138 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat139 = (item: any) => openedOr(item, open1);
 const seat140 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat141 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat141 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat142 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6339,63 +4873,7 @@ const seat143 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6413,63 +4891,7 @@ const seat146 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6480,27 +4902,16 @@ const seat146 = (item: any) =>
 			isComment
 		)
 	);
-const seat147 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat148 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat149 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat150 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat151 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat152 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat153 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat154 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat147 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat148 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat149 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat150 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat151 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat152 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat153 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat154 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat155 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat156 = (item: any) =>
-	mapped(openedOr(item, open39), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment)
-	);
+const seat156 = (item: any) => mapped(openedOr(item, open39), (held: any) => leafText(held, [1], isComment));
 const seat157 = (item: any) => openedOr(item, open34);
 const seat158 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat159 = (item: any) => item;
@@ -6508,70 +4919,13 @@ const seat160 = (item: any) => item;
 const seat161 = (item: any) => item;
 const seat162 = (item: any) => item;
 const seat163 = (item: any) => item;
-const seat164 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat164 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat165 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6582,89 +4936,22 @@ const seat165 = (item: any) =>
 			isComment
 		)
 	);
-const seat166 = (item: any) =>
-	mapped(openedOr(item, open42), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment)
-	);
-const seat167 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat168 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat166 = (item: any) => mapped(openedOr(item, open42), (held: any) => leafText(held, [1], isComment));
+const seat167 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat168 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat169 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat170 = (item: any) => openedOr(item, open44);
-const seat171 = (item: any) =>
-	mapped(openedOr(item, open45), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment)
-	);
+const seat171 = (item: any) => mapped(openedOr(item, open45), (held: any) => leafText(held, [1], isComment));
 const seat172 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat173 = (item: any) => mapped(openedOr(item, open47), (held: any) => leafText(held, [1, 497], isComment));
-const seat174 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 281, '()'), 136, '_'), 128, 'self'), [1], isComment)
-	);
+const seat174 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 136, '_'), [1], isComment));
 const seat175 = (item: any) => mapped(openedOr(item, open47), (held: any) => leafText(held, [1, 497], isComment));
 const seat176 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -6675,42 +4962,24 @@ const seat176 = (item: any) =>
 			isComment
 		)
 	);
-const seat177 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat177 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat178 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat179 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat180 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat181 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat182 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat183 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat184 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat185 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat186 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat187 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat188 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat189 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat190 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat191 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat192 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat179 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat180 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat181 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat182 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat183 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat184 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat185 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat186 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat187 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat188 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat189 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat190 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat191 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat192 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat193 = (item: any) => item;
-const seat194 = (item: any) =>
-	mapped(openedOr(item, open17), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 181, ';'), 281, '()'), 128, 'self'), [1], isComment)
-	);
+const seat194 = (item: any) => mapped(openedOr(item, open17), (held: any) => leafText(held, [1], isComment));
 const seat195 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat196 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat197 = (item: any) =>
@@ -6833,202 +5102,198 @@ const seat220 = (item: any) =>
 																																																																														spelledToken(
 																																																																															spelledToken(
 																																																																																spelledToken(
-																																																																																	spelledToken(
-																																																																																		held,
-																																																																																		5,
-																																																																																		'$'
-																																																																																	),
-																																																																																	30,
-																																																																																	'!'
+																																																																																	held,
+																																																																																	5,
+																																																																																	'$'
 																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -7157,202 +5422,198 @@ const seat221 = (item: any) =>
 																																																																														spelledToken(
 																																																																															spelledToken(
 																																																																																spelledToken(
-																																																																																	spelledToken(
-																																																																																		held,
-																																																																																		5,
-																																																																																		'$'
-																																																																																	),
-																																																																																	30,
-																																																																																	'!'
+																																																																																	held,
+																																																																																	5,
+																																																																																	'$'
 																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -7481,202 +5742,198 @@ const seat222 = (item: any) =>
 																																																																														spelledToken(
 																																																																															spelledToken(
 																																																																																spelledToken(
-																																																																																	spelledToken(
-																																																																																		held,
-																																																																																		5,
-																																																																																		'$'
-																																																																																	),
-																																																																																	30,
-																																																																																	'!'
+																																																																																	held,
+																																																																																	5,
+																																																																																	'$'
 																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -7805,199 +6062,195 @@ const seat224 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -8126,199 +6379,195 @@ const seat226 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -8447,199 +6696,195 @@ const seat228 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -8767,199 +7012,195 @@ const seat229 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -9087,199 +7328,195 @@ const seat230 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -9407,199 +7644,195 @@ const seat231 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -9727,199 +7960,195 @@ const seat232 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -10047,199 +8276,195 @@ const seat233 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -10367,199 +8592,195 @@ const seat234 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -10687,199 +8908,195 @@ const seat235 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -11007,199 +9224,195 @@ const seat236 = (item: any) =>
 																																																																													spelledToken(
 																																																																														spelledToken(
 																																																																															spelledToken(
-																																																																																spelledToken(
-																																																																																	held,
-																																																																																	30,
-																																																																																	'!'
-																																																																																),
-																																																																																84,
-																																																																																'!='
+																																																																																held,
+																																																																																30,
+																																																																																'!'
 																																																																															),
-																																																																															27,
-																																																																															'#'
+																																																																															84,
+																																																																															'!='
 																																																																														),
-																																																																														90,
-																																																																														'%'
+																																																																														27,
+																																																																														'#'
 																																																																													),
-																																																																													95,
-																																																																													'%='
+																																																																													90,
+																																																																													'%'
 																																																																												),
-																																																																												58,
-																																																																												'&'
+																																																																												95,
+																																																																												'%='
 																																																																											),
-																																																																											79,
-																																																																											'&&'
+																																																																											58,
+																																																																											'&'
 																																																																										),
-																																																																										96,
-																																																																										'&='
+																																																																										79,
+																																																																										'&&'
 																																																																									),
-																																																																									55,
-																																																																									"'"
+																																																																									96,
+																																																																									'&='
 																																																																								),
-																																																																								9,
-																																																																								'*'
+																																																																								55,
+																																																																								"'"
 																																																																							),
-																																																																							93,
-																																																																							'*='
+																																																																							9,
+																																																																							'*'
 																																																																						),
-																																																																						8,
-																																																																						'+'
+																																																																						93,
+																																																																						'*='
 																																																																					),
-																																																																					91,
-																																																																					'+='
+																																																																					8,
+																																																																					'+'
 																																																																				),
-																																																																				134,
-																																																																				','
+																																																																				91,
+																																																																				'+='
 																																																																			),
-																																																																			78,
-																																																																			'-'
+																																																																			134,
+																																																																			','
 																																																																		),
-																																																																		92,
-																																																																		'-='
+																																																																		78,
+																																																																		'-'
 																																																																	),
-																																																																	135,
-																																																																	'->'
+																																																																	92,
+																																																																	'-='
 																																																																),
-																																																																112,
-																																																																'.'
+																																																																135,
+																																																																'->'
 																																																															),
-																																																															103,
-																																																															'..'
+																																																															112,
+																																																															'.'
 																																																														),
-																																																														54,
-																																																														'...'
+																																																														103,
+																																																														'..'
 																																																													),
-																																																													137,
-																																																													'..='
+																																																													54,
+																																																													'...'
 																																																												),
-																																																												89,
-																																																												'/'
+																																																												137,
+																																																												'..='
 																																																											),
-																																																											94,
-																																																											'/='
+																																																											89,
+																																																											'/'
 																																																										),
-																																																										4,
-																																																										':'
+																																																										94,
+																																																										'/='
 																																																									),
-																																																									52,
-																																																									'::'
+																																																									4,
+																																																									':'
 																																																								),
-																																																								2,
-																																																								';'
+																																																								52,
+																																																								'::'
 																																																							),
-																																																							48,
-																																																							'<'
+																																																							2,
+																																																							';'
 																																																						),
-																																																						87,
-																																																						'<<'
+																																																						48,
+																																																						'<'
 																																																					),
-																																																					99,
-																																																					'<<='
+																																																					87,
+																																																					'<<'
 																																																				),
-																																																				85,
-																																																				'<='
+																																																				99,
+																																																				'<<='
 																																																			),
-																																																			43,
-																																																			'='
+																																																			85,
+																																																			'<='
 																																																		),
-																																																		83,
-																																																		'=='
+																																																		43,
+																																																		'='
 																																																	),
-																																																	3,
-																																																	'=>'
+																																																	83,
+																																																	'=='
 																																																),
-																																																49,
-																																																'>'
+																																																3,
+																																																'=>'
 																																															),
-																																															86,
-																																															'>='
+																																															49,
+																																															'>'
 																																														),
-																																														88,
-																																														'>>'
+																																														86,
+																																														'>='
 																																													),
-																																													100,
-																																													'>>='
+																																													88,
+																																													'>>'
 																																												),
-																																												10,
-																																												'?'
+																																												100,
+																																												'>>='
 																																											),
-																																											116,
-																																											'@'
+																																											10,
+																																											'?'
 																																										),
-																																										82,
-																																										'^'
+																																										116,
+																																										'@'
 																																									),
-																																									98,
-																																									'^='
+																																									82,
+																																									'^'
 																																								),
-																																								136,
-																																								'_'
+																																								98,
+																																								'^='
 																																							),
-																																							53,
-																																							'as'
+																																							136,
+																																							'_'
 																																						),
-																																						114,
-																																						'async'
+																																						53,
+																																						'as'
 																																					),
-																																					113,
-																																					'await'
+																																					114,
+																																					'async'
 																																				),
-																																				110,
-																																				'break'
+																																				113,
+																																				'await'
 																																			),
-																																			37,
-																																			'const'
+																																			110,
+																																			'break'
 																																		),
-																																		111,
-																																		'continue'
+																																		37,
+																																		'const'
 																																	),
-																																	130,
-																																	'crate'
+																																	111,
+																																	'continue'
 																																),
-																																38,
-																																'default'
+																																130,
+																																'crate'
 																															),
-																															35,
-																															'enum'
+																															38,
+																															'default'
 																														),
-																														139,
-																														'fn'
+																														35,
+																														'enum'
 																													),
-																													47,
-																													'for'
+																													139,
+																													'fn'
 																												),
-																												39,
-																												'gen'
+																												47,
+																												'for'
 																											),
-																											104,
-																											'if'
+																											39,
+																											'gen'
 																										),
-																										45,
-																										'impl'
+																										104,
+																										'if'
 																									),
-																									50,
-																									'let'
+																									45,
+																									'impl'
 																								),
-																								108,
-																								'loop'
+																								50,
+																								'let'
 																							),
-																							106,
-																							'match'
+																							108,
+																							'loop'
 																						),
-																						140,
-																						'mod'
+																						106,
+																						'match'
 																					),
-																					60,
-																					'mut'
+																					140,
+																					'mod'
 																				),
-																				141,
-																				'pub'
+																				60,
+																				'mut'
 																			),
-																			101,
-																			'return'
+																			141,
+																			'pub'
 																		),
-																		128,
-																		'self'
+																		101,
+																		'return'
 																	),
 																	56,
 																	'static'
@@ -11248,47 +9461,28 @@ const seat236 = (item: any) =>
 		)
 	);
 const seat237 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat238 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
+const seat238 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat239 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat240 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
+const seat240 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat241 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat242 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
+const seat242 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat243 = (item: any) => openedOr(item, open1);
 const seat244 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat245 = (item: any) => openedOr(item, open1);
 const seat246 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat247 = (item: any) =>
-	mapped(openedOr(item, open7), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
-const seat248 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
+const seat247 = (item: any) => mapped(openedOr(item, open7), (held: any) => leafText(held, [1], isComment));
+const seat248 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat249 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat250 = (item: any) => mapped(openedOr(item, open52), (held: any) => spelledToken(held, 321, '..'));
+const seat250 = (item: any) => openedOr(item, open52);
 const seat251 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat252 = (item: any) =>
-	mapped(openedOr(item, open53), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
+const seat252 = (item: any) => mapped(openedOr(item, open53), (held: any) => leafText(held, [1], isComment));
 const seat253 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat254 = (item: any) => item;
-const seat255 = (item: any) =>
-	mapped(openedOr(item, open53), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
-const seat256 = (item: any) =>
-	mapped(openedOr(item, open54), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
+const seat255 = (item: any) => mapped(openedOr(item, open53), (held: any) => leafText(held, [1], isComment));
+const seat256 = (item: any) => mapped(openedOr(item, open54), (held: any) => leafText(held, [1], isComment));
 const seat257 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat258 = (item: any) => openedOr(item, open34);
-const seat259 = (item: any) =>
-	mapped(openedOr(item, open55), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 440, '_'), 321, '..'), [1], isComment)
-	);
+const seat259 = (item: any) => mapped(openedOr(item, open55), (held: any) => leafText(held, [1], isComment));
 const seat260 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 504, 'self'), 129, 'super'), [1], isComment)
@@ -11305,15 +9499,12 @@ const seat263 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 504, 'self'), 129, 'super'), [1], isComment)
 	);
-const seat264 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment));
+const seat264 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat265 = (item: any) => item;
 const seat266 = (item: any) => item;
-const seat267 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat267 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat268 = (item: any) => item;
-const seat269 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat269 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat270 = (item: any) => item;
 const seat271 = (item: any) =>
 	mapped(item, (held: any) =>
@@ -11321,20 +9512,13 @@ const seat271 = (item: any) =>
 	);
 const seat272 = (item: any) => item;
 const seat273 = (item: any) => item;
-const seat274 = (item: any) =>
-	mapped(openedOr(item, open7), (held: any) =>
-		leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-	);
-const seat275 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat274 = (item: any) => mapped(openedOr(item, open7), (held: any) => leafText(held, [1], isComment));
+const seat275 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat276 = (item: any) => item;
-const seat277 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
-const seat278 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat277 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat278 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat279 = (item: any) => item;
-const seat280 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat280 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat281 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat282 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat283 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -11345,63 +9529,7 @@ const seat286 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -11417,63 +9545,7 @@ const seat287 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -11484,70 +9556,13 @@ const seat287 = (item: any) =>
 			isComment
 		)
 	);
-const seat288 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment));
+const seat288 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat289 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -11564,63 +9579,7 @@ const seat291 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -11637,63 +9596,7 @@ const seat292 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 136, '_'),
-																				75,
-																				'bool'
-																			),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
+						spelledToken(spelledToken(spelledToken(spelledToken(held, 136, '_'), 69, 'u128'), 63, 'u16'), 65, 'u32'),
 						67,
 						'u64'
 					),
@@ -11713,63 +9616,7 @@ const seat294 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -11789,63 +9636,7 @@ const seat299 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -11861,63 +9652,7 @@ const seat300 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -11934,63 +9669,7 @@ const seat302 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -12007,63 +9686,7 @@ const seat304 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -12079,63 +9702,7 @@ const seat305 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -12151,63 +9718,7 @@ const seat306 = (item: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 75, 'bool'),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
-						67,
-						'u64'
-					),
+					spelledToken(spelledToken(spelledToken(spelledToken(held, 69, 'u128'), 63, 'u16'), 65, 'u32'), 67, 'u64'),
 					61,
 					'u8'
 				),
@@ -18665,7 +16176,7 @@ const declaration_parameter$377 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried, isComment);
 	const node_attributes = storedSlotRead(node, 'attributes', '_attributes');
 	const attributes0_0 = node_attributes;
-	const node_content = node.content();
+	const node_content = worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 	const type0_0 = node_content;
 	const attributes_c0 = presentValue(attributes0_0);
 	const type_c0 = presentValue(
@@ -19723,7 +17234,7 @@ const declaration_type_type_alias$210 = (
 	const name0_0 = node_name;
 	const node_typeParameters = storedSlotRead(node, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const node_whereClause = node.whereClause();
 	const bounds0_0 = node_whereClause;
@@ -19918,7 +17429,7 @@ const declaration_type_type_alias_private$210 = (
 	const name0_0 = node_name;
 	const node_typeParameters = storedSlotRead(node, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const node_whereClause = node.whereClause();
 	const bounds0_0 = node_whereClause;
@@ -20012,7 +17523,7 @@ const declaration_type_type_alias_public$210 = (
 	const name0_0 = node_name;
 	const node_typeParameters = storedSlotRead(node, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const node_whereClause = node.whereClause();
 	const bounds0_0 = node_whereClause;
@@ -20121,7 +17632,7 @@ const declaration_type_type_alias_public_internal$210 = (
 	const name0_0 = node_name;
 	const node_typeParameters = storedSlotRead(node, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const node_whereClause = node.whereClause();
 	const bounds0_0 = node_whereClause;
@@ -20215,7 +17726,7 @@ const declaration_type_type_alias_public_restricted$210 = (
 	const name0_0 = node_name;
 	const node_typeParameters = storedSlotRead(node, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const path0_0 = node_visibilityModifier;
@@ -30812,12 +28323,7 @@ const readContainer193 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open57);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(spelledToken(held, 181, ';'), 281, '()'), 128, 'self'), [1], isComment)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
@@ -30881,12 +28387,7 @@ const readContainer194 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open58);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(spelledToken(held, 181, ';'), 281, '()'), 128, 'self'), [1], isComment)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
@@ -30910,21 +28411,16 @@ const readContainer445 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open59);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(held, 321, '..'), 440, '_'), [1], isComment)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
-			: spelledToken(spelledToken(element, 321, '..'), 440, '_') !== element
-				? spelledToken(spelledToken(element, 321, '..'), 440, '_')
+					: read(worded(node, 'pattern', seated, readId, fixedText, isComment, read), carried, 1)
+			: valueKind(element) === 321 || valueKind(element) === 440
+				? read(worded(node, 'pattern', element, readId, fixedText, isComment, read), carried, 1)
 				: unclaimed(node, carried, mode === 2);
 	return result;
 };
@@ -30945,63 +28441,7 @@ const readContainer377 = (node: any, carried: ((node: any, carry: any) => unknow
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 136, '_'),
-																				75,
-																				'bool'
-																			),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
+						spelledToken(spelledToken(spelledToken(spelledToken(held, 136, '_'), 69, 'u128'), 63, 'u16'), 65, 'u32'),
 						67,
 						'u64'
 					),
@@ -31015,7 +28455,8 @@ const readContainer377 = (node: any, carried: ((node: any, carry: any) => unknow
 			isComment
 		)
 	);
-	if (!((isNode(element) && kinds15(element.$type)) || seated !== element)) return unclaimed(node, carried, mode === 2);
+	if (!((isNode(element) && kinds15(element.$type)) || seated !== element || kinds16(valueKind(element))))
+		return unclaimed(node, carried, mode === 2);
 	return keptWhole(
 		node,
 		element,
@@ -31034,7 +28475,7 @@ const readContainer377 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(element, { reason: 'error' }, inner)
 				: isNode(seated)
 					? readNode(seated, node, surroundings, inner, 1, fold0)
-					: read(seated, inner, 1, fold0)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), inner, 1, fold0)
 	);
 };
 const readContainer460 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
@@ -31085,12 +28526,7 @@ const readContainer182 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open60);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(spelledToken(held, 181, ';'), 281, '()'), 128, 'self'), [1], isComment)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
@@ -31114,21 +28550,16 @@ const readContainer405 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open61);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(spelledToken(held, 181, ';'), 281, '()'), 128, 'self'), [1], isComment)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
-			: spelledToken(spelledToken(element, 128, 'self'), 281, '()') !== element
-				? spelledToken(spelledToken(element, 128, 'self'), 281, '()')
+					: read(worded(node, 'expression', seated, readId, fixedText, isComment, read), carried, 1)
+			: valueKind(element) === 128 || valueKind(element) === 281
+				? read(worded(node, 'expression', element, readId, fixedText, isComment, read), carried, 1)
 				: unclaimed(node, carried, mode === 2);
 	return result;
 };
@@ -31215,12 +28646,7 @@ const readContainer433 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open62);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(spelledToken(spelledToken(held, 281, '()'), 128, 'self'), [1], isComment)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const node_attributeItems = storedSlotRead(node, 'attributeItems', '_attribute_item');
 	const result =
 		found !== undefined
@@ -31228,9 +28654,9 @@ const readContainer433 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
-			: spelledToken(spelledToken(element, 128, 'self'), 281, '()') !== element
-				? spelledToken(spelledToken(element, 128, 'self'), 281, '()')
+					: read(worded(node, 'expression', seated, readId, fixedText, isComment, read), carried, 1)
+			: valueKind(element) === 128 || valueKind(element) === 281
+				? read(worded(node, 'expression', element, readId, fixedText, isComment, read), carried, 1)
 				: unclaimed(node, carried, mode === 2);
 	const lost =
 		found === undefined ? undefined : lostIn(node_attributeItems, false, meaning0) ? 'attributeItems' : undefined;
@@ -31338,202 +28764,198 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 																																																																																	spelledToken(
 																																																																																		spelledToken(
 																																																																																			spelledToken(
-																																																																																				spelledToken(
-																																																																																					held,
-																																																																																					5,
-																																																																																					'$'
-																																																																																				),
-																																																																																				30,
-																																																																																				'!'
+																																																																																				held,
+																																																																																				5,
+																																																																																				'$'
 																																																																																			),
-																																																																																			84,
-																																																																																			'!='
+																																																																																			30,
+																																																																																			'!'
 																																																																																		),
-																																																																																		27,
-																																																																																		'#'
+																																																																																		84,
+																																																																																		'!='
 																																																																																	),
-																																																																																	90,
-																																																																																	'%'
+																																																																																	27,
+																																																																																	'#'
 																																																																																),
-																																																																																95,
-																																																																																'%='
+																																																																																90,
+																																																																																'%'
 																																																																															),
-																																																																															58,
-																																																																															'&'
+																																																																															95,
+																																																																															'%='
 																																																																														),
-																																																																														79,
-																																																																														'&&'
+																																																																														58,
+																																																																														'&'
 																																																																													),
-																																																																													96,
-																																																																													'&='
+																																																																													79,
+																																																																													'&&'
 																																																																												),
-																																																																												55,
-																																																																												"'"
+																																																																												96,
+																																																																												'&='
 																																																																											),
-																																																																											9,
-																																																																											'*'
+																																																																											55,
+																																																																											"'"
 																																																																										),
-																																																																										93,
-																																																																										'*='
+																																																																										9,
+																																																																										'*'
 																																																																									),
-																																																																									8,
-																																																																									'+'
+																																																																									93,
+																																																																									'*='
 																																																																								),
-																																																																								91,
-																																																																								'+='
+																																																																								8,
+																																																																								'+'
 																																																																							),
-																																																																							134,
-																																																																							','
+																																																																							91,
+																																																																							'+='
 																																																																						),
-																																																																						78,
-																																																																						'-'
+																																																																						134,
+																																																																						','
 																																																																					),
-																																																																					92,
-																																																																					'-='
+																																																																					78,
+																																																																					'-'
 																																																																				),
-																																																																				135,
-																																																																				'->'
+																																																																				92,
+																																																																				'-='
 																																																																			),
-																																																																			112,
-																																																																			'.'
+																																																																			135,
+																																																																			'->'
 																																																																		),
-																																																																		103,
-																																																																		'..'
+																																																																		112,
+																																																																		'.'
 																																																																	),
-																																																																	54,
-																																																																	'...'
+																																																																	103,
+																																																																	'..'
 																																																																),
-																																																																137,
-																																																																'..='
+																																																																54,
+																																																																'...'
 																																																															),
-																																																															89,
-																																																															'/'
+																																																															137,
+																																																															'..='
 																																																														),
-																																																														94,
-																																																														'/='
+																																																														89,
+																																																														'/'
 																																																													),
-																																																													4,
-																																																													':'
+																																																													94,
+																																																													'/='
 																																																												),
-																																																												52,
-																																																												'::'
+																																																												4,
+																																																												':'
 																																																											),
-																																																											2,
-																																																											';'
+																																																											52,
+																																																											'::'
 																																																										),
-																																																										48,
-																																																										'<'
+																																																										2,
+																																																										';'
 																																																									),
-																																																									87,
-																																																									'<<'
+																																																									48,
+																																																									'<'
 																																																								),
-																																																								99,
-																																																								'<<='
+																																																								87,
+																																																								'<<'
 																																																							),
-																																																							85,
-																																																							'<='
+																																																							99,
+																																																							'<<='
 																																																						),
-																																																						43,
-																																																						'='
+																																																						85,
+																																																						'<='
 																																																					),
-																																																					83,
-																																																					'=='
+																																																					43,
+																																																					'='
 																																																				),
-																																																				3,
-																																																				'=>'
+																																																				83,
+																																																				'=='
 																																																			),
-																																																			49,
-																																																			'>'
+																																																			3,
+																																																			'=>'
 																																																		),
-																																																		86,
-																																																		'>='
+																																																		49,
+																																																		'>'
 																																																	),
-																																																	88,
-																																																	'>>'
+																																																	86,
+																																																	'>='
 																																																),
-																																																100,
-																																																'>>='
+																																																88,
+																																																'>>'
 																																															),
-																																															10,
-																																															'?'
+																																															100,
+																																															'>>='
 																																														),
-																																														116,
-																																														'@'
+																																														10,
+																																														'?'
 																																													),
-																																													82,
-																																													'^'
+																																													116,
+																																													'@'
 																																												),
-																																												98,
-																																												'^='
+																																												82,
+																																												'^'
 																																											),
-																																											136,
-																																											'_'
+																																											98,
+																																											'^='
 																																										),
-																																										53,
-																																										'as'
+																																										136,
+																																										'_'
 																																									),
-																																									114,
-																																									'async'
+																																									53,
+																																									'as'
 																																								),
-																																								113,
-																																								'await'
+																																								114,
+																																								'async'
 																																							),
-																																							110,
-																																							'break'
+																																							113,
+																																							'await'
 																																						),
-																																						37,
-																																						'const'
+																																						110,
+																																						'break'
 																																					),
-																																					111,
-																																					'continue'
+																																					37,
+																																					'const'
 																																				),
-																																				130,
-																																				'crate'
+																																				111,
+																																				'continue'
 																																			),
-																																			38,
-																																			'default'
+																																			130,
+																																			'crate'
 																																		),
-																																		35,
-																																		'enum'
+																																		38,
+																																		'default'
 																																	),
-																																	139,
-																																	'fn'
+																																	35,
+																																	'enum'
 																																),
-																																47,
-																																'for'
+																																139,
+																																'fn'
 																															),
-																															39,
-																															'gen'
+																															47,
+																															'for'
 																														),
-																														104,
-																														'if'
+																														39,
+																														'gen'
 																													),
-																													45,
-																													'impl'
+																													104,
+																													'if'
 																												),
-																												50,
-																												'let'
+																												45,
+																												'impl'
 																											),
-																											108,
-																											'loop'
+																											50,
+																											'let'
 																										),
-																										106,
-																										'match'
+																										108,
+																										'loop'
 																									),
-																									140,
-																									'mod'
+																									106,
+																									'match'
 																								),
-																								60,
-																								'mut'
+																								140,
+																								'mod'
 																							),
-																							141,
-																							'pub'
+																							60,
+																							'mut'
 																						),
-																						101,
-																						'return'
+																						141,
+																						'pub'
 																					),
-																					128,
-																					'self'
+																					101,
+																					'return'
 																				),
 																				56,
 																				'static'
@@ -31587,7 +29009,7 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), carried, 1)
 			: spelledToken(
 						spelledToken(
 							spelledToken(
@@ -31665,208 +29087,204 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 																																																																															spelledToken(
 																																																																																spelledToken(
 																																																																																	spelledToken(
-																																																																																		spelledToken(
-																																																																																			element,
-																																																																																			2,
-																																																																																			';'
-																																																																																		),
-																																																																																		3,
-																																																																																		'=>'
+																																																																																		element,
+																																																																																		2,
+																																																																																		';'
 																																																																																	),
-																																																																																	4,
-																																																																																	':'
+																																																																																	3,
+																																																																																	'=>'
 																																																																																),
-																																																																																8,
-																																																																																'+'
+																																																																																4,
+																																																																																':'
 																																																																															),
-																																																																															9,
-																																																																															'*'
+																																																																															8,
+																																																																															'+'
 																																																																														),
-																																																																														10,
-																																																																														'?'
+																																																																														9,
+																																																																														'*'
 																																																																													),
-																																																																													27,
-																																																																													'#'
+																																																																													10,
+																																																																													'?'
 																																																																												),
-																																																																												30,
-																																																																												'!'
+																																																																												27,
+																																																																												'#'
 																																																																											),
-																																																																											31,
-																																																																											'unsafe'
+																																																																											30,
+																																																																											'!'
 																																																																										),
-																																																																										34,
-																																																																										'union'
+																																																																										31,
+																																																																										'unsafe'
 																																																																									),
-																																																																									35,
-																																																																									'enum'
+																																																																									34,
+																																																																									'union'
 																																																																								),
-																																																																								37,
-																																																																								'const'
+																																																																								35,
+																																																																								'enum'
 																																																																							),
-																																																																							38,
-																																																																							'default'
+																																																																							37,
+																																																																							'const'
 																																																																						),
-																																																																						39,
-																																																																						'gen'
+																																																																						38,
+																																																																						'default'
 																																																																					),
-																																																																					42,
-																																																																					'type'
+																																																																					39,
+																																																																					'gen'
 																																																																				),
-																																																																				43,
-																																																																				'='
+																																																																				42,
+																																																																				'type'
 																																																																			),
-																																																																			44,
-																																																																			'where'
+																																																																			43,
+																																																																			'='
 																																																																		),
-																																																																		45,
-																																																																		'impl'
+																																																																		44,
+																																																																		'where'
 																																																																	),
-																																																																	46,
-																																																																	'trait'
+																																																																	45,
+																																																																	'impl'
 																																																																),
-																																																																47,
-																																																																'for'
+																																																																46,
+																																																																'trait'
 																																																															),
-																																																															48,
-																																																															'<'
+																																																															47,
+																																																															'for'
 																																																														),
-																																																														49,
-																																																														'>'
+																																																														48,
+																																																														'<'
 																																																													),
-																																																													50,
-																																																													'let'
+																																																													49,
+																																																													'>'
 																																																												),
-																																																												51,
-																																																												'use'
+																																																												50,
+																																																												'let'
 																																																											),
-																																																											52,
-																																																											'::'
+																																																											51,
+																																																											'use'
 																																																										),
-																																																										53,
-																																																										'as'
+																																																										52,
+																																																										'::'
 																																																									),
-																																																									54,
-																																																									'...'
+																																																									53,
+																																																									'as'
 																																																								),
-																																																								55,
-																																																								"'"
+																																																								54,
+																																																								'...'
 																																																							),
-																																																							56,
-																																																							'static'
+																																																							55,
+																																																							"'"
 																																																						),
-																																																						58,
-																																																						'&'
+																																																						56,
+																																																						'static'
 																																																					),
-																																																					60,
-																																																					'mut'
+																																																					58,
+																																																					'&'
 																																																				),
-																																																				78,
-																																																				'-'
+																																																				60,
+																																																				'mut'
 																																																			),
-																																																			79,
-																																																			'&&'
+																																																			78,
+																																																			'-'
 																																																		),
-																																																		80,
-																																																		'||'
+																																																		79,
+																																																		'&&'
 																																																	),
-																																																	81,
-																																																	'|'
+																																																	80,
+																																																	'||'
 																																																),
-																																																82,
-																																																'^'
+																																																81,
+																																																'|'
 																																															),
-																																															83,
-																																															'=='
+																																															82,
+																																															'^'
 																																														),
-																																														84,
-																																														'!='
+																																														83,
+																																														'=='
 																																													),
-																																													85,
-																																													'<='
+																																													84,
+																																													'!='
 																																												),
-																																												86,
-																																												'>='
+																																												85,
+																																												'<='
 																																											),
-																																											87,
-																																											'<<'
+																																											86,
+																																											'>='
 																																										),
-																																										88,
-																																										'>>'
+																																										87,
+																																										'<<'
 																																									),
-																																									89,
-																																									'/'
+																																									88,
+																																									'>>'
 																																								),
-																																								90,
-																																								'%'
+																																								89,
+																																								'/'
 																																							),
-																																							91,
-																																							'+='
+																																							90,
+																																							'%'
 																																						),
-																																						92,
-																																						'-='
+																																						91,
+																																						'+='
 																																					),
-																																					93,
-																																					'*='
+																																					92,
+																																					'-='
 																																				),
-																																				94,
-																																				'/='
+																																				93,
+																																				'*='
 																																			),
-																																			95,
-																																			'%='
+																																			94,
+																																			'/='
 																																		),
-																																		96,
-																																		'&='
+																																		95,
+																																		'%='
 																																	),
-																																	97,
-																																	'|='
+																																	96,
+																																	'&='
 																																),
-																																98,
-																																'^='
+																																97,
+																																'|='
 																															),
-																															99,
-																															'<<='
+																															98,
+																															'^='
 																														),
-																														100,
-																														'>>='
+																														99,
+																														'<<='
 																													),
-																													101,
-																													'return'
+																													100,
+																													'>>='
 																												),
-																												103,
-																												'..'
+																												101,
+																												'return'
 																											),
-																											104,
-																											'if'
+																											103,
+																											'..'
 																										),
-																										106,
-																										'match'
+																										104,
+																										'if'
 																									),
-																									107,
-																									'while'
+																									106,
+																									'match'
 																								),
-																								108,
-																								'loop'
+																								107,
+																								'while'
 																							),
-																							110,
-																							'break'
+																							108,
+																							'loop'
 																						),
-																						111,
-																						'continue'
+																						110,
+																						'break'
 																					),
-																					112,
-																					'.'
+																					111,
+																					'continue'
 																				),
-																				113,
-																				'await'
+																				112,
+																				'.'
 																			),
-																			114,
-																			'async'
+																			113,
+																			'await'
 																		),
-																		116,
-																		'@'
+																		114,
+																		'async'
 																	),
-																	128,
-																	'self'
+																	116,
+																	'@'
 																),
 																129,
 																'super'
@@ -31978,208 +29396,204 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 																																																																															spelledToken(
 																																																																																spelledToken(
 																																																																																	spelledToken(
-																																																																																		spelledToken(
-																																																																																			element,
-																																																																																			2,
-																																																																																			';'
-																																																																																		),
-																																																																																		3,
-																																																																																		'=>'
+																																																																																		element,
+																																																																																		2,
+																																																																																		';'
 																																																																																	),
-																																																																																	4,
-																																																																																	':'
+																																																																																	3,
+																																																																																	'=>'
 																																																																																),
-																																																																																8,
-																																																																																'+'
+																																																																																4,
+																																																																																':'
 																																																																															),
-																																																																															9,
-																																																																															'*'
+																																																																															8,
+																																																																															'+'
 																																																																														),
-																																																																														10,
-																																																																														'?'
+																																																																														9,
+																																																																														'*'
 																																																																													),
-																																																																													27,
-																																																																													'#'
+																																																																													10,
+																																																																													'?'
 																																																																												),
-																																																																												30,
-																																																																												'!'
+																																																																												27,
+																																																																												'#'
 																																																																											),
-																																																																											31,
-																																																																											'unsafe'
+																																																																											30,
+																																																																											'!'
 																																																																										),
-																																																																										34,
-																																																																										'union'
+																																																																										31,
+																																																																										'unsafe'
 																																																																									),
-																																																																									35,
-																																																																									'enum'
+																																																																									34,
+																																																																									'union'
 																																																																								),
-																																																																								37,
-																																																																								'const'
+																																																																								35,
+																																																																								'enum'
 																																																																							),
-																																																																							38,
-																																																																							'default'
+																																																																							37,
+																																																																							'const'
 																																																																						),
-																																																																						39,
-																																																																						'gen'
+																																																																						38,
+																																																																						'default'
 																																																																					),
-																																																																					42,
-																																																																					'type'
+																																																																					39,
+																																																																					'gen'
 																																																																				),
-																																																																				43,
-																																																																				'='
+																																																																				42,
+																																																																				'type'
 																																																																			),
-																																																																			44,
-																																																																			'where'
+																																																																			43,
+																																																																			'='
 																																																																		),
-																																																																		45,
-																																																																		'impl'
+																																																																		44,
+																																																																		'where'
 																																																																	),
-																																																																	46,
-																																																																	'trait'
+																																																																	45,
+																																																																	'impl'
 																																																																),
-																																																																47,
-																																																																'for'
+																																																																46,
+																																																																'trait'
 																																																															),
-																																																															48,
-																																																															'<'
+																																																															47,
+																																																															'for'
 																																																														),
-																																																														49,
-																																																														'>'
+																																																														48,
+																																																														'<'
 																																																													),
-																																																													50,
-																																																													'let'
+																																																													49,
+																																																													'>'
 																																																												),
-																																																												51,
-																																																												'use'
+																																																												50,
+																																																												'let'
 																																																											),
-																																																											52,
-																																																											'::'
+																																																											51,
+																																																											'use'
 																																																										),
-																																																										53,
-																																																										'as'
+																																																										52,
+																																																										'::'
 																																																									),
-																																																									54,
-																																																									'...'
+																																																									53,
+																																																									'as'
 																																																								),
-																																																								55,
-																																																								"'"
+																																																								54,
+																																																								'...'
 																																																							),
-																																																							56,
-																																																							'static'
+																																																							55,
+																																																							"'"
 																																																						),
-																																																						58,
-																																																						'&'
+																																																						56,
+																																																						'static'
 																																																					),
-																																																					60,
-																																																					'mut'
+																																																					58,
+																																																					'&'
 																																																				),
-																																																				78,
-																																																				'-'
+																																																				60,
+																																																				'mut'
 																																																			),
-																																																			79,
-																																																			'&&'
+																																																			78,
+																																																			'-'
 																																																		),
-																																																		80,
-																																																		'||'
+																																																		79,
+																																																		'&&'
 																																																	),
-																																																	81,
-																																																	'|'
+																																																	80,
+																																																	'||'
 																																																),
-																																																82,
-																																																'^'
+																																																81,
+																																																'|'
 																																															),
-																																															83,
-																																															'=='
+																																															82,
+																																															'^'
 																																														),
-																																														84,
-																																														'!='
+																																														83,
+																																														'=='
 																																													),
-																																													85,
-																																													'<='
+																																													84,
+																																													'!='
 																																												),
-																																												86,
-																																												'>='
+																																												85,
+																																												'<='
 																																											),
-																																											87,
-																																											'<<'
+																																											86,
+																																											'>='
 																																										),
-																																										88,
-																																										'>>'
+																																										87,
+																																										'<<'
 																																									),
-																																									89,
-																																									'/'
+																																									88,
+																																									'>>'
 																																								),
-																																								90,
-																																								'%'
+																																								89,
+																																								'/'
 																																							),
-																																							91,
-																																							'+='
+																																							90,
+																																							'%'
 																																						),
-																																						92,
-																																						'-='
+																																						91,
+																																						'+='
 																																					),
-																																					93,
-																																					'*='
+																																					92,
+																																					'-='
 																																				),
-																																				94,
-																																				'/='
+																																				93,
+																																				'*='
 																																			),
-																																			95,
-																																			'%='
+																																			94,
+																																			'/='
 																																		),
-																																		96,
-																																		'&='
+																																		95,
+																																		'%='
 																																	),
-																																	97,
-																																	'|='
+																																	96,
+																																	'&='
 																																),
-																																98,
-																																'^='
+																																97,
+																																'|='
 																															),
-																															99,
-																															'<<='
+																															98,
+																															'^='
 																														),
-																														100,
-																														'>>='
+																														99,
+																														'<<='
 																													),
-																													101,
-																													'return'
+																													100,
+																													'>>='
 																												),
-																												103,
-																												'..'
+																												101,
+																												'return'
 																											),
-																											104,
-																											'if'
+																											103,
+																											'..'
 																										),
-																										106,
-																										'match'
+																										104,
+																										'if'
 																									),
-																									107,
-																									'while'
+																									106,
+																									'match'
 																								),
-																								108,
-																								'loop'
+																								107,
+																								'while'
 																							),
-																							110,
-																							'break'
+																							108,
+																							'loop'
 																						),
-																						111,
-																						'continue'
+																						110,
+																						'break'
 																					),
-																					112,
-																					'.'
+																					111,
+																					'continue'
 																				),
-																				113,
-																				'await'
+																				112,
+																				'.'
 																			),
-																			114,
-																			'async'
+																			113,
+																			'await'
 																		),
-																		116,
-																		'@'
+																		114,
+																		'async'
 																	),
-																	128,
-																	'self'
+																	116,
+																	'@'
 																),
 																129,
 																'super'
@@ -32214,7 +29628,9 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 						142,
 						'struct'
 					)
-				: unclaimed(node, carried, mode === 2);
+				: valueKind(element) === 128
+					? read(worded(node, 'content', element, readId, fixedText, isComment, read), carried, 1)
+					: unclaimed(node, carried, mode === 2);
 	return result;
 };
 const readContainer449 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
@@ -32234,63 +29650,7 @@ const readContainer449 = (node: any, carried: ((node: any, carry: any) => unknow
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(spelledToken(held, 254, '!'), 244, '()'), 136, '_'),
-																				75,
-																				'bool'
-																			),
-																			77,
-																			'char'
-																		),
-																		73,
-																		'f32'
-																	),
-																	74,
-																	'f64'
-																),
-																70,
-																'i128'
-															),
-															64,
-															'i16'
-														),
-														66,
-														'i32'
-													),
-													68,
-													'i64'
-												),
-												62,
-												'i8'
-											),
-											71,
-											'isize'
-										),
-										76,
-										'str'
-									),
-									69,
-									'u128'
-								),
-								63,
-								'u16'
-							),
-							65,
-							'u32'
-						),
+						spelledToken(spelledToken(spelledToken(spelledToken(held, 136, '_'), 69, 'u128'), 63, 'u16'), 65, 'u32'),
 						67,
 						'u64'
 					),
@@ -32304,7 +29664,8 @@ const readContainer449 = (node: any, carried: ((node: any, carry: any) => unknow
 			isComment
 		)
 	);
-	if (!((isNode(element) && kinds16(element.$type)) || seated !== element)) return unclaimed(node, carried, mode === 2);
+	if (!((isNode(element) && kinds17(element.$type)) || seated !== element || kinds16(valueKind(element))))
+		return unclaimed(node, carried, mode === 2);
 	return keptWhole(
 		node,
 		element,
@@ -32323,10 +29684,10 @@ const readContainer449 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(element, { reason: 'error' }, inner)
 				: isNode(seated)
 					? readNode(seated, node, surroundings, inner, 1, fold3)
-					: read(seated, inner, 1, fold3)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), inner, 1, fold3)
 	);
 };
-const isComment = (kind: number) => kinds18(kind);
+const isComment = (kind: number) => kinds19(kind);
 const readThrough = (kind: number, accessor: any): any => {
 	switch (kind) {
 		case 200:
@@ -32849,9 +30210,9 @@ const readNode = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any =>
-	kinds19(node.$type)
+	kinds20(node.$type)
 		? dispatchNode(node, container, held, carried, mode, fold, extra)
-		: kinds17(node.$type)
+		: kinds18(node.$type)
 			? settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough)
 			: commented(
 					node,
@@ -32862,10 +30223,46 @@ const readNode = (
 				);
 const readId = (node: any): any => {
 	switch (node) {
+		case 62:
+			return { $path: 'type.primitive.integral.int8' };
+		case 64:
+			return { $path: 'type.primitive.integral.int16' };
+		case 66:
+			return { $path: 'type.primitive.integral.int32' };
+		case 68:
+			return { $path: 'type.primitive.integral.int64' };
+		case 70:
+			return { $path: 'type.primitive.integral.int128' };
+		case 71:
+			return { $path: 'type.primitive.integral.size' };
+		case 73:
+			return { $path: 'type.primitive.floating.float32' };
+		case 74:
+			return { $path: 'type.primitive.floating.float64' };
+		case 75:
+			return { $path: 'type.primitive.boolean' };
+		case 76:
+			return { $path: 'type.primitive.string' };
+		case 77:
+			return { $path: 'type.primitive.character' };
 		case 118:
 			return { $path: 'literal.boolean.true', $value: true };
 		case 119:
 			return { $path: 'literal.boolean.false', $value: false };
+		case 128:
+			return { $path: 'identifier.receiver' };
+		case 181:
+			return { $path: 'statement.empty' };
+		case 244:
+			return { $path: 'type.expression.unit' };
+		case 254:
+			return { $path: 'type.primitive.never' };
+		case 281:
+			return { $path: 'expression.unit' };
+		case 321:
+			return { $path: 'pattern.element.struct.base' };
+		case 440:
+			return { $path: 'pattern.wildcard' };
 		default:
 			return node;
 	}
@@ -32884,11 +30281,13 @@ const read = (
 				: readNode(node.element, undefined, undefined, carried, mode, fold, node.modifiers)
 			: typeof node === 'number'
 				? readId(node)
-				: isNode(node)
-					? erred(node) && !kinds19(node.$type)
-						? kept(node, { reason: 'error' }, carried)
-						: readNode(node, undefined, undefined, carried, mode, fold)
-					: node;
+				: isWordValue(node)
+					? node.$word
+					: isNode(node)
+						? erred(node) && !kinds20(node.$type)
+							? kept(node, { reason: 'error' }, carried)
+							: readNode(node, undefined, undefined, carried, mode, fold)
+						: node;
 const readAlone = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
 	switch (node.$type) {
 		case 182:

@@ -9,6 +9,7 @@ import type {
 	StatedBuild,
 	StatedInput,
 	StatedLeaf,
+	StructureTrivia,
 	TailInput,
 	Text
 } from '@semmetree/types/vocabulary';
@@ -30,11 +31,13 @@ import {
 	blockLines,
 	commentLines,
 	commentedBuild,
+	commentedText,
 	counted,
 	decimalSpelling,
 	firstWritten,
 	holdsNone,
 	nameOfParts,
+	namesWord,
 	noFormBuildsError,
 	partIs,
 	placingAbove,
@@ -48,6 +51,7 @@ import {
 	unbuilt,
 	unmarkedHtml
 } from '@semmetree/common/portable/utils';
+import type { SeatAgain } from '@semmetree/common/portable/utils';
 import { refusedWords0 } from '../refused-words.js';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@semmetree/common/utils';
@@ -340,6 +344,10 @@ type _I0 =
 	| ArmInput<TailInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
 	| NodeInput<GoMap, 'statement.send'>;
 type _I1 =
+	| {
+			readonly $path: 'statement.empty' | 'statement.fallthrough';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| ';'
 	| 'fallthrough'
 	| 'iota'
@@ -731,6 +739,21 @@ type _I1 =
 	| ArmInput<TailInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
 	| NodeInput<GoMap, 'statement.switch.type'>;
 type _I2 =
+	| {
+			readonly $path:
+				| 'clause.case.label.default'
+				| 'type.primitive.boolean'
+				| 'type.primitive.character'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'default'
 	| 'float32'
@@ -965,6 +988,21 @@ type _I2 =
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I3 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string'
+				| 'clause.case.label.default';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'default'
 	| 'float32'
@@ -1117,6 +1155,20 @@ type _I6 =
 	| TailInput<GoMap, 'identifier.simple', 'identifier'>
 	| NodeInput<GoMap, 'identifier.simple'>;
 type _I7 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -1424,6 +1476,10 @@ type _I10 =
 	| ArmInput<PathInput<GoMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 	| NodeInput<GoMap, 'declaration.type_parameter'>;
 type _I11 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'pattern.wildcard'>
@@ -1431,6 +1487,20 @@ type _I11 =
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<GoMap, 'identifier.simple'>;
 type _I12 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -1524,6 +1594,20 @@ type _I12 =
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
 	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I13 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -1581,6 +1665,20 @@ type _I14 =
 	| ArmInput<PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration'>, declaration_parameter$Slots>
 	| NodeInput<GoMap, 'declaration.parameter'>;
 type _I15 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -1661,6 +1759,20 @@ type _I15 =
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
 	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I16 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -1738,6 +1850,20 @@ type _I16 =
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
 	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I17 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -1913,6 +2039,20 @@ type _I19 =
 	  >
 	| NodeInput<GoMap, 'declaration.type.type_alias.public'>;
 type _I20 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -2250,6 +2390,20 @@ type _I23 =
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I24 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -2524,6 +2678,294 @@ type _I24 =
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
 	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I25 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.character'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
+	| 'bool'
+	| 'float32'
+	| 'float64'
+	| 'int'
+	| 'int16'
+	| 'int32'
+	| 'int64'
+	| 'int8'
+	| 'iota'
+	| 'rune'
+	| 'string'
+	| 'uint'
+	| 'uint16'
+	| 'uint32'
+	| 'uint64'
+	| 'uint8'
+	| 'uintptr'
+	| Text<GoMap, 'identifier.simple'>
+	| Text<GoMap, 'literal.number.float.hex'>
+	| Text<GoMap, 'literal.number.integer'>
+	| Text<GoMap, 'type.primitive.boolean'>
+	| Text<GoMap, 'type.primitive.character'>
+	| Text<GoMap, 'type.primitive.floating.float32'>
+	| Text<GoMap, 'type.primitive.floating.float64'>
+	| Text<GoMap, 'type.primitive.integral'>
+	| Text<GoMap, 'type.primitive.integral.int16'>
+	| Text<GoMap, 'type.primitive.integral.int32'>
+	| Text<GoMap, 'type.primitive.integral.int64'>
+	| Text<GoMap, 'type.primitive.integral.int8'>
+	| Text<GoMap, 'type.primitive.integral.size'>
+	| Text<GoMap, 'type.primitive.string'>
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
+	| ArmInput<
+			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
+	| ArmInput<
+			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
+	| ArmInput<
+			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
+	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
+	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
+	| NodeInput<GoMap, 'expression.call'>
+	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| NodeInput<GoMap, 'expression.call.member'>
+	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+	| NodeInput<GoMap, 'expression.cast.assertion'>
+	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
+	| NodeInput<GoMap, 'expression.cast.conversion'>
+	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| NodeInput<GoMap, 'expression.collection.list'>
+	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
+	| NodeInput<GoMap, 'expression.collection.map'>
+	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
+	| NodeInput<GoMap, 'expression.collection.struct'>
+	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
+	| NodeInput<GoMap, 'expression.function'>
+	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
+	| NodeInput<GoMap, 'expression.instantiation'>
+	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
+	| NodeInput<GoMap, 'expression.member'>
+	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| NodeInput<GoMap, 'expression.parenthesized'>
+	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
+	| NodeInput<GoMap, 'expression.reference'>
+	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
+	| NodeInput<GoMap, 'expression.slice'>
+	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| NodeInput<GoMap, 'expression.subscript'>
+	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
+	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
+	| NodeInput<GoMap, 'expression.unary.deref'>
+	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| NodeInput<GoMap, 'expression.unary.negation'>
+	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| NodeInput<GoMap, 'expression.unary.not'>
+	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| NodeInput<GoMap, 'expression.unary.plus'>
+	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
+	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
+	| NodeInput<GoMap, 'expression.unary.receive'>
+	| BuildInput<GoMap, 'identifier.qualified'>
+	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
+	| NodeInput<GoMap, 'identifier.qualified'>
+	| BuildInput<GoMap, 'identifier.simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
+	| NodeInput<GoMap, 'identifier.simple'>
+	| BuildInput<GoMap, 'literal.boolean.false'>
+	| TailInput<GoMap, 'literal.boolean.false', 'false'>
+	| NodeInput<GoMap, 'literal.boolean.false'>
+	| BuildInput<GoMap, 'literal.boolean.true'>
+	| TailInput<GoMap, 'literal.boolean.true', 'true'>
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
+	| BuildInput<GoMap, 'literal.null'>
+	| TailInput<GoMap, 'literal.null', 'null'>
+	| NodeInput<GoMap, 'literal.null'>
+	| BuildInput<GoMap, 'literal.number.float'>
+	| TailInput<GoMap, 'literal.number.float', 'float'>
+	| NodeInput<GoMap, 'literal.number.float'>
+	| BuildInput<GoMap, 'literal.number.float.hex'>
+	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
+	| NodeInput<GoMap, 'literal.number.float.hex'>
+	| BuildInput<GoMap, 'literal.number.float.leading_point'>
+	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
+	| BuildInput<GoMap, 'literal.number.float.scientific'>
+	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
+	| BuildInput<GoMap, 'literal.number.integer'>
+	| TailInput<GoMap, 'literal.number.integer', 'integer'>
+	| NodeInput<GoMap, 'literal.number.integer'>
+	| BuildInput<GoMap, 'literal.number.integer.binary'>
+	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
+	| BuildInput<GoMap, 'literal.number.integer.hex'>
+	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
+	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
+	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
+	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
+	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
+	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
+	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
+	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
+	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
+	| BuildInput<GoMap, 'literal.number.integer.octal'>
+	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
+	| BuildInput<GoMap, 'literal.string'>
+	| TailInput<GoMap, 'literal.string', 'string'>
+	| NodeInput<GoMap, 'literal.string'>
+	| BuildInput<GoMap, 'literal.string.raw'>
+	| TailInput<GoMap, 'literal.string.raw', 'raw'>
+	| NodeInput<GoMap, 'literal.string.raw'>
+	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
+	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
+	| NodeInput<GoMap, 'type.channel'>
+	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
+	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
+	| NodeInput<GoMap, 'type.channel.receive_only'>
+	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
+	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
+	| NodeInput<GoMap, 'type.channel.send_only'>
+	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
+	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
+	| NodeInput<GoMap, 'type.declaration.interface'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| NodeInput<GoMap, 'type.expression.collection.list'>
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
+			type_expression_collection_list_sized$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
+			type_expression_collection_list_sized$Slots
+	  >
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
+	| NodeInput<GoMap, 'type.expression.collection.map'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
+	| NodeInput<GoMap, 'type.expression.collection.object'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
+	| NodeInput<GoMap, 'type.expression.function'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| NodeInput<GoMap, 'type.expression.instantiation'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
+	| NodeInput<GoMap, 'type.expression.reference'>
+	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
+	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
+type _I26 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'literal.number.float.hex'>
@@ -2568,7 +3010,21 @@ type _I25 =
 			readonly $path: 'integer';
 			readonly $value: number;
 	  };
-type _I26 =
+type _I27 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.character'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -2803,7 +3259,7 @@ type _I26 =
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| NodeInput<GoMap, 'literal.string.raw'>;
-type _I27 =
+type _I28 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'literal.number.float.hex'>
@@ -3012,7 +3468,7 @@ type _I27 =
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| NodeInput<GoMap, 'literal.string.raw'>;
-type _I28 =
+type _I29 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'literal.number.float.hex'>
@@ -3226,10 +3682,10 @@ type _I28 =
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| NodeInput<GoMap, 'literal.string.raw'>;
-type _I29 =
+type _I30 =
 	| ArmInput<PathInput<GoMap, 'expression.member'>, expression_member$Slots>
 	| NodeInput<GoMap, 'expression.member'>;
-type _I30 =
+type _I31 =
 	| Text<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
@@ -3276,7 +3732,7 @@ type _I30 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
 	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
-type _I31 =
+type _I32 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'literal.number.float.hex'>
@@ -3493,7 +3949,7 @@ type _I31 =
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| NodeInput<GoMap, 'literal.string.raw'>;
-type _I32 =
+type _I33 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
 	| NodeInput<GoMap, 'type.expression.collection.list'>
@@ -3503,10 +3959,10 @@ type _I32 =
 			type_expression_collection_list_sized$Slots
 	  >
 	| NodeInput<GoMap, 'type.expression.collection.list.sized'>;
-type _I33 =
+type _I34 =
 	| ArmInput<PathInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| NodeInput<GoMap, 'type.expression.collection.map'>;
-type _I34 =
+type _I35 =
 	| Text<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
@@ -3520,7 +3976,11 @@ type _I34 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| NodeInput<GoMap, 'type.expression.instantiation'>;
-type _I35 =
+type _I36 =
+	| {
+			readonly $path: 'statement.empty' | 'statement.fallthrough';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| ';'
 	| 'fallthrough'
 	| 'iota'
@@ -3978,7 +4438,7 @@ type _I35 =
 	| ArmInput<BuildInput<GoMap, 'statement.switch.type'>, statement_switch_type$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
 	| NodeInput<GoMap, 'statement.switch.type'>;
-type _I36 =
+type _I37 =
 	| string
 	| {
 			readonly $path: 'literal.string.escape';
@@ -3993,7 +4453,7 @@ type _I36 =
 	| 'r'
 	| 't'
 	| 'v';
-type _I37 =
+type _I38 =
 	| Text<GoMap, 'literal.string.text'>
 	| BuildInput<GoMap, 'literal.string.escape'>
 	| TailInput<GoMap, 'literal.string.escape', 'escape'>
@@ -4001,7 +4461,7 @@ type _I37 =
 	| BuildInput<GoMap, 'literal.string.text'>
 	| TailInput<GoMap, 'literal.string.text', 'text'>
 	| NodeInput<GoMap, 'literal.string.text'>;
-type _I38 =
+type _I39 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'literal.number.float.hex'>
@@ -4323,14 +4783,18 @@ type _I38 =
 	| ArmInput<BuildInput<GoMap, 'statement.send'>, statement_send$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
 	| NodeInput<GoMap, 'statement.send'>;
-type _I39 =
+type _I40 =
 	| BuildInput<GoMap, 'clause.import.wildcard'>
 	| TailInput<GoMap, 'clause.import.wildcard', 'wildcard'>
 	| NodeInput<GoMap, 'clause.import.wildcard'>
 	| BuildInput<GoMap, 'declaration.import.namespace'>
 	| TailInput<GoMap, 'declaration.import.namespace', 'namespace'>
 	| NodeInput<GoMap, 'declaration.import.namespace'>;
-type _I40 =
+type _I41 =
+	| {
+			readonly $path: 'statement.empty' | 'statement.fallthrough';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| ';'
 	| 'fallthrough'
 	| 'iota'
@@ -4721,10 +5185,10 @@ type _I40 =
 	| ArmInput<BuildInput<GoMap, 'statement.switch.type'>, statement_switch_type$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
 	| NodeInput<GoMap, 'statement.switch.type'>;
-type _I41 =
+type _I42 =
 	| ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
 	| NodeInput<GoMap, 'clause.case.select'>;
-type _I42 =
+type _I43 =
 	| ArmInput<
 			PathInput<GoMap, 'clause.case.switch', never, 'default_case' | 'expression_case'>,
 			clause_case_switch$Slots
@@ -4734,11 +5198,11 @@ type _I42 =
 			clause_case_switch$214$Slots
 	  >
 	| NodeInput<GoMap, 'clause.case.switch'>;
-type _I43 =
+type _I44 =
 	| ArmInput<PathInput<GoMap, 'clause.case.switch', never, 'default_case' | 'type_case'>, clause_case_switch$Slots>
 	| ArmInput<PathInput<GoMap, 'clause.case.switch', never, 'default_case' | 'type_case'>, clause_case_switch$218$Slots>
 	| NodeInput<GoMap, 'clause.case.switch'>;
-type _I44 =
+type _I45 =
 	| Text<GoMap, 'identifier.simple'>
 	| PathInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
@@ -4746,7 +5210,21 @@ type _I44 =
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<GoMap, 'identifier.simple'>;
-type _I45 =
+type _I46 =
+	| {
+			readonly $path:
+				| 'type.primitive.boolean'
+				| 'type.primitive.floating.float32'
+				| 'type.primitive.floating.float64'
+				| 'type.primitive.integral'
+				| 'type.primitive.integral.int16'
+				| 'type.primitive.integral.int32'
+				| 'type.primitive.integral.int64'
+				| 'type.primitive.integral.int8'
+				| 'type.primitive.character'
+				| 'type.primitive.string';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'bool'
 	| 'float32'
 	| 'float64'
@@ -5324,7 +5802,10 @@ type statement_go$Slots = {
 	readonly call: statement_go$207_call$Item;
 };
 type statement_if$Slots = {
-	readonly alternative: statement_if$209_alternative$1$Item | statement_if$209_alternative$1$last$Item;
+	readonly alternative:
+		| statement_if$209_alternative$1$Item
+		| statement_if$209_alternative$1$last$Item
+		| statement_if$209_alternative$only$Item;
 	readonly condition: statement_if$209_condition$Item;
 	readonly initializer: statement_if$209_initializer$Item;
 	readonly statements: statement_if$209_statements$Item | statement_if$209_statements$last$Item;
@@ -5835,6 +6316,17 @@ const clause_case_select$220_statements$item = (value: clause_case_select$Slots[
 		return unseated('clause.case.select.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.select.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_select$220_statements$item(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_select$220_statements$item('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -6303,6 +6795,17 @@ const clause_case_select$220_statements$last = (value: clause_case_select$Slots[
 		return unseated('clause.case.select.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.select.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_select$220_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_select$220_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -6772,6 +7275,17 @@ const clause_case_select$303_statements$item = (value: clause_case_select$Slots[
 		return unseated('clause.case.select.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.select.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_select$303_statements$item(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_select$303_statements$item('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -7240,6 +7754,17 @@ const clause_case_select$303_statements$last = (value: clause_case_select$Slots[
 		return unseated('clause.case.select.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.select.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_select$303_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_select$303_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -7689,6 +8214,72 @@ const clause_case_switch$214_labels$item = (value: clause_case_switch$215_214_21
 		return unseated('clause.case.switch.labels', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.labels', value);
+	if (value.$path === 'clause.case.label.default') {
+		refuseUnheld('clause.case.label.default', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'default', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('default');
+	}
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'bool', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('bool');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'rune', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('rune');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'float32', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'float64', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int16', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int32', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int64', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int8', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('int8');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'string', clause_case_switch$214_labels$item$again, commentNodes, isStructure);
+		return clause_case_switch$214_labels$item('string');
+	}
 	switch (value.$path) {
 		case 'add':
 		case 'expression.binary.arithmetic.add':
@@ -7966,6 +8557,7 @@ const clause_case_switch$214_labels$item = (value: clause_case_switch$215_214_21
 			return unbuilt('clause.case.switch.labels', value);
 	}
 };
+const clause_case_switch$214_labels$item$again: SeatAgain = (value) => clause_case_switch$214_labels$item(value);
 type clause_case_switch$214_statements$item$Item = _I1;
 const clause_case_switch$214_statements$item = (value: clause_case_switch$215_214_218$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -8023,6 +8615,17 @@ const clause_case_switch$214_statements$item = (value: clause_case_switch$215_21
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_switch$214_statements$item(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_switch$214_statements$item('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -8491,6 +9094,17 @@ const clause_case_switch$214_statements$last = (value: clause_case_switch$215_21
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_switch$214_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_switch$214_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -8960,6 +9574,17 @@ const clause_case_switch$215_statements$item = (value: clause_case_switch$215_21
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_switch$215_statements$item(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_switch$215_statements$item('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -9428,6 +10053,17 @@ const clause_case_switch$215_statements$last = (value: clause_case_switch$215_21
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_switch$215_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_switch$215_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -9902,6 +10538,72 @@ const clause_case_switch$218_labels = (value: clause_case_switch$215_214_218$Slo
 		return unseated('clause.case.switch.labels', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.labels', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return clause_case_switch$218_labels('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return clause_case_switch$218_labels('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return clause_case_switch$218_labels('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return clause_case_switch$218_labels('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return clause_case_switch$218_labels('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return clause_case_switch$218_labels('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return clause_case_switch$218_labels('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return clause_case_switch$218_labels('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return clause_case_switch$218_labels('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return clause_case_switch$218_labels('string');
+	}
+	if (value.$path === 'clause.case.label.default') {
+		refuseUnheld('clause.case.label.default', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'default', clause_case_switch$218_labels$again, commentNodes, isStructure);
+		return clause_case_switch$218_labels('default');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -9947,6 +10649,7 @@ const clause_case_switch$218_labels = (value: clause_case_switch$215_214_218$Slo
 			return unbuilt('clause.case.switch.labels', value);
 	}
 };
+const clause_case_switch$218_labels$again: SeatAgain = (value) => clause_case_switch$218_labels(value);
 type clause_case_switch$218_statements$item$Item = _I1;
 const clause_case_switch$218_statements$item = (value: clause_case_switch$215_214_218$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -10004,6 +10707,17 @@ const clause_case_switch$218_statements$item = (value: clause_case_switch$215_21
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_switch$218_statements$item(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_switch$218_statements$item('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -10472,6 +11186,17 @@ const clause_case_switch$218_statements$last = (value: clause_case_switch$215_21
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return clause_case_switch$218_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return clause_case_switch$218_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -11216,6 +11941,66 @@ const declaration_constant$280_type = (value: declaration_constant$279_280$Slots
 		return unseated('declaration.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_constant$280_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_constant$280_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_constant$280_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_constant$280_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_constant$280_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_constant$280_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_constant$280_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_constant$280_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_constant$280_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_constant$280_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -11692,6 +12477,66 @@ const declaration_constant_private$280_type = (value: declaration_constant_priva
 		return unseated('declaration.constant.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_constant_private$280_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_constant_private$280_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_constant_private$280_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_constant_private$280_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_constant_private$280_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_constant_private$280_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_constant_private$280_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_constant_private$280_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_constant_private$280_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_constant_private$280_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -12168,6 +13013,66 @@ const declaration_constant_public$280_type = (value: declaration_constant_public
 		return unseated('declaration.constant.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_constant_public$280_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_constant_public$280_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_constant_public$280_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_constant_public$280_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_constant_public$280_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_constant_public$280_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_constant_public$280_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_constant_public$280_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_constant_public$280_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_constant_public$280_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -12727,6 +13632,17 @@ const declaration_function$159_statements = (value: declaration_function$Slots['
 		return unseated('declaration.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_function$159_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_function$159_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -13195,6 +14111,17 @@ const declaration_function$159_statements$last = (value: declaration_function$Sl
 		return unseated('declaration.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_function$159_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_function$159_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -13820,6 +14747,17 @@ const declaration_function_private$159_statements = (value: declaration_function
 		return unseated('declaration.function.private.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_function_private$159_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_function_private$159_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -14288,6 +15226,17 @@ const declaration_function_private$159_statements$last = (value: declaration_fun
 		return unseated('declaration.function.private.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_function_private$159_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_function_private$159_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -14915,6 +15864,17 @@ const declaration_function_public$159_statements = (value: declaration_function_
 		return unseated('declaration.function.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_function_public$159_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_function_public$159_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -15383,6 +16343,17 @@ const declaration_function_public$159_statements$last = (value: declaration_func
 		return unseated('declaration.function.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_function_public$159_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_function_public$159_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -16394,6 +17365,11 @@ const declaration_import_namespace$150_name = (value: declaration_import_namespa
 		return unseated('declaration.import.namespace.name', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.namespace.name', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined) return commentedBuild(7, value, commentNodes, isStructure, 'pattern.wildcard');
+		return declaration_import_namespace$150_name('_');
+	}
 	switch (value.$path) {
 		case 'simple':
 		case 'identifier':
@@ -16515,6 +17491,66 @@ const declaration_member_field$282_type = (value: declaration_member_field$Slots
 		return unseated('declaration.member.field.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_member_field$282_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_member_field$282_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_member_field$282_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_member_field$282_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_member_field$282_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_member_field$282_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_member_field$282_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_member_field$282_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_member_field$282_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_member_field$282_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -16614,6 +17650,36 @@ const declaration_member_field$282_type$kind = (value: declaration_member_field$
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'type.primitive.boolean') {
+		return declaration_member_field$282_type$kind('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		return declaration_member_field$282_type$kind('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		return declaration_member_field$282_type$kind('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		return declaration_member_field$282_type$kind('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		return declaration_member_field$282_type$kind('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		return declaration_member_field$282_type$kind('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		return declaration_member_field$282_type$kind('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		return declaration_member_field$282_type$kind('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		return declaration_member_field$282_type$kind('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		return declaration_member_field$282_type$kind('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -16786,6 +17852,66 @@ const declaration_member_field$283_type = (value: declaration_member_field$Slots
 		return unseated('declaration.member.field.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_member_field$283_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_member_field$283_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_member_field$283_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_member_field$283_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_member_field$283_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_member_field$283_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_member_field$283_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_member_field$283_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_member_field$283_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_member_field$283_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -16946,6 +18072,66 @@ const declaration_member_field_private$282_type = (value: declaration_member_fie
 		return unseated('declaration.member.field.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_member_field_private$282_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_member_field_private$282_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_member_field_private$282_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_member_field_private$282_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_member_field_private$282_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_member_field_private$282_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_member_field_private$282_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_member_field_private$282_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_member_field_private$282_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_member_field_private$282_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -17105,6 +18291,66 @@ const declaration_member_field_public$282_type = (value: declaration_member_fiel
 		return unseated('declaration.member.field.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_member_field_public$282_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_member_field_public$282_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_member_field_public$282_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_member_field_public$282_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_member_field_public$282_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_member_field_public$282_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_member_field_public$282_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_member_field_public$282_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_member_field_public$282_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_member_field_public$282_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -17366,6 +18612,17 @@ const declaration_member_method$160_statements = (value: declaration_member_meth
 		return unseated('declaration.member.method.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_member_method$160_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_member_method$160_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -17834,6 +19091,17 @@ const declaration_member_method$160_statements$last = (value: declaration_member
 		return unseated('declaration.member.method.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_member_method$160_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_member_method$160_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -18498,6 +19766,17 @@ const declaration_member_method_private$160_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_member_method_private$160_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_member_method_private$160_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -18969,6 +20248,17 @@ const declaration_member_method_private$160_statements$last = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_member_method_private$160_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_member_method_private$160_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -19628,6 +20918,17 @@ const declaration_member_method_public$160_statements = (
 		return unseated('declaration.member.method.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_member_method_public$160_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_member_method_public$160_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -20098,6 +21399,17 @@ const declaration_member_method_public$160_statements$last = (
 		return unseated('declaration.member.method.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return declaration_member_method_public$160_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return declaration_member_method_public$160_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -21716,6 +23028,66 @@ const declaration_parameter$164_type = (value: declaration_parameter$299_164$Slo
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_parameter$164_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_parameter$164_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_parameter$164_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_parameter$164_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_parameter$164_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_parameter$164_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_parameter$164_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_parameter$164_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_parameter$164_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_parameter$164_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -21826,6 +23198,66 @@ const declaration_parameter$299_type = (value: declaration_parameter$299_164$Slo
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_parameter$299_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_parameter$299_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_parameter$299_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_parameter$299_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_parameter$299_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_parameter$299_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_parameter$299_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_parameter$299_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_parameter$299_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_parameter$299_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -21922,6 +23354,36 @@ const declaration_parameter$299_type$kind = (
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'type.primitive.boolean') {
+		return declaration_parameter$299_type$kind('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		return declaration_parameter$299_type$kind('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		return declaration_parameter$299_type$kind('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		return declaration_parameter$299_type$kind('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		return declaration_parameter$299_type$kind('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		return declaration_parameter$299_type$kind('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		return declaration_parameter$299_type$kind('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		return declaration_parameter$299_type$kind('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		return declaration_parameter$299_type$kind('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		return declaration_parameter$299_type$kind('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -22061,6 +23523,66 @@ const declaration_parameter_variadic$165_type = (value: declaration_parameter_va
 		return unseated('declaration.parameter.variadic.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_parameter_variadic$165_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_parameter_variadic$165_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_parameter_variadic$165_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_parameter_variadic$165_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_parameter_variadic$165_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_parameter_variadic$165_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_parameter_variadic$165_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_parameter_variadic$165_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_parameter_variadic$165_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_parameter_variadic$165_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -22218,6 +23740,66 @@ const declaration_type_definition$168_value = (value: declaration_type_definitio
 		return unseated('declaration.type.definition.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.definition.value', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_type_definition$168_value('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_type_definition$168_value('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_type_definition$168_value('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_type_definition$168_value('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_type_definition$168_value('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_type_definition$168_value('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_type_definition$168_value('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_type_definition$168_value('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_type_definition$168_value('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_type_definition$168_value('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -22373,6 +23955,66 @@ const declaration_type_definition_private$168_value = (value: declaration_type_d
 		return unseated('declaration.type.definition.private.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.definition.private.value', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_type_definition_private$168_value('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_type_definition_private$168_value('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_type_definition_private$168_value('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_type_definition_private$168_value('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_type_definition_private$168_value('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_type_definition_private$168_value('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_type_definition_private$168_value('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_type_definition_private$168_value('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_type_definition_private$168_value('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_type_definition_private$168_value('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -22528,6 +24170,66 @@ const declaration_type_definition_public$168_value = (value: declaration_type_de
 		return unseated('declaration.type.definition.public.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.definition.public.value', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_type_definition_public$168_value('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_type_definition_public$168_value('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_type_definition_public$168_value('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_type_definition_public$168_value('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_type_definition_public$168_value('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_type_definition_public$168_value('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_type_definition_public$168_value('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_type_definition_public$168_value('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_type_definition_public$168_value('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_type_definition_public$168_value('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -22632,6 +24334,66 @@ const declaration_type_interface$168_extends = (value: declaration_type_interfac
 		return unseated('declaration.type.interface.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.extends', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return declaration_type_interface$168_extends('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return declaration_type_interface$168_extends('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return declaration_type_interface$168_extends('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return declaration_type_interface$168_extends('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return declaration_type_interface$168_extends('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return declaration_type_interface$168_extends('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return declaration_type_interface$168_extends('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return declaration_type_interface$168_extends('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return declaration_type_interface$168_extends('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return declaration_type_interface$168_extends('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -22819,6 +24581,66 @@ const declaration_type_interface_private$168_extends = (value: declaration_type_
 		return unseated('declaration.type.interface.private.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.private.extends', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return declaration_type_interface_private$168_extends('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return declaration_type_interface_private$168_extends('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return declaration_type_interface_private$168_extends('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return declaration_type_interface_private$168_extends('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return declaration_type_interface_private$168_extends('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return declaration_type_interface_private$168_extends('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return declaration_type_interface_private$168_extends('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return declaration_type_interface_private$168_extends('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return declaration_type_interface_private$168_extends('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return declaration_type_interface_private$168_extends('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -23010,6 +24832,66 @@ const declaration_type_interface_public$168_extends = (value: declaration_type_i
 		return unseated('declaration.type.interface.public.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.public.extends', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return declaration_type_interface_public$168_extends('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return declaration_type_interface_public$168_extends('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return declaration_type_interface_public$168_extends('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return declaration_type_interface_public$168_extends('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return declaration_type_interface_public$168_extends('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return declaration_type_interface_public$168_extends('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return declaration_type_interface_public$168_extends('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return declaration_type_interface_public$168_extends('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return declaration_type_interface_public$168_extends('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return declaration_type_interface_public$168_extends('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -23306,6 +25188,66 @@ const declaration_type_parameter$162_bounds = (value: declaration_type_parameter
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return declaration_type_parameter$162_bounds('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return declaration_type_parameter$162_bounds('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return declaration_type_parameter$162_bounds('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return declaration_type_parameter$162_bounds('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return declaration_type_parameter$162_bounds('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return declaration_type_parameter$162_bounds('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return declaration_type_parameter$162_bounds('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return declaration_type_parameter$162_bounds('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return declaration_type_parameter$162_bounds('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeConstraint(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return declaration_type_parameter$162_bounds('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -23827,6 +25769,66 @@ const declaration_type_type_alias$166_value = (value: declaration_type_type_alia
 		return unseated('declaration.type.type_alias.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.value', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_type_type_alias$166_value('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_type_type_alias$166_value('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_type_type_alias$166_value('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_type_type_alias$166_value('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_type_type_alias$166_value('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_type_type_alias$166_value('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_type_type_alias$166_value('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_type_type_alias$166_value('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_type_type_alias$166_value('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_type_type_alias$166_value('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -23988,6 +25990,66 @@ const declaration_type_type_alias_private$166_value = (value: declaration_type_t
 		return unseated('declaration.type.type_alias.private.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.value', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_type_type_alias_private$166_value('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_type_type_alias_private$166_value('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_type_type_alias_private$166_value('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_type_type_alias_private$166_value('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_type_type_alias_private$166_value('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_type_type_alias_private$166_value('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_type_type_alias_private$166_value('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_type_type_alias_private$166_value('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_type_type_alias_private$166_value('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_type_type_alias_private$166_value('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -24149,6 +26211,66 @@ const declaration_type_type_alias_public$166_value = (value: declaration_type_ty
 		return unseated('declaration.type.type_alias.public.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.value', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_type_type_alias_public$166_value('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_type_type_alias_public$166_value('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_type_type_alias_public$166_value('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_type_type_alias_public$166_value('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_type_type_alias_public$166_value('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_type_type_alias_public$166_value('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_type_type_alias_public$166_value('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_type_type_alias_public$166_value('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_type_type_alias_public$166_value('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_type_type_alias_public$166_value('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -24829,6 +26951,66 @@ const declaration_variable$295_type = (value: declaration_variable$296_295$Slots
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_variable$295_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_variable$295_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_variable$295_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_variable$295_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_variable$295_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_variable$295_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_variable$295_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_variable$295_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_variable$295_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_variable$295_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -25976,6 +28158,66 @@ const declaration_variable_private$295_type = (value: declaration_variable_priva
 		return unseated('declaration.variable.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.private.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_variable_private$295_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_variable_private$295_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_variable_private$295_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_variable_private$295_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_variable_private$295_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_variable_private$295_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_variable_private$295_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_variable_private$295_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_variable_private$295_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_variable_private$295_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -26772,6 +29014,66 @@ const declaration_variable_public$295_type = (value: declaration_variable_public
 		return unseated('declaration.variable.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return declaration_variable_public$295_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return declaration_variable_public$295_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return declaration_variable_public$295_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return declaration_variable_public$295_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return declaration_variable_public$295_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return declaration_variable_public$295_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return declaration_variable_public$295_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return declaration_variable_public$295_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return declaration_variable_public$295_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return declaration_variable_public$295_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -49086,6 +51388,66 @@ const expression_call$274_arguments = (value: expression_call$Slots['arguments']
 		return unseated('expression.call.arguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return expression_call$274_arguments('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return expression_call$274_arguments('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return expression_call$274_arguments('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return expression_call$274_arguments('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return expression_call$274_arguments('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return expression_call$274_arguments('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return expression_call$274_arguments('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return expression_call$274_arguments('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return expression_call$274_arguments('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return expression_call$274_arguments('string');
+	}
 	switch (value.$path) {
 		case 'add':
 		case 'expression.binary.arithmetic.add':
@@ -49295,7 +51657,7 @@ const expression_call$274_arguments = (value: expression_call$Slots['arguments']
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$274_arguments$1$Item = _I24;
+type expression_call$274_arguments$1$Item = _I25;
 const expression_call$274_arguments$1 = (value: expression_call$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -49332,6 +51694,66 @@ const expression_call$274_arguments$1 = (value: expression_call$Slots['arguments
 		return unseated('expression.call.arguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'bool', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('bool');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'rune', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('rune');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'float32', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'float64', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int16', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int32', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int64', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int8', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('int8');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'string', expression_call$274_arguments$1$again, commentNodes, isStructure);
+		return expression_call$274_arguments$1('string');
+	}
 	switch (value.$path) {
 		case 'add':
 		case 'expression.binary.arithmetic.add':
@@ -49645,7 +52067,8 @@ const expression_call$274_arguments$1 = (value: expression_call$Slots['arguments
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$274_callee$Item = _I25;
+const expression_call$274_arguments$1$again: SeatAgain = (value) => expression_call$274_arguments$1(value);
+type expression_call$274_callee$Item = _I26;
 const expression_call$274_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -49672,7 +52095,7 @@ const expression_call$274_callee = (value: expression_call$Slots['callee']) => {
 			return unbuilt('expression.call.callee', value);
 	}
 };
-type expression_call$275_arguments$kind$Item = _I26;
+type expression_call$275_arguments$kind$Item = _I27;
 const expression_call$275_arguments$kind = (value: expression_call$Slots['arguments']): number | undefined => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -49695,6 +52118,36 @@ const expression_call$275_arguments$kind = (value: expression_call$Slots['argume
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'type.primitive.boolean') {
+		return expression_call$275_arguments$kind('bool');
+	}
+	if (value.$path === 'type.primitive.character') {
+		return expression_call$275_arguments$kind('rune');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		return expression_call$275_arguments$kind('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		return expression_call$275_arguments$kind('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		return expression_call$275_arguments$kind('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		return expression_call$275_arguments$kind('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		return expression_call$275_arguments$kind('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		return expression_call$275_arguments$kind('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		return expression_call$275_arguments$kind('int8');
+	}
+	if (value.$path === 'type.primitive.string') {
+		return expression_call$275_arguments$kind('string');
+	}
 	switch (value.$path) {
 		case 'spread':
 		case 'element.spread':
@@ -49975,7 +52428,7 @@ const expression_call$275_arguments$kind = (value: expression_call$Slots['argume
 			return undefined;
 	}
 };
-type expression_call$275_arguments$list$Item = _I26;
+type expression_call$275_arguments$list$Item = _I27;
 const expression_call$275_arguments$list = (value: expression_call$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -50012,6 +52465,66 @@ const expression_call$275_arguments$list = (value: expression_call$Slots['argume
 		return unseated('expression.call.arguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.arguments', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'bool', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('bool');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'rune', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('rune');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'float32', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'float64', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int16', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int32', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int64', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'int8', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('int8');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, 'string', expression_call$275_arguments$list$again, commentNodes, isStructure);
+		return expression_call$275_arguments$list('string');
+	}
 	switch (value.$path) {
 		case 'spread':
 		case 'element.spread':
@@ -50292,7 +52805,8 @@ const expression_call$275_arguments$list = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$275_callee$Item = _I27;
+const expression_call$275_arguments$list$again: SeatAgain = (value) => expression_call$275_arguments$list(value);
+type expression_call$275_callee$Item = _I28;
 const expression_call$275_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -50669,6 +53183,66 @@ const expression_call$275_typeArguments$item = (value: expression_call$Slots['ty
 		return unseated('expression.call.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return expression_call$275_typeArguments$item('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return expression_call$275_typeArguments$item('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return expression_call$275_typeArguments$item('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return expression_call$275_typeArguments$item('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return expression_call$275_typeArguments$item('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return expression_call$275_typeArguments$item('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return expression_call$275_typeArguments$item('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return expression_call$275_typeArguments$item('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return expression_call$275_typeArguments$item('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return expression_call$275_typeArguments$item('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -50723,7 +53297,7 @@ const expression_call$275_typeArguments$item = (value: expression_call$Slots['ty
 			return unbuilt('expression.call.typeArguments', value);
 	}
 };
-type expression_call_member$275_arguments$list$Item = _I28;
+type expression_call_member$275_arguments$list$Item = _I29;
 const expression_call_member$275_arguments$list = (value: expression_call_member$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -51046,7 +53620,7 @@ const expression_call_member$275_arguments$list = (value: expression_call_member
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
-type expression_call_member$275_callee$Item = _I29;
+type expression_call_member$275_callee$Item = _I30;
 const expression_call_member$275_callee = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
@@ -51127,6 +53701,66 @@ const expression_call_member$275_typeArguments$item = (value: expression_call_me
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return expression_call_member$275_typeArguments$item('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return expression_call_member$275_typeArguments$item('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return expression_call_member$275_typeArguments$item('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return expression_call_member$275_typeArguments$item('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return expression_call_member$275_typeArguments$item('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return expression_call_member$275_typeArguments$item('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return expression_call_member$275_typeArguments$item('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return expression_call_member$275_typeArguments$item('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return expression_call_member$275_typeArguments$item('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return expression_call_member$275_typeArguments$item('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -51560,6 +54194,66 @@ const expression_cast_assertion$230_type = (value: expression_cast_assertion$Slo
 		return unseated('expression.cast.assertion.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.assertion.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return expression_cast_assertion$230_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return expression_cast_assertion$230_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return expression_cast_assertion$230_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return expression_cast_assertion$230_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return expression_cast_assertion$230_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return expression_cast_assertion$230_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return expression_cast_assertion$230_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return expression_cast_assertion$230_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return expression_cast_assertion$230_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return expression_cast_assertion$230_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -51931,7 +54625,7 @@ const expression_cast_conversion$231_expression = (value: expression_cast_conver
 			return unbuilt('expression.cast.conversion.expression', value);
 	}
 };
-type expression_cast_conversion$231_type$Item = _I30;
+type expression_cast_conversion$231_type$Item = _I31;
 const expression_cast_conversion$231_type = (value: expression_cast_conversion$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -51991,7 +54685,7 @@ const expression_cast_conversion$231_type = (value: expression_cast_conversion$S
 			return unbuilt('expression.cast.conversion.type', value);
 	}
 };
-type expression_collection_elided$300_elements$Item = _I31;
+type expression_collection_elided$300_elements$Item = _I32;
 const expression_collection_elided$300_elements = (value: expression_collection_elided$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -52322,7 +55016,7 @@ const expression_collection_elided$300_elements = (value: expression_collection_
 			return unbuilt('expression.collection.elided.elements', value);
 	}
 };
-type expression_collection_list$233_elements$Item = _I31;
+type expression_collection_list$233_elements$Item = _I32;
 const expression_collection_list$233_elements = (value: expression_collection_list$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -52653,7 +55347,7 @@ const expression_collection_list$233_elements = (value: expression_collection_li
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_list$233_type$Item = _I32;
+type expression_collection_list$233_type$Item = _I33;
 const expression_collection_list$233_type = (value: expression_collection_list$Slots['type']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.collection.list.type', value);
@@ -52679,7 +55373,7 @@ const expression_collection_list$233_type = (value: expression_collection_list$S
 			return unbuilt('expression.collection.list.type', value);
 	}
 };
-type expression_collection_map$233_elements$Item = _I31;
+type expression_collection_map$233_elements$Item = _I32;
 const expression_collection_map$233_elements = (value: expression_collection_map$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -53010,7 +55704,7 @@ const expression_collection_map$233_elements = (value: expression_collection_map
 			return unbuilt('expression.collection.map.elements', value);
 	}
 };
-type expression_collection_map$233_type$Item = _I33;
+type expression_collection_map$233_type$Item = _I34;
 const expression_collection_map$233_type = (value: expression_collection_map$Slots['type']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.collection.map.type', value);
@@ -53032,7 +55726,7 @@ const expression_collection_map$233_type = (value: expression_collection_map$Slo
 			return unbuilt('expression.collection.map.type', value);
 	}
 };
-type expression_collection_struct$233_fields$Item = _I31;
+type expression_collection_struct$233_fields$Item = _I32;
 const expression_collection_struct$233_fields = (value: expression_collection_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -53363,7 +56057,7 @@ const expression_collection_struct$233_fields = (value: expression_collection_st
 			return unbuilt('expression.collection.struct.fields', value);
 	}
 };
-type expression_collection_struct$233_type$Item = _I34;
+type expression_collection_struct$233_type$Item = _I35;
 const expression_collection_struct$233_type = (value: expression_collection_struct$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -53561,6 +56255,17 @@ const expression_function$237_statements = (value: expression_function$Slots['st
 		return unseated('expression.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return expression_function$237_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return expression_function$237_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -54029,6 +56734,17 @@ const expression_function$237_statements$last = (value: expression_function$Slot
 		return unseated('expression.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return expression_function$237_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return expression_function$237_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -54500,6 +57216,66 @@ const expression_instantiation$232_function = (value: expression_instantiation$S
 		return unseated('expression.instantiation.function', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.function', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return expression_instantiation$232_function('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return expression_instantiation$232_function('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return expression_instantiation$232_function('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return expression_instantiation$232_function('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return expression_instantiation$232_function('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return expression_instantiation$232_function('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return expression_instantiation$232_function('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return expression_instantiation$232_function('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return expression_instantiation$232_function('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return expression_instantiation$232_function('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -54610,6 +57386,66 @@ const expression_instantiation$232_typeArguments$item = (value: expression_insta
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return expression_instantiation$232_typeArguments$item('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return expression_instantiation$232_typeArguments$item('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return expression_instantiation$232_typeArguments$item('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return expression_instantiation$232_typeArguments$item('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return expression_instantiation$232_typeArguments$item('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return expression_instantiation$232_typeArguments$item('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return expression_instantiation$232_typeArguments$item('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return expression_instantiation$232_typeArguments$item('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return expression_instantiation$232_typeArguments$item('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return expression_instantiation$232_typeArguments$item('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -61107,7 +63943,7 @@ const file$147_package = (value: file$147_package$Item) => {
 			return unbuilt('file.package', value);
 	}
 };
-type file$147_statements$item$Item = _I35;
+type file$147_statements$item$Item = _I36;
 const file$147_statements$item = (value: file$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -61164,6 +64000,17 @@ const file$147_statements$item = (value: file$Slots['statements']) => {
 		return unseated('file.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('file.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return file$147_statements$item(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return file$147_statements$item('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -61658,7 +64505,7 @@ const identifier_qualified$240_qualifier = (value: identifier_qualified$240_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_character$129_content$Item = _I36;
+type literal_character$129_content$Item = _I37;
 const literal_character$129_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') {
 		return value;
@@ -61673,7 +64520,7 @@ const literal_character$129_content = (value: literal_character$Slots['content']
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$130_content$Item = _I36;
+type literal_character$130_content$Item = _I37;
 const literal_character$130_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -61689,7 +64536,7 @@ const literal_character$130_content = (value: literal_character$Slots['content']
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$131_content$Item = _I36;
+type literal_character$131_content$Item = _I37;
 const literal_character$131_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -61705,7 +64552,7 @@ const literal_character$131_content = (value: literal_character$Slots['content']
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$132_content$Item = _I36;
+type literal_character$132_content$Item = _I37;
 const literal_character$132_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -61721,7 +64568,7 @@ const literal_character$132_content = (value: literal_character$Slots['content']
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$133_content$Item = _I36;
+type literal_character$133_content$Item = _I37;
 const literal_character$133_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -61737,7 +64584,7 @@ const literal_character$133_content = (value: literal_character$Slots['content']
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$134_content$Item = _I36;
+type literal_character$134_content$Item = _I37;
 const literal_character$134_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
@@ -61766,7 +64613,7 @@ const literal_character$134_content = (value: literal_character$Slots['content']
 	if (value === null || typeof value !== 'object') return unbuilt('literal.character.content', value);
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_string$242_elements$Item = _I37;
+type literal_string$242_elements$Item = _I38;
 const literal_string$242_elements = (value: literal_string$242_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\n\\]+))$/u.test(value)) return b.interpretedStringLiteralContent(value);
@@ -61865,6 +64712,17 @@ const statement_block$188_statements$item = (value: statement_block$Slots['state
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_block$188_statements$item(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_block$188_statements$item('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -62333,6 +65191,17 @@ const statement_block$188_statements$last = (value: statement_block$Slots['state
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_block$188_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_block$188_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -63511,6 +66380,17 @@ const statement_if$209_alternative$1 = (value: statement_if$Slots['alternative']
 		return unseated('statement.if.alternative', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_if$209_alternative$1(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_if$209_alternative$1('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -63979,6 +66859,17 @@ const statement_if$209_alternative$1$last = (value: statement_if$Slots['alternat
 		return unseated('statement.if.alternative', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_if$209_alternative$1$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_if$209_alternative$1$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -64391,15 +67282,31 @@ const statement_if$209_alternative$1$last = (value: statement_if$Slots['alternat
 			return unbuilt('statement.if.alternative', value);
 	}
 };
+type statement_if$209_alternative$only$Item = {
+	readonly $path: 'statement.empty' | 'statement.fallthrough';
+	readonly $trivia?: StructureTrivia;
+};
 const statement_if$209_alternative$only = (
 	value: ArmInput<PathInput<GoMap, 'statement.if', 'if'>, statement_if$Slots>['alternative']
 ) => {
 	if (!listed(value) || value.length !== 1) return undefined;
-	const item: statement_if$Slots['alternative'] | undefined = value[0];
+	const item: statement_if$Slots['alternative'] | statement_if$Slots['alternative'] | undefined = value[0];
 	if (item === null || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
 		if (seated(item, [209])) return item;
 		return undefined;
+	}
+	if (item.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, [';'], statement_if$209_alternative$only$again, commentNodes, isStructure);
+		return statement_if$209_alternative$only([';']);
+	}
+	if (item.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, ['fallthrough'], statement_if$209_alternative$only$again, commentNodes, isStructure);
+		return statement_if$209_alternative$only(['fallthrough']);
 	}
 	switch (item.$path) {
 		case 'if':
@@ -64409,6 +67316,7 @@ const statement_if$209_alternative$only = (
 			return undefined;
 	}
 };
+const statement_if$209_alternative$only$again: SeatAgain = (value) => statement_if$209_alternative$only(value);
 type statement_if$209_condition$Item = _I8;
 const statement_if$209_condition = (value: statement_if$Slots['condition']) => {
 	if (typeof value === 'string') {
@@ -64729,7 +67637,7 @@ const statement_if$209_condition = (value: statement_if$Slots['condition']) => {
 			return unbuilt('statement.if.condition', value);
 	}
 };
-type statement_if$209_initializer$Item = _I38;
+type statement_if$209_initializer$Item = _I39;
 const statement_if$209_initializer = (value: statement_if$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -65173,6 +68081,17 @@ const statement_if$209_statements = (value: statement_if$Slots['statements']) =>
 		return unseated('statement.if.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_if$209_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_if$209_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -65641,6 +68560,17 @@ const statement_if$209_statements$last = (value: statement_if$Slots['statements'
 		return unseated('statement.if.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_if$209_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_if$209_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -66053,7 +68983,7 @@ const statement_if$209_statements$last = (value: statement_if$Slots['statements'
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$149_names$1$Item = _I39;
+type statement_import$149_names$1$Item = _I40;
 const statement_import$149_names$1 = (value: statement_import$149_names$1$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.names', value);
@@ -66096,7 +69026,7 @@ const statement_import$149_names$only = (value: PathInput<GoMap, 'statement.impo
 			return undefined;
 	}
 };
-type statement_labeled$200_body$Item = _I40;
+type statement_labeled$200_body$Item = _I41;
 const statement_labeled$200_body = (value: statement_labeled$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -66153,6 +69083,17 @@ const statement_labeled$200_body = (value: statement_labeled$Slots['body']) => {
 		return unseated('statement.labeled.body', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.labeled.body', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_labeled$200_body(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_labeled$200_body('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -66667,6 +69608,17 @@ const statement_loop$284_statements = (value: statement_loop$Slots['statements']
 		return unseated('statement.loop.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop$284_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop$284_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -67135,6 +70087,17 @@ const statement_loop$284_statements$last = (value: statement_loop$Slots['stateme
 		return unseated('statement.loop.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop$284_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop$284_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -67867,7 +70830,7 @@ const statement_loop_counted$286_condition = (value: statement_loop_counted$Slot
 			return unbuilt('statement.loop.counted.condition', value);
 	}
 };
-type statement_loop_counted$286_increment$Item = _I38;
+type statement_loop_counted$286_increment$Item = _I39;
 const statement_loop_counted$286_increment = (value: statement_loop_counted$Slots['increment']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -68254,7 +71217,7 @@ const statement_loop_counted$286_increment = (value: statement_loop_counted$Slot
 			return unbuilt('statement.loop.counted.increment', value);
 	}
 };
-type statement_loop_counted$286_initializer$Item = _I38;
+type statement_loop_counted$286_initializer$Item = _I39;
 const statement_loop_counted$286_initializer = (value: statement_loop_counted$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -68698,6 +71661,17 @@ const statement_loop_counted$286_statements = (value: statement_loop_counted$Slo
 		return unseated('statement.loop.counted.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.counted.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop_counted$286_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop_counted$286_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -69166,6 +72140,17 @@ const statement_loop_counted$286_statements$last = (value: statement_loop_counte
 		return unseated('statement.loop.counted.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.counted.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop_counted$286_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop_counted$286_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -71112,6 +74097,17 @@ const statement_loop_for_each$287_statements = (value: statement_loop_for_each$S
 		return unseated('statement.loop.for_each.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop_for_each$287_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop_for_each$287_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -71580,6 +74576,17 @@ const statement_loop_for_each$287_statements$last = (value: statement_loop_for_e
 		return unseated('statement.loop.for_each.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop_for_each$287_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop_for_each$287_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -72886,6 +75893,17 @@ const statement_loop_while$285_statements = (value: statement_loop_while$Slots['
 		return unseated('statement.loop.while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop_while$285_statements(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop_while$285_statements('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -73354,6 +76372,17 @@ const statement_loop_while$285_statements$last = (value: statement_loop_while$Sl
 		return unseated('statement.loop.while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined) return commentedBuild(191, value, commentNodes, isStructure, 'statement.empty');
+		return statement_loop_while$285_statements$last(';');
+	}
+	if (value.$path === 'statement.fallthrough') {
+		refuseUnheld('statement.fallthrough', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(202, value, commentNodes, isStructure, 'statement.fallthrough');
+		return statement_loop_while$285_statements$last('fallthrough');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -74086,7 +77115,7 @@ const statement_return$206_values$item = (value: statement_return$Slots['values'
 			return unbuilt('statement.return.values', value);
 	}
 };
-type statement_select$219_cases$Item = _I41;
+type statement_select$219_cases$Item = _I42;
 const statement_select$219_cases = (value: statement_select$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.select.cases', value);
@@ -74749,7 +77778,7 @@ const statement_send$194_value = (value: statement_send$Slots['value']) => {
 			return unbuilt('statement.send.value', value);
 	}
 };
-type statement_switch$213_cases$Item = _I42;
+type statement_switch$213_cases$Item = _I43;
 const statement_switch$213_cases = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -74772,7 +77801,7 @@ const statement_switch$213_cases = (value: statement_switch$Slots['cases']) => {
 			return unbuilt('statement.switch.cases', value);
 	}
 };
-type statement_switch$213_initializer$Item = _I38;
+type statement_switch$213_initializer$Item = _I39;
 const statement_switch$213_initializer = (value: statement_switch$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -75479,7 +78508,7 @@ const statement_switch$213_value = (value: statement_switch$Slots['value']) => {
 			return unbuilt('statement.switch.value', value);
 	}
 };
-type statement_switch_type$216_cases$Item = _I43;
+type statement_switch_type$216_cases$Item = _I44;
 const statement_switch_type$216_cases = (value: statement_switch_type$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.type.cases', value);
@@ -75502,7 +78531,7 @@ const statement_switch_type$216_cases = (value: statement_switch_type$Slots['cas
 			return unbuilt('statement.switch.type.cases', value);
 	}
 };
-type statement_switch_type$216_initializer$Item = _I38;
+type statement_switch_type$216_initializer$Item = _I39;
 const statement_switch_type$216_initializer = (value: statement_switch_type$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -76291,6 +79320,66 @@ const type_channel$276_element = (value: type_channel$Slots['element']) => {
 		return unseated('type.channel.element', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.channel.element', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_channel$276_element('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_channel$276_element('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_channel$276_element('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_channel$276_element('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_channel$276_element('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_channel$276_element('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_channel$276_element('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_channel$276_element('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_channel$276_element('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_channel$276_element('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -76401,6 +79490,66 @@ const type_channel_receive_only$278_element = (value: type_channel_receive_only$
 		return unseated('type.channel.receive_only.element', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.channel.receive_only.element', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_channel_receive_only$278_element('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_channel_receive_only$278_element('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_channel_receive_only$278_element('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_channel_receive_only$278_element('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_channel_receive_only$278_element('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_channel_receive_only$278_element('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_channel_receive_only$278_element('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_channel_receive_only$278_element('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_channel_receive_only$278_element('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_channel_receive_only$278_element('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -76511,6 +79660,66 @@ const type_channel_send_only$277_element = (value: type_channel_send_only$Slots[
 		return unseated('type.channel.send_only.element', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.channel.send_only.element', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_channel_send_only$277_element('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_channel_send_only$277_element('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_channel_send_only$277_element('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_channel_send_only$277_element('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_channel_send_only$277_element('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_channel_send_only$277_element('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_channel_send_only$277_element('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_channel_send_only$277_element('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_channel_send_only$277_element('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_channel_send_only$277_element('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -76621,6 +79830,66 @@ const type_declaration_interface$182_extends = (value: type_declaration_interfac
 		return unseated('type.declaration.interface.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.declaration.interface.extends', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return type_declaration_interface$182_extends('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return type_declaration_interface$182_extends('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return type_declaration_interface$182_extends('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return type_declaration_interface$182_extends('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return type_declaration_interface$182_extends('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return type_declaration_interface$182_extends('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return type_declaration_interface$182_extends('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return type_declaration_interface$182_extends('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return type_declaration_interface$182_extends('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return type_declaration_interface$182_extends('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -76763,6 +80032,66 @@ const type_expression_binary_logical_or$304$184_types = (
 		return unseated('type.expression.binary.logical.or.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.or.types', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_binary_logical_or$304$184_types('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_binary_logical_or$304$184_types('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_binary_logical_or$304$184_types('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_binary_logical_or$304$184_types('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_binary_logical_or$304$184_types('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_binary_logical_or$304$184_types('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_binary_logical_or$304$184_types('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_binary_logical_or$304$184_types('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_binary_logical_or$304$184_types('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_binary_logical_or$304$184_types('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -76875,6 +80204,66 @@ const type_expression_binary_logical_or$304$333_types = (
 		return unseated('type.expression.binary.logical.or.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.or.types', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_binary_logical_or$304$333_types('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_binary_logical_or$304$333_types('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_binary_logical_or$304$333_types('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_binary_logical_or$304$333_types('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_binary_logical_or$304$333_types('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_binary_logical_or$304$333_types('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_binary_logical_or$304$333_types('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_binary_logical_or$304$333_types('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_binary_logical_or$304$333_types('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_binary_logical_or$304$333_types('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -76985,6 +80374,66 @@ const type_expression_collection_list$177_element = (value: type_expression_coll
 		return unseated('type.expression.collection.list.element', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.list.element', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_collection_list$177_element('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_collection_list$177_element('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_collection_list$177_element('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_collection_list$177_element('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_collection_list$177_element('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_collection_list$177_element('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_collection_list$177_element('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_collection_list$177_element('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_collection_list$177_element('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_collection_list$177_element('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -77101,6 +80550,66 @@ const type_expression_collection_list_sized$175_element = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('type.expression.collection.list.sized.element', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_collection_list_sized$175_element('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_collection_list_sized$175_element('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_collection_list_sized$175_element('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_collection_list_sized$175_element('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_collection_list_sized$175_element('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_collection_list_sized$175_element('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_collection_list_sized$175_element('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_collection_list_sized$175_element('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_collection_list_sized$175_element('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_collection_list_sized$175_element('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -77540,6 +81049,66 @@ const type_expression_collection_list_sized$176_element = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('type.expression.collection.list.sized.element', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_collection_list_sized$176_element('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_collection_list_sized$176_element('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_collection_list_sized$176_element('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_collection_list_sized$176_element('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_collection_list_sized$176_element('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_collection_list_sized$176_element('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_collection_list_sized$176_element('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_collection_list_sized$176_element('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_collection_list_sized$176_element('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_collection_list_sized$176_element('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -77650,6 +81219,66 @@ const type_expression_collection_map$185_key = (value: type_expression_collectio
 		return unseated('type.expression.collection.map.key', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.map.key', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_collection_map$185_key('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_collection_map$185_key('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_collection_map$185_key('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_collection_map$185_key('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_collection_map$185_key('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_collection_map$185_key('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_collection_map$185_key('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_collection_map$185_key('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_collection_map$185_key('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_collection_map$185_key('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -77760,6 +81389,66 @@ const type_expression_collection_map$185_value = (value: type_expression_collect
 		return unseated('type.expression.collection.map.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.map.value', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_collection_map$185_value('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_collection_map$185_value('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_collection_map$185_value('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_collection_map$185_value('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_collection_map$185_value('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_collection_map$185_value('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_collection_map$185_value('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_collection_map$185_value('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_collection_map$185_value('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_collection_map$185_value('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -77980,7 +81669,7 @@ const type_expression_function$187_results$only = (
 			return undefined;
 	}
 };
-type type_expression_instantiation$172_type$Item = _I44;
+type type_expression_instantiation$172_type$Item = _I45;
 const type_expression_instantiation$172_type = (value: type_expression_instantiation$172_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -78070,6 +81759,66 @@ const type_expression_instantiation$172_typeArguments$item = (
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean'));
+		return type_expression_instantiation$172_typeArguments$item('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32'));
+		return type_expression_instantiation$172_typeArguments$item('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64'));
+		return type_expression_instantiation$172_typeArguments$item('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral'));
+		return type_expression_instantiation$172_typeArguments$item('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16'));
+		return type_expression_instantiation$172_typeArguments$item('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32'));
+		return type_expression_instantiation$172_typeArguments$item('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64'));
+		return type_expression_instantiation$172_typeArguments$item('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8'));
+		return type_expression_instantiation$172_typeArguments$item('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character'));
+		return type_expression_instantiation$172_typeArguments$item('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return b.typeElem(commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string'));
+		return type_expression_instantiation$172_typeArguments$item('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -78183,6 +81932,66 @@ const type_expression_parenthesized$170_type = (value: type_expression_parenthes
 		return unseated('type.expression.parenthesized.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.parenthesized.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_parenthesized$170_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_parenthesized$170_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_parenthesized$170_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_parenthesized$170_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_parenthesized$170_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_parenthesized$170_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_parenthesized$170_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_parenthesized$170_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_parenthesized$170_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_parenthesized$170_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -78293,6 +82102,66 @@ const type_expression_reference$174_type = (value: type_expression_reference$305
 		return unseated('type.expression.reference.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_reference$174_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_reference$174_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_reference$174_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_reference$174_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_reference$174_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_reference$174_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_reference$174_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_reference$174_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_reference$174_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_reference$174_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -78392,6 +82261,36 @@ const type_expression_reference$174_type$kind = (
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'type.primitive.boolean') {
+		return type_expression_reference$174_type$kind('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		return type_expression_reference$174_type$kind('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		return type_expression_reference$174_type$kind('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		return type_expression_reference$174_type$kind('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		return type_expression_reference$174_type$kind('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		return type_expression_reference$174_type$kind('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		return type_expression_reference$174_type$kind('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		return type_expression_reference$174_type$kind('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		return type_expression_reference$174_type$kind('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		return type_expression_reference$174_type$kind('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -78452,7 +82351,7 @@ const type_expression_reference$174_type$kind = (
 			return undefined;
 	}
 };
-type type_expression_reference$305_type$Item = _I45;
+type type_expression_reference$305_type$Item = _I46;
 const type_expression_reference$305_type = (value: type_expression_reference$305_174$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78535,6 +82434,66 @@ const type_expression_reference$305_type = (value: type_expression_reference$305
 		return unseated('type.expression.reference.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.reference.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_reference$305_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_reference$305_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_reference$305_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_reference$305_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_reference$305_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_reference$305_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_reference$305_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_reference$305_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_reference$305_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_reference$305_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -78643,6 +82602,66 @@ const type_expression_unary_underlying$179_type = (value: type_expression_unary_
 		return unseated('type.expression.unary.underlying.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.underlying.type', value);
+	if (value.$path === 'type.primitive.boolean') {
+		refuseUnheld('type.primitive.boolean', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(15, value, commentNodes, isStructure, 'type.primitive.boolean');
+		return type_expression_unary_underlying$179_type('bool');
+	}
+	if (value.$path === 'type.primitive.floating.float32') {
+		refuseUnheld('type.primitive.floating.float32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(28, value, commentNodes, isStructure, 'type.primitive.floating.float32');
+		return type_expression_unary_underlying$179_type('float32');
+	}
+	if (value.$path === 'type.primitive.floating.float64') {
+		refuseUnheld('type.primitive.floating.float64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(29, value, commentNodes, isStructure, 'type.primitive.floating.float64');
+		return type_expression_unary_underlying$179_type('float64');
+	}
+	if (value.$path === 'type.primitive.integral') {
+		refuseUnheld('type.primitive.integral', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(17, value, commentNodes, isStructure, 'type.primitive.integral');
+		return type_expression_unary_underlying$179_type('int');
+	}
+	if (value.$path === 'type.primitive.integral.int16') {
+		refuseUnheld('type.primitive.integral.int16', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(19, value, commentNodes, isStructure, 'type.primitive.integral.int16');
+		return type_expression_unary_underlying$179_type('int16');
+	}
+	if (value.$path === 'type.primitive.integral.int32') {
+		refuseUnheld('type.primitive.integral.int32', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(20, value, commentNodes, isStructure, 'type.primitive.integral.int32');
+		return type_expression_unary_underlying$179_type('int32');
+	}
+	if (value.$path === 'type.primitive.integral.int64') {
+		refuseUnheld('type.primitive.integral.int64', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(21, value, commentNodes, isStructure, 'type.primitive.integral.int64');
+		return type_expression_unary_underlying$179_type('int64');
+	}
+	if (value.$path === 'type.primitive.integral.int8') {
+		refuseUnheld('type.primitive.integral.int8', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(18, value, commentNodes, isStructure, 'type.primitive.integral.int8');
+		return type_expression_unary_underlying$179_type('int8');
+	}
+	if (value.$path === 'type.primitive.character') {
+		refuseUnheld('type.primitive.character', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(30, value, commentNodes, isStructure, 'type.primitive.character');
+		return type_expression_unary_underlying$179_type('rune');
+	}
+	if (value.$path === 'type.primitive.string') {
+		refuseUnheld('type.primitive.string', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(16, value, commentNodes, isStructure, 'type.primitive.string');
+		return type_expression_unary_underlying$179_type('string');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86693,6 +90712,7 @@ const type_primitive_integral = (input: PathInput<GoMap, 'type.primitive.integra
 		'uint8',
 		'uintptr'
 	]);
+	if (namesWord(input)) return type_primitive_integral$17(input);
 	if (input === 'int') return type_primitive_integral$17(input);
 	if (input === 'uint') return type_primitive_integral$22(input);
 	throw noFormBuildsError('go', 'type.primitive.integral', input, []);
@@ -86700,6 +90720,7 @@ const type_primitive_integral = (input: PathInput<GoMap, 'type.primitive.integra
 counted(type_primitive_integral, 1);
 const type_primitive_integral_int16 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
 	refuseOtherPath('type.primitive.integral.int16', input, ['int16', 'uint16']);
+	if (namesWord(input)) return type_primitive_integral_int16$19(input);
 	if (input === 'int16') return type_primitive_integral_int16$19(input);
 	if (input === 'uint16') return type_primitive_integral_int16$24(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int16', input, []);
@@ -86707,6 +90728,7 @@ const type_primitive_integral_int16 = (input: PathInput<GoMap, 'type.primitive.i
 counted(type_primitive_integral_int16, 1);
 const type_primitive_integral_int32 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
 	refuseOtherPath('type.primitive.integral.int32', input, ['int32', 'uint32']);
+	if (namesWord(input)) return type_primitive_integral_int32$20(input);
 	if (input === 'int32') return type_primitive_integral_int32$20(input);
 	if (input === 'uint32') return type_primitive_integral_int32$25(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int32', input, []);
@@ -86714,6 +90736,7 @@ const type_primitive_integral_int32 = (input: PathInput<GoMap, 'type.primitive.i
 counted(type_primitive_integral_int32, 1);
 const type_primitive_integral_int64 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
 	refuseOtherPath('type.primitive.integral.int64', input, ['int64', 'uint64']);
+	if (namesWord(input)) return type_primitive_integral_int64$21(input);
 	if (input === 'int64') return type_primitive_integral_int64$21(input);
 	if (input === 'uint64') return type_primitive_integral_int64$26(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int64', input, []);
@@ -86721,6 +90744,7 @@ const type_primitive_integral_int64 = (input: PathInput<GoMap, 'type.primitive.i
 counted(type_primitive_integral_int64, 1);
 const type_primitive_integral_int8 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
 	refuseOtherPath('type.primitive.integral.int8', input, ['int8', 'uint8']);
+	if (namesWord(input)) return type_primitive_integral_int8$18(input);
 	if (input === 'int8') return type_primitive_integral_int8$18(input);
 	if (input === 'uint8') return type_primitive_integral_int8$23(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int8', input, []);

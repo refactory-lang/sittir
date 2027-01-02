@@ -41,7 +41,9 @@ export interface ReadImports {
 	readonly paths?: string;
 }
 
-export function readKitOf(builders: B, input: PortableReadInput, imports: ReadImports, pin: string, kinds: PinnedKinds) {
+export type WrapRead = (at: string, kind: number, accessor: string, read: Primary) => Primary;
+
+export function readKitOf(builders: B, input: PortableReadInput, imports: ReadImports, pin: string, kinds: PinnedKinds, wrapRead: WrapRead = (_at, _kind, _accessor, read) => read) {
 	const references = new WeakMap<object, ReadonlySet<string>>();
 	const declares = new WeakMap<object, readonly string[]>();
 	const namesIn = (...parts: readonly unknown[]): Set<string> => {
@@ -222,8 +224,8 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 
 	const directRead = (at: string, kind: number, accessor: string): Primary => {
 		const row = rowOf(kind, accessor)!;
-		if (input.hoisted[kind]?.includes(accessor) !== true) return call(dot(id(at), accessor));
-		return call(value('storedSlotRead'), id(at), str(accessor), str(row[3]));
+		const read = input.hoisted[kind]?.includes(accessor) !== true ? call(dot(id(at), accessor)) : call(value('storedSlotRead'), id(at), str(accessor), str(row[3]));
+		return wrapRead(at, kind, accessor, read);
 	};
 
 	interface Scope {

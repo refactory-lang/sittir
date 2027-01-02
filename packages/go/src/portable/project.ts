@@ -12,6 +12,8 @@ import {
 	handed,
 	integerFrom,
 	isNode,
+	isWord,
+	isWordValue,
 	joinedText,
 	kept,
 	leafText,
@@ -34,7 +36,8 @@ import {
 	unreadIn,
 	valueKind,
 	valueText,
-	withRead
+	withRead,
+	worded
 } from '@semmetree/common/portable/utils';
 import {
 	fixedText,
@@ -264,6 +267,23 @@ const kinds8 = (kind: number): any => {
 			return false;
 	}
 };
+const kinds9 = (kind: number): any => {
+	switch (kind) {
+		case 15:
+		case 16:
+		case 17:
+		case 18:
+		case 19:
+		case 20:
+		case 21:
+		case 28:
+		case 29:
+		case 30:
+			return true;
+		default:
+			return false;
+	}
+};
 const fold0 = (kind: number) => (kind === 174 ? 305 : undefined);
 const route0 = (node: any): any => {
 	const node_statements = storedSlotRead(node, 'statements', '_statements');
@@ -313,7 +333,7 @@ const route5 = (node: any): any => {
 	return statements_seated;
 };
 const route6 = (node: any): any => {
-	const node_labels = node.labels();
+	const node_labels = worded(node, 'labels', node.labels(), readId, fixedText, isComment, read);
 	const labels0_0 = node_labels;
 	const labels_value = presentValue(labels0_0);
 	const labels_seated = labels_value === undefined ? undefined : slotValue(labels_value, seat6, true, true, true);
@@ -387,7 +407,7 @@ const route11 = (node: any): any => {
 	return names_seated;
 };
 const route12 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat13, false, false, false);
@@ -472,7 +492,7 @@ const route18 = (node: any): any => {
 	return statements_seated;
 };
 const route19 = (node: any): any => {
-	const node_name = node.name();
+	const node_name = worded(node, 'name', node.name(), readId, fixedText, isComment, read);
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat21, false, false, false);
@@ -486,7 +506,7 @@ const route20 = (node: any): any => {
 	return names_seated;
 };
 const route21 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat23, false, false, false);
@@ -500,7 +520,7 @@ const route22 = (node: any): any => {
 	return tag_seated;
 };
 const route23 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat25, false, false, false);
@@ -616,7 +636,7 @@ const route30 = (node: any): any => {
 	return results_seated;
 };
 const route31 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat32, false, false, false);
@@ -630,7 +650,7 @@ const route32 = (node: any): any => {
 	return name_seated;
 };
 const route33 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat37, false, false, false);
@@ -652,14 +672,14 @@ const route35 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route36 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat40, false, false, false);
 	return value_seated;
 };
 const route37 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const extends0_0_read = node_value;
 	const extends0_0 = valueKind(extends0_0_read) === 182 ? extends0_0_read : undefined;
 	const extends0_1 = isNode(extends0_0) ? storedSlotRead(extends0_0, 'interfaceElems', '_interface_elems') : undefined;
@@ -671,7 +691,7 @@ const route37 = (node: any): any => {
 	return extends_seated;
 };
 const route38 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const members0_0_read = node_value;
 	const members0_0 = valueKind(members0_0_read) === 182 ? members0_0_read : undefined;
 	const members0_1 = isNode(members0_0) ? storedSlotRead(members0_0, 'interfaceElems', '_interface_elems') : undefined;
@@ -721,7 +741,7 @@ const route39 = (node: any): any => {
 	return declarators_seated;
 };
 const route40 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const fields0_0_read = node_value;
 	const fields0_0 = valueKind(fields0_0_read) === 178 ? fields0_0_read : undefined;
 	const fields0_1 = isNode(fields0_0) ? storedSlotRead(fields0_0, 'members', '_members') : undefined;
@@ -747,7 +767,7 @@ const route42 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route43 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat48, false, false, false);
@@ -826,7 +846,7 @@ const route49 = (node: any): any => {
 	return names_seated;
 };
 const route50 = (node: any): any => {
-	const node_values = node.values();
+	const node_values = worded(node, 'values', node.values(), readId, fixedText, isComment, read);
 	const values0_0 = node_values;
 	const values_value = presentValue(values0_0);
 	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat56, true, true, false);
@@ -848,7 +868,7 @@ const route52 = (node: any): any => {
 	return names_seated;
 };
 const route53 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat58, false, false, false);
@@ -877,7 +897,7 @@ const route56 = (node: any): any => {
 	return value_seated;
 };
 const route57 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -892,7 +912,7 @@ const route58 = (node: any): any => {
 	return targets_seated;
 };
 const route59 = (node: any): any => {
-	const node_values = node.values();
+	const node_values = worded(node, 'values', node.values(), readId, fixedText, isComment, read);
 	const values0_0 = node_values;
 	const values_value = presentValue(values0_0);
 	const values_seated = values_value === undefined ? undefined : slotValue(values_value, seat63, true, true, false);
@@ -913,35 +933,35 @@ const route61 = (node: any): any => {
 	return values_seated;
 };
 const route62 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat66, false, false, false);
 	return left_seated;
 };
 const route63 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat67, false, false, false);
 	return right_seated;
 };
 const route64 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat68, false, false, false);
 	return left_seated;
 };
 const route65 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat69, false, false, false);
 	return right_seated;
 };
 const route66 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const operand0_0 = node_left;
 	const operand_value = presentValue(operand0_0);
 	const operand_seated =
@@ -949,14 +969,14 @@ const route66 = (node: any): any => {
 	return operand_seated;
 };
 const route67 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const count0_0 = node_right;
 	const count_value = presentValue(count0_0);
 	const count_seated = count_value === undefined ? undefined : slotValue(count_value, seat69, false, false, false);
 	return count_seated;
 };
 const route68 = (node: any): any => {
-	const node_callee = node.callee();
+	const node_callee = worded(node, 'callee', node.callee(), readId, fixedText, isComment, read);
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
 	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat70, false, false, false);
@@ -981,14 +1001,14 @@ const route70 = (node: any): any => {
 	return arguments_seated;
 };
 const route71 = (node: any): any => {
-	const node_callee = node.callee();
+	const node_callee = worded(node, 'callee', node.callee(), readId, fixedText, isComment, read);
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
 	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat76, false, false, false);
 	return callee_seated;
 };
 const route72 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -996,7 +1016,7 @@ const route72 = (node: any): any => {
 	return expression_seated;
 };
 const route73 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat78, false, false, false);
@@ -1010,7 +1030,7 @@ const route74 = (node: any): any => {
 	return type_seated;
 };
 const route75 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -1112,7 +1132,7 @@ const route83 = (node: any): any => {
 	return statements_seated;
 };
 const route84 = (node: any): any => {
-	const node_function = node.function();
+	const node_function = worded(node, 'function', node.function(), readId, fixedText, isComment, read);
 	const function0_0 = node_function;
 	const function_value = presentValue(function0_0);
 	const function_seated =
@@ -1128,7 +1148,7 @@ const route85 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route86 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat88, false, false, false);
@@ -1143,7 +1163,7 @@ const route87 = (node: any): any => {
 	return property_seated;
 };
 const route88 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -1151,7 +1171,7 @@ const route88 = (node: any): any => {
 	return expression_seated;
 };
 const route89 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -1159,49 +1179,49 @@ const route89 = (node: any): any => {
 	return argument_seated;
 };
 const route90 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat92, false, false, false);
 	return object_seated;
 };
 const route91 = (node: any): any => {
-	const node_start = node.start();
+	const node_start = worded(node, 'start', node.start(), readId, fixedText, isComment, read);
 	const start0_0 = node_start;
 	const start_value = presentValue(start0_0);
 	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat93, false, false, false);
 	return start_seated;
 };
 const route92 = (node: any): any => {
-	const node_stop = node.stop();
+	const node_stop = worded(node, 'stop', node.stop(), readId, fixedText, isComment, read);
 	const stop0_0 = node_stop;
 	const stop_value = presentValue(stop0_0);
 	const stop_seated = stop_value === undefined ? undefined : slotValue(stop_value, seat94, false, false, false);
 	return stop_seated;
 };
 const route93 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat95, false, false, false);
 	return object_seated;
 };
 const route94 = (node: any): any => {
-	const node_start = node.start();
+	const node_start = worded(node, 'start', node.start(), readId, fixedText, isComment, read);
 	const start0_0 = node_start;
 	const start_value = presentValue(start0_0);
 	const start_seated = start_value === undefined ? undefined : slotValue(start_value, seat96, false, false, false);
 	return start_seated;
 };
 const route95 = (node: any): any => {
-	const node_stop = node.stop();
+	const node_stop = worded(node, 'stop', node.stop(), readId, fixedText, isComment, read);
 	const stop0_0 = node_stop;
 	const stop_value = presentValue(stop0_0);
 	const stop_seated = stop_value === undefined ? undefined : slotValue(stop_value, seat97, false, false, false);
 	return stop_seated;
 };
 const route96 = (node: any): any => {
-	const node_capacity = node.capacity();
+	const node_capacity = worded(node, 'capacity', node.capacity(), readId, fixedText, isComment, read);
 	const capacity0_0 = node_capacity;
 	const capacity_value = presentValue(capacity0_0);
 	const capacity_seated =
@@ -1209,21 +1229,21 @@ const route96 = (node: any): any => {
 	return capacity_seated;
 };
 const route97 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat99, false, false, false);
 	return object_seated;
 };
 const route98 = (node: any): any => {
-	const node_index = node.index();
+	const node_index = worded(node, 'index', node.index(), readId, fixedText, isComment, read);
 	const index0_0 = node_index;
 	const index_value = presentValue(index0_0);
 	const index_seated = index_value === undefined ? undefined : slotValue(index_value, seat100, false, false, false);
 	return index_seated;
 };
 const route99 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -1231,7 +1251,7 @@ const route99 = (node: any): any => {
 	return argument_seated;
 };
 const route100 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -1349,14 +1369,14 @@ const route114 = (node: any): any => {
 	return label_seated;
 };
 const route115 = (node: any): any => {
-	const node_call = node.call();
+	const node_call = worded(node, 'call', node.call(), readId, fixedText, isComment, read);
 	const call0_0 = node_call;
 	const call_value = presentValue(call0_0);
 	const call_seated = call_value === undefined ? undefined : slotValue(call_value, seat117, false, false, false);
 	return call_seated;
 };
 const route116 = (node: any): any => {
-	const node_call = node.call();
+	const node_call = worded(node, 'call', node.call(), readId, fixedText, isComment, read);
 	const call0_0 = node_call;
 	const call_value = presentValue(call0_0);
 	const call_seated = call_value === undefined ? undefined : slotValue(call_value, seat118, false, false, false);
@@ -1378,7 +1398,7 @@ const route118 = (node: any): any => {
 	return initializer_seated;
 };
 const route119 = (node: any): any => {
-	const node_condition = node.condition();
+	const node_condition = worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 	const condition0_0 = node_condition;
 	const condition_value = presentValue(condition0_0);
 	const condition_seated =
@@ -1493,7 +1513,7 @@ const route124 = (node: any): any => {
 	return label_seated;
 };
 const route125 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const body0_0 = node_body;
 	const body_value = presentValue(body0_0);
 	const body_seated = body_value === undefined ? undefined : slotValue(body_value, seat127, false, false, false);
@@ -1530,13 +1550,19 @@ const route129 = (node: any): any => {
 	const node_clause = node.clause();
 	const iterable0_0_read = node_clause;
 	const iterable0_0 = valueKind(iterable0_0_read) === 289 ? iterable0_0_read : undefined;
-	const iterable0_1 = isNode(iterable0_0) ? iterable0_0.iterable() : undefined;
+	const iterable0_1 = isNode(iterable0_0)
+		? worded(iterable0_0, 'iterable', iterable0_0.iterable(), readId, fixedText, isComment, read)
+		: undefined;
 	const iterable1_0_read = node_clause;
 	const iterable1_0 = valueKind(iterable1_0_read) === 290 ? iterable1_0_read : undefined;
-	const iterable1_1 = isNode(iterable1_0) ? iterable1_0.iterable() : undefined;
+	const iterable1_1 = isNode(iterable1_0)
+		? worded(iterable1_0, 'iterable', iterable1_0.iterable(), readId, fixedText, isComment, read)
+		: undefined;
 	const iterable2_0_read = node_clause;
 	const iterable2_0 = valueKind(iterable2_0_read) === 291 ? iterable2_0_read : undefined;
-	const iterable2_1 = isNode(iterable2_0) ? iterable2_0.iterable() : undefined;
+	const iterable2_1 = isNode(iterable2_0)
+		? worded(iterable2_0, 'iterable', iterable2_0.iterable(), readId, fixedText, isComment, read)
+		: undefined;
 	const iterable_c0 = presentValue(iterable0_1);
 	const iterable_c1 = presentValue(iterable1_1);
 	const iterable_c2 = presentValue(iterable2_1);
@@ -1577,7 +1603,7 @@ const route130 = (node: any): any => {
 	const node_clause = node.clause();
 	const key0_0_read = node_clause;
 	const key0_0 = valueKind(key0_0_read) === 290 ? key0_0_read : undefined;
-	const key0_1 = isNode(key0_0) ? key0_0.key() : undefined;
+	const key0_1 = isNode(key0_0) ? worded(key0_0, 'key', key0_0.key(), readId, fixedText, isComment, read) : undefined;
 	const key1_0_read = node_clause;
 	const key1_0 = valueKind(key1_0_read) === 291 ? key1_0_read : undefined;
 	const key1_1 = isNode(key1_0) ? key1_0.key() : undefined;
@@ -1611,7 +1637,9 @@ const route131 = (node: any): any => {
 	const node_clause = node.clause();
 	const value0_0_read = node_clause;
 	const value0_0 = valueKind(value0_0_read) === 290 ? value0_0_read : undefined;
-	const value0_1 = isNode(value0_0) ? value0_0.value() : undefined;
+	const value0_1 = isNode(value0_0)
+		? worded(value0_0, 'value', value0_0.value(), readId, fixedText, isComment, read)
+		: undefined;
 	const value1_0_read = node_clause;
 	const value1_0 = valueKind(value1_0_read) === 291 ? value1_0_read : undefined;
 	const value1_1 = isNode(value1_0) ? value1_0.value() : undefined;
@@ -1642,7 +1670,7 @@ const route131 = (node: any): any => {
 	return value_seated;
 };
 const route132 = (node: any): any => {
-	const node_condition = node.condition();
+	const node_condition = worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 	const condition0_0 = node_condition;
 	const condition_value = presentValue(condition0_0);
 	const condition_seated =
@@ -1664,7 +1692,7 @@ const route134 = (node: any): any => {
 	return cases_seated;
 };
 const route135 = (node: any): any => {
-	const node_channel = node.channel();
+	const node_channel = worded(node, 'channel', node.channel(), readId, fixedText, isComment, read);
 	const channel0_0 = node_channel;
 	const channel_value = presentValue(channel0_0);
 	const channel_seated =
@@ -1672,7 +1700,7 @@ const route135 = (node: any): any => {
 	return channel_seated;
 };
 const route136 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat142, false, false, false);
@@ -1687,7 +1715,7 @@ const route137 = (node: any): any => {
 	return initializer_seated;
 };
 const route138 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat144, false, false, false);
@@ -1716,7 +1744,7 @@ const route141 = (node: any): any => {
 	return name_seated;
 };
 const route142 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat148, false, false, false);
@@ -1730,7 +1758,7 @@ const route143 = (node: any): any => {
 	return cases_seated;
 };
 const route144 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -1738,7 +1766,7 @@ const route144 = (node: any): any => {
 	return element_seated;
 };
 const route145 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -1746,7 +1774,7 @@ const route145 = (node: any): any => {
 	return element_seated;
 };
 const route146 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -1774,14 +1802,14 @@ const route148 = (node: any): any => {
 	return members_seated;
 };
 const route149 = (node: any): any => {
-	const node_types = node.types();
+	const node_types = worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat153, true, true, true);
 	return types_seated;
 };
 const route150 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -1789,7 +1817,7 @@ const route150 = (node: any): any => {
 	return element_seated;
 };
 const route151 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -1797,14 +1825,14 @@ const route151 = (node: any): any => {
 	return element_seated;
 };
 const route152 = (node: any): any => {
-	const node_length = node.length();
+	const node_length = worded(node, 'length', node.length(), readId, fixedText, isComment, read);
 	const length0_0 = node_length;
 	const length_value = presentValue(length0_0);
 	const length_seated = length_value === undefined ? undefined : slotValue(length_value, seat156, false, false, false);
 	return length_seated;
 };
 const route153 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -1812,14 +1840,14 @@ const route153 = (node: any): any => {
 	return element_seated;
 };
 const route154 = (node: any): any => {
-	const node_key = node.key();
+	const node_key = worded(node, 'key', node.key(), readId, fixedText, isComment, read);
 	const key0_0 = node_key;
 	const key_value = presentValue(key0_0);
 	const key_seated = key_value === undefined ? undefined : slotValue(key_value, seat158, false, false, false);
 	return key_seated;
 };
 const route155 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat159, false, false, false);
@@ -1885,21 +1913,21 @@ const route159 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route160 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat163, false, false, false);
 	return type_seated;
 };
 const route161 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat164, false, false, false);
 	return type_seated;
 };
 const route162 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat167, false, false, false);
@@ -1909,7 +1937,7 @@ const read_items = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 189:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 252:
 			return node.items();
 		case 253:
@@ -1923,13 +1951,13 @@ const read_items = (node: any): any => {
 		case 257:
 			return node.items();
 		case 258:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 259:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 260:
 			return node.items();
 		case 262:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 264:
 			return node.items();
 		case 265:
@@ -1946,7 +1974,7 @@ const read_expressions = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 169:
-			return node.expressions();
+			return worded(node, 'expressions', node.expressions(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -2022,37 +2050,37 @@ const read_type = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 164:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 165:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 170:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 172:
 			return node.type();
 		case 174:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 179:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 230:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 231:
 			return node.type();
 		case 233:
 			return node.type();
 		case 261:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 280:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 282:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 283:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 295:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 299:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 305:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -2061,7 +2089,7 @@ const read_sizes = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 261:
-			return node.sizes();
+			return worded(node, 'sizes', node.sizes(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -2072,7 +2100,7 @@ const read_name = (node: any): any => {
 		case 148:
 			return node.name();
 		case 150:
-			return node.name();
+			return worded(node, 'name', node.name(), readId, fixedText, isComment, read);
 		case 159:
 			return node.name();
 		case 160:
@@ -2112,11 +2140,11 @@ const read_condition = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 209:
-			return node.condition();
+			return worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 		case 211:
-			return node.condition();
+			return worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 		case 285:
-			return node.condition();
+			return worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -2130,51 +2158,51 @@ const read_update = (node: any): any => {
 			return undefined;
 	}
 };
-const open0 = (item: any) => (typeof item === 'number' || isNode(item) ? item : unfit);
+const open0 = (item: any) => (isWord(item) || isNode(item) ? item : unfit);
 const open1 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds0(item.$type)) return item;
 	switch (item.$type) {
 		case 193:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open2 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 189:
-			return openedIn(item.items(), open1, true);
+			return openedIn(worded(item, 'items', item.items(), readId, fixedText, isComment, read), open1, true);
 		default:
 			return unfit;
 	}
 };
 const open3 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 194) return item;
 	switch (item.$type) {
 		case 195:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open4 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 169:
-			return listed(item.expressions(), true);
+			return listed(worded(item, 'expressions', item.expressions(), readId, fixedText, isComment, read), true);
 		default:
 			return unfit;
 	}
 };
 const open5 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 279 || item.$type === 280)) ? item : unfit;
+	isWord(item) || (isNode(item) && (item.$type === 279 || item.$type === 280)) ? item : unfit;
 const open6 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
@@ -2193,40 +2221,40 @@ const open7 = (item: any): any => {
 			return unfit;
 	}
 };
-const open8 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 164) ? item : unfit);
+const open8 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 164) ? item : unfit);
 const open9 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 164 || item.$type === 299)) ? item : unfit;
-const open10 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds2(item.$type)) ? item : unfit);
+	isWord(item) || (isNode(item) && (item.$type === 164 || item.$type === 299)) ? item : unfit;
+const open10 = (item: any) => (isWord(item) || (isNode(item) && kinds2(item.$type)) ? item : unfit);
 const open11 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 184:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open12 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 166 || item.$type === 168)) ? item : unfit;
+	isWord(item) || (isNode(item) && (item.$type === 166 || item.$type === 168)) ? item : unfit;
 const open13 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 333:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open14 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 295 || item.$type === 296)) ? item : unfit;
+	isWord(item) || (isNode(item) && (item.$type === 295 || item.$type === 296)) ? item : unfit;
 const open15 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 235:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -2250,77 +2278,77 @@ const open17 = (item: any): any => {
 	}
 };
 const open18 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 236) return item;
 	switch (item.$type) {
 		case 235:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open19 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 259:
-			return listed(item.items(), true);
+			return listed(worded(item, 'items', item.items(), readId, fixedText, isComment, read), true);
 		default:
 			return unfit;
 	}
 };
 const open20 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds5(item.$type)) return item;
 	switch (item.$type) {
 		case 193:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open21 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 262:
-			return openedIn(item.items(), open20, true);
+			return openedIn(worded(item, 'items', item.items(), readId, fixedText, isComment, read), open20, true);
 		default:
 			return unfit;
 	}
 };
 const open22 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds6(item.$type)) return item;
 	switch (item.$type) {
 		case 193:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
-const open23 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 209) ? item : unfit);
-const open24 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 150) ? item : unfit);
+const open23 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 209) ? item : unfit);
+const open24 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 150) ? item : unfit);
 const open25 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds7(item.$type)) return item;
 	switch (item.$type) {
 		case 193:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
-const open26 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds8(item.$type)) ? item : unfit);
+const open26 = (item: any) => (isWord(item) || (isNode(item) && kinds8(item.$type)) ? item : unfit);
 const open27 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 193:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -2329,7 +2357,7 @@ const open28 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 195:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -2338,7 +2366,7 @@ const open29 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 184:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -2347,7 +2375,7 @@ const open30 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 333:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -2356,82 +2384,30 @@ const open31 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 235:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const seat0 = (item: any) =>
-	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open2), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat1 = (item: any) =>
 	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat2 = (item: any) =>
-	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open2), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat3 = (item: any) =>
-	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open2), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat4 = (item: any) =>
 	mapped(openedOr(item, open4), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat5 = (item: any) =>
-	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open2), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat6 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2446,9 +2422,7 @@ const seat6 = (item: any) =>
 		)
 	);
 const seat7 = (item: any) =>
-	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open2), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat8 = (item: any) => item;
 const seat9 = (item: any) => item;
 const seat10 = (item: any) => item;
@@ -2460,51 +2434,7 @@ const seat13 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2525,10 +2455,8 @@ const seat17 = (item: any) => item;
 const seat18 = (item: any) => item;
 const seat19 = (item: any) => item;
 const seat20 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
-const seat21 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 7, '_'), [1], isComment));
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
+const seat21 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat22 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat23 = (item: any) =>
 	mapped(item, (held: any) =>
@@ -2536,51 +2464,7 @@ const seat23 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2601,51 +2485,7 @@ const seat25 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2671,51 +2511,7 @@ const seat32 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2736,51 +2532,7 @@ const seat34 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2800,51 +2552,7 @@ const seat35 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2865,51 +2573,7 @@ const seat37 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2931,51 +2595,7 @@ const seat40 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -2995,51 +2615,7 @@ const seat41 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3065,51 +2641,7 @@ const seat48 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3130,51 +2662,7 @@ const seat50 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3202,51 +2690,7 @@ const seat58 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3283,51 +2727,7 @@ const seat71 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3349,51 +2749,7 @@ const seat74 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3416,51 +2772,7 @@ const seat78 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3488,51 +2800,7 @@ const seat86 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3552,51 +2820,7 @@ const seat87 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3626,9 +2850,7 @@ const seat100 = (item: any) => mapped(item, (held: any) => leafText(spelledToken
 const seat101 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat102 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat103 = (item: any) =>
-	mapped(openedOr(item, open21), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open21), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat104 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat105 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat106 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -3645,9 +2867,7 @@ const seat112 = (item: any) =>
 	mapped(item, (held: any) => (typeof held === 'string' ? { $path: 'literal.string.escape', $value: held } : held));
 const seat113 = (item: any) => mapped(item, (held: any) => leafText(held, [87], isComment));
 const seat114 = (item: any) =>
-	mapped(openedOr(item, open2), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open2), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat115 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat116 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat117 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
@@ -3662,9 +2882,7 @@ const seat124 = (item: any) => item;
 const seat125 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat126 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat127 = (item: any) =>
-	mapped(openedOr(item, open25), (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'), [1], isComment)
-	);
+	mapped(openedOr(item, open25), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat128 = (item: any) =>
 	mapped(openedOr(item, open22), (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 const seat129 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
@@ -3698,51 +2916,7 @@ const seat150 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3762,51 +2936,7 @@ const seat151 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3826,51 +2956,7 @@ const seat152 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3890,51 +2976,7 @@ const seat153 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -3954,51 +2996,7 @@ const seat154 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4018,51 +3016,7 @@ const seat155 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4083,51 +3037,7 @@ const seat157 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4147,51 +3057,7 @@ const seat158 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4211,51 +3077,7 @@ const seat159 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4277,51 +3099,7 @@ const seat162 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4341,51 +3119,7 @@ const seat163 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4405,51 +3139,7 @@ const seat164 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4469,51 +3159,7 @@ const seat165 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4533,51 +3179,7 @@ const seat166 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4597,51 +3199,7 @@ const seat167 = (item: any) =>
 			spelledToken(
 				spelledToken(
 					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																	29,
-																	'float64'
-																),
-																17,
-																'int'
-															),
-															19,
-															'int16'
-														),
-														20,
-														'int32'
-													),
-													21,
-													'int64'
-												),
-												18,
-												'int8'
-											),
-											30,
-											'rune'
-										),
-										16,
-										'string'
-									),
-									22,
-									'uint'
-								),
-								24,
-								'uint16'
-							),
-							25,
-							'uint32'
-						),
+						spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 						26,
 						'uint64'
 					),
@@ -4789,7 +3347,7 @@ const clause_import_wildcard$150 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_name = node.name();
+	const node_name = worded(node, 'name', node.name(), readId, fixedText, isComment, read);
 	const preset0_0 = node_name;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 151)
 		return kept(node, { reason: 'preset' }, carried);
@@ -5521,7 +4079,7 @@ const declaration_parameter$164 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.parameter', carried, isComment);
 	const node_names = node.names();
 	const names0_0 = node_names;
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const names_c0 = presentValue(names0_0);
 	const type_c0 = presentValue(type0_0);
@@ -8703,7 +7261,7 @@ const type_expression_reference$174 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.reference', carried, isComment);
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_c0 = presentValue(type0_0);
 	const type_f0 = type_c0 !== undefined;
@@ -12374,20 +10932,14 @@ const readContainer193 = (node: any, carried: ((node: any, carry: any) => unknow
 	const seated =
 		found === undefined
 			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(spelledToken(spelledToken(held, 191, ';'), 202, 'fallthrough'), 251, 'iota'),
-						[1],
-						isComment
-					)
-				);
+			: mapped(unwrapped, (held: any) => leafText(spelledToken(held, 251, 'iota'), [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
+					: read(worded(node, 'expression', seated, readId, fixedText, isComment, read), carried, 1)
 			: spelledToken(element, 251, 'iota') !== element
 				? spelledToken(element, 251, 'iota')
 				: unclaimed(node, carried, mode === 2);
@@ -12416,7 +10968,7 @@ const readContainer195 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), carried, 1)
 			: spelledToken(element, 251, 'iota') !== element
 				? spelledToken(element, 251, 'iota')
 				: unclaimed(node, carried, mode === 2);
@@ -12443,51 +10995,7 @@ const readContainer184 = (node: any, carried: ((node: any, carry: any) => unknow
 						spelledToken(
 							spelledToken(
 								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																				29,
-																				'float64'
-																			),
-																			17,
-																			'int'
-																		),
-																		19,
-																		'int16'
-																	),
-																	20,
-																	'int32'
-																),
-																21,
-																'int64'
-															),
-															18,
-															'int8'
-														),
-														30,
-														'rune'
-													),
-													16,
-													'string'
-												),
-												22,
-												'uint'
-											),
-											24,
-											'uint16'
-										),
-										25,
-										'uint32'
-									),
+									spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 									26,
 									'uint64'
 								),
@@ -12507,122 +11015,36 @@ const readContainer184 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), carried, 1)
 			: spelledToken(
 						spelledToken(
 							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
-																			17,
-																			'int'
-																		),
-																		18,
-																		'int8'
-																	),
-																	19,
-																	'int16'
-																),
-																20,
-																'int32'
-															),
-															21,
-															'int64'
-														),
-														22,
-														'uint'
-													),
-													23,
-													'uint8'
-												),
-												24,
-												'uint16'
-											),
-											25,
-											'uint32'
-										),
-										26,
-										'uint64'
-									),
-									27,
-									'uintptr'
-								),
-								28,
-								'float32'
+								spelledToken(spelledToken(spelledToken(element, 22, 'uint'), 23, 'uint8'), 24, 'uint16'),
+								25,
+								'uint32'
 							),
-							29,
-							'float64'
+							26,
+							'uint64'
 						),
-						30,
-						'rune'
+						27,
+						'uintptr'
 				  ) !== element
 				? spelledToken(
 						spelledToken(
 							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
-																			17,
-																			'int'
-																		),
-																		18,
-																		'int8'
-																	),
-																	19,
-																	'int16'
-																),
-																20,
-																'int32'
-															),
-															21,
-															'int64'
-														),
-														22,
-														'uint'
-													),
-													23,
-													'uint8'
-												),
-												24,
-												'uint16'
-											),
-											25,
-											'uint32'
-										),
-										26,
-										'uint64'
-									),
-									27,
-									'uintptr'
-								),
-								28,
-								'float32'
+								spelledToken(spelledToken(spelledToken(element, 22, 'uint'), 23, 'uint8'), 24, 'uint16'),
+								25,
+								'uint32'
 							),
-							29,
-							'float64'
+							26,
+							'uint64'
 						),
-						30,
-						'rune'
+						27,
+						'uintptr'
 					)
-				: unclaimed(node, carried, mode === 2);
+				: kinds9(valueKind(element))
+					? read(worded(node, 'content', element, readId, fixedText, isComment, read), carried, 1)
+					: unclaimed(node, carried, mode === 2);
 	return result;
 };
 const readContainer333 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
@@ -12646,51 +11068,7 @@ const readContainer333 = (node: any, carried: ((node: any, carry: any) => unknow
 						spelledToken(
 							spelledToken(
 								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(
-																				spelledToken(spelledToken(held, 15, 'bool'), 28, 'float32'),
-																				29,
-																				'float64'
-																			),
-																			17,
-																			'int'
-																		),
-																		19,
-																		'int16'
-																	),
-																	20,
-																	'int32'
-																),
-																21,
-																'int64'
-															),
-															18,
-															'int8'
-														),
-														30,
-														'rune'
-													),
-													16,
-													'string'
-												),
-												22,
-												'uint'
-											),
-											24,
-											'uint16'
-										),
-										25,
-										'uint32'
-									),
+									spelledToken(spelledToken(spelledToken(held, 22, 'uint'), 24, 'uint16'), 25, 'uint32'),
 									26,
 									'uint64'
 								),
@@ -12710,122 +11088,36 @@ const readContainer333 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), carried, 1)
 			: spelledToken(
 						spelledToken(
 							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
-																			17,
-																			'int'
-																		),
-																		18,
-																		'int8'
-																	),
-																	19,
-																	'int16'
-																),
-																20,
-																'int32'
-															),
-															21,
-															'int64'
-														),
-														22,
-														'uint'
-													),
-													23,
-													'uint8'
-												),
-												24,
-												'uint16'
-											),
-											25,
-											'uint32'
-										),
-										26,
-										'uint64'
-									),
-									27,
-									'uintptr'
-								),
-								28,
-								'float32'
+								spelledToken(spelledToken(spelledToken(element, 22, 'uint'), 23, 'uint8'), 24, 'uint16'),
+								25,
+								'uint32'
 							),
-							29,
-							'float64'
+							26,
+							'uint64'
 						),
-						30,
-						'rune'
+						27,
+						'uintptr'
 				  ) !== element
 				? spelledToken(
 						spelledToken(
 							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(
-																	spelledToken(
-																		spelledToken(
-																			spelledToken(spelledToken(element, 15, 'bool'), 16, 'string'),
-																			17,
-																			'int'
-																		),
-																		18,
-																		'int8'
-																	),
-																	19,
-																	'int16'
-																),
-																20,
-																'int32'
-															),
-															21,
-															'int64'
-														),
-														22,
-														'uint'
-													),
-													23,
-													'uint8'
-												),
-												24,
-												'uint16'
-											),
-											25,
-											'uint32'
-										),
-										26,
-										'uint64'
-									),
-									27,
-									'uintptr'
-								),
-								28,
-								'float32'
+								spelledToken(spelledToken(spelledToken(element, 22, 'uint'), 23, 'uint8'), 24, 'uint16'),
+								25,
+								'uint32'
 							),
-							29,
-							'float64'
+							26,
+							'uint64'
 						),
-						30,
-						'rune'
+						27,
+						'uintptr'
 					)
-				: unclaimed(node, carried, mode === 2);
+				: kinds9(valueKind(element))
+					? read(worded(node, 'content', element, readId, fixedText, isComment, read), carried, 1)
+					: unclaimed(node, carried, mode === 2);
 	return result;
 };
 const readContainer235 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
@@ -12851,7 +11143,7 @@ const readContainer235 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), carried, 1)
 			: spelledToken(element, 251, 'iota') !== element
 				? spelledToken(element, 251, 'iota')
 				: unclaimed(node, carried, mode === 2);
@@ -13187,12 +11479,40 @@ const readNode = (
 	);
 const readId = (node: any): any => {
 	switch (node) {
+		case 7:
+			return { $path: 'pattern.wildcard' };
+		case 15:
+			return { $path: 'type.primitive.boolean' };
+		case 16:
+			return { $path: 'type.primitive.string' };
+		case 17:
+			return { $path: 'type.primitive.integral' };
+		case 18:
+			return { $path: 'type.primitive.integral.int8' };
+		case 19:
+			return { $path: 'type.primitive.integral.int16' };
+		case 20:
+			return { $path: 'type.primitive.integral.int32' };
+		case 21:
+			return { $path: 'type.primitive.integral.int64' };
+		case 28:
+			return { $path: 'type.primitive.floating.float32' };
+		case 29:
+			return { $path: 'type.primitive.floating.float64' };
+		case 30:
+			return { $path: 'type.primitive.character' };
+		case 191:
+			return { $path: 'statement.empty' };
+		case 202:
+			return { $path: 'statement.fallthrough' };
 		case 248:
 			return { $path: 'literal.null' };
 		case 249:
 			return { $path: 'literal.boolean.true', $value: true };
 		case 250:
 			return { $path: 'literal.boolean.false', $value: false };
+		case 281:
+			return { $path: 'clause.case.label.default' };
 		default:
 			return node;
 	}
@@ -13211,11 +11531,13 @@ const read = (
 				: readNode(node.element, undefined, undefined, carried, mode, fold, node.modifiers)
 			: typeof node === 'number'
 				? readId(node)
-				: isNode(node)
-					? erred(node)
-						? kept(node, { reason: 'error' }, carried)
-						: readNode(node, undefined, undefined, carried, mode, fold)
-					: node;
+				: isWordValue(node)
+					? node.$word
+					: isNode(node)
+						? erred(node)
+							? kept(node, { reason: 'error' }, carried)
+							: readNode(node, undefined, undefined, carried, mode, fold)
+						: node;
 const readAlone = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
 	switch (node.$type) {
 		case 184:

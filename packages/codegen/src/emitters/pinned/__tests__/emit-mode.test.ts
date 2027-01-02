@@ -27,6 +27,8 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	slots: {},
 	viewed: [],
 	textPaths: [],
+	words: {},
+	wordTexts: {},
 	textInputs: [],
 	textValues: [],
 	textKinds: [],

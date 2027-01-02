@@ -27,6 +27,8 @@ const emitted = (arm: Partial<PortableBuildArm>) =>
 		slots: { 'declaration.ambient': { body: { paths: ['declaration.variable', 'statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 		viewed: ['declaration.ambient', 'declaration.variable', 'statement.block'],
 		textPaths: [],
+		words: {},
+		wordTexts: {},
 		textInputs: [],
 		textValues: [],
 		textKinds: [],

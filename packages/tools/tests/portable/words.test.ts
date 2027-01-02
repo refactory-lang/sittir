@@ -48,13 +48,14 @@ describe.each(['arena', 'object'] as const)('a word is a structure that carries 
 		['typescript', 'class A {\n  m(): this {\n    return this;\n  }\n}\n', [{ $path: 'type.receiver' }, { $path: 'identifier.receiver' }]],
 		[
 			'rust',
-			'fn f(a: /* c */ u8) -> /* c */ () {\n    g(/* c */ true);\n}\n',
+			'fn f(a: /* c */ i8) -> /* c */ () {\n    g(/* c */ true);\n}\n',
 			[
 				{ $path: 'literal.boolean.true', $value: true, $trivia: C },
-				{ $path: 'type.primitive.integral.int8.unsigned', $trivia: C },
+				{ $path: 'type.primitive.integral.int8', $trivia: C },
 				{ $path: 'type.expression.unit', $trivia: C }
 			]
 		],
+		['rust', 'fn f(g: fn(/* c */ i32), h: fn(bool)) {}\n', [{ $path: 'type.primitive.integral.int32', $trivia: C }, { $path: 'type.primitive.boolean' }]],
 		['java', 'class A {\n    Object c = /* c */ null;\n}\n', [{ $path: 'literal.null', $trivia: C }]],
 		['csharp', 'class A\n{\n    void f()\n    {\n        F(a, /* c */ null);\n    }\n}\n', [{ $path: 'literal.null', $trivia: C }]],
 		['go', 'package p\n\nvar x = []any{a, /* c */ true}\n', [{ $path: 'literal.boolean.true', $value: true, $trivia: C }]],
@@ -101,6 +102,29 @@ describe.each(['arena', 'object'] as const)('a word is a structure that carries 
 		expect(String(engine.render(built))).toBe(TWO);
 		built.$update((draft) => edit(draft.statements[0].expression.elements));
 		expect(String(engine.render(built))).toBe(after);
+	});
+
+	it.each([
+		['java', (build: any, word: unknown) => build.expression.member({ $path: 'expression.member', object: word, property: 'x' }), 'super', { $path: 'identifier.super' }],
+		['rust', (build: any, word: unknown) => build.expression.call({ $path: 'expression.call', callee: word, arguments: [] }), 'self', { $path: 'identifier.receiver' }],
+		['go', (build: any, word: unknown) => build.expression.call({ $path: 'expression.call', callee: 'f', arguments: [word] }), 'string', { $path: 'type.primitive.string' }]
+	])('builds %s from the structure of a word a slot takes only as text, as from its text', (grammar, make, text, word) => {
+		const engine = engineFor(grammar);
+		const build = engine.build as any;
+		const plain = String(engine.render(make(build, text)));
+		expect(plain).toContain(text);
+		expect(String(engine.render(make(build, word)))).toBe(plain);
+		expect(String(engine.render(make(build, { ...word, $trivia: C })))).toBe(plain.replace(text, `/* c */ ${text}`));
+	});
+
+	it.each([
+		['before', 'case int // c\n            [] a -> {}', [{ $path: 'type.primitive.integral.int32', $trivia: { trailing: [line(' c')] } }]],
+		['after', 'case int[ // c\n            ] a -> {}', [{ $path: 'type.primitive.integral.int32' }]]
+	])('gives a word a comment written %s a token that follows it only when none stands between', (_, label, words) => {
+		const source = `class A {\n    void f() {\n        switch (c) {\n            ${label}\n        }\n    }\n}\n`;
+		const read = engineFor('java').parse(source);
+		expect(found(read, 'type.primitive.integral.int32')).toEqual(words);
+		expect(written('java', read)).toContain('// c');
 	});
 
 	it('keeps the comment of one word structure in both places it is used', () => {

@@ -32,7 +32,7 @@ import {
 	type RouteStep,
 	type TreeOwner
 } from './handle.ts';
-import { isPlaced, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
+import { WordLiteral, isPlaced, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import {
 	coordinateOf,
 	copiedPosition,
@@ -781,6 +781,19 @@ export class ObjectStorage {
 		this.writeSides(this.#handle!.view(held as NodeData, this.#handle, linked(holder as ObjectLink, at as string, item)) as Held, sides);
 	}
 
+	writeWordSides(place: LeafPlace, sides: TriviaSides<unknown>): void {
+		const { data, steps } = this.leafRoute(place);
+		let held: unknown = data;
+		for (const step of steps.slice(0, -1)) {
+			const cell = cellAt(held as NodeData, step, undefined)!;
+			held = (cell.holder as Readonly<Record<PropertyKey, unknown>>)[cell.key];
+		}
+		const { holder, at, item } = place;
+		const node = this.#handle!.view(held as NodeData, this.#handle, holder as ObjectLink) as Held;
+		const units = (node[INPUT].$_layout?.units ?? []) as readonly UnitSidesWire[];
+		this.writeUnitSides(node, [...units, { slot: at as string, item: Math.max(item, 0), ...sides } as UnitSidesWire]);
+	}
+
 	writeUnitSides(node: Held, units: readonly UnitSidesWire[]): void {
 		this.#writing(node, (holder, stays) => {
 			const data = node[INPUT];
@@ -1102,6 +1115,7 @@ function placeOne(handle: EngineHandle | undefined, kind: string | number, slot:
 	if (node[INPUT] === undefined) {
 		const text = node[LEAF_TEXT];
 		if (text !== undefined && own && holder !== null && !isPlaced(value as LeafLiteral)) objectsOf(handle).noteLeaf(value as LeafLiteral, holder, key, item);
+		if (value instanceof WordLiteral) return node.$type;
 		return text === undefined ? objectsOf(handle).givenData(value) : { $type: node.$type, $text: text, $_layout: undefined };
 	}
 	return objectsOf(handle).place(node as Held, holder, key, item, own);

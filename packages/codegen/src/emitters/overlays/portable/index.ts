@@ -1,3 +1,4 @@
+import { wordPathsOf, wordTypesOf } from './id-paths.ts';
 import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
 import type { SitePreference } from '../../../compiler/model/site-preferences.ts';
 import { slotLayoutsOf } from './slot-layouts.ts';
@@ -144,9 +145,23 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	if (uncovered.length > 0)
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
-	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
+	const read = portableReadTable({
+		root,
+		namespaces: input.vocabulary.namespaces,
+		aliases: input.vocabulary.aliases,
+		routes,
+		readTest,
+		factOf,
+		typeOf,
+		fixedText,
+		literals,
+		modifiers: flags,
+		slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
+	});
+	const map = emitPortableMap({ words: wordTypesOf(read), routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	const layouts = slotLayoutsOf(input.grammar, build.table, nodeMap, sites);
 	const table = { ...withHeldSlots(build.table, map.slots), commentTexts: commentTextsOf(routes.readEntries, readTest, nodeMap, input.bindings.claims), ...(layouts === undefined ? {} : { slotLayouts: layouts }) };
+	const words = wordPathsOf(read);
 	return {
 		emit: {
 			grammar: input.grammar,
@@ -163,6 +178,8 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			textValues: map.textValues,
 			textKinds: [...input.vocabulary.kinds.keys()].filter((path) => textKind(input.vocabulary, path)).sort(byCodepoint),
 			vocabularyPaths: [...input.vocabulary.kinds.keys()],
+			words,
+			wordTexts: Object.fromEntries(Object.keys(words).map((kind) => [kind, read.fixedText[Number(kind)]!])),
 			holes: build.holes,
 			readsEmptyWhenAbsent: Object.fromEntries(
 				Object.entries(build.table.paths).flatMap(([path, row]) => {
@@ -216,19 +233,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			modifierTypes: flagTypes,
 			slotModifierTypes: slotFlagTypes
 		}),
-		read: portableReadTable({
-			root,
-			namespaces: input.vocabulary.namespaces,
-			aliases: input.vocabulary.aliases,
-			routes,
-			readTest,
-			factOf,
-			typeOf,
-			fixedText,
-			literals,
-			modifiers: flags,
-			slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
-		})
+		read
 	};
 }
 

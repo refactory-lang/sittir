@@ -276,8 +276,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -306,7 +306,7 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'clause.case.switch': {
 			readonly labels:
-				| V.Text<GoMap, 'clause.case.label.default'>
+				| V.Word<'clause.case.label.default'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.modulo'>
@@ -380,17 +380,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'default'
 				| 'float32'
@@ -500,8 +505,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -629,17 +634,22 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'type.expression.parenthesized'>
 							| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 							| V.Read<GoMap, 'type.expression.unary.underlying'>
-							| V.Text<GoMap, 'type.primitive.boolean'>
-							| V.Text<GoMap, 'type.primitive.character'>
-							| V.Text<GoMap, 'type.primitive.floating.float32'>
-							| V.Text<GoMap, 'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
 							| V.Text<GoMap, 'type.primitive.integral'>
+							| V.Word<'type.primitive.integral'>
 							| V.Text<GoMap, 'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int16'>
 							| V.Text<GoMap, 'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int32'>
 							| V.Text<GoMap, 'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int64'>
 							| V.Text<GoMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.integral.int8'>
 							| V.Text<GoMap, 'type.primitive.integral.size'>
-							| V.Text<GoMap, 'type.primitive.string'>
+							| V.Word<'type.primitive.string'>
 							| 'bool'
 							| 'float32'
 							| 'float64'
@@ -696,17 +706,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -827,17 +842,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -947,17 +967,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -1134,8 +1159,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -1251,8 +1276,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -1368,8 +1393,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -1485,8 +1510,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -1602,8 +1627,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -1719,8 +1744,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -1754,7 +1779,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly name:
 				| V.Read<GoMap, 'identifier.simple'>
 				| V.Text<GoMap, 'identifier.simple'>
-				| V.Text<GoMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_';
 			readonly $forms: V.Form<'module'>;
 		};
@@ -1778,17 +1803,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type$305' | 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -1828,17 +1858,22 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.expression.parenthesized'>
 								| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 								| V.Read<GoMap, 'type.expression.unary.underlying'>
-								| V.Text<GoMap, 'type.primitive.boolean'>
-								| V.Text<GoMap, 'type.primitive.character'>
-								| V.Text<GoMap, 'type.primitive.floating.float32'>
-								| V.Text<GoMap, 'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
 								| V.Text<GoMap, 'type.primitive.integral'>
+								| V.Word<'type.primitive.integral'>
 								| V.Text<GoMap, 'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int16'>
 								| V.Text<GoMap, 'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int32'>
 								| V.Text<GoMap, 'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int64'>
 								| V.Text<GoMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.integral.int8'>
 								| V.Text<GoMap, 'type.primitive.integral.size'>
-								| V.Text<GoMap, 'type.primitive.string'>
+								| V.Word<'type.primitive.string'>
 								| 'bool'
 								| 'float32'
 								| 'float64'
@@ -1881,17 +1916,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -1931,17 +1971,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -2049,8 +2094,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -2167,8 +2212,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -2285,8 +2330,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -2403,8 +2448,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -2522,8 +2567,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -2641,8 +2686,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -2691,17 +2736,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -2740,17 +2790,22 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.expression.instantiation'>
 								| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 								| V.Read<GoMap, 'type.expression.unary.underlying'>
-								| V.Text<GoMap, 'type.primitive.boolean'>
-								| V.Text<GoMap, 'type.primitive.character'>
-								| V.Text<GoMap, 'type.primitive.floating.float32'>
-								| V.Text<GoMap, 'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
 								| V.Text<GoMap, 'type.primitive.integral'>
+								| V.Word<'type.primitive.integral'>
 								| V.Text<GoMap, 'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int16'>
 								| V.Text<GoMap, 'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int32'>
 								| V.Text<GoMap, 'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int64'>
 								| V.Text<GoMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.integral.int8'>
 								| V.Text<GoMap, 'type.primitive.integral.size'>
-								| V.Text<GoMap, 'type.primitive.string'>
+								| V.Word<'type.primitive.string'>
 								| 'bool'
 								| 'float32'
 								| 'float64'
@@ -2791,17 +2846,22 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.expression.parenthesized'>
 								| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 								| V.Read<GoMap, 'type.expression.unary.underlying'>
-								| V.Text<GoMap, 'type.primitive.boolean'>
-								| V.Text<GoMap, 'type.primitive.character'>
-								| V.Text<GoMap, 'type.primitive.floating.float32'>
-								| V.Text<GoMap, 'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
 								| V.Text<GoMap, 'type.primitive.integral'>
+								| V.Word<'type.primitive.integral'>
 								| V.Text<GoMap, 'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int16'>
 								| V.Text<GoMap, 'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int32'>
 								| V.Text<GoMap, 'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int64'>
 								| V.Text<GoMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.integral.int8'>
 								| V.Text<GoMap, 'type.primitive.integral.size'>
-								| V.Text<GoMap, 'type.primitive.string'>
+								| V.Word<'type.primitive.string'>
 								| 'bool'
 								| 'float32'
 								| 'float64'
@@ -2842,17 +2902,22 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'type.expression.instantiation'>
 							| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 							| V.Read<GoMap, 'type.expression.unary.underlying'>
-							| V.Text<GoMap, 'type.primitive.boolean'>
-							| V.Text<GoMap, 'type.primitive.character'>
-							| V.Text<GoMap, 'type.primitive.floating.float32'>
-							| V.Text<GoMap, 'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
 							| V.Text<GoMap, 'type.primitive.integral'>
+							| V.Word<'type.primitive.integral'>
 							| V.Text<GoMap, 'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int16'>
 							| V.Text<GoMap, 'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int32'>
 							| V.Text<GoMap, 'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int64'>
 							| V.Text<GoMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.integral.int8'>
 							| V.Text<GoMap, 'type.primitive.integral.size'>
-							| V.Text<GoMap, 'type.primitive.string'>
+							| V.Word<'type.primitive.string'>
 							| 'bool'
 							| 'float32'
 							| 'float64'
@@ -2893,17 +2958,22 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'type.expression.parenthesized'>
 							| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 							| V.Read<GoMap, 'type.expression.unary.underlying'>
-							| V.Text<GoMap, 'type.primitive.boolean'>
-							| V.Text<GoMap, 'type.primitive.character'>
-							| V.Text<GoMap, 'type.primitive.floating.float32'>
-							| V.Text<GoMap, 'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
 							| V.Text<GoMap, 'type.primitive.integral'>
+							| V.Word<'type.primitive.integral'>
 							| V.Text<GoMap, 'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int16'>
 							| V.Text<GoMap, 'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int32'>
 							| V.Text<GoMap, 'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int64'>
 							| V.Text<GoMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.integral.int8'>
 							| V.Text<GoMap, 'type.primitive.integral.size'>
-							| V.Text<GoMap, 'type.primitive.string'>
+							| V.Word<'type.primitive.string'>
 							| 'bool'
 							| 'float32'
 							| 'float64'
@@ -2945,17 +3015,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -2993,17 +3068,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3041,17 +3121,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3089,17 +3174,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3138,17 +3228,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3194,17 +3289,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3250,17 +3350,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3350,17 +3455,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3400,17 +3510,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3450,17 +3565,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3499,17 +3619,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3553,17 +3678,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3693,17 +3823,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -3813,17 +3948,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -8807,17 +8947,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -8932,17 +9077,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -9203,17 +9353,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -9321,17 +9476,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -9835,8 +9995,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -9881,17 +10041,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -9926,17 +10091,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -11353,8 +11523,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -11543,8 +11713,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -11815,8 +11985,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -12079,8 +12249,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -12194,8 +12364,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -12307,8 +12477,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -12659,8 +12829,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -12909,8 +13079,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -13160,8 +13330,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'statement.break'>
 				| V.Read<GoMap, 'statement.continue'>
 				| V.Read<GoMap, 'statement.defer'>
-				| V.Text<GoMap, 'statement.empty'>
-				| V.Text<GoMap, 'statement.fallthrough'>
+				| V.Word<'statement.empty'>
+				| V.Word<'statement.fallthrough'>
 				| V.Read<GoMap, 'statement.go'>
 				| V.Read<GoMap, 'statement.goto'>
 				| V.Read<GoMap, 'statement.if'>
@@ -13745,17 +13915,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -13793,17 +13968,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -13841,17 +14021,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -13890,17 +14075,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -13942,17 +14132,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -13990,17 +14185,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -14038,17 +14238,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -14157,17 +14362,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -14202,17 +14412,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -14267,17 +14482,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -14315,17 +14535,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -14363,17 +14588,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -14401,17 +14631,22 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'identifier.simple'>
 								| V.Text<GoMap, 'identifier.simple'>
 								| V.Read<GoMap, 'type.expression.instantiation'>
-								| V.Text<GoMap, 'type.primitive.boolean'>
-								| V.Text<GoMap, 'type.primitive.character'>
-								| V.Text<GoMap, 'type.primitive.floating.float32'>
-								| V.Text<GoMap, 'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
 								| V.Text<GoMap, 'type.primitive.integral'>
+								| V.Word<'type.primitive.integral'>
 								| V.Text<GoMap, 'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int16'>
 								| V.Text<GoMap, 'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int32'>
 								| V.Text<GoMap, 'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int64'>
 								| V.Text<GoMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.integral.int8'>
 								| V.Text<GoMap, 'type.primitive.integral.size'>
-								| V.Text<GoMap, 'type.primitive.string'>
+								| V.Word<'type.primitive.string'>
 								| 'bool'
 								| 'float32'
 								| 'float64'
@@ -14451,17 +14686,22 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.expression.parenthesized'>
 								| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 								| V.Read<GoMap, 'type.expression.unary.underlying'>
-								| V.Text<GoMap, 'type.primitive.boolean'>
-								| V.Text<GoMap, 'type.primitive.character'>
-								| V.Text<GoMap, 'type.primitive.floating.float32'>
-								| V.Text<GoMap, 'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
 								| V.Text<GoMap, 'type.primitive.integral'>
+								| V.Word<'type.primitive.integral'>
 								| V.Text<GoMap, 'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int16'>
 								| V.Text<GoMap, 'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int32'>
 								| V.Text<GoMap, 'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int64'>
 								| V.Text<GoMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.integral.int8'>
 								| V.Text<GoMap, 'type.primitive.integral.size'>
-								| V.Text<GoMap, 'type.primitive.string'>
+								| V.Word<'type.primitive.string'>
 								| 'bool'
 								| 'float32'
 								| 'float64'
@@ -14491,17 +14731,22 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'identifier.simple'>
 							| V.Text<GoMap, 'identifier.simple'>
 							| V.Read<GoMap, 'type.expression.instantiation'>
-							| V.Text<GoMap, 'type.primitive.boolean'>
-							| V.Text<GoMap, 'type.primitive.character'>
-							| V.Text<GoMap, 'type.primitive.floating.float32'>
-							| V.Text<GoMap, 'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
 							| V.Text<GoMap, 'type.primitive.integral'>
+							| V.Word<'type.primitive.integral'>
 							| V.Text<GoMap, 'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int16'>
 							| V.Text<GoMap, 'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int32'>
 							| V.Text<GoMap, 'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int64'>
 							| V.Text<GoMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.integral.int8'>
 							| V.Text<GoMap, 'type.primitive.integral.size'>
-							| V.Text<GoMap, 'type.primitive.string'>
+							| V.Word<'type.primitive.string'>
 							| 'bool'
 							| 'float32'
 							| 'float64'
@@ -14541,17 +14786,22 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'type.expression.parenthesized'>
 							| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 							| V.Read<GoMap, 'type.expression.unary.underlying'>
-							| V.Text<GoMap, 'type.primitive.boolean'>
-							| V.Text<GoMap, 'type.primitive.character'>
-							| V.Text<GoMap, 'type.primitive.floating.float32'>
-							| V.Text<GoMap, 'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
 							| V.Text<GoMap, 'type.primitive.integral'>
+							| V.Word<'type.primitive.integral'>
 							| V.Text<GoMap, 'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int16'>
 							| V.Text<GoMap, 'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int32'>
 							| V.Text<GoMap, 'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int64'>
 							| V.Text<GoMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.integral.int8'>
 							| V.Text<GoMap, 'type.primitive.integral.size'>
-							| V.Text<GoMap, 'type.primitive.string'>
+							| V.Word<'type.primitive.string'>
 							| 'bool'
 							| 'float32'
 							| 'float64'
@@ -14591,17 +14841,22 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.parenthesized'>
 				| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
-				| V.Text<GoMap, 'type.primitive.boolean'>
-				| V.Text<GoMap, 'type.primitive.character'>
-				| V.Text<GoMap, 'type.primitive.floating.float32'>
-				| V.Text<GoMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<GoMap, 'type.primitive.integral'>
+				| V.Word<'type.primitive.integral'>
 				| V.Text<GoMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<GoMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<GoMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<GoMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<GoMap, 'type.primitive.integral.size'>
-				| V.Text<GoMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.string'>
 				| 'bool'
 				| 'float32'
 				| 'float64'
@@ -25867,6 +26122,22 @@ export interface GoMap extends V.GrammarMap {
 		};
 	};
 	readonly bareTexts: {};
+	readonly words: {
+		readonly 'clause.case.label.default': V.Word<'clause.case.label.default'>;
+		readonly 'pattern.wildcard': V.Word<'pattern.wildcard'>;
+		readonly 'statement.empty': V.Word<'statement.empty'>;
+		readonly 'statement.fallthrough': V.Word<'statement.fallthrough'>;
+		readonly 'type.primitive.boolean': V.Word<'type.primitive.boolean'>;
+		readonly 'type.primitive.character': V.Word<'type.primitive.character'>;
+		readonly 'type.primitive.floating.float32': V.Word<'type.primitive.floating.float32'>;
+		readonly 'type.primitive.floating.float64': V.Word<'type.primitive.floating.float64'>;
+		readonly 'type.primitive.integral': V.Word<'type.primitive.integral'>;
+		readonly 'type.primitive.integral.int16': V.Word<'type.primitive.integral.int16'>;
+		readonly 'type.primitive.integral.int32': V.Word<'type.primitive.integral.int32'>;
+		readonly 'type.primitive.integral.int64': V.Word<'type.primitive.integral.int64'>;
+		readonly 'type.primitive.integral.int8': V.Word<'type.primitive.integral.int8'>;
+		readonly 'type.primitive.string': V.Word<'type.primitive.string'>;
+	};
 	readonly onlyTexts: {};
 	readonly refusedWords: {
 		readonly 'clause.case.select': { readonly statements: Words0; readonly communication: Words1 };

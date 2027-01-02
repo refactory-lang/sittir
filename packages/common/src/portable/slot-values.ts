@@ -44,10 +44,20 @@ const renderedText = (node: { readonly $type: number }): string | undefined => {
 	return text;
 };
 
+export interface WordValue {
+	readonly $type: number;
+	readonly $word: unknown;
+}
+
+export const isWordValue = (value: unknown): value is WordValue => typeof value === 'object' && value !== null && '$word' in value;
+
+export const isWord = (value: unknown): boolean => typeof value === 'number' || isWordValue(value);
+
 export const valueText = (item: unknown, fixedText: (kind: number) => string | undefined): string | undefined => {
 	if (item instanceof PresentKeyword) return item.text;
 	if (typeof item === 'string') return item;
 	if (typeof item === 'number') return fixedText(item);
+	if (isWordValue(item)) return fixedText(item.$type);
 	return hasKind(item) ? (sourceTextOf(item) ?? renderedText(item)) : undefined;
 };
 

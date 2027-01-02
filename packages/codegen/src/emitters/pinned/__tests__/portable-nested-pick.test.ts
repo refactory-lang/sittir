@@ -35,6 +35,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a path nested in itself, in th
 			slots: { [PATH]: { expression: { paths, texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 			viewed: paths,
 			textPaths: [],
+			words: {},
+			wordTexts: {},
 			textInputs: [],
 			textValues: [],
 			textKinds: [],

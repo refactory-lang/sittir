@@ -63,7 +63,7 @@ export const caughtNone: Own<'clause.catch'> = { name: 'e', type: [], statements
 export const caughtMany: Own<'clause.catch'> = { name: 'e', type: names, statements: [] };
 // @ts-expect-error a catch clause names one type
 export const caughtTwo: Own<'clause.catch'> = { name: 'e', type: ['E', 'F'], statements: [] };
-export const metaRead: At<'expression.meta'> = 'import.meta';
+export const metaRead: At<'expression.meta'> = { $path: 'expression.meta', $value: 'import.meta' };
 // @ts-expect-error a try has one catch
 export const twoHandlers: Own<'statement.try'> = { statements: [], handlers: [{ statements: [] }, { statements: [] }] };
 

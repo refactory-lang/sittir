@@ -55,4 +55,5 @@ export interface ProjectionEmitInput extends PortableReadInput {
 	readonly contentTokens: Readonly<Record<number, { readonly facet: string; readonly reads: number }>>;
 	readonly entries: Readonly<Record<number, readonly SlotClaim[]>>;
 	readonly idPaths: Readonly<Record<number, string>>;
+	readonly words: Readonly<Record<number, string>>;
 }

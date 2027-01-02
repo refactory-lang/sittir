@@ -56,8 +56,14 @@
 				"identifier.simple, a read": [
 					"identifier holds no comments until it is placed: put it in a node first"
 				],
+				"literal.ellipsis, a read": [
+					"ellipsis holds no comments until it is placed: put it in a node first"
+				],
 				"literal.number.integer, a read": [
 					"integer_decimal_plain holds no comments until it is placed: put it in a node first"
+				],
+				"statement.empty, a read": [
+					"pass_statement holds no comments until it is placed: put it in a node first"
 				]
 			}
 		},
@@ -118,12 +124,6 @@
 				"literal.boolean.true, only the path": [
 					"True"
 				],
-				"pattern.wildcard, only the path": [
-					"_"
-				],
-				"statement.empty, only the path": [
-					"pass"
-				],
 				"type.primitive.boolean, only the path": [
 					"bool"
 				],
@@ -135,11 +135,6 @@
 				],
 				"type.primitive.string, only the path": [
 					"str"
-				]
-			},
-			"one item builds without its list": {
-				"statement.import.from.names, one item, no list": [
-					"from a import *"
 				]
 			}
 		},
@@ -182,7 +177,6 @@
 			"onlyBuild": {}
 		},
 		"unread": [
-			"clause.import.wildcard",
 			"declaration.constant",
 			"declaration.import.specifier",
 			"declaration.member.accessor.getter",
@@ -209,10 +203,6 @@
 			"literal.string.interpolated.raw.multiline",
 			"literal.string.raw.multiline",
 			"literal.string.unicode",
-			"pattern.wildcard",
-			"statement.break",
-			"statement.continue",
-			"statement.empty",
 			"type.constrained",
 			"type.expression.instantiation.nullable",
 			"type.primitive.boolean",
@@ -324,47 +314,11 @@
 				]
 			},
 			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
-				"expression.unit, only the path": [
-					"()"
-				],
-				"identifier.receiver, only the path": [
-					"self"
-				],
 				"literal.boolean.false, only the path": [
 					"false"
 				],
 				"literal.boolean.true, only the path": [
 					"true"
-				],
-				"pattern.element.struct.base, only the path": [
-					".."
-				],
-				"pattern.wildcard, only the path": [
-					"_"
-				],
-				"statement.empty, only the path": [
-					";"
-				],
-				"type.expression.unit, only the path": [
-					"()"
-				],
-				"type.primitive.boolean, only the path": [
-					"bool"
-				],
-				"type.primitive.character, only the path": [
-					"char"
-				],
-				"type.primitive.floating.float32, only the path": [
-					"f32"
-				],
-				"type.primitive.floating.float64, only the path": [
-					"f64"
-				],
-				"type.primitive.never, only the path": [
-					"!"
-				],
-				"type.primitive.string, only the path": [
-					"str"
 				]
 			}
 		},
@@ -512,9 +466,7 @@
 			"expression.binary.bitwise.xor",
 			"expression.range",
 			"expression.range.inclusive.legacy",
-			"expression.unit",
 			"identifier",
-			"identifier.receiver",
 			"literal.boolean",
 			"literal.number",
 			"macro.group",
@@ -531,27 +483,14 @@
 			"macro.identifier.metavariable.token_tree",
 			"macro.identifier.metavariable.type",
 			"macro.identifier.metavariable.visibility",
-			"pattern.element.struct.base",
 			"pattern.expression.range",
-			"pattern.wildcard",
-			"statement.empty",
 			"statement.import.private",
 			"statement.import.public.internal",
 			"statement.import.public.restricted",
-			"type.expression.unit",
 			"type.primitive",
-			"type.primitive.boolean",
-			"type.primitive.character",
 			"type.primitive.floating.float32",
-			"type.primitive.floating.float64",
 			"type.primitive.integral.int128",
-			"type.primitive.integral.int16",
-			"type.primitive.integral.int32",
-			"type.primitive.integral.int64",
-			"type.primitive.integral.int8",
-			"type.primitive.integral.size",
-			"type.primitive.never",
-			"type.primitive.string"
+			"type.primitive.integral.int16"
 		]
 	},
 	"typescript": {
@@ -637,59 +576,11 @@
 				]
 			},
 			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
-				"expression.call.import, only the path": [
-					"import"
-				],
-				"identifier.receiver, only the path": [
-					"this"
-				],
-				"identifier.super, only the path": [
-					"super"
-				],
 				"literal.boolean.false, only the path": [
 					"false"
 				],
 				"literal.boolean.true, only the path": [
 					"true"
-				],
-				"statement.empty, only the path": [
-					";"
-				],
-				"type.expression.unary.unique, only the path": [
-					"unique symbol"
-				],
-				"type.primitive.boolean, only the path": [
-					"boolean"
-				],
-				"type.primitive.floating.float64, only the path": [
-					"number"
-				],
-				"type.primitive.integral.big, only the path": [
-					"bigint"
-				],
-				"type.primitive.never, only the path": [
-					"never"
-				],
-				"type.primitive.object, only the path": [
-					"object"
-				],
-				"type.primitive.string, only the path": [
-					"string"
-				],
-				"type.primitive.symbol, only the path": [
-					"symbol"
-				],
-				"type.primitive.unchecked, only the path": [
-					"any"
-				],
-				"type.primitive.unknown, only the path": [
-					"unknown"
-				],
-				"type.primitive.void, only the path": [
-					"void"
-				],
-				"type.receiver, only the path": [
-					"this"
 				]
 			}
 		},
@@ -1015,8 +906,6 @@
 			"expression.update.decrement",
 			"expression.yield.delegate",
 			"identifier",
-			"identifier.receiver",
-			"identifier.super",
 			"literal.boolean",
 			"literal.number",
 			"literal.number.float",
@@ -1029,7 +918,6 @@
 			"literal.number.integer.octal",
 			"literal.regex.flags",
 			"pattern.expression.collection.list",
-			"statement.empty",
 			"statement.loop.for_each",
 			"statement.loop.while",
 			"statement.scope",
@@ -1038,18 +926,7 @@
 			"type.expression.comprehension.map.readonly",
 			"type.expression.comprehension.map.readonly.optional",
 			"type.expression.comprehension.map.readonly.required",
-			"type.expression.unary.unique",
 			"type.primitive",
-			"type.primitive.boolean",
-			"type.primitive.floating.float64",
-			"type.primitive.integral.big",
-			"type.primitive.never",
-			"type.primitive.object",
-			"type.primitive.string",
-			"type.primitive.symbol",
-			"type.primitive.unchecked",
-			"type.primitive.unknown",
-			"type.primitive.void",
 			"type.receiver"
 		]
 	},
@@ -1139,50 +1016,11 @@
 				]
 			},
 			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
-				"identifier.receiver, only the path": [
-					"this"
-				],
-				"identifier.super, only the path": [
-					"super"
-				],
 				"literal.boolean.false, only the path": [
 					"false"
 				],
 				"literal.boolean.true, only the path": [
 					"true"
-				],
-				"pattern.wildcard, only the path": [
-					"_"
-				],
-				"statement.empty, only the path": [
-					";"
-				],
-				"type.primitive.boolean, only the path": [
-					"boolean"
-				],
-				"type.primitive.character, only the path": [
-					"char"
-				],
-				"type.primitive.floating.float32, only the path": [
-					"float"
-				],
-				"type.primitive.floating.float64, only the path": [
-					"double"
-				],
-				"type.primitive.integral.int16, only the path": [
-					"short"
-				],
-				"type.primitive.integral.int32, only the path": [
-					"int"
-				],
-				"type.primitive.integral.int64, only the path": [
-					"long"
-				],
-				"type.primitive.integral.int8, only the path": [
-					"byte"
-				],
-				"type.primitive.void, only the path": [
-					"void"
 				]
 			}
 		},
@@ -1304,7 +1142,6 @@
 			"onlyBuild": {}
 		},
 		"unread": [
-			"clause.case.label.default",
 			"comment.block.doc",
 			"declaration.constant",
 			"declaration.constant.private",
@@ -1356,30 +1193,17 @@
 			"expression.unary.plus",
 			"expression.update.decrement",
 			"identifier",
-			"identifier.receiver",
-			"identifier.super",
 			"literal.boolean",
 			"literal.number",
-			"pattern.wildcard",
 			"statement.assert",
 			"statement.continue",
-			"statement.empty",
 			"statement.labeled",
 			"statement.lock",
 			"statement.loop.do_while",
 			"type.expression.binary.logical.and",
 			"type.expression.binary.logical.or",
-			"type.primitive.boolean",
-			"type.primitive.character",
 			"type.primitive.floating",
-			"type.primitive.floating.float32",
-			"type.primitive.floating.float64",
-			"type.primitive.integral",
-			"type.primitive.integral.int16",
-			"type.primitive.integral.int32",
-			"type.primitive.integral.int64",
-			"type.primitive.integral.int8",
-			"type.primitive.void"
+			"type.primitive.integral"
 		]
 	},
 	"go": {
@@ -1397,8 +1221,7 @@
 					"declaration.member.method.public.parameters takes no declaration.parameter.variadic"
 				],
 				"expression.call.arguments, a list of two": [
-					"expression.call.arguments takes no type.channel.send_only",
-					"expression.call.arguments takes no type.expression.collection.map"
+					"expression.call.arguments takes no type.channel.send_only"
 				],
 				"statement.block.statements, a list of two": [
 					"statement.labeled.body is required"
@@ -1517,32 +1340,8 @@
 				"literal.boolean.true, only the path": [
 					"true"
 				],
-				"pattern.wildcard, only the path": [
-					"_"
-				],
-				"statement.empty, only the path": [
-					";"
-				],
-				"statement.fallthrough, only the path": [
-					"fallthrough"
-				],
-				"type.primitive.boolean, only the path": [
-					"bool"
-				],
-				"type.primitive.character, only the path": [
-					"rune"
-				],
-				"type.primitive.floating.float32, only the path": [
-					"float32"
-				],
-				"type.primitive.floating.float64, only the path": [
-					"float64"
-				],
 				"type.primitive.integral.size, only the path": [
 					"uintptr"
-				],
-				"type.primitive.string, only the path": [
-					"string"
 				]
 			}
 		},
@@ -1835,22 +1634,14 @@
 			"literal.number",
 			"literal.number.integer.binary",
 			"literal.number.integer.imaginary.binary",
-			"pattern.wildcard",
-			"statement.empty",
-			"statement.fallthrough",
 			"statement.loop.while",
 			"type.primitive",
-			"type.primitive.boolean",
 			"type.primitive.character",
 			"type.primitive.floating.float32",
-			"type.primitive.floating.float64",
-			"type.primitive.integral",
 			"type.primitive.integral.int16",
 			"type.primitive.integral.int32",
 			"type.primitive.integral.int64",
-			"type.primitive.integral.int8",
-			"type.primitive.integral.size",
-			"type.primitive.string"
+			"type.primitive.integral.size"
 		]
 	},
 	"csharp": {
@@ -1936,68 +1727,11 @@
 				]
 			},
 			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
-				"clause.bounds.constructor, only the path": [
-					"new()"
-				],
-				"clause.bounds.non_null, only the path": [
-					"notnull"
-				],
-				"clause.bounds.unmanaged, only the path": [
-					"unmanaged"
-				],
-				"clause.bounds.value_type, only the path": [
-					"struct"
-				],
-				"identifier.receiver, only the path": [
-					"this"
-				],
-				"identifier.super, only the path": [
-					"base"
-				],
 				"literal.boolean.false, only the path": [
 					"false"
 				],
 				"literal.boolean.true, only the path": [
 					"true"
-				],
-				"pattern.wildcard, only the path": [
-					"_"
-				],
-				"statement.empty, only the path": [
-					";"
-				],
-				"statement.goto.default, only the path": [
-					"goto default;"
-				],
-				"statement.return.generator, only the path": [
-					"yield break;"
-				],
-				"type.inferred, only the path": [
-					"var"
-				],
-				"type.primitive.boolean, only the path": [
-					"bool"
-				],
-				"type.primitive.character, only the path": [
-					"char"
-				],
-				"type.primitive.decimal, only the path": [
-					"decimal"
-				],
-				"type.primitive.floating.float32, only the path": [
-					"float"
-				],
-				"type.primitive.floating.float64, only the path": [
-					"double"
-				],
-				"type.primitive.object, only the path": [
-					"object"
-				],
-				"type.primitive.string, only the path": [
-					"string"
-				],
-				"type.primitive.void, only the path": [
-					"void"
 				]
 			},
 			"a slot of one value builds from a list too, where the grammar's form holds one": {
@@ -2570,10 +2304,6 @@
 			"onlyBuild": {}
 		},
 		"unread": [
-			"clause.bounds.constructor",
-			"clause.bounds.non_null",
-			"clause.bounds.unmanaged",
-			"clause.bounds.value_type",
 			"clause.case.label.default",
 			"comment.block.doc",
 			"comment.line.doc",
@@ -2836,33 +2566,14 @@
 			"expression.member.pointer",
 			"expression.unchecked",
 			"identifier",
-			"identifier.receiver",
 			"identifier.super",
 			"literal.boolean",
 			"literal.number",
 			"pattern.element.spread",
-			"pattern.wildcard",
-			"statement.break",
-			"statement.continue",
-			"statement.empty",
 			"statement.goto.case",
 			"statement.goto.default",
-			"statement.return.generator",
-			"type.inferred",
 			"type.primitive",
-			"type.primitive.boolean",
-			"type.primitive.character",
-			"type.primitive.decimal",
-			"type.primitive.floating.float32",
-			"type.primitive.floating.float64",
-			"type.primitive.integral.int16",
-			"type.primitive.integral.int32",
-			"type.primitive.integral.int64",
-			"type.primitive.integral.int8",
-			"type.primitive.integral.size",
-			"type.primitive.object",
-			"type.primitive.string",
-			"type.primitive.void"
+			"type.primitive.integral.int16"
 		]
 	}
 }

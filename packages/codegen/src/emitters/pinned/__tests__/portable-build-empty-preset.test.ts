@@ -14,6 +14,8 @@ const inputWith = (path: string, builders: BuildInput['table']['builders'], arm:
 	slots,
 	viewed: [],
 	textPaths: [],
+	words: {},
+	wordTexts: {},
 	textInputs: [],
 	textValues: [],
 	textKinds: [],

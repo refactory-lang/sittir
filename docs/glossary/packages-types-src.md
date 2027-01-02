@@ -3134,6 +3134,14 @@ The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or 
 
 The members a form names in `O` alone, each typed `AtMostOneOf` its type. One the form also requires is present, and any other stays as optional as the path declares it. A member the form names in `N` too is `FilledMembers`'.
 
+### `packages/types/src/vocabulary/map.ts::Word`
+
+The structure of a word. A language's map lists its word paths under `words`, with this type for each. Builds also take the word's text, which the input types add from the same table.
+
+### `packages/types/src/vocabulary/map.ts::Read`
+
+What the portable reader returns for a path. A word path gives the map's word structure alone, without the bare text the path's vocabulary type states.
+
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
 The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `path` slot of the level `Restricted` (`access-level.ts::AccessLevel`), not on this marker.
@@ -3389,6 +3397,10 @@ A comment as a portable structure holds it: a path under `comment` and the text 
 ### `packages/types/src/vocabulary/utils.ts::StructureTrivia`
 
 The comments a portable structure carries, by the sides the direct API's `$trivia` has: before it, after it, and inside it where no structure of its own stands to take them. A structure without comments has no `$trivia`.
+
+### `packages/types/src/vocabulary/utils.ts::Commented`
+
+A structure that may carry comments in `$trivia`.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/expression.ts::Expression::Lambda`
 

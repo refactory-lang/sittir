@@ -83,6 +83,7 @@ export const projectThroughPin = (input: Pick<ProjectionInput, 'root' | 'arms' |
 		admitsOnlyWhitespace: [],
 		entries: {},
 		idPaths: {},
+		words: {},
 		...input
 	});
 

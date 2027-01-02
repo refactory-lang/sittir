@@ -24,6 +24,8 @@ const inputOf = (table: BuildInput['table'], slots: BuildInput['slots']): BuildI
 	slots,
 	viewed: Object.keys(table.paths),
 	textPaths: [],
+	words: {},
+	wordTexts: {},
 	textInputs: [],
 	textValues: [],
 	textKinds: [],
