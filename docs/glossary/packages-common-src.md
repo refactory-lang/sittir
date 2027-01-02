@@ -2319,7 +2319,7 @@ A root holds items or inner comments, never both, so a caller gives it one of th
 
 ### `packages/common/src/flanks.ts::flanksLeft`
 
-`flanksBeside` for a write to a root's slots, whose ends it finds itself. The slots come in the order the root prints them (`slotsOf`), so the first item of the first slot that holds any stands first in the file, and what stands last is found from the other end. It reads the two items that stood there and the two that take their places, so its cost does not grow with the file. A draft says which original stands at each end of a slot (`SlotChange.ends`), and an original that stays where it was is not read at all, whether or not the draft changed it.
+`flanksBeside` for a write to a root's slots, whose ends it finds itself. The slots come in the order the root prints them (`LanguageSlots.visitSlots`), so the first item of the first slot that holds any stands first in the file, and what stands last is found from the other end. It reads the two items that stood there and the two that take their places, so its cost does not grow with the file. A draft says which original stands at each end of a slot (`SlotChange.ends`), and an original that stays where it was is not read at all, whether or not the draft changed it.
 
 ### `packages/common/src/flanks.ts::lostFlanks`
 
@@ -2714,10 +2714,6 @@ The number of the slot of `kind` stored under a key, found by visiting the kind'
 ### `packages/common/src/language-slots.ts::accessorStoredAs`
 
 The accessor of the slot of `kind` stored under a key, found as `slotStoredAs` finds its number. A draft asks when it goes down a route, whose steps name the keys a holder stores its slots under, and when it checks what a builder stored.
-
-### `packages/common/src/language-slots.ts::slotsOf`
-
-The slots of a kind in their order, each with its accessor and the key it is stored under.
 
 ### `packages/common/src/spelled.ts::memberOf`
 
@@ -4279,6 +4275,10 @@ The exact text of an opaque token, asked for without making a view of a record: 
 
 How many items a slot holds.
 
+### `packages/common/src/stored-node.ts::StoredNode::lengthAt`
+
+How many items a slot holds, for a caller that walks the slots (`LanguageSlots.visitSlots`) and has the slot's accessor, key and number already. Each kind of stored node finds the slot by another of the three.
+
 ### `packages/common/src/stored-node.ts::StoredNode::item`
 
 One item of a repeated slot, reading no other.
@@ -4303,9 +4303,9 @@ The view of the node, made when it is first asked for.
 
 See `StoredNode::slot`.
 
-### `packages/common/src/stored-node.ts::ObjectNode::length`
+### `packages/common/src/stored-node.ts::ObjectNode::lengthAt`
 
-See `StoredNode::length`.
+See `StoredNode::lengthAt`.
 
 ### `packages/common/src/stored-node.ts::ObjectNode::item`
 
@@ -4339,9 +4339,9 @@ The view of the record, made on first use with the position's route.
 
 See `StoredNode::slot`. A count and a flag are read from their words.
 
-### `packages/common/src/stored-node.ts::RecordNode::length`
+### `packages/common/src/stored-node.ts::RecordNode::lengthAt`
 
-See `StoredNode::length`. A slot that holds one value counts it.
+See `StoredNode::lengthAt`. A slot that holds one value counts it.
 
 ### `packages/common/src/stored-node.ts::RecordNode::item`
 
@@ -4367,9 +4367,9 @@ The view's kind.
 
 See `StoredNode::slot`.
 
-### `packages/common/src/stored-node.ts::AccessorNode::length`
+### `packages/common/src/stored-node.ts::AccessorNode::lengthAt`
 
-See `StoredNode::length`.
+See `StoredNode::lengthAt`.
 
 ### `packages/common/src/stored-node.ts::AccessorNode::item`
 

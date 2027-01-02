@@ -1,7 +1,6 @@
 import type { AnyUntypedNode, LanguageSlots } from '@semmetree/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
-import { accessorStoredAs } from './language-slots.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { changeCount, optionSetter } from './handle.ts';
 import { nodeText, sidesOf, slotOf } from './node-data.ts';
@@ -269,20 +268,24 @@ export class DraftSession {
 
 	#admitted(kind: number, slots: Stored): Stored {
 		const engine = this.#live();
-		return Object.freeze(
-			Object.fromEntries(
-				Object.entries(slots).map(([key, stored]) => {
-					const accessor = accessorStoredAs(this.#slots, kind, key) ?? key;
-					if (!Array.isArray(stored) || this.partOf(stored) !== undefined) {
-						this.#admitChild(engine, kind, accessor, stored);
-						return [key, stored];
-					}
-					const items: readonly unknown[] = Object.freeze([...(stored as readonly unknown[])]);
-					for (const item of items) this.#admitChild(engine, kind, accessor, item);
-					return [key, items];
-				})
-			)
-		);
+		const admitted: Record<string, unknown> = {};
+		const admit = (accessor: string, key: string): void => {
+			const stored = slots[key];
+			if (!Array.isArray(stored) || this.partOf(stored) !== undefined) {
+				this.#admitChild(engine, kind, accessor, stored);
+				admitted[key] = stored;
+				return;
+			}
+			const items: readonly unknown[] = Object.freeze([...(stored as readonly unknown[])]);
+			for (const item of items) this.#admitChild(engine, kind, accessor, item);
+			admitted[key] = items;
+		};
+		this.#slots.visitSlots(kind, (accessor, key) => {
+			if (key in slots) admit(accessor, key);
+			return true;
+		});
+		for (const key of Object.keys(slots)) if (!(key in admitted)) admit(key, key);
+		return Object.freeze(admitted);
 	}
 
 	#admitChild(engine: EngineHandle, kind: number, slot: string, child: unknown): void {
