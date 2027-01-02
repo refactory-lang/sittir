@@ -5,7 +5,6 @@ export type SlotLayout = (slot: string, path: string) => 'lines' | 'bracket' | '
 interface PlacementRules {
 	readonly layoutOf: SlotLayout;
 	readonly frontOnly: boolean;
-	readonly bracketsJoinLines: boolean;
 	readonly startsLine: (kind: number) => boolean;
 	readonly ends: Pick<ReadonlySet<object>, 'has'>;
 }
@@ -64,19 +63,19 @@ function liftedBehind(node: Structure, rules: PlacementRules, above: Entry[] | u
 	return withSides(node, { trailing: undefined });
 }
 
-function within(value: unknown, rules: PlacementRules, above: Entry[] | undefined, stays: boolean, inside: boolean): unknown {
-	if (Array.isArray(value)) return mapped(value, (item) => within(item, rules, above, stays, inside));
+function within(value: unknown, rules: PlacementRules, above: Entry[] | undefined, stays: boolean): unknown {
+	if (Array.isArray(value)) return mapped(value, (item) => within(item, rules, above, stays));
 	const given = structureOf(value);
 	if (given === undefined) return value;
-	let node = stays || inside ? given : liftedFront(given, rules, above);
+	let node = stays ? given : liftedFront(given, rules, above);
 	for (const slot in given) {
 		if (slot.startsWith('$')) continue;
 		const held = given[slot];
 		const layout = rules.layoutOf(slot, typeof given.$path === 'string' ? given.$path : '');
-		const next = layout === 'lines' ? asLines(held, rules) : layout === undefined ? within(held, rules, above, false, inside) : layout === 'ownBrackets' && !Array.isArray(held) ? asOwnBracketed(held, rules, above) : asBracketed(held, rules, above);
+		const next = layout === 'lines' ? asLines(held, rules) : layout === undefined ? within(held, rules, above, false) : layout === 'ownBrackets' && !Array.isArray(held) ? asOwnBracketed(held, rules, above) : asBracketed(held, rules, above);
 		if (next !== held) node = { ...node, [slot]: next };
 	}
-	return stays || inside ? node : liftedBehind(node, rules, above);
+	return stays ? node : liftedBehind(node, rules, above);
 }
 
 function liftedFallback(value: unknown, rules: PlacementRules, above: Entry[]): unknown {
@@ -90,14 +89,14 @@ function liftedFallback(value: unknown, rules: PlacementRules, above: Entry[]): 
 
 const asLine = (item: unknown, rules: PlacementRules): unknown => {
 	const above: Entry[] = [];
-	return ledBy(within(liftedFallback(item, rules, above), rules, above, true, false), above);
+	return ledBy(within(liftedFallback(item, rules, above), rules, above, true), above);
 };
 
 const asLines = (held: unknown, rules: PlacementRules): unknown => (Array.isArray(held) ? mapped(held, (item) => asLine(item, rules)) : asLine(held, rules));
 
 function asBracketed(held: unknown, rules: PlacementRules, above: Entry[] | undefined): unknown {
 	const items = Array.isArray(held) ? held : [held];
-	const placed = [...mapped(items, (item) => within(item, rules, above, true, rules.bracketsJoinLines))];
+	const placed = [...mapped(items, (item) => within(item, rules, above, true))];
 	if (rules.frontOnly) placed.forEach((_, at) => toFront(placed, at, rules));
 	return placed.every((item, at) => item === items[at]) ? held : Array.isArray(held) ? placed : placed[0];
 }
@@ -105,7 +104,7 @@ function asBracketed(held: unknown, rules: PlacementRules, above: Entry[] | unde
 function asOwnBracketed(value: unknown, rules: PlacementRules, above: Entry[] | undefined): unknown {
 	const given = structureOf(value);
 	if (given === undefined) return value;
-	const next = within(liftedFront(given, rules, above), rules, above, true, rules.bracketsJoinLines) as Structure;
+	const next = within(liftedFront(given, rules, above), rules, above, true) as Structure;
 	return liftedBehind(next, rules, above);
 }
 
@@ -148,7 +147,7 @@ const byText = (ends: ReadonlySet<object>): PlacementRules['ends'] => {
 	return { has: (entry) => texts.has(textOf(entry)) };
 };
 
-export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, endsLine: (kind: number) => boolean, language: Pick<PlacementRules, 'frontOnly' | 'bracketsJoinLines' | 'startsLine'>): N & { readonly placed: Placing; readonly endsLine: (kind: number) => boolean } {
+export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, endsLine: (kind: number) => boolean, language: Pick<PlacementRules, 'frontOnly' | 'startsLine'>): N & { readonly placed: Placing; readonly endsLine: (kind: number) => boolean } {
 	return Object.assign(nodes, {
 		endsLine,
 		placed: (args: readonly unknown[], ends: ReadonlySet<object>, kind: number | undefined): readonly unknown[] => {
@@ -156,7 +155,7 @@ export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, e
 			const given = accessed ? args.map(readOnce) : args;
 			const rules = { ...language, layoutOf, ends: accessed ? byText(ends) : ends };
 			const line = kind !== undefined && language.startsLine(kind);
-			return mapped(given, (arg) => (line ? asLine(arg, rules) : within(arg, rules, undefined, true, false)));
+			return mapped(given, (arg) => (line ? asLine(arg, rules) : within(arg, rules, undefined, true)));
 		}
 	});
 }

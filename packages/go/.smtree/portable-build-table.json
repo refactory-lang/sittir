@@ -41240,7 +41240,6 @@
 			295,
 			296
 		],
-		"frontOnly": true,
-		"bracketsJoinLines": false
+		"frontOnly": true
 	}
 }

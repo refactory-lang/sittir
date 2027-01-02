@@ -5023,7 +5023,7 @@ In a copy of the structure given, a comment inside an item of a list written one
 
 An `inner` comment of an item that no node under it takes is written before the node it was given to, which a wrapper around that node can put in the middle of the statement, as `declare` does. Those up to the last one in `ends` move to the item's leading side too, in their order.
 
-Where brackets join lines (`bracketsJoinLines`: python), nothing below a bracketed list or value moves either, until a list written one item per line starts again. Where the language takes a line comment only in front of an item (`frontOnly`: go), a trailing one goes to the front of the next item, or of its own where the next is no structure.
+Where the language takes a line comment only in front of an item (`frontOnly`: go), a trailing one goes to the front of the next item, or of its own where the next is no structure.
 
 A moved comment given as a structure starts apart (`startsApart`), so it doesn't join a run with the comments it lands beside.
 

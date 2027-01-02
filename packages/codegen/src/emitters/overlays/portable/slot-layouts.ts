@@ -5,10 +5,9 @@ import { expandToConcreteParseKinds } from '../../shared.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { NEWLINE_ARMS } from '../../../dsl/whitespace.ts';
 
-const PLACED_ABOVE: Readonly<Record<string, Pick<PortableSlotLayouts, 'frontOnly' | 'bracketsJoinLines'>>> = {
-	python: { frontOnly: false, bracketsJoinLines: true },
-	typescript: { frontOnly: false, bracketsJoinLines: false },
-	go: { frontOnly: true, bracketsJoinLines: false }
+const PLACED_ABOVE: Readonly<Record<string, Pick<PortableSlotLayouts, 'frontOnly'>>> = {
+	typescript: { frontOnly: false },
+	go: { frontOnly: true }
 };
 
 const STANDING_ROOTS: ReadonlySet<string> = new Set(['statement', 'declaration']);
@@ -163,7 +162,7 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 		return [...roots].flatMap(([kind, under]) => (items.has(kind) && [...under].every((root) => STANDING_ROOTS.has(root)) ? [kind] : [])).sort((a, b) => a - b);
 	};
 	const uses = new Map<string, Map<string, Set<Found>>>();
-	const skipped: (readonly [name: string, path: string, bracketed: Enclosed | undefined, single: boolean])[] = [];
+	const skipped: (readonly [name: string, path: string, bracketed: Enclosed | undefined])[] = [];
 	const used = (name: string, path: string, here: Found): void => {
 		const paths = uses.get(name) ?? uses.set(name, new Map()).get(name)!;
 		(paths.get(path) ?? paths.set(path, new Set()).get(path)!).add(here);
@@ -177,15 +176,14 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 				const bracketed = found.includes('bracket') ? 'bracket' : bracketedAlong(arm.kind, route.steps);
 				const alone = route.multiple !== true && startsItsLine(arm.kind, route.steps);
 				if (!alone && found.length === 0 && (route.list !== true || bracketed !== undefined)) {
-					skipped.push([route.name, path, bracketed, route.multiple !== true && route.list !== true]);
+					skipped.push([route.name, path, bracketed]);
 					continue;
 				}
 				const layout = alone || found.includes('lines') ? 'lines' : (bracketed ?? (found.length === 0 ? 'bare' : 'other'));
 				if (layout === 'lines') for (const seat of route.seats) for (const kind of seat.kinds) onLines.add(kind);
 				used(route.name, path, layout);
 			}
-	const named = new Set([...uses.keys(), ...skipped.flatMap(([name, , bracketed, single]) => (rules.bracketsJoinLines && single && bracketed !== undefined ? [name] : []))]);
-	for (const [name, path, bracketed] of skipped) if (named.has(name)) used(name, path, bracketed ?? 'other');
+	for (const [name, path, bracketed] of skipped) if (uses.has(name)) used(name, path, bracketed ?? 'other');
 	const everywhereBy: Record<'lines' | Enclosed, string[]> = { lines: [], bracket: [], ownBrackets: [] };
 	const byPath: Record<string, Readonly<Record<'lines' | Enclosed, readonly string[]>>> = {};
 	for (const [name, routed] of [...uses].sort(([a], [b]) => a.localeCompare(b))) {

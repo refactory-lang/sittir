@@ -956,7 +956,7 @@ A list a route reaches is written one item per line where its items default to a
 
 A list is `bracket` where its holder, or a place along the route, stands it between brackets, and `ownBrackets` where every value the route ends at brings its own (the arguments of a call, which are an argument list or a generator, each in parentheses). A slot with both answers is `ownBrackets`. Every form the route can take there must have them, since the builder may write any of them: one bracketed form of a python `with` says nothing about the bare one. A quoted list holds no comment and counts for nothing. A route straight into a place that holds the values outside a list shows they can be written without brackets, so a bracketed slot with one counts as neither.
 
-Where brackets join lines (`bracketsJoinLines`: python), a single value between brackets counts as bracketed too, as a parenthesized condition or a comprehension's body. Typescript refuses a line end between some tokens inside brackets as well (`yield x`, `x++`), and go's newline rule applies inside parentheses, so they take only lists.
+Typescript refuses a line end between some tokens inside brackets as well (`yield x`, `x++`), and go's newline rule applies inside parentheses, so their brackets take only lists. Python has no entry: its writer holds a comment that would end its line until the line may end.
 
 A route that counts as none of these is still recorded at its path where its name has an answer elsewhere, as bracketed or as neither, so that one path's answer is never read at another: an if statement's `alternative` is written on its own line, a conditional expression's is not.
 

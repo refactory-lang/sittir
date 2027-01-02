@@ -201,17 +201,17 @@ describe('a comment whose written form, side or place differs from what the stru
 	});
 
 	it.each(['with (open(a) as b,  # c\n      open(d) as e):\n    pass\n', 'with (open(a) as b,\n      # c\n      open(d) as e):\n    pass\n'])(
-		'moves a comment above a python statement whose brackets it does not write back, in %j',
+		'ends the line of a python statement whose brackets it does not write back with its comment, in %j',
 		(source) => {
-			expect(rebuilt('python', source).out).toBe('# c\nwith open(a) as b, open(d) as e:\n    pass\n');
+			expect(rebuilt('python', source).out).toBe('with open(a) as b, open(d) as e: # c\n    pass\n');
 		}
 	);
 
 	it.each([
-		['python', 'def f():\n    yield from x\n', 'expression.yield.delegate', 'expression', 'leading', '    # n\n    yield from x\n'],
+		['python', 'def f():\n    yield from x\n', 'expression.yield.delegate', 'expression', 'leading', '    yield from x # n\n'],
 		['typescript', 'function* f() {\n  return [yield x];\n}\n', 'expression.yield', 'expression', 'leading', '  // n\n  return [yield x];\n'],
 		['typescript', 'g(x++);\n', 'expression.update.increment', 'argument', 'trailing', '// n\ng(x++);\n']
-	])('moves a comment %s takes no line end behind, in %j', (grammar, source, path, slot, side, expected) => {
+	])('writes a comment %s takes no line end behind where the line can end, in %j', (grammar, source, path, slot, side, expected) => {
 		const operand = { $path: 'identifier.simple', $value: 'x', $trivia: { [side]: [comment('comment.line', ' n')] } };
 		const { out } = rebuilt(grammar, source, (read) =>
 			within(
@@ -224,11 +224,11 @@ describe('a comment whose written form, side or place differs from what the stru
 	});
 
 	it.each([
-		['python', 'a = b if c else d\n', (node: Record<string, unknown>) => node.$path === 'expression.conditional', 'alternative', 'd', 'leading', '# n\na = b if c else d\n'],
-		['python', 'dict((a, b) for a, b in d)\n', (node: Record<string, unknown>) => node.$path === 'expression.call', 'arguments', undefined, 'leading', '# n\ndict((a, b) for a, b in d)\n'],
+		['python', 'a = b if c else d\n', (node: Record<string, unknown>) => node.$path === 'expression.conditional', 'alternative', 'd', 'leading', 'a = b if c else d # n\n'],
+		['python', 'dict((a, b) for a, b in d)\n', (node: Record<string, unknown>) => node.$path === 'expression.call', 'arguments', undefined, 'leading', 'dict((a, b) for a, b in d) # n\n'],
 		['typescript', 'declare class Foo {\n  bar: number;\n}\n', (node: Record<string, unknown>) => node.$path === 'file', 'statements', undefined, 'inner', '// n\ndeclare class Foo {\n'],
 		['typescript', 'declare interface Foo {\n  bar: number;\n}\n', (node: Record<string, unknown>) => node.$path === 'file', 'statements', undefined, 'inner', '// n\ndeclare interface Foo {\n']
-	] as const)('moves a comment %s writes outside what holds it, in %j', (grammar, source, matches, slot, value, side, expected) => {
+	] as const)('writes a comment %s takes on no side where it stands, in %j', (grammar, source, matches, slot, value, side, expected) => {
 		const trivia = { [side]: [comment('comment.line', ' n')] };
 		const commented = (each: unknown): unknown => (value === undefined ? { ...(each as object), $trivia: trivia } : { $path: 'identifier.simple', $value: value, $trivia: trivia });
 		const { out } = rebuilt(grammar, source, (read) =>
@@ -319,10 +319,10 @@ describe("a language's portable builds carry the mark that places comments", () 
 });
 
 describe.each(['arena', 'object'] as const)('where a carried line comment moves, in %s storage', (nodeStorage) => {
-	it.each(['typescript', 'go', 'python'] as const)('in %s, goes above the statement that holds its place, and the structure given stays as it was', async (grammar) => {
+	it.each(['typescript', 'go', 'python'] as const)('in %s, ends a line of the statement that holds its place, and the structure given stays as it was', async (grammar) => {
 		using engine = await engineIn(grammar, nodeStorage);
 		const structure = frozen(functionOf([returning(added('a', named('b', { leading: [line] })), undefined, grammar)]));
-		const expected = { typescript: 'function f() {\n  // n\n  return a + b;\n}\n', go: 'func f() {\n\t// n\n\treturn a + b\n}\n', python: 'def f():\n    # n\n    return a + b\n' }[grammar];
+		const expected = { typescript: 'function f() {\n  // n\n  return a + b;\n}\n', go: 'func f() {\n\t// n\n\treturn a + b\n}\n', python: 'def f():\n    return a + b # n\n' }[grammar];
 		expect(String(engine.build.file(structure))).toBe(expected);
 		expect(JSON.stringify(structure)).toContain(JSON.stringify(named('b', { leading: [line] })));
 	});
@@ -339,7 +339,7 @@ describe.each(['arena', 'object'] as const)('where a carried line comment moves,
 		});
 		const direct = engine.build.declaration.function({ name: 'f', parameters: [], statements: [first, pushed] });
 		expect(String(edited)).toBe(String(direct));
-		expect(String(direct)).toMatch(/(\/\/|#) n\n\s*return a \+ b/);
+		expect(String(direct)).toMatch(grammar === 'python' ? /return a \+ b # n\n/ : /\/\/ n\n\s*return a \+ b/);
 	});
 
 	it('moves a comment the callback built, as it moves one given as a structure', async () => {
@@ -392,9 +392,9 @@ describe.each(['arena', 'object'] as const)('where a carried line comment moves,
 		expect(commented.parent).toBe(`// n\n${bare.parent}`);
 	});
 
-	it.fails("keeps the comment that ends a returned value's line at the end of that line (not yet: it goes above the statement)", async () => {
+	it("keeps the comment that ends a returned value's line at the end of that line, in python", async () => {
 		using engine = await engineIn('python', nodeStorage);
-		expect(String(engine.build.statement.return(returning(named('a', { trailing: [line] }))))).toBe('return a # n');
+		expect(String(engine.build.statement.return(returning(named('a', { trailing: [line] }))))).toBe('return a # n\n');
 	});
 
 	it.fails('moves the comment of a value built before the statement that holds it (not yet: it stays with the value)', async () => {

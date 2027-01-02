@@ -2602,7 +2602,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				commentNodes.push(constant('endsLine', arrow('kind', numberType, block(kindSwitch(id('kind'), lineEndKinds)))));
 				commentNodes.push(constant('startsLine', arrow('kind', numberType, block(kindSwitch(id('kind'), layouts.lineKinds)))));
 			}
-			commentNodes.push(constant('commentNodes', layouts === undefined ? joining : call(id(uses('placingAbove')), joining, id('layoutOf'), id('endsLine'), obj([['frontOnly', layouts.frontOnly ? t.true : t.false], ['bracketsJoinLines', layouts.bracketsJoinLines ? t.true : t.false], ['startsLine', id('startsLine')]]))));
+			commentNodes.push(constant('commentNodes', layouts === undefined ? joining : call(id(uses('placingAbove')), joining, id('layoutOf'), id('endsLine'), obj([['frontOnly', layouts.frontOnly ? t.true : t.false], ['startsLine', id('startsLine')]]))));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	const placing = table.slotLayouts !== undefined;
