@@ -441,20 +441,20 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 			const beside = { ...(items.length > 1 ? besideOf(items, at, around) : around), ...ahead };
 			takeBack(item);
 			const comments = unlent(item, ownCommentsOn(item, isComment));
-			const undone: (() => void)[] = [];
+			let undone: (() => void)[] | undefined;
 			if (comments?.leading !== undefined) {
 				const first = atStart && !startsAtItsStructure(item, isComment) ? undefined : edgeShown(item, 0);
 				const [to, side, place] = first !== undefined ? ([first, 'leading', 'ahead'] as const) : beside.before !== undefined && (!onlyFixedTokens(item) || listedAfter(node, items[at - 1], comments.leading[0])) ? ([beside.before, 'trailing', 'end'] as const) : ([holder, holderSide(holder, atEnd && onlyFixedTokens(item)), 'end'] as const);
-				undone.push(attach(to, side, comments.leading.map(read), place));
+				(undone ??= []).push(attach(to, side, comments.leading.map(read), place));
 			}
-			if (comments?.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), 'end'));
+			if (comments?.inner !== undefined) (undone ??= []).push(attach(holder, 'inner', comments.inner.map(read), 'end'));
 			takeConsumed(item, holder, isComment, read, { around: beside, starts: atStart, ends: atEnd, wrapped: true });
 			if (comments?.trailing !== undefined) {
 				const last = edgeShown(item, -1);
 				const [to, side, place] = last !== undefined ? ([last, 'trailing', 'end'] as const) : beside.after !== undefined ? ([beside.after, 'leading', 'ahead'] as const) : ([holder, atEnd ? 'trailing' : 'leading', 'end'] as const);
-				undone.push(attach(to, side, comments.trailing.map(read), place));
+				(undone ??= []).push(attach(to, side, comments.trailing.map(read), place));
 			}
-			if (comments !== undefined) takenFrom.set(item, undone);
+			if (undone !== undefined) takenFrom.set(item, undone);
 		}
 	}
 };
