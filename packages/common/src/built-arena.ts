@@ -28,7 +28,7 @@ import { ReplacementTable } from './replacement-table.ts';
 import { lostFlanks } from './flanks.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, siteOf, type ArenaRecordRef } from './built-ref.ts';
-import { isPlaced, leafLiteral, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
+import { isPlaced, leafLiteral, notePlace, WordLiteral, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './record-view.ts';
 import { memberIn } from './spelled.ts';
 import { BUILT_OWNER, CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_STEP, noteChange, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, readOfLink, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
@@ -4098,6 +4098,7 @@ function cellOf(arena: Arena, value: unknown, record: BuiltDraft, word: number, 
 	if (isLeafLiteral(value)) {
 		arena.refuseOtherLanguage(value);
 		if (!isPlaced(value)) arena.noteLeaf(value, record, word, item);
+		if (value instanceof WordLiteral) return unitCell(value.$type, arena.format);
 		return builtCell(arena.textRef(value.$type, value[LEAF_TEXT]));
 	}
 	if (ref === undefined && typeof value === 'object') return isRecordPosition(value) ? builtCell(arena.placeKept(value, record, word, item)) : parsedCell(arena, value, record, word, item);

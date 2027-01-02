@@ -79,7 +79,7 @@ export interface StructureTrivia {
 	readonly inner?: readonly CommentStructure[];
 }
 
-type Commented<T> = T & { readonly $trivia?: StructureTrivia };
+export type Commented<T> = T & { readonly $trivia?: StructureTrivia };
 
 type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends [never]
 	? T

@@ -287,10 +287,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -398,10 +398,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -473,19 +473,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -568,10 +574,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -667,10 +673,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -731,7 +737,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -744,7 +750,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -829,10 +835,10 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'expression.unary.deref'>
 								| V.Read<RustMap, 'expression.unary.negation'>
 								| V.Read<RustMap, 'expression.unary.not'>
-								| V.Text<RustMap, 'expression.unit'>
+								| V.Word<'expression.unit'>
 								| V.Read<RustMap, 'expression.yield'>
 								| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-								| V.Text<RustMap, 'identifier.receiver'>
+								| V.Word<'identifier.receiver'>
 								| V.Read<RustMap, 'identifier.simple'>
 								| V.Text<RustMap, 'identifier.simple'>
 								| V.Read<RustMap, 'literal.boolean.false'>
@@ -933,10 +939,10 @@ export interface RustMap extends V.GrammarMap {
 							| V.Read<RustMap, 'expression.unary.deref'>
 							| V.Read<RustMap, 'expression.unary.negation'>
 							| V.Read<RustMap, 'expression.unary.not'>
-							| V.Text<RustMap, 'expression.unit'>
+							| V.Word<'expression.unit'>
 							| V.Read<RustMap, 'expression.yield'>
 							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -1052,10 +1058,10 @@ export interface RustMap extends V.GrammarMap {
 							| V.Read<RustMap, 'expression.unary.deref'>
 							| V.Read<RustMap, 'expression.unary.negation'>
 							| V.Read<RustMap, 'expression.unary.not'>
-							| V.Text<RustMap, 'expression.unit'>
+							| V.Word<'expression.unit'>
 							| V.Read<RustMap, 'expression.yield'>
 							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -1155,7 +1161,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -1168,7 +1174,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -1232,10 +1238,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -1334,10 +1340,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -1433,10 +1439,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -1517,19 +1523,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1602,10 +1614,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -1667,19 +1679,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1752,10 +1770,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -1817,19 +1835,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1902,10 +1926,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -1967,19 +1991,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -2052,10 +2082,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -2124,19 +2154,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -2209,10 +2245,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -2356,7 +2392,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -2380,19 +2416,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -2440,19 +2482,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -2491,19 +2539,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -2658,10 +2712,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -2686,7 +2740,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -2762,10 +2816,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -2839,19 +2893,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -2890,19 +2950,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -3057,10 +3123,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -3085,7 +3151,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -3161,10 +3227,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -3238,19 +3304,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -3289,19 +3361,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -3456,10 +3534,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -3484,7 +3562,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -3560,10 +3638,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -3637,19 +3715,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -3688,19 +3772,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -3855,10 +3945,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -3883,7 +3973,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -3959,10 +4049,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -4036,19 +4126,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -4087,19 +4183,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -4254,10 +4356,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -4282,7 +4384,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -4358,10 +4460,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -4435,19 +4537,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -4493,19 +4601,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -4660,10 +4774,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -4688,7 +4802,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -4764,10 +4878,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -4836,19 +4950,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -4887,19 +5007,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -5054,10 +5180,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -5082,7 +5208,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -5158,10 +5284,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -5230,19 +5356,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -5281,19 +5413,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -5448,10 +5586,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -5476,7 +5614,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -5552,10 +5690,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -5624,19 +5762,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -5675,19 +5819,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -5842,10 +5992,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -5870,7 +6020,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -5946,10 +6096,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -6018,19 +6168,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -6076,19 +6232,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -6243,10 +6405,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -6271,7 +6433,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -6347,10 +6509,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -6419,19 +6581,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -6470,19 +6638,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -6537,19 +6711,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -6588,19 +6768,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -6655,19 +6841,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -6706,19 +6898,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -6773,19 +6971,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -6824,19 +7028,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -6891,19 +7101,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -6942,19 +7158,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7009,19 +7231,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -7067,19 +7295,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7129,19 +7363,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -7180,19 +7420,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7242,19 +7488,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -7293,19 +7545,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7355,19 +7613,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -7406,19 +7670,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7468,19 +7738,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -7526,19 +7802,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7568,7 +7850,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.package': {
 			readonly module:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| 'self';
@@ -7577,7 +7859,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.package.private': {
 			readonly module:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| 'self';
@@ -7586,7 +7868,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.package.public': {
 			readonly module:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| 'self';
@@ -7595,7 +7877,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.package.public.internal': {
 			readonly module:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| 'self';
@@ -7604,7 +7886,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.package.public.restricted': {
 			readonly module:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| 'self';
@@ -7706,10 +7988,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -7809,10 +8091,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -7912,10 +8194,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8015,10 +8297,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8125,10 +8407,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8233,10 +8515,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8341,10 +8623,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8449,10 +8731,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8557,10 +8839,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8672,10 +8954,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8780,10 +9062,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8888,10 +9170,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -8996,10 +9278,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -9104,10 +9386,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -9219,10 +9501,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -9285,19 +9567,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9343,19 +9631,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9401,19 +9695,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9459,19 +9759,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9524,19 +9830,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9584,19 +9896,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -9635,19 +9953,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9802,10 +10126,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -9830,7 +10154,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -9906,10 +10230,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -9983,19 +10307,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10034,19 +10364,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10201,10 +10537,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -10229,7 +10565,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -10305,10 +10641,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -10382,19 +10718,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10433,19 +10775,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10600,10 +10948,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -10628,7 +10976,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -10704,10 +11052,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -10781,19 +11129,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10832,19 +11186,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10999,10 +11359,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -11027,7 +11387,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -11103,10 +11463,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -11180,19 +11540,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11231,19 +11597,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11398,10 +11770,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -11426,7 +11798,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -11502,10 +11874,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -11579,19 +11951,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11637,19 +12015,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11804,10 +12188,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -11832,7 +12216,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -11908,10 +12292,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -11980,19 +12364,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -12031,19 +12421,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -12198,10 +12594,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -12226,7 +12622,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -12302,10 +12698,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -12374,19 +12770,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -12425,19 +12827,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -12592,10 +13000,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -12620,7 +13028,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -12696,10 +13104,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -12768,19 +13176,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -12819,19 +13233,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -12986,10 +13406,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -13014,7 +13434,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -13090,10 +13510,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -13162,19 +13582,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -13220,19 +13646,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -13387,10 +13819,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -13415,7 +13847,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -13491,10 +13923,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -13563,19 +13995,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -13614,19 +14052,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -13681,19 +14125,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -13732,19 +14182,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -13799,19 +14255,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -13850,19 +14312,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -13917,19 +14385,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -13968,19 +14442,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14035,19 +14515,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14086,19 +14572,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14153,19 +14645,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14211,19 +14709,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14273,19 +14777,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14324,19 +14834,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14386,19 +14902,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14437,19 +14959,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14499,19 +15027,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14550,19 +15084,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14612,19 +15152,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14670,19 +15216,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14732,19 +15284,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14783,19 +15341,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14850,19 +15414,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -14901,19 +15471,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14968,19 +15544,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15019,19 +15601,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15086,19 +15674,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15137,19 +15731,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15204,19 +15804,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15255,19 +15861,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15322,19 +15934,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15380,19 +15998,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15442,19 +16066,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15493,19 +16123,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15555,19 +16191,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15606,19 +16248,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15668,19 +16316,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15719,19 +16373,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15781,19 +16441,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15839,19 +16505,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15901,19 +16573,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -15952,19 +16630,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16119,10 +16803,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -16147,7 +16831,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -16223,10 +16907,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -16300,19 +16984,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -16351,19 +17041,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16518,10 +17214,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -16546,7 +17242,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -16622,10 +17318,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -16699,19 +17395,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -16750,19 +17452,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16917,10 +17625,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -16945,7 +17653,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -17021,10 +17729,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -17098,19 +17806,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -17149,19 +17863,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17316,10 +18036,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -17344,7 +18064,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -17420,10 +18140,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -17497,19 +18217,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -17548,19 +18274,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17715,10 +18447,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -17743,7 +18475,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -17819,10 +18551,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -17896,19 +18628,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -17954,19 +18692,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -18121,10 +18865,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -18149,7 +18893,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -18225,10 +18969,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -18297,19 +19041,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -18348,19 +19098,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -18515,10 +19271,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -18543,7 +19299,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -18619,10 +19375,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -18691,19 +19447,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -18742,19 +19504,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -18909,10 +19677,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -18937,7 +19705,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -19013,10 +19781,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -19085,19 +19853,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -19136,19 +19910,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -19303,10 +20083,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -19331,7 +20111,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -19407,10 +20187,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -19479,19 +20259,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -19537,19 +20323,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -19704,10 +20496,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -19732,7 +20524,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -19808,10 +20600,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -19944,7 +20736,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -20044,7 +20836,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -20139,7 +20931,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -20234,7 +21026,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -20329,7 +21121,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -20431,7 +21223,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -20462,7 +21254,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
 				| V.Read<RustMap, 'pattern.expression.collection.list'>
@@ -20474,7 +21266,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -20502,19 +21294,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -20564,19 +21362,25 @@ export interface RustMap extends V.GrammarMap {
 							| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 							| V.Read<RustMap, 'type.expression.reference'>
 							| V.Read<RustMap, 'type.expression.reference.raw'>
-							| V.Text<RustMap, 'type.expression.unit'>
-							| V.Text<RustMap, 'type.primitive.boolean'>
-							| V.Text<RustMap, 'type.primitive.character'>
-							| V.Text<RustMap, 'type.primitive.floating.float32'>
-							| V.Text<RustMap, 'type.primitive.floating.float64'>
+							| V.Word<'type.expression.unit'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
 							| V.Text<RustMap, 'type.primitive.integral.int128'>
+							| V.Word<'type.primitive.integral.int128'>
 							| V.Text<RustMap, 'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int16'>
 							| V.Text<RustMap, 'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int32'>
 							| V.Text<RustMap, 'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int64'>
 							| V.Text<RustMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.integral.int8'>
 							| V.Text<RustMap, 'type.primitive.integral.size'>
-							| V.Text<RustMap, 'type.primitive.never'>
-							| V.Text<RustMap, 'type.primitive.string'>
+							| V.Word<'type.primitive.integral.size'>
+							| V.Word<'type.primitive.never'>
+							| V.Word<'type.primitive.string'>
 							| '!'
 							| '()'
 							| 'bool'
@@ -20620,19 +21424,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -20677,7 +21487,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
 				| V.Read<RustMap, 'pattern.expression.collection.list'>
@@ -20689,7 +21499,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -20854,19 +21664,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -20990,7 +21806,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -21024,19 +21840,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -21160,7 +21982,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -21194,19 +22016,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -21330,7 +22158,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -21364,19 +22192,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -21500,7 +22334,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -21534,19 +22368,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -21670,7 +22510,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.variable.public.internal'>
 				| V.Read<RustMap, 'declaration.variable.public.restricted'>
 				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
@@ -21951,19 +22791,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22006,19 +22852,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22070,19 +22922,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22128,19 +22986,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22186,19 +23050,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22251,19 +23121,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22387,19 +23263,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22436,19 +23318,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22491,19 +23379,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22573,19 +23467,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22629,7 +23529,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -22642,7 +23542,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -22670,19 +23570,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22755,10 +23661,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -22821,19 +23727,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -22906,10 +23818,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -22972,19 +23884,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -23057,10 +23975,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -23123,19 +24041,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -23208,10 +24132,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -23281,19 +24205,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -23366,10 +24296,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -23467,10 +24397,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -23531,19 +24461,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -23581,19 +24517,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -23639,19 +24581,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -23728,10 +24676,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -23839,10 +24787,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -23920,19 +24868,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -23978,19 +24932,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -24031,19 +24991,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -24120,10 +25086,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24217,10 +25183,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24317,10 +25283,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24414,10 +25380,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24513,10 +25479,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24610,10 +25576,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24710,10 +25676,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24807,10 +25773,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -24907,10 +25873,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25004,10 +25970,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25104,10 +26070,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25201,10 +26167,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25301,10 +26267,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25398,10 +26364,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25498,10 +26464,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25595,10 +26561,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25695,10 +26661,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25792,10 +26758,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25892,10 +26858,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -25989,10 +26955,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26089,10 +27055,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26186,10 +27152,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26286,10 +27252,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26383,10 +27349,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26483,10 +27449,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26583,10 +27549,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26680,10 +27646,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26779,10 +27745,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26876,10 +27842,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -26976,10 +27942,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27073,10 +28039,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27173,10 +28139,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27270,10 +28236,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27370,10 +28336,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27467,10 +28433,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27567,10 +28533,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27664,10 +28630,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27764,10 +28730,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27861,10 +28827,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -27961,10 +28927,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28058,10 +29024,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28158,10 +29124,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28255,10 +29221,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28355,10 +29321,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28452,10 +29418,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28552,10 +29518,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28649,10 +29615,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28749,10 +29715,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28846,10 +29812,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -28946,10 +29912,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29043,10 +30009,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29143,10 +30109,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29240,10 +30206,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29340,10 +30306,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29437,10 +30403,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29537,10 +30503,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29634,10 +30600,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29734,10 +30700,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29831,10 +30797,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -29931,10 +30897,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30028,10 +30994,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30128,10 +31094,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30225,10 +31191,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30326,10 +31292,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30418,9 +31384,9 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30533,10 +31499,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30638,10 +31604,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30742,10 +31708,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30803,19 +31769,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -30892,10 +31864,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -30991,10 +31963,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31089,10 +32061,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31199,10 +32171,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31308,10 +32280,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31371,19 +32343,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -31538,10 +32516,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31566,7 +32544,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -31642,10 +32620,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31744,10 +32722,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31854,10 +32832,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -31954,10 +32932,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32054,10 +33032,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32151,10 +33129,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32250,10 +33228,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32347,10 +33325,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32446,10 +33424,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32543,10 +33521,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32643,10 +33621,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32740,10 +33718,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32840,10 +33818,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -32940,10 +33918,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33037,10 +34015,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33137,10 +34115,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33236,10 +34214,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33336,10 +34314,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33436,10 +34414,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33539,10 +34517,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33720,10 +34698,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -33748,7 +34726,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -34014,7 +34992,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -34124,7 +35102,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.brace': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -34234,7 +35212,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.bracket': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -34344,7 +35322,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.paren': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -34518,7 +35496,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'macro.repetition.one_or_more': {
 			readonly separator: string;
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -34649,7 +35627,7 @@ export interface RustMap extends V.GrammarMap {
 					never,
 					{
 						readonly tokens?: (
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -34767,7 +35745,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'macro.repetition.zero_or_more': {
 			readonly separator: string;
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -34898,7 +35876,7 @@ export interface RustMap extends V.GrammarMap {
 					never,
 					{
 						readonly tokens?: (
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -35016,7 +35994,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'macro.repetition.zero_or_one': {
 			readonly separator: string;
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -35147,7 +36125,7 @@ export interface RustMap extends V.GrammarMap {
 					never,
 					{
 						readonly tokens?: (
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -35264,7 +36242,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -35392,7 +36370,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.brace': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -35523,7 +36501,7 @@ export interface RustMap extends V.GrammarMap {
 					never,
 					{
 						readonly tokens?: (
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -35640,7 +36618,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.bracket': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -35771,7 +36749,7 @@ export interface RustMap extends V.GrammarMap {
 					never,
 					{
 						readonly tokens?: (
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -35888,7 +36866,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.paren': {
 			readonly tokens:
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -36019,7 +36997,7 @@ export interface RustMap extends V.GrammarMap {
 					never,
 					{
 						readonly tokens?: (
-							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<RustMap, 'identifier.simple'>
 							| V.Text<RustMap, 'identifier.simple'>
 							| V.Read<RustMap, 'literal.boolean.false'>
@@ -36156,7 +37134,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
 				| V.Read<RustMap, 'pattern.expression.collection.list'>
@@ -36168,7 +37146,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36207,7 +37185,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -36220,7 +37198,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36254,7 +37232,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
 				| V.Read<RustMap, 'pattern.expression.collection.list'>
@@ -36266,7 +37244,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36300,7 +37278,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -36313,7 +37291,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36324,10 +37302,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly fields:
-				| V.Text<RustMap, 'pattern.element.struct.base'>
-				| V.Read<RustMap, 'pattern.element.struct.field'>
-				| '..';
+			readonly fields: V.Word<'pattern.element.struct.base'> | V.Read<RustMap, 'pattern.element.struct.field'> | '..';
 			readonly type:
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier' | 'scoped_type_identifier_in_expression_position'>
 				| V.Read<RustMap, 'identifier.simple'>
@@ -36367,7 +37342,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -36380,7 +37355,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36413,7 +37388,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -36426,7 +37401,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36467,7 +37442,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -36480,7 +37455,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36766,7 +37741,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
 				| V.Read<RustMap, 'pattern.expression.collection.list'>
@@ -36775,7 +37750,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.parenthesized'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -36924,10 +37899,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -36952,7 +37927,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -37028,10 +38003,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -37213,10 +38188,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -37241,7 +38216,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -37317,10 +38292,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -37500,10 +38475,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -37528,7 +38503,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -37604,10 +38579,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -37786,10 +38761,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -37814,7 +38789,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -37890,10 +38865,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38072,10 +39047,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38100,7 +39075,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -38176,10 +39151,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38358,10 +39333,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38386,7 +39361,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -38462,10 +39437,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38644,10 +39619,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38672,7 +39647,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -38748,10 +39723,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38847,10 +39822,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -38956,10 +39931,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -39135,10 +40110,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -39163,7 +40138,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -39239,10 +40214,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -39499,10 +40474,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -39527,7 +40502,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -39603,10 +40578,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -39702,10 +40677,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -39882,10 +40857,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -39910,7 +40885,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -39953,7 +40928,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
-				| V.Text<RustMap, 'pattern.element.struct.base'>
+				| V.Word<'pattern.element.struct.base'>
 				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
@@ -39966,7 +40941,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.expression.reference'>
 				| V.Read<RustMap, 'pattern.statement.block.const'>
-				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '..'
 				| '_'
 				| 'false'
@@ -40030,10 +41005,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -40132,10 +41107,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -40312,10 +41287,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -40340,7 +41315,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'statement.block.unsafe'>
 				| V.Read<RustMap, 'statement.break'>
 				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
 				| V.Read<RustMap, 'statement.import.private'>
@@ -40416,10 +41391,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -40521,10 +41496,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -40621,10 +41596,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -40737,19 +41712,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -40789,19 +41770,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -40874,10 +41861,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.unary.deref'>
 				| V.Read<RustMap, 'expression.unary.negation'>
 				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
+				| V.Word<'expression.unit'>
 				| V.Read<RustMap, 'expression.yield'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
 				| V.Read<RustMap, 'literal.boolean.false'>
@@ -40938,19 +41925,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -40992,19 +41985,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -41042,19 +42041,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -41110,19 +42115,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -41160,19 +42171,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -41230,19 +42247,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -41279,19 +42302,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -41331,19 +42360,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -41398,19 +42433,25 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 								| V.Read<RustMap, 'type.expression.reference'>
 								| V.Read<RustMap, 'type.expression.reference.raw'>
-								| V.Text<RustMap, 'type.expression.unit'>
-								| V.Text<RustMap, 'type.primitive.boolean'>
-								| V.Text<RustMap, 'type.primitive.character'>
-								| V.Text<RustMap, 'type.primitive.floating.float32'>
-								| V.Text<RustMap, 'type.primitive.floating.float64'>
+								| V.Word<'type.expression.unit'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
 								| V.Text<RustMap, 'type.primitive.integral.int128'>
+								| V.Word<'type.primitive.integral.int128'>
 								| V.Text<RustMap, 'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int16'>
 								| V.Text<RustMap, 'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int32'>
 								| V.Text<RustMap, 'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int64'>
 								| V.Text<RustMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.integral.int8'>
 								| V.Text<RustMap, 'type.primitive.integral.size'>
-								| V.Text<RustMap, 'type.primitive.never'>
-								| V.Text<RustMap, 'type.primitive.string'>
+								| V.Word<'type.primitive.integral.size'>
+								| V.Word<'type.primitive.never'>
+								| V.Word<'type.primitive.string'>
 								| '!'
 								| '()'
 								| 'bool'
@@ -41467,19 +42508,25 @@ export interface RustMap extends V.GrammarMap {
 							| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 							| V.Read<RustMap, 'type.expression.reference'>
 							| V.Read<RustMap, 'type.expression.reference.raw'>
-							| V.Text<RustMap, 'type.expression.unit'>
-							| V.Text<RustMap, 'type.primitive.boolean'>
-							| V.Text<RustMap, 'type.primitive.character'>
-							| V.Text<RustMap, 'type.primitive.floating.float32'>
-							| V.Text<RustMap, 'type.primitive.floating.float64'>
+							| V.Word<'type.expression.unit'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
 							| V.Text<RustMap, 'type.primitive.integral.int128'>
+							| V.Word<'type.primitive.integral.int128'>
 							| V.Text<RustMap, 'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int16'>
 							| V.Text<RustMap, 'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int32'>
 							| V.Text<RustMap, 'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int64'>
 							| V.Text<RustMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.integral.int8'>
 							| V.Text<RustMap, 'type.primitive.integral.size'>
-							| V.Text<RustMap, 'type.primitive.never'>
-							| V.Text<RustMap, 'type.primitive.string'>
+							| V.Word<'type.primitive.integral.size'>
+							| V.Word<'type.primitive.never'>
+							| V.Word<'type.primitive.string'>
 							| '!'
 							| '()'
 							| 'bool'
@@ -41522,19 +42569,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -41574,19 +42627,25 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Word<'type.expression.unit'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
 				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Word<'type.primitive.integral.int128'>
 				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int16'>
 				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int32'>
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
+				| V.Word<'type.primitive.integral.size'>
+				| V.Word<'type.primitive.never'>
+				| V.Word<'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -76158,6 +77217,26 @@ export interface RustMap extends V.GrammarMap {
 		};
 	};
 	readonly bareTexts: {};
+	readonly words: {
+		readonly 'expression.unit': V.Word<'expression.unit'>;
+		readonly 'identifier.receiver': V.Word<'identifier.receiver'>;
+		readonly 'pattern.element.struct.base': V.Word<'pattern.element.struct.base'>;
+		readonly 'pattern.wildcard': V.Word<'pattern.wildcard'>;
+		readonly 'statement.empty': V.Word<'statement.empty'>;
+		readonly 'type.expression.unit': V.Word<'type.expression.unit'>;
+		readonly 'type.primitive.boolean': V.Word<'type.primitive.boolean'>;
+		readonly 'type.primitive.character': V.Word<'type.primitive.character'>;
+		readonly 'type.primitive.floating.float32': V.Word<'type.primitive.floating.float32'>;
+		readonly 'type.primitive.floating.float64': V.Word<'type.primitive.floating.float64'>;
+		readonly 'type.primitive.integral.int128': V.Word<'type.primitive.integral.int128'>;
+		readonly 'type.primitive.integral.int16': V.Word<'type.primitive.integral.int16'>;
+		readonly 'type.primitive.integral.int32': V.Word<'type.primitive.integral.int32'>;
+		readonly 'type.primitive.integral.int64': V.Word<'type.primitive.integral.int64'>;
+		readonly 'type.primitive.integral.int8': V.Word<'type.primitive.integral.int8'>;
+		readonly 'type.primitive.integral.size': V.Word<'type.primitive.integral.size'>;
+		readonly 'type.primitive.never': V.Word<'type.primitive.never'>;
+		readonly 'type.primitive.string': V.Word<'type.primitive.string'>;
+	};
 	readonly onlyTexts: {};
 	readonly refusedWords: {
 		readonly argument: { readonly value: Words0 };

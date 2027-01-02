@@ -17,7 +17,7 @@ import type { PortableQueryEmitInput } from './inputs/portable-query.ts';
 import type { PortableStructuresEmitInput } from './inputs/portable-structures.ts';
 import { readsStating, structurePathsAt } from './overlays/portable/namespaces.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
-import { idPathOf } from './overlays/portable/id-paths.ts';
+import { idPathOf, wordPathsOf } from './overlays/portable/id-paths.ts';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 
@@ -170,7 +170,7 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, se
 			unread
 		},
 		query: { imports: { is: imports.is, types: '@semmetree/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
-		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
+		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, paths: imports.paths }, fixedText, entries, idPaths, words: wordPathsOf(read), ...tableInput(read, querySlots, build), grammar }
 	};
 };
 

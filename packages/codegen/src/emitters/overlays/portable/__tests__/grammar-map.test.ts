@@ -100,9 +100,10 @@ describe('emitGrammarMap, python', () => {
 		map = await mapOf('python');
 	}, SHARED_HOOK_MS);
 
-	it("overrides a slot holding a token claimed as a path with the text it reads as, not the path's view", () => {
+	it("overrides a slot holding a token claimed as a path with the word it reads as, not the path's view", () => {
 		const names = armsAt(map, 'statement.import.from', 'names');
-		expect(names).toContain('V.Text<PythonMap, "clause.import.wildcard">');
+		expect(names).toContain('V.Word<"clause.import.wildcard">');
+		expect(names).not.toContain('V.Text<PythonMap, "clause.import.wildcard">');
 		expect(names).not.toContain('V.Read<PythonMap, "clause.import.wildcard">');
 	});
 

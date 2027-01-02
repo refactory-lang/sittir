@@ -15,6 +15,7 @@ import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics
 import { exactReadsOf, type ExactArms, type ExactReads, type ExactSet, type ExactSets, type ExactSlots } from './exact.ts';
 import type { PortableMapInput } from './portable-map.ts';
 import { refusedTextsOf, type SlotTexts } from './refused-texts.ts';
+import type { WordType } from './id-paths.ts';
 import { foldMemberNameOf, foldMemberTypeText, foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
 export const VOCABULARY_MODULE = '@semmetree/types/vocabulary';
@@ -138,6 +139,8 @@ export function mapFoldNarrowingsOf(mapInput: PortableMapInput): MapFoldNarrowin
 	return { typeOf, rawOf };
 }
 
+const wordArmOf = (map: string, path: string, { shared }: WordType): string => (shared ? `V.Word<${q(path)}, V.Text<${map}, ${q(path)}>>` : `V.Word<${q(path)}>`);
+
 export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: string, exact: ExactArms, stated: MapForms['arms']): MapArms {
 	const { nodeMap, input, table } = mapInput;
 	const viewed = new Set(reads.viewed);
@@ -162,10 +165,15 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 		held.set(read, { path, kinds });
 		return read;
 	};
-	const pathArms = (path: string, readers: readonly string[] = [], structured = false): readonly string[] => [
-		...(viewed.has(path) ? [readOf(path, readers, structured)] : []),
-		...(texts.has(path) && !(structured && built.has(path)) ? [`V.Text<${map}, ${q(path)}>`] : [])
-	];
+	const pathArms = (path: string, readers: readonly string[] = [], structured = false): readonly string[] => {
+		const word = texts.has(path) ? mapInput.words.get(path) : undefined;
+		if (word !== undefined && !word.textToo) return [wordArmOf(map, path, word)];
+		return [
+			...(viewed.has(path) ? [readOf(path, readers, structured)] : []),
+			...(texts.has(path) && !(structured && built.has(path)) ? [`V.Text<${map}, ${q(path)}>`] : []),
+			...(word === undefined ? [] : [wordArmOf(map, path, word)])
+		];
+	};
 	const { typeOf, rawOf } = mapFoldNarrowingsOf(mapInput);
 	const lowOf = (kind: string, set: ExactSet): readonly string[] => {
 		const narrowed = rawOf(kind, set);
@@ -730,6 +738,12 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		...[...slots].flatMap(([path, sets]) => {
 			const bare = [...sets].flatMap(([slot, set]) => (set.textPath === undefined ? [] : [`readonly ${slot}: ${q(set.textPath)};`]));
 			return bare.length === 0 ? [] : [`\t\treadonly ${q(path)}: { ${bare.join(' ')} };`];
+		}),
+		'\t};',
+		'\treadonly words: {',
+		...reads.textPaths.flatMap((path) => {
+			const word = mapInput.words.get(path);
+			return word === undefined ? [] : [`\t\treadonly ${q(path)}: ${wordArmOf(map, path, word)};`];
 		}),
 		'\t};',
 		'\treadonly onlyTexts: {',

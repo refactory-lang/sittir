@@ -512,7 +512,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'case_pattern_list'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -624,10 +624,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -847,10 +847,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -1591,10 +1591,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -1774,10 +1774,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -2138,10 +2138,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -2403,10 +2403,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -2669,10 +2669,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -2935,10 +2935,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -3201,10 +3201,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -3467,10 +3467,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -3732,10 +3732,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -3998,10 +3998,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -4264,10 +4264,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -4719,10 +4719,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -15856,10 +15856,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -16176,7 +16176,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16273,7 +16273,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16366,7 +16366,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16523,7 +16523,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16577,7 +16577,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16638,7 +16638,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16711,7 +16711,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-								| V.Text<PythonMap, 'pattern.wildcard'>
+								| V.Word<'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
@@ -16771,7 +16771,7 @@ export interface PythonMap extends V.GrammarMap {
 							| V.Read<PythonMap, 'pattern.expression.collection.map'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-							| V.Text<PythonMap, 'pattern.wildcard'>
+							| V.Word<'pattern.wildcard'>
 							| T.FloatLeadingPoint.Parsed
 							| T.FloatPoint.Parsed
 							| T.FloatScientific.Parsed
@@ -16852,7 +16852,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -16925,7 +16925,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-								| V.Text<PythonMap, 'pattern.wildcard'>
+								| V.Word<'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
@@ -16985,7 +16985,7 @@ export interface PythonMap extends V.GrammarMap {
 							| V.Read<PythonMap, 'pattern.expression.collection.map'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-							| V.Text<PythonMap, 'pattern.wildcard'>
+							| V.Word<'pattern.wildcard'>
 							| T.FloatLeadingPoint.Parsed
 							| T.FloatPoint.Parsed
 							| T.FloatScientific.Parsed
@@ -17061,7 +17061,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -17135,7 +17135,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-								| V.Text<PythonMap, 'pattern.wildcard'>
+								| V.Word<'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
@@ -17196,7 +17196,7 @@ export interface PythonMap extends V.GrammarMap {
 							| V.Read<PythonMap, 'pattern.expression.collection.map'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-							| V.Text<PythonMap, 'pattern.wildcard'>
+							| V.Word<'pattern.wildcard'>
 							| T.FloatLeadingPoint.Parsed
 							| T.FloatPoint.Parsed
 							| T.FloatScientific.Parsed
@@ -17273,7 +17273,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
@@ -17343,7 +17343,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.expression.collection.map'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-								| V.Text<PythonMap, 'pattern.wildcard'>
+								| V.Word<'pattern.wildcard'>
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
@@ -17401,7 +17401,7 @@ export interface PythonMap extends V.GrammarMap {
 							| V.Read<PythonMap, 'pattern.expression.collection.map'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>
-							| V.Text<PythonMap, 'pattern.wildcard'>
+							| V.Word<'pattern.wildcard'>
 							| T.FloatLeadingPoint.Parsed
 							| T.FloatPoint.Parsed
 							| T.FloatScientific.Parsed
@@ -17726,10 +17726,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -18164,10 +18164,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -18384,10 +18384,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -18423,7 +18423,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'clause.import.relative'>
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly names:
-				| V.Text<PythonMap, 'clause.import.wildcard'>
+				| V.Word<'clause.import.wildcard'>
 				| V.Read<PythonMap, 'declaration.import.specifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| '*';
@@ -18542,10 +18542,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -18763,10 +18763,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -18907,10 +18907,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -19127,10 +19127,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -19539,10 +19539,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -19944,10 +19944,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -20076,10 +20076,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -20209,10 +20209,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| V.Text<PythonMap, 'statement.break'>
-				| V.Text<PythonMap, 'statement.continue'>
+				| V.Word<'statement.break'>
+				| V.Word<'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| V.Text<PythonMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
 				| V.Read<PythonMap, 'statement.if'>
@@ -40165,6 +40165,13 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.bytes.multiline': { readonly elements: 'literal.string.text' };
 		readonly 'literal.string.multiline': { readonly elements: 'literal.string.text' };
 		readonly 'literal.string.unicode': { readonly elements: 'literal.string.text' };
+	};
+	readonly words: {
+		readonly 'clause.import.wildcard': V.Word<'clause.import.wildcard'>;
+		readonly 'pattern.wildcard': V.Word<'pattern.wildcard'>;
+		readonly 'statement.break': V.Word<'statement.break'>;
+		readonly 'statement.continue': V.Word<'statement.continue'>;
+		readonly 'statement.empty': V.Word<'statement.empty'>;
 	};
 	readonly onlyTexts: {};
 	readonly refusedWords: {

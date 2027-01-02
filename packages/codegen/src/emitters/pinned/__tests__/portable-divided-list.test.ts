@@ -39,6 +39,8 @@ const emitted = (held: readonly string[], arm: Partial<PortableBuildArm>, texts 
 		slots: { 'declaration.type.enum': { members: { ...slotOf(...held), string: texts }, receiver: slotOf('expression.plain', 'expression.led'), split: { ...slotOf(), scalars: ['number'] } } },
 		viewed: ['declaration.type.enum', 'declaration.constant', 'declaration.method', 'expression.plain', 'expression.led'],
 		textPaths: [],
+		words: {},
+		wordTexts: {},
 		textInputs: [],
 		textValues: [],
 		textKinds: [],

@@ -1,5 +1,5 @@
 import type { LeafLiteral, NodeMarker } from '../index.ts';
-import type { NamedModifiers } from './utils.ts';
+import type { Commented, NamedModifiers } from './utils.ts';
 
 export interface GrammarMap {
 	readonly features: object;
@@ -14,6 +14,7 @@ export interface GrammarMap {
 	readonly tails: object;
 	readonly bareTexts: object;
 	readonly onlyTexts: object;
+	readonly words: object;
 	readonly refusedWords: object;
 	readonly rootRefusedWords: object;
 }
@@ -32,6 +33,7 @@ export interface Contract<F extends object> extends GrammarMap {
 	readonly tails: {};
 	readonly bareTexts: {};
 	readonly onlyTexts: {};
+	readonly words: {};
 	readonly refusedWords: {};
 	readonly rootRefusedWords: {};
 }
@@ -205,7 +207,14 @@ export type Structure<G extends GrammarMap, P extends keyof Paths<G>, A extends 
 export type Read<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> =
 	| Structure<G, P, A>
 	| Valued<G, Paths<G>[P]>
-	| OnlyText<G, P>;
+	| OnlyText<G, P>
+	| G['words'][P & keyof G['words']];
+
+/**
+ * What the portable reader returns for a word: a path that a single token writes, such as `this`. It has no members; `$trivia` holds the comments
+ * written beside the word. `T` is the word's text, for a path that more than one word reads as.
+ */
+export type Word<P extends string, T extends string = never> = Commented<[T] extends [never] ? { readonly $path: P } : { readonly $path: P; readonly $value: T }>;
 
 type Defaults<G extends GrammarMap> = Paths<Contract<G['features']>>;
 
@@ -225,13 +234,17 @@ interface Misfit<P, M> {
 	readonly fitsNoDefault: `${P & string}.${M & string}`;
 }
 
+type Unworded<G extends GrammarMap, O> = O extends { readonly $path: infer P } ? (P extends keyof G['words'] & string ? Text<G, P> : O) : O;
+
+
+
 type FormMisfit<G extends GrammarMap, P extends keyof Defaults<G>, F, N extends string = '$forms'> =
 	F extends Form<PropertyKey, PropertyKey, infer Members, PropertyKey, PropertyKey, PropertyKey>
 		? {
 				readonly [M in keyof Members]-?: M extends keyof Defaults<G>[P]
 					? Within<
-							Element<Exclude<Members[M], undefined>>,
-							M extends keyof G['overrides'][P] ? G['overrides'][P][M] : Element<Defaults<G>[P][M]>
+							Unworded<G, Element<Exclude<Members[M], undefined>>>,
+							M extends keyof G['overrides'][P] ? Unworded<G, G['overrides'][P][M]> : Element<Defaults<G>[P][M]>
 						> extends true
 						? never
 						: Misfit<P, M>
@@ -263,7 +276,7 @@ type MemberMisfit<
 						: Misfit<P, M>
 				: Misfit<P, M>
 			: M extends keyof Defaults<G>[P]
-				? Within<G['overrides'][P][M], Element<Defaults<G>[P][M]>> extends true
+				? Within<Unworded<G, G['overrides'][P][M]>, Element<Defaults<G>[P][M]>> extends true
 					? never
 					: Misfit<P, M>
 				: Misfit<P, M>

@@ -463,7 +463,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -549,7 +549,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -637,7 +637,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -661,7 +661,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly labels:
-				| V.Text<JavaMap, 'clause.case.label.default'>
+				| V.Word<'clause.case.label.default'>
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
 				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
@@ -717,7 +717,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -789,7 +789,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -871,7 +871,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -950,7 +950,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -974,7 +974,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly labels:
-				| V.Text<JavaMap, 'clause.case.label.default'>
+				| V.Word<'clause.case.label.default'>
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
 				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
@@ -1030,7 +1030,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -1102,7 +1102,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1142,7 +1142,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'clause.catch': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
-			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Text<JavaMap, 'pattern.wildcard'> | '_';
+			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Word<'pattern.wildcard'> | '_';
 			readonly statements:
 				| V.Read<JavaMap, 'declaration.module'>
 				| V.Read<JavaMap, 'declaration.type.class'>
@@ -1188,7 +1188,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1217,14 +1217,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.expression.binary.logical.or'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -1297,14 +1297,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -1323,14 +1323,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -1349,14 +1349,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -1423,7 +1423,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1452,14 +1452,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -1519,7 +1519,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1594,7 +1594,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1669,7 +1669,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1744,7 +1744,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1827,7 +1827,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1856,14 +1856,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -1931,7 +1931,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -1960,14 +1960,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2035,7 +2035,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -2064,14 +2064,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2140,7 +2140,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -2226,7 +2226,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -2248,14 +2248,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2274,14 +2274,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2300,14 +2300,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2326,14 +2326,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2361,15 +2361,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2424,7 +2424,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -2453,14 +2453,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2489,15 +2489,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2552,7 +2552,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -2581,14 +2581,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2617,15 +2617,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2680,7 +2680,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -2709,14 +2709,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2745,15 +2745,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2808,7 +2808,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -2837,14 +2837,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -2917,7 +2917,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -2955,15 +2955,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3018,7 +3018,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -3047,14 +3047,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3074,14 +3074,14 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -3101,15 +3101,15 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
-								| V.Text<JavaMap, 'type.primitive.void'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.void'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -3131,14 +3131,14 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -3158,15 +3158,15 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
-							| V.Text<JavaMap, 'type.primitive.void'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.void'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -3241,7 +3241,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -3279,15 +3279,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3342,7 +3342,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -3371,14 +3371,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3398,14 +3398,14 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -3425,15 +3425,15 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
-								| V.Text<JavaMap, 'type.primitive.void'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.void'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -3455,14 +3455,14 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -3482,15 +3482,15 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
-							| V.Text<JavaMap, 'type.primitive.void'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.void'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -3522,15 +3522,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3585,7 +3585,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -3614,14 +3614,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3694,7 +3694,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -3732,15 +3732,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3795,7 +3795,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -3824,14 +3824,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -3851,14 +3851,14 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -3878,15 +3878,15 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
-								| V.Text<JavaMap, 'type.primitive.void'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.void'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -3908,14 +3908,14 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -3935,15 +3935,15 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
-							| V.Text<JavaMap, 'type.primitive.void'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.void'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -3975,15 +3975,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4038,7 +4038,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -4067,14 +4067,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4104,15 +4104,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4167,7 +4167,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -4196,14 +4196,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4233,15 +4233,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4296,7 +4296,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -4325,14 +4325,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4362,15 +4362,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4425,7 +4425,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -4454,14 +4454,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4491,15 +4491,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4554,7 +4554,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -4583,14 +4583,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4620,15 +4620,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4683,7 +4683,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -4712,14 +4712,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4792,7 +4792,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -4830,15 +4830,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4893,7 +4893,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -4922,14 +4922,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -4949,14 +4949,14 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -4976,15 +4976,15 @@ export interface JavaMap extends V.GrammarMap {
 								| V.Read<JavaMap, 'identifier.simple'>
 								| V.Read<JavaMap, 'type.expression.collection.list'>
 								| V.Read<JavaMap, 'type.expression.instantiation'>
-								| V.Text<JavaMap, 'type.primitive.boolean'>
-								| V.Text<JavaMap, 'type.primitive.character'>
-								| V.Text<JavaMap, 'type.primitive.floating.float32'>
-								| V.Text<JavaMap, 'type.primitive.floating.float64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int16'>
-								| V.Text<JavaMap, 'type.primitive.integral.int32'>
-								| V.Text<JavaMap, 'type.primitive.integral.int64'>
-								| V.Text<JavaMap, 'type.primitive.integral.int8'>
-								| V.Text<JavaMap, 'type.primitive.void'>
+								| V.Word<'type.primitive.boolean'>
+								| V.Word<'type.primitive.character'>
+								| V.Word<'type.primitive.floating.float32'>
+								| V.Word<'type.primitive.floating.float64'>
+								| V.Word<'type.primitive.integral.int16'>
+								| V.Word<'type.primitive.integral.int32'>
+								| V.Word<'type.primitive.integral.int64'>
+								| V.Word<'type.primitive.integral.int8'>
+								| V.Word<'type.primitive.void'>
 								| 'boolean'
 								| 'byte'
 								| 'char'
@@ -5006,14 +5006,14 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -5033,15 +5033,15 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'type.expression.collection.list'>
 							| V.Read<JavaMap, 'type.expression.instantiation'>
-							| V.Text<JavaMap, 'type.primitive.boolean'>
-							| V.Text<JavaMap, 'type.primitive.character'>
-							| V.Text<JavaMap, 'type.primitive.floating.float32'>
-							| V.Text<JavaMap, 'type.primitive.floating.float64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int16'>
-							| V.Text<JavaMap, 'type.primitive.integral.int32'>
-							| V.Text<JavaMap, 'type.primitive.integral.int64'>
-							| V.Text<JavaMap, 'type.primitive.integral.int8'>
-							| V.Text<JavaMap, 'type.primitive.void'>
+							| V.Word<'type.primitive.boolean'>
+							| V.Word<'type.primitive.character'>
+							| V.Word<'type.primitive.floating.float32'>
+							| V.Word<'type.primitive.floating.float64'>
+							| V.Word<'type.primitive.integral.int16'>
+							| V.Word<'type.primitive.integral.int32'>
+							| V.Word<'type.primitive.integral.int64'>
+							| V.Word<'type.primitive.integral.int8'>
+							| V.Word<'type.primitive.void'>
 							| 'boolean'
 							| 'byte'
 							| 'char'
@@ -5073,15 +5073,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5136,7 +5136,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -5165,14 +5165,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5202,15 +5202,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5265,7 +5265,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -5294,14 +5294,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5331,15 +5331,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5394,7 +5394,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -5423,14 +5423,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5460,15 +5460,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5523,7 +5523,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -5552,14 +5552,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5589,15 +5589,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5652,7 +5652,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -5681,14 +5681,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5718,15 +5718,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5781,7 +5781,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -5810,14 +5810,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5847,15 +5847,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5910,7 +5910,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -5939,14 +5939,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -5976,15 +5976,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6039,7 +6039,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -6068,14 +6068,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6104,15 +6104,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6167,7 +6167,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -6196,14 +6196,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6232,15 +6232,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6295,7 +6295,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -6324,14 +6324,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6360,15 +6360,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6423,7 +6423,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -6452,14 +6452,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6488,15 +6488,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6551,7 +6551,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -6580,14 +6580,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6645,7 +6645,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -6685,20 +6685,20 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.parameter': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Text<JavaMap, 'pattern.wildcard'> | '_';
+			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Word<'pattern.wildcard'> | '_';
 			readonly type:
 				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6712,20 +6712,20 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.parameter.constant': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Text<JavaMap, 'pattern.wildcard'> | '_';
+			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Word<'pattern.wildcard'> | '_';
 			readonly type:
 				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6747,14 +6747,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6774,14 +6774,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6801,14 +6801,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6827,14 +6827,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6849,14 +6849,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6927,7 +6927,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -6945,14 +6945,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6972,14 +6972,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -6994,14 +6994,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7072,7 +7072,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7090,14 +7090,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7117,14 +7117,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7139,14 +7139,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7217,7 +7217,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7235,14 +7235,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7262,14 +7262,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7284,14 +7284,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7362,7 +7362,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7380,14 +7380,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7408,14 +7408,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7486,7 +7486,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7518,14 +7518,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7596,7 +7596,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7628,14 +7628,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7706,7 +7706,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7738,14 +7738,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7816,7 +7816,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7847,14 +7847,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7926,7 +7926,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -7949,14 +7949,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8028,7 +8028,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -8051,14 +8051,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8130,7 +8130,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -8153,14 +8153,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8232,7 +8232,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -8255,14 +8255,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8322,7 +8322,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -8338,14 +8338,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8384,7 +8384,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.AnnotationTypeElementDeclaration.Parsed
@@ -8424,7 +8424,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.AnnotationTypeElementDeclaration.Parsed
@@ -8464,7 +8464,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.AnnotationTypeElementDeclaration.Parsed
@@ -8504,7 +8504,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.AnnotationTypeElementDeclaration.Parsed
@@ -8525,14 +8525,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8592,7 +8592,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -8608,14 +8608,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8635,14 +8635,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8702,7 +8702,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -8718,14 +8718,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8745,14 +8745,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8812,7 +8812,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.private'>
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -8828,14 +8828,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8855,14 +8855,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8878,20 +8878,20 @@ export interface JavaMap extends V.GrammarMap {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly declarators: V.Read<JavaMap, 'declaration.variable', 'variable_declarator'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Text<JavaMap, 'pattern.wildcard'> | '_';
+			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Word<'pattern.wildcard'> | '_';
 			readonly type:
 				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -8956,7 +8956,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9046,7 +9046,7 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'expression.unary.plus'>
 							| V.Read<JavaMap, 'expression.update.decrement'>
 							| V.Read<JavaMap, 'expression.update.increment'>
-							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'literal.boolean.false'>
 							| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9078,20 +9078,20 @@ export interface JavaMap extends V.GrammarMap {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly declarators: V.Read<JavaMap, 'declaration.variable', 'variable_declarator'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Text<JavaMap, 'pattern.wildcard'> | '_';
+			readonly name: V.Read<JavaMap, 'identifier.simple'> | V.Word<'pattern.wildcard'> | '_';
 			readonly type:
 				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -9156,7 +9156,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9255,7 +9255,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9342,7 +9342,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9429,7 +9429,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9516,7 +9516,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9603,7 +9603,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9690,7 +9690,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9777,7 +9777,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9864,7 +9864,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -9951,7 +9951,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10038,7 +10038,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10125,7 +10125,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10212,7 +10212,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10294,7 +10294,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10373,7 +10373,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10454,7 +10454,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10533,7 +10533,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10615,7 +10615,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10694,7 +10694,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10776,7 +10776,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10855,7 +10855,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -10937,7 +10937,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11016,7 +11016,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11098,7 +11098,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11177,7 +11177,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11259,7 +11259,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11338,7 +11338,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11420,7 +11420,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11499,7 +11499,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11581,7 +11581,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11660,7 +11660,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11742,7 +11742,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11821,7 +11821,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11903,7 +11903,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -11982,7 +11982,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12064,7 +12064,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12143,7 +12143,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12225,7 +12225,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12304,7 +12304,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12386,7 +12386,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12465,7 +12465,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12547,7 +12547,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12626,7 +12626,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12708,7 +12708,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12787,7 +12787,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12869,7 +12869,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -12948,7 +12948,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13030,7 +13030,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13062,14 +13062,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -13137,7 +13137,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13216,7 +13216,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13298,7 +13298,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13377,7 +13377,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13459,7 +13459,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13538,7 +13538,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13620,7 +13620,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13644,9 +13644,9 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly callee:
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
-				| V.Text<JavaMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| 'super'
 				| 'this';
 			readonly typeArguments:
@@ -13655,14 +13655,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Read<JavaMap, 'type.wildcard'>
 				| 'boolean'
 				| 'byte'
@@ -13677,13 +13677,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly explicit_constructor_invocation_unqualified: V.Form<
 					'arguments',
 					never,
-					{
-						readonly callee:
-							| V.Text<JavaMap, 'identifier.receiver'>
-							| V.Text<JavaMap, 'identifier.super'>
-							| 'super'
-							| 'this';
-					}
+					{ readonly callee: V.Word<'identifier.receiver'> | V.Word<'identifier.super'> | 'super' | 'this' }
 				>;
 				readonly method_invocation: V.Form<
 					'arguments',
@@ -13749,7 +13743,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13777,14 +13771,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -13855,7 +13849,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.type.interface.protected.internal'>
 				| V.Read<JavaMap, 'declaration.type.interface.public'>
 				| V.Read<JavaMap, 'statement.block'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| ';'
 				| T.AnnotationTypeDeclaration.Parsed
 				| T.ClassDeclaration.Parsed
@@ -13880,7 +13874,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -13909,14 +13903,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Read<JavaMap, 'type.wildcard'>
 				| 'boolean'
 				| 'byte'
@@ -13985,7 +13979,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14018,14 +14012,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Read<JavaMap, 'type.wildcard'>
 				| 'boolean'
 				| 'byte'
@@ -14085,7 +14079,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14135,7 +14129,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14165,14 +14159,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.expression.binary.logical.and'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -14246,7 +14240,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14325,7 +14319,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14353,14 +14347,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -14434,7 +14428,7 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'expression.unary.plus'>
 							| V.Read<JavaMap, 'expression.update.decrement'>
 							| V.Read<JavaMap, 'expression.update.increment'>
-							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'literal.boolean.false'>
 							| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14522,7 +14516,7 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'expression.unary.plus'>
 							| V.Read<JavaMap, 'expression.update.decrement'>
 							| V.Read<JavaMap, 'expression.update.increment'>
-							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'literal.boolean.false'>
 							| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14611,7 +14605,7 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'expression.unary.plus'>
 							| V.Read<JavaMap, 'expression.update.decrement'>
 							| V.Read<JavaMap, 'expression.update.increment'>
-							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'literal.boolean.false'>
 							| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14696,7 +14690,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14775,7 +14769,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14854,7 +14848,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -14936,7 +14930,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15018,7 +15012,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15094,7 +15088,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -15139,9 +15133,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
-				| V.Text<JavaMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
@@ -15165,9 +15159,9 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly property:
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
-				| V.Text<JavaMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| 'super'
 				| 'this';
 			readonly $forms: V.Form<'object' | 'property'>;
@@ -15190,9 +15184,9 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'expression.member_reference'>
 							| V.Read<JavaMap, 'expression.parenthesized'>
 							| V.Read<JavaMap, 'expression.subscript'>
-							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<JavaMap, 'identifier.simple'>
-							| V.Text<JavaMap, 'identifier.super'>
+							| V.Word<'identifier.super'>
 							| V.Read<JavaMap, 'literal.boolean.false'>
 							| V.Read<JavaMap, 'literal.boolean.true'>
 							| V.Read<JavaMap, 'literal.character'>
@@ -15236,9 +15230,9 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'expression.member_reference'>
 							| V.Read<JavaMap, 'expression.parenthesized'>
 							| V.Read<JavaMap, 'expression.subscript'>
-							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<JavaMap, 'identifier.simple'>
-							| V.Text<JavaMap, 'identifier.super'>
+							| V.Word<'identifier.super'>
 							| V.Read<JavaMap, 'literal.boolean.false'>
 							| V.Read<JavaMap, 'literal.boolean.true'>
 							| V.Read<JavaMap, 'literal.character'>
@@ -15292,7 +15286,7 @@ export interface JavaMap extends V.GrammarMap {
 							| V.Read<JavaMap, 'expression.member_reference'>
 							| V.Read<JavaMap, 'expression.parenthesized'>
 							| V.Read<JavaMap, 'expression.subscript'>
-							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Word<'identifier.receiver'>
 							| V.Read<JavaMap, 'identifier.simple'>
 							| V.Read<JavaMap, 'literal.boolean.false'>
 							| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15347,9 +15341,9 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
-				| V.Text<JavaMap, 'identifier.super'>
+				| V.Word<'identifier.super'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
@@ -15368,14 +15362,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -15397,14 +15391,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Read<JavaMap, 'type.wildcard'>
 				| 'boolean'
 				| 'byte'
@@ -15473,7 +15467,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15555,7 +15549,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15592,7 +15586,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15675,7 +15669,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15757,7 +15751,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15838,7 +15832,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -15920,7 +15914,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16002,7 +15996,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16084,7 +16078,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16166,7 +16160,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16247,7 +16241,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16329,7 +16323,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16431,7 +16425,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -16498,15 +16492,15 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -16599,14 +16593,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -16625,14 +16619,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -16648,7 +16642,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'pattern.declaration.variable'>
 				| V.Read<JavaMap, 'pattern.declaration.variable.constant'>
 				| V.Read<JavaMap, 'pattern.expression.call.construct'>
-				| V.Text<JavaMap, 'pattern.wildcard'>
+				| V.Word<'pattern.wildcard'>
 				| '_';
 			readonly type: V.Read<JavaMap, 'identifier.simple'> | V.Read<JavaMap, 'type.expression.instantiation'>;
 			readonly $forms: V.Form<'arguments' | 'type'>;
@@ -16713,7 +16707,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16792,7 +16786,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -16863,7 +16857,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -16944,7 +16938,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -17022,7 +17016,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17091,7 +17085,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17175,7 +17169,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17247,7 +17241,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17326,7 +17320,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -17408,7 +17402,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -17515,7 +17509,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17626,7 +17620,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17708,7 +17702,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -17776,7 +17770,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17852,7 +17846,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17923,7 +17917,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -17998,7 +17992,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -18080,7 +18074,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -18164,7 +18158,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -18246,7 +18240,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -18317,7 +18311,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -18386,7 +18380,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
 				| V.Read<JavaMap, 'statement.continue'>
-				| V.Text<JavaMap, 'statement.empty'>
+				| V.Word<'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
 				| V.Read<JavaMap, 'statement.import'>
 				| V.Read<JavaMap, 'statement.import.module'>
@@ -18418,14 +18412,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -18502,7 +18496,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.unary.plus'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
-				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Word<'identifier.receiver'>
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
@@ -18538,14 +18532,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -18562,14 +18556,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -18587,14 +18581,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'identifier.simple'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -18613,14 +18607,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| V.Read<JavaMap, 'type.wildcard'>
 				| 'boolean'
 				| 'byte'
@@ -18673,14 +18667,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -18695,14 +18689,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'type.element.attributed'>
 				| V.Read<JavaMap, 'type.expression.collection.list'>
 				| V.Read<JavaMap, 'type.expression.instantiation'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Word<'type.primitive.boolean'>
+				| V.Word<'type.primitive.character'>
+				| V.Word<'type.primitive.floating.float32'>
+				| V.Word<'type.primitive.floating.float64'>
+				| V.Word<'type.primitive.integral.int16'>
+				| V.Word<'type.primitive.integral.int32'>
+				| V.Word<'type.primitive.integral.int64'>
+				| V.Word<'type.primitive.integral.int8'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -32463,6 +32457,22 @@ export interface JavaMap extends V.GrammarMap {
 		};
 	};
 	readonly bareTexts: {};
+	readonly words: {
+		readonly 'clause.case.label.default': V.Word<'clause.case.label.default'>;
+		readonly 'identifier.receiver': V.Word<'identifier.receiver'>;
+		readonly 'identifier.super': V.Word<'identifier.super'>;
+		readonly 'pattern.wildcard': V.Word<'pattern.wildcard'>;
+		readonly 'statement.empty': V.Word<'statement.empty'>;
+		readonly 'type.primitive.boolean': V.Word<'type.primitive.boolean'>;
+		readonly 'type.primitive.character': V.Word<'type.primitive.character'>;
+		readonly 'type.primitive.floating.float32': V.Word<'type.primitive.floating.float32'>;
+		readonly 'type.primitive.floating.float64': V.Word<'type.primitive.floating.float64'>;
+		readonly 'type.primitive.integral.int16': V.Word<'type.primitive.integral.int16'>;
+		readonly 'type.primitive.integral.int32': V.Word<'type.primitive.integral.int32'>;
+		readonly 'type.primitive.integral.int64': V.Word<'type.primitive.integral.int64'>;
+		readonly 'type.primitive.integral.int8': V.Word<'type.primitive.integral.int8'>;
+		readonly 'type.primitive.void': V.Word<'type.primitive.void'>;
+	};
 	readonly onlyTexts: {};
 	readonly refusedWords: {
 		readonly 'argument.named': { readonly parameter: Words0; readonly value: Words1 };

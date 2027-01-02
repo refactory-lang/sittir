@@ -10,6 +10,7 @@ import type {
 	StatedInput,
 	StatedLeaf,
 	StructureInput,
+	StructureTrivia,
 	TailInput,
 	Text,
 	WrappedBuild
@@ -47,6 +48,7 @@ import {
 	commentLines,
 	commentedAround,
 	commentedBuild,
+	commentedText,
 	counted,
 	decimalSpelling,
 	holdsNone,
@@ -949,6 +951,10 @@ type _I3 =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I4 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
@@ -1159,6 +1165,10 @@ type _I4 =
 	  >
 	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I5 =
+	| {
+			readonly $path: 'statement.break' | 'statement.continue' | 'statement.empty';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -3524,6 +3534,10 @@ type _I19 =
 	| ArmInput<TailInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
 	| NodeInput<PythonMap, 'pattern.element.spread.map'>;
 type _I20 =
+	| {
+			readonly $path: 'statement.break' | 'statement.continue' | 'statement.empty';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -7310,6 +7324,10 @@ type _I42 =
 	| TailInput<PythonMap, 'literal.string.text', 'text'>
 	| NodeInput<PythonMap, 'literal.string.text'>;
 type _I43 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
@@ -7695,6 +7713,10 @@ type _I47 =
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I48 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
@@ -7891,6 +7913,10 @@ type _I48 =
 	  >
 	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I49 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
 	| bigint
@@ -8093,6 +8119,10 @@ type _I50 =
 	| ArmInput<PathInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| NodeInput<PythonMap, 'pattern.element.struct.field'>;
 type _I51 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -8183,6 +8213,10 @@ type _I51 =
 			readonly $value: bigint;
 	  };
 type _I52 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -8404,6 +8438,10 @@ type _I53 =
 			pattern_element_spread_map$303$Slots
 	  >;
 type _I54 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -8518,6 +8556,10 @@ type _I54 =
 			readonly $value: bigint;
 	  };
 type _I55 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -8751,6 +8793,10 @@ type _I55 =
 	  >
 	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I56 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -8968,6 +9014,10 @@ type _I56 =
 	  >
 	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I57 =
+	| {
+			readonly $path: 'pattern.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -9158,6 +9208,10 @@ type _I58 =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I59 =
+	| {
+			readonly $path: 'statement.break' | 'statement.continue' | 'statement.empty';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -9756,6 +9810,10 @@ type _I61 =
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| NodeInput<PythonMap, 'identifier.qualified'>;
 type _I62 =
+	| {
+			readonly $path: 'clause.import.wildcard';
+			readonly $trivia?: StructureTrivia;
+	  }
 	| '*'
 	| Text<PythonMap, 'clause.import.wildcard'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
@@ -11036,17 +11094,21 @@ type statement_exec$Slots = {
 	readonly locals: statement_exec$180_locals$Item;
 };
 type statement_if$Slots = {
-	readonly alternative: statement_if$159_alternative$1$Item;
+	readonly alternative: statement_if$159_alternative$1$Item | statement_if$159_alternative$only$Item;
 	readonly condition: statement_if$159_condition$Item;
 	readonly statements: statement_if$159_statements$Item;
 };
 type statement_if$159_160$Slots = {
-	readonly alternative: statement_if$159_alternative$1$Item | statement_if$160_alternative$1$Item;
+	readonly alternative:
+		| statement_if$159_alternative$1$Item
+		| statement_if$159_alternative$only$Item
+		| statement_if$160_alternative$1$Item
+		| statement_if$160_alternative$only$Item;
 	readonly condition: statement_if$159_condition$Item | statement_if$160_condition$Item;
 	readonly statements: statement_if$159_statements$Item | statement_if$160_statements$Item;
 };
 type statement_if$160$Slots = {
-	readonly alternative: statement_if$160_alternative$1$Item;
+	readonly alternative: statement_if$160_alternative$1$Item | statement_if$160_alternative$only$Item;
 	readonly condition: statement_if$160_condition$Item;
 	readonly statements: statement_if$160_statements$Item;
 };
@@ -12411,6 +12473,12 @@ const clause_case_match$164_pattern = (value: clause_case_match$Slots['pattern']
 		return unseated('clause.case.match.pattern', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.pattern', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return clause_case_match$164_pattern('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -12634,6 +12702,30 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.match.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, clause_case_match$164_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return clause_case_match$164_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return clause_case_match$164_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return clause_case_match$164_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -13558,6 +13650,30 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.statements', value);
 	if (standsBeside(value)) return commentedAround(value, clause_catch$168_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return clause_catch$168_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return clause_catch$168_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return clause_catch$168_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -17198,6 +17314,30 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_function$173_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_function$173_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_function$173_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_function$173_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -18324,6 +18464,30 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_function$337_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_function$337_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_function$337_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_function$337_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -19473,6 +19637,30 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_function$382_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_function$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_function$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_function$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -20368,6 +20556,30 @@ const declaration_member_accessor_getter$382_statements = (
 		return unbuilt('declaration.member.accessor.getter.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_accessor_getter$382_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_accessor_getter$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_accessor_getter$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_accessor_getter$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -21850,6 +22062,30 @@ const declaration_member_accessor_setter$382_statements = (
 		return unbuilt('declaration.member.accessor.setter.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_accessor_setter$382_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_accessor_setter$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_accessor_setter$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_accessor_setter$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -22985,6 +23221,30 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_constructor$337_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_constructor$337_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_constructor$337_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_constructor$337_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -24143,6 +24403,30 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method$382_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -25297,6 +25581,30 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.class.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_class$382_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method_class$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method_class$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method_class$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -26490,6 +26798,30 @@ const declaration_member_method_class_private_name$382_statements = (
 			commentNodes,
 			isStructure
 		);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method_class_private_name$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method_class_private_name$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method_class_private_name$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -27673,6 +28005,30 @@ const declaration_member_method_private_name$382_statements = (
 			commentNodes,
 			isStructure
 		);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method_private_name$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method_private_name$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method_private_name$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -28849,6 +29205,30 @@ const declaration_member_method_special$382$1_statements = (
 		return unbuilt('declaration.member.method.special.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_special$382$1_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method_special$382$1_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method_special$382$1_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method_special$382$1_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -30025,6 +30405,30 @@ const declaration_member_method_special$382_statements = (
 		return unbuilt('declaration.member.method.special.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_special$382_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method_special$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method_special$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method_special$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -31191,6 +31595,30 @@ const declaration_member_method_static$382_statements = (
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_member_method_static$382_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method_static$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method_static$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method_static$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -32384,6 +32812,30 @@ const declaration_member_method_static_private_name$382_statements = (
 			commentNodes,
 			isStructure
 		);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_member_method_static_private_name$382_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_member_method_static_private_name$382_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_member_method_static_private_name$382_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -34774,6 +35226,30 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.members', value);
 	if (standsBeside(value))
 		return commentedAround(value, declaration_type_class$182_members$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return declaration_type_class$182_members('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return declaration_type_class$182_members('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return declaration_type_class$182_members('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -71349,6 +71825,30 @@ const file$136_statements = (value: file$Slots['statements']) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('file.statements', value);
 	if (standsBeside(value)) return commentedAround(value, file$136_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return file$136_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return file$136_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return file$136_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -73420,6 +73920,12 @@ const pattern_declaration_variable$193_pattern = (value: pattern_declaration_var
 		return unseated('pattern.declaration.variable.pattern', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.pattern', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return pattern_declaration_variable$193_pattern('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -73757,6 +74263,12 @@ const pattern_element_pair$196_value = (value: pattern_element_pair$Slots['value
 		return unseated('pattern.element.pair.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.pair.value', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return pattern_element_pair$196_value('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -74075,6 +74587,11 @@ const pattern_element_struct_field$197_pattern = (value: pattern_element_struct_
 		return unseated('pattern.element.struct.field.pattern', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.pattern', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined) return commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard');
+		return pattern_element_struct_field$197_pattern('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -74505,6 +75022,11 @@ const pattern_expression_binary_logical_or$194_patterns = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('pattern.expression.binary.logical.or.patterns', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined) return commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard');
+		return pattern_expression_binary_logical_or$194_patterns('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -74687,6 +75209,12 @@ const pattern_expression_call_construct$198_arguments = (
 		return unseated('pattern.expression.call.construct.arguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.call.construct.arguments', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return pattern_expression_call_construct$198_arguments('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -74893,6 +75421,18 @@ const pattern_expression_collection_list$205_elements$item = (
 		return unseated('pattern.expression.collection.list.elements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.collection.list.elements', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return commentedText(
+				value,
+				'_',
+				pattern_expression_collection_list$205_elements$item$again,
+				commentNodes,
+				isStructure
+			);
+		return pattern_expression_collection_list$205_elements$item('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -74920,6 +75460,8 @@ const pattern_expression_collection_list$205_elements$item = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
+const pattern_expression_collection_list$205_elements$item$again: SeatAgain = (value) =>
+	pattern_expression_collection_list$205_elements$item(value);
 type pattern_expression_collection_list$205_elements$kind$Item =
 	| _I51
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
@@ -74941,6 +75483,9 @@ const pattern_expression_collection_list$205_elements$kind = (
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'pattern.wildcard') {
+		return pattern_expression_collection_list$205_elements$kind('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -75043,6 +75588,12 @@ const pattern_expression_collection_list$323_elements$item = (
 		return unseated('pattern.expression.collection.list.elements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.collection.list.elements', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return pattern_expression_collection_list$323_elements$item('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -75271,6 +75822,18 @@ const pattern_expression_collection_tuple$204_elements$item = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('pattern.expression.collection.tuple.elements', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return commentedText(
+				value,
+				'_',
+				pattern_expression_collection_tuple$204_elements$item$again,
+				commentNodes,
+				isStructure
+			);
+		return pattern_expression_collection_tuple$204_elements$item('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -75298,6 +75861,8 @@ const pattern_expression_collection_tuple$204_elements$item = (
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
 	}
 };
+const pattern_expression_collection_tuple$204_elements$item$again: SeatAgain = (value) =>
+	pattern_expression_collection_tuple$204_elements$item(value);
 type pattern_expression_collection_tuple$204_elements$kind$Item =
 	| _I51
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
@@ -75319,6 +75884,9 @@ const pattern_expression_collection_tuple$204_elements$kind = (
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'pattern.wildcard') {
+		return pattern_expression_collection_tuple$204_elements$kind('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -75422,6 +75990,12 @@ const pattern_expression_collection_tuple$324_elements$item = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('pattern.expression.collection.tuple.elements', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return pattern_expression_collection_tuple$324_elements$item('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -75594,6 +76168,18 @@ const pattern_expression_collection_tuple_bare$223_elements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return commentedText(
+				value,
+				'_',
+				pattern_expression_collection_tuple_bare$223_elements$again,
+				commentNodes,
+				isStructure
+			);
+		return pattern_expression_collection_tuple_bare$223_elements('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -75621,6 +76207,8 @@ const pattern_expression_collection_tuple_bare$223_elements = (
 			return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
 	}
 };
+const pattern_expression_collection_tuple_bare$223_elements$again: SeatAgain = (value) =>
+	pattern_expression_collection_tuple_bare$223_elements(value);
 type pattern_expression_collection_tuple_bare$223_elements$kind$Item =
 	| _I54
 	| PythonMap['narrowings']['pattern.expression.collection.tuple.bare']['elements']['pattern.element.spread'];
@@ -75642,6 +76230,9 @@ const pattern_expression_collection_tuple_bare$223_elements$kind = (
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'pattern.wildcard') {
+		return pattern_expression_collection_tuple_bare$223_elements$kind('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -75745,6 +76336,12 @@ const pattern_expression_collection_tuple_bare$282_elements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('pattern.expression.collection.tuple.bare.elements', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return pattern_expression_collection_tuple_bare$282_elements('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -75934,6 +76531,12 @@ const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_
 		return unseated('pattern.expression.parenthesized.pattern', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.parenthesized.pattern', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return b.casePattern(b.simplePattern(commentedBuild(289, value, commentNodes, isStructure, 'pattern.wildcard')));
+		return pattern_expression_parenthesized$325_pattern('_');
+	}
 	switch (value.$path) {
 		case 'qualified':
 		case 'identifier.qualified':
@@ -76095,6 +76698,12 @@ const pattern_expression_parenthesized$336_pattern = (value: pattern_expression_
 		return unseated('pattern.expression.parenthesized.pattern', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.expression.parenthesized.pattern', value);
+	if (value.$path === 'pattern.wildcard') {
+		refuseUnheld('pattern.wildcard', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, '_', pattern_expression_parenthesized$336_pattern$again, commentNodes, isStructure);
+		return pattern_expression_parenthesized$336_pattern('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -76119,6 +76728,8 @@ const pattern_expression_parenthesized$336_pattern = (value: pattern_expression_
 			return unbuilt('pattern.expression.parenthesized.pattern', value);
 	}
 };
+const pattern_expression_parenthesized$336_pattern$again: SeatAgain = (value) =>
+	pattern_expression_parenthesized$336_pattern(value);
 type pattern_expression_parenthesized$336_pattern$kind$Item = _I57;
 const pattern_expression_parenthesized$336_pattern$kind = (
 	value: pattern_expression_parenthesized$Slots['pattern']
@@ -76138,6 +76749,9 @@ const pattern_expression_parenthesized$336_pattern$kind = (
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
+	if (value.$path === 'pattern.wildcard') {
+		return pattern_expression_parenthesized$336_pattern$kind('_');
+	}
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
@@ -77812,6 +78426,30 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_if$159_alternative$1$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_if$159_alternative$1('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_if$159_alternative$1('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_if$159_alternative$1('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -78368,15 +79006,38 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 	}
 };
 const statement_if$159_alternative$1$again: SeatAgain = (value) => statement_if$159_alternative$1(value);
+type statement_if$159_alternative$only$Item = {
+	readonly $path: 'statement.break' | 'statement.continue' | 'statement.empty';
+	readonly $trivia?: StructureTrivia;
+};
 const statement_if$159_alternative$only = (
 	value: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$159_160$Slots>['alternative']
 ) => {
 	if (!listed(value) || value.length !== 1) return undefined;
-	const item: statement_if$159_160$Slots['alternative'] | undefined = value[0];
+	const item: statement_if$159_160$Slots['alternative'] | statement_if$159_160$Slots['alternative'] | undefined =
+		value[0];
 	if (item === null || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
 		if (seated(item, [160])) return item;
 		return undefined;
+	}
+	if (item.$path === 'statement.break') {
+		refuseUnheld('statement.break', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, ['break'], statement_if$159_alternative$only$again, commentNodes, isStructure);
+		return statement_if$159_alternative$only(['break']);
+	}
+	if (item.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, ['continue'], statement_if$159_alternative$only$again, commentNodes, isStructure);
+		return statement_if$159_alternative$only(['continue']);
+	}
+	if (item.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, ['pass'], statement_if$159_alternative$only$again, commentNodes, isStructure);
+		return statement_if$159_alternative$only(['pass']);
 	}
 	switch (item.$path) {
 		case 'if':
@@ -78386,6 +79047,7 @@ const statement_if$159_alternative$only = (
 			return undefined;
 	}
 };
+const statement_if$159_alternative$only$again: SeatAgain = (value) => statement_if$159_alternative$only(value);
 type statement_if$159_condition$Item = _I1;
 const statement_if$159_condition = (value: statement_if$159_160$Slots['condition']) => {
 	if (typeof value === 'string') {
@@ -78754,6 +79416,30 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
 	if (standsBeside(value)) return commentedAround(value, statement_if$159_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_if$159_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_if$159_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_if$159_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -79390,6 +80076,30 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_if$160_alternative$1$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_if$160_alternative$1('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_if$160_alternative$1('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_if$160_alternative$1('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -79946,15 +80656,38 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 	}
 };
 const statement_if$160_alternative$1$again: SeatAgain = (value) => statement_if$160_alternative$1(value);
+type statement_if$160_alternative$only$Item = {
+	readonly $path: 'statement.break' | 'statement.continue' | 'statement.empty';
+	readonly $trivia?: StructureTrivia;
+};
 const statement_if$160_alternative$only = (
 	value: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$159_160$Slots>['alternative']
 ) => {
 	if (!listed(value) || value.length !== 1) return undefined;
-	const item: statement_if$159_160$Slots['alternative'] | undefined = value[0];
+	const item: statement_if$159_160$Slots['alternative'] | statement_if$159_160$Slots['alternative'] | undefined =
+		value[0];
 	if (item === null || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
 		if (seated(item, [160])) return item;
 		return undefined;
+	}
+	if (item.$path === 'statement.break') {
+		refuseUnheld('statement.break', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, ['break'], statement_if$160_alternative$only$again, commentNodes, isStructure);
+		return statement_if$160_alternative$only(['break']);
+	}
+	if (item.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, ['continue'], statement_if$160_alternative$only$again, commentNodes, isStructure);
+		return statement_if$160_alternative$only(['continue']);
+	}
+	if (item.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', item);
+		if (item.$trivia !== undefined)
+			return commentedText(item, ['pass'], statement_if$160_alternative$only$again, commentNodes, isStructure);
+		return statement_if$160_alternative$only(['pass']);
 	}
 	switch (item.$path) {
 		case 'if':
@@ -79964,6 +80697,7 @@ const statement_if$160_alternative$only = (
 			return undefined;
 	}
 };
+const statement_if$160_alternative$only$again: SeatAgain = (value) => statement_if$160_alternative$only(value);
 type statement_if$160_condition$Item = _I1;
 const statement_if$160_condition = (value: statement_if$159_160$Slots['condition']) => {
 	if (typeof value === 'string') {
@@ -80332,6 +81066,30 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
 	if (standsBeside(value)) return commentedAround(value, statement_if$160_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_if$160_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_if$160_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_if$160_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -80954,6 +81712,12 @@ const statement_import_from$143_names = (value: statement_import_from$Slots['nam
 		return unseated('statement.import.from.names', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.from.names', value);
+	if (value.$path === 'clause.import.wildcard') {
+		refuseUnheld('clause.import.wildcard', value);
+		if (value.$trivia !== undefined)
+			return commentedBuild(146, value, commentNodes, isStructure, 'clause.import.wildcard');
+		return statement_import_from$143_names('*');
+	}
 	switch (value.$path) {
 		case 'specifier':
 		case 'declaration.import.specifier':
@@ -80978,6 +81742,12 @@ const statement_import_from$143_names$item = (value: statement_import_from$Slots
 		return unseated('statement.import.from.names', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.from.names', value);
+	if (value.$path === 'clause.import.wildcard') {
+		refuseUnheld('clause.import.wildcard', value);
+		if (value.$trivia !== undefined)
+			return commentedText(value, '*', statement_import_from$143_names$item$again, commentNodes, isStructure);
+		return statement_import_from$143_names$item('*');
+	}
 	switch (value.$path) {
 		case 'specifier':
 		case 'declaration.import.specifier':
@@ -80989,6 +81759,7 @@ const statement_import_from$143_names$item = (value: statement_import_from$Slots
 			return unbuilt('statement.import.from.names', value);
 	}
 };
+const statement_import_from$143_names$item$again: SeatAgain = (value) => statement_import_from$143_names$item(value);
 type statement_import_future$142_names$item$Item = _I63;
 const statement_import_future$142_names$item = (value: statement_import_future$Slots['names']) => {
 	if (typeof value === 'string') {
@@ -81095,6 +81866,30 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_for_each$165_alternative$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_loop_for_each$165_alternative('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_loop_for_each$165_alternative('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_loop_for_each$165_alternative('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -82024,6 +82819,30 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_for_each$165_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_loop_for_each$165_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_loop_for_each$165_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_loop_for_each$165_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -82709,6 +83528,30 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_while$166_alternative$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_loop_while$166_alternative('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_loop_while$166_alternative('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_loop_while$166_alternative('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -83634,6 +84477,30 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_loop_while$166_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_loop_while$166_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_loop_while$166_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_loop_while$166_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -85518,6 +86385,30 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 	if (value === null || typeof value !== 'object') return unbuilt('statement.resource.statements', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_resource$170_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_resource$170_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_resource$170_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_resource$170_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -87027,6 +87918,30 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.alternative', value);
 	if (standsBeside(value))
 		return commentedAround(value, statement_try$167_alternative$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_try$167_alternative('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_try$167_alternative('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_try$167_alternative('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -87662,6 +88577,30 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.finalizer', value);
 	if (standsBeside(value)) return commentedAround(value, statement_try$167_finalizer$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_try$167_finalizer('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_try$167_finalizer('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_try$167_finalizer('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -88319,6 +89258,30 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.statements', value);
 	if (standsBeside(value)) return commentedAround(value, statement_try$167_statements$again, commentNodes, isStructure);
+	if (value.$path === 'statement.break') {
+		refuseUnheld('statement.break', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(157, value, commentNodes, isStructure, 'statement.break'))
+			);
+		return statement_try$167_statements('break');
+	}
+	if (value.$path === 'statement.continue') {
+		refuseUnheld('statement.continue', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(158, value, commentNodes, isStructure, 'statement.continue'))
+			);
+		return statement_try$167_statements('continue');
+	}
+	if (value.$path === 'statement.empty') {
+		refuseUnheld('statement.empty', value);
+		if (value.$trivia !== undefined)
+			return b.simpleStatements(
+				b.simpleStatementsElements(commentedBuild(156, value, commentNodes, isStructure, 'statement.empty'))
+			);
+		return statement_try$167_statements('pass');
+	}
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -96292,7 +97255,7 @@ const statement_import_from$143$body = (
 		content:
 			!holdsNone('statement.import.from.names', names$first, input.names ?? []) &&
 			names$rest.length === 0 &&
-			sitsIn(names$first, ['clause.import.wildcard'], ['*', 146])
+			sitsIn(names$first, ['clause.import.wildcard', 'clause.import.wildcard'], ['*', 146])
 				? statement_import_from$143_names(names$first)
 				: b.importList(
 						...atLeast('statement.import.from.names', 1, (input.names ?? []).map(statement_import_from$143_names$item))

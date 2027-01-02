@@ -1,3 +1,4 @@
+import { WordLiteral } from './leaf-literal.ts';
 import type { AnyUntypedNode, NodeTrivia, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@semmetree/types';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { refuseArenaEntries, sideEntryOf, type Arena } from './built-arena.ts';
@@ -59,6 +60,7 @@ export function writePlacedSides(leaf: LeafLiteral, place: LeafPlace, sides: Tri
 	const handle = leaf[HANDLE]!;
 	const entries = entriesBeside(leaf, sides);
 	if (handle.arena !== undefined) handle.arena.writePlacedSides(place, wireSides(handle.arena, entries as NodeTrivia));
+	else if (leaf instanceof WordLiteral) objectsOf(handle).writeWordSides(place, entries as never);
 	else objectsOf(handle).writePlacedSides(place, entries);
 }
 

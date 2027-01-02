@@ -73,6 +73,8 @@ export class LeafLiteral {
 	}
 }
 
+export class WordLiteral extends LeafLiteral {}
+
 export function leafLiteral(type: number, text: string, handle: EngineHandle | undefined = currentHandle()): LeafLiteral {
 	return new LeafLiteral(type, text, handle);
 }

@@ -6,6 +6,7 @@ import type { KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts
 import type { NodeMap } from '../../../compiler/types.ts';
 import { exactReadsOf, exactSetsOf, type ExactReads, type ExactSlots } from './exact.ts';
 import { emitGrammarMap, type GrammarMapOutput } from './grammar-map.ts';
+import type { WordType } from './id-paths.ts';
 
 export interface PortableMapInput {
 	readonly routes: GrammarRoutes;
@@ -21,6 +22,7 @@ export interface PortableMapInput {
 	readonly totalIntegerReads: ReadonlySet<number>;
 	readonly freeTextClosedBy: ReadonlyMap<ReadEntry, readonly string[]>;
 	readonly modifiers: ReadonlyMap<string, readonly string[]>;
+	readonly words: ReadonlyMap<string, WordType>;
 }
 
 export interface PortableMapOutput extends GrammarMapOutput {

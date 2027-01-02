@@ -1,4 +1,5 @@
 import { dataOf } from './handle.ts';
+import { WordLiteral } from './leaf-literal.ts';
 import { TREE } from './tree-token.ts';
 
 const vacant = (): undefined => undefined;
@@ -30,7 +31,7 @@ function keepLayouts(layouts: object[], root: object, kept: ((shell: object) => 
 		}
 		if (typeof value !== 'object' || value === null || Object.hasOwn(value, TREE)) continue;
 		const kind = unkeptKind(layouts, value);
-		if (kind === undefined) continue;
+		if (kind === undefined || value instanceof WordLiteral) continue;
 		const shell = layoutShell(value);
 		layouts[kind] = shell;
 		kept?.(shell);

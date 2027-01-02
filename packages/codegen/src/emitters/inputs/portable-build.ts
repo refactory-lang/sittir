@@ -37,6 +37,8 @@ export interface PortableEmitInput<Table> {
 	readonly textValues: readonly string[];
 	readonly textKinds: readonly string[];
 	readonly vocabularyPaths: readonly string[];
+	readonly words: Readonly<Record<number, string>>;
+	readonly wordTexts: Readonly<Record<number, string>>;
 	readonly holes: readonly (readonly [holder: number, key: string])[];
 	readonly readsEmptyWhenAbsent?: Readonly<Record<string, readonly string[]>>;
 	readonly lackedLists?: Readonly<Record<string, Readonly<Record<string, string | null>>>>;

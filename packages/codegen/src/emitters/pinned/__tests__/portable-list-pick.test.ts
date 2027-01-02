@@ -49,6 +49,8 @@ const pickIn = (...arms: readonly PortableBuildArm[]): string => {
 		slots: { [PATH]: { initializers: { paths, texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] } } },
 		viewed: [PATH, ...paths],
 		textPaths: [],
+		words: {},
+		wordTexts: {},
 		textInputs: [],
 		textValues: [],
 		textKinds: [],

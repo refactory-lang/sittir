@@ -14,6 +14,8 @@ import {
 	heldItems,
 	integerFrom,
 	isNode,
+	isWord,
+	isWordValue,
 	joinedText,
 	kept,
 	keptWhole,
@@ -37,7 +39,8 @@ import {
 	valueKind,
 	valueText,
 	withHeld,
-	withRead
+	withRead,
+	worded
 } from '@semmetree/common/portable/utils';
 import {
 	fixedText,
@@ -759,6 +762,17 @@ const kinds23 = (kind: number): any => {
 };
 const kinds24 = (kind: number): any => {
 	switch (kind) {
+		case 284:
+		case 285:
+		case 448:
+		case 449:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds25 = (kind: number): any => {
+	switch (kind) {
 		case 1:
 		case 117:
 		case 135:
@@ -876,7 +890,38 @@ const kinds24 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds25 = (kind: number): any => {
+const kinds26 = (kind: number): any => {
+	switch (kind) {
+		case 232:
+		case 284:
+		case 285:
+		case 448:
+		case 449:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds27 = (kind: number): any => {
+	switch (kind) {
+		case 39:
+		case 58:
+		case 59:
+		case 60:
+		case 61:
+		case 62:
+		case 63:
+		case 72:
+		case 127:
+		case 128:
+		case 129:
+		case 555:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds28 = (kind: number): any => {
 	switch (kind) {
 		case 294:
 		case 297:
@@ -984,14 +1029,16 @@ const route3 = (node: any): any => {
 	const node_expression = node.expression();
 	const expression0_0_read = node_expression;
 	const expression0_0 = valueKind(expression0_0_read) === 239 ? expression0_0_read : undefined;
-	const expression0_1 = isNode(expression0_0) ? expression0_0.expression() : undefined;
+	const expression0_1 = isNode(expression0_0)
+		? worded(expression0_0, 'expression', expression0_0.expression(), readId, fixedText, isComment, read)
+		: undefined;
 	const expression_value = presentValue(expression0_1);
 	const expression_seated =
 		expression_value === undefined ? undefined : slotValue(expression_value, seat4, false, false, false);
 	return expression_seated;
 };
 const route4 = (node: any): any => {
-	const node_statements = node.statements();
+	const node_statements = worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -999,14 +1046,14 @@ const route4 = (node: any): any => {
 	return statements_seated;
 };
 const route5 = (node: any): any => {
-	const node_labels = node.labels();
+	const node_labels = worded(node, 'labels', node.labels(), readId, fixedText, isComment, read);
 	const labels0_0 = node_labels;
 	const labels_value = presentValue(labels0_0);
 	const labels_seated = labels_value === undefined ? undefined : slotValue(labels_value, seat6, true, true, false);
 	return labels_seated;
 };
 const route6 = (node: any): any => {
-	const node_statements = node.statements();
+	const node_statements = worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -1053,7 +1100,7 @@ const route11 = (node: any): any => {
 	return types_seated;
 };
 const route12 = (node: any): any => {
-	const node_types = node.types();
+	const node_types = worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat13, true, true, true);
@@ -1495,7 +1542,7 @@ const route61 = (node: any): any => {
 	return name_seated;
 };
 const route62 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat61, false, false, false);
@@ -1524,7 +1571,7 @@ const route65 = (node: any): any => {
 	return type_seated;
 };
 const route66 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat65, false, false, false);
@@ -1664,7 +1711,7 @@ const route84 = (node: any): any => {
 	return type_seated;
 };
 const route85 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat84, false, false, false);
@@ -1745,7 +1792,7 @@ const route95 = (node: any): any => {
 	return name_seated;
 };
 const route96 = (node: any): any => {
-	const node_indexType = node.indexType();
+	const node_indexType = worded(node, 'indexType', node.indexType(), readId, fixedText, isComment, read);
 	const indexType0_0 = node_indexType;
 	const indexType_value = presentValue(indexType0_0);
 	const indexType_seated =
@@ -1824,7 +1871,7 @@ const route104 = (node: any): any => {
 	return type_seated;
 };
 const route105 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const default0_0 = node_value;
 	const default_value = presentValue(default0_0);
 	const default_seated =
@@ -1847,7 +1894,7 @@ const route107 = (node: any): any => {
 	return type_seated;
 };
 const route108 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const default0_0 = node_value;
 	const default_value = presentValue(default0_0);
 	const default_seated =
@@ -1877,7 +1924,7 @@ const route111 = (node: any): any => {
 	return type_seated;
 };
 const route112 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const default0_0 = node_value;
 	const default_value = presentValue(default0_0);
 	const default_seated =
@@ -1893,7 +1940,7 @@ const route113 = (node: any): any => {
 	return attributes_seated;
 };
 const route114 = (node: any): any => {
-	const node_pattern = node.pattern();
+	const node_pattern = worded(node, 'pattern', node.pattern(), readId, fixedText, isComment, read);
 	const name0_0 = node_pattern;
 	const name_value = presentValue(name0_0);
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat119, false, false, false);
@@ -1959,7 +2006,9 @@ const route121 = (node: any): any => {
 	const implements1_0 = node_heritage;
 	const implements1_1_read = read_content(implements1_0);
 	const implements1_1 = valueKind(implements1_1_read) === 314 ? implements1_1_read : undefined;
-	const implements1_2 = isNode(implements1_1) ? implements1_1.types() : undefined;
+	const implements1_2 = isNode(implements1_1)
+		? worded(implements1_1, 'types', implements1_1.types(), readId, fixedText, isComment, read)
+		: undefined;
 	const implements_c0 = presentValue(implements0_3);
 	const implements_c1 = presentValue(implements1_2);
 	const implements_f0 = implements_c0 !== undefined && (Array.isArray(implements_c0) || open1(implements_c0) !== unfit);
@@ -2078,7 +2127,7 @@ const route133 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route134 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat137, false, false, false);
@@ -2161,7 +2210,7 @@ const route144 = (node: any): any => {
 	return type_seated;
 };
 const route145 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat148, false, false, false);
@@ -2244,14 +2293,14 @@ const route155 = (node: any): any => {
 	return key_seated;
 };
 const route156 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat159, false, false, false);
 	return value_seated;
 };
 const route157 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2259,7 +2308,7 @@ const route157 = (node: any): any => {
 	return expression_seated;
 };
 const route158 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat164, false, false, false);
@@ -2273,7 +2322,7 @@ const route159 = (node: any): any => {
 	return left_seated;
 };
 const route160 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat166, false, false, false);
@@ -2287,14 +2336,14 @@ const route161 = (node: any): any => {
 	return left_seated;
 };
 const route162 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat168, false, false, false);
 	return right_seated;
 };
 const route163 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2302,35 +2351,35 @@ const route163 = (node: any): any => {
 	return expression_seated;
 };
 const route164 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat170, false, false, false);
 	return left_seated;
 };
 const route165 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat171, false, false, false);
 	return right_seated;
 };
 const route166 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const left0_0 = node_left;
 	const left_value = presentValue(left0_0);
 	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat172, false, false, false);
 	return left_seated;
 };
 const route167 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
 	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat173, false, false, false);
 	return right_seated;
 };
 const route168 = (node: any): any => {
-	const node_left = node.left();
+	const node_left = worded(node, 'left', node.left(), readId, fixedText, isComment, read);
 	const operand0_0 = node_left;
 	const operand_value = presentValue(operand0_0);
 	const operand_seated =
@@ -2338,14 +2387,14 @@ const route168 = (node: any): any => {
 	return operand_seated;
 };
 const route169 = (node: any): any => {
-	const node_right = node.right();
+	const node_right = worded(node, 'right', node.right(), readId, fixedText, isComment, read);
 	const count0_0 = node_right;
 	const count_value = presentValue(count0_0);
 	const count_seated = count_value === undefined ? undefined : slotValue(count_value, seat171, false, false, false);
 	return count_seated;
 };
 const route170 = (node: any): any => {
-	const node_callee = node.callee();
+	const node_callee = worded(node, 'callee', node.callee(), readId, fixedText, isComment, read);
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
 	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat174, false, false, false);
@@ -2368,7 +2417,7 @@ const route172 = (node: any): any => {
 	return arguments_seated;
 };
 const route173 = (node: any): any => {
-	const node_callee = node.callee();
+	const node_callee = worded(node, 'callee', node.callee(), readId, fixedText, isComment, read);
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
 	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat177, false, false, false);
@@ -2391,7 +2440,7 @@ const route175 = (node: any): any => {
 	return arguments_seated;
 };
 const route176 = (node: any): any => {
-	const node_callee = node.callee();
+	const node_callee = worded(node, 'callee', node.callee(), readId, fixedText, isComment, read);
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
 	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat180, false, false, false);
@@ -2418,14 +2467,14 @@ const route178 = (node: any): any => {
 	return arguments_seated;
 };
 const route179 = (node: any): any => {
-	const node_callee = node.callee();
+	const node_callee = worded(node, 'callee', node.callee(), readId, fixedText, isComment, read);
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
 	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat183, false, false, false);
 	return callee_seated;
 };
 const route180 = (node: any): any => {
-	const node_callee = node.callee();
+	const node_callee = worded(node, 'callee', node.callee(), readId, fixedText, isComment, read);
 	const callee0_0 = node_callee;
 	const callee_value = presentValue(callee0_0);
 	const callee_seated = callee_value === undefined ? undefined : slotValue(callee_value, seat184, false, false, false);
@@ -2440,7 +2489,7 @@ const route181 = (node: any): any => {
 	return arguments_seated;
 };
 const route182 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2448,21 +2497,21 @@ const route182 = (node: any): any => {
 	return expression_seated;
 };
 const route183 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat187, false, false, false);
 	return type_seated;
 };
 const route184 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat188, false, false, false);
 	return type_seated;
 };
 const route185 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2470,7 +2519,7 @@ const route185 = (node: any): any => {
 	return expression_seated;
 };
 const route186 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2478,7 +2527,7 @@ const route186 = (node: any): any => {
 	return expression_seated;
 };
 const route187 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2486,7 +2535,7 @@ const route187 = (node: any): any => {
 	return expression_seated;
 };
 const route188 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat192, false, false, false);
@@ -2534,7 +2583,9 @@ const route193 = (node: any): any => {
 	const implements1_0 = node_heritage;
 	const implements1_1_read = read_content(implements1_0);
 	const implements1_1 = valueKind(implements1_1_read) === 314 ? implements1_1_read : undefined;
-	const implements1_2 = isNode(implements1_1) ? implements1_1.types() : undefined;
+	const implements1_2 = isNode(implements1_1)
+		? worded(implements1_1, 'types', implements1_1.types(), readId, fixedText, isComment, read)
+		: undefined;
 	const implements_c0 = presentValue(implements0_3);
 	const implements_c1 = presentValue(implements1_2);
 	const implements_f0 = implements_c0 !== undefined && (Array.isArray(implements_c0) || open1(implements_c0) !== unfit);
@@ -2562,7 +2613,7 @@ const route193 = (node: any): any => {
 	return implements_seated;
 };
 const route194 = (node: any): any => {
-	const node_elements = node.elements();
+	const node_elements = worded(node, 'elements', node.elements(), readId, fixedText, isComment, read);
 	const elements0_0 = node_elements;
 	const elements_value = presentValue(elements0_0);
 	const elements_seated =
@@ -2579,7 +2630,7 @@ const route195 = (node: any): any => {
 	return properties_seated;
 };
 const route196 = (node: any): any => {
-	const node_condition = node.condition();
+	const node_condition = worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 	const condition0_0 = node_condition;
 	const condition_value = presentValue(condition0_0);
 	const condition_seated =
@@ -2587,7 +2638,7 @@ const route196 = (node: any): any => {
 	return condition_seated;
 };
 const route197 = (node: any): any => {
-	const node_consequence = node.consequence();
+	const node_consequence = worded(node, 'consequence', node.consequence(), readId, fixedText, isComment, read);
 	const consequence0_0 = node_consequence;
 	const consequence_value = presentValue(consequence0_0);
 	const consequence_seated =
@@ -2595,7 +2646,7 @@ const route197 = (node: any): any => {
 	return consequence_seated;
 };
 const route198 = (node: any): any => {
-	const node_alternative = node.alternative();
+	const node_alternative = worded(node, 'alternative', node.alternative(), readId, fixedText, isComment, read);
 	const alternative0_0 = node_alternative;
 	const alternative_value = presentValue(alternative0_0);
 	const alternative_seated =
@@ -2649,7 +2700,7 @@ const route204 = (node: any): any => {
 	return returnType_seated;
 };
 const route205 = (node: any): any => {
-	const node_function = node.function();
+	const node_function = worded(node, 'function', node.function(), readId, fixedText, isComment, read);
 	const function0_0 = node_function;
 	const function_value = presentValue(function0_0);
 	const function_seated =
@@ -2681,7 +2732,7 @@ const route208 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route209 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2689,7 +2740,7 @@ const route209 = (node: any): any => {
 	return expression_seated;
 };
 const route210 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const body0_0 = node_body;
 	const body_value = presentValue(
 		asList(body0_0).filter((at: any) => kinds8(valueKind(at)) || kinds8(valueKind(seat213(at))))
@@ -2756,10 +2807,12 @@ const route213 = (node: any): any => {
 	return returnType_seated;
 };
 const route214 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const statements0_0_read = node_body;
 	const statements0_0 = valueKind(statements0_0_read) === 216 ? statements0_0_read : undefined;
-	const statements0_1 = isNode(statements0_0) ? statements0_0.statements() : undefined;
+	const statements0_1 = isNode(statements0_0)
+		? worded(statements0_0, 'statements', statements0_0.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const statements_value =
 		Array.isArray(statements0_1) && statements0_1.length === 0 ? [] : presentValue(statements0_1);
 	const statements_seated =
@@ -2771,7 +2824,7 @@ const route214 = (node: any): any => {
 	return statements_seated;
 };
 const route215 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat215, false, false, false);
@@ -2786,7 +2839,7 @@ const route216 = (node: any): any => {
 	return property_seated;
 };
 const route217 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2794,7 +2847,7 @@ const route217 = (node: any): any => {
 	return expression_seated;
 };
 const route218 = (node: any): any => {
-	const node_expressions = node.expressions();
+	const node_expressions = worded(node, 'expressions', node.expressions(), readId, fixedText, isComment, read);
 	const expressions0_0 = node_expressions;
 	const expressions_value = presentValue(expressions0_0);
 	const expressions_seated =
@@ -2802,21 +2855,21 @@ const route218 = (node: any): any => {
 	return expressions_seated;
 };
 const route219 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const object0_0 = node_object;
 	const object_value = presentValue(object0_0);
 	const object_seated = object_value === undefined ? undefined : slotValue(object_value, seat218, false, false, false);
 	return object_seated;
 };
 const route220 = (node: any): any => {
-	const node_index = node.index();
+	const node_index = worded(node, 'index', node.index(), readId, fixedText, isComment, read);
 	const index0_0 = node_index;
 	const index_value = presentValue(index0_0);
 	const index_seated = index_value === undefined ? undefined : slotValue(index_value, seat219, false, false, false);
 	return index_seated;
 };
 const route221 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2824,7 +2877,7 @@ const route221 = (node: any): any => {
 	return argument_seated;
 };
 const route222 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2832,7 +2885,7 @@ const route222 = (node: any): any => {
 	return argument_seated;
 };
 const route223 = (node: any): any => {
-	const node_argument = node.argument();
+	const node_argument = worded(node, 'argument', node.argument(), readId, fixedText, isComment, read);
 	const argument0_0 = node_argument;
 	const argument_value = presentValue(argument0_0);
 	const argument_seated =
@@ -2840,7 +2893,7 @@ const route223 = (node: any): any => {
 	return argument_seated;
 };
 const route224 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2848,10 +2901,12 @@ const route224 = (node: any): any => {
 	return expression_seated;
 };
 const route225 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0_read = node_expression;
 	const expression0_0 = valueKind(expression0_0_read) === 433 ? expression0_0_read : undefined;
-	const expression0_1 = isNode(expression0_0) ? expression0_0.expression() : undefined;
+	const expression0_1 = isNode(expression0_0)
+		? worded(expression0_0, 'expression', expression0_0.expression(), readId, fixedText, isComment, read)
+		: undefined;
 	const expression_value = presentValue(expression0_1);
 	const expression_seated =
 		expression_value === undefined ? undefined : slotValue(expression_value, seat224, false, false, false);
@@ -2867,7 +2922,7 @@ const route226 = (node: any): any => {
 	return shebang_seated;
 };
 const route227 = (node: any): any => {
-	const node_statements = node.statements();
+	const node_statements = worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -2875,7 +2930,7 @@ const route227 = (node: any): any => {
 	return statements_seated;
 };
 const route228 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -2883,7 +2938,7 @@ const route228 = (node: any): any => {
 	return expression_seated;
 };
 const route229 = (node: any): any => {
-	const node_object = node.object();
+	const node_object = worded(node, 'object', node.object(), readId, fixedText, isComment, read);
 	const qualifier0_0 = node_object;
 	const qualifier_value = presentValue(qualifier0_0);
 	const qualifier_seated =
@@ -3018,7 +3073,7 @@ const route246 = (node: any): any => {
 	return value_seated;
 };
 const route247 = (node: any): any => {
-	const node_lhsExpression = node.lhsExpression();
+	const node_lhsExpression = worded(node, 'lhsExpression', node.lhsExpression(), readId, fixedText, isComment, read);
 	const pattern0_0 = node_lhsExpression;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
@@ -3033,7 +3088,7 @@ const route248 = (node: any): any => {
 	return name_seated;
 };
 const route249 = (node: any): any => {
-	const node_default = node.default();
+	const node_default = worded(node, 'default', node.default(), readId, fixedText, isComment, read);
 	const default0_0 = node_default;
 	const default_value = presentValue(default0_0);
 	const default_seated =
@@ -3048,7 +3103,7 @@ const route250 = (node: any): any => {
 	return name_seated;
 };
 const route251 = (node: any): any => {
-	const node_default = node.default();
+	const node_default = worded(node, 'default', node.default(), readId, fixedText, isComment, read);
 	const default0_0 = node_default;
 	const default_value = presentValue(default0_0);
 	const default_seated =
@@ -3073,7 +3128,7 @@ const route253 = (node: any): any => {
 	return properties_seated;
 };
 const route254 = (node: any): any => {
-	const node_statements = node.statements();
+	const node_statements = worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
@@ -3164,7 +3219,7 @@ const route265 = (node: any): any => {
 	return declaration_seated;
 };
 const route266 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat268, false, false, false);
@@ -3179,7 +3234,7 @@ const route267 = (node: any): any => {
 	return attributes_seated;
 };
 const route268 = (node: any): any => {
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat270, false, false, false);
@@ -3213,7 +3268,9 @@ const route272 = (node: any): any => {
 	const node_consequence = node.consequence();
 	const statements0_0_read = node_consequence;
 	const statements0_0 = valueKind(statements0_0_read) === 216 ? statements0_0_read : undefined;
-	const statements0_1 = isNode(statements0_0) ? statements0_0.statements() : undefined;
+	const statements0_1 = isNode(statements0_0)
+		? worded(statements0_0, 'statements', statements0_0.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const statements1_0 = node_consequence;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
@@ -3249,7 +3306,9 @@ const route273 = (node: any): any => {
 	const alternative0_0 = node_alternative;
 	const alternative0_1_read = read_body(alternative0_0);
 	const alternative0_1 = valueKind(alternative0_1_read) === 216 ? alternative0_1_read : undefined;
-	const alternative0_2 = isNode(alternative0_1) ? alternative0_1.statements() : undefined;
+	const alternative0_2 = isNode(alternative0_1)
+		? worded(alternative0_1, 'statements', alternative0_1.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const alternative1_0 = node_alternative;
 	const alternative1_1 = read_body(alternative1_0);
 	const alternative2_0 = node_alternative;
@@ -3366,14 +3425,14 @@ const route277 = (node: any): any => {
 	return label_seated;
 };
 const route278 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const body0_0 = node_body;
 	const body_value = presentValue(body0_0);
 	const body_seated = body_value === undefined ? undefined : slotValue(body_value, seat282, false, false, false);
 	return body_seated;
 };
 const route279 = (node: any): any => {
-	const node_initializer = node.initializer();
+	const node_initializer = worded(node, 'initializer', node.initializer(), readId, fixedText, isComment, read);
 	const initializer0_0 = node_initializer;
 	const initializer_value = presentValue(initializer0_0);
 	const initializer_seated =
@@ -3381,7 +3440,7 @@ const route279 = (node: any): any => {
 	return initializer_seated;
 };
 const route280 = (node: any): any => {
-	const node_condition = node.condition();
+	const node_condition = worded(node, 'condition', node.condition(), readId, fixedText, isComment, read);
 	const condition0_0 = node_condition;
 	const condition_value = presentValue(condition0_0);
 	const condition_seated =
@@ -3389,7 +3448,7 @@ const route280 = (node: any): any => {
 	return condition_seated;
 };
 const route281 = (node: any): any => {
-	const node_increment = node.increment();
+	const node_increment = worded(node, 'increment', node.increment(), readId, fixedText, isComment, read);
 	const increment0_0 = node_increment;
 	const increment_value = presentValue(increment0_0);
 	const increment_seated =
@@ -3397,10 +3456,12 @@ const route281 = (node: any): any => {
 	return increment_seated;
 };
 const route282 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const statements0_0_read = node_body;
 	const statements0_0 = valueKind(statements0_0_read) === 216 ? statements0_0_read : undefined;
-	const statements0_1 = isNode(statements0_0) ? statements0_0.statements() : undefined;
+	const statements0_1 = isNode(statements0_0)
+		? worded(statements0_0, 'statements', statements0_0.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
@@ -3440,10 +3501,12 @@ const route283 = (node: any): any => {
 	return condition_seated;
 };
 const route284 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const statements0_0_read = node_body;
 	const statements0_0 = valueKind(statements0_0_read) === 216 ? statements0_0_read : undefined;
-	const statements0_1 = isNode(statements0_0) ? statements0_0.statements() : undefined;
+	const statements0_1 = isNode(statements0_0)
+		? worded(statements0_0, 'statements', statements0_0.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
@@ -3482,7 +3545,7 @@ const route285 = (node: any): any => {
 	return target_seated;
 };
 const route286 = (node: any): any => {
-	const node_iterable = node.iterable();
+	const node_iterable = worded(node, 'iterable', node.iterable(), readId, fixedText, isComment, read);
 	const iterable0_0 = node_iterable;
 	const iterable_value = presentValue(iterable0_0);
 	const iterable_seated =
@@ -3490,10 +3553,12 @@ const route286 = (node: any): any => {
 	return iterable_seated;
 };
 const route287 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const statements0_0_read = node_body;
 	const statements0_0 = valueKind(statements0_0_read) === 216 ? statements0_0_read : undefined;
-	const statements0_1 = isNode(statements0_0) ? statements0_0.statements() : undefined;
+	const statements0_1 = isNode(statements0_0)
+		? worded(statements0_0, 'statements', statements0_0.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
@@ -3533,10 +3598,12 @@ const route288 = (node: any): any => {
 	return condition_seated;
 };
 const route289 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const statements0_0_read = node_body;
 	const statements0_0 = valueKind(statements0_0_read) === 216 ? statements0_0_read : undefined;
-	const statements0_1 = isNode(statements0_0) ? statements0_0.statements() : undefined;
+	const statements0_1 = isNode(statements0_0)
+		? worded(statements0_0, 'statements', statements0_0.statements(), readId, fixedText, isComment, read)
+		: undefined;
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
@@ -3568,7 +3635,7 @@ const route289 = (node: any): any => {
 	return statements_seated;
 };
 const route290 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -3583,7 +3650,7 @@ const route291 = (node: any): any => {
 	return object_seated;
 };
 const route292 = (node: any): any => {
-	const node_body = node.body();
+	const node_body = worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 	const body0_0 = node_body;
 	const body_value = presentValue(body0_0);
 	const body_seated = body_value === undefined ? undefined : slotValue(body_value, seat296, false, false, false);
@@ -3604,7 +3671,7 @@ const route294 = (node: any): any => {
 	return cases_seated;
 };
 const route295 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -3641,7 +3708,7 @@ const route298 = (node: any): any => {
 	return name_seated;
 };
 const route299 = (node: any): any => {
-	const node_bounds = node.bounds();
+	const node_bounds = worded(node, 'bounds', node.bounds(), readId, fixedText, isComment, read);
 	const bounds0_0 = node_bounds;
 	const bounds_value = presentValue(bounds0_0);
 	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat302, false, false, false);
@@ -3655,14 +3722,14 @@ const route300 = (node: any): any => {
 	return name_seated;
 };
 const route301 = (node: any): any => {
-	const node_bounds = node.bounds();
+	const node_bounds = worded(node, 'bounds', node.bounds(), readId, fixedText, isComment, read);
 	const bounds0_0 = node_bounds;
 	const bounds_value = presentValue(bounds0_0);
 	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat304, false, false, false);
 	return bounds_seated;
 };
 const route302 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat305, false, false, false);
@@ -3683,7 +3750,7 @@ const route304 = (node: any): any => {
 	return type_seated;
 };
 const route305 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat308, false, false, false);
@@ -3704,14 +3771,14 @@ const route307 = (node: any): any => {
 	return type_seated;
 };
 const route308 = (node: any): any => {
-	const node_types = node.types();
+	const node_types = worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat311, true, true, true);
 	return types_seated;
 };
 const route309 = (node: any): any => {
-	const node_types = node.types();
+	const node_types = worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat312, true, true, true);
@@ -3749,7 +3816,7 @@ const route313 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route314 = (node: any): any => {
-	const node_element = node.element();
+	const node_element = worded(node, 'element', node.element(), readId, fixedText, isComment, read);
 	const element0_0 = node_element;
 	const element_value = presentValue(element0_0);
 	const element_seated =
@@ -3781,7 +3848,7 @@ const route317 = (node: any): any => {
 	return typeParameter_seated;
 };
 const route318 = (node: any): any => {
-	const node_nameType = node.nameType();
+	const node_nameType = worded(node, 'nameType', node.nameType(), readId, fixedText, isComment, read);
 	const nameType0_0 = node_nameType;
 	const nameType_value = presentValue(nameType0_0);
 	const nameType_seated =
@@ -3797,7 +3864,7 @@ const route319 = (node: any): any => {
 	return type_seated;
 };
 const route320 = (node: any): any => {
-	const node_checkType = node.checkType();
+	const node_checkType = worded(node, 'checkType', node.checkType(), readId, fixedText, isComment, read);
 	const checkType0_0 = node_checkType;
 	const checkType_value = presentValue(checkType0_0);
 	const checkType_seated =
@@ -3805,7 +3872,7 @@ const route320 = (node: any): any => {
 	return checkType_seated;
 };
 const route321 = (node: any): any => {
-	const node_extendsType = node.extendsType();
+	const node_extendsType = worded(node, 'extendsType', node.extendsType(), readId, fixedText, isComment, read);
 	const extendsType0_0 = node_extendsType;
 	const extendsType_value = presentValue(extendsType0_0);
 	const extendsType_seated =
@@ -3813,7 +3880,7 @@ const route321 = (node: any): any => {
 	return extendsType_seated;
 };
 const route322 = (node: any): any => {
-	const node_consequence = node.consequence();
+	const node_consequence = worded(node, 'consequence', node.consequence(), readId, fixedText, isComment, read);
 	const consequence0_0 = node_consequence;
 	const consequence_value = presentValue(consequence0_0);
 	const consequence_seated =
@@ -3821,7 +3888,7 @@ const route322 = (node: any): any => {
 	return consequence_seated;
 };
 const route323 = (node: any): any => {
-	const node_alternative = node.alternative();
+	const node_alternative = worded(node, 'alternative', node.alternative(), readId, fixedText, isComment, read);
 	const alternative0_0 = node_alternative;
 	const alternative_value = presentValue(alternative0_0);
 	const alternative_seated =
@@ -3837,7 +3904,7 @@ const route324 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route325 = (node: any): any => {
-	const node_returnType = node.returnType();
+	const node_returnType = worded(node, 'returnType', node.returnType(), readId, fixedText, isComment, read);
 	const returnType0_0 = node_returnType;
 	const returnType_value = presentValue(returnType0_0);
 	const returnType_seated =
@@ -3853,7 +3920,7 @@ const route326 = (node: any): any => {
 	return typeParameters_seated;
 };
 const route327 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat330, false, false, false);
@@ -3875,14 +3942,14 @@ const route329 = (node: any): any => {
 	return typeArguments_seated;
 };
 const route330 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat333, false, false, false);
 	return type_seated;
 };
 const route331 = (node: any): any => {
-	const node_objectType = node.objectType();
+	const node_objectType = worded(node, 'objectType', node.objectType(), readId, fixedText, isComment, read);
 	const objectType0_0 = node_objectType;
 	const objectType_value = presentValue(objectType0_0);
 	const objectType_seated =
@@ -3890,7 +3957,7 @@ const route331 = (node: any): any => {
 	return objectType_seated;
 };
 const route332 = (node: any): any => {
-	const node_indexType = node.indexType();
+	const node_indexType = worded(node, 'indexType', node.indexType(), readId, fixedText, isComment, read);
 	const indexType0_0 = node_indexType;
 	const indexType_value = presentValue(indexType0_0);
 	const indexType_seated =
@@ -3898,21 +3965,21 @@ const route332 = (node: any): any => {
 	return indexType_seated;
 };
 const route333 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat336, false, false, false);
 	return type_seated;
 };
 const route334 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat337, false, false, false);
 	return type_seated;
 };
 const route335 = (node: any): any => {
-	const node_expression = node.expression();
+	const node_expression = worded(node, 'expression', node.expression(), readId, fixedText, isComment, read);
 	const expression0_0 = node_expression;
 	const expression_value = presentValue(expression0_0);
 	const expression_seated =
@@ -3920,10 +3987,12 @@ const route335 = (node: any): any => {
 	return expression_seated;
 };
 const route336 = (node: any): any => {
-	const node_content = node.content();
+	const node_content = worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 	const parameter0_0_read = node_content;
 	const parameter0_0 = valueKind(parameter0_0_read) === 349 ? parameter0_0_read : undefined;
-	const parameter0_1 = isNode(parameter0_0) ? parameter0_0.parameter() : undefined;
+	const parameter0_1 = isNode(parameter0_0)
+		? worded(parameter0_0, 'parameter', parameter0_0.parameter(), readId, fixedText, isComment, read)
+		: undefined;
 	const parameter1_0 = node_content;
 	const parameter_c0 = presentValue(parameter0_1);
 	const parameter_c1 = presentValue(
@@ -3954,16 +4023,18 @@ const route336 = (node: any): any => {
 	return parameter_seated;
 };
 const route337 = (node: any): any => {
-	const node_content = node.content();
+	const node_content = worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 	const type0_0_read = node_content;
 	const type0_0 = valueKind(type0_0_read) === 349 ? type0_0_read : undefined;
-	const type0_1 = isNode(type0_0) ? type0_0.type() : undefined;
+	const type0_1 = isNode(type0_0)
+		? worded(type0_0, 'type', type0_0.type(), readId, fixedText, isComment, read)
+		: undefined;
 	const type_value = presentValue(type0_1);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat341, false, false, false);
 	return type_seated;
 };
 const route338 = (node: any): any => {
-	const node_parameter = node.parameter();
+	const node_parameter = worded(node, 'parameter', node.parameter(), readId, fixedText, isComment, read);
 	const parameter0_0 = node_parameter;
 	const parameter_value = presentValue(parameter0_0);
 	const parameter_seated =
@@ -3971,7 +4042,7 @@ const route338 = (node: any): any => {
 	return parameter_seated;
 };
 const route339 = (node: any): any => {
-	const node_type = node.type();
+	const node_type = worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat341, false, false, false);
@@ -3991,13 +4062,13 @@ const read_elements = (node: any): any => {
 		case 209:
 			return storedSlotRead(node, 'elements', '_elements');
 		case 247:
-			return node.elements();
+			return worded(node, 'elements', node.elements(), readId, fixedText, isComment, read);
 		case 248:
 			return node.elements();
 		case 279:
 			return node.elements();
 		case 289:
-			return node.elements();
+			return worded(node, 'elements', node.elements(), readId, fixedText, isComment, read);
 		case 293:
 			return node.elements();
 		case 325:
@@ -4024,7 +4095,7 @@ const read_parameter = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 349:
-			return node.parameter();
+			return worded(node, 'parameter', node.parameter(), readId, fixedText, isComment, read);
 		case 388:
 			return node.parameter();
 		case 443:
@@ -4045,49 +4116,49 @@ const read_type = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 308:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 309:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 310:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 330:
 			return storedSlotRead(node, 'type', '_type');
 		case 331:
 			return storedSlotRead(node, 'type', '_type');
 		case 333:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 337:
 			return storedSlotRead(node, 'type', '_type');
 		case 338:
 			return storedSlotRead(node, 'type', '_type');
 		case 339:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 340:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 342:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 344:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 348:
 			return node.type();
 		case 349:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 355:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 359:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 364:
 			return storedSlotRead(node, 'type', '_type');
 		case 367:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 368:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 369:
 			return storedSlotRead(node, 'type', '_type');
 		case 370:
 			return storedSlotRead(node, 'type', '_type');
 		case 373:
-			return node.type();
+			return worded(node, 'type', node.type(), readId, fixedText, isComment, read);
 		case 388:
 			return storedSlotRead(node, 'type', '_type');
 		case 389:
@@ -4124,15 +4195,15 @@ const read_statements = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 195:
-			return node.statements();
+			return worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 		case 216:
-			return node.statements();
+			return worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 		case 235:
-			return node.statements();
+			return worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 		case 236:
-			return node.statements();
+			return worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 		case 392:
-			return node.statements();
+			return worded(node, 'statements', node.statements(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -4149,11 +4220,11 @@ const read_items = (node: any): any => {
 		case 383:
 			return node.items();
 		case 384:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 385:
 			return node.items();
 		case 386:
-			return node.items();
+			return worded(node, 'items', node.items(), readId, fixedText, isComment, read);
 		case 394:
 			return node.items();
 		case 398:
@@ -4206,13 +4277,13 @@ const read_content = (node: any): any => {
 		case 257:
 			return node.content();
 		case 266:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		case 315:
 			return node.content();
 		case 334:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		case 357:
-			return node.content();
+			return worded(node, 'content', node.content(), readId, fixedText, isComment, read);
 		case 387:
 			return node.content();
 		default:
@@ -4225,19 +4296,19 @@ const read_types = (node: any): any => {
 		case 312:
 			return node.types();
 		case 314:
-			return node.types();
+			return worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 		case 323:
 			return node.types();
 		case 361:
 			return storedSlotRead(node, 'types', '_types');
 		case 456:
-			return node.types();
+			return worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 		case 457:
-			return node.types();
+			return worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 		case 458:
-			return node.types();
+			return worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 		case 459:
-			return node.types();
+			return worded(node, 'types', node.types(), readId, fixedText, isComment, read);
 		default:
 			return undefined;
 	}
@@ -4279,23 +4350,23 @@ const read_body = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
 		case 217:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 219:
 			return storedSlotRead(node, 'body', '_body');
 		case 220:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 221:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 223:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 224:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 225:
 			return node.body();
 		case 226:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 233:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 237:
 			return node.body();
 		case 238:
@@ -4313,7 +4384,7 @@ const read_body = (node: any): any => {
 		case 256:
 			return node.body();
 		case 257:
-			return node.body();
+			return worded(node, 'body', node.body(), readId, fixedText, isComment, read);
 		case 294:
 			return node.body();
 		case 316:
@@ -4351,14 +4422,14 @@ const read_sign = (node: any): any => {
 			return undefined;
 	}
 };
-const open0 = (item: any) => (typeof item === 'number' || isNode(item) ? item : unfit);
+const open0 = (item: any) => (isWord(item) || isNode(item) ? item : unfit);
 const open1 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds1(item.$type)) return item;
 	switch (item.$type) {
 		case 357:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -4367,7 +4438,7 @@ const open2 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 384:
-			return openedIn(item.items(), open1, true);
+			return openedIn(worded(item, 'items', item.items(), readId, fixedText, isComment, read), open1, true);
 		default:
 			return unfit;
 	}
@@ -4381,16 +4452,20 @@ const open3 = (item: any): any => {
 			return unfit;
 	}
 };
-const open4 = (item: any) => (typeof item === 'number' || (isNode(item) && kinds2(item.$type)) ? item : unfit);
+const open4 = (item: any) => (isWord(item) || (isNode(item) && kinds2(item.$type)) ? item : unfit);
 const open5 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds3(item.$type)) return item;
 	switch (item.$type) {
 		case 211:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		case 233:
-			return pathOf233(item) === undefined ? (openedIn(item.body(), open4, false) === unfit ? unfit : item) : item;
+			return pathOf233(item) === undefined
+				? openedIn(worded(item, 'body', item.body(), readId, fixedText, isComment, read), open4, false) === unfit
+					? unfit
+					: item
+				: item;
 		case 315:
 			return carry(openedIn(item.content(), open0, false), item, sets0);
 		default:
@@ -4398,24 +4473,28 @@ const open5 = (item: any): any => {
 	}
 };
 const open6 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 333:
-			return openedIn(item.type(), open1, false);
+			return openedIn(worded(item, 'type', item.type(), readId, fixedText, isComment, read), open1, false);
 		default:
 			return unfit;
 	}
 };
 const open7 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds4(item.$type)) return item;
 	switch (item.$type) {
 		case 211:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		case 233:
-			return pathOf233(item) === undefined ? (openedIn(item.body(), open4, false) === unfit ? unfit : item) : item;
+			return pathOf233(item) === undefined
+				? openedIn(worded(item, 'body', item.body(), readId, fixedText, isComment, read), open4, false) === unfit
+					? unfit
+					: item
+				: item;
 		case 315:
 			return carry(openedIn(item.content(), open0, false), item, sets0);
 		default:
@@ -4441,11 +4520,11 @@ const open9 = (item: any): any => {
 	}
 };
 const open10 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 333:
-			return openedIn(item.type(), open1, false);
+			return openedIn(worded(item, 'type', item.type(), readId, fixedText, isComment, read), open1, false);
 		case 335:
 			return openedIn(item.asserts(), open0, false);
 		case 350:
@@ -4464,7 +4543,7 @@ const open11 = (item: any): any => {
 	}
 };
 const open12 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 206 || item.$type === 445) return item;
 	switch (item.$type) {
@@ -4475,7 +4554,7 @@ const open12 = (item: any): any => {
 	}
 };
 const open13 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 206) return item;
 	switch (item.$type) {
@@ -4486,14 +4565,18 @@ const open13 = (item: any): any => {
 	}
 };
 const open14 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds6(item.$type)) return item;
 	switch (item.$type) {
 		case 211:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		case 233:
-			return pathOf233(item) === undefined ? (openedIn(item.body(), open4, false) === unfit ? unfit : item) : item;
+			return pathOf233(item) === undefined
+				? openedIn(worded(item, 'body', item.body(), readId, fixedText, isComment, read), open4, false) === unfit
+					? unfit
+					: item
+				: item;
 		case 315:
 			return carry(openedIn(item.content(), open0, false), item, sets0);
 		default:
@@ -4501,29 +4584,29 @@ const open14 = (item: any): any => {
 	}
 };
 const open15 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 296) return item;
 	switch (item.$type) {
 		case 266:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open16 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 284) return item;
 	switch (item.$type) {
 		case 266:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open17 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds7(item.$type)) return item;
 	switch (item.$type) {
@@ -4538,7 +4621,7 @@ const open17 = (item: any): any => {
 	}
 };
 const open18 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 292:
@@ -4566,45 +4649,43 @@ const open20 = (item: any): any => {
 	}
 };
 const open21 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 1 || item.$type === 439 || item.$type === 440))
-		? item
-		: unfit;
+	isWord(item) || (isNode(item) && (item.$type === 1 || item.$type === 439 || item.$type === 440)) ? item : unfit;
 const open22 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 239) return item;
 	switch (item.$type) {
 		case 266:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open23 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 289:
-			return listed(item.elements(), true);
+			return listed(worded(item, 'elements', item.elements(), readId, fixedText, isComment, read), true);
 		default:
 			return unfit;
 	}
 };
 const open24 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 1 || item.$type === 249)) ? item : unfit;
+	isWord(item) || (isNode(item) && (item.$type === 1 || item.$type === 249)) ? item : unfit;
 const open25 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (item.$type === 245 || item.$type === 296) return item;
 	switch (item.$type) {
 		case 266:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open26 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds9(item.$type)) return item;
 	switch (item.$type) {
@@ -4615,58 +4696,70 @@ const open26 = (item: any): any => {
 	}
 };
 const open27 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds11(item.$type)) return item;
 	switch (item.$type) {
 		case 211:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		case 233:
-			return pathOf233(item) === undefined ? (openedIn(item.body(), open4, false) === unfit ? unfit : item) : item;
+			return pathOf233(item) === undefined
+				? openedIn(worded(item, 'body', item.body(), readId, fixedText, isComment, read), open4, false) === unfit
+					? unfit
+					: item
+				: item;
 		default:
 			return unfit;
 	}
 };
 const open28 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds13(item.$type)) return item;
 	switch (item.$type) {
 		case 211:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		case 233:
-			return pathOf233(item) === undefined ? (openedIn(item.body(), open4, false) === unfit ? unfit : item) : item;
+			return pathOf233(item) === undefined
+				? openedIn(worded(item, 'body', item.body(), readId, fixedText, isComment, read), open4, false) === unfit
+					? unfit
+					: item
+				: item;
 		default:
 			return unfit;
 	}
 };
-const open29 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 218) ? item : unfit);
+const open29 = (item: any) => (isWord(item) || (isNode(item) && item.$type === 218) ? item : unfit);
 const open30 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds15(item.$type)) return item;
 	switch (item.$type) {
 		case 211:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		case 233:
-			return pathOf233(item) === undefined ? (openedIn(item.body(), open4, false) === unfit ? unfit : item) : item;
+			return pathOf233(item) === undefined
+				? openedIn(worded(item, 'body', item.body(), readId, fixedText, isComment, read), open4, false) === unfit
+					? unfit
+					: item
+				: item;
 		default:
 			return unfit;
 	}
 };
 const open31 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds17(item.$type)) return item;
 	switch (item.$type) {
 		case 266:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open32 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 234:
@@ -4676,40 +4769,40 @@ const open32 = (item: any): any => {
 	}
 };
 const open33 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds18(item.$type)) return item;
 	switch (item.$type) {
 		case 357:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open34 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds19(item.$type)) return item;
 	switch (item.$type) {
 		case 357:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open35 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds20(item.$type)) return item;
 	switch (item.$type) {
 		case 357:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open36 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 422:
@@ -4719,23 +4812,23 @@ const open36 = (item: any): any => {
 	}
 };
 const open37 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds21(item.$type)) return item;
 	switch (item.$type) {
 		case 357:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
 };
 const open38 = (item: any): any => {
-	if (typeof item === 'number') return item;
+	if (isWord(item)) return item;
 	if (!isNode(item)) return unfit;
 	if (kinds22(item.$type)) return item;
 	switch (item.$type) {
 		case 357:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -4744,7 +4837,7 @@ const open39 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 357:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -4753,7 +4846,7 @@ const open40 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 211:
-			return openedIn(item.expression(), open0, false);
+			return openedIn(worded(item, 'expression', item.expression(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -4771,7 +4864,7 @@ const open42 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 333:
-			return openedIn(item.type(), open1, false);
+			return openedIn(worded(item, 'type', item.type(), readId, fixedText, isComment, read), open1, false);
 		default:
 			return unfit;
 	}
@@ -4798,7 +4891,7 @@ const open45 = (item: any): any => {
 	if (!isNode(item)) return unfit;
 	switch (item.$type) {
 		case 266:
-			return openedIn(item.content(), open0, false);
+			return openedIn(worded(item, 'content', item.content(), readId, fixedText, isComment, read), open0, false);
 		default:
 			return unfit;
 	}
@@ -4824,236 +4917,20 @@ const open47 = (item: any): any => {
 const seat0 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat1 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat2 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat3 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat4 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat5 = (item: any) =>
-	mapped(openedOr(item, open5), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat6 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat7 = (item: any) =>
-	mapped(openedOr(item, open5), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat3 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat4 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat5 = (item: any) => mapped(openedOr(item, open5), (held: any) => leafText(held, [1], isComment));
+const seat6 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat7 = (item: any) => mapped(openedOr(item, open5), (held: any) => leafText(held, [1], isComment));
 const seat8 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat9 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat10 = (item: any) =>
-	mapped(openedOr(item, open7), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat10 = (item: any) => mapped(openedOr(item, open7), (held: any) => leafText(held, [1], isComment));
 const seat11 = (item: any) => item;
 const seat12 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat13 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat14 = (item: any) => item;
 const seat15 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 7, 'default'), [1], isComment));
 const seat16 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 7, 'default'), [1], isComment));
@@ -5063,155 +4940,17 @@ const seat19 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(
 const seat20 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat21 = (item: any) => openedOr(item, open9);
 const seat22 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat23 = (item: any) => item;
 const seat24 = (item: any) => item;
 const seat25 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat26 = (item: any) => openedOr(item, open9);
 const seat27 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat28 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat29 = (item: any) => openedOr(item, open9);
 const seat30 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat31 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat32 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat33 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -5224,153 +4963,15 @@ const seat39 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(
 const seat40 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat41 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat42 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat43 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat44 = (item: any) => item;
 const seat45 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat46 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat47 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat48 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat49 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat50 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat51 = (item: any) => item;
@@ -5383,958 +4984,83 @@ const seat57 = (item: any) => item;
 const seat58 = (item: any) => item;
 const seat59 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat60 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat61 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat61 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat62 = (item: any) => item;
 const seat63 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat64 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat65 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat65 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat66 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat67 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat68 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat69 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat70 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat71 = (item: any) => openedOr(item, open9);
 const seat72 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat73 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat74 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat75 = (item: any) => openedOr(item, open9);
 const seat76 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat77 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat78 = (item: any) => openedOr(item, open9);
 const seat79 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat80 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat81 = (item: any) => item;
 const seat82 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat83 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat84 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat84 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat85 = (item: any) => item;
 const seat86 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat87 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat88 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat89 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat90 = (item: any) => openedOr(item, open9);
 const seat91 = (item: any) => openedOr(item, open9);
 const seat92 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat93 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat94 = (item: any) => item;
 const seat95 = (item: any) => openedOr(item, open9);
 const seat96 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat97 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat98 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat99 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat100 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat101 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat102 = (item: any) =>
-	mapped(openedOr(item, open14), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat102 = (item: any) => mapped(openedOr(item, open14), (held: any) => leafText(held, [1], isComment));
 const seat103 = (item: any) => item;
 const seat104 = (item: any) => mapped(openedOr(item, open15), (held: any) => leafText(held, [1], isComment));
 const seat105 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat106 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat106 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat107 = (item: any) => item;
 const seat108 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat109 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat109 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat110 = (item: any) => item;
 const seat111 = (item: any) => item;
 const seat112 = (item: any) => mapped(openedOr(item, open15), (held: any) => leafText(held, [1], isComment));
 const seat113 = (item: any) => mapped(openedOr(item, open15), (held: any) => leafText(held, [1], isComment));
 const seat114 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat115 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat116 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat117 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat116 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat117 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat118 = (item: any) => item;
-const seat119 = (item: any) =>
-	mapped(openedOr(item, open16), (held: any) => leafText(spelledToken(held, 284, 'this'), [1], isComment));
+const seat119 = (item: any) => mapped(openedOr(item, open16), (held: any) => leafText(held, [1], isComment));
 const seat120 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat121 = (item: any) => item;
 const seat122 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat123 = (item: any) => openedOr(item, open9);
@@ -6352,263 +5078,22 @@ const seat134 = (item: any) => item;
 const seat135 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat136 = (item: any) => openedOr(item, open9);
 const seat137 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat138 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat139 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat140 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat141 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat142 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat143 = (item: any) => item;
 const seat144 = (item: any) => item;
 const seat145 = (item: any) => item;
 const seat146 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat147 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat148 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat148 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat149 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat150 = (item: any) => item;
 const seat151 = (item: any) => item;
@@ -6619,1037 +5104,90 @@ const seat155 = (item: any) => item;
 const seat156 = (item: any) => item;
 const seat157 = (item: any) => item;
 const seat158 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat159 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat159 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat160 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat161 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat162 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat163 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat162 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat163 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat164 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat165 = (item: any) => mapped(openedOr(item, open22), (held: any) => leafText(held, [1], isComment));
-const seat166 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat166 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat167 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat168 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat169 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat170 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat171 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat172 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat173 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat174 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat168 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat169 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat170 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat171 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat172 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat173 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat174 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat175 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat176 = (item: any) =>
-	mapped(openedOr(item, open23), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat177 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 202, 'import'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat176 = (item: any) => mapped(openedOr(item, open23), (held: any) => leafText(held, [1], isComment));
+const seat177 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat178 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat179 = (item: any) =>
-	mapped(openedOr(item, open23), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat180 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat179 = (item: any) => mapped(openedOr(item, open23), (held: any) => leafText(held, [1], isComment));
+const seat180 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat181 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat182 = (item: any) =>
-	mapped(openedOr(item, open23), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat182 = (item: any) => mapped(openedOr(item, open23), (held: any) => leafText(held, [1], isComment));
 const seat183 = (item: any) => item;
-const seat184 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat184 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat185 = (item: any) => item;
-const seat186 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat186 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat187 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat188 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat189 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat190 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat191 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat189 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat190 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat191 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat192 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat193 = (item: any) => item;
 const seat194 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat195 = (item: any) => openedOr(item, open9);
 const seat196 = (item: any) => mapped(openedOr(item, open18), (held: any) => spelledToken(held, 428, ';'));
-const seat197 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat197 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat198 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat199 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat200 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat201 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat199 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat200 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat201 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat202 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat203 = (item: any) => openedOr(item, open9);
 const seat204 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat205 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat206 = (item: any) => openedOr(item, open9);
 const seat207 = (item: any) =>
-	mapped(openedOr(item, open10), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat208 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open10), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat208 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat209 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat210 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat211 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat212 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat213 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat212 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat213 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat214 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat215 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 202, 'import'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat215 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat216 = (item: any) =>
 	mapped(item, (held: any) =>
 		isNode(held) && held.$type === 116 ? contentText(held, held.content()) : leafText(held, [1], isComment)
 	);
-const seat217 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat218 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat219 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat220 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat221 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat222 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat223 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat224 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat217 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat218 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat219 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat220 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat221 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat222 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat223 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat224 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat225 = (item: any) => item;
-const seat226 = (item: any) =>
-	mapped(openedOr(item, open7), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat227 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat228 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 284, 'this'), [1], isComment));
+const seat226 = (item: any) => mapped(openedOr(item, open7), (held: any) => leafText(held, [1], isComment));
+const seat227 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat228 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat229 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat230 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat231 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -7673,31 +5211,9 @@ const seat248 = (item: any) => mapped(item, (held: any) => leafText(held, [1], i
 const seat249 = (item: any) => mapped(openedOr(item, open25), (held: any) => leafText(held, [1], isComment));
 const seat250 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat251 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat252 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat252 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat253 = (item: any) => mapped(openedOr(item, open15), (held: any) => leafText(held, [1], isComment));
-const seat254 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat254 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat255 = (item: any) => mapped(openedOr(item, open25), (held: any) => leafText(held, [1], isComment));
 const seat256 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat257 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
@@ -7711,1557 +5227,106 @@ const seat264 = (item: any) => item;
 const seat265 = (item: any) => item;
 const seat266 = (item: any) => item;
 const seat267 = (item: any) => openedOr(item, open26);
-const seat268 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat268 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat269 = (item: any) => item;
-const seat270 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat270 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat271 = (item: any) => item;
 const seat272 = (item: any) => item;
 const seat273 = (item: any) => item;
-const seat274 = (item: any) =>
-	mapped(openedOr(item, open27), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat274 = (item: any) => mapped(openedOr(item, open27), (held: any) => leafText(held, [1], isComment));
 const seat275 = (item: any) => item;
-const seat276 = (item: any) =>
-	mapped(openedOr(item, open28), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat276 = (item: any) => mapped(openedOr(item, open28), (held: any) => leafText(held, [1], isComment));
 const seat277 = (item: any) => item;
 const seat278 = (item: any) => item;
 const seat279 = (item: any) => item;
 const seat280 = (item: any) => item;
 const seat281 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
-const seat282 = (item: any) =>
-	mapped(openedOr(item, open30), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat283 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat284 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat285 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat286 = (item: any) =>
-	mapped(openedOr(item, open28), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat282 = (item: any) => mapped(openedOr(item, open30), (held: any) => leafText(held, [1], isComment));
+const seat283 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat284 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat285 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat286 = (item: any) => mapped(openedOr(item, open28), (held: any) => leafText(held, [1], isComment));
 const seat287 = (item: any) => item;
-const seat288 = (item: any) =>
-	mapped(openedOr(item, open28), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat288 = (item: any) => mapped(openedOr(item, open28), (held: any) => leafText(held, [1], isComment));
 const seat289 = (item: any) => mapped(openedOr(item, open31), (held: any) => leafText(held, [1], isComment));
-const seat290 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat291 = (item: any) =>
-	mapped(openedOr(item, open28), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat290 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat291 = (item: any) => mapped(openedOr(item, open28), (held: any) => leafText(held, [1], isComment));
 const seat292 = (item: any) => item;
-const seat293 = (item: any) =>
-	mapped(openedOr(item, open28), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat294 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat293 = (item: any) => mapped(openedOr(item, open28), (held: any) => leafText(held, [1], isComment));
+const seat294 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat295 = (item: any) => item;
-const seat296 = (item: any) =>
-	mapped(openedOr(item, open28), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat296 = (item: any) => mapped(openedOr(item, open28), (held: any) => leafText(held, [1], isComment));
 const seat297 = (item: any) => item;
 const seat298 = (item: any) => openedOr(item, open32);
-const seat299 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(spelledToken(spelledToken(held, 449, 'import.meta'), 448, 'new.target'), 285, 'super'),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
+const seat299 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat300 = (item: any) => item;
 const seat301 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat302 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat303 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat304 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat305 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat306 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat307 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat308 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat309 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat310 = (item: any) =>
-	mapped(openedOr(item, open6), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open6), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat311 = (item: any) =>
-	mapped(openedOr(item, open33), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open33), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat312 = (item: any) =>
-	mapped(openedOr(item, open34), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open34), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat313 = (item: any) => item;
 const seat314 = (item: any) => item;
 const seat315 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat316 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat317 = (item: any) =>
-	mapped(openedOr(item, open35), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open35), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat318 = (item: any) => openedOr(item, open36);
 const seat319 = (item: any) =>
-	mapped(openedOr(item, open37), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open37), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat320 = (item: any) => item;
 const seat321 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat322 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat323 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat324 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat325 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat326 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat327 = (item: any) => openedOr(item, open9);
 const seat328 = (item: any) =>
-	mapped(openedOr(item, open38), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open38), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat329 = (item: any) => openedOr(item, open9);
 const seat330 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat331 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat332 = (item: any) =>
-	mapped(openedOr(item, open3), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open3), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat333 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat334 = (item: any) =>
-	mapped(openedOr(item, open35), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open35), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat335 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat336 = (item: any) =>
-	mapped(openedOr(item, open33), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open33), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat337 = (item: any) =>
-	mapped(openedOr(item, open33), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
-const seat338 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 284, 'this'), [1], isComment));
-const seat339 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 284, 'this'), [1], isComment));
-const seat340 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							284,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open33), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
+const seat338 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat339 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
+const seat340 = (item: any) => mapped(item, (held: any) => leafText(held, [1], isComment));
 const seat341 = (item: any) =>
-	mapped(openedOr(item, open1), (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-													12,
-													'const'
-												),
-												129,
-												'never'
-											),
-											59,
-											'number'
-										),
-										63,
-										'object'
-									),
-									61,
-									'string'
-								),
-								62,
-								'symbol'
-							),
-							555,
-							'this'
-						),
-						127,
-						'unique symbol'
-					),
-					128,
-					'unknown'
-				),
-				39,
-				'void'
-			),
-			[1],
-			isComment
-		)
-	);
+	mapped(openedOr(item, open1), (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 const seat342 = (item: any) => mapped(item, (held: any) => leafText(held, [171], isComment));
 const seat343 = (item: any) => item;
 const attribute$290 = (
@@ -15393,7 +11458,7 @@ const declaration_parameter$330 = (
 	const name0_0 = node_name;
 	const node_type = storedSlotRead(node, 'type', '_type');
 	const type0_0 = node_type;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const default0_0 = node_value;
 	const attributes_c0 = presentValue(attributes0_0);
 	const name_c0 = presentValue(name0_0);
@@ -15667,7 +11732,7 @@ const declaration_parameter_private$330 = (
 	const name0_0 = node_name;
 	const node_type = storedSlotRead(node, 'type', '_type');
 	const type0_0 = node_type;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const default0_0 = node_value;
 	const attributes_c0 = presentValue(attributes0_0);
 	const name_c0 = presentValue(name0_0);
@@ -15945,7 +12010,7 @@ const declaration_parameter_protected$330 = (
 	const name0_0 = node_name;
 	const node_type = storedSlotRead(node, 'type', '_type');
 	const type0_0 = node_type;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const default0_0 = node_value;
 	const attributes_c0 = presentValue(attributes0_0);
 	const name_c0 = presentValue(name0_0);
@@ -16221,7 +12286,7 @@ const declaration_parameter_public$330 = (
 	const name0_0 = node_name;
 	const node_type = storedSlotRead(node, 'type', '_type');
 	const type0_0 = node_type;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const default0_0 = node_value;
 	const attributes_c0 = presentValue(attributes0_0);
 	const name_c0 = presentValue(name0_0);
@@ -17085,7 +13150,7 @@ const element_pair$298 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.pair', carried, isComment);
 	const node_key = node.key();
 	const key0_0 = node_key;
-	const node_value = node.value();
+	const node_value = worded(node, 'value', node.value(), readId, fixedText, isComment, read);
 	const value0_0 = node_value;
 	const key_c0 = presentValue(key0_0);
 	const value_c0 = presentValue(value0_0);
@@ -18742,7 +14807,7 @@ const expression_unary_bitwise_not$275 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_operator = node.operator();
+	const node_operator = worded(node, 'operator', node.operator(), readId, fixedText, isComment, read);
 	const preset0_0 = node_operator;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 106)
 		return kept(node, { reason: 'preset' }, carried);
@@ -18763,7 +14828,7 @@ const expression_unary_delete$275 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_operator = node.operator();
+	const node_operator = worded(node, 'operator', node.operator(), readId, fixedText, isComment, read);
 	const preset0_0 = node_operator;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 15)
 		return kept(node, { reason: 'preset' }, carried);
@@ -18784,7 +14849,7 @@ const expression_unary_negation$275 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_operator = node.operator();
+	const node_operator = worded(node, 'operator', node.operator(), readId, fixedText, isComment, read);
 	const preset0_0 = node_operator;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 88)
 		return kept(node, { reason: 'preset' }, carried);
@@ -18805,7 +14870,7 @@ const expression_unary_not$275 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_operator = node.operator();
+	const node_operator = worded(node, 'operator', node.operator(), readId, fixedText, isComment, read);
 	const preset0_0 = node_operator;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 105)
 		return kept(node, { reason: 'preset' }, carried);
@@ -18826,7 +14891,7 @@ const expression_unary_plus$275 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_operator = node.operator();
+	const node_operator = worded(node, 'operator', node.operator(), readId, fixedText, isComment, read);
 	const preset0_0 = node_operator;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 87)
 		return kept(node, { reason: 'preset' }, carried);
@@ -18847,7 +14912,7 @@ const expression_unary_typeof$275 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_operator = node.operator();
+	const node_operator = worded(node, 'operator', node.operator(), readId, fixedText, isComment, read);
 	const preset0_0 = node_operator;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 37)
 		return kept(node, { reason: 'preset' }, carried);
@@ -18868,7 +14933,7 @@ const expression_unary_void$275 = (
 	mode: number,
 	_extra?: any
 ): any => {
-	const node_operator = node.operator();
+	const node_operator = worded(node, 'operator', node.operator(), readId, fixedText, isComment, read);
 	const preset0_0 = node_operator;
 	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 39)
 		return kept(node, { reason: 'preset' }, carried);
@@ -26716,60 +22781,14 @@ const readContainer357 = (node: any, carried: ((node: any, carry: any) => unknow
 	const seated =
 		found === undefined
 			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-																12,
-																'const'
-															),
-															129,
-															'never'
-														),
-														59,
-														'number'
-													),
-													63,
-													'object'
-												),
-												61,
-												'string'
-											),
-											62,
-											'symbol'
-										),
-										555,
-										'this'
-									),
-									127,
-									'unique symbol'
-								),
-								128,
-								'unknown'
-							),
-							39,
-							'void'
-						),
-						[1],
-						isComment
-					)
-				);
+			: mapped(unwrapped, (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, fold0, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1, fold0)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), carried, 1, fold0)
 			: unclaimed(node, carried, mode === 2);
 	return result;
 };
@@ -26786,41 +22805,16 @@ const readContainer211 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open40);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(
-							spelledToken(
-								spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-								285,
-								'super'
-							),
-							284,
-							'this'
-						),
-						[1],
-						isComment
-					)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
-			: spelledToken(
-						spelledToken(spelledToken(spelledToken(element, 284, 'this'), 285, 'super'), 448, 'new.target'),
-						449,
-						'import.meta'
-				  ) !== element
-				? spelledToken(
-						spelledToken(spelledToken(spelledToken(element, 284, 'this'), 285, 'super'), 448, 'new.target'),
-						449,
-						'import.meta'
-					)
+					: read(worded(node, 'expression', seated, readId, fixedText, isComment, read), carried, 1)
+			: kinds24(valueKind(element))
+				? read(worded(node, 'expression', element, readId, fixedText, isComment, read), carried, 1)
 				: unclaimed(node, carried, mode === 2);
 	return result;
 };
@@ -26836,24 +22830,7 @@ const readContainer315 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open41);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(
-							spelledToken(
-								spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-								285,
-								'super'
-							),
-							284,
-							'this'
-						),
-						[1],
-						isComment
-					)
-				);
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
@@ -26876,22 +22853,9 @@ const readContainer233 = (node: any, carried: ((node: any, carry: any) => unknow
 	const element = accessedValues(node, 'body')[0];
 	const node_label = node.label();
 	const held_label_0 = node_label;
-	const seated = mapped(element, (held: any) =>
-		leafText(
-			spelledToken(
-				spelledToken(
-					spelledToken(spelledToken(spelledToken(held, 232, ';'), 449, 'import.meta'), 448, 'new.target'),
-					285,
-					'super'
-				),
-				284,
-				'this'
-			),
-			[1],
-			isComment
-		)
-	);
-	if (!((isNode(element) && kinds24(element.$type)) || seated !== element)) return unclaimed(node, carried, mode === 2);
+	const seated = mapped(element, (held: any) => leafText(held, [1], isComment));
+	if (!((isNode(element) && kinds25(element.$type)) || seated !== element || kinds26(valueKind(element))))
+		return unclaimed(node, carried, mode === 2);
 	return keptWhole(
 		node,
 		element,
@@ -26910,7 +22874,7 @@ const readContainer233 = (node: any, carried: ((node: any, carry: any) => unknow
 				? kept(element, { reason: 'error' }, inner)
 				: isNode(seated)
 					? readNode(seated, node, surroundings, inner, 1, undefined)
-					: read(seated, inner, 1)
+					: read(worded(node, 'body', seated, readId, fixedText, isComment, read), inner, 1)
 	);
 };
 const readContainer333 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
@@ -26929,143 +22893,19 @@ const readContainer333 = (node: any, carried: ((node: any, carry: any) => unknow
 	const seated =
 		found === undefined
 			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-																12,
-																'const'
-															),
-															129,
-															'never'
-														),
-														59,
-														'number'
-													),
-													63,
-													'object'
-												),
-												61,
-												'string'
-											),
-											62,
-											'symbol'
-										),
-										555,
-										'this'
-									),
-									127,
-									'unique symbol'
-								),
-								128,
-								'unknown'
-							),
-							39,
-							'void'
-						),
-						[1],
-						isComment
-					)
-				);
+			: mapped(unwrapped, (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, fold0, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1, fold0)
-			: spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(spelledToken(spelledToken(element, 12, 'const'), 39, 'void'), 58, 'any'),
-															59,
-															'number'
-														),
-														60,
-														'boolean'
-													),
-													61,
-													'string'
-												),
-												62,
-												'symbol'
-											),
-											63,
-											'object'
-										),
-										72,
-										'bigint'
-									),
-									127,
-									'unique symbol'
-								),
-								128,
-								'unknown'
-							),
-							129,
-							'never'
-						),
-						555,
-						'this'
-				  ) !== element
-				? spelledToken(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(spelledToken(spelledToken(element, 12, 'const'), 39, 'void'), 58, 'any'),
-															59,
-															'number'
-														),
-														60,
-														'boolean'
-													),
-													61,
-													'string'
-												),
-												62,
-												'symbol'
-											),
-											63,
-											'object'
-										),
-										72,
-										'bigint'
-									),
-									127,
-									'unique symbol'
-								),
-								128,
-								'unknown'
-							),
-							129,
-							'never'
-						),
-						555,
-						'this'
-					)
-				: unclaimed(node, carried, mode === 2);
+					: read(worded(node, 'type', seated, readId, fixedText, isComment, read), carried, 1, fold0)
+			: spelledToken(element, 12, 'const') !== element
+				? spelledToken(element, 12, 'const')
+				: kinds27(valueKind(element))
+					? read(worded(node, 'type', element, readId, fixedText, isComment, read), carried, 1, fold0)
+					: unclaimed(node, carried, mode === 2);
 	return result;
 };
 const readContainer335 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
@@ -27083,53 +22923,7 @@ const readContainer335 = (node: any, carried: ((node: any, carry: any) => unknow
 	const seated =
 		found === undefined
 			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-																12,
-																'const'
-															),
-															129,
-															'never'
-														),
-														59,
-														'number'
-													),
-													63,
-													'object'
-												),
-												61,
-												'string'
-											),
-											62,
-											'symbol'
-										),
-										555,
-										'this'
-									),
-									127,
-									'unique symbol'
-								),
-								128,
-								'unknown'
-							),
-							39,
-							'void'
-						),
-						[1],
-						isComment
-					)
-				);
+			: mapped(unwrapped, (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
@@ -27155,53 +22949,7 @@ const readContainer350 = (node: any, carried: ((node: any, carry: any) => unknow
 	const seated =
 		found === undefined
 			? undefined
-			: mapped(unwrapped, (held: any) =>
-					leafText(
-						spelledToken(
-							spelledToken(
-								spelledToken(
-									spelledToken(
-										spelledToken(
-											spelledToken(
-												spelledToken(
-													spelledToken(
-														spelledToken(
-															spelledToken(
-																spelledToken(spelledToken(spelledToken(held, 58, 'any'), 72, 'bigint'), 60, 'boolean'),
-																12,
-																'const'
-															),
-															129,
-															'never'
-														),
-														59,
-														'number'
-													),
-													63,
-													'object'
-												),
-												61,
-												'string'
-											),
-											62,
-											'symbol'
-										),
-										555,
-										'this'
-									),
-									127,
-									'unique symbol'
-								),
-								128,
-								'unknown'
-							),
-							39,
-							'void'
-						),
-						[1],
-						isComment
-					)
-				);
+			: mapped(unwrapped, (held: any) => leafText(spelledToken(held, 12, 'const'), [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
@@ -27224,17 +22972,14 @@ const readContainer266 = (node: any, carried: ((node: any, carry: any) => unknow
 	const opened = openedOr(node, open45);
 	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
-	const seated =
-		found === undefined
-			? undefined
-			: mapped(unwrapped, (held: any) => leafText(spelledToken(held, 284, 'this'), [1], isComment));
+	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
 		found !== undefined
 			? isNode(unwrapped) && erred(unwrapped)
 				? kept(unwrapped, { reason: 'error' }, carried)
 				: isNode(seated)
 					? readNode(seated, node, [], carried, 1, undefined, found instanceof Carrying ? found.modifiers : undefined)
-					: read(seated, carried, 1)
+					: read(worded(node, 'content', seated, readId, fixedText, isComment, read), carried, 1)
 			: unclaimed(node, carried, mode === 2);
 	return result;
 };
@@ -27251,7 +22996,7 @@ const readContainer429 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_decorators = storedSlotRead(node, 'decorators', '_decorator');
 	const held_attributes_0 = node_decorators;
 	const seated = mapped(element, (held: any) => spelledToken(held, 428, ';'));
-	if (!((isNode(element) && kinds25(element.$type)) || seated !== element)) return unclaimed(node, carried, mode === 2);
+	if (!((isNode(element) && kinds28(element.$type)) || seated !== element)) return unclaimed(node, carried, mode === 2);
 	return keptWhole(
 		node,
 		element,
@@ -27809,14 +23554,52 @@ const readNode = (
 			);
 const readId = (node: any): any => {
 	switch (node) {
+		case 39:
+			return { $path: 'type.primitive.void' };
+		case 58:
+			return { $path: 'type.primitive.unchecked' };
+		case 59:
+			return { $path: 'type.primitive.floating.float64' };
+		case 60:
+			return { $path: 'type.primitive.boolean' };
+		case 61:
+			return { $path: 'type.primitive.string' };
+		case 62:
+			return { $path: 'type.primitive.symbol' };
+		case 63:
+			return { $path: 'type.primitive.object' };
+		case 72:
+			return { $path: 'type.primitive.integral.big' };
 		case 117:
 			return { $path: 'literal.null.undefined' };
+		case 127:
+			return { $path: 'type.expression.unary.unique' };
+		case 128:
+			return { $path: 'type.primitive.unknown' };
+		case 129:
+			return { $path: 'type.primitive.never' };
+		case 202:
+			return { $path: 'expression.call.import' };
+		case 232:
+			return { $path: 'statement.empty' };
+		case 284:
+			return { $path: 'identifier.receiver' };
+		case 285:
+			return { $path: 'identifier.super' };
 		case 286:
 			return { $path: 'literal.boolean.true', $value: true };
 		case 287:
 			return { $path: 'literal.boolean.false', $value: false };
 		case 288:
 			return { $path: 'literal.null' };
+		case 427:
+			return { $path: 'clause.case.label.default' };
+		case 448:
+			return { $path: 'expression.meta', $value: 'new.target' };
+		case 449:
+			return { $path: 'expression.meta', $value: 'import.meta' };
+		case 555:
+			return { $path: 'type.receiver' };
 		default:
 			return node;
 	}
@@ -27835,11 +23618,13 @@ const read = (
 				: readNode(node.element, undefined, undefined, carried, mode, fold, node.modifiers)
 			: typeof node === 'number'
 				? readId(node)
-				: isNode(node)
-					? erred(node) && !(node.$type === 429)
-						? kept(node, { reason: 'error' }, carried)
-						: readNode(node, undefined, undefined, carried, mode, fold)
-					: node;
+				: isWordValue(node)
+					? node.$word
+					: isNode(node)
+						? erred(node) && !(node.$type === 429)
+							? kept(node, { reason: 'error' }, carried)
+							: readNode(node, undefined, undefined, carried, mode, fold)
+						: node;
 const readAlone = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
 	switch (node.$type) {
 		case 211:

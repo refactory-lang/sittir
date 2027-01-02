@@ -2,6 +2,7 @@ import { entriesBeside, setSides, sidesRead } from '../sides.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import type { TriviaSideName } from '../read.ts';
 import { isLeafLiteral } from '../handle.ts';
+import { WordLiteral } from '../leaf-literal.ts';
 import { commentOncePlaced, currentHandle, placeOnceBuilt, type EngineHandle, type Placing } from '../engine-scope.ts';
 import { DraftNode, draftInScope, type DraftSession } from '../draft.ts';
 import { sidesOf } from '../node-data.ts';
@@ -289,6 +290,10 @@ const isPlainObject = (node: unknown): boolean => typeof node === 'object' && no
 
 const attachGiven = <N>(node: N, input: object, given: unknown, comment: CommentNodes, isStructure: StructureKinds, path: string | undefined): N => {
 	const trivia = sidesGiven(given);
+	if (typeof node === 'number' && Object.values(trivia).some((entries) => entries !== undefined && entries.length > 0)) {
+		const handle = currentHandle()!;
+		node = new WordLiteral(node, handle.current.trivia.kindName(node)!, handle) as unknown as N;
+	}
 	if (typeof node !== 'object' || isPlainObject(node)) {
 		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
 		const written = typeof node === 'number' ? 'written as a bare word' : typeof node === 'string' ? 'written as text inside the node that holds it' : 'built as part of the node that holds it';
@@ -360,7 +365,10 @@ export const commentedAround = (value: unknown, seat: SeatAgain, comment: Commen
 
 const sidesAround = (built: unknown, { leading, trailing, inner }: Sides): Sides => (typeof built === 'object' && built !== null && isLeafLiteral(built) ? { leading, trailing, inner } : { leading, trailing });
 
-export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {
+export const commentedText = (value: unknown, given: unknown, seat: SeatAgain, comment: CommentNodes, isStructure: StructureKinds): never =>
+	commentedBuild(seat(given as never), value, comment, isStructure, (value as { readonly $path?: string }).$path) as never;
+
+export function refuseOtherValue(path: string, structure: string | { readonly $path?: unknown; readonly $value?: unknown }, own: boolean | number | string): void {
 	const value = typeof structure === 'string' ? structure : structure.$value;
 	if (value !== undefined && !literalValueIs(value, own)) throw new Error(`${path} takes no $value ${typeof value === 'string' ? JSON.stringify(value) : String(value)}`);
 }

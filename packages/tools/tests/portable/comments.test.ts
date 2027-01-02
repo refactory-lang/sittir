@@ -47,9 +47,9 @@ describe('a portable read of TypeScript carries comments in $trivia', () => {
 		});
 	});
 
-	it('gives the structure that holds a bare token the comment beside it', () => {
+	it('gives a word the comment beside it, on the structure it reads as', () => {
 		expect(statement('let x: /* t */ string = y;\n')).toMatchObject({
-			declarators: [{ $trivia: { leading: [{ $path: 'comment.block', $value: ' t ' }] } }]
+			declarators: [{ type: { $path: 'type.primitive.string', $trivia: { leading: [{ $path: 'comment.block', $value: ' t ' }] } } }]
 		});
 	});
 
@@ -310,26 +310,26 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 	});
 
 	it.each([
-		['x = 1\npass  # c\ny = 2\n', 'x = 1\npass\n# c\ny = 2\n'],
-		['def f():\n    pass  # c\n    x = 1\n', 'def f():\n    pass\n    # c\n    x = 1\n'],
-		['x = 1\n# c\nbreak\ny = 2\n', '# c\nx = 1\nbreak\ny = 2\n']
-	])('gives a comment on a word that cannot hold it to the neighbour on its side, in %j', (source, written) => {
+		['x = 1\npass  # c\ny = 2\n', 'x = 1\npass # c\ny = 2\n'],
+		['def f():\n    pass  # c\n    x = 1\n', 'def f():\n    pass # c\n    x = 1\n'],
+		['x = 1\n# c\nbreak\ny = 2\n', 'x = 1\n# c\nbreak\ny = 2\n']
+	])('keeps a comment on a word of a statement where it stands, in %j', (source, written) => {
 		expect(rebuilt(other, source)).toBe(written);
 	});
 
 	it.each([
-		['if x:\n    break  # c\nelse:\n    g()\n', '# c\nif x:\n    break\nelse:\n    g()\n'],
-		['if x:\n    pass  # c\nelif y:\n    g()\n', '# c\nif x:\n    pass\nelif y:\n    g()\n'],
-		['if x:\n    a()\nelif y:\n    pass  # c\nelse:\n    g()\n', 'if x:\n    a()\n# c\nelif y:\n    pass\nelse:\n    g()\n'],
+		['if x:\n    break  # c\nelse:\n    g()\n', 'if x:\n    break # c\nelse:\n    g()\n'],
+		['if x:\n    pass  # c\nelif y:\n    g()\n', 'if x:\n    pass # c\nelif y:\n    g()\n'],
+		['if x:\n    a()\nelif y:\n    pass  # c\nelse:\n    g()\n', 'if x:\n    a()\nelif y:\n    pass # c\nelse:\n    g()\n'],
 		['if x:\n    a()\nelif y:\n    pass  # c\n', 'if x:\n    a()\nelif y:\n    pass # c\n'],
-		['try:\n    pass  # c\nexcept E:\n    g()\n', '# c\ntry:\n    pass\nexcept E:\n    g()\n'],
+		['try:\n    pass  # c\nexcept E:\n    g()\n', 'try:\n    pass # c\nexcept E:\n    g()\n'],
 		['try:\n    g()\nexcept E:\n    pass  # c\nfinally:\n    h()\n', 'try:\n    g()\nexcept E:\n    pass # c\nfinally:\n    h()\n'],
-		['for i in x:\n    pass  # c\nelse:\n    g()\n', '# c\nfor i in x:\n    pass\nelse:\n    g()\n'],
-		['while x:\n    continue  # c\nelse:\n    g()\n', '# c\nwhile x:\n    continue\nelse:\n    g()\n'],
+		['for i in x:\n    pass  # c\nelse:\n    g()\n', 'for i in x:\n    pass # c\nelse:\n    g()\n'],
+		['while x:\n    continue  # c\nelse:\n    g()\n', 'while x:\n    continue # c\nelse:\n    g()\n'],
 		['if x:\n    break  # c\ny = 1\n', 'if x:\n    break # c\ny = 1\n'],
-		['if x:\n    pass  # c\n    pass\n', 'if x:\n    pass\n    pass # c\n'],
-		['x = 1\npass  # c\npass\n', 'x = 1\npass\npass # c\n']
-	])('writes a comment on a bare word before no later statement, in %j', (source, written) => {
+		['if x:\n    pass  # c\n    pass\n', 'if x:\n    pass # c\n    pass\n'],
+		['x = 1\npass  # c\npass\n', 'x = 1\npass # c\npass\n']
+	])('keeps a comment on a bare word where it stands, in %j', (source, written) => {
 		expect(rebuilt(other, source)).toBe(written);
 	});
 
@@ -730,9 +730,9 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	};
 
 	it.each([
-		['def f():\n    pass  # FIRST\n    # LAST\n', 'def f():\n    pass # FIRST\n# LAST\n'],
-		['if x:\n    pass  # noqa\n    # last\ny\n', 'if x:\n    pass # noqa\n# last\ny\n'],
-		['if x:\n    pass  # noqa\n    # last\nelse:\n    y\n', '# noqa\n# last\nif x:\n    pass\nelse:\n    y\n'],
+		['def f():\n    pass  # FIRST\n    # LAST\n', 'def f():\n    pass # FIRST\n    # LAST\n'],
+		['if x:\n    pass  # noqa\n    # last\ny\n', 'if x:\n    pass # noqa\n    # last\ny\n'],
+		['if x:\n    pass  # noqa\n    # last\nelse:\n    y\n', 'if x:\n    pass # noqa\n    # last\nelse:\n    y\n'],
 		['if x:\n    pass\nelif y:  # head\n    # first\n    a  # tail\n', 'if x:\n    pass\nelif y:\n    # head\n    # first\n    a # tail\n'],
 		['if x:\n    g()  # noqa\n    # last\ny\n', 'if x:\n    g() # noqa\n    # last\ny\n']
 	])('writes the comments of %j in their order', (source, written) => {
@@ -740,10 +740,10 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	});
 
 	it.each([
-		['python', 'def f():\n    pass  # type: ignore[name-defined]\n    pass  # SECOND\n    missing()\n', '# type: ignore[name-defined]\ndef f():\n    pass\n    pass\n    # SECOND\n    missing()\n'],
-		['python', 'True\nFalse  # a\n# b\nNone\n', 'True\nFalse\nNone # a\n# b\n'],
-		['csharp', 'class C { void F() { break; // a\n // b\n continue; // c\n g(); } }\n', 'class C\n{\n    // a\n    // b\n    void F()\n    {\n        break;\n        continue;\n        // c\n        g();\n    }\n}\n'],
-		['typescript', 'function f() {\n    ; // a\n    ; // b\n    g();\n}\n', '// a\nfunction f() {\n  ;;\n  // b\n  g();\n}\n'],
+		['python', 'def f():\n    pass  # type: ignore[name-defined]\n    pass  # SECOND\n    missing()\n', 'def f():\n    pass # type: ignore[name-defined]\n    pass # SECOND\n    missing()\n'],
+		['python', 'True\nFalse  # a\n# b\nNone\n', 'True\nFalse # a\n# b\nNone\n'],
+		['csharp', 'class C { void F() { break; // a\n // b\n continue; // c\n g(); } }\n', 'class C\n{\n    void F()\n    {\n        break; // a\n        // b\n        continue; // c\n        g();\n    }\n}\n'],
+		['typescript', 'function f() {\n    ; // a\n    ; // b\n    g();\n}\n', 'function f() {\n  ; // a\n  ; // b\n  g();\n}\n'],
 		['go', '// a\npackage main // b\n', '// a\npackage main // b\n']
 	])('moves no comment past a later statement or a keyword, in %s: %j', (grammar, source, written) => {
 		const engine = engines.get(grammar);
@@ -751,12 +751,12 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	});
 
 	it.each([
-		['python', 'def f():\n    g()\n    # type: ignore\n    pass\n', '# type: ignore\ndef f():\n    g()\n    pass\n'],
-		['typescript', 'function f() {\n    g();\n    // c\n    ;\n}\n', '// c\nfunction f() {\n  g();;\n}\n'],
-		['rust', 'fn f() {\n    g();\n    // c\n    ;\n}\n', '// c\nfn f() {\n    g();;\n}\n'],
-		['go', 'package p\n\nfunc f() {\n\tg()\n\t// c\n\t;\n}\n', 'package p\n\n// c\nfunc f() {\n\tg()\n\t;\n}\n'],
-		['java', 'class A {\n    void f() {\n        g();\n        // c\n        ;\n    }\n}\n', 'class A {\n    // c\n    void f() {\n        g();;\n    }\n}\n'],
-		['csharp', 'class A\n{\n    void f()\n    {\n        g();\n        // c\n        break;\n    }\n}\n', 'class A\n{\n    // c\n    void f()\n    {\n        g();\n        break;\n    }\n}\n']
+		['python', 'def f():\n    g()\n    # type: ignore\n    pass\n', 'def f():\n    g()\n    # type: ignore\n    pass\n'],
+		['typescript', 'function f() {\n    g();\n    // c\n    ;\n}\n', 'function f() {\n  g();\n  // c\n  ;\n}\n'],
+		['rust', 'fn f() {\n    g();\n    // c\n    ;\n}\n', 'fn f() {\n    g();\n    // c\n    ;\n}\n'],
+		['go', 'package p\n\nfunc f() {\n\tg()\n\t// c\n\t;\n}\n', 'package p\n\nfunc f() {\n\tg()\n\t// c\n\t;\n}\n'],
+		['java', 'class A {\n    void f() {\n        g();\n        // c\n        ;\n    }\n}\n', 'class A {\n    void f() {\n        g();\n        // c\n        ;\n    }\n}\n'],
+		['csharp', 'class A\n{\n    void f()\n    {\n        g();\n        // c\n        break;\n    }\n}\n', 'class A\n{\n    void f()\n    {\n        g();\n        // c\n        break;\n    }\n}\n']
 	])('puts no comment in front of a fixed token behind the statement before it, in %s: %j', (grammar, source, written) => {
 		const engine = engines.get(grammar);
 		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
@@ -765,12 +765,12 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 	it('keeps a comment in front of a fixed token behind an item a comma lists it with', () => {
 		const rust = engines.get('rust');
 		const source = 'fn f() {\n    match x {\n        D {\n            f: g,\n            // c\n            ..\n        } => g,\n    }\n}\n';
-		expect(String(rust.render(rust.build.file(rust.parse(source))))).toBe('fn f() {\n    match x {\n        D { f: g // c\n        , .. } => g\n    }\n}\n');
+		expect(String(rust.render(rust.build.file(rust.parse(source))))).toBe('fn f() {\n    match x {\n        D { f: g, // c\n        .. } => g\n    }\n}\n');
 	});
 
 	it.each([
-		['python', 'def f():\n    g("中中中")\n    # a, b\n    pass\n', '# a, b\ndef f():\n    g("中中中")\n    pass\n'],
-		['rust', 'fn f() {\n    match x {\n        D {\n            f: "中中中中中中中中",\n            // c\n            ..\n        } => g,\n    }\n}\n', 'fn f() {\n    match x {\n        D { f: "中中中中中中中中" // c\n        , .. } => g\n    }\n}\n'],
+		['python', 'def f():\n    g("中中中")\n    # a, b\n    pass\n', 'def f():\n    g("中中中")\n    # a, b\n    pass\n'],
+		['rust', 'fn f() {\n    match x {\n        D {\n            f: "中中中中中中中中",\n            // c\n            ..\n        } => g,\n    }\n}\n', 'fn f() {\n    match x {\n        D { f: "中中中中中中中中", // c\n        .. } => g\n    }\n}\n'],
 		['python', 'try:  # 中中中中中中中中\n    # 中中中中中中中中\n    g()\nfinally:\n    h()\n', 'try:\n    # 中中中中中中中中\n    # 中中中中中中中中\n    g()\nfinally:\n    h()\n']
 	])('places a comment the same when the text before it is wider in bytes than in characters, in %s: %j', (grammar, source, written) => {
 		const engine = engines.get(grammar);

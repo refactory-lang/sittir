@@ -59,6 +59,8 @@ const emitted = (flagged: boolean, written?: Written) => {
 		slots: { 'statement.return': { expression: { paths: [], texts: [], unmapped: [], string: false, scalars: ['number'], optional: false, narrowed: [] } } },
 		viewed: ['statement.return'],
 		textPaths: [],
+		words: {},
+		wordTexts: {},
 		textInputs: [],
 		textValues: [],
 		textKinds: [],
