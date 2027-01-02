@@ -1,0 +1,3 @@
+import base from '/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-portable/vitest.config.ts';
+const b: any = typeof base === 'function' ? await (base as any)({ mode: 'test', command: 'serve' }) : base;
+export default { root: '/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-portable', resolve: b.resolve, plugins: b.plugins, server: { fs: { strict: false } }, test: { include: ['/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/keep-design/1980/*.test.ts'], dir: '/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/keep-design/1980', fileParallelism: false, maxWorkers: 1, cache: false } };

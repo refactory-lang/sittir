@@ -1,0 +1,233 @@
+diff --git a/packages/typescript/bindings.scm b/packages/typescript/bindings.scm
+index 4a50b4609..6e75d1770 100644
+--- a/packages/typescript/bindings.scm
++++ b/packages/typescript/bindings.scm
+@@ -100,7 +100,7 @@
+ (property_signature (accessibility_modifier "protected")) @declaration.member.field.signature.protected
+ (property_signature (accessibility_modifier "public")) @declaration.member.field.signature.public
+ (public_field_definition_plain) @declaration.member.field
+-(public_field_definition_plain declare: _ @ambient)
++(public_field_definition_plain "declare" @ambient)
+ (public_field_definition_plain "?") @declaration.member.field.optional
+ (public_field_definition_plain "!") @declaration.member.field.definite
+ (public_field_definition_plain name: (private_property_identifier) @name) @declaration.member.field.private_name
+@@ -130,7 +130,6 @@
+ (public_field_definition_accessor_definite (accessibility_modifier "protected")) @declaration.member.property.definite.protected
+ (public_field_definition_accessor_definite (accessibility_modifier "public")) @declaration.member.property.definite.public
+ (class_body_member_declaration (_) @element)
+-(class_body_member_method (decorator)* @attributes (_) @element)
+ (class_body_member_method_sig (_) @element)
+ (lexical_declaration) @declaration.variable
+ (lexical_declaration kind: "const") @declaration.variable.constant
+@@ -167,7 +166,21 @@
+ (type_parameter) @declaration.type_parameter
+ (type_parameter default: (default_type (_) @default))
+ (type_parameter constraint: (constraint type: (_) @bounds))
+-(ambient_declaration "declare" @ambient (_) @element)
++(class_declaration "declare" @ambient)
++(abstract_class_declaration "declare" @ambient)
++(function_declaration "declare" @ambient)
++(generator_function_declaration "declare" @ambient)
++(function_signature "declare" @ambient)
++(lexical_declaration "declare" @ambient)
++(variable_declaration "declare" @ambient)
++(enum_declaration "declare" @ambient)
++(interface_declaration "declare" @ambient)
++(type_alias_declaration "declare" @ambient)
++(internal_module "declare" @ambient)
++(module "declare" @ambient)
++(import_alias_entity_name "declare" @ambient)
++(import_alias_external_module_reference "declare" @ambient)
++(global_module_declaration "declare" @ambient)
+ (global_module_declaration) @declaration.module.global
+ (global_module_declaration body: (statement_block statements: (_) @statements))
+ (internal_module) @declaration.module
+diff --git a/packages/typescript/grammar.smtree.ts b/packages/typescript/grammar.smtree.ts
+index 48a8e01bc..dd6799d78 100644
+--- a/packages/typescript/grammar.smtree.ts
++++ b/packages/typescript/grammar.smtree.ts
+@@ -159,9 +159,16 @@ const RESERVED_WORDS = ['break', 'case', 'catch', 'class', 'const', 'continue',
+ const IDENTIFIER_NAME_WORDS = [...RESERVED_WORDS, 'get', 'set', 'async', 'await', 'static', 'let'] as const;
+ 
+ const reservedShorthand = ($: unknown, member: any): any => reserved('global', member);
++// A method of a class takes decorators, a method of an object literal doesn't.
++const methodWithoutDecorators = (): any => {
++	// The three forms are made when `method_definition` is, and a copy of it makes it first.
++	copy('method_definition', { name: '_object_method_source' });
++	return choice(...['plain', 'getter', 'setter'].map((form) => edit(copy(`method_definition_${form}`) as any, { '0/0': blank() })));
++};
++const objectMethods = ($: any, item: any): any => ({ ...item, members: item.members.map((arm: any) => (arm.name === 'method_definition' ? $._object_method : arm)) });
+ const PROPERTY_LIST = '1/elements:/0';
+-const withoutHoles = ($: unknown, list: any): GrammarRule => {
+-	const property = () => field('item', reservedShorthand($, withContextualKeywords($, withoutExportAndNewArms(list.members[0].members[0]))));
++const withoutHoles = ($: any, list: any): GrammarRule => {
++	const property = () => field('item', reservedShorthand($, objectMethods($, withContextualKeywords($, withoutExportAndNewArms(list.members[0].members[0])))));
+ 	return seq(property(), repeat(seq(',', property())), optional(','));
+ };
+ const PROPERTY_HOLE = 'ECMAScript ObjectLiteral and ObjectBindingPattern: a comma separates two properties or ends the list, so none stands where a property is missing (tsc TS1136, TS1180)';
+@@ -212,7 +219,6 @@ const WITH_BODY = 'ECMAScript WithStatement: the body is a Statement, as an if o
+ const LABELLED_ITEM = 'ECMAScript LabelledItem: a label takes a Statement, or outside strict code a function declaration; TypeScript takes no declaration after a label, `var` and functions included (tsc TS1344)';
+ const EXPORTED_USING = 'TypeScript ExportDeclaration: neither `export` nor `export default` takes a `using` or `await using` declaration (tsc TS1491, TS1495, TS1005)';
+ const EXPORTED_DEFAULT_DECLARATION = 'ECMAScript ExportDeclaration: `export default` takes a hoistable or class declaration, or an expression; TypeScript adds an interface, and takes no variable, enum, type alias, namespace, module, import-alias or ambient declaration there (tsc TS1109, TS1005)';
+-const DOUBLED_DECLARE = 'TypeScript modifiers: a declaration takes `declare` once (tsc TS1030)';
+ const EMPTY_IF_BODY = 'TypeScript IfStatement: the consequence is never the empty statement, which ECMA-262 accepts there (tsc TS1313)';
+ const ifBody = (text: string, declared: string, production = SINGLE_STATEMENT_BODY) => ({ text, form: ['if', { symbol: 'parenthesized_expression' }, { symbol: declared }], kind: 'if_statement', production });
+ const labelled = (text: string, declared: string) => ({ text, form: [{ symbol: 'identifier' }, ':', { symbol: declared }], kind: 'labeled_statement', production: LABELLED_ITEM });
+@@ -245,7 +251,25 @@ const EXPORTED_USING_WITNESSES = [
+ 	{ text: 'export await using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+ 	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
+ ] as const;
+-const DOUBLED_DECLARE_WITNESSES = [{ text: 'declare declare const x: number;\n', form: ['declare', { symbol: 'ambient_declaration' }], kind: 'ambient_declaration', production: DOUBLED_DECLARE }] as const;
++const DECLARE_MEANING = '`declare` is a modifier of the declaration (tsc ModifierFlags.Ambient), not a declaration that holds another';
++const DECLARATION_GAP = [{ text: 'declare class C {}\n', form: [{ symbol: 'ambient_declaration' }], kind: 'declaration', meaning: DECLARE_MEANING }] as const;
++const declareGap = (kind: string, text: string, ...form: readonly WitnessFormItem[]) => [kind, [{ text, form, kind, meaning: DECLARE_MEANING }]] as const;
++const DECLARABLE = [
++	declareGap('class_declaration', 'declare class C {}\n', 'class', { symbol: '_type_identifier' }, { symbol: 'class_body' }),
++	declareGap('internal_module', 'declare namespace N {}\n', 'namespace', { symbol: '_module' }),
++	declareGap('enum_declaration', 'declare enum E {}\n', 'enum', { symbol: 'identifier' }, { symbol: 'enum_body' }),
++	declareGap('interface_declaration', 'declare interface I {}\n', 'interface', { symbol: '_type_identifier' }, { symbol: 'object_type' }),
++	declareGap('variable_declaration', 'declare var x: number;\n', 'var', { symbol: 'variable_declarator' }, { symbol: '_semicolon' }),
++	declareGap('function_declaration', 'declare function f() {}\n', 'function', { symbol: 'identifier' }, { symbol: '_call_signature' }, { symbol: 'statement_block' }),
++	declareGap('generator_function_declaration', 'declare function* f() {}\n', 'function', '*', { symbol: 'identifier' }, { symbol: '_call_signature' }, { symbol: 'statement_block' })
++];
++// `declare` in front of the declaration, inside its first member, so that what follows keeps its place.
++const declarable = (rule: any): any => {
++	if (rule.type === 'CHOICE') return { ...rule, members: rule.members.map(declarable) };
++	if (rule.type !== 'SEQ') return { ...rule, content: declarable(rule.content) };
++	const [first, ...rest] = rule.members;
++	return { ...rule, members: [seq(optional(field('declare', 'declare')), first), ...rest] };
++};
+ const GLOBAL_AUGMENTATION_WITNESSES = [
+ 	{ text: 'declare module "m" { global { let x: number; } }\n', form: ['module', { symbol: 'string' }, { symbol: 'module_block' }], kind: 'module' },
+ 	{ text: 'declare module "m" {\n  import a from "b";\n  global {\n    interface A {}\n  }\n  export { a };\n}\n', form: ['module', { symbol: 'string' }, { symbol: 'module_block' }], kind: 'module' }
+@@ -268,12 +292,6 @@ const CONSTRUCTOR_TYPE_RECEIVER_WITNESSES = [
+ const CLASS_CONSTRUCTOR_WITNESSES = [
+ 	{ text: 'class C {\n  constructor\n  () {}\n}\n', form: ['{', { symbol: 'constructor_declaration' }, '}'], kind: 'class_body' }
+ ] as const;
+-const DECLARE_USING = "TypeScript modifiers: a using declaration takes no `declare` (tsc TS1491)";
+-const DECLARE_USING_WITNESSES = [{ text: 'declare using y = f();\n', form: ['declare', { symbol: 'using_declaration' }], kind: 'ambient_declaration', production: DECLARE_USING }] as const;
+-const FLOW_MODULE_EXPORTS = "Flow's `declare module.exports: T`, a form TypeScript's grammar doesn't have (tsc TS1005)";
+-const FLOW_MODULE_EXPORTS_WITNESSES = [
+-	{ text: 'declare module.exports: number;\n', form: ['declare', 'module', '.', { symbol: 'identifier' }, ':', { symbol: 'predefined_type' }, { symbol: '_semicolon' }], kind: 'ambient_declaration', production: FLOW_MODULE_EXPORTS }
+-] as const;
+ const exportedDefault = (text: string, declared: string) => ({ text, form: ['export', 'default', { symbol: declared }], kind: 'export_statement', production: EXPORTED_DEFAULT_DECLARATION });
+ const EXPORTED_DEFAULT_DECLARATION_WITNESSES = [
+ 	exportedDefault('export default const x = 1;\n', 'lexical_declaration'),
+@@ -766,7 +784,6 @@ export default grammar(enrich(base), wire({
+ 		generator_function_declaration: { 'terminator:': preference('blank'), '"*"/before': preference('tight') },
+ 		for_declaration_block_scoped: { 'terminator:': preference('blank') },
+ 		for_declaration_disposable: { 'terminator:': preference('blank') },
+-		class_body_member_method: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
+ 		constructor_declaration: decoratorsOnLines(),
+ 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
+ 		constructor_signature: { ...decoratorsOnLines(), 'terminator:': preference('function_signature_automatic_semicolon') },
+@@ -912,17 +929,17 @@ export default grammar(enrich(base), wire({
+ 		// `empty_member`, every element — members and stray semicolons
+ 		// alike — keys into one ordered `_members` array. The third's
+ 		// variant paths then traverse the `members` field the second added.
++		_object_method: { '.': methodWithoutDecorators },
+ 		class_body: [
+ 			{
+ 				'1/0/4': alias('empty_member'),
+-				'1/0/0/2': field('terminator'),
+ 				'1/0/1/1': field('terminator'),
+ 				'1/0/3/0': field('member'),
+ 				'1/0/3/1': field('terminator')
+ 			},
+ 			{ 1: field('members') },
+ 			{
+-				'1/members:/0/0': variant('method'),
++				'1/members:/0/0': ($: any) => $.method_definition,
+ 				'1/members:/0/1': variant('method_sig'),
+ 				'1/members:/0/3': variant('declaration')
+ 			}
+@@ -1171,7 +1188,7 @@ export default grammar(enrich(base), wire({
+ 		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => typeList($._union_type_member, '|', 'union')),
+ 		intersection_type: reauthored('semantic-gap', INTERSECTION_TYPES_GAP, ($) => typeList($._intersection_type_member, '&', 'intersection')),
+ 		method_definition: reauthored('accepts-invalid-syntax', METHOD_DEFINITION_WITNESSES, ($, original) =>
+-			accessorArms($, original, { override: 2, dropped: [3, 4], kind: 5, optional: 7, signature: 8 })
++			accessorArms($, edit(original, { 0: (_$: any, first: any) => seq(optional(field('attributes', $._decorators)), first) }), { override: 2, dropped: [3, 4], kind: 5, optional: 7, signature: 8 })
+ 		),
+ 		method_signature: reauthored('accepts-invalid-syntax', METHOD_SIGNATURE_WITNESSES, ($, original) =>
+ 			accessorArms($, original, { override: 2, dropped: [3, 4], kind: 5, optional: 7, signature: 8 })
+@@ -1217,17 +1234,15 @@ export default grammar(enrich(base), wire({
+ 		_case_clause_declaration: vocabulary(() =>
+ 			edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration'), match('import_alias')) })
+ 		),
+-		ambient_declaration: reauthored('accepts-invalid-syntax', [...DOUBLED_DECLARE_WITNESSES, ...DECLARE_USING_WITNESSES, ...FLOW_MODULE_EXPORTS_WITNESSES], ($, original) =>
+-			edit(original, { '1/0': $._declaration_after_declare, '1/1': $.global_module_declaration, 1: narrow.except(match('ambient_declaration_arm')) })
+-		),
+-		global_module_declaration: vocabulary(($) => seq('global', field('body', $.statement_block))),
+-		module: reauthored('rejects-valid-syntax', GLOBAL_AUGMENTATION_WITNESSES, ($, original) => edit(original, { 1: edit(copy('_module'), { 'body:/0': $.module_block }) })),
+-		module_block: vocabulary(($) => prec.right(seq('{', field('statements', repeat(choice($.statement, $.global_module_declaration))), '}', field('terminator', optional($._automatic_semicolon))))),
++		declaration: reauthored('semantic-gap', DECLARATION_GAP, ($, original) => choice(...original.members.filter((arm: any) => arm.name !== 'ambient_declaration'), $.global_module_declaration)),
++		...Object.fromEntries(DECLARABLE.map(([kind, gap]) => [kind, reauthored('semantic-gap', gap, (_$, original) => declarable(original))])),
++		global_module_declaration: vocabulary(($) => declarable(seq('global', field('body', $.statement_block)))),
++		module: reauthored('rejects-valid-syntax', GLOBAL_AUGMENTATION_WITNESSES, ($, original) => declarable(edit(original, { 1: edit(copy('_module'), { 'body:/0': $.module_block }) }))),
++		module_block: vocabulary(($) => prec.right(seq('{', field('statements', repeat($.statement)), '}', field('terminator', optional($._automatic_semicolon))))),
+ 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
+-		_declaration_after_declare: vocabulary(() => edit(copy('declaration', { name: '_declaration_after_declare' }), { '.': narrow.except(match('ambient_declaration'), match('using_declaration')) })),
+ 		_declaration_after_default: vocabulary(() =>
+ 			edit(copy('declaration', { name: '_declaration_after_default' }), {
+-				'.': narrow.except(match('lexical_declaration'), match('variable_declaration'), match('using_declaration'), match('enum_declaration'), match('type_alias_declaration'), match('internal_module'), match('module'), match('import_alias'), match('ambient_declaration'))
++				'.': narrow.except(match('lexical_declaration'), match('variable_declaration'), match('using_declaration'), match('enum_declaration'), match('type_alias_declaration'), match('internal_module'), match('module'), match('import_alias'))
+ 			})
+ 		),
+ 		if_statement: reauthored('accepts-invalid-syntax', IF_BODY_WITNESSES, ($, original) => edit(original, { '2/consequence:': $._if_consequence })),
+@@ -1289,7 +1304,7 @@ export default grammar(enrich(base), wire({
+ 		_if_consequence: vocabulary(($) => singleStatement($, '_if_consequence', match('empty_statement'))),
+ 		_single_statement_declaration: vocabulary(() =>
+ 			edit(copy('declaration', { name: '_single_statement_declaration' }), {
+-				'.': narrow.except(match('lexical_declaration'), match('using_declaration'), match('type_alias_declaration'), match('interface_declaration'), match('module'), match('internal_module'), match('ambient_declaration'), match('import_alias'))
++				'.': narrow.except(match('lexical_declaration'), match('using_declaration'), match('type_alias_declaration'), match('interface_declaration'), match('module'), match('internal_module'), match('import_alias'))
+ 			})
+ 		),
+ 		_statement_without_declaration: vocabulary(() => edit(copy('statement', { name: '_statement_without_declaration' }), { '.': narrow.except(match('declaration'), ...moduleItems()) })),
+@@ -1317,10 +1332,10 @@ export default grammar(enrich(base), wire({
+ 		_import_identifier: reauthored('rejects-valid-syntax', IMPORTED_NAME_WITNESSES, ($, original) => choice(...original.members, alias('as', $.identifier), alias('from', $.identifier))),
+ 		import_alias: reauthored('rejects-valid-syntax', EXPORTED_IMPORT_REQUIRE_WITNESSES, ($, original) =>
+ 			choice(
+-				variant('entity_name', edit(original, { 1: field('name', $._import_identifier), 3: field('value', choice($.identifier, alias($._import_alias_nested_identifier, $.nested_identifier))), 4: field('terminator') })),
++				variant('entity_name', edit(declarable(original), { 1: field('name', $._import_identifier), 3: field('value', choice($.identifier, alias($._import_alias_nested_identifier, $.nested_identifier))), 4: field('terminator') })),
+ 				variant(
+ 					'external_module_reference',
+-					seq('import', optional(field('type_keyword', 'type')), field('name', $._import_identifier), '=', 'require', '(', field('source', $.string), ')', field('terminator', $._semicolon))
++					seq(seq(optional(field('declare', 'declare')), 'import'), optional(field('type_keyword', 'type')), field('name', $._import_identifier), '=', 'require', '(', field('source', $.string), ')', field('terminator', $._semicolon))
+ 				)
+ 			)
+ 		),
+@@ -1475,6 +1490,7 @@ export default grammar(enrich(base), wire({
+ 		class_body: reauthored('rejects-valid-syntax', CLASS_CONSTRUCTOR_WITNESSES, ($, original) =>
+ 			edit(original, { '1/0/2': choice($.class_static_block, $.constructor_declaration, $.constructor_signature) })
+ 		),
++		_decorators: vocabulary(($) => repeat1($.decorator)),
+ 		constructor_declaration: vocabulary(($) => seq(repeat(field('decorator', $.decorator)), $._constructor_head, field('body', $.statement_block))),
+ 		constructor_signature: vocabulary(($) => seq(repeat(field('decorator', $.decorator)), $._constructor_head, field('terminator', choice($._semicolon, $._function_signature_automatic_semicolon)))),
+ 		_constructor_head: vocabulary(($) =>
+@@ -1520,12 +1536,12 @@ export default grammar(enrich(base), wire({
+ 		),
+ 		return_statement: reauthored('misreads-valid-syntax', RETURN_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq('return', refusedAfter($, $._no_line_break)))),
+ 
+-		type_alias_declaration: reauthored('accepts-invalid-syntax', DECLARED_NAME_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq(choice('type', 'interface', 'namespace', 'module'), refusedAfter($, $._name_on_line)))),
++		type_alias_declaration: reauthored('accepts-invalid-syntax', DECLARED_NAME_LINE_BREAK_WITNESSES, ($, original) => declarable(choice(original, seq(choice('type', 'interface', 'namespace', 'module'), refusedAfter($, $._name_on_line))))),
+ 		asserts: reauthored('accepts-invalid-syntax', ASSERTS_LINE_BREAK_WITNESSES, ($, original) => choice(edit(original, { 0: field('asserts', 'asserts') }), seq('asserts', refusedAfter($, $._name_on_line)))),
+-		function_signature: reauthored('accepts-invalid-syntax', ASYNC_SIGNATURE_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq('async', refusedAfter($, $._name_on_line)))),
++		function_signature: reauthored('accepts-invalid-syntax', ASYNC_SIGNATURE_LINE_BREAK_WITNESSES, ($, original) => declarable(choice(original, seq('async', refusedAfter($, $._name_on_line))))),
+ 		array_type: reauthored('accepts-invalid-syntax', TYPE_SUFFIX_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq($.primary_type, refusedAfter($, $._type_suffix_on_line)))),
+ 		conditional_type: reauthored('accepts-invalid-syntax', CONDITIONAL_TYPE_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq($.type, refusedAfter($, $._type_suffix_on_line)))),
+-		abstract_class_declaration: reauthored('accepts-invalid-syntax', ABSTRACT_CLASS_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq(repeat(field('decorator', $.decorator)), 'abstract', refusedAfter($, $._name_on_line)))),
++		abstract_class_declaration: reauthored('accepts-invalid-syntax', ABSTRACT_CLASS_LINE_BREAK_WITNESSES, ($, original) => declarable(choice(original, seq(repeat(field('decorator', $.decorator)), 'abstract', refusedAfter($, $._name_on_line))))),
+ 		_formal_parameter: reauthored('accepts-invalid-syntax', PARAMETER_MODIFIER_LINE_BREAK_WITNESSES, ($, original) => choice(original, parameterModifierOnLine($))),
+ 		type_parameter: reauthored('rejects-valid-syntax', VARIANCE_WITNESSES, ($, original) => {
+ 			const contravariant = field('contravariant', 'in');
+@@ -1592,8 +1608,9 @@ export default grammar(enrich(base), wire({
+ 		decorator_call_expression: reauthored('misreads-valid-syntax', DECORATOR_CALL_NAME_WITNESSES, ($, original) => edit(original, { 'function:': choice($.identifier, $.nested_identifier) })),
+ 		parenthesized_expression: reauthored('accepts-invalid-syntax', FLOW_CAST_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
+ 
+-		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq($._kind, refusedAfter($, $._after_let)))),
++		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => declarable(choice(original, seq($._kind, refusedAfter($, $._after_let))))),
+ 
++		_object_method: vocabulary(($) => $.method_definition),
+ 		object_properties: vocabulary(() => edit(copy.base('object', { path: PROPERTY_LIST, name: 'object_properties' }), { '.': withoutHoles })),
+ 		object: reauthored('accepts-invalid-syntax', [...OBJECT_SHORTHAND_WITNESSES, ...OBJECT_HOLE_WITNESSES], ($, original) => edit(original, { 1: optional(field('properties', $.object_properties)) })),
+ 		object_pattern_properties: vocabulary(() => edit(copy.base('object_pattern', { path: PROPERTY_LIST, name: 'object_pattern_properties' }), { '.': withoutHoles })),

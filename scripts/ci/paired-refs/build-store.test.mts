@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { loneHalves, readScopes, storeBundle, uploadable, writableLabel, writeScope, type BundleStore, type StoreContext } from './build-store.mts';
+import { labelsOverCap, loneHalves, readScopes, storeBundle, storeBundles, StoreFull, uploadable, writableLabel, writeScope, type BundleStore, type StoreContext } from './build-store.mts';
 
 const LABEL = 'rust-release-linux-arm64-0123456789abcdef0123456789abcdef';
 const masterPush: StoreContext = { eventName: 'push', ref: 'refs/heads/master', sha: 'a'.repeat(40), pullRequestHead: undefined };
@@ -131,6 +131,36 @@ test('a half without its other half is dropped once it is a day old, and no whol
 	const row = (name: string, created: string) => ({ name, created });
 	const rows = [row('a.tar.gz', old), row('b.manifest.json', old), row('c.tar.gz', fresh), row('d.tar.gz', old), row('d.manifest.json', fresh)];
 	assert.deepEqual(loneHalves(rows, Date.parse('2026-01-02T00:00:00Z')).map(({ name }) => name), ['a.tar.gz', 'b.manifest.json']);
+});
+
+const hash = (i: number) => i.toString(16).padStart(32, '0');
+const compiledAs = (i: number) => `compiled-linux-arm64-node26-12-0-${hash(i)}`;
+const addonAs = (i: number, grammar = 'typescript', profile = 'release') => `${grammar}-${profile}-linux-arm64-${hash(i)}`;
+const stored = (labels: readonly string[]) => labels.flatMap((label, i) => bundle(label).map((name) => ({ name, created: new Date(Date.UTC(2026, 0, 1 + i)).toISOString() })));
+
+test('the cap counts the bundles of every branch head and tree together, and keeps the newest of each kind', () => {
+	const branches = [scope('feature', '1') + addonAs(1), scope('candidate-2', '2') + addonAs(2), scope('before', '3') + addonAs(3), scope('feature', '4') + compiledAs(4)];
+	assert.deepEqual([...labelsOverCap(stored(branches), 2, new Set())], [branches[0]]);
+	assert.deepEqual([...labelsOverCap(stored(branches), 1, new Set())].sort(), branches.slice(0, 2).sort());
+});
+
+test("the cap counts master's bundles apart from every branch's, each grammar, each profile and the compiled packages apart", () => {
+	const branches = [5, 6, 7].map((i) => scope('feature', String(i)) + addonAs(i));
+	assert.deepEqual([...labelsOverCap(stored([addonAs(1), ...branches]), 1, new Set())].sort(), branches.slice(0, 2).sort());
+	assert.deepEqual([...labelsOverCap(stored([addonAs(1), addonAs(2, 'rust'), addonAs(3, 'rust', 'gate'), compiledAs(4)]), 1, new Set())], []);
+	assert.deepEqual([...labelsOverCap(stored([addonAs(1), addonAs(2), addonAs(3)]), 1, new Set([addonAs(1)]))], [addonAs(2)]);
+});
+
+test('a full store ends the upload with a warning, at once and without failing the run', async () => {
+	const release = new Release('mine');
+	release.fail = (name) => {
+		if (name.startsWith('b')) throw new StoreFull(name);
+	};
+	const said: string[] = [];
+	await storeBundles([{ label: 'a' }, { label: 'b' }, { label: 'c' }], () => release, (line) => said.push(line));
+	assert.deepEqual(said, ['stored: a', '::warning::the build store is full, so 2 of 3 bundles are not stored; the next push to master makes room']);
+	assert.deepEqual(Object.keys(held(release)), ['a.tar.gz', 'a.manifest.json']);
+	assert.equal(release.waits, 0);
 });
 
 test("the store refuses the whole lot for one bundle outside its tree's scope, a lone half or a stray file", () => {

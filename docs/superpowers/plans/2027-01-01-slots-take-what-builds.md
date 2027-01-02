@@ -74,7 +74,7 @@ Tried in a throwaway clone: `'.': narrow.except(match('parenthesized_expression'
 |---|---|---|
 | c# | `(a)++;` `*(int*)p = 5;` `a?.b = c;` `a?[0] = c;` `(var a, b) = t;` `f() = 1;` `checked(a)++;` `a!++;` `x = -a++;` `x = y = z;` `g(e => e.x += null);` `x = a ? b : c = d;` | `(a, b) += t;` `1++;` `++1;` `a + b = c;` `-a = 1;` `new A() = 1;` `typeof(A)++;` |
 | rust | `*p -= 1;` `**a = b;` `*a.b() = c;` `(a, b) = t;` `[a, b] = t;` `U(a, b) = u;` `_ = f();` `self.x = y;` `g(\|x\| *x = 0);` `return a = b;` | `-a = 1;` `a + b = c;` `f() += 1;` `1 = a;` `(a, b) += t;` `&a = b;` `a as u8 = b;` |
-| go | `*p--` `a, b.c, d[i] = 1, 2, 3` `for k, v = range m {}` `f().x = 1` `for iota := 0; ; iota++ {}` | `f()++` `a, g() = 1, 2` `-a += 1` `f(a = b)` |
+| go | `*p--` `*p++` `(*p)--` `a, b.c, d[i] = 1, 2, 3` `for k, v = range m {}` `f().x = 1` `for iota := 0; ; iota++ {}` | `f()++` `a, g() = 1, 2` `-a += 1` `f(a = b)` |
 | java | `--a.b;` `(a)++;` `a[i] += 1;` `@B(c = 1)` | `f()++;` `++1;` `a.f() += 1;` |
 | typescript | `--a.b;` `(a)++;` `a!++;` `f().x++;` `await++;` `x = a++ + b;` | `f()++;` `++1;` |
 | python | `a.b += 1` `a[0] += 1` `(a) += 1` `a, b = t` | `a, b += 1` `f() += 1` |
@@ -82,7 +82,7 @@ Tried in a throwaway clone: `'.': narrow.except(match('parenthesized_expression'
 - [ ] **Step 2: The rule `_target_expression`,** a supertype, and the slots that name it: the operand of `++` and `--`, the left side of `+=`, and of `=` beside what the language takes apart.
 	- **Typescript and python** have it already under other names: `_augmented_assignment_lhs` takes the new name and `++` uses it, and `augmented_assignment` takes it instead of `_left_hand_side`, which also holds `a, b`.
 	- **Java** names it in both update forms and in `assignment_expression`.
-	- **Go and rust** split `unary_expression` first, so that `*p` is a form of its own. Go's `targets` are a list of it in a plain assignment, a receive and a range clause.
+	- **Go and rust** split `unary_expression` first, so that `*p` is a form of its own. In go that form keeps the rank of a unary expression as a target, or `*p++` is refused. Go's `targets` are a list of it in a plain assignment, a receive and a range clause: an edited copy of `expression_list`, so that it keeps that name.
 	- **C#** splits `assignment_expression` into `=` and the compound operators. `this`, a name, a member, a subscript and a parenthesized one of these go into one hidden group that `lvalue_expression`, `_primary_expression` and the operand of postfix `++` all name. Without that group the table grows by half for the postfix form alone. `a?.b` and `a?[0]` stand beside the target under `=` and `+=`, not under `++`.
 - [ ] **Step 3: C# and rust refuse an operator's result on the left.** Two parts belong together:
 	- Each arm of `_target_expression` has the precedence -1, and in rust so has each form that `=` takes apart. In `*a = b` the parser then finishes `*a` before it looks at `=`. Without it rust reads `*(a = b)`.
@@ -103,19 +103,24 @@ export const sum: Increment = { $path: 'expression.update.increment', argument: 
 	The other languages have the same three and their own: c# takes `expression.call` and refuses a tuple for `+=`; typescript takes `expression.cast.non_null` and refuses `expression.call`; go refuses `expression.cast.assertion`; rust takes `expression.collection.tuple` for `=` and refuses it for `+=`; python takes a pattern for `=` and refuses it for `+=`. In each, `is.expression.binary` and `is.expression.assignment` hold for a read `a = b`, and `1++` is refused by the build.
 - [ ] **Step 7:** Regenerate the six languages. The census shows the 122 rows gone and no new one. Compare trees with the parser before, on real code, as below. Full gate once, for the whole change.
 
-**Tried** on copies of the generated `grammar.json`, without the generator, the vocabulary or the validators. Trees were compared with today's parser, kind names aside. Steps 2 and 3 together:
+**The prototype:** [assignment targets](../probes/2027-01-01-assignment-targets/README.md), a patch per language with the grammar layer and `bindings.scm`, and the scripts that check them. Start from it.
 
-| | states | added conflicts | compared | different |
-|---|---|---|---|---|
-| c# | 9,455 → 11,495 | 0 | 1,200 files of Jellyfin, 8,766 assignments | 0 |
-| rust | 5,139 → 5,643 | 6 | 1,200 files of crates, 4,877 assignments | 0 |
-| go | 2,064 → 2,112 | 5 | 800 files of the standard library | 1, a test of the compiler's error for `<-c = 0` |
-| java | 1,218 → 1,278 | 2 | 600 files of the JDK | 0 |
-| typescript | 9,262 → 9,273 | 2 | 300 files of the generator | 0 |
-| python | 2,395 → 2,400 | 0 | 500 files of the standard library | 0 |
+| step | state |
+|---|---|
+| 1, the samples | `tools/samples.py targets`, all as wanted. They still have to go through each compiler. |
+| 2 and 3, the grammar | written for all six. `gen --all` runs through without the native build, and packages and layers type-check. Trees as today's in 5,000 files but for two of go's, both right now. |
+| 4, a form of `binary_expression` | not written. Tried on `grammar.json`: it generates for all but c#, where it wasn't tried. Trees not compared. |
+| 5 and 6, the vocabulary and the types | not written |
+| 7 | not run: native build, validators, unit tests, census |
+
+| | states | | states |
+|---|---|---|---|
+| c# | 9,455 → 11,487 | java | 1,218 → 1,278 |
+| rust | 5,139 → 5,649 | typescript | 9,262 → 9,273 |
+| go | 2,064 → 2,108 | python | 2,395 → 2,400 |
 
 - C#'s compiled parser grows from 8.0 to 9.3 MB. Without the precedence of Step 3 it has 10,683 states and still takes `-a = 1`.
-- Step 4 generates for all but c#, where it wasn't tried, with no conflict beyond these. Its trees weren't compared.
+- **Parse the samples, too, not only real code.** Go's first layer refused `*p++`, and 800 files of the standard library didn't show it.
 - If go and python take assignment wherever an expression stands, go needs 14 conflicts and python 21, and python's table grows to 6,803 states. So they don't.
 - Rust's `S { a, .. } = s;` is valid and doesn't parse today either. Put it right here if it is small, otherwise it is an issue.
 
