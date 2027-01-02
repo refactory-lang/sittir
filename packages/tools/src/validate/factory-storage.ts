@@ -21,7 +21,7 @@
  */
 
 import type { AnyUntypedNode, NodeTrivia } from '@semmetree/types';
-import { coordinateOf, dataOf, isNode, listSeparatorOf, nodeText, spanOf, spelledMember, treeTokenOf } from '@semmetree/common/utils';
+import { coordinateOf, dataOf, isNode, listSeparatorOf, nodeText, spanOf, spelledMember, treeTokenOf, isDataKey } from '@semmetree/common/utils';
 import type { TreeHandle } from '@semmetree/common/utils';
 import type { FactorySlotMeta } from '../codegen-surface.ts';
 import type { FactoryShape } from '@semmetree/model/node-model-members';
@@ -63,7 +63,9 @@ import {
 	loadStorageKindNameFromId,
 	FAILED_RUN,
 	loadDelimiterSpellings,
-	loadFlagTokens
+	loadFlagTokens,
+	readRoot,
+	loadNativeEngine
 } from './common.ts';
 import { hostlessReason, loadRenderReparseContext, renderReparse, reparseHostKind, wrapRendered, type AstTolerance } from './read-render-parse.ts';
 import {
@@ -328,7 +330,7 @@ function rebuildChildren(
 			: rebuild(value, reader(node, key, value, value));
 	const copy = Object.fromEntries(
 		Object.entries(node).flatMap(([key, value]): [string, unknown][] =>
-			SOURCE_KEYS.has(key) || key === '$_layout' ? [] : [[key, slot(key, value)]]
+			SOURCE_KEYS.has(key) || key === '$_layout' || !isDataKey(key) ? [] : [[key, slot(key, value)]]
 		)
 	);
 	const separator = isComparableNode(node) ? listSeparatorOf(node) : undefined;
@@ -550,8 +552,9 @@ export async function validateFactoryStorage(
 		// left child fields as unresolved stubs — the root cause of the
 		// native node's "Missing field" errors once render was fixed
 		// to use the native engine).
-		const handle = await buildReadHandle(grammar, entry.source);
-		const wrappedRoot = readNode(handle) as TypedNode;
+		const read = readRoot(await loadNativeEngine(grammar), readNode, entry.source);
+		const handle = read.tree;
+		const wrappedRoot = read.root() as TypedNode;
 		const candidatesByKind = new Map<string, { start: number; end: number; node: TypedNode }[]>();
 		const seen = new Set<string>();
 		walkWrappedTree(wrappedRoot, accessorOf, (w: TypedNode) => {

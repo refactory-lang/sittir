@@ -295,6 +295,16 @@ export function parseNativeTree(engine: NativeEngine, source: string, options?: 
 	return engine.diagnostics.parseTree(source, options) as TreeHandle;
 }
 
+/** A source's tree and viewed root, as an engine of the run's storage shows it. */
+export function readRoot(engine: NativeEngine, readNode: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown, source: string, options?: ParseOptions): { readonly tree: TreeHandle; readonly readable: boolean; readonly root: (depth?: number) => unknown } {
+	if (validationStorage() === 'arena') {
+		const root = engine.parse(source, options) as object;
+		return { tree: treeOf(root)!, readable: true, root: () => root };
+	}
+	const tree = parseNativeTree(engine, source, options);
+	return { tree, readable: tree.read !== undefined, root: (depth) => readNode(tree, undefined, depth) };
+}
+
 export async function buildReadHandle(grammar: string, source: string): Promise<TreeHandle> {
 	return parseNativeTree(await loadNativeEngine(grammar), source);
 }
@@ -451,6 +461,7 @@ export async function upstreamLanguageOf(grammar: string): Promise<ParserLanguag
 export function readersOver(records: { viewNode(data: unknown, tree: TreeHandle): unknown }, objects: { readonly viewNode: ViewNode }): { readonly read: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown; readonly hydrate: Hydrate } {
 	const viewPlain = (data: NodeData): unknown => {
 		const handle = currentHandle();
+		if (handle?.arena !== undefined) throw new Error('viewPlain: an arena engine has no view of plain read data; read through engine.parse');
 		if (handle !== undefined) Object.assign(handle, { view: objects.viewNode });
 		return objects.viewNode(data, handle, null);
 	};

@@ -62,13 +62,13 @@ import {
 	type AccessorThrowRecord,
 	type ValidatorSkip,
 	loadAdoptingEngine,
-	parseNativeTree,
 	kindViewOf,
 	sameSpelledMeaning,
 	loadDelimiterSpellings,
 	loadFlagTokens,
 	type DelimiterSpelling,
-	type FlagTokens
+	type FlagTokens,
+	readRoot
 } from './common.ts';
 import { deriveReparseHosts } from './reparse-derive.ts';
 import { requireGrammarModule } from '../grammar-internals.ts';
@@ -1073,9 +1073,9 @@ export async function validateReadRenderParse(
 			// wrappers; display names are resolved per candidate below, only at
 			// the WASM `.type` seams. Build the native read handle and walk the
 			// WRAPPED tree ONCE.
-			const handle = parseNativeTree(nativeEngine, entry.source, { adoptStyle: true });
+			const read = readRoot(nativeEngine, readNode, entry.source, { adoptStyle: true });
 			const deepRoot =
-				recursive === true && handle.read ? measureRoundtrip(options.profile, 'read', () => readNode(handle, undefined, Infinity) as TypedNode) : undefined;
+				recursive === true && read.readable ? measureRoundtrip(options.profile, 'read', () => read.root(Infinity) as TypedNode) : undefined;
 			const candidatesByKind = new Map<
 				string,
 				{
@@ -1100,7 +1100,7 @@ export async function validateReadRenderParse(
 				list.push({ start, end, node, displayKind });
 				candidatesByKind.set(kind, list);
 			};
-			if (handle.read) walkWrappedTree(deepRoot ?? (readNode(handle) as TypedNode), accessorOf, visitCandidate, onAccessorThrow);
+			if (read.readable) walkWrappedTree(deepRoot ?? (read.root() as TypedNode), accessorOf, visitCandidate, onAccessorThrow);
 			const refusals = refusalsOf(entry);
 			errors.push(...refusals);
 			const testableKinds = [...candidatesByKind.keys()];
