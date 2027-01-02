@@ -39,6 +39,11 @@
 // prune deletes the assets older than <days> days whose label no directory in
 // <kept-dir> names, and each archive or manifest a day old that lacks its other
 // half, which a run that died while storing leaves.
+// cap keeps the newest <count> bundles of each kind, and every label <kept-dir>
+// names: a kind is a grammar's addons of one profile or the compiled packages,
+// counted for master and for all other runs together apart, so no branch's
+// bundles push out master's. A release holds 1000 files. When it is full, upload
+// says so and stores no more, without failing the run.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -114,9 +119,23 @@ export interface BundleStore {
 	wait(ms: number): Promise<unknown>;
 }
 
+export async function storeBundles<B extends { readonly label: string }>(bundles: readonly B[], storeOf: (bundle: B) => BundleStore, say: (line: string) => void): Promise<void> {
+	for (const [place, bundle] of bundles.entries()) {
+		try {
+			say(`${await storeBundle(bundle.label, storeOf(bundle))}: ${bundle.label}`);
+		} catch (err) {
+			if (!(err instanceof StoreFull)) throw err;
+			say(`::warning::the build store is full, so ${bundles.length - place} of ${bundles.length} bundles are not stored; the next push to master makes room`);
+			return;
+		}
+	}
+}
+
 const DAY_MS = 86_400_000;
 const WAIT_STEP_MS = 10_000;
 const WAIT_STEPS = 18;
+
+export class StoreFull extends Error {}
 
 export async function storeBundle(label: string, store: BundleStore): Promise<'stored' | 'already stored' | 'left to another run'> {
 	const archive = `${label}.tar.gz`;
@@ -125,6 +144,7 @@ export async function storeBundle(label: string, store: BundleStore): Promise<'s
 	try {
 		store.add(archive);
 	} catch (err) {
+		if (err instanceof StoreFull) throw err;
 		for (let step = 0; step < WAIT_STEPS; step++) {
 			if (await store.has(archive)) return 'left to another run';
 			await store.wait(WAIT_STEP_MS);
@@ -169,7 +189,29 @@ function releaseAssets(): { asset: string; name: string; created: string }[] {
 }
 
 const labelOf = (name: string): string => name.replace(/\.(tar\.gz|manifest\.json)$/, '');
-const kindOf = (label: string): string => label.replace(/-[0-9a-f]{32}$/, '');
+const SCOPE = /^ref-[0-9a-f]{40}-[a-z][a-z0-9-]*-(?=compiled-|[a-z0-9]+-(?:release|gate)-)/;
+const kindOf = (label: string): string => label.replace(/-[0-9a-f]{32}$/, '').replace(SCOPE, 'ref-');
+
+export function labelsOverCap(assets: readonly { readonly name: string; readonly created: string }[], perKind: number, keep: ReadonlySet<string>): ReadonlySet<string> {
+	const newest = new Map<string, number>();
+	for (const { name, created } of assets) {
+		const label = labelOf(name);
+		newest.set(label, Math.max(newest.get(label) ?? 0, Date.parse(created)));
+	}
+	const kinds = Map.groupBy([...newest].sort(([, a], [, b]) => b - a), ([label]) => kindOf(label));
+	return new Set([...kinds.values()].flatMap((held) => held.slice(perKind).flatMap(([label]) => (keep.has(label) ? [] : [label]))));
+}
+
+const stderrOf = (err: unknown): string => (err instanceof Error && 'stderr' in err ? String(err.stderr) : '');
+
+function uploadAsset(path: string): void {
+	try {
+		gh(['release', 'upload', RELEASE, ...repo, path]);
+	} catch (err) {
+		throw stderrOf(err).includes('file_count limited') ? new StoreFull(path, { cause: err }) : err;
+	}
+}
+
 const USAGE = 'usage: build-store.mts fetch <grammar> <profile> <scratch-dir> | pack <grammar> <profile> | fetch-compiled <scratch-dir> | pack-compiled | upload <outbox> <tree>... | compiled-paths | ensure | prune <days> <kept-dir> | cap <count> <kept-dir> [--dry-run]';
 
 function wholeArgument(value: string | undefined): number {
@@ -182,8 +224,7 @@ function deleteAsset(asset: string, name: string): void {
 	try {
 		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
 	} catch (err) {
-		const stderr = err instanceof Error && 'stderr' in err ? String(err.stderr) : '';
-		if (!stderr.includes('HTTP 404')) throw err;
+		if (!stderrOf(err).includes('HTTP 404')) throw err;
 		console.log(`already deleted ${name}`);
 		return;
 	}
@@ -301,15 +342,8 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		if (outbox === undefined || !trees.length) throw new Error(USAGE);
 		const bundles = uploadable(Object.fromEntries(trees.map((tree) => [tree, existsSync(join(outbox, tree)) ? readdirSync(join(outbox, tree)) : []])), context);
 		if (!bundles.length) console.log('nothing to store');
-		for (const { tree, label } of bundles) {
-			const upload = (name: string) => void gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, name)]);
-			const outcome = await storeBundle(label, {
-				has: async (name) => (await assetResponse(name, 'HEAD')) !== undefined,
-				add: upload,
-				wait: setTimeout
-			});
-			console.log(`${outcome}: ${label}`);
-		}
+		const has = async (name: string) => (await assetResponse(name, 'HEAD')) !== undefined;
+		await storeBundles(bundles, ({ tree }) => ({ has, add: (name) => uploadAsset(join(outbox, tree, name)), wait: setTimeout }), console.log);
 	} else if (action === 'compiled-paths') {
 		console.log(compiledPaths().join('\n'));
 	} else if (action === 'ensure') {
@@ -337,20 +371,7 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		if (args.length > 3 || (mode !== undefined && mode !== '--dry-run')) throw new Error(USAGE);
 		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
 		const rows = releaseAssets();
-		const newest = new Map<string, number>();
-		for (const { name, created } of rows) {
-			const label = labelOf(name);
-			newest.set(label, Math.max(newest.get(label) ?? 0, Date.parse(created)));
-		}
-		const kinds = new Map<string, string[]>();
-		for (const label of newest.keys()) {
-			kinds.set(kindOf(label), [...(kinds.get(kindOf(label)) ?? []), label]);
-		}
-		const drop = new Set<string>();
-		for (const labels of kinds.values()) {
-			labels.sort((a, b) => (newest.get(b) ?? 0) - (newest.get(a) ?? 0));
-			for (const label of labels.slice(perKind)) if (!keep.has(label)) drop.add(label);
-		}
+		const drop = labelsOverCap(rows, perKind, keep);
 		for (const { asset, name } of rows) {
 			if (!drop.has(labelOf(name))) continue;
 			if (mode === '--dry-run') console.log(`would prune ${name}`);
