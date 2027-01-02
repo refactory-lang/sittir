@@ -207,7 +207,7 @@ jobs:
 
   measure:
     name: Every comparison on one runner (${{ inputs.runner }})
-    needs: [resolve, build, store]
+    needs: [resolve, build]
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 360
     steps:
@@ -235,9 +235,9 @@ jobs:
         with:
           name: paired-refs-refs-${{ github.run_id }}
           path: ${{ runner.temp }}/paired-refs
-      # The store job has just uploaded what the tree jobs packed, and a
-      # release can take a while to serve a new asset, so this job reads the
-      # run's own artifacts first, as the tree jobs do.
+      # This job doesn't wait for the store job, so what the tree jobs packed
+      # may not be in the release: it reads the run's own artifacts first, as
+      # the tree jobs do.
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:

@@ -1,0 +1,95 @@
+diff --git a/packages/rust/bindings.scm b/packages/rust/bindings.scm
+index fb7733f81..ffd8de74c 100644
+--- a/packages/rust/bindings.scm
++++ b/packages/rust/bindings.scm
+@@ -211,7 +211,6 @@
+ (enum_variant (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @path)))) body: (field_declaration_list)) @declaration.member.variant.struct.public.restricted
+ (enum_variant body: (field_declaration_list elements: (_) @fields))
+ (enum_variant body: (ordered_field_declaration_list elements: (_) @fields))
+-(attributed_enum_variant (attribute_item)* @attributes (_) @element)
+ (union_item) @declaration.type.union
+ (union_item body: (field_declaration_list elements: (_) @fields))
+ ((union_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @_path))))) @declaration.type.union.private (#eq? @_path "self"))
+@@ -295,7 +294,6 @@
+ (attributed_ordered_field (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (crate))))) @declaration.member.field.public.crate
+ (attributed_ordered_field (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (super) @path)))) @declaration.member.field.public.restricted
+ (attributed_ordered_field (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @path))))) @declaration.member.field.public.restricted
+-(attributed_field_declaration (attribute_item)* @attributes (_) @element)
+ (macro_definition name: (_) (_)? @rules) @declaration.macro
+ (macro_definition_paren) @declaration.macro.paren
+ (macro_definition_bracket) @declaration.macro.bracket
+diff --git a/packages/rust/grammar.smtree.ts b/packages/rust/grammar.smtree.ts
+index 2bc2dffba..f9842f631 100644
+--- a/packages/rust/grammar.smtree.ts
++++ b/packages/rust/grammar.smtree.ts
+@@ -9,7 +9,7 @@
+ /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
+ import base from './base.ts';
+ import resolutions from './.smtree/resolutions.json' with { type: 'json' };
+-import type { SymbolRule } from '@semmetree/model/grammar-json';
++import type { GrammarRule, SymbolRule } from '@semmetree/model/grammar-json';
+ import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
+ 
+ import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
+@@ -531,6 +531,27 @@ const operand = ($: Record<string, SymbolRule>) => seq(optional($._before_operan
+ // A block that stands as a statement ends it, and so does a macro call in
+ // braces, unless a `.` or a `?` goes on with it: what follows begins the next
+ // statement, also where it could be an operator.
++const ATTRIBUTES_MEANING = 'outer attributes belong to the item they stand before (rustc ast::Item.attrs), which begins at the first of them';
++const attributedGap = (kind: string, text: string, ...form: readonly (string | { readonly symbol: string })[]) => [kind, [{ text, form, kind, meaning: ATTRIBUTES_MEANING }]] as const;
++// Attributes in front of a rule, inside its first member, so that what follows keeps its place.
++const attributed = ($: Readonly<Record<string, SymbolRule<string>>>, rule: any): any => {
++	const prefix = () => optional(field('attributes', $._attributes!));
++	if (rule.type === 'CHOICE') return { ...rule, members: rule.members.map((arm: any) => attributed($, arm)) };
++	if (/^PREC/.test(rule.type)) return { ...rule, content: attributed($, rule.content) };
++	if (rule.type !== 'SEQ') return seq(prefix(), rule);
++	const [first, ...rest] = rule.members;
++	return { ...rule, members: [seq(prefix(), first), ...rest] };
++};
++const ATTRIBUTED_FIELDS = [
++	{ text: 'struct S { #[a] x: u8 }\n', form: ['{', { symbol: 'attribute_item' }, { symbol: 'field_declaration' }, '}'], kind: 'field_declaration_list', meaning: ATTRIBUTES_MEANING }
++] as const;
++const ATTRIBUTED_VARIANTS = [
++	{ text: 'enum E { #[a] A }\n', form: ['{', { symbol: 'attribute_item' }, { symbol: 'enum_variant' }, '}'], kind: 'enum_variant_list', meaning: ATTRIBUTES_MEANING }
++] as const;
++const ATTRIBUTED_PARTS = [
++	attributedGap('field_declaration', 'struct S { #[a] x: u8 }\n', { symbol: '_field_identifier' }, ':', { symbol: '_type' }),
++	attributedGap('enum_variant', 'enum E { #[a] A }\n', { symbol: 'identifier' })
++];
+ const listedStatement = ($: Record<string, SymbolRule>) =>
+ 	choice(
+ 		$._statement,
+@@ -668,8 +689,8 @@ export default grammar(enrich(base), wire({
+ 		},
+ 		macro_invocation: { '"!"/before': preference('tight'), '"!"/after': preference('tight') },
+ 		inner_attribute_item: { '"!"/before': preference('tight') },
+-		attributed_enum_variant: { 'attribute_item:/end': preference('newline') },
+-		attributed_field_declaration: { 'attribute_item:/end': preference('newline') },
++		enum_variant: { 'attributes:/end': preference('newline') },
++		field_declaration: { 'attributes:/end': preference('newline') },
+ 		visibility_modifier_public_scope: { before: preference('tight') },
+ 		self_parameter: { 'reference:/after': preference('tight') },
+ 		variadic_parameter: { '"..."/before': preference('space') },
+@@ -748,8 +769,8 @@ export default grammar(enrich(base), wire({
+ 			'macro_rules/item:/end': 'body/after',
+ 			'argument/attribute_item:/separator': 'gap/separator',
+ 			'attributed_element/attribute_item:/separator': 'gap/separator',
+-			'attributed_enum_variant/attribute_item:/separator': 'gap/separator',
+-			'attributed_field_declaration/attribute_item:/separator': 'gap/separator',
++			'enum_variant/attributes:/separator': 'gap/separator',
++			'field_declaration/attributes:/separator': 'gap/separator',
+ 			'attributed_ordered_field/attribute_item:/separator': 'gap/separator',
+ 			'attributed_parameter/attribute_item:/separator': 'gap/separator',
+ 			'attributed_type_parameter/attribute_item:/separator': 'gap/separator',
+@@ -1560,6 +1581,11 @@ export default grammar(enrich(base), wire({
+ 			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
+ 		),
+ 
++		_attributes: vocabulary(($) => repeat1($.attribute_item)),
++		...Object.fromEntries(ATTRIBUTED_PARTS.map(([kind, gap]) => [kind, reauthored('semantic-gap', gap, ($: any, original: any) => attributed($, original))])),
++		field_declaration_list: reauthored('semantic-gap', ATTRIBUTED_FIELDS, ($, original) => edit(original, { 'elements:/item:': $.field_declaration })),
++		enum_variant_list: reauthored('semantic-gap', ATTRIBUTED_VARIANTS, ($, original) => edit(original, { 'elements:/item:': $.enum_variant })),
++
+ 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
+ 		foreign_mod_item: reauthored('accepts-invalid-syntax', FOREIGN_MOD_BODY_WITNESSES, ($, original) => edit(original, { 2: field('body', $.declaration_list) })),
+ 		impl_item: reauthored([['alias-shape'], ['accepts-invalid-syntax', IMPL_BODY_WITNESSES]], ($) =>

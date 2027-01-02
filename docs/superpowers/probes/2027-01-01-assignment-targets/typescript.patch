@@ -1,0 +1,26 @@
+diff --git a/packages/typescript/grammar.smtree.ts b/packages/typescript/grammar.smtree.ts
+index 48a8e01bc..dc848eafa 100644
+--- a/packages/typescript/grammar.smtree.ts
++++ b/packages/typescript/grammar.smtree.ts
+@@ -245,6 +245,11 @@ const EXPORTED_USING_WITNESSES = [
+ 	{ text: 'export await using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+ 	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
+ ] as const;
++const ASSIGNABLE = 'ECMAScript 13.4.1 and 13.15.1: AssignmentTargetType of the operand is simple (tsc TS2357, TS2364)';
++const UPDATE_TARGET_WITNESSES = [
++	{ text: 'f()++;\n', form: [{ symbol: 'expression' }, '++'], kind: 'update_expression', production: ASSIGNABLE },
++	{ text: '++1;\n', form: ['++', { symbol: 'expression' }], kind: 'update_expression', production: ASSIGNABLE }
++] as const;
+ const DOUBLED_DECLARE_WITNESSES = [{ text: 'declare declare const x: number;\n', form: ['declare', { symbol: 'ambient_declaration' }], kind: 'ambient_declaration', production: DOUBLED_DECLARE }] as const;
+ const GLOBAL_AUGMENTATION_WITNESSES = [
+ 	{ text: 'declare module "m" { global { let x: number; } }\n', form: ['module', { symbol: 'string' }, { symbol: 'module_block' }], kind: 'module' },
+@@ -1205,6 +1210,9 @@ export default grammar(enrich(base), wire({
+ 			}
+ 		),
+ 		_augmented_assignment_lhs: reauthored('accepts-invalid-syntax', [reservedName('augmented_assignment_expression', 'new += 1;\n', 'new', '+=', { symbol: 'expression' })], (_$, original) => withoutExportAndNewArms(original)),
++		_target_expression: vocabulary(() => copy('_augmented_assignment_lhs', { name: '_target_expression' })),
++		augmented_assignment_expression: reauthored('accepts-invalid-syntax', [reservedName('augmented_assignment_expression', 'new += 1;\n', 'new', '+=', { symbol: 'expression' })], ($, original) => edit(original, { 'left:': $._target_expression })),
++		update_expression: reauthored('accepts-invalid-syntax', UPDATE_TARGET_WITNESSES, ($, original) => edit(original, { '0/argument:': $._target_expression, '1/argument:': $._target_expression })),
+ 		assignment_expression: reauthored('accepts-invalid-syntax', USING_ASSIGNMENT_WITNESSES, ($) =>
+ 			prec.right('assign', seq(field('left', choice($.parenthesized_expression, alias($._lhs_expression, $.lhs_expression))), '=', field('right', $.expression)))
+ 		),
