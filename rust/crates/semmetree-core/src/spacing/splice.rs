@@ -561,6 +561,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         let (span, line, part, mut on_own_line) = (*span, *line, *part, std::mem::take(breaks));
         self.settle_lines();
         let mut run = self.run();
+        let opens_a_line = self.source[span.start as usize..span.end as usize].iter().take_while(|&&byte| is_blank(byte)).any(|&byte| matches!(byte, b'\n' | b'\r'));
         let copies = run.at < run.edge(span.start);
         if copies {
             let follows = matches!(part, ReplacedPart::Trailing | ReplacedPart::Added) && self.added != Some(Added::First);
@@ -584,7 +585,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
                 self.w.widen_line_end(gap);
             }
             on_own_line &= run.gap.take_if(|(gap, _)| on_own_line && !gap.contains(&b'\n')).is_some();
-            self.w.meet_run_gap(&mut run);
+            self.w.meet_run_gap(&mut run, opens_a_line);
         } else {
             on_own_line = false;
         }
@@ -1362,6 +1363,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if self.is_past() {
             self.w.merge_seam(kinds);
         } else if let Some(w) = self.live() {
+            w.break_replaced_gap(kinds);
             w.seam(kinds);
         } else {
             self.hold_gap(|| Gap::Kinds(kinds));
@@ -1372,6 +1374,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if self.is_past() {
             self.seam(kinds);
         } else if let Some(w) = self.live() {
+            w.break_replaced_gap(kinds);
             w.lexeme_seam(kinds);
         }
     }
