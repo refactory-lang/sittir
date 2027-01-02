@@ -123,7 +123,10 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 			parameters: t.formalParameters(
 				t.formalParametersElements(
 					t.requiredParameter({ name, type: t.typeAnnotation(type) }),
-					...more.map(([parameter, annotated, optional]) => (optional === true ? t.optionalParameter : t.requiredParameter)({ name: parameter, type: t.typeAnnotation(annotated) }))
+					...more.map(([parameter, annotated, optional]) => {
+						const slots = { name: parameter, type: t.typeAnnotation(annotated) };
+						return optional === true ? t.optionalParameter(slots) : t.requiredParameter(slots);
+					})
 				)
 			),
 			...(returns === undefined ? {} : { returnType: t.typeAnnotation(returns) }),
