@@ -1,4 +1,4 @@
-import type { GrammarMap } from './map.ts';
+import type { GrammarMap, Paths } from './map.ts';
 
 export type Under<P extends string> = P | `${P}.${string}`;
 
@@ -26,6 +26,12 @@ declare const modifier: unique symbol;
  * says that a kind beneath takes none. No value satisfies the marker, and the member itself is no slot.
  */
 export type Modifier<Values = true> = { readonly [modifier]: Values };
+
+/**
+ * Marks a kind beneath another as a value of the fact `Fact`, which its path keeps: a static method is a method whose receiver is none. Values of
+ * one fact exclude each other, and values of two facts stand together in any order.
+ */
+export type ModifierOf<Fact extends string> = [Fact] extends [never] ? {} : {};
 
 /** The facts a path keeps, in the order it writes them. */
 export type PathFacts = readonly ['extern', 'accessLevel'];
@@ -56,11 +62,31 @@ type FeatureModifiersAt<G extends GrammarMap, P> = P extends keyof ModifierFeatu
 	? { readonly [N in keyof ModifierFeatures[P]]-?: Has<G['features'], ModifierFeatures[P][N], N> }[keyof ModifierFeatures[P]] & string
 	: never;
 
-type ModifiersAt<G extends GrammarMap, P> = P extends keyof G['modifiers'] ? G['modifiers'][P] & string : FeatureModifiersAt<G, P>;
+/** The modifiers a path's `$modifiers` may list: what the grammar map `G` lists for it, or what its features declare. */
+export type ModifiersAt<G extends GrammarMap, P> = P extends keyof G['modifiers'] ? G['modifiers'][P] & string : FeatureModifiersAt<G, P>;
 
 type Dropped<T, N> = { readonly [M in keyof T as M extends N ? never : M]: T[M] };
 
 type FactsAt<G extends GrammarMap, P> = P extends keyof G['facts'] ? G['facts'][P] : {};
+
+/** A comment in a portable structure: its path under `comment` and its text, without the language's marks. */
+export interface CommentStructure {
+	readonly $path: Extract<keyof Paths<GrammarMap>, `comment.${string}`>;
+	readonly $value?: string;
+	readonly $trivia?: never;
+}
+
+/**
+ * The comments of a portable structure: before it (`leading`), after it (`trailing`), and inside it where no
+ * structure of its own holds them (`inner`). A structure without comments has no `$trivia`.
+ */
+export interface StructureTrivia {
+	readonly leading?: readonly CommentStructure[];
+	readonly trailing?: readonly CommentStructure[];
+	readonly inner?: readonly CommentStructure[];
+}
+
+type Commented<T> = T & { readonly $trivia?: StructureTrivia };
 
 type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends [never]
 	? T
@@ -68,6 +94,8 @@ type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends
 
 export type NamedModifiers<G extends GrammarMap, T> = T extends readonly unknown[]
 	? { readonly [I in keyof T]: NamedModifiers<G, T[I]> }
-	: T extends { readonly $path: infer P }
-		? Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>
-		: T;
+	: T extends CommentStructure
+		? T & { readonly $trivia?: never }
+		: T extends { readonly $path: infer P }
+			? Commented<Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>>
+			: T;

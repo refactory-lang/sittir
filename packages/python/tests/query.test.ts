@@ -123,39 +123,39 @@ describe('traversal', () => {
 		).toBe(true);
 	});
 
-	it('pulls batches that grow four times at each call, and only as many as a terminal needs', () => {
-		const { root: data, tree } = py.diagnostics.parseAndRead(SOURCE.repeat(40));
+	it.each(['arena', 'object'] as const)('pulls batches that grow four times at each call, and only as many as a terminal needs, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const root = engine.parse(SOURCE.repeat(40));
 		const limits: number[] = [];
-		const query = (tree as { query?: { descendants(step: { limit: number }): unknown } }).query!;
+		const query = (treeOf(root) as unknown as { query?: { descendants(step: { limit: number }, read?: unknown): unknown } }).query!;
 		const walk = query.descendants;
-		query.descendants = (step) => {
+		query.descendants = (step, read) => {
 			limits.push(step.limit);
-			return walk(step);
+			return walk(step, read);
 		};
-		const wrapped = hooks.wrap(data, tree);
-		expect(firstLine(SOURCE, wrapped.$query().$descendants.ofType(K.FunctionDefinition).find())).toBe('def a(x):');
+		expect(firstLine(SOURCE, root.$query().$descendants.ofType(K.FunctionDefinition).find())).toBe('def a(x):');
 		expect(limits).toEqual([1]);
 		limits.length = 0;
-		const all = [...wrapped.$query().$descendants];
+		const all = [...root.$query().$descendants];
 		expect(limits.slice(0, 6)).toEqual([1, 4, 16, 64, 256, 1024]);
 		const nodes = all.filter((item) => typeof item === 'object');
 		expect(all.filter((item) => typeof item !== 'object').every((item) => typeof item === 'number')).toBe(true);
 		expect(new Set(nodes.map(occurrence)).size).toBe(nodes.length);
 	});
 
-	it('sends the kind filter and a where condition into the native walk', () => {
-		const { root: data, tree } = py.diagnostics.parseAndRead(SOURCE);
+	it.each(['arena', 'object'] as const)('sends the kind filter and a where condition into the native walk, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const root = engine.parse(SOURCE);
 		const steps: { kinds?: readonly number[]; plan?: unknown }[] = [];
-		const query = (tree as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }): unknown } })
+		const query = (treeOf(root) as unknown as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }, read?: unknown): unknown } })
 			.query!;
 		const walk = query.descendants;
-		query.descendants = (step) => {
+		query.descendants = (step, read) => {
 			steps.push(step);
-			return walk(step);
+			return walk(step, read);
 		};
 		const found = [
-			...hooks
-				.wrap(data, tree)
+			...root
 				.$query()
 				.$descendants.ofType(K.FunctionDefinition)
 				.where((c) => c.name.eq('e'))
@@ -168,7 +168,7 @@ describe('traversal', () => {
 type NameRecorder = { readonly name: { eq(text: string): never; match(pattern: RegExp): never } };
 type Combinable = { and(other: unknown): never; not(): never };
 
-const slotOf = slotSubjects(hooks.querySlots);
+const slotOf = slotSubjects(hooks.slots);
 
 describe('where', () => {
 	const NAME = slotOf(K.FunctionDefinition, 'name');
@@ -213,7 +213,7 @@ describe('where', () => {
 		];
 		const natively = plans.map(([plan]) => treeOf(prefix!)!.query!.planHolds([nodeAddressOf(prefix!)!], plan, routeReadOf(prefix!))[0]);
 		expect(natively).toEqual(plans.map(([, expected]) => expected));
-		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.querySlots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
+		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.slots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
 	});
 
 	it.each(['arena', 'object'] as const)('views a repeated keyword as its keywords, one by one, each by its kind id, in %s storage', async (nodeStorage) => {
@@ -443,18 +443,18 @@ describe('where on a boolean slot', () => {
 		}
 	});
 
-	it('runs the presence leaf natively, pushed down with the kind', () => {
-		const { root: data, tree: native } = py.diagnostics.parseAndRead(ASYNC);
+	it.each(['arena', 'object'] as const)('runs the presence leaf natively, pushed down with the kind, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const root = engine.parse(ASYNC);
 		const steps: { kinds?: readonly number[]; plan?: unknown }[] = [];
-		const query = (native as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }): unknown } }).query!;
+		const query = (treeOf(root) as unknown as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }, read?: unknown): unknown } }).query!;
 		const walk = query.descendants;
-		query.descendants = (step) => {
+		query.descendants = (step, read) => {
 			steps.push(step);
-			return walk(step);
+			return walk(step, read);
 		};
 		const found = [
-			...hooks
-				.wrap(data, native)
+			...root
 				.$query()
 				.$descendants.ofType(K.FunctionDefinition)
 				.where((c) => c.async.eq(true))

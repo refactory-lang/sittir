@@ -83,6 +83,54 @@ export const _delimited_buildBlockComment: DelimitedSpec = {
 	host: '$r'
 };
 
+export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
+
+export const buildUnitType: TSKindId.UnitType = TSKindId.UnitType;
+
+export const buildNeverType: TSKindId.NeverType = TSKindId.NeverType;
+
+export const buildMutableSpecifier: TSKindId.MutableSpecifier = TSKindId.MutableSpecifier;
+
+export const buildUnitExpression: TSKindId.UnitExpression = TSKindId.UnitExpression;
+
+export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
+
+export const buildInnerLineDocCommentMarker: TSKindId.InnerLineDocCommentMarker = TSKindId.InnerLineDocCommentMarker;
+
+export const buildOuterLineDocCommentMarker: TSKindId.OuterLineDocCommentMarker = TSKindId.OuterLineDocCommentMarker;
+
+export const buildSelf: TSKindId.Self = TSKindId.Self;
+
+export const buildSuper: TSKindId.Super = TSKindId.Super;
+
+export const buildCrate: TSKindId.Crate = TSKindId.Crate;
+
+export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
+
+export const buildOuterDocCommentMarker: TSKindId.OuterDocCommentMarker = TSKindId.OuterDocCommentMarker;
+
+export const buildInnerDocCommentMarker: TSKindId.InnerDocCommentMarker = TSKindId.InnerDocCommentMarker;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
+export const buildSelfModule: TSKindId.SelfModule = TSKindId.SelfModule;
+
+export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
+
 export function buildSourceFile$data(
 	config: Partial<T.SourceFile.Config>
 ): Pick<T.SourceFile, '_shebang' | '_statements'> {

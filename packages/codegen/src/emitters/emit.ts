@@ -21,13 +21,14 @@ import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { UtilsEmitInput } from './inputs/utils.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { addressTablesFor, optionsEmitInput } from './options.ts';
-import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
+import { collectSitePreferences, type SitePreference } from '../compiler/model/site-preferences.ts';
 import { isEmitInput } from './is.ts';
 import type { IsEmitInput } from './inputs/guards.ts';
 import { nodeTestsEmitInput } from './test.ts';
 import type { NodeTestsEmitInput } from './inputs/tests.ts';
 import { TemplateEmitter, stampStaticSpacing } from './templates.ts';
 import { utilsEmitInput } from './client-utils.ts';
+import { slotsModule } from './slots-module.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { grammarRenderInputs, RenderModuleEmitter } from './render-module.ts';
 import { collectingEmitDiagnostics, emitShapeFailures, type EmitCollector } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -61,15 +62,19 @@ export interface EmitAllConfig {
 
 export interface EmitAllResult {
 	factories: string;
-	factoriesRecords: string;
+	objectViews: string;
+	recordBuilders: string;
+	recordViews: string;
+	recordRead: string;
+	objectRead: string;
 	factoriesSetters: string;
 	factoriesData: string;
+	factoriesWith: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
 	factoriesCounts: string;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	from: CoerceEmitDraft;
-	wrap: string;
 	types: TypesEmitInput;
 	typesInternal: TypesEmitInput;
 	kinds: KindsEmitInput;
@@ -79,9 +84,11 @@ export interface EmitAllResult {
 	tests: NodeTestsEmitInput;
 	templates: EmittedTemplates;
 	utils: UtilsEmitInput;
+	slots: string;
 	renderModule?: RenderModuleDraft;
 	rootTreeTypeName?: string;
 	kindEntries: readonly KindEnumEntry[];
+	sitePreferences: readonly SitePreference[];
 }
 
 type RenderModuleEmission = { tag: 'emit'; validGrammar: GrammarName } | { tag: 'skip' };
@@ -196,14 +203,18 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	);
 
 	const factories = collector.guard(() => factoryEmitter.finalize());
-	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
+	const objectViews = collector.guard(() => factoryEmitter.finalizeViews());
+	const recordBuilders = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesSetters = collector.guard(() => factoryEmitter.finalizeSetters());
 	const factoriesData = collector.guard(() => factoryEmitter.finalizeData());
+	const factoriesWith = collector.guard(() => factoryEmitter.finalizeWith());
 	const factoriesDrafts = collector.guard(() => factoryEmitter.finalizeDrafts());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
 	const from = collector.guard(() => fromEmitter.finalize());
 	const factoriesCounts = collector.guard(() => factoryEmitter.finalizeCounts(fromEmitter.counted));
-	const wrap = collector.guard(() => wrapEmitter.finalize());
+	const recordViews = collector.guard(() => wrapEmitter.finalize());
+	const recordRead = collector.guard(() => wrapEmitter.finalizeRead());
+	const objectRead = collector.guard(() => wrapEmitter.finalizeObjectRead());
 	const templates = collector.guard(() => templateEmitter.finalize());
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));
 
@@ -230,18 +241,23 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const is = collector.guard(() => isEmitInput({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => nodeTestsEmitInput({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
 	const utils = collector.guard(() => utilsEmitInput({ grammar, nodeMap, kindEntries, tight, triviaKinds, structure: factoryEmitter.structure }));
+	const slots = utils === undefined ? undefined : collector.guard(() => slotsModule(utils.querySlots, kindEntries));
 
 	collector.assertClear();
 	if (
 		factories === undefined ||
-		factoriesRecords === undefined ||
+		objectViews === undefined ||
+		recordBuilders === undefined ||
 		factoriesSetters === undefined ||
 		factoriesData === undefined ||
+		factoriesWith === undefined ||
 		factoriesDrafts === undefined ||
 		factoriesDispatch === undefined ||
 		from === undefined ||
 		factoriesCounts === undefined ||
-		wrap === undefined ||
+		recordViews === undefined ||
+		recordRead === undefined ||
+		objectRead === undefined ||
 		templates === undefined ||
 		namespaceFiles === undefined ||
 		typeModules === undefined ||
@@ -249,7 +265,8 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		options === undefined ||
 		is === undefined ||
 		tests === undefined ||
-		utils === undefined
+		utils === undefined ||
+		slots === undefined
 	) {
 		throw new Error('an emission stage produced nothing though no diagnostic was collected');
 	}
@@ -257,15 +274,19 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 
 	return {
 		factories,
-		factoriesRecords,
+		objectViews,
+		recordBuilders,
+		recordViews,
+		recordRead,
+		objectRead,
 		factoriesSetters,
 		factoriesData,
+		factoriesWith,
 		factoriesDrafts,
 		factoriesDispatch,
 		factoriesCounts,
 		overlayModules: namespaceFiles.modules,
 		from,
-		wrap,
 		types,
 		typesInternal,
 		kinds,
@@ -275,9 +296,11 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		tests,
 		templates,
 		utils,
+		slots,
 		renderModule,
 		rootTreeTypeName: wrapEmitter.rootTreeTypeName,
-		kindEntries
+		kindEntries,
+		sitePreferences
 	};
 }
 

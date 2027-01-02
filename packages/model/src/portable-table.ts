@@ -42,6 +42,7 @@ export interface PortableContainer {
 	readonly holder?: number;
 	readonly slots?: readonly PortableSlotRoute[];
 	readonly sets?: { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] };
+	readonly terminated?: true;
 }
 
 export interface PortableSeat {
@@ -256,8 +257,32 @@ export function foldedKindsOf(folds: PortableBuildTable['folds'] = {}): FoldedKi
 	};
 }
 
+export interface DocOpening {
+	readonly opens: string;
+	readonly unless: readonly string[];
+}
+
+export interface PortableCommentText {
+	readonly mark?: string;
+	readonly lineEnd?: true;
+	readonly docStarts?: readonly DocOpening[];
+	readonly close?: string;
+}
+
+export interface PortableSlotLayouts {
+	readonly lines: readonly string[];
+	readonly bracket: readonly string[];
+	readonly ownBrackets: readonly string[];
+	readonly byPath: Readonly<Record<string, { readonly lines: readonly string[]; readonly bracket: readonly string[]; readonly ownBrackets: readonly string[] }>>;
+	readonly frontOnly: boolean;
+	readonly bracketsJoinLines: boolean;
+	readonly lineKinds: readonly number[];
+}
+
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
+	readonly slotLayouts?: PortableSlotLayouts;
+	readonly commentTexts?: Readonly<Record<string, Readonly<Record<number, PortableCommentText>>>>;
 	readonly options?: Readonly<Record<string, readonly string[]>>;
 	readonly branches?: Readonly<Record<string, PortableBranch>>;
 	readonly paths: Readonly<Record<string, PortableBuildPath>>;
@@ -355,6 +380,15 @@ export const containerSetModifiers = (table: PortableBuildTable): ReadonlyMap<nu
 	const out = new Map<number, Set<string>>();
 	for (const seat of tableSeats(table)) for (const kind of seat.kinds) for (const flag of seatSets(seat, kind)) (out.get(kind) ?? out.set(kind, new Set()).get(kind)!).add(flag);
 	return out;
+};
+
+export const modifiersByPath = (table: PortableBuildTable): ReadonlyMap<string, readonly string[]> => {
+	const set = containerSetModifiers(table);
+	return new Map(
+		Object.keys(table.paths)
+			.sort()
+			.map((path) => [path, [...new Set(table.paths[path]!.arms.flatMap((arm) => [...builtModifiers(arm), ...(set.get(arm.kind) ?? [])]))].sort()])
+	);
 };
 
 export const readsList = (route: PortableSlotRoute): boolean => (route.list ?? route.multiple) === true && !keptApart([route]);

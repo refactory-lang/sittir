@@ -1,7 +1,7 @@
 import type { AnyUntypedNode, ByteSpan, CommitScope, NodeCoordinate, UnitSidesWire } from '@semmetree/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { ListChange, type DraftPlace } from './draft-list.ts';
-import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
+import { admitChild, pendingLeaves, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
 	dataOf,
@@ -61,7 +61,8 @@ import { standingRuns } from './list-runs.ts';
 import { baseCoordinate, isOneTree, rowsOf, standingRows, type NodeBase } from './node-base.ts';
 import { ReplacementTable } from './replacement-table.ts';
 import { isCoordinate, type TriviaSideName } from './read.ts';
-import { memberIn } from './spelled.ts';
+import { slotStoredAs } from './language-slots.ts';
+import { memberOf } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
 import { linked, readChild } from './stored-slot.ts';
 import { isCopyToken, TREE, treeTokenOf } from './tree-token.ts';
@@ -241,6 +242,7 @@ export class ObjectStorage {
 		const moved = this.#movedCount;
 		const claims = this.#claims.length;
 		const notedLeaves = this.#notedLeafCount;
+		const commented = pendingLeaves.length;
 		const staged = this.#staged.length;
 		if (this.#scopes === 0) this.time++;
 		this.#scopes++;
@@ -255,6 +257,7 @@ export class ObjectStorage {
 			if (this.#scopes === 1 && this.#staged.length > 0) for (const { table, holder, from } of this.#staged.splice(0)) table.settle(holder, from, holder);
 			return built;
 		} catch (error) {
+			pendingLeaves.length = commented;
 			for (const { table, holder } of this.#staged.splice(staged)) table.drop(holder);
 			this.#claims.length = claims;
 			this.#settleNotedLeaves(notedLeaves, false);
@@ -320,6 +323,10 @@ export class ObjectStorage {
 			const { held } = start;
 			if (held !== undefined && !(held instanceof WeakRef)) this.#hold(start, held);
 		}
+	}
+
+	get building(): boolean {
+		return this.#scopes > 0;
 	}
 
 	refuseUpdateInBuild(): void {
@@ -602,7 +609,7 @@ export class ObjectStorage {
 				made[key] = value.assembled(items, (given, item) => this.#standingUnit(items[item], placeItem(handle, kind, key, start, key, item, given), tokens));
 				continue;
 			}
-			if (typeof value === 'string' && typeof held === 'string' && memberIn(handle.querySlots[kind], key, held) === value) continue;
+			if (typeof value === 'string' && typeof held === 'string' && memberOf(handle.slots, kind, slotStoredAs(handle.slots, kind, key), held) === value) continue;
 			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isRouted(value) ? held : this.#ownCopy(held, tokens);
 			else {
 				const placed = placeSlot(handle, kind, key, start, key, value);
@@ -628,7 +635,11 @@ export class ObjectStorage {
 	}
 
 	#slotKeysOf(kind: number): readonly string[] {
-		return (this.#slotKeys[kind] ??= this.#handle?.querySlots[kind]?.map((row) => row[3]) ?? []);
+		const known = this.#slotKeys[kind];
+		if (known !== undefined) return known;
+		const keys: string[] = [];
+		this.#handle?.slots.visitSlots(kind, (_accessor, key) => keys.push(key) > 0);
+		return (this.#slotKeys[kind] = keys);
 	}
 
 	#openTable(): ReplacementTable<object> {
@@ -764,6 +775,17 @@ export class ObjectStorage {
 		});
 	}
 
+	writePlacedSides(place: LeafPlace, sides: TriviaSides<unknown>): void {
+		const { data, steps } = this.leafRoute(place);
+		let held: unknown = data;
+		for (const step of steps) {
+			const cell = cellAt(held as NodeData, step, undefined)!;
+			held = (cell.holder as Readonly<Record<PropertyKey, unknown>>)[cell.key];
+		}
+		const { holder, at, item } = place;
+		this.writeSides(this.#handle!.view(held as NodeData, this.#handle, linked(holder as ObjectLink, at as string, item)) as Held, sides);
+	}
+
 	writeUnitSides(node: Held, units: readonly UnitSidesWire[]): void {
 		this.#writing(node, (holder, stays) => {
 			const data = node[INPUT];
@@ -835,7 +857,7 @@ export class ObjectStorage {
 	}
 
 	rootOf({ start, data }: ObjectRoute): ObjectNode {
-		return new ObjectNode(data, this.#handle, start);
+		return new ObjectNode(data, this.#handle!.slots, this.#handle, start);
 	}
 
 	replaceRoot({ start, data }: ObjectRoute, made: object): void {
@@ -957,7 +979,7 @@ export class ObjectStorage {
 	}
 
 	#slotOf(kind: number, key: string): number {
-		return this.#handle!.querySlots[kind]?.find((row) => row[3] === key)?.[1] ?? SIDES_AFTER_SLOTS;
+		return slotStoredAs(this.#handle!.slots, kind, key) ?? SIDES_AFTER_SLOTS;
 	}
 
 	#exchange({ node, place, data }: Claim, topData: (start: ObjectRoot) => NodeData | undefined): boolean {

@@ -67,15 +67,20 @@ export interface GeneratedFiles {
 	backend: string;
 	templates: EmittedTemplates;
 	factories: string;
-	factoriesRecords: string;
+	objectViews: string;
+	recordBuilders: string;
+	recordViews: string;
+	recordRead: string;
+	objectRead: string;
 	factoriesSetters: string;
 	factoriesCounts: string;
 	factoriesData: string;
+	factoriesWith: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
-	wrap: string;
 	utils: string;
+	slots: string;
 	from: string;
 	comments: string | undefined;
 	consts: string;
@@ -211,7 +216,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		const misplaced = foldPlaceDiagnostics(nodeMap, cfg.grammar, emitted.kindEntries);
 		if (misplaced.length > 0) throw new GrammarDiagnosticError(misplaced, misplaced);
-		const portable = routesInput === undefined || !claimsRoot(routesInput.bindings) ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
+		const portable = routesInput === undefined || !claimsRoot(routesInput.bindings) ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies, emitted.sitePreferences);
 		const portableModule =
 			portable === undefined
 				? undefined
@@ -338,15 +343,20 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,
-			factoriesRecords: emitted.factoriesRecords,
+			objectViews: emitted.objectViews,
+			recordBuilders: emitted.recordBuilders,
+			recordViews: emitted.recordViews,
+			recordRead: emitted.recordRead,
+			objectRead: emitted.objectRead,
 			factoriesSetters: emitted.factoriesSetters,
 			factoriesCounts: emitted.factoriesCounts,
 			factoriesData: emitted.factoriesData,
+			factoriesWith: emitted.factoriesWith,
 			factoriesDrafts: emitted.factoriesDrafts,
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: Object.fromEntries(overlayModules),
-			wrap: emitted.wrap,
 			utils,
+			slots: emitted.slots,
 			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { items: emitted.from.items, words: refusedWords.named.slice(0, emitted.from.words.length) }),
 			comments: emitted.from.comments === undefined ? undefined : await moduleText('src/factories/comments.ts', 'factories/comments.ts', { items: emitted.from.comments.items, words: refusedWords.named.slice(emitted.from.words.length) }),
 			consts,

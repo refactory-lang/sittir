@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
+import { treeOf } from '@semmetree/common/utils';
 import { sharedEngine } from '@semmetree/common/testing';
 import typescript from '../src/index.ts';
 import { hooks } from '../src/api.ts';
@@ -11,20 +12,20 @@ const ts = await sharedEngine(() => createEngine(typescript));
 describe('a modifier a boolean slot holds', () => {
 	const SOURCE = 'class C {\n  async a() {}\n  b() {}\n  static async c() {}\n}\n';
 
-	it('lowers to the plan the slot\'s own eq(true) sends', () => {
-		const { root: data, tree: native } = ts.diagnostics.parseAndRead(SOURCE);
+	it.each(['arena', 'object'] as const)('lowers to the plan the slot\'s own eq(true) sends, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(typescript, { nodeStorage });
+		const root = engine.parse(SOURCE);
 		const plans: unknown[] = [];
-		const query = (native as { query?: { descendants(step: { plan?: unknown }): unknown } }).query!;
+		const query = (treeOf(root) as unknown as { query?: { descendants(step: { plan?: unknown }, read?: unknown): unknown } }).query!;
 		const walk = query.descendants;
-		query.descendants = (step) => {
+		query.descendants = (step, read) => {
 			plans.push(step.plan);
-			return walk(step);
+			return walk(step, read);
 		};
 		const found = [
-			...hooks
-				.wrap(data, native)
+			...root
 				.$query()
-				.$descendants.ofType(ts.kinds.MethodDefinitionPlain)
+				.$descendants.ofType(engine.kinds.MethodDefinitionPlain)
 				.where((c) => c.async.eq(true))
 		];
 		expect(found).toHaveLength(2);
@@ -34,7 +35,7 @@ describe('a modifier a boolean slot holds', () => {
 	it('is marked on every keyword slot of a member that claims the modifier', () => {
 		for (const modifier of ['override', 'readonly', 'async']) expect(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, modifier), modifier).toBeDefined();
 		expect(queryModifiers.planOf(TSKindId.MethodDefinitionPlain, 'static')).toBeUndefined();
-		const asyncSlot = hooks.querySlots[TSKindId.ArrowFunction]!.find(([name]) => name === 'async')![1];
+		const asyncSlot = hooks.slots.slotNamed(TSKindId.ArrowFunction, 'async')!;
 		expect(queryModifiers.planOf(TSKindId.ArrowFunction, 'async')).toEqual({ op: 'present', slots: { [TSKindId.ArrowFunction]: asyncSlot } });
 	});
 

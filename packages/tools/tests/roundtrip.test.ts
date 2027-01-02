@@ -2,6 +2,7 @@ import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import * as common from '../src/validate/common.ts';
 import { buildFactoryNode, loadFactoryArtifacts, run } from '../src/exercise/roundtrip.ts';
 import { disposeNativeEngines } from '../src/validate/common.ts';
+import { slotless } from '../src/__tests__/helpers/slotless.ts';
 
 afterAll(disposeNativeEngines);
 
@@ -12,7 +13,6 @@ const kindNameFromId = (kindId: number): string => {
 	if (kind === undefined) throw new Error(`fixture: kind id ${kindId} has no name`);
 	return kind;
 };
-const noSlots: common.SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false });
 
 describe('exercise roundtrip helpers', () => {
 	afterEach(() => {
@@ -59,7 +59,7 @@ describe('exercise roundtrip helpers', () => {
 			{ $type: id('direct_child'), _children: leaf } as never,
 			artifacts,
 			common,
-			noSlots,
+			slotless,
 			kindNameFromId
 		);
 
@@ -94,7 +94,7 @@ describe('exercise roundtrip helpers', () => {
 			{ $type: id('spread_child'), _children: [left, right] } as never,
 			artifacts,
 			common,
-			noSlots,
+			slotless,
 			kindNameFromId
 		);
 

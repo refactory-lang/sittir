@@ -15,7 +15,7 @@ import type {
 } from '@semmetree/typescript';
 import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
 import { isPlaceName } from './facts.ts';
-import { ANY_WITH, DEFAULT_FORM, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
+import { ANY_WITH, DEFAULT_FORM, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, MODIFIER_OF, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 
 interface Source extends Omit<TypescriptSource, 'spelled'> {
 	readonly text: (item: object | number) => string;
@@ -216,6 +216,7 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 	}
 	const heritage = declaration.extendsTypeClause();
 	const parent = heritage === undefined ? undefined : vocabularyReference(heritage, source);
+	const fact = markedFact(declaration, heritage, source);
 	out.push({
 		qname: [...scope, text(declaration.name())].join('.'),
 		path,
@@ -223,6 +224,7 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 		heritage: heritageNames(heritage, source),
 		restated: restatedKeys(heritage, source),
 		slots,
+		...(fact === undefined ? {} : { fact }),
 		...(path === undefined ? boundPaths(declaration, source) : {})
 	});
 }
@@ -317,6 +319,17 @@ function stringLiterals(type: AliasType, source: Source): string[] | undefined {
 type Heritage = NonNullable<ReturnType<InterfaceDeclaration.Parsed['extendsTypeClause']>>;
 
 type HeritageType = Heritage[number];
+
+function markedFact(declaration: InterfaceDeclaration.Parsed, heritage: Heritage | undefined, source: Source): string | undefined {
+	const { K, text } = source;
+	for (const type of (heritage ?? []) as readonly HeritageType[]) {
+		if (!isNode(type) || type.$type !== K.GenericType || text(type.type()) !== MODIFIER_OF) continue;
+		const fact = stringIndex(type.typeArguments()[0], source);
+		if (fact === undefined) throw new Error(`vocabulary: ${text(declaration.name())} names the fact it is a value of as a text, ${MODIFIER_OF}<'…'>`);
+		return fact;
+	}
+	return undefined;
+}
 
 function restatedKeys(heritage: Heritage | undefined, source: Source): string[] {
 	const { K, text } = source;

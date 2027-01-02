@@ -6,6 +6,7 @@ import { kindsWithWrappers, wrapperSeats } from '@semmetree/model/portable-seats
 import { armReadsSlots, type SlotClaim, slotClaimsOf } from '@semmetree/model/portable-unread';
 import type { PortableCondition } from '@semmetree/model/portable-read-table';
 import type { QueryPlan, QuerySubject } from '@semmetree/types';
+import type { AnyRule } from '@semmetree/model/rule';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@semmetree/model/delimiter';
 import { isParserHiddenName } from '@semmetree/model/rule-patterns';
@@ -28,7 +29,7 @@ import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
 import { CHOICE, SEQ, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
-import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, holdsFixedText, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isPatternValue, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, holdsFixedText, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isPatternValue, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNodeBase, type AssembledNonterminal, type EdgeTerminal, type NodeRef } from '../../../compiler/model/node-map.ts';
 import { storageKeyOf } from '@semmetree/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
@@ -134,6 +135,13 @@ const widenedPick = (a: TextPick | undefined, b: TextPick | undefined): TextPick
 	a === undefined || b === undefined ? undefined : { slot: a.slot, texts: [...new Set([...a.texts, ...b.texts])].sort() };
 
 const portableTemplate = (template: TemplateFact): PortableTemplate => ({ slot: template.target, pattern: template.template, holes: template.holes, match: template.match });
+
+function writesAfter(node: AssembledNodeBase<AnyRule>, element: AssembledNonterminal): boolean {
+	const content = new Set(element.values.flatMap((ref) => (ref.node === undefined ? (ref.parseKind?.name ?? []) : (storageKindOfValue(ref) ?? []))));
+	const isContent = (terminal: EdgeTerminal): boolean => terminal !== 'empty' && 'symbol' in terminal && content.has(terminal.symbol);
+	const onlyTerminator = node.slots.every((slot) => slot === element || slot.name === 'terminator');
+	return onlyTerminator && node.leadingTerminals.every(isContent) && node.endTerminals.every((terminal) => terminal !== 'empty' && !isContent(terminal));
+}
 
 const sameSlotStep = (a: PortableSlotStep, b: PortableSlotStep): boolean =>
 	a.key === b.key && a.builder === b.builder && a.mounted?.key === b.mounted?.key && a.mounted?.call === b.mounted?.call;
@@ -594,6 +602,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					const slots = (unwrap?.slots ?? []).flatMap(({ name, slot, list }) => portableSlotOf({ route: 'slot', name, slot, path: [{ owner: kind, slot: slot.name }], ...(list === undefined ? {} : { list }) })?.slot ?? []);
 					const container: PortableContainer = {
 						...(builder === undefined ? {} : { builder }),
+						...(writesAfter(nodeStorage, element) ? { terminated: true as const } : {}),
 						key: element.propertyName,
 						...optional(kind, element),
 						...(mounted === undefined ? {} : { mounted }),

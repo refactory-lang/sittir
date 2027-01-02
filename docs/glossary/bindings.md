@@ -2,6 +2,18 @@
 
 The bindings facts and the derivation over them. The facts are what a grammar's `bindings.scm` states, as the pinned `@semmetree/scm` reads them (`read.ts`). The derivation turns them, with the grammar's slot model, into the vocabulary's kinds, members, refinements and routes.
 
+### `packages/codegen/src/bindings/doc-openings.ts::docOpeningsOf`
+
+How the doc comments of a grammar open, read off the `comment.…doc` claims of its bindings, for the kinds `ofKind` takes. A claim with a `#match?` pattern states its opening in the pattern: plain text after `^`, then optionally the characters that must not follow (`[^x]`, or `([^x]|$)`). A claim that names a kind inside the comment (`(line_comment (line_comment_doc_outer))`) opens with the comment's own fixed start and then that kind's, and is no doc comment where another kind of the same slot opens with more of it (`////` beside `///`), or where what follows that kind's text is refused by its `followedBy`: `/***` and `/**/` for Rust's `/**`. A claim that gives no fixed text either way fails the generation. The answer is used to write each language's test as code; nothing reads it at run time.
+
+### `packages/codegen/src/bindings/doc-openings.ts::openingOfPattern`
+
+The opening a `#match?` pattern states: the plain text after `^`, and what may not follow it. `undefined` for a pattern of any other shape. It is the one reading of such a pattern, for the doc openings and for the doc mark a read strips and a build writes back.
+
+### `packages/codegen/src/bindings/doc-openings.ts::plainDocStartsOf`
+
+Where the text of a plain comment of a kind would read as a doc comment: the kind's doc openings (`docOpeningsOf`) less the kind's own fixed mark. A language without doc comments of the kind has none.
+
 ### `packages/codegen/src/bindings/facts.ts::BindingFacts`
 
 What a bindings file says, before the slot model is consulted: the claims (`ClaimFact`, with the kinds enclosing a claim made below the top), the member captures (`SlotFact`: a `rename` of the slot its selector finds, the `presence` of a token, the presence of a `kind` in the slot another member names (a flag), or a `nested` member with the kinds it routes through and the selector of its slot), the containers (`ContainerFact`: the element's selector, every other capture, the selectors of the slots it drops on purpose with the pattern's reason, and the line and text of its pattern), the templates (`TemplateFact`) and the unclaimed kinds (`UnclaimedFact`, each with its reason). `flagsByPath`, stamped by `vocabulary.ts::resolveFlags`, maps each claimed vocabulary path to the names of its flag members, so the routes tell a flag without the vocabulary. Facts come in file order and, within a pattern, in pre-order, which the derivation's first-claim and rename rules rely on. A presence member keeps its token's text (`"async" @isAsync` has the name `isAsync` and the token `async`); codegen resolves the text to a kind id through the stamped public symbol, never by a text lookup of its own.
@@ -266,6 +278,7 @@ One interface as declared, plain JSON so it crosses the pinned child:
 - its parent, the qualified name its `extends` clause names through `V.`;
 - the paths the constraint of its `K` names (`within`) and leaves out with `Exclude` (`without`), which for a value of a fact are the kinds it applies to;
 - the names in its tuple of strings, when it is one (`facts`), as `PathFacts` is;
+- the fact it is a value of, which its `extends` clause names with `ModifierOf` (`fact`);
 - its own property members (`DeclaredSlot`).
 
 A declaration with a `$kind` is a kind (`DeclaredKind`, `isKind`). In a feature folder, a declaration without one adds members to the kind with the same qualified name.
@@ -281,6 +294,10 @@ A property member, with facts stamped from its parse tree: its name; whether it 
 ### `packages/codegen/src/bindings/vocabulary.ts::MODIFIER`
 
 The marker type a modifier is declared with (`utils.ts::Modifier`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::MODIFIER_OF`
+
+The marker type that names the fact a kind is a value of (`utils.ts::ModifierOf`).
 
 ### `packages/codegen/src/bindings/vocabulary.ts::REFINED_BY`
 
@@ -2131,7 +2148,31 @@ The vocabulary file that states `Vocabulary::emptyListsKeptApart`. `tool vocabul
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind`
 
-The kind of a vocabulary entry.
+The kind of a vocabulary entry. `fact` names the fact its last segment is a value of: the fact a derived path was made by, or the one its declaration marks (`ModifierOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::pathAbove`
+
+A path without its last segment, or the empty text for a top path.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::kindModifiersOf`
+
+The modifiers of each kind that has some, from the paths a language builds: what its paths keep and what they list in `$modifiers`. A path belongs to the nearest kind above it that is no value of a fact, so `declaration.member.method.static.private` belongs to `declaration.member.method` and `…signature.private` to `…signature`. A name that a kind both keeps and lists is refused, since a step has one name.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::KindModifiers`
+
+A kind's modifiers: the values its paths keep, by fact and then by name; the paths, each with the values it holds (`cases`); the wider values that no path has on its own and a narrower one needs (`unbuilt`, java's `protected` above `protected.internal`); and the names any path lists in `$modifiers` (`listed`).
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::PathValue`
+
+A value a path keeps: its segment, its fact, and the wider value of that fact it stands beneath, as `restricted` beneath `public`.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::PathCase`
+
+One path of a kind with the values it holds, as their places in the kind's list, in the path's order. They are places and not the values themselves, because the pinned emitter gets them as JSON.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::needsSteps`
+
+Whether a kind's modifiers need steps of their own: it lists names, or its paths keep values of two facts. A kind with one fact alone (an enum's access level) has a single order, which its paths already give.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularySlot`
 

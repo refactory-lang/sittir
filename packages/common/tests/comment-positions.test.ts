@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { QuerySlots } from '@semmetree/types';
+import type { LanguageSlots } from '@semmetree/types';
 import csharp from '@semmetree/csharp';
 import python from '@semmetree/python';
 import rust from '@semmetree/rust';
@@ -11,6 +11,7 @@ import { hooks as csharpHooks } from '../../csharp/src/api.ts';
 import { hooks as pythonHooks } from '../../python/src/api.ts';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
 import { hooks as typescriptHooks } from '../../typescript/src/api.ts';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const source = (path: string): string => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8');
@@ -19,20 +20,20 @@ const SIDES = ['leading', 'inner', 'trailing'] as const;
 
 const RUST = '//! Ω of the file\n\n/// says é\n/** a block\n * of docs */\nfn f(/* 🦀 a */ a: T, b: T /**/) { // end\n    /* one */ g(1 /* two */); // three\n}\n// last';
 const LANGUAGES = [
-	['rust', rust, rustHooks.querySlots, RUST],
-	['rust, one of its own files', rust, rustHooks.querySlots, source('rust/crates/semmetree-core/src/arena/side.rs')],
-	['typescript', typescript, typescriptHooks.querySlots, '/** docs é */\nfunction f(/* a */ a: T /* b */): void { // end\n\treturn; // three\n}\n// last\n'],
-	['python', python, pythonHooks.querySlots, '# Ω\ndef f(a, # one\n      b):\n    # two\n    pass  # three\n'],
-	['csharp', csharp, csharpHooks.querySlots, '// Ω\nclass C {\n    /* one */ int a; // two\n#region R // three\n    int b;\n#endregion\n}\n']
+	['rust', rust, rustHooks.slots, RUST],
+	['rust, one of its own files', rust, rustHooks.slots, source('rust/crates/semmetree-core/src/arena/side.rs')],
+	['typescript', typescript, typescriptHooks.slots, '/** docs é */\nfunction f(/* a */ a: T /* b */): void { // end\n\treturn; // three\n}\n// last\n'],
+	['python', python, pythonHooks.slots, '# Ω\ndef f(a, # one\n      b):\n    # two\n    pass  # three\n'],
+	['csharp', csharp, csharpHooks.slots, '// Ω\nclass C {\n    /* one */ int a; // two\n#region R // three\n    int b;\n#endregion\n}\n']
 ] as const;
 
 type Row = readonly [kind: number, start: number | undefined, end: number | undefined, text: string | undefined];
 
-function* nodesUnder(node: any, querySlots: QuerySlots): Iterable<any> {
+function* nodesUnder(node: any, slots: LanguageSlots): Iterable<any> {
 	yield node;
-	const slots = (querySlots[node.$type] ?? []).filter(([, , keyword]) => keyword === undefined).flatMap(([accessor]) => slotItems(node, accessor));
+	const held = slotRowsOf(slots, node.$type).filter(([, , keyword]) => keyword === undefined).flatMap(([accessor]) => slotItems(node, accessor));
 	const sides = SIDES.flatMap((side) => node.$trivia?.[side]?.() ?? []);
-	for (const part of [...slots, ...sides]) if (isNode(part)) yield* nodesUnder(part, querySlots);
+	for (const part of [...held, ...sides]) if (isNode(part)) yield* nodesUnder(part, slots);
 }
 
 const rowOf = (node: any): Row => {
@@ -41,12 +42,12 @@ const rowOf = (node: any): Row => {
 };
 
 /** Every comment under `root` and every node inside one. */
-function commentsUnder(root: any, querySlots: QuerySlots): any[] {
-	const comments = [...nodesUnder(root, querySlots)].flatMap((node) => SIDES.flatMap((side) => (node.$trivia?.[side]?.() ?? []).filter(isNode)));
-	return comments.flatMap((comment) => [...nodesUnder(comment, querySlots)]);
+function commentsUnder(root: any, slots: LanguageSlots): any[] {
+	const comments = [...nodesUnder(root, slots)].flatMap((node) => SIDES.flatMap((side) => (node.$trivia?.[side]?.() ?? []).filter(isNode)));
+	return comments.flatMap((comment) => [...nodesUnder(comment, slots)]);
 }
 
-describe.each(LANGUAGES)('the comments of a parsed file and what lies in them: %s', (_, language: any, querySlots, text) => {
+describe.each(LANGUAGES)('the comments of a parsed file and what lies in them: %s', (_, language: any, slots, text) => {
 	it.each([
 		['\\n', text],
 		['\\r\\n', text.replaceAll('\n', '\r\n')]
@@ -54,7 +55,7 @@ describe.each(LANGUAGES)('the comments of a parsed file and what lies in them: %
 		const bytes = Buffer.from(given);
 		using objects = await language.createEngine({ nodeStorage: 'object' });
 		using arena = await language.createEngine({ nodeStorage: 'arena' });
-		const [expected, rows] = [objects, arena].map((engine) => commentsUnder(engine.parse(given), querySlots).map(rowOf));
+		const [expected, rows] = [objects, arena].map((engine) => commentsUnder(engine.parse(given), slots).map(rowOf));
 		expect(expected!.length).toBeGreaterThan(3);
 		for (const [kind, start, end, held] of expected!) expect([kind, held]).toEqual([kind, bytes.subarray(start, end).toString()]);
 		expect(rows).toEqual(expected);
@@ -71,10 +72,10 @@ describe('the comments an update leaves alone, in arena storage', () => {
 		['\\r\\n', RUST.replaceAll('\n', '\r\n')]
 	])('keep their text, read from a source with %s', (_, given) => {
 		const root = engine.parse(given);
-		const before = commentsUnder(root, rustHooks.querySlots).map(String);
+		const before = commentsUnder(root, rustHooks.slots).map(String);
 		root.$update((draft: any) => void (draft.statements[0].name = 'h'));
 		expect(String(root)).toContain('fn h(');
-		expect(commentsUnder(root, rustHooks.querySlots).map(String)).toEqual(before);
+		expect(commentsUnder(root, rustHooks.slots).map(String)).toEqual(before);
 	});
 
 	it.fails('hold none of the bytes of the input the rest of the tree leaves', () => {

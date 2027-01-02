@@ -1,6 +1,6 @@
-import * as typescript from '../../packages/typescript/src/factories/objects.ts';
-import * as python from '../../packages/python/src/factories/objects.ts';
-import * as rust from '../../packages/rust/src/factories/objects.ts';
+import * as typescript from '../../packages/typescript/src/objects/build.ts';
+import * as python from '../../packages/python/src/objects/build.ts';
+import * as rust from '../../packages/rust/src/objects/build.ts';
 
 typescript.buildClassStaticBlock();
 typescript.buildClassStaticBlock(undefined);

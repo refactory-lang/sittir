@@ -132,9 +132,23 @@ interface UpdatedListModule {
 	updatedLists(engine: Engine): { timed(n: number): { steps: Readonly<Record<string, number>>; sha256: string } };
 }
 
+interface TimedSteps {
+	timed(): { readonly steps: Readonly<Record<string, number>>; readonly sha256: string };
+}
+
+interface LastSlotModule {
+	readonly writtenMethodsName: string;
+	writtenBodies(engine: Engine): TimedSteps;
+}
+
 interface PlainNamesModule {
 	readonly PLAIN_NAMES: number;
-	plainNames(direct: Engine, portable: Engine): { timed(): { steps: Readonly<Record<string, number>>; sha256: string } };
+	plainNames(direct: Engine, portable: Engine): TimedSteps;
+}
+
+interface ModifierStepsModule {
+	readonly steppedFunctionsName: string;
+	steppedFunctions(portable: Engine): TimedSteps;
 }
 
 interface HeldModule {
@@ -306,6 +320,19 @@ function listSample(list: ListSample, prefix: string, name: string): Sample {
 	};
 }
 
+const stepsWorkload = (name: string, batch: TimedSteps): Workload => ({
+	calibrated: true,
+	warmup: () => void batch.timed(),
+	sample: () => {
+		const { steps, sha256 } = batch.timed();
+		return {
+			values: Object.fromEntries(Object.entries(steps).map(([step, ms]) => [`${name}.${step}`, ms])),
+			identity: { name, rendered: sha256 },
+			entries: () => [{ name, rendered: sha256, edits: {} }]
+		};
+	}
+});
+
 async function rustWorkload(request: WorkloadRequest, engine: Engine, other: (api: 'portable') => Promise<Engine>): Promise<Workload> {
 	const construction = await scriptModule<ConstructionModule>('scripts/ci/paired-refs/construction-cases.mjs');
 	const cases = construction.constructionCases(engine);
@@ -355,22 +382,17 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine, other: (ap
 			}
 		};
 	}
+	if (request.kind === 'last-slot') {
+		const { writtenMethodsName, writtenBodies } = await scriptModule<LastSlotModule>('scripts/ci/paired-refs/last-slot.mjs');
+		return stepsWorkload(writtenMethodsName, writtenBodies(engine));
+	}
 	if (request.kind === 'names') {
 		const { PLAIN_NAMES, plainNames } = await scriptModule<PlainNamesModule>('scripts/ci/paired-refs/plain-names.mjs');
-		const names = plainNames(engine, await other('portable'));
-		const name = `${PLAIN_NAMES} plain names`;
-		return {
-			calibrated: true,
-			warmup: () => void names.timed(),
-			sample: () => {
-				const { steps, sha256 } = names.timed();
-				return {
-					values: Object.fromEntries(Object.entries(steps).map(([step, ms]) => [`${name}.${step}`, ms])),
-					identity: { name, rendered: sha256 },
-					entries: () => [{ name, rendered: sha256, edits: {} }]
-				};
-			}
-		};
+		return stepsWorkload(`${PLAIN_NAMES} plain names`, plainNames(engine, await other('portable')));
+	}
+	if (request.kind === 'modifiers') {
+		const { steppedFunctionsName, steppedFunctions } = await scriptModule<ModifierStepsModule>('scripts/ci/paired-refs/modifier-steps.mjs');
+		return stepsWorkload(steppedFunctionsName, steppedFunctions(await other('portable')));
 	}
 	const edit = construction.parsedList(cases);
 	if (request.kind === 'list') {

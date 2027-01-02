@@ -157,7 +157,6 @@ packages/rust/tests/list-storage-ownership.test.ts
 packages/rust/tests/list-view.test.ts
 packages/rust/tests/long-lists.test.ts
 packages/rust/tests/loose-kind-id-items.test.ts
-packages/rust/tests/loose-spread-forwarding.test.ts
 packages/rust/tests/match-arm-guard.test.ts
 packages/rust/tests/match-arms.test.ts
 packages/rust/tests/member-receiver.test.ts

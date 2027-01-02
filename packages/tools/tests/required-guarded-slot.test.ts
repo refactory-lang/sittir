@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { scopeBuilders } from '@semmetree/common/engine';
+import { afterAll, describe, expect, it } from 'vitest';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
+import { disposeNativeEngines, loadNativeEngine } from '../src/validate/common.ts';
 
-const rawOf = (grammar: string) => requireGrammarModule(grammar, 'factories/raw.ts');
+const rawOf = async (grammar: string) => scopeBuilders(await loadNativeEngine(grammar), { ...(await requireGrammarModule(grammar, 'factories/raw.ts')) });
+
+afterAll(disposeNativeEngines);
 
 describe('an untyped undefined on a required guarded text slot fails the type guard', () => {
 	it.each([

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { QuerySlots } from '@semmetree/types';
+import type { LanguageSlots } from '@semmetree/types';
 import rust from '@semmetree/rust';
 import python from '@semmetree/python';
 import typescript from '@semmetree/typescript';
@@ -11,6 +11,7 @@ import { identityOf } from './support/occurrences.ts';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
 import { hooks as pythonHooks } from '../../python/src/api.ts';
 import { hooks as typescriptHooks } from '../../typescript/src/api.ts';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 type Node = { readonly $type: number; readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } } };
 type View = Iterable<Node> & { ofType(kind: number): View; where(condition: (c: Record<string, { eq(v: unknown): unknown; match(p: RegExp): unknown }>) => unknown): View };
@@ -20,9 +21,9 @@ const ORACLE_TIMEOUT = 60_000;
 const source = (path: string): string => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8');
 
 const GRAMMARS = [
-	['rust', () => createEngine(rust), rustHooks.querySlots, source('rust/crates/semmetree-core/src/query.rs')],
-	['python', () => createEngine(python), pythonHooks.querySlots, `${source('docs/superpowers/probes/2026-10-13-node-flags/census.py')}\nfrom ..flags import census\n`],
-	['typescript', () => createEngine(typescript), typescriptHooks.querySlots, source('packages/common/src/query.ts')]
+	['rust', () => createEngine(rust), rustHooks.slots, source('rust/crates/semmetree-core/src/query.rs')],
+	['python', () => createEngine(python), pythonHooks.slots, `${source('docs/superpowers/probes/2026-10-13-node-flags/census.py')}\nfrom ..flags import census\n`],
+	['typescript', () => createEngine(typescript), typescriptHooks.slots, source('packages/common/src/query.ts')]
 ] as const;
 
 const at = (node: Node): string => identityOf(node);
@@ -39,7 +40,7 @@ const textOf = (slice: ReturnType<typeof spanSlicer>, item: unknown): string | u
 };
 
 describe('a where over a slot selects the nodes its getter gives the slot', () => {
-	it.each(GRAMMARS)('%s: every slot of every kind the source holds, natively as the getter reads it', async (_, engineOf, querySlots: QuerySlots, text) => {
+	it.each(GRAMMARS)('%s: every slot of every kind the source holds, natively as the getter reads it', async (_, engineOf, slots: LanguageSlots, text) => {
 		const engine = await engineOf();
 		const root = engine.parse(text) as unknown as { $query(): { $descendants: View } };
 		const all = () => root.$query().$descendants;
@@ -49,7 +50,7 @@ describe('a where over a slot selects the nodes its getter gives the slot', () =
 		const disagreements: string[] = [];
 		let checked = 0;
 		for (const [kind, nodes] of byKind) {
-			for (const [accessor, , keyword] of querySlots[kind] ?? []) {
+			for (const [accessor, , keyword] of slotRowsOf(slots, kind)) {
 				const held = (node: Node) => itemsRead(node, accessor);
 				const expected = nodes.filter((node) => held(node).length > 0).map(at);
 				const native = (condition: Parameters<View['where']>[0]) => [...all().ofType(kind).where(condition)].filter((node) => node.$type === kind).map(at);

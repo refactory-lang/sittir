@@ -138,7 +138,7 @@ The optional `hydrate` hook reuses the grammar's `hydrateChild` for a shallow ch
 
 ### `packages/types/src/engine-api.ts::LanguageHooks::draftBuilders`
 
-The language's draft builders (`factories/draft.ts`), loaded with every engine so that a synchronous callback can build through them.
+The language's draft builders (`draft/build.ts`), loaded with every engine so that a synchronous callback can build through them.
 
 ### `packages/types/src/engine-api.ts::LanguageHooks::resolveSlot`
 
@@ -557,6 +557,16 @@ Marks a modifier. `readonly async?: Modifier` declares one that a node's `$modif
 `readonly accessLevel?: Modifier<Values>` says instead that a kind takes a fact its path keeps (`PathFacts`): the kind, and every kind beneath it, has a path for each of the values. `Modifier<V.AccessLevel.Any<G>>` takes every value and `Modifier<V.AccessLevel.PrivateName<G>>` that one. `never` in its place says that a kind beneath takes none.
 
 No value satisfies the marker, so a structure can only leave the member out.
+
+### `packages/types/src/vocabulary/utils.ts::ModifiersAt`
+
+The names a path's `$modifiers` may list. A language's map says it where it has the path, since the vocabulary declares some that a language has no form for.
+
+### `packages/types/src/vocabulary/utils.ts::ModifierOf`
+
+Marks a kind beneath another as a value of a fact that its path keeps, by the fact's name: a static method and python's class method are values of `receiver`, a field's `?` and `!` of `presence`. Values of one fact exclude each other, and a value of one stands with a value of another in any order of steps. A kind without the mark keeps its place in the path, as `signature` does. Access levels and `extern` need no mark, since their paths are derived from the fact itself (`PathFacts`).
+
+The mark adds nothing to the kind's type. The reader takes it from the declaration (`bindings/vocabulary.ts::VocabularyKind`), and only from the one that has the `$path`.
 
 ### `packages/types/src/vocabulary/utils.ts::PathFacts`
 
@@ -1594,6 +1604,14 @@ A root that saves itself. `$save(path)` returns the pending write of the root th
 
 The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
 
+### `packages/types/src/portable.ts::ModifierSteps`
+
+The type of a kind's build function with its modifiers as steps. It is one type for all languages and every state of a chain: the path the steps have led to, and the listed names chosen so far. A step for a value the path keeps goes by `Leads`, which has an entry only where a path holds both, so a second access level has none. A step for a listed name leaves itself out. The build at each state is the path's own (`Builds`), so it asks for what the path asks for and refuses the words it refuses.
+
+Where a node around the kind writes a modifier (typescript's `declare`, rust's `m!();`), a structure that states it builds that node, and `WrappedBuild` reads this from the input. A step states it without the input, so `Wraps` names the node, and the build behind such a step returns it.
+
+A value that no form has on its own (java's `protected`, which stands only as `protected.internal`) is in `Leads` and not in `Builds`: it has steps and can't be called.
+
 ### `packages/types/src/portable.ts::PortableNamespace`
 
 The value the shared kind tree holds at a vocabulary namespace, a prefix of kind paths that is no kind itself (`vocabularyNamespaces`): `{ $namespace: path }`, frozen and the same object in every language, beside a kind's `PortableKind`. It has no `$path`, since no node reads as a namespace itself; a namespace names the kinds beneath it. `ofType` takes it as it takes a portable kind and selects what the namespace's guard holds for (`ofTypeSteps`), and each grammar's generated `PortableKindsAt` stamps it on the namespace's entry (`emitPortableSurface`).
@@ -1627,10 +1645,6 @@ The marker part.
 ### `packages/types/src/query-plan.ts::PortableDecimalParts::exponentSign`
 
 The exponent's sign.
-
-### `packages/types/src/query-plan.ts::QuerySlotEntry`
-
-The row a node read and a query share for one slot, so the two number a kind's slots the same way.
 
 ### `packages/types/src/query-plan.ts::QuerySlotPath`
 
@@ -3286,9 +3300,9 @@ Variables take every access level: rust's `pub static A`, and a Go variable whos
 
 A native slot read: called on the node, returns the slot as the tree stores it.
 
-### `packages/types/src/query.ts::NativeSlots`
+### `packages/types/src/query.ts::NativeSlot`
 
-A tree's native slot reads, by kind id and accessor name.
+A storage's answer to which reader takes a slot as the tree stores it, by kind id and accessor name.
 
 ### `packages/types/src/query.ts::QueryModifiers::planOf`
 
@@ -3381,6 +3395,14 @@ The alias `type.literal`, of `literal`: a literal type is the literal itself, as
 ### `packages/types/src/vocabulary/utils.ts::Missing`
 
 What a gated member or alias is where the language lacks the feature that owns it: an interface no value has, whose `$missing` names the feature. Its `$path` is a brand, `$missing:${string}`, so reading `$path` on a kind-set stays a `string` with no `undefined`, narrowing on a path leaves the arm out, and `Extract` by a kind's path does not select it.
+
+### `packages/types/src/vocabulary/utils.ts::CommentStructure`
+
+A comment as a portable structure holds it: a path under `comment` and the text between the language's marks. A build in another language writes that language's marks around the same text.
+
+### `packages/types/src/vocabulary/utils.ts::StructureTrivia`
+
+The comments a portable structure carries, by the sides the direct API's `$trivia` has: before it, after it, and inside it where no structure of its own stands to take them. A structure without comments has no `$trivia`.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/expression.ts::Expression::Lambda`
 

@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { grammarPackageDir, isGrammar } from '@semmetree/codegen/grammars';
 import type { BackendStatusLike } from '@semmetree/common/engine';
-import type { TreeHandle } from '@semmetree/common/utils';
-import type { QuerySlots, TriviaFacts } from '@semmetree/types';
+import type { TreeHandle, ViewNode } from '@semmetree/common/utils';
+import type { LanguageSlots, TriviaFacts } from '@semmetree/types';
 import { runsBuilt } from './built.ts';
 
 export type FactoryEntry = ((...args: any[]) => unknown) | number | object;
@@ -18,14 +18,13 @@ export interface GrammarModules {
 		kindIdFromName(name: string): number;
 	};
 	'factories/raw.ts': Readonly<Record<string, unknown>>;
-	'factories/records.ts': Readonly<Record<string, unknown>>;
+	'records/build.ts': Readonly<Record<string, unknown>>;
 	'factories/coerce.ts': Readonly<Record<string, unknown>>;
-	'wrap.ts': {
-		wrapNode(data: unknown, tree: TreeHandle): unknown;
-		readonly hydrate: Hydrate;
-	};
+	'records/views.ts': { viewNode(data: unknown, tree: TreeHandle): unknown };
+	'objects/views.ts': { readonly viewNode: ViewNode };
 	'ir-strict.ts': { readonly ir: Record<string, unknown> };
-	'utils.ts': { readonly triviaFacts: TriviaFacts; readonly querySlots: QuerySlots };
+	'utils.ts': { readonly triviaFacts: TriviaFacts };
+	'slots.ts': LanguageSlots;
 	'backend.ts': { getActiveBackend(): BackendStatusLike };
 	'portable/paths.ts': Readonly<Record<string, (node: unknown) => string | undefined>>;
 }
@@ -33,16 +32,18 @@ export interface GrammarModules {
 const DECLARED_EXPORTS = {
 	'types.ts': ['TSKindId', 'KIND_NAMES', 'KIND_DISPLAY_NAMES', 'kindIdFromName'],
 	'factories/raw.ts': [],
-	'factories/records.ts': [],
+	'records/build.ts': [],
 	'factories/coerce.ts': [],
-	'wrap.ts': ['wrapNode', 'hydrate'],
+	'records/views.ts': ['viewNode'],
+	'objects/views.ts': ['viewNode'],
 	'ir-strict.ts': ['ir'],
-	'utils.ts': ['triviaFacts', 'querySlots'],
+	'utils.ts': ['triviaFacts'],
+	'slots.ts': ['visitSlots', 'slotNamed', 'slotKey', 'slotKeyword', 'slotKeywordKind', 'slotHasBlank', 'slotMember', 'isSlotName', 'slotNames'],
 	'backend.ts': ['getActiveBackend'],
 	'portable/paths.ts': ['fixedText']
 } as const satisfies { readonly [K in keyof GrammarModules]: readonly (keyof GrammarModules[K] & string)[] };
 
-export type GrammarFile = keyof GrammarModules | 'factories/objects.ts';
+export type GrammarFile = keyof GrammarModules | 'objects/build.ts';
 
 export function grammarModulePath(grammar: string, file: GrammarFile): string | undefined {
 	if (!isGrammar(grammar)) return undefined;

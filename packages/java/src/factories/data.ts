@@ -218,6 +218,42 @@ export const _delimited_buildStringLiteralTextBlock: DelimitedSpec = {
 	nodeKinds: (kind) => kind === (TSKindId.EscapeSequence as const) || kind === (TSKindId.StringInterpolation as const)
 };
 
+export const buildTrue: TSKindId.True = TSKindId.True;
+
+export const buildFalse: TSKindId.False = TSKindId.False;
+
+export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
+
+export const buildUnderscorePattern: TSKindId.UnderscorePattern = TSKindId.UnderscorePattern;
+
+export const buildBooleanType: TSKindId.BooleanType = TSKindId.BooleanType;
+
+export const buildVoidType: TSKindId.VoidType = TSKindId.VoidType;
+
+export const buildThis: TSKindId.This = TSKindId.This;
+
+export const buildSuper: TSKindId.Super = TSKindId.Super;
+
+export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
+
+export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
 export function buildProgram$data(config: Partial<T.Program.Config>): Pick<T.Program, '_package' | '_statements'> {
 	const _package = config.package;
 	const _statements = listStorage<NonNullable<T.Program['_statements']>>(config.statements ?? [], kindIdStorage);
