@@ -36,14 +36,21 @@
 // bundle to it (storeBundle). A run measures with the bundles its own jobs
 // packed, so it needs none of them stored. Each fetched bundle leaves a directory named by its label
 // in <scratch-dir>.
-// prune deletes the assets older than <days> days whose label no directory in
-// <kept-dir> names, and each archive or manifest a day old that lacks its other
-// half, which a run that died while storing leaves.
+// prune deletes the assets of each bundle whose newest one is older than <days>
+// days and whose label no directory in <kept-dir> names, and each archive or
+// manifest a day old that lacks its other half, which a run that died while
+// storing leaves.
 // cap keeps the newest <count> bundles of each kind, and every label <kept-dir>
 // names: a kind is a grammar's addons of one profile or the compiled packages,
 // counted for master and for all other runs together apart, so no branch's
 // bundles push out master's. A release holds 1000 files. When it is full, upload
 // says so and stores no more, without failing the run.
+// A delete that fails is tried three times, since gh can fail to read the answer
+// to a delete that took. A bundle's manifest goes first, and its archive stays
+// while the manifest cannot be deleted, so no manifest is left to name an
+// archive that is gone. A file still there is left with a warning. A cleaning
+// gives up once it has left five files, so it leaves the job time to upload,
+// and fails only when it has deleted nothing.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -166,6 +173,13 @@ export function loneHalves<A extends Asset>(assets: readonly A[], before: number
 	return assets.filter(({ name, created }) => halves.get(labelOf(name)) === 1 && Date.parse(created) < before);
 }
 
+export function agedAssets<A extends Asset>(assets: readonly A[], before: number, loneBefore: number, keep: ReadonlySet<string>): A[] {
+	const newest = new Map<string, number>();
+	for (const { name, created } of assets) newest.set(labelOf(name), Math.max(newest.get(labelOf(name)) ?? 0, Date.parse(created)));
+	const lone = new Set(loneHalves(assets, loneBefore));
+	return assets.filter((asset) => lone.has(asset) || (!keep.has(labelOf(asset.name)) && newest.get(labelOf(asset.name))! < before));
+}
+
 export function readScopes(context: StoreContext, tree: string | undefined): ReadScope[] {
 	if (isMasterPush(context) || headOf(context) === undefined) return [{ scope: '', tree: null }];
 	const trees = [...new Set([tree, ...TRUSTED])];
@@ -220,16 +234,56 @@ function wholeArgument(value: string | undefined): number {
 	return number;
 }
 
-function deleteAsset(asset: string, name: string): void {
-	try {
-		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
-	} catch (err) {
-		if (!stderrOf(err).includes('HTTP 404')) throw err;
-		console.log(`already deleted ${name}`);
-		return;
-	}
-	console.log(`pruned ${name}`);
+export interface AssetRemover {
+	remove(asset: string): void;
+	wait(ms: number): Promise<unknown>;
 }
+
+const DELETE_TRIES = 3;
+const DELETE_WAIT_MS = 2_000;
+const FILES_LEFT_AT_MOST = 5;
+
+async function removed(asset: string, remover: AssetRemover): Promise<'pruned' | 'already deleted'> {
+	for (let tried = 1; ; tried++) {
+		try {
+			remover.remove(asset);
+			return 'pruned';
+		} catch (err) {
+			if (stderrOf(err).includes('HTTP 404')) return tried === 1 ? 'already deleted' : 'pruned';
+			if (tried === DELETE_TRIES) throw err;
+			await remover.wait(DELETE_WAIT_MS);
+		}
+	}
+}
+
+export async function deleteAssets(assets: readonly { readonly asset: string; readonly name: string }[], remover: AssetRemover, say: (line: string) => void): Promise<void> {
+	const bundles = Map.groupBy(assets, ({ name }) => labelOf(name));
+	const order = ({ name }: { readonly name: string }): number => (name.endsWith('.manifest.json') ? 0 : 1);
+	let gone = 0;
+	let left = 0;
+	for (const files of bundles.values()) {
+		for (const { asset, name } of files.toSorted((a, b) => order(a) - order(b))) {
+			try {
+				say(`${await removed(asset, remover)} ${name}`);
+				gone++;
+			} catch (err) {
+				say(`::warning::could not delete ${name}: ${stderrOf(err).trim() || String(err)}`);
+				left++;
+				break;
+			}
+		}
+		if (left === FILES_LEFT_AT_MOST) {
+			say(`::warning::gave up: ${left} files could not be deleted`);
+			break;
+		}
+	}
+	if (assets.length > 0 && gone === 0) throw new Error(`none of ${assets.length} files could be deleted`);
+}
+
+const releaseRemover: AssetRemover = {
+	remove: (asset) => void gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]),
+	wait: setTimeout
+};
 
 async function assetResponse(name: string, method: 'GET' | 'HEAD'): Promise<Response | undefined> {
 	const repository = process.env.GITHUB_REPOSITORY;
@@ -358,13 +412,7 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const window = wholeArgument(days);
 		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
 		const cutoff = Date.now() - window * DAY_MS;
-		const assets = releaseAssets();
-		const lone = new Set(loneHalves(assets, Date.now() - DAY_MS));
-		for (const row of assets) {
-			const { asset, name, created } = row;
-			if (!lone.has(row) && (keep.has(labelOf(name)) || Date.parse(created) >= cutoff)) continue;
-			deleteAsset(asset, name);
-		}
+		await deleteAssets(agedAssets(releaseAssets(), cutoff, Date.now() - DAY_MS, keep), releaseRemover, console.log);
 	} else if (action === 'cap') {
 		const [count, kept, mode] = args;
 		const perKind = wholeArgument(count);
@@ -372,11 +420,9 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
 		const rows = releaseAssets();
 		const drop = labelsOverCap(rows, perKind, keep);
-		for (const { asset, name } of rows) {
-			if (!drop.has(labelOf(name))) continue;
-			if (mode === '--dry-run') console.log(`would prune ${name}`);
-			else deleteAsset(asset, name);
-		}
+		const over = rows.filter(({ name }) => drop.has(labelOf(name)));
+		if (mode !== '--dry-run') await deleteAssets(over, releaseRemover, console.log);
+		else for (const { name } of over) console.log(`would prune ${name}`);
 	} else {
 		throw new Error(USAGE);
 	}

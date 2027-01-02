@@ -32,8 +32,8 @@ function textEntryOf(text: string, facts: TriviaFacts): TriviaEntry {
 		if (kindId === undefined) throw new Error(`trivia: no whitespace kind is spelled ${JSON.stringify(text)}`);
 		return kindId;
 	}
-	if (!('comment' in facts)) throw new Error(`trivia: ${JSON.stringify(text)} is text, and this grammar has no ir.comment`);
-	if (facts.comment === undefined) throw new Error(`trivia: ${JSON.stringify(text)} is text, and ir.comment is bound when the factories load; import the factories`);
+	if (!('comment' in facts)) throw new Error(`trivia: ${JSON.stringify(text)} is text, and this grammar takes a comment only as a node; pass what one of its comment builders returns`);
+	if (facts.comment === undefined) throw new Error(`trivia: ${JSON.stringify(text)} is text, and the comment builder of this grammar is not loaded; import its factories`);
 	const spelled = facts.spelled?.find((form) => spelledForm(text, [form.open], [form.close]) !== undefined);
 	return spelled === undefined ? facts.comment(text) : spelled.build(text);
 }
