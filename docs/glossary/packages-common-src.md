@@ -4520,7 +4520,7 @@ The value an edit put into a slot: its kind, whether it is a leaf, and the range
 
 ### `packages/common/src/base-slice.ts::NotedRange`
 
-The range from the first value an edit touched to the last, with their comments. Only a root that lost the blank space at an end of its file needs it (`withoutEnds`), so nothing collects it otherwise.
+The range from the first value an edit touched to the last, with their comments; a list that changed counts from its first item to its last. Only a root that lost the blank space at an end of its file needs it (`withoutEnds`), so nothing collects it otherwise.
 
 ### `packages/common/src/base-slice.ts::ReplacedRow`
 
@@ -4558,7 +4558,7 @@ A value of the same kind over the same range needs no range, changed or not: it 
 
 ### `packages/common/src/base-slice.ts::BaseRows::noteItems`
 
-Notes that the list at a word went from `before` items to `after`, of which `runs` stand where one of the list before stood (`standingRuns`). What an item among them became is noted by itself (`noteValue`), under the item it was. Only the places of the list's two ends and of the items beside a changed place are asked for, so a long list costs what changed of it. The answer is false for a list that keeps no item, was empty, or has an end whose place isn't known or starts with comments that a token of the node divides. A list that is again as it stood has no range.
+Notes that the list at a word went from `before` items to `after`, of which `runs` stand where one of the list before stood (`standingRuns`). What an item among them became is noted by itself (`noteValue`), under the item it was. Only the places of the list's two ends and of the items beside a changed place are asked for, so a long list costs what changed of it. The answer is false for a list that keeps no item, was empty, or has an end whose place isn't known or starts with comments that a token of the node divides. A list that is again as it stood has no range. For a root that lost the blank space at an end of its file, the list's whole range is noted, also where every item keeps its place: one that an earlier edit added there has no place of its own in the slice, and one that is put in place of its equal is no change, so neither tells where the slice ends (`withoutEnds`).
 
 ### `packages/common/src/base-slice.ts::BaseRows::stand`
 
