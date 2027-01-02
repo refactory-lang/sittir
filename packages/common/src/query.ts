@@ -321,7 +321,7 @@ function itemsMeeting(context: Context, slot: string, path: SlotPath, kind: numb
 		const alternatives = [...new Set(among.flatMap((other) => context.hooks.querySlotKinds(other, accessor)))];
 		if (alternatives.length === 0) refuse(`query: ${slot} holds texts, which have no slots to test; compare them with eq or match`);
 		const about = kinds.flatMap((held) => {
-			const plan = aboutPlanOf(condition(recorder(context, held, alternatives, slot)));
+			const plan = aboutPlanOf(returnedBy(() => condition(recorder(context, held, alternatives, slot))));
 			return plan === undefined ? [] : [[held, plan] as const];
 		});
 		if (about.length === 0 && alternatives.length > kinds.length) return SKIPPED;
@@ -336,7 +336,7 @@ function shapeSome(context: Context, slot: string): (condition?: ItemCondition) 
 	return (condition) => {
 		if (condition === undefined) return cond(ALWAYS);
 		if (typeof condition !== 'function') refuse(`query: ${slot}.some takes a callback that records a condition`);
-		planOf(condition(recorder(context, undefined)));
+		returnedBy(() => condition(recorder(context, undefined)));
 		return cond(ALWAYS);
 	};
 }
@@ -470,11 +470,11 @@ function whereStep(context: Context, steps: readonly Step[], condition: Where): 
 	const kinds = knownKinds(context, steps);
 	const plans = new Map<number, QueryPlan>();
 	const planFor: PlanFor = (kind) => {
-		const plan = plans.get(kind) ?? planOf(condition(recorder(context, kind)));
+		const plan = plans.get(kind) ?? planOf(returnedBy(() => condition(recorder(context, kind))));
 		plans.set(kind, plan);
 		return plan;
 	};
-	if (kinds === undefined) planOf(condition(recorder(context, undefined)));
+	if (kinds === undefined) returnedBy(() => condition(recorder(context, undefined)));
 	else for (const kind of kinds) planFor(kind);
 	return { op: 'where', planFor };
 }
@@ -1230,6 +1230,22 @@ function recorded(value: unknown): Recorded {
 	return value;
 }
 
+let unjoined: Set<unknown> | undefined;
+
+function returnedBy(condition: () => unknown): Recorded {
+	const outer = unjoined;
+	const made = (unjoined = new Set());
+	try {
+		const returned = recorded(condition());
+		made.delete(returned);
+		if (made.size > 0)
+			refuse("query: a test this condition makes isn't part of what it returns; join tests with .and(), .or() and .not() instead of && and ?:, and make a test that a flag picks in the branch that returns it");
+		return returned;
+	} finally {
+		unjoined = outer;
+	}
+}
+
 const planOf = (value: unknown): QueryPlan => recorded(value)[PLAN];
 
 function aboutPlanOf(value: unknown): QueryPlan | undefined {
@@ -1238,13 +1254,30 @@ function aboutPlanOf(value: unknown): QueryPlan | undefined {
 }
 
 function cond(plan: QueryPlan, skips = false): Cond {
-	return Object.freeze({
+	const joined = (other?: Recorded): void => {
+		unjoined?.delete(made);
+		unjoined?.delete(other);
+	};
+	const made: Cond = Object.freeze({
 		[PLAN]: plan,
 		[SKIPS]: skips,
-		and: (other: Cond) => (skips || recorded(other)[SKIPS] ? cond(NEVER, true) : cond({ op: 'and', of: [plan, planOf(other)] })),
-		or: (other: Cond) => cond({ op: 'or', of: [plan, planOf(other)] }, skips && recorded(other)[SKIPS]),
-		not: () => (skips ? cond(NEVER, true) : cond({ op: 'not', of: plan }))
+		and(given: Cond) {
+			const other = recorded(given);
+			joined(other);
+			return skips || other[SKIPS] ? cond(NEVER, true) : cond({ op: 'and', of: [plan, other[PLAN]] });
+		},
+		or(given: Cond) {
+			const other = recorded(given);
+			joined(other);
+			return cond({ op: 'or', of: [plan, other[PLAN]] }, skips && other[SKIPS]);
+		},
+		not() {
+			joined();
+			return skips ? cond(NEVER, true) : cond({ op: 'not', of: plan });
+		}
 	}) as unknown as Cond;
+	unjoined?.add(made);
+	return made;
 }
 
 const SKIPPED = cond(NEVER, true);

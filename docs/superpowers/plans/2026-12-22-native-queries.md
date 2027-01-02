@@ -239,10 +239,10 @@ Target [conditions on a portable path](../specs/2026-12-25-queries-design.md#con
 
 **Files** — common `query.ts` (`cond`, `whereStep`, `itemsMeeting`, `shapeSome`), the JSDoc of `where` and `some` in types `query.ts`, `packages/common/tests/query-conformance.test.ts`.
 
-- [ ] Start with the failing tests, in both storages and inside `some` too: `a && b`, `a ? b : c` and a first test that is made and not used are refused, and the message names `.and()`, `.or()` and `.not()`. Two tests made first, one of them picked by a flag, are refused, and the same with each made in its own branch works. `a || b` is accepted and tests `a` alone.
-- [ ] While the function runs, every test it makes goes on a list, and `and`, `or` and `not` take those they join off it. If another than the returned one is left, refuse. A `where` inside the function keeps a list of its own, and a function that throws leaves none behind.
-- [ ] Name the lint rule `@typescript-eslint/no-unnecessary-condition` in the JSDoc, since `||` can't be seen.
-- [ ] Measure a view with one test and with three. On a laptop the trial went from 1.3 to at most 2.0 µs and from 2.8 to at most 4.4 µs, and nothing is added for a node.
+- [x] Start with the failing tests, in both storages and inside `some` too: `a && b`, `a ? b : c` and a first test that is made and not used are refused, and the message names `.and()`, `.or()` and `.not()`. Two tests made first, one of them picked by a flag, are refused, and the same with each made in its own branch works. `a || b` is accepted and tests `a` alone.
+- [x] While the function runs, every test it makes goes on a list, and `and`, `or` and `not` take those they join off it. If another than the returned one is left, refuse. A `where` inside the function keeps a list of its own, and a function that throws leaves none behind.
+- [x] Name the lint rule `@typescript-eslint/no-unnecessary-condition` in the JSDoc, since `||` can't be seen.
+- [x] Measure a view with one test and with three. On a laptop the trial went from 1.3 to at most 2.0 µs and from 2.8 to at most 4.4 µs, and nothing is added for a node.
 
 ## 6. Windows and terminals
 

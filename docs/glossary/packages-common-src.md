@@ -446,6 +446,10 @@ The plans of several kinds as arms, each with the kinds it stands for: a kind jo
 
 A plan that holds on nothing: what a condition records for a kind it is not about.
 
+### `packages/common/src/query.ts::returnedBy`
+
+The condition a callback returns, and the check that it dropped none of its tests. While the callback runs, every test it makes is on a list (`unjoined`), and `and`, `or` and `not` take off it the ones they join, so a test that stays there beside the returned one is not part of it: JavaScript's `&&` and `?:` pick one of two tests and lose the other. Such a callback is refused. `||` leaves nothing to notice, since it never makes its second test. A callback inside another has a list of its own, and the outer one's comes back when it ends, also when it throws.
+
 ### `packages/common/src/query.ts::SKIPS`
 
 Whether a condition, recorded for one kind, is not about that kind, because it reads a slot or a modifier only other kinds have. `and` is about a kind when both sides are, `or` when either is, and `not` when its condition is, so an alternative still tests the side that applies.

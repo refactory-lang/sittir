@@ -149,8 +149,8 @@ export interface SlotRef<F extends string = never, Item = never> extends TextRef
 	 * must only record. It can read a slot that any kind the item can be has. The
 	 * condition is about the items that have the slots it reads: `p.name.eq('x').not()` asks for a name other than `x`, and an
 	 * item without a name doesn't meet it. An `or` is met by either side alone.
-	 * @throws When `condition` returns anything but a recorded condition, reads a slot or a modifier no kind the slot holds has, or
-	 * asks for slots that no one kind has together.
+	 * @throws When `condition` returns anything but a recorded condition, makes a test that isn't part of what it returns, reads a
+	 * slot or a modifier no kind the slot holds has, or asks for slots that no one kind has together.
 	 */
 	some(condition?: (item: ItemRecorder<Item>) => Cond): Cond;
 	/**
@@ -296,9 +296,15 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	 * The elements whose slots satisfy the condition `condition` records, evaluated natively. The callback runs when
 	 * `where` is called, so a variable it reads counts with the value it has then, however often the view is run. Where
 	 * the view's kinds are not known yet, as for a slot's items with no `ofType` before, it runs again when the view
-	 * first meets each kind.
+	 * first meets each kind. A view that can hold no kind, as of a path the language doesn't read, is empty and never runs it.
 	 *
-	 * @throws When the callback returns anything but a recorded condition, or reads a slot the element type does not have.
+	 * Every test the callback makes has to be part of what it returns: join tests with `and`, `or` and `not`, and make a test
+	 * that a flag picks in the branch that returns it. JavaScript's own operators can't join them. `a && b` and `a ? b : c`
+	 * leave a test out and are refused. `a || b` is `a` alone, since JavaScript never runs `b`, and nothing can notice it; the
+	 * lint rule `@typescript-eslint/no-unnecessary-condition` reports all three.
+	 *
+	 * @throws When the callback returns anything but a recorded condition, makes a test that isn't part of what it returns, or
+	 * reads a slot the element type does not have.
 	 */
 	where(condition: (slots: Recorder<T>) => Cond): View<T, Ids, Members>;
 	/** The first element `predicate` admits, or the first element when it is absent. */
