@@ -747,10 +747,10 @@
 			"field": "await_expression_after"
 		}
 	],
-	"base_list": [
+	"base_list_class": [
 		{
 			"kind": "seam",
-			"field": "base_list_before"
+			"field": "base_list_class_before"
 		},
 		{
 			"kind": "text",
@@ -762,11 +762,37 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "extends"
+		},
+		{
+			"kind": "slot",
+			"name": "implements"
 		},
 		{
 			"kind": "seam",
-			"field": "base_list_after"
+			"field": "base_list_class_after"
+		}
+	],
+	"base_list_interfaces": [
+		{
+			"kind": "seam",
+			"field": "base_list_interfaces_before"
+		},
+		{
+			"kind": "text",
+			"text": ":"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_after"
+		},
+		{
+			"kind": "slot",
+			"name": "implements"
+		},
+		{
+			"kind": "seam",
+			"field": "base_list_interfaces_after"
 		}
 	],
 	"binary_expression": [
@@ -1754,11 +1780,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "initializer",
+					"test": "constructor_initializer",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "initializer"
+							"name": "constructor_initializer"
 						}
 					]
 				}
@@ -2456,6 +2482,28 @@
 			"field": "bracketed_argument_list_after"
 		}
 	],
+	"enum_base": [
+		{
+			"kind": "seam",
+			"field": "enum_base_before"
+		},
+		{
+			"kind": "text",
+			"text": ":"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_after"
+		},
+		{
+			"kind": "slot",
+			"name": "type"
+		},
+		{
+			"kind": "seam",
+			"field": "enum_base_after"
+		}
+	],
 	"enum_declaration_with_body": [
 		{
 			"kind": "seam",
@@ -2499,11 +2547,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "base_list",
+					"test": "enum_base",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "base_list"
+							"name": "enum_base"
 						}
 					]
 				}
@@ -2575,11 +2623,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "base_list",
+					"test": "enum_base",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "base_list"
+							"name": "enum_base"
 						}
 					]
 				}
@@ -3227,13 +3275,23 @@
 			"field": "semi_after"
 		},
 		{
-			"kind": "slot",
-			"name": "increments",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "+-"
-			}
+			"kind": "if",
+			"arms": [
+				{
+					"test": "update",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "update",
+							"join": {
+								"previous": false,
+								"next": true,
+								"ends": "+-"
+							}
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -4133,6 +4191,28 @@
 			]
 		}
 	],
+	"interface_base": [
+		{
+			"kind": "seam",
+			"field": "interface_base_before"
+		},
+		{
+			"kind": "text",
+			"text": ":"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_after"
+		},
+		{
+			"kind": "slot",
+			"name": "types"
+		},
+		{
+			"kind": "seam",
+			"field": "interface_base_after"
+		}
+	],
 	"interface_declaration": [
 		{
 			"kind": "seam",
@@ -4190,11 +4270,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "base_list",
+					"test": "interface_base",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "base_list"
+							"name": "interface_base"
 						}
 					]
 				}
@@ -7733,7 +7813,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "callee"
+			"name": "type"
 		},
 		{
 			"kind": "slot",
@@ -8593,11 +8673,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "base_list",
+					"test": "interface_base",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "base_list"
+							"name": "interface_base"
 						}
 					]
 				}
@@ -9145,6 +9225,25 @@
 			"field": "stackalloc_expression_after"
 		}
 	],
+	"statement_expression_list": [
+		{
+			"kind": "seam",
+			"field": "statement_expression_list_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item",
+			"join": {
+				"previous": false,
+				"next": true,
+				"ends": "+-"
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "statement_expression_list_after"
+		}
+	],
 	"string_literal": [
 		{
 			"kind": "seam",
@@ -9283,11 +9382,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "base_list",
+					"test": "interface_base",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "base_list"
+							"name": "interface_base"
 						}
 					]
 				}

@@ -30,11 +30,14 @@ export const NEVER = 'never';
 export const EXCLUDE = 'Exclude';
 export const ANY = 'Any';
 
+export type ArityArm = 'one' | 'list' | { readonly features: readonly string[]; readonly within: readonly ArityArm[]; readonly without: readonly ArityArm[] };
+
 export interface DeclaredSlot {
 	readonly name: string;
 	readonly optional: boolean;
 	readonly type: string;
 	readonly arity?: SlotArity;
+	readonly gatedArity?: readonly ArityArm[];
 	readonly modifier: boolean;
 	readonly references: readonly string[];
 	readonly literals: readonly string[];
@@ -122,6 +125,7 @@ export type SlotArity = 'list' | 'either';
 export interface VocabularySlot {
 	readonly optional: boolean;
 	readonly arity?: SlotArity;
+	readonly gatedArity?: readonly ArityArm[];
 	readonly modifier: boolean;
 	readonly slot?: true;
 	readonly features?: readonly string[];
@@ -320,6 +324,17 @@ export function pathChildren(paths: Iterable<string>): ReadonlyMap<string, Reado
 	return children;
 }
 
+export function arityOfArms(arms: readonly ArityArm[], composed?: ReadonlySet<string>): SlotArity | undefined {
+	const held = (among: readonly ArityArm[]): readonly ('one' | 'list')[] =>
+		among.flatMap((arm) => {
+			if (typeof arm === 'string') return [arm];
+			if (composed === undefined) return [...held(arm.within), ...held(arm.without)];
+			return held(arm.features.every((feature) => composed.has(feature)) ? arm.within : arm.without);
+		});
+	const all = held(arms);
+	return !all.includes('list') ? undefined : all.includes('one') ? 'either' : 'list';
+}
+
 export const takesLists = (slot: Pick<VocabularySlot, 'arity'> | undefined): boolean => slot?.arity === 'list' || slot?.arity === 'either';
 
 const TEXT_VALUE: VocabularySlot = { optional: false, modifier: false, text: true };
@@ -475,9 +490,11 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const pathByName = new Map(declared.map((d) => [d.qname, d.path]));
 	const slotOf = (m: DeclaredSlot, held?: VocabularySlot): VocabularySlot => {
 		const arity = m.arity ?? held?.arity;
+		const gatedArity = m.gatedArity ?? held?.gatedArity;
 		return {
 			optional: m.optional || held?.optional === true,
 			...(arity === undefined ? {} : { arity }),
+			...(gatedArity === undefined ? {} : { gatedArity }),
 			modifier: m.modifier,
 			...(m.slotted === true ? { slot: true as const } : {}),
 			...scalarOf(m.type),
@@ -510,6 +527,10 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(defaultForm === undefined ? {} : { defaultForm }), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
 	}
 	const textFamilies = new Set([...kinds].flatMap(([path, kind]) => (kind.own.get('$value')?.text === true ? (headOf({ kinds }, path) ?? []) : [])));
+	const inComposition = ({ arity: _, ...slot }: VocabularySlot, arms: readonly ArityArm[], composed: ReadonlySet<string>): VocabularySlot => {
+		const arity = arityOfArms(arms, composed);
+		return arity === undefined ? slot : { ...slot, arity };
+	};
 	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {
 		const all = new Map<string, VocabularySlot>();
 		const seen = new Set<string>();
@@ -518,7 +539,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 				if (seen.has(name)) continue;
 				seen.add(name);
 				if (slot.excluded === true || (composed !== undefined && slot.features !== undefined && !slot.features.some((feature) => composed.has(feature)))) continue;
-				all.set(name, slot);
+				all.set(name, composed === undefined || slot.gatedArity === undefined ? slot : inComposition(slot, slot.gatedArity, composed));
 			}
 		const kind = kinds.get(path);
 		if (kind?.text === true && textFamilies.has(kind.parent ?? '')) all.set('$value', TEXT_VALUE);

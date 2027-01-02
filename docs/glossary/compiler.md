@@ -2057,14 +2057,18 @@ The parser-visible face of a group-lift target: unwraps OPTIONAL/REPEAT wrappers
 
 ### `packages/codegen/src/compiler/link.ts::pruneInlinedAliasBodies`
 
-Deletes hidden rules that nothing references after inlining, except alias bodies and dispatch unions: a rule already promoted to SUPERTYPE, or still shaped as a choice of kinds (`isKindChoice`, a choice inside it counting by its own arms), survives unreferenced — hidden dispatch unions like a grammar's `_statement` are namespaces the factory surface groups by, and inlining a union's references does not retire the union itself.
+Deletes hidden rules that nothing references after inlining, except alias bodies and dispatch unions: a rule already promoted to SUPERTYPE, or still shaped as a choice of kinds (`isKindChoice`, a choice inside it counting by its own arms), survives unreferenced — hidden dispatch unions like a grammar's `_statement` are namespaces the factory surface groups by, and inlining a union's references does not retire the union itself. The `kept` names survive too: a token a reserved wordset names (`reservedRuleNames`) is read for its pattern, though no rule holds it once it is the word.
+
+### `packages/codegen/src/compiler/link.ts::reservedRuleNames`
+
+The rules the grammar's reserved wordsets name. They stay in the linked grammar though no rule may reach them, since the builders refuse a slot's text by their patterns (`reserved-wordsets.ts::reservedPatternOf`).
 
 ### `packages/codegen/src/compiler/link.ts::pruneUnreachableRules`
 
 ```text
 /** Drops every rule not reachable from the grammar's root, nor from any
  *  external (a SYMBOL name or a STRING literal's text), extra (a SYMBOL
- *  name) or declared supertype (each of those is its own
+ *  name), declared supertype or reserved-wordset member (each of those is its own
  *  reachability root — an external/extra can be referenced only
  *  indirectly, e.g. through a dialect-only production, and the
  *  `_layout` supertype by nothing at all). Dialect filtering: a rule that exists in the
@@ -7157,7 +7161,7 @@ A rule whose body becomes all text (`isAllTextShape`) once each spliceable refer
 
 Stamps each rule's `hidden` (`isSurfaceHiddenKind`) and each reference's `inline` (`dsl/rule-patterns.ts::inlinesAtReference`) from the parser catalog, asked through `catalogSymbolSource`. The word matcher is an argument: `link` pins it once, compiled from the spliced rules, before this stamp runs. A named ALIAS keeps its wrapped SYMBOL un-inlined, since the alias confers a node that must materialize.
 
-A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). Its reference becomes the word symbol carrying the literal in `relaxedKeywords`; a literal the grammar fixes as a name joins `fixedNameLiterals` instead. A choice that held such sites keeps one word arm, the one carrying the word's own variant label when several repeat, with the union of their relaxed keywords, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. Every reference to the word then carries the reserved wordsets in effect where it stands (`reservedWordsets`): the enclosing rule's `reserved(...)` wrapper, else `global`. The enriched grammar, `grammar.json` and the parser are untouched.
+A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). Its reference becomes the word symbol carrying the literal in `relaxedKeywords`; a literal the grammar fixes as a name joins `fixedNameLiterals` instead. A choice that held such sites keeps one word arm, the one carrying the word's own variant label when several repeat, with the union of their relaxed keywords, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, and so is a rule left as nothing but the word once that one is gone, so no slot lists a keyword kind the grammar relaxes. A named alias of a pattern token to the word, each of whose texts is a text of the word (`includesNonEmpty`), is such a site too: its reference becomes the word and names the token in `relaxedTokens`, so a slot that takes both holds one kind. Where the word itself isn't taken beside it, the alias stays one: the site takes the token's texts and no other. C#'s `alias($._interface_identifier, $.identifier)` is the case: a name reads as `identifier` whichever token lexed it. Every reference to the word then carries the reserved wordsets in effect where it stands (`reservedWordsets`): the enclosing rule's `reserved(...)` wrapper, else `global`. The enriched grammar, `grammar.json` and the parser are untouched.
 
 The grammar's alias can't be replaced by a reserved set. It stands where the keyword is valid in the same parse state (python's statement start), and there the lexer returns the keyword token whatever a reserved set says, since a reserved set makes a word more reserved, never less. Rewriting python's `keyword_identifier` to `reserved('relaxed', $.identifier)` turns `print = 1`, `match = 2`, `type = 3`, `exec = 4` and `async = 5` into parse errors.
 

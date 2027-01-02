@@ -6677,6 +6677,10 @@ Rule types an alias reaches through to the steps it names: `token`, `token.immed
 
 The one reader of a grammar's declared reserved wordsets. For the named wordset it returns the members' literal texts (`words`): a `STRING` member's value, a `SYMBOL` member's catalog `literalText`. Every other member is listed in `nonLiteral` (a symbol by name, anything else by rule type), which `reservedMemberDiagnostics` reports. An absent wordset reads as empty.
 
+### `packages/codegen/src/dsl/symbol-table.ts::reservedInEvery`
+
+What every one of the given wordsets reserves, its literal words and its other members: a word leaf several sets reach refuses only what all of them reserve. No wordsets reserve nothing.
+
 ### `packages/codegen/src/dsl/symbol-table.ts::findEntryForPatternValue`
 
 ```text

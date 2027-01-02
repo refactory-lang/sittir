@@ -268,7 +268,7 @@ export interface PortableBuildTable {
 	readonly folds?: Readonly<Record<number, readonly number[]>>;
 	readonly slots?: Readonly<Record<number, Readonly<Record<string, PortableHeldSlot>>>>;
 	readonly wordSites?: readonly { readonly site: string; readonly words: number }[];
-	readonly slotWords?: readonly Readonly<Record<string, string | number>>[];
+	readonly slotWords?: readonly Readonly<Record<string, Refusal | number>>[];
 }
 
 export type TextPick = Extract<PortablePickTest, { readonly texts: readonly string[] }>;
@@ -373,16 +373,23 @@ export const containerSlots = (table: PortableBuildTable): ReadonlyMap<number, r
 	return new Map([...out].map(([kind, slots]) => [kind, [...slots]]));
 };
 
+export interface RefusedPattern {
+	readonly pattern: { readonly source: string; readonly flags: string };
+	readonly reason: string;
+}
+
+export type Refusal = string | RefusedPattern;
+
 export interface RefusedWords {
 	readonly name: string;
-	readonly words: readonly (readonly [text: string, reason: string])[];
+	readonly words: readonly (readonly [refused: string, refusal: Refusal])[];
 }
 
 export const refusedWordsOf = ({ slotWords = [] }: Pick<PortableBuildTable, 'slotWords'>): readonly (RefusedWords | undefined)[] => {
 	const named = new Map<string, RefusedWords>();
 	return slotWords.map((list) => {
 		const words = Object.entries(list)
-			.flatMap(([text, taken]) => (typeof taken === 'string' ? [[text, taken] as const] : []))
+			.flatMap(([text, taken]) => (typeof taken === 'number' ? [] : [[text, taken] as const]))
 			.sort(([a], [b]) => (a < b ? -1 : 1));
 		if (words.length === 0) return undefined;
 		const key = JSON.stringify(words);

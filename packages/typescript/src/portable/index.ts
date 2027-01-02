@@ -6,30 +6,20 @@ import type { TypescriptNode } from '../types.js';
 
 export interface PortableIds {
 	attribute: TSKindId.Decorator;
-	clause:
-		| TSKindId.CatchClause
-		| TSKindId.DefaultCaseLabel
-		| TSKindId.ExtendsClause
-		| TSKindId.ExtendsTypeClause
-		| TSKindId.ImplementsClause
-		| TSKindId.SwitchCase
-		| TSKindId.SwitchDefault;
+	clause: TSKindId.CatchClause | TSKindId.DefaultCaseLabel | TSKindId.SwitchCase | TSKindId.SwitchDefault;
 	'clause.case': TSKindId.DefaultCaseLabel | TSKindId.SwitchCase | TSKindId.SwitchDefault;
 	'clause.case.label': TSKindId.DefaultCaseLabel;
 	'clause.case.label.default': TSKindId.DefaultCaseLabel;
 	'clause.case.switch': TSKindId.SwitchCase | TSKindId.SwitchDefault;
 	'clause.catch': TSKindId.CatchClause;
-	'clause.extends': TSKindId.ExtendsClause | TSKindId.ExtendsTypeClause;
-	'clause.extends.type': TSKindId.ExtendsTypeClause;
-	'clause.implements': TSKindId.ImplementsClause;
 	comment: TSKindId.CommentBlock | TSKindId.CommentLine | TSKindId.HtmlComment;
 	'comment.block': TSKindId.CommentBlock;
 	'comment.block.doc': TSKindId.CommentBlock;
 	'comment.html': TSKindId.HtmlComment;
 	'comment.line': TSKindId.CommentLine;
 	declaration:
-		| 483
-		| 481
+		| 482
+		| 480
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -111,7 +101,7 @@ export interface PortableIds {
 	'declaration.import.namespace': TSKindId.NamespaceImport;
 	'declaration.import.specifier': TSKindId.ImportSpecifier;
 	'declaration.member':
-		| 483
+		| 482
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.AbstractMethodSignatureSetter
@@ -300,8 +290,8 @@ export interface PortableIds {
 	'declaration.member.property.signature.abstract.private': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.property.signature.abstract.protected': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.property.signature.abstract.public': TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.signature': 483 | TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
-	'declaration.member.signature.call': 483 | TSKindId.CallSignature;
+	'declaration.member.signature': 482 | TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
+	'declaration.member.signature.call': 482 | TSKindId.CallSignature;
 	'declaration.member.signature.construct': TSKindId.ConstructSignature;
 	'declaration.member.signature.index': TSKindId.IndexSignature;
 	'declaration.member.static_block': TSKindId.ClassStaticBlock;
@@ -309,30 +299,30 @@ export interface PortableIds {
 	'declaration.module.external': TSKindId.Module;
 	'declaration.module.global': TSKindId.GlobalModuleDeclaration;
 	'declaration.parameter':
-		| 481
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.private':
-		| 481
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.protected':
-		| 481
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.public':
-		| 481
+		| 480
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
-	'declaration.parameter.receiver': 481 | TSKindId.ReceiverParameterDeclaration | TSKindId.RequiredParameter;
+	'declaration.parameter.receiver': 480 | TSKindId.ReceiverParameterDeclaration | TSKindId.RequiredParameter;
 	'declaration.type':
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.ClassDeclaration
@@ -373,16 +363,16 @@ export interface PortableIds {
 		| TSKindId.ForDeclarationFunctionScoped
 		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.VariableDeclaration;
-	element: 476 | TSKindId.Pair | TSKindId.SpreadElement | TSKindId.TemplateType;
-	'element.pair': 476 | TSKindId.Pair;
+	element: 475 | TSKindId.Pair | TSKindId.SpreadElement | TSKindId.TemplateType;
+	'element.pair': 475 | TSKindId.Pair;
 	'element.spread': TSKindId.SpreadElement;
 	'element.template': TSKindId.TemplateType;
 	'element.template.substitution': TSKindId.TemplateType;
 	expression:
-		| 486
-		| 478
-		| TSKindId.TemplateChars
 		| 485
+		| 477
+		| TSKindId.TemplateChars
+		| 484
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -527,9 +517,9 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
-		| 486
-		| 478
 		| 485
+		| 477
+		| 484
 		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -590,9 +580,9 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
-		| 486
-		| 478
 		| 485
+		| 477
+		| 484
 		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -604,9 +594,9 @@ export interface PortableIds {
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.computed': TSKindId.ComputedPropertyName;
 	'identifier.qualified':
-		| 486
-		| 478
 		| 485
+		| 477
+		| 484
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
@@ -703,10 +693,10 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	pattern:
-		| 486
-		| 478
-		| TSKindId.TemplateChars
 		| 485
+		| 477
+		| TSKindId.TemplateChars
+		| 484
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
 		| TSKindId.ComputedPropertyName
@@ -761,9 +751,9 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
-		| 486
-		| 478
 		| 485
+		| 477
+		| 484
 		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -802,12 +792,12 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
-		| 483
-		| 486
-		| 478
-		| 481
-		| TSKindId.TemplateChars
+		| 482
 		| 485
+		| 477
+		| 480
+		| TSKindId.TemplateChars
+		| 484
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -964,8 +954,8 @@ export interface PortableIds {
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.debugger': TSKindId.DebuggerStatement;
 	'statement.declaration':
-		| 483
-		| 481
+		| 482
+		| 480
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -1040,10 +1030,10 @@ export interface PortableIds {
 	'statement.export.assignment': TSKindId.ExportAssignmentDefault | TSKindId.ExportAssignmentEquals;
 	'statement.export.default': TSKindId.ExportedDeclarationDefault;
 	'statement.expression':
-		| 486
-		| 478
-		| TSKindId.TemplateChars
 		| 485
+		| 477
+		| TSKindId.TemplateChars
+		| 484
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -1127,10 +1117,10 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| 486
-		| 478
-		| TSKindId.TemplateChars
 		| 485
+		| 477
+		| TSKindId.TemplateChars
+		| 484
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
 		| TSKindId.Asserts
@@ -1272,9 +1262,9 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
-		| 486
-		| 478
 		| 485
+		| 477
+		| 484
 		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -1352,9 +1342,6 @@ export interface PortableTexts {
 	'clause.case.label.default': 'default';
 	'clause.case.switch': never;
 	'clause.catch': never;
-	'clause.extends': never;
-	'clause.extends.type': never;
-	'clause.implements': never;
 	comment: never;
 	'comment.block': never;
 	'comment.block.doc': never;
@@ -1756,9 +1743,6 @@ export interface PortableStructurePaths {
 	'clause.case.label.default': 'clause.case.label.default' | `clause.case.label.default.${string}`;
 	'clause.case.switch': 'clause.case.switch' | `clause.case.switch.${string}`;
 	'clause.catch': 'clause.catch' | `clause.catch.${string}`;
-	'clause.extends': 'clause.extends' | `clause.extends.${string}`;
-	'clause.extends.type': 'clause.extends.type' | `clause.extends.type.${string}`;
-	'clause.implements': 'clause.implements' | `clause.implements.${string}`;
 	comment: 'comment' | `comment.${string}`;
 	'comment.block': 'comment.block' | `comment.block.${string}`;
 	'comment.block.doc': 'comment.block.doc' | `comment.block.doc.${string}`;
@@ -2917,8 +2901,6 @@ export interface PortableKindsAt {
 		readonly $path: 'clause';
 		readonly case: PortableKindsAt['clause.case'];
 		readonly catch: PortableKindsAt['clause.catch'];
-		readonly extends: PortableKindsAt['clause.extends'];
-		readonly implements: PortableKindsAt['clause.implements'];
 	};
 	'clause.case': {
 		readonly $path: 'clause.case';
@@ -2932,9 +2914,6 @@ export interface PortableKindsAt {
 	'clause.case.label.default': { readonly $path: 'clause.case.label.default' };
 	'clause.case.switch': { readonly $path: 'clause.case.switch' };
 	'clause.catch': { readonly $path: 'clause.catch' };
-	'clause.extends': { readonly $path: 'clause.extends'; readonly type: PortableKindsAt['clause.extends.type'] };
-	'clause.extends.type': { readonly $path: 'clause.extends.type' };
-	'clause.implements': { readonly $path: 'clause.implements' };
 	comment: {
 		readonly $path: 'comment';
 		readonly block: PortableKindsAt['comment.block'];
@@ -3924,8 +3903,6 @@ export interface PortableIsAt {
 	clause: PortableGuard<PortableIds['clause'], TypescriptNode, TSKindId, PortableTexts['clause']> & {
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
-		readonly extends: PortableIsAt['clause.extends'];
-		readonly implements: PortableIsAt['clause.implements'];
 	};
 	'clause.case': PortableGuard<PortableIds['clause.case'], TypescriptNode, TSKindId, PortableTexts['clause.case']> & {
 		readonly label: PortableIsAt['clause.case.label'];
@@ -3954,24 +3931,6 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['clause.catch']
-	> & {};
-	'clause.extends': PortableGuard<
-		PortableIds['clause.extends'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['clause.extends']
-	> & { readonly type: PortableIsAt['clause.extends.type'] };
-	'clause.extends.type': PortableGuard<
-		PortableIds['clause.extends.type'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['clause.extends.type']
-	> & {};
-	'clause.implements': PortableGuard<
-		PortableIds['clause.implements'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['clause.implements']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], TypescriptNode, TSKindId, PortableTexts['comment']> & {
 		readonly block: PortableIsAt['comment.block'];
@@ -6946,11 +6905,8 @@ declare module '../types.js' {
 			readonly typeArguments: 'abstract';
 		};
 	}
-	interface ExtendsClauseSingle {
-		readonly __slotModifiers__?: {
-			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
-			readonly typeArguments: 'abstract';
-		};
+	interface ExtendsClause {
+		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface ImplementsClause {
 		readonly __slotModifiers__?: { readonly types: 'abstract' };
@@ -7195,7 +7151,10 @@ declare module '../types.js' {
 		};
 	}
 	interface ClassHeritageExtendsClause {
-		readonly __slotModifiers__?: { readonly implementsClause: 'abstract' };
+		readonly __slotModifiers__?: {
+			readonly extendsClause: 'async' | 'generator' | 'optionalChain' | 'privateName';
+			readonly implementsClause: 'abstract';
+		};
 	}
 	interface VariableDeclaratorPlain {
 		readonly __slotModifiers__?: {

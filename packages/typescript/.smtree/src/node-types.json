@@ -426,6 +426,100 @@
     ]
   },
   {
+    "type": "_primary_expression_extends_clause",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "array",
+        "named": true
+      },
+      {
+        "type": "call_expression",
+        "named": true
+      },
+      {
+        "type": "class",
+        "named": true
+      },
+      {
+        "type": "false",
+        "named": true
+      },
+      {
+        "type": "function_expression",
+        "named": true
+      },
+      {
+        "type": "generator_function",
+        "named": true
+      },
+      {
+        "type": "identifier",
+        "named": true
+      },
+      {
+        "type": "member_expression",
+        "named": true
+      },
+      {
+        "type": "meta_property",
+        "named": true
+      },
+      {
+        "type": "non_null_expression",
+        "named": true
+      },
+      {
+        "type": "null",
+        "named": true
+      },
+      {
+        "type": "number",
+        "named": true
+      },
+      {
+        "type": "object",
+        "named": true
+      },
+      {
+        "type": "parenthesized_expression",
+        "named": true
+      },
+      {
+        "type": "regex",
+        "named": true
+      },
+      {
+        "type": "string",
+        "named": true
+      },
+      {
+        "type": "subscript_expression",
+        "named": true
+      },
+      {
+        "type": "super",
+        "named": true
+      },
+      {
+        "type": "template_string",
+        "named": true
+      },
+      {
+        "type": "this",
+        "named": true
+      },
+      {
+        "type": "true",
+        "named": true
+      },
+      {
+        "type": "undefined",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "_single_statement",
     "named": true,
     "subtypes": [
@@ -4075,38 +4169,24 @@
     "type": "extends_clause",
     "named": true,
     "fields": {
-      "types": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "extends_clause_single",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "extends_clause_single",
-    "named": true,
-    "fields": {
-      "type_arguments": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type_arguments",
-            "named": true
-          }
-        ]
-      },
       "value": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "_primary_expression_extends_clause",
+            "named": true
+          },
+          {
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "instantiation_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
             "named": true
           }
         ]

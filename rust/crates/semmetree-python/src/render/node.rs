@@ -50,8 +50,6 @@ pub enum AnyNode {
     ExpressionStatement(ExpressionStatementNode),
     #[kind(kind::NAMED_EXPRESSION)]
     NamedExpression(NamedExpressionNode),
-    #[kind(kind::_NAMED_EXPRESSION_LHS)]
-    NamedExpressionLhs(NamedExpressionLhsNode),
     #[kind(kind::RETURN_STATEMENT)]
     ReturnStatement(ReturnStatementNode),
     #[kind(kind::DELETE_STATEMENT)]
@@ -659,7 +657,6 @@ impl ::semmetree_core::prepare::Prepare for AnyNode {
             AnyNode::AssertStatement(t) => t.prepare(ctx),
             AnyNode::ExpressionStatement(t) => t.prepare(ctx),
             AnyNode::NamedExpression(t) => t.prepare(ctx),
-            AnyNode::NamedExpressionLhs(t) => t.prepare(ctx),
             AnyNode::ReturnStatement(t) => t.prepare(ctx),
             AnyNode::DeleteStatement(t) => t.prepare(ctx),
             AnyNode::RaiseStatement(t) => t.prepare(ctx),
@@ -967,7 +964,6 @@ impl ::semmetree_core::prepare::Prepare for AnyNode {
             AnyNode::AssertStatement(t) => t.gap_edges(),
             AnyNode::ExpressionStatement(t) => t.gap_edges(),
             AnyNode::NamedExpression(t) => t.gap_edges(),
-            AnyNode::NamedExpressionLhs(t) => t.gap_edges(),
             AnyNode::ReturnStatement(t) => t.gap_edges(),
             AnyNode::DeleteStatement(t) => t.gap_edges(),
             AnyNode::RaiseStatement(t) => t.gap_edges(),
@@ -1275,7 +1271,6 @@ impl ::semmetree_core::prepare::Prepare for AnyNode {
             AnyNode::AssertStatement(t) => t.source_coordinate(),
             AnyNode::ExpressionStatement(t) => t.source_coordinate(),
             AnyNode::NamedExpression(t) => t.source_coordinate(),
-            AnyNode::NamedExpressionLhs(t) => t.source_coordinate(),
             AnyNode::ReturnStatement(t) => t.source_coordinate(),
             AnyNode::DeleteStatement(t) => t.source_coordinate(),
             AnyNode::RaiseStatement(t) => t.source_coordinate(),
@@ -14805,82 +14800,6 @@ fn prepare_named_expression<N: NamedExpressionPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::_NAMED_EXPRESSION_LHS, words = 3, fields = NamedExpressionLhsFields, prepare = NamedExpressionLhsPrepare, view = NamedExpressionLhsNodeRecord, prepare_fn = prepare_named_expression_lhs)]
-pub struct NamedExpressionLhsNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_identifier")]
-    #[slot(number = 0, word = 2)]
-    pub identifier: ::semmetree_core::SlotValue<IdentifierNode>,
-}
-
-impl ::semmetree_core::view::KindOf for NamedExpressionLhsNode {
-    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(152)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::semmetree_core::options::Edged for NamedExpressionLhsNode {
-    fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(152)
-    }
-    fn edges(&self) -> &::semmetree_core::options::Edges {
-        self.layout.edges()
-    }
-    fn edges_mut(&mut self) -> &mut ::semmetree_core::options::Edges {
-        self.layout.edges_mut()
-    }
-}
-
-impl ::semmetree_core::render::Render for NamedExpressionLhsNode {
-    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(152)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_named_expression_lhs(self, w))
-    }
-}
-
-::semmetree_core::records_codec! {
-impl ::semmetree_core::view::KindOf for NamedExpressionLhsNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(152)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::semmetree_core::render::Render for NamedExpressionLhsNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(NamedExpressionLhsFields::layout(self), Some(::semmetree_core::types::KindId(152)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_named_expression_lhs(self, w))
-    }
-}
-}
-
-impl ::semmetree_core::prepare::Prepare for NamedExpressionLhsNode {
-    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
-        prepare_named_expression_lhs(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
-        ::semmetree_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
-        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
-        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_named_expression_lhs<N: NamedExpressionLhsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.identifier, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
 #[node(kind = kind::RETURN_STATEMENT, layout = [kind::RETURN_KEYWORD], words = 3, order = [expressions], edges =([token(kind::RETURN_KEYWORD)], [slot(expressions), token(kind::RETURN_KEYWORD)]), fields = ReturnStatementFields, prepare = ReturnStatementPrepare, view = ReturnStatementNodeRecord, prepare_fn = prepare_return_statement, seat_through = expressions)]
 pub struct ReturnStatementNode {
     #[wire(key = "$_layout")]
@@ -17096,7 +17015,7 @@ fn prepare_type_alias_statement<N: TypeAliasStatementPrepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::CLASS_DEFINITION, layout = [kind::CLASS_KEYWORD, kind::COLON], words = 6, order = [name, type_parameters, bases, body], edges =([token(kind::CLASS_KEYWORD)], [slot(body)]), fields = ClassDefinitionFields, prepare = ClassDefinitionPrepare, view = ClassDefinitionNodeRecord, prepare_fn = prepare_class_definition)]
+#[node(kind = kind::CLASS_DEFINITION, layout = [kind::CLASS_KEYWORD, kind::COLON], words = 6, order = [name, type_parameters, superclasses, body], edges =([token(kind::CLASS_KEYWORD)], [slot(body)]), fields = ClassDefinitionFields, prepare = ClassDefinitionPrepare, view = ClassDefinitionNodeRecord, prepare_fn = prepare_class_definition)]
 pub struct ClassDefinitionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -17109,9 +17028,9 @@ pub struct ClassDefinitionNode {
     #[wire(key = "_type_parameters")]
     #[slot(number = 1, field = field::TYPE_PARAMETERS, word = 3)]
     pub type_parameters: Option<::semmetree_core::SlotValue<TypeParamsNode>>,
-    #[wire(key = "_bases")]
-    #[slot(number = 2, field = field::BASES, word = 4)]
-    pub bases: Option<::semmetree_core::SlotValue<ArgumentListNode>>,
+    #[wire(key = "_superclasses")]
+    #[slot(number = 2, field = field::SUPERCLASSES, word = 4)]
+    pub superclasses: Option<::semmetree_core::SlotValue<ArgumentListNode>>,
     #[wire(key = "_body")]
     #[slot(number = 3, field = field::BODY, word = 5)]
     pub body: ::semmetree_core::SlotValue<SuiteClassDefinitionNode>,
@@ -17179,7 +17098,7 @@ fn prepare_class_definition<N: ClassDefinitionPrepare + ?Sized>(node: &mut N, ov
     ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(182), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
-    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.bases, overlay, ctx)?;
+    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.superclasses, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
 }
@@ -35372,7 +35291,6 @@ impl ::semmetree_core::prepare::SeatTarget for AnyNode {
                 Self::RelativeImport { .. } |
                 Self::ImportList { .. } |
                 Self::Chevron { .. } |
-                Self::NamedExpressionLhs { .. } |
                 Self::ElifClause { .. } |
                 Self::ElseClause { .. } |
                 Self::MatchBlock { .. } |
@@ -35751,11 +35669,6 @@ fn render_named_expression<N: NamedExpressionFields + ?Sized>(node: &N, w: &mut 
     w.site_at(options::SITE_NAMED_EXPRESSION_COLON_EQ_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::semmetree_core::types::ItemIndex(0), w, |w| right.render(w))?;
     w.edge(::semmetree_core::types::KindId(151), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_named_expression_lhs<N: NamedExpressionLhsFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    ::semmetree_core::view::Slot::write_slot(&node.identifier(), "", "", w)?;
     Ok(())
 }
 
@@ -36197,16 +36110,16 @@ fn render_type_alias_statement<N: TypeAliasStatementFields + ?Sized>(node: &N, w
 }
 
 fn render_class_definition<N: ClassDefinitionFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    let bases = View::new(node.bases(), "{}");
     let body = node.body();
     let name = node.name();
+    let superclasses = View::new(node.superclasses(), "{}");
     let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::semmetree_core::types::KindId(182), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("class")?;
     w.site_at(options::SITE_CLASS_DEFINITION_CLASS_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
-    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_bases", ::semmetree_core::types::ItemIndex(0), w, |w| bases.render(w))?;
+    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_superclasses", ::semmetree_core::types::ItemIndex(0), w, |w| superclasses.render(w))?;
     w.site_at(options::SITE_CLASS_DEFINITION_COLON_BEFORE);
     w.text(":")?;
     w.site_at(options::SITE_CLASS_DEFINITION_COLON_AFTER);
@@ -39681,7 +39594,6 @@ impl ::semmetree_core::view::KindOf for AnyNode {
             Self::AssertStatement(inner) => inner.kind_in(kinds),
             Self::ExpressionStatement(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpressionLhs(inner) => inner.kind_in(kinds),
             Self::ReturnStatement(inner) => inner.kind_in(kinds),
             Self::DeleteStatement(inner) => inner.kind_in(kinds),
             Self::RaiseStatement(inner) => inner.kind_in(kinds),
@@ -39992,7 +39904,6 @@ impl ::semmetree_core::render::Render for AnyNode {
             AnyNode::AssertStatement(t) => t.render(w),
             AnyNode::ExpressionStatement(t) => t.render(w),
             AnyNode::NamedExpression(t) => t.render(w),
-            AnyNode::NamedExpressionLhs(t) => t.render(w),
             AnyNode::ReturnStatement(t) => t.render(w),
             AnyNode::DeleteStatement(t) => t.render(w),
             AnyNode::RaiseStatement(t) => t.render(w),
@@ -40304,7 +40215,6 @@ impl ::semmetree_core::view::KindOf for AnyNodeRecord<'_> {
             Self::AssertStatement(inner) => inner.kind_in(kinds),
             Self::ExpressionStatement(inner) => inner.kind_in(kinds),
             Self::NamedExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpressionLhs(inner) => inner.kind_in(kinds),
             Self::ReturnStatement(inner) => inner.kind_in(kinds),
             Self::DeleteStatement(inner) => inner.kind_in(kinds),
             Self::RaiseStatement(inner) => inner.kind_in(kinds),
@@ -40615,7 +40525,6 @@ impl ::semmetree_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::AssertStatement(t) => t.render(w),
             AnyNodeRecord::ExpressionStatement(t) => t.render(w),
             AnyNodeRecord::NamedExpression(t) => t.render(w),
-            AnyNodeRecord::NamedExpressionLhs(t) => t.render(w),
             AnyNodeRecord::ReturnStatement(t) => t.render(w),
             AnyNodeRecord::DeleteStatement(t) => t.render(w),
             AnyNodeRecord::RaiseStatement(t) => t.render(w),
@@ -41075,7 +40984,6 @@ const _: () = assert!(::core::mem::size_of::<MatchBlockNode>() <= 256, "MatchBlo
 const _: () = assert!(::core::mem::size_of::<MatchStatementNode>()> 256, "MatchStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<MemberTypeNode>() <= 256, "MemberTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ModuleNode>() <= 256, "ModuleNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<NamedExpressionLhsNode>() <= 256, "NamedExpressionLhsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<NamedExpressionNode>() <= 256, "NamedExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<NamesNode>() <= 256, "NamesNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<NamespaceImportDeclarationNode>() <= 256, "NamespaceImportDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -41154,7 +41062,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldFromClauseNode>() <= 256, "YieldFromClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldNode>() <= 256, "YieldNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, DecoratorNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, DisjunctionNode, PatternWithoutSplatNode, ExpressionWithoutNamedNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, ExpressionListElementsNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, KeyValuePatternKeyNodeSlot, ComplexPatternLeftNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, MemberTypeQualifierNodeSlot, DictionaryComprehensionBodyNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentUntypedValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, DecoratorPlainPathNodeSlot, NamesNameNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, SpreadPatternPatternNodeSlot, MapSpreadPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, LambdaNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, CaseTuplePatternElementsNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionNamedNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentUntypedNode, AssignmentUninitializedNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenthesizedNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, NamespaceImportDeclarationNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, CaseListPatternNode, CaseTuplePatternNode, CaseParenthesizedPatternNode, DecoratorPlainNode, DecoratorCallNode, DecoratorExpressionNode, NamesNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, ParenthesizedPatternNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, SpreadPatternNode, MapSpreadPatternNode, AsPatternTargetNode, LazyKeywordNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, AtNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
+::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, DecoratorNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, DisjunctionNode, PatternWithoutSplatNode, ExpressionWithoutNamedNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, ExpressionListElementsNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, KeyValuePatternKeyNodeSlot, ComplexPatternLeftNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, MemberTypeQualifierNodeSlot, DictionaryComprehensionBodyNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentUntypedValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, DecoratorPlainPathNodeSlot, NamesNameNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, SpreadPatternPatternNodeSlot, MapSpreadPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, LambdaNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, CaseTuplePatternElementsNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionNamedNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentUntypedNode, AssignmentUninitializedNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenthesizedNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, NamespaceImportDeclarationNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, CaseListPatternNode, CaseTuplePatternNode, CaseParenthesizedPatternNode, DecoratorPlainNode, DecoratorCallNode, DecoratorExpressionNode, NamesNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, ParenthesizedPatternNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, SpreadPatternNode, MapSpreadPatternNode, AsPatternTargetNode, LazyKeywordNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, AtNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AliasedImportNode>() == 152, "AliasedImportNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -41630,8 +41538,6 @@ const _: () = assert!(::core::mem::size_of::<MemberTypeNode>() == 96, "MemberTyp
 const _: () = assert!(::core::mem::size_of::<MemberTypeQualifierNodeSlot>() == 120, "MemberTypeQualifierNodeSlot is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ModuleNode>() == 40, "ModuleNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<NamedExpressionLhsNode>() == 56, "NamedExpressionLhsNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NamedExpressionNode>() == 96, "NamedExpressionNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

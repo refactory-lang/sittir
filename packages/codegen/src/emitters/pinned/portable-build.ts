@@ -1599,7 +1599,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const value = slot.list === false || eitherArity(slot) || slot.list === true ? built : ternary(isList(), fromList(slotFunction(owner, arm, slot, 0)), built);
 			const text = placesText(textSeatsOf(slot, 0), exactSlotOf(owner, arm, slot).texted) && { given: typeIs(given, 'string'), through: (builder: string) => call(textFunction(owner, arm, slot, builder), given) };
 			if (stated) return { value, text };
-			if (leaves) return { value, text, presence: { absent: unstated } };
+			if (leaves) return { value, text, presence: { absent: unstated }, ...(leavesOut([last]) ? {} : { missing: missing() }) };
 			return input.slots[owner]?.[slot.name]?.optional === true ? { value, text, presence: { absent: unstated }, missing: missing() } : { value, text };
 		};
 		if (lead !== undefined) {
@@ -1623,7 +1623,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const part = placed(leavesOut(steps));
 			if (last.order === undefined || !('value' in part)) return { steps, part };
 			const { value: item, text: _text, missing: otherwise, ...rest } = part;
-			return { steps, part: otherwise === undefined ? { ...rest, items: [item] } : { items: [paren(ternary(unstated, otherwise, item))] } };
+			return { steps, part: otherwise === undefined || leavesOut(steps) ? { ...rest, items: [item] } : { items: [paren(ternary(unstated, otherwise, item))] } };
 		}
 		const seat = slot.multiple ? undefined : listSeatOf(slot);
 		if (!slot.multiple && seat === undefined) return fail(`${slot.name} is a list with no list container seat`);

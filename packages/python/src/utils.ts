@@ -210,7 +210,6 @@ export const querySlots: QuerySlots = Object.freeze({
 		['left', 0, undefined, '_left'],
 		['right', 1, undefined, '_right']
 	],
-	152: [['identifier', 0, undefined, '_identifier']],
 	153: [['expressions', 0, undefined, '_expressions']],
 	154: [['expressions', 0, undefined, '_expressions']],
 	155: [
@@ -295,7 +294,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	182: [
 		['name', 0, undefined, '_name'],
 		['typeParameters', 1, undefined, '_type_parameters'],
-		['bases', 2, undefined, '_bases'],
+		['superclasses', 2, undefined, '_superclasses'],
 		['body', 3, undefined, '_body']
 	],
 	183: [['types', 0, undefined, '_types']],
@@ -1293,13 +1292,6 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 				default:
 					return [];
 			}
-		case 152:
-			switch (slot) {
-				case 'identifier':
-					return kinds9;
-				default:
-					return [];
-			}
 		case 153:
 		case 154:
 			switch (slot) {
@@ -1487,7 +1479,7 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 					return kinds9;
 				case 'typeParameters':
 					return kinds23;
-				case 'bases':
+				case 'superclasses':
 					return kinds27;
 				case 'body':
 					return kinds28;
@@ -2445,8 +2437,6 @@ export const visitStored: VisitStored = (kind, stored, slot) => {
 			return slot('_content', stored._content, words1);
 		case 151:
 			return slot('_left', stored._left, NO_WORDS) && slot('_right', stored._right, words1);
-		case 152:
-			return slot('_identifier', stored._identifier, NO_WORDS);
 		case 153:
 		case 154:
 			return slot('_expressions', stored._expressions, words1);
@@ -2540,7 +2530,7 @@ export const visitStored: VisitStored = (kind, stored, slot) => {
 			return (
 				slot('_name', stored._name, NO_WORDS) &&
 				slot('_type_parameters', stored._type_parameters, NO_WORDS) &&
-				slot('_bases', stored._bases, NO_WORDS) &&
+				slot('_superclasses', stored._superclasses, NO_WORDS) &&
 				slot('_body', stored._body, NO_WORDS)
 			);
 		case 183:
@@ -2772,7 +2762,6 @@ export const visitPlaces: VisitPlaces = (kind, cell, list, flag, count) => {
 		case 138:
 		case 142:
 		case 147:
-		case 152:
 		case 161:
 		case 169:
 		case 174:
@@ -3460,13 +3449,6 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['left', 'right']
 	},
-	152: {
-		kind: '_named_expression_lhs',
-		required: [['_identifier', 'identifier']],
-		single: [['_identifier', 'NamedExpressionLhs.identifier']],
-		nodeOnly: [['_identifier', 'NamedExpressionLhs.identifier', 'buildIdentifier(\u2026)', [1]]],
-		config: ['identifier']
-	},
 	153: {
 		kind: 'return_statement',
 		single: [['_expressions', 'ReturnStatement.expressions']],
@@ -3821,13 +3803,13 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_name', 'ClassDefinition.name'],
 			['_type_parameters', 'ClassDefinition.typeParameters'],
-			['_bases', 'ClassDefinition.bases'],
+			['_superclasses', 'ClassDefinition.superclasses'],
 			['_body', 'ClassDefinition.body']
 		],
 		nodeOnly: [
 			['_name', 'ClassDefinition.name', 'buildIdentifier(\u2026)', [1]],
 			['_type_parameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [279]],
-			['_bases', 'ClassDefinition.bases', 'a built ArgumentList', [185]],
+			['_superclasses', 'ClassDefinition.superclasses', 'a built ArgumentList', [185]],
 			[
 				'_body',
 				'ClassDefinition.body',
@@ -3836,7 +3818,7 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		hoisted: [['typeParameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [1, 276, 279, 280]]],
-		config: ['name', 'typeParameters', 'bases', 'body']
+		config: ['name', 'typeParameters', 'superclasses', 'body']
 	},
 	183: {
 		kind: 'type_parameter',

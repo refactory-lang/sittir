@@ -1265,7 +1265,7 @@ export function kindIdFromName(kindName: string): TSKindId {
 		case 'named_expression':
 			return TSKindId.NamedExpression;
 		case '_named_expression_lhs':
-			return TSKindId.NamedExpressionLhs;
+			return TSKindId._NamedExpressionLhs;
 		case 'return_statement':
 			return TSKindId.ReturnStatement;
 		case 'delete_statement':
@@ -2552,25 +2552,6 @@ export interface NamedExpression {
 	readonly right: () => Expression;
 }
 
-export interface NamedExpressionLhs {
-	readonly $type: TSKindId.NamedExpressionLhs;
-	readonly _identifier: Identifier;
-	readonly __slotNames__?: {
-		readonly _identifier: 'identifier';
-	};
-	readonly __refusedWords__?: {
-		readonly identifier: _W1;
-	};
-	readonly __shadowedTexts__?: {
-		readonly identifier: _W1;
-	};
-	readonly __slotHints__?: {
-		readonly identifier: SlotHint<T.Identifier>;
-	};
-	readonly __draftSlots__?: DraftSlots<NamedExpressionLhs>;
-	readonly identifier: () => Identifier;
-}
-
 export interface ReturnStatement {
 	readonly $type: TSKindId.ReturnStatement;
 	readonly _expressions?: Expression | ExpressionList;
@@ -3644,12 +3625,12 @@ export interface ClassDefinition {
 	readonly $type: TSKindId.ClassDefinition;
 	readonly _name: Identifier;
 	readonly _type_parameters?: TypeParams;
-	readonly _bases?: ArgumentList;
+	readonly _superclasses?: ArgumentList;
 	readonly _body: Exclude<Suite, SuiteBlock> | SuiteBlockClassDeclaration;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _type_parameters: 'typeParameters';
-		readonly _bases: 'bases';
+		readonly _superclasses: 'superclasses';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
@@ -3660,7 +3641,7 @@ export interface ClassDefinition {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
-		readonly bases?: NonEmptyArray<
+		readonly superclasses?: NonEmptyArray<
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| Expression
 			| ListSplat
@@ -3672,11 +3653,11 @@ export interface ClassDefinition {
 	};
 	readonly __bareNodes__?: {
 		readonly type_parameters: _N17;
-		readonly bases: _N21;
+		readonly superclasses: _N21;
 		readonly body: _N22;
 	};
 	readonly __placedIds__?: {
-		readonly bases: _N3;
+		readonly superclasses: _N3;
 		readonly body: _N1;
 	};
 	readonly __refusedWords__?: {
@@ -3685,29 +3666,29 @@ export interface ClassDefinition {
 	readonly __shadowedTexts__?: {
 		readonly name: _W1;
 		readonly typeParameters: _W1;
-		readonly bases: _W2;
+		readonly superclasses: _W2;
 		readonly body: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.ClassDefinition.Config>['typeParameters'], true>;
-		readonly bases: SlotHint<T.ArgumentList, true>;
+		readonly superclasses: SlotHint<T.ArgumentList, true>;
 		readonly body: SlotHint<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>;
 		readonly $placed: {
 			readonly typeParameters: PlacedHint<T.ClassDefinition.LooseConfig['typeParameters'], never, never>;
-			readonly bases: PlacedHint<T.ClassDefinition.LooseConfig['bases'], _N3, never>;
+			readonly superclasses: PlacedHint<T.ClassDefinition.LooseConfig['superclasses'], _N3, never>;
 			readonly body: PlacedHint<T.ClassDefinition.LooseConfig['body'], _N1, _N1>;
 		};
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParams.BuildArgs, true>;
-			readonly bases: ListSlotHint<T.ArgumentList.BuildArgs | [readonly []]>;
+			readonly superclasses: ListSlotHint<T.ArgumentList.BuildArgs | [readonly []]>;
 			readonly body: ListSlotHint<ArrayArgs<T.SuiteBlockClassDeclaration.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ClassDefinition>;
 	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParam[];
-	readonly bases: () => ArgumentList | undefined;
+	readonly superclasses: () => ArgumentList | undefined;
 	readonly body: () => Exclude<Suite, SuiteBlock> | SuiteBlockClassDeclaration;
 }
 
@@ -14914,21 +14895,6 @@ export interface NamedExpressionNs extends NodeNs<
 	readonly LooseArgs: NamedExpression.LooseArgs;
 }
 
-export interface NamedExpressionLhsNs extends NodeNs<
-	NamedExpressionLhs,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	NamedExpressionLhs.Bound,
-	never,
-	never,
-	NamedExpressionLhs.Parsed,
-	never
-> {
-	readonly BuildArgs: NamedExpressionLhs.BuildArgs;
-	readonly LooseArgs: NamedExpressionLhs.LooseArgs;
-}
-
 export interface ReturnStatementNs extends NodeNs<
 	ReturnStatement,
 	LeafScalarMap,
@@ -17605,7 +17571,6 @@ export interface NamespaceMap {
 	[TSKindId.AssertStatement]: AssertStatementNs;
 	[TSKindId.ExpressionStatement]: ExpressionStatementNs;
 	[TSKindId.NamedExpression]: NamedExpressionNs;
-	[TSKindId.NamedExpressionLhs]: NamedExpressionLhsNs;
 	[TSKindId.ReturnStatement]: ReturnStatementNs;
 	[TSKindId.DeleteStatement]: DeleteStatementNs;
 	[TSKindId.RaiseStatement]: RaiseStatementNs;
@@ -17820,7 +17785,6 @@ export interface BoundByKindId {
 	[TSKindId.AssertStatement]: AssertStatement.Bound;
 	[TSKindId.ExpressionStatement]: ExpressionStatement.Bound;
 	[TSKindId.NamedExpression]: NamedExpression.Bound;
-	[TSKindId.NamedExpressionLhs]: NamedExpressionLhs.Bound;
 	[TSKindId.ReturnStatement]: ReturnStatement.Bound;
 	[TSKindId.DeleteStatement]: DeleteStatement.Bound;
 	[TSKindId.RaiseStatement]: RaiseStatement.Bound;
@@ -18015,7 +17979,6 @@ export interface ParsedByKindId {
 	[TSKindId.AssertStatement]: AssertStatement.Parsed;
 	[TSKindId.ExpressionStatement]: ExpressionStatement.Parsed;
 	[TSKindId.NamedExpression]: NamedExpression.Parsed;
-	[TSKindId.NamedExpressionLhs]: NamedExpressionLhs.Parsed;
 	[TSKindId.ReturnStatement]: ReturnStatement.Parsed;
 	[TSKindId.DeleteStatement]: DeleteStatement.Parsed;
 	[TSKindId.RaiseStatement]: RaiseStatement.Parsed;
@@ -18322,7 +18285,6 @@ export interface TypeKeyOf {
 	[TSKindId.AssertStatement]: 'assertStatement';
 	[TSKindId.ExpressionStatement]: 'expressionStatement';
 	[TSKindId.NamedExpression]: 'namedExpression';
-	[TSKindId.NamedExpressionLhs]: 'namedExpressionLhs';
 	[TSKindId.ReturnStatement]: 'returnStatement';
 	[TSKindId.DeleteStatement]: 'deleteStatement';
 	[TSKindId.RaiseStatement]: 'raiseStatement';
@@ -18909,26 +18871,6 @@ export namespace NamedExpression {
 	export type BuildArgs = [config: ConfigOf<T.NamedExpression>];
 	export type LooseArgs = [config: T.NamedExpression.Loose];
 	export type Kind = TSKindId.NamedExpression;
-}
-
-export namespace NamedExpressionLhs {
-	export type Config = ConfigFor<TSKindId.NamedExpressionLhs>;
-	export interface Bound extends BoundOf<T.NamedExpressionLhs, BoundByKindId>, NodeMethodsOf, NodeMarker {
-		readonly $type: T.NamedExpressionLhs['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, BoundByKindId, PortableReads, KindMembers, FixedTextKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.NamedExpressionLhs, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
-		readonly $type: T.NamedExpressionLhs['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.NamedExpressionLhs['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.NamedExpressionLhs>;
-	export type LooseConfig = LooseConfigFor<TSKindId.NamedExpressionLhs>;
-	export type BuildArgs = [config: ConfigOf<T.NamedExpressionLhs>];
-	export type LooseArgs = [config: T.NamedExpressionLhs.Loose];
-	export type Kind = TSKindId.NamedExpressionLhs;
 }
 
 export namespace ReturnStatement {
@@ -25810,10 +25752,6 @@ export interface DraftSlots<N> {
 		get baseType(): DraftRead<N, 'baseType'>;
 		set baseType(value: DraftWrite<N, 'baseType'>);
 	};
-	readonly bases: {
-		get bases(): DraftRead<N, 'bases'>;
-		set bases(value: DraftWrite<N, 'bases'>);
-	};
 	readonly block: {
 		get block(): DraftRead<N, 'block'>;
 		set block(value: DraftWrite<N, 'block'>);
@@ -26145,6 +26083,10 @@ export interface DraftSlots<N> {
 	readonly subject: {
 		get subject(): DraftRead<N, 'subject'>;
 		set subject(value: DraftWrite<N, 'subject'>);
+	};
+	readonly superclasses: {
+		get superclasses(): DraftRead<N, 'superclasses'>;
+		set superclasses(value: DraftWrite<N, 'superclasses'>);
 	};
 	readonly target: {
 		get target(): DraftRead<N, 'target'>;

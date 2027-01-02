@@ -1441,6 +1441,22 @@ function kindIdStoredFirst<T>(entries: readonly T[], nodeOf: (entry: T) => Assem
 	return [...entries].sort((a, b) => Number(isKindIdStored(nodeOf(b))) - Number(isKindIdStored(nodeOf(a))));
 }
 
+function claimMemberIds(
+	members: readonly { readonly variant: string; readonly ownIds: readonly number[]; readonly acceptedIds: readonly number[] }[],
+	emittedIds: Set<number>,
+	claimedBy: Map<string, number[]>
+): void {
+	const claim = (variant: string, ids: readonly number[]): void => {
+		for (const id of ids) {
+			if (emittedIds.has(id)) continue;
+			emittedIds.add(id);
+			claimedBy.set(variant, [...(claimedBy.get(variant) ?? []), id]);
+		}
+	};
+	for (const { variant, ownIds } of members) claim(variant, ownIds);
+	for (const { variant, acceptedIds } of members) claim(variant, acceptedIds);
+}
+
 function claimSupertypeIds(
 	supertypeNode: AssembledSupertype,
 	enumName: string,
@@ -1473,15 +1489,7 @@ function claimSupertypeIds(
 		);
 		return { variant, ownIds: idsOf(undefined), acceptedIds };
 	});
-	const claim = (variant: string, ids: readonly number[]): void => {
-		for (const id of ids) {
-			if (emittedIds.has(id)) continue;
-			emittedIds.add(id);
-			claimedBy.set(variant, [...(claimedBy.get(variant) ?? []), id]);
-		}
-	};
-	for (const member of members) claim(member.variant, member.ownIds);
-	for (const member of members) claim(member.variant, member.acceptedIds);
+	claimMemberIds(members, emittedIds, claimedBy);
 	return claimedBy;
 }
 
@@ -2099,14 +2107,12 @@ function emitPerSlotChildEnum(
 		claim(unit.variant, id);
 	}
 	if (blank) emittedIds.add(BLANK_KIND_ID);
-	for (const { kind, node } of kindIdStoredFirst(nodeKinds, (v) => v.node)) {
-		const variant = rustTypeIdent(node.typeName);
-		for (const id of acceptedIdsOf(kind, node)) {
-			if (emittedIds.has(id)) continue;
-			emittedIds.add(id);
-			claim(variant, id);
-		}
-	}
+	const members = kindIdStoredFirst(nodeKinds, (v) => v.node).map(({ kind, node }) => {
+		const acceptedIds = acceptedIdsOf(kind, node);
+		const ownId = kindIdByKind.get(kind);
+		return { variant: rustTypeIdent(node.typeName), ownIds: ownId !== undefined && acceptedIds.includes(ownId) ? [ownId] : [], acceptedIds };
+	});
+	claimMemberIds(members, emittedIds, claimedBy);
 
 	const altIds = new Map(modelSlot === undefined ? [] : kindEnumAltIdPairs(modelSlot, nodeMap));
 	const unitArmSeams = [...units].flatMap(([variant, unit]): ArmSeams[] => {

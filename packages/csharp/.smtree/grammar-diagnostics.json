@@ -19,6 +19,167 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "conflict between _array_base_type, object_creation_expression on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_array_base_type",
+          "object_creation_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_array_base_type"
+        ],
+        [
+          "object_creation_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'new'",
+          "_name"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "_array_base_type",
+          "object_creation_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _class_identifier, modifiers on 'alias' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_class_identifier",
+          "modifiers"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_class_identifier",
+          "_identifier",
+          "_called_expression"
+        ],
+        [
+          "modifiers"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'file'"
+        ],
+        "lookahead": "'alias'",
+        "interpretations": [
+          "_class_identifier",
+          "modifiers_repeat1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _class_identifier, type_parameter_constraint_notnull on ';' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_class_identifier",
+          "type_parameter_constraint_notnull"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_class_identifier",
+          "_identifier",
+          "_called_expression"
+        ],
+        [
+          "type_parameter_constraint_notnull",
+          "type_parameter_constraint"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "_delegate_declaration_initializer",
+          "'where'",
+          "_identifier",
+          "':'",
+          "'notnull'"
+        ],
+        "lookahead": "';'",
+        "interpretations": [
+          "_class_identifier",
+          "type_parameter_constraint_notnull"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _class_identifier, type_parameter_constraint_unmanaged on ';' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_class_identifier",
+          "type_parameter_constraint_unmanaged"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_class_identifier",
+          "_identifier",
+          "_called_expression"
+        ],
+        [
+          "type_parameter_constraint_unmanaged",
+          "type_parameter_constraint"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "_delegate_declaration_initializer",
+          "'where'",
+          "_identifier",
+          "':'",
+          "'unmanaged'"
+        ],
+        "lookahead": "';'",
+        "interpretations": [
+          "_class_identifier",
+          "type_parameter_constraint_unmanaged"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "conflict between _constructor_declaration_initializer, _simple_name on '(' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -49,202 +210,6 @@
           "_constructor_declaration_initializer",
           "_constructor_declaration_initializer",
           "_simple_name"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _expression_statement_expression, _primary_expression on '?' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_expression_statement_expression",
-          "_primary_expression"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_expression_statement_expression"
-        ],
-        [
-          "_primary_expression",
-          "_unary_operand"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "postfix_unary_expression"
-        ],
-        "lookahead": "'?'",
-        "interpretations": [
-          "_expression_statement_expression",
-          "_primary_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _expression_statement_expression, _unary_operand on ',' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_expression_statement_expression",
-          "_unary_operand"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_expression_statement_expression"
-        ],
-        [
-          "_unary_operand"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'['",
-          "'..'",
-          "prefix_unary_expression"
-        ],
-        "lookahead": "','",
-        "interpretations": [
-          "_expression_statement_expression",
-          "_unary_operand"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _identifier, modifiers on 'alias' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_identifier",
-          "modifiers"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_identifier",
-          "_called_expression"
-        ],
-        [
-          "modifiers"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'file'"
-        ],
-        "lookahead": "'alias'",
-        "interpretations": [
-          "_identifier",
-          "modifiers_repeat1"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _identifier, type_parameter_constraint_notnull on ';' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_identifier",
-          "type_parameter_constraint_notnull"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_identifier",
-          "_called_expression"
-        ],
-        [
-          "type_parameter_constraint_notnull",
-          "type_parameter_constraint"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_delegate_declaration_initializer",
-          "'where'",
-          "_identifier",
-          "':'",
-          "'notnull'"
-        ],
-        "lookahead": "';'",
-        "interpretations": [
-          "_identifier",
-          "type_parameter_constraint_notnull"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _identifier, type_parameter_constraint_unmanaged on ';' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_identifier",
-          "type_parameter_constraint_unmanaged"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_identifier",
-          "_called_expression"
-        ],
-        [
-          "type_parameter_constraint_unmanaged",
-          "type_parameter_constraint"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_delegate_declaration_initializer",
-          "'where'",
-          "_identifier",
-          "':'",
-          "'unmanaged'"
-        ],
-        "lookahead": "';'",
-        "interpretations": [
-          "_identifier",
-          "type_parameter_constraint_unmanaged"
         ]
       }
     }
@@ -322,6 +287,43 @@
         "interpretations": [
           "_parenthesized_pattern_with_designation",
           "parenthesized_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _pointer_base_type, object_creation_expression on '*' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_pointer_base_type",
+          "object_creation_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_pointer_base_type"
+        ],
+        [
+          "object_creation_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'new'",
+          "_name"
+        ],
+        "lookahead": "'*'",
+        "interpretations": [
+          "_pointer_base_type",
+          "object_creation_expression"
         ]
       }
     }
@@ -524,94 +526,6 @@
           "_simple_name",
           "element_access_expression",
           "_simple_name_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _simple_name, generic_name, _simple_name_expression, _bound_generic_name on '<' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_simple_name",
-          "generic_name",
-          "_simple_name_expression",
-          "_bound_generic_name"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_simple_name"
-        ],
-        [
-          "generic_name"
-        ],
-        [
-          "_simple_name_expression",
-          "_primary_expression",
-          "_unary_operand"
-        ],
-        [
-          "_bound_generic_name",
-          "generic_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'is'",
-          "_identifier"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "_simple_name",
-          "generic_name",
-          "_simple_name_expression",
-          "_bound_generic_name"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _simple_name, generic_name on '<' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_simple_name",
-          "generic_name"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "_simple_name"
-        ],
-        [
-          "generic_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'new'",
-          "_identifier"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "_simple_name",
-          "generic_name"
         ]
       }
     }
@@ -1222,14 +1136,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between from_clause, _identifier on 'alias' resolved by AddConflict (default)",
+    "message": "conflict between from_clause, _class_identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "from_clause",
-          "_identifier"
+          "_class_identifier"
         ]
       },
       "step": "default",
@@ -1238,6 +1152,7 @@
           "from_clause"
         ],
         [
+          "_class_identifier",
           "_identifier",
           "_called_expression"
         ]
@@ -1250,7 +1165,7 @@
         "interpretations": [
           "from_clause",
           "from_clause",
-          "_identifier"
+          "_class_identifier"
         ]
       }
     }
@@ -1260,14 +1175,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between generic_name, _simple_name_expression, _bound_generic_name on '<' resolved by AddConflict (default)",
+    "message": "conflict between generic_name, _identifier, _bound_generic_name on '<' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "generic_name",
-          "_simple_name_expression",
+          "_identifier",
           "_bound_generic_name"
         ]
       },
@@ -1277,9 +1192,8 @@
           "generic_name"
         ],
         [
-          "_simple_name_expression",
-          "_primary_expression",
-          "_unary_operand"
+          "_identifier",
+          "_called_expression"
         ],
         [
           "_bound_generic_name",
@@ -1288,12 +1202,12 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "_identifier"
+          "'_interface_identifier'"
         ],
         "lookahead": "'<'",
         "interpretations": [
           "generic_name",
-          "_simple_name_expression",
+          "_identifier",
           "_bound_generic_name"
         ]
       }
@@ -1304,14 +1218,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between generic_name, _simple_name_expression on '<' resolved by AddConflict (default)",
+    "message": "conflict between generic_name, _identifier on '<' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "generic_name",
-          "_simple_name_expression"
+          "_identifier"
         ]
       },
       "step": "default",
@@ -1320,21 +1234,19 @@
           "generic_name"
         ],
         [
-          "_simple_name_expression",
-          "_primary_expression",
-          "_unary_operand"
+          "_identifier",
+          "_called_expression"
         ]
       ],
       "conflict": {
         "symbolSequence": [
-          "alias_qualified_name",
-          "'.'",
-          "_identifier"
+          "'new'",
+          "'_interface_identifier'"
         ],
         "lookahead": "'<'",
         "interpretations": [
           "generic_name",
-          "_simple_name_expression"
+          "_identifier"
         ]
       }
     }
@@ -1344,14 +1256,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between implicit_type, _identifier on 'alias' resolved by AddConflict (default)",
+    "message": "conflict between implicit_type, _class_identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "implicit_type",
-          "_identifier"
+          "_class_identifier"
         ]
       },
       "step": "default",
@@ -1360,6 +1272,7 @@
           "implicit_type"
         ],
         [
+          "_class_identifier",
           "_identifier",
           "_called_expression"
         ]
@@ -1371,7 +1284,7 @@
         "lookahead": "'alias'",
         "interpretations": [
           "implicit_type",
-          "_identifier"
+          "_class_identifier"
         ]
       }
     }
@@ -1381,7 +1294,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between implicit_type, var_pattern, _identifier on 'alias' resolved by AddConflict (default)",
+    "message": "conflict between implicit_type, var_pattern, _class_identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -1389,7 +1302,7 @@
         "symbols": [
           "implicit_type",
           "var_pattern",
-          "_identifier"
+          "_class_identifier"
         ]
       },
       "step": "default",
@@ -1401,6 +1314,7 @@
           "var_pattern"
         ],
         [
+          "_class_identifier",
           "_identifier",
           "_called_expression"
         ]
@@ -1415,7 +1329,7 @@
         "interpretations": [
           "implicit_type",
           "var_pattern",
-          "_identifier"
+          "_class_identifier"
         ]
       }
     }
@@ -1461,14 +1375,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between invocation_expression, _identifier on '(' resolved by AddConflict (default)",
+    "message": "conflict between invocation_expression, _class_identifier on '(' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "invocation_expression",
-          "_identifier"
+          "_class_identifier"
         ]
       },
       "step": "default",
@@ -1477,6 +1391,7 @@
           "invocation_expression"
         ],
         [
+          "_class_identifier",
           "_identifier",
           "_called_expression"
         ]
@@ -1488,7 +1403,7 @@
         "lookahead": "'('",
         "interpretations": [
           "invocation_expression",
-          "_identifier"
+          "_class_identifier"
         ]
       }
     }
@@ -1745,12 +1660,49 @@
         "symbolSequence": [
           "'['",
           "'..'",
-          "cast_expression"
+          "prefix_unary_expression"
         ],
         "lookahead": "','",
         "interpretations": [
           "non_lvalue_expression",
           "_unary_operand"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between nullable_type, array_creation_expression on '?' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "nullable_type",
+          "array_creation_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "nullable_type"
+        ],
+        [
+          "array_creation_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'new'",
+          "array_type"
+        ],
+        "lookahead": "'?'",
+        "interpretations": [
+          "nullable_type",
+          "array_creation_expression"
         ]
       }
     }
@@ -1793,6 +1745,14 @@
         ],
         "lookahead": "'('",
         "interpretations": [
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
@@ -1840,6 +1800,14 @@
         ],
         "lookahead": "'alias'",
         "interpretations": [
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
+          "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
           "object_creation_expression",
@@ -1933,14 +1901,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between parameter, _identifier on '(' resolved by AddConflict (default)",
+    "message": "conflict between parameter, _class_identifier on '(' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "parameter",
-          "_identifier"
+          "_class_identifier"
         ]
       },
       "step": "default",
@@ -1949,6 +1917,7 @@
           "parameter"
         ],
         [
+          "_class_identifier",
           "_identifier",
           "_called_expression"
         ]
@@ -1962,7 +1931,7 @@
         "interpretations": [
           "parameter",
           "parameter",
-          "_identifier"
+          "_class_identifier"
         ]
       }
     }
@@ -2210,7 +2179,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between parameter, scoped_type, _identifier on 'alias' resolved by AddConflict (default)",
+    "message": "conflict between parameter, scoped_type, _class_identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -2218,7 +2187,7 @@
         "symbols": [
           "parameter",
           "scoped_type",
-          "_identifier"
+          "_class_identifier"
         ]
       },
       "step": "default",
@@ -2230,6 +2199,7 @@
           "scoped_type"
         ],
         [
+          "_class_identifier",
           "_identifier",
           "_called_expression"
         ]
@@ -2246,7 +2216,7 @@
           "parameter",
           "parameter",
           "scoped_type",
-          "_identifier"
+          "_class_identifier"
         ]
       }
     }
@@ -2411,14 +2381,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between scoped_type, _identifier on 'alias' resolved by AddConflict (default)",
+    "message": "conflict between scoped_type, _class_identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "scoped_type",
-          "_identifier"
+          "_class_identifier"
         ]
       },
       "step": "default",
@@ -2427,6 +2397,7 @@
           "scoped_type"
         ],
         [
+          "_class_identifier",
           "_identifier",
           "_called_expression"
         ]
@@ -2438,7 +2409,7 @@
         "lookahead": "'alias'",
         "interpretations": [
           "scoped_type",
-          "_identifier"
+          "_class_identifier"
         ]
       }
     }
@@ -2548,6 +2519,7 @@
       "conflict": {
         "symbolSequence": [
           "'new'",
+          "'ref'",
           "_name"
         ],
         "lookahead": "'['",
@@ -2623,6 +2595,7 @@
       "conflict": {
         "symbolSequence": [
           "'new'",
+          "'ref'",
           "_name"
         ],
         "lookahead": "'*'",
@@ -2676,85 +2649,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between type, array_creation_expression on '[' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "type",
-          "array_creation_expression"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "type"
-        ],
-        [
-          "array_creation_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'new'",
-          "array_type"
-        ],
-        "lookahead": "'['",
-        "interpretations": [
-          "type",
-          "array_creation_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between type, nullable_type, array_creation_expression on '?' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "type",
-          "nullable_type",
-          "array_creation_expression"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "type"
-        ],
-        [
-          "nullable_type"
-        ],
-        [
-          "array_creation_expression"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'new'",
-          "array_type"
-        ],
-        "lookahead": "'?'",
-        "interpretations": [
-          "type",
-          "nullable_type",
-          "array_creation_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
     "message": "conflict between type, nullable_type on '?' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -2777,6 +2671,7 @@
       "conflict": {
         "symbolSequence": [
           "'new'",
+          "'ref'",
           "_name"
         ],
         "lookahead": "'?'",
@@ -2860,7 +2755,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "_identifier",
+          "'_interface_identifier'",
           "'<'",
           "type",
           "'>'"
@@ -2869,47 +2764,6 @@
         "interpretations": [
           "type_argument_list",
           "_bound_type_argument_list"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between type_parameter, _simple_name on ',' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "type_parameter",
-          "_simple_name"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "type_parameter"
-        ],
-        [
-          "_simple_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_class_declaration_initializer",
-          "'{'",
-          "type",
-          "_identifier",
-          "'<'",
-          "_identifier"
-        ],
-        "lookahead": "','",
-        "interpretations": [
-          "type_parameter",
-          "_simple_name"
         ]
       }
     }
@@ -2951,6 +2805,34 @@
           "tuple_element"
         ]
       }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _simple_name, generic_name, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_simple_name",
+        "generic_name"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _simple_name, type_parameter, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_simple_name",
+        "type_parameter"
+      ]
     }
   },
   {
@@ -3028,12 +2910,41 @@
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "upstream declares the conflict type, nullable_type, array_creation_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "type",
+        "nullable_type",
+        "array_creation_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "upstream declares the conflict type, _array_base_type, array_creation_expression, which the reshaped grammar never reports",
     "canProceed": true,
     "details": {
       "symbols": [
         "type",
         "_array_base_type",
+        "array_creation_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict type, array_creation_expression, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "type",
         "array_creation_expression"
       ]
     }
@@ -3367,7 +3278,26 @@
       ],
       "landedIn": [
         "_called_expression",
-        "_identifier"
+        "_class_identifier"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "ownerKind": "_class_type",
+    "message": "the authored '_class_type' changes its dynamic precedence from [] upstream to [-22]",
+    "canProceed": true,
+    "details": {
+      "rule": "_class_type",
+      "upstream": [],
+      "landed": [
+        -22
+      ],
+      "landedIn": [
+        "_class_type"
       ]
     }
   },
@@ -4386,7 +4316,7 @@
     "canProceed": false,
     "ownerKind": "preproc_if_in_expression",
     "slotName": "value",
-    "message": "argument.input.value: preproc_if_in_expression is seated here and at 345 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "argument.input.value: preproc_if_in_expression is seated here and at 380 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",

@@ -194,8 +194,6 @@
 				"declaration.member.accessor.setter.signature.public",
 				"declaration.parameter",
 				"declaration.variable",
-				"expression.call",
-				"expression.call.construct",
 				"expression.range",
 				"statement.loop",
 				"type.expression.function",

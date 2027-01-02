@@ -1,13 +1,10 @@
 {
 	"parser": {
-		"source": "27bd81df6ef81e090ce828e1bceec6bbf64faffc86f1438692dcbdcb8ff91a20",
-		"wasm": "dbd0f2dc8c9998467bd82e39600cf131c74e6ee041fa21a9d0b4acea63dd80a2"
+		"source": "ea499066bd2ab6ba68187df9a27c47f25bf0e031334029c9353d8ea277ac9d5e",
+		"wasm": "255e4167ac42113aa22d0af7e2bf34ac4e76a2553bf7137866f805435f844d2f"
 	},
-	"inputs": "5fa46a1b6d6bb7f027a4fe01dc4af9fa3fc70598afe799f41c17f27b2483385e",
+	"inputs": "5b1e244c48817724ead789d8c99bcf8c46dbc4990e863472b5bb438551ec36a7",
 	"seams": [
-		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven","ends":"+-"},
-		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven","ends":"+-"},
-		{"seam":"__for_statement_conditions_optional1:root","next":"proven","ends":"+-"},
 		{"seam":"_argument_list_optional1:members.0","next":"proven","ends":"+-"},
 		{"seam":"_argument_list_optional1:members.1/content/members.1","next":"proven","ends":"+-"},
 		{"seam":"_argument_list_optional1:root","next":"proven","ends":"+-"},
@@ -192,6 +189,7 @@
 		{"seam":"select_clause:members.1","next":"proven","ends":"+-"},
 		{"seam":"slice_pattern:members.1","next":"proven","ends":"&+-"},
 		{"seam":"spread_element:members.1","next":"proven","ends":"&+-"},
+		{"seam":"statement_expression_list:members.1/content/members.1","next":"proven","ends":"+-"},
 		{"seam":"subpattern:members.1","next":"proven","ends":"+-"},
 		{"seam":"subpatterns:members.1/content/members.1","next":"proven","ends":"+-"},
 		{"seam":"switch_expression_arm:members.0","next":"proven","ends":"!*"},
@@ -237,7 +235,6 @@
 		"_array_base_type",
 		"_called_expression",
 		"_class_declaration_initializer",
-		"_enum_declaration_initializer",
 		"_expression_statement_expression",
 		"_interface_declaration_initializer",
 		"_join_body",
@@ -265,7 +262,6 @@
 		"attribute_argument",
 		"await_expression",
 		"bang",
-		"base_list",
 		"binary_expression",
 		"cast_expression",
 		"collection_element",
@@ -326,6 +322,7 @@
 		"slice_pattern",
 		"spread_element",
 		"star",
+		"statement_expression_list",
 		"subpattern",
 		"subpatterns",
 		"switch_expression_arm",

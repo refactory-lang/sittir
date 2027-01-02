@@ -329,7 +329,7 @@ export function exactSetsOf(input: PortableMapInput, reads: ExactReads = exactRe
 							if (seated === undefined) own(last?.owner ?? '', k);
 							else for (const [holder, item] of seatedIn(seated, last?.owner ?? '', k, texts)) own(holder, item);
 						}
-					if (!narrowed && pinned === null && route.route === 'slot') for (const text of route.slot.terminals) texts.add(text);
+					if (!narrowed && pinned === null && (route.route === 'slot' || (route.route === 'nested' && route.slot?.storage !== 'boolean'))) for (const text of route.slot?.terminals ?? []) texts.add(text);
 				}
 			}
 		return { kinds: [...kinds].sort(), texts: [...texts].sort(), interior, parts: [...heldParts].sort(), owned };

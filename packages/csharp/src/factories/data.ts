@@ -201,6 +201,8 @@ export const _leafRe_buildIdentifier =
 	/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u;
 export const _leafRe_buildPreprocIfText2 = /^(?:(?:\n+))$/u;
 export const _leafRe_buildPreprocArg = /^(?:(?:[^\x09-\x0D\x20]([^/\n]|\/[^*]|\\\r?\n)*))$/u;
+export const _leafRe_buildInterfaceIdentifier =
+	/^(?:(?:I\p{Lu}([\p{Ll}\p{Lt}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}](\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*)?))$/u;
 export const _leafRe_buildStringContent = /^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]+))$/u;
 export const _leafRe_buildRawStringContent = _leafRe_buildStringContent;
 export const _leafRe_buildRealLiteralPoint =
@@ -387,8 +389,7 @@ export function buildFileScopedNamespaceDeclaration$data(
 
 export function buildClassDeclaration$data(
 	config: T.ClassDeclaration.Config,
-	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
-	buildBaseList: (...args: any[]) => T.BaseList.Bound
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound
 ): Pick<
 	T.ClassDeclaration,
 	'_attributes' | '_modifiers' | '_name' | '_type_parameters' | '_parameters' | '_base_list' | '_bounds' | '_members'
@@ -405,12 +406,7 @@ export function buildClassDeclaration$data(
 		TSKindId.TypeParameterList
 	);
 	const _parameters = config.parameters;
-	const _base_list = wrapHoisted(
-		config.baseList,
-		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.BaseList
-	);
+	const _base_list = config.baseList;
 	const _bounds = listStorage<NonNullable<T.ClassDeclaration['_bounds']>>(config.bounds ?? []);
 	const _members = kindIdStorage<NonNullable<T.ClassDeclaration['_members']>>(config.members);
 	return {
@@ -431,7 +427,7 @@ export function buildClassDeclaration$data(
 export function buildStructDeclaration$data(
 	config: T.StructDeclaration.Config,
 	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
-	buildBaseList: (...args: any[]) => T.BaseList.Bound
+	buildInterfaceBase: (...args: any[]) => T.InterfaceBase.Bound
 ): Pick<
 	T.StructDeclaration,
 	| '_attributes'
@@ -440,7 +436,7 @@ export function buildStructDeclaration$data(
 	| '_name'
 	| '_type_parameters'
 	| '_parameters'
-	| '_base_list'
+	| '_interface_base'
 	| '_bounds'
 	| '_members'
 > {
@@ -457,11 +453,11 @@ export function buildStructDeclaration$data(
 		TSKindId.TypeParameterList
 	);
 	const _parameters = config.parameters;
-	const _base_list = wrapHoisted(
-		config.baseList,
+	const _interface_base = wrapHoisted(
+		config.interfaceBase,
 		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.BaseList
+			v.length === 0 ? undefined : (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.InterfaceBase
 	);
 	const _bounds = listStorage<NonNullable<T.StructDeclaration['_bounds']>>(config.bounds ?? []);
 	const _members = kindIdStorage<NonNullable<T.StructDeclaration['_members']>>(config.members);
@@ -472,7 +468,7 @@ export function buildStructDeclaration$data(
 		_name,
 		_type_parameters,
 		_parameters,
-		_base_list,
+		_interface_base,
 		_bounds,
 		_members
 	} as unknown as Pick<
@@ -483,7 +479,7 @@ export function buildStructDeclaration$data(
 		| '_name'
 		| '_type_parameters'
 		| '_parameters'
-		| '_base_list'
+		| '_interface_base'
 		| '_bounds'
 		| '_members'
 	>;
@@ -508,10 +504,10 @@ export function buildEnumMemberDeclaration$data(
 export function buildInterfaceDeclaration$data(
 	config: T.InterfaceDeclaration.Config,
 	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
-	buildBaseList: (...args: any[]) => T.BaseList.Bound
+	buildInterfaceBase: (...args: any[]) => T.InterfaceBase.Bound
 ): Pick<
 	T.InterfaceDeclaration,
-	'_attributes' | '_modifiers' | '_name' | '_type_parameters' | '_base_list' | '_bounds' | '_members'
+	'_attributes' | '_modifiers' | '_name' | '_type_parameters' | '_interface_base' | '_bounds' | '_members'
 > {
 	const _attributes = listStorage<NonNullable<T.InterfaceDeclaration['_attributes']>>(config.attributes ?? []);
 	const _modifiers = config.modifiers;
@@ -524,17 +520,17 @@ export function buildInterfaceDeclaration$data(
 				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TypeParameterList
 	);
-	const _base_list = wrapHoisted(
-		config.baseList,
+	const _interface_base = wrapHoisted(
+		config.interfaceBase,
 		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.BaseList
+			v.length === 0 ? undefined : (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.InterfaceBase
 	);
 	const _bounds = listStorage<NonNullable<T.InterfaceDeclaration['_bounds']>>(config.bounds ?? []);
 	const _members = kindIdStorage<NonNullable<T.InterfaceDeclaration['_members']>>(config.members);
-	return { _attributes, _modifiers, _name, _type_parameters, _base_list, _bounds, _members } as unknown as Pick<
+	return { _attributes, _modifiers, _name, _type_parameters, _interface_base, _bounds, _members } as unknown as Pick<
 		T.InterfaceDeclaration,
-		'_attributes' | '_modifiers' | '_name' | '_type_parameters' | '_base_list' | '_bounds' | '_members'
+		'_attributes' | '_modifiers' | '_name' | '_type_parameters' | '_interface_base' | '_bounds' | '_members'
 	>;
 }
 
@@ -579,8 +575,8 @@ export function buildDelegateDeclaration$data(
 export function buildPrimaryConstructorBaseType$data(
 	config: T.PrimaryConstructorBaseType.Config,
 	buildArgumentList: (...args: any[]) => T.ArgumentList.Bound
-): Pick<T.PrimaryConstructorBaseType, '_callee' | '_argument_list'> {
-	const _callee = config.callee;
+): Pick<T.PrimaryConstructorBaseType, '_type' | '_argument_list'> {
+	const _type = config.type;
 	const _argument_list = orDefault(
 		wrapHoisted(
 			config.argumentList,
@@ -592,7 +588,7 @@ export function buildPrimaryConstructorBaseType$data(
 		),
 		() => buildArgumentList()
 	);
-	return { _callee, _argument_list } as unknown as Pick<T.PrimaryConstructorBaseType, '_callee' | '_argument_list'>;
+	return { _type, _argument_list } as unknown as Pick<T.PrimaryConstructorBaseType, '_type' | '_argument_list'>;
 }
 
 export function buildTypeParameterList$data(
@@ -613,13 +609,6 @@ export function buildTypeParameter$data(
 		T.TypeParameter,
 		'_attributes' | '_contravariant' | '_covariant' | '_name'
 	>;
-}
-
-export function buildBaseList$data(
-	children: NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>
-): Pick<T.BaseList, '_type'> {
-	const _type = rejectBareText(children, 'BaseList.types', 'a built Type / PrimaryConstructorBaseType');
-	return { _type } as unknown as Pick<T.BaseList, '_type'>;
 }
 
 export function buildTypeParameterConstraintsClause$data(
@@ -768,7 +757,10 @@ export function buildFieldDeclaration$data(
 export function buildConstructorDeclaration$data(
 	config: T.ConstructorDeclaration.Config,
 	buildParameterList: (...args: any[]) => T.ParameterList.Bound
-): Pick<T.ConstructorDeclaration, '_attributes' | '_modifiers' | '_name' | '_parameters' | '_initializer' | '_body'> {
+): Pick<
+	T.ConstructorDeclaration,
+	'_attributes' | '_modifiers' | '_name' | '_parameters' | '_constructor_initializer' | '_body'
+> {
 	const _attributes = listStorage<NonNullable<T.ConstructorDeclaration['_attributes']>>(config.attributes ?? []);
 	const _modifiers = config.modifiers;
 	const _name = config.name;
@@ -783,11 +775,11 @@ export function buildConstructorDeclaration$data(
 		),
 		() => buildParameterList()
 	);
-	const _initializer = config.initializer;
+	const _constructor_initializer = config.constructorInitializer;
 	const _body = config.body;
-	return { _attributes, _modifiers, _name, _parameters, _initializer, _body } as unknown as Pick<
+	return { _attributes, _modifiers, _name, _parameters, _constructor_initializer, _body } as unknown as Pick<
 		T.ConstructorDeclaration,
-		'_attributes' | '_modifiers' | '_name' | '_parameters' | '_initializer' | '_body'
+		'_attributes' | '_modifiers' | '_name' | '_parameters' | '_constructor_initializer' | '_body'
 	>;
 }
 
@@ -1387,11 +1379,10 @@ export function buildExpressionStatement$data(
 	value: Admit<
 		| T.AssignmentExpression
 		| T.InvocationExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
+		| T.PostfixUnaryExpressionUpdate
+		| T.PrefixUnaryExpressionUpdate
 		| T.AwaitExpression
 		| T.ObjectCreationExpression
-		| T.ParenthesizedExpression
 	>
 ): Pick<T.ExpressionStatement, '_expression_statement_expression'> {
 	const _expression_statement_expression = value;
@@ -1410,15 +1401,23 @@ export function buildFixedStatement$data(
 }
 
 export function buildForStatement$data(
-	config: T.ForStatement.Config
-): Pick<T.ForStatement, '_initializers' | '_condition' | '_increments' | '_body'> {
+	config: T.ForStatement.Config,
+	buildStatementExpressionList: (...args: any[]) => T.StatementExpressionList.Bound
+): Pick<T.ForStatement, '_initializers' | '_condition' | '_update' | '_body'> {
 	const _initializers = config.initializers;
 	const _condition = kindIdStorage<NonNullable<T.ForStatement['_condition']>>(config.condition);
-	const _increments = listStorage<NonNullable<T.ForStatement['_increments']>>(config.increments ?? [], kindIdStorage);
+	const _update = wrapHoisted(
+		config.update,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildStatementExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.StatementExpressionList
+	);
 	const _body = kindIdStorage<NonNullable<T.ForStatement['_body']>>(config.body);
-	return { _initializers, _condition, _increments, _body } as unknown as Pick<
+	return { _initializers, _condition, _update, _body } as unknown as Pick<
 		T.ForStatement,
-		'_initializers' | '_condition' | '_increments' | '_body'
+		'_initializers' | '_condition' | '_update' | '_body'
 	>;
 }
 
@@ -3123,6 +3122,71 @@ export function buildAnonymousObjectMemberDeclaratorArm$data(
 	return { _key, _value } as unknown as Pick<T.AnonymousObjectMemberDeclaratorArm, '_key' | '_value'>;
 }
 
+export function buildInterfaceIdentifier$text(text: string): string {
+	if (typeof text !== 'string') throw new Error(`_interface_identifier: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`_interface_identifier: text must be non-empty`);
+	if (!_leafRe_buildInterfaceIdentifier.test(text))
+		throw new Error(`_interface_identifier: text does not match pattern: ${describeValue(text)}`);
+	return text;
+}
+
+export function buildStatementExpressionList$data(
+	children: NonEmptyArgs<
+		Admit<
+			| T.AssignmentExpression
+			| T.InvocationExpression
+			| T.PostfixUnaryExpressionUpdate
+			| T.PrefixUnaryExpressionUpdate
+			| T.AwaitExpression
+			| T.ObjectCreationExpression
+		>
+	>
+): Pick<T.StatementExpressionList, '_item'> {
+	const _item = rejectBareText(
+		children,
+		'StatementExpressionList.items',
+		'a built AssignmentExpression / InvocationExpression / PostfixUnaryExpressionUpdate / PrefixUnaryExpressionUpdate / AwaitExpression / ObjectCreationExpression'
+	);
+	return { _item } as unknown as Pick<T.StatementExpressionList, '_item'>;
+}
+
+export function buildInterfaceBase$data(
+	children: NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
+): Pick<T.InterfaceBase, '_types'> {
+	const _types = rejectBareText(children, 'InterfaceBase.types', 'buildIdentifier(\u2026)');
+	return { _types } as unknown as Pick<T.InterfaceBase, '_types'>;
+}
+
+export function buildEnumBase$data(
+	value: Admit<
+		| TSKindId.BoolKeyword
+		| TSKindId.ByteKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.DecimalKeyword
+		| TSKindId.DoubleKeyword
+		| TSKindId.FloatKeyword
+		| TSKindId.IntKeyword
+		| TSKindId.LongKeyword
+		| TSKindId.ObjectKeyword
+		| TSKindId.SbyteKeyword
+		| TSKindId.ShortKeyword
+		| TSKindId.StringKeyword
+		| TSKindId.UintKeyword
+		| TSKindId.UlongKeyword
+		| TSKindId.UshortKeyword
+		| TSKindId.NintKeyword
+		| TSKindId.NuintKeyword
+		| TSKindId.VoidKeyword
+		| T.AliasQualifiedName
+		| T.QualifiedName
+		| T.Identifier
+		| T.GenericName
+	>
+): Pick<T.EnumBase, '_type'> {
+	const _type = kindIdStorage<NonNullable<T.EnumBase['_type']>>(value);
+	return { _type } as unknown as Pick<T.EnumBase, '_type'>;
+}
+
 export function buildSlicePattern$data(value: Admit<T.Pattern>): Pick<T.SlicePattern, '_pattern'> {
 	const _pattern = kindIdStorage<NonNullable<T.SlicePattern['_pattern']>>(value);
 	return { _pattern } as unknown as Pick<T.SlicePattern, '_pattern'>;
@@ -3567,6 +3631,21 @@ export function buildInterpolatedStringExpressionRaw$data(
 	>;
 }
 
+export function buildBaseListClass$data(
+	config: T.BaseListClass.Config
+): Pick<T.BaseListClass, '_extends' | '_implements'> {
+	const _extends = kindIdStorage<NonNullable<T.BaseListClass['_extends']>>(config.extends);
+	const _implements = listStorage<NonNullable<T.BaseListClass['_implements']>>(config.implements ?? []);
+	return { _extends, _implements } as unknown as Pick<T.BaseListClass, '_extends' | '_implements'>;
+}
+
+export function buildBaseListInterfaces$data(
+	children: NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
+): Pick<T.BaseListInterfaces, '_implements'> {
+	const _implements = rejectBareText(children, 'BaseListInterfaces.implements', 'buildIdentifier(\u2026)');
+	return { _implements } as unknown as Pick<T.BaseListInterfaces, '_implements'>;
+}
+
 export function buildPostfixUnaryExpressionUpdate$data(
 	config: ConfigOf<T.PostfixUnaryExpressionUpdate>
 ): Pick<T.PostfixUnaryExpressionUpdate, '_argument' | '_operator'> {
@@ -3857,19 +3936,14 @@ export function buildVerbatimStringLiteralBytes$data(
 export function buildEnumDeclarationWithBody$data(
 	config: T.EnumDeclarationWithBody.Config,
 	options: T.EnumDeclarationWithBody.Options | undefined,
-	buildBaseList: (...args: any[]) => T.BaseList.Bound,
+	buildEnumBase: (...args: any[]) => T.EnumBase.Bound,
 	buildEnumMemberDeclarationList: (...args: any[]) => T.EnumMemberDeclarationList.Bound,
 	buildEnumMemberDeclarationListElements: (...args: any[]) => T.EnumMemberDeclarationListElements.Bound
-): Pick<T.EnumDeclarationWithBody, '_attributes' | '_modifiers' | '_name' | '_base_list' | '_body' | '_terminator'> {
+): Pick<T.EnumDeclarationWithBody, '_attributes' | '_modifiers' | '_name' | '_enum_base' | '_body' | '_terminator'> {
 	const _attributes = listStorage<NonNullable<T.EnumDeclarationWithBody['_attributes']>>(config.attributes ?? []);
 	const _modifiers = config.modifiers;
 	const _name = config.name;
-	const _base_list = wrapHoisted(
-		config.baseList,
-		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.BaseList
-	);
+	const _enum_base = wrapHoisted(config.enumBase, (v: never) => buildEnumBase(v), TSKindId.EnumBase);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -3889,28 +3963,23 @@ export function buildEnumDeclarationWithBody$data(
 		blankArmStored(options?.terminator),
 		'EnumDeclarationWithBody.terminator'
 	) as NonNullable<T.EnumDeclarationWithBody['_terminator']>;
-	return { _attributes, _modifiers, _name, _base_list, _body, _terminator } as unknown as Pick<
+	return { _attributes, _modifiers, _name, _enum_base, _body, _terminator } as unknown as Pick<
 		T.EnumDeclarationWithBody,
-		'_attributes' | '_modifiers' | '_name' | '_base_list' | '_body' | '_terminator'
+		'_attributes' | '_modifiers' | '_name' | '_enum_base' | '_body' | '_terminator'
 	>;
 }
 
 export function buildEnumDeclarationWithoutBody$data(
 	config: T.EnumDeclarationWithoutBody.Config,
-	buildBaseList: (...args: any[]) => T.BaseList.Bound
-): Pick<T.EnumDeclarationWithoutBody, '_attributes' | '_modifiers' | '_name' | '_base_list'> {
+	buildEnumBase: (...args: any[]) => T.EnumBase.Bound
+): Pick<T.EnumDeclarationWithoutBody, '_attributes' | '_modifiers' | '_name' | '_enum_base'> {
 	const _attributes = listStorage<NonNullable<T.EnumDeclarationWithoutBody['_attributes']>>(config.attributes ?? []);
 	const _modifiers = config.modifiers;
 	const _name = config.name;
-	const _base_list = wrapHoisted(
-		config.baseList,
-		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.BaseList
-	);
-	return { _attributes, _modifiers, _name, _base_list } as unknown as Pick<
+	const _enum_base = wrapHoisted(config.enumBase, (v: never) => buildEnumBase(v), TSKindId.EnumBase);
+	return { _attributes, _modifiers, _name, _enum_base } as unknown as Pick<
 		T.EnumDeclarationWithoutBody,
-		'_attributes' | '_modifiers' | '_name' | '_base_list'
+		'_attributes' | '_modifiers' | '_name' | '_enum_base'
 	>;
 }
 
@@ -3928,8 +3997,7 @@ export function buildDeclarationListBodyWithBody$data(
 
 export function buildRecordDeclarationClass$data(
 	config: T.RecordDeclarationClass.Config,
-	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
-	buildBaseList: (...args: any[]) => T.BaseList.Bound
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound
 ): Pick<
 	T.RecordDeclarationClass,
 	| '_attributes'
@@ -3955,12 +4023,7 @@ export function buildRecordDeclarationClass$data(
 		TSKindId.TypeParameterList
 	);
 	const _parameters = config.parameters;
-	const _base_list = wrapHoisted(
-		config.baseList,
-		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.BaseList
-	);
+	const _base_list = config.baseList;
 	const _bounds = listStorage<NonNullable<T.RecordDeclarationClass['_bounds']>>(config.bounds ?? []);
 	const _members = kindIdStorage<NonNullable<T.RecordDeclarationClass['_members']>>(config.members);
 	return {
@@ -3990,10 +4053,17 @@ export function buildRecordDeclarationClass$data(
 export function buildRecordDeclarationStruct$data(
 	config: T.RecordDeclarationStruct.Config,
 	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
-	buildBaseList: (...args: any[]) => T.BaseList.Bound
+	buildInterfaceBase: (...args: any[]) => T.InterfaceBase.Bound
 ): Pick<
 	T.RecordDeclarationStruct,
-	'_attributes' | '_modifiers' | '_name' | '_type_parameters' | '_parameters' | '_base_list' | '_bounds' | '_members'
+	| '_attributes'
+	| '_modifiers'
+	| '_name'
+	| '_type_parameters'
+	| '_parameters'
+	| '_interface_base'
+	| '_bounds'
+	| '_members'
 > {
 	const _attributes = listStorage<NonNullable<T.RecordDeclarationStruct['_attributes']>>(config.attributes ?? []);
 	const _modifiers = config.modifiers;
@@ -4007,11 +4077,11 @@ export function buildRecordDeclarationStruct$data(
 		TSKindId.TypeParameterList
 	);
 	const _parameters = config.parameters;
-	const _base_list = wrapHoisted(
-		config.baseList,
+	const _interface_base = wrapHoisted(
+		config.interfaceBase,
 		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.BaseList
+			v.length === 0 ? undefined : (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.InterfaceBase
 	);
 	const _bounds = listStorage<NonNullable<T.RecordDeclarationStruct['_bounds']>>(config.bounds ?? []);
 	const _members = kindIdStorage<NonNullable<T.RecordDeclarationStruct['_members']>>(config.members);
@@ -4021,12 +4091,19 @@ export function buildRecordDeclarationStruct$data(
 		_name,
 		_type_parameters,
 		_parameters,
-		_base_list,
+		_interface_base,
 		_bounds,
 		_members
 	} as unknown as Pick<
 		T.RecordDeclarationStruct,
-		'_attributes' | '_modifiers' | '_name' | '_type_parameters' | '_parameters' | '_base_list' | '_bounds' | '_members'
+		| '_attributes'
+		| '_modifiers'
+		| '_name'
+		| '_type_parameters'
+		| '_parameters'
+		| '_interface_base'
+		| '_bounds'
+		| '_members'
 	>;
 }
 

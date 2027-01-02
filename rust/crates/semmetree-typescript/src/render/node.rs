@@ -45,7 +45,7 @@ pub enum AnyNode {
     #[kind(kind::IMPORT_ATTRIBUTE)]
     ImportAttribute(ImportAttributeNode),
     #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
+    ExpressionStatement(Box<ExpressionStatementNode>),
     #[kind(kind::VARIABLE_DECLARATION)]
     VariableDeclaration(VariableDeclarationNode),
     #[kind(kind::LEXICAL_DECLARATION)]
@@ -79,15 +79,15 @@ pub enum AnyNode {
     #[kind(kind::DEBUGGER_STATEMENT)]
     DebuggerStatement(DebuggerStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
-    ReturnStatement(ReturnStatementNode),
+    ReturnStatement(Box<ReturnStatementNode>),
     #[kind(kind::THROW_STATEMENT)]
-    ThrowStatement(ThrowStatementNode),
+    ThrowStatement(Box<ThrowStatementNode>),
     #[kind(kind::LABELED_STATEMENT)]
     LabeledStatement(LabeledStatementNode),
     #[kind(kind::SWITCH_BODY)]
     SwitchBody(SwitchBodyNode),
     #[kind(kind::SWITCH_CASE)]
-    SwitchCase(SwitchCaseNode),
+    SwitchCase(Box<SwitchCaseNode>),
     #[kind(kind::SWITCH_DEFAULT)]
     SwitchDefault(SwitchDefaultNode),
     #[kind(kind::CATCH_CLAUSE)]
@@ -105,13 +105,13 @@ pub enum AnyNode {
     #[kind(kind::ASSIGNMENT_PATTERN)]
     AssignmentPattern(Box<AssignmentPatternNode>),
     #[kind(kind::OBJECT_ASSIGNMENT_PATTERN)]
-    ObjectAssignmentPattern(ObjectAssignmentPatternNode),
+    ObjectAssignmentPattern(Box<ObjectAssignmentPatternNode>),
     #[kind(kind::ARRAY)]
     Array(ArrayNode),
     #[kind(kind::ARRAY_PATTERN)]
     ArrayPattern(ArrayPatternNode),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CLASS_DECLARATION)]
     ClassDeclaration(Box<ClassDeclarationNode>),
     #[kind(kind::CLASS_HERITAGE)]
@@ -202,14 +202,12 @@ pub enum AnyNode {
     InstantiationExpression(InstantiationExpressionNode),
     #[kind(kind::EXTENDS_CLAUSE)]
     ExtendsClause(ExtendsClauseNode),
-    #[kind(kind::_EXTENDS_CLAUSE_SINGLE)]
-    ExtendsClauseSingle(ExtendsClauseSingleNode),
     #[kind(kind::IMPLEMENTS_CLAUSE)]
     ImplementsClause(ImplementsClauseNode),
     #[kind(kind::AMBIENT_DECLARATION)]
-    AmbientDeclaration(AmbientDeclarationNode),
+    AmbientDeclaration(Box<AmbientDeclarationNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::MODULE)]
     Module(ModuleNode),
     #[kind(kind::INTERNAL_MODULE)]
@@ -315,7 +313,7 @@ pub enum AnyNode {
     #[kind(display(kind::FORMAL_PARAMETERS_ELEMENTS))]
     FormalParametersElements(FormalParametersElementsNode),
     #[kind(kind::ENUM_BODY_ELEMENT_NAME)]
-    EnumBodyElementName(EnumBodyElementNameNode),
+    EnumBodyElementName(Box<EnumBodyElementNameNode>),
     #[kind(kind::ENUM_BODY_ELEMENTS)]
     EnumBodyElements(EnumBodyElementsNode),
     #[kind(kind::TYPES)]
@@ -489,9 +487,9 @@ pub enum AnyNode {
     #[kind(kind::EXPORT_DECLARATION_ALL)]
     ExportDeclarationAll(ExportDeclarationAllNode),
     #[kind(kind::EXPORT_ASSIGNMENT_DEFAULT)]
-    ExportAssignmentDefault(ExportAssignmentDefaultNode),
+    ExportAssignmentDefault(Box<ExportAssignmentDefaultNode>),
     #[kind(kind::EXPORT_ASSIGNMENT_EQUALS)]
-    ExportAssignmentEquals(ExportAssignmentEqualsNode),
+    ExportAssignmentEquals(Box<ExportAssignmentEqualsNode>),
     #[kind(kind::EXPORTED_DECLARATION_PLAIN)]
     ExportedDeclarationPlain(Box<ExportedDeclarationPlainNode>),
     #[kind(kind::EXPORTED_DECLARATION_DEFAULT)]
@@ -970,7 +968,6 @@ impl ::semmetree_core::prepare::Prepare for AnyNode {
             AnyNode::SatisfiesExpression(t) => t.prepare(ctx),
             AnyNode::InstantiationExpression(t) => t.prepare(ctx),
             AnyNode::ExtendsClause(t) => t.prepare(ctx),
-            AnyNode::ExtendsClauseSingle(t) => t.prepare(ctx),
             AnyNode::ImplementsClause(t) => t.prepare(ctx),
             AnyNode::AmbientDeclaration(t) => t.prepare(ctx),
             AnyNode::AbstractClassDeclaration(t) => t.prepare(ctx),
@@ -1395,7 +1392,6 @@ impl ::semmetree_core::prepare::Prepare for AnyNode {
             AnyNode::SatisfiesExpression(t) => t.gap_edges(),
             AnyNode::InstantiationExpression(t) => t.gap_edges(),
             AnyNode::ExtendsClause(t) => t.gap_edges(),
-            AnyNode::ExtendsClauseSingle(t) => t.gap_edges(),
             AnyNode::ImplementsClause(t) => t.gap_edges(),
             AnyNode::AmbientDeclaration(t) => t.gap_edges(),
             AnyNode::AbstractClassDeclaration(t) => t.gap_edges(),
@@ -1820,7 +1816,6 @@ impl ::semmetree_core::prepare::Prepare for AnyNode {
             AnyNode::SatisfiesExpression(t) => t.source_coordinate(),
             AnyNode::InstantiationExpression(t) => t.source_coordinate(),
             AnyNode::ExtendsClause(t) => t.source_coordinate(),
-            AnyNode::ExtendsClauseSingle(t) => t.source_coordinate(),
             AnyNode::ImplementsClause(t) => t.source_coordinate(),
             AnyNode::AmbientDeclaration(t) => t.source_coordinate(),
             AnyNode::AbstractClassDeclaration(t) => t.source_coordinate(),
@@ -2438,7 +2433,7 @@ pub enum DeclarationNode {
     #[kind(kind::FUNCTION_SIGNATURE)]
     FunctionSignature(Box<FunctionSignatureNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::MODULE)]
     Module(ModuleNode),
     #[kind(kind::INTERNAL_MODULE)]
@@ -2452,7 +2447,7 @@ pub enum DeclarationNode {
     #[kind(kind::IMPORT_ALIAS_ENTITY_NAME, kind::IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE, kind::IMPORT_ALIAS)]
     ImportAlias(ImportAliasNode),
     #[kind(kind::AMBIENT_DECLARATION)]
-    AmbientDeclaration(AmbientDeclarationNode),
+    AmbientDeclaration(Box<AmbientDeclarationNode>),
 }
 
 impl ::semmetree_core::prepare::Prepare for DeclarationNode {
@@ -2589,7 +2584,7 @@ pub enum StatementNode {
     #[kind(kind::DEBUGGER_STATEMENT)]
     DebuggerStatement(DebuggerStatementNode),
     #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
+    ExpressionStatement(Box<ExpressionStatementNode>),
     #[kind(kind::FUNCTION_DECLARATION, kind::GENERATOR_FUNCTION_DECLARATION, kind::CLASS_DECLARATION, kind::LEXICAL_DECLARATION, kind::VARIABLE_DECLARATION, kind::USING_DECLARATION, kind::FUNCTION_SIGNATURE, kind::ABSTRACT_CLASS_DECLARATION, kind::MODULE, kind::INTERNAL_MODULE, kind::TYPE_ALIAS_DECLARATION, kind::ENUM_DECLARATION, kind::INTERFACE_DECLARATION, kind::IMPORT_ALIAS_ENTITY_NAME, kind::IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE, kind::AMBIENT_DECLARATION, kind::DECLARATION, kind::IMPORT_ALIAS)]
     Declaration(DeclarationNode),
     #[kind(kind::STATEMENT_BLOCK)]
@@ -2615,9 +2610,9 @@ pub enum StatementNode {
     #[kind(kind::CONTINUE_STATEMENT)]
     ContinueStatement(ContinueStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
-    ReturnStatement(ReturnStatementNode),
+    ReturnStatement(Box<ReturnStatementNode>),
     #[kind(kind::THROW_STATEMENT)]
-    ThrowStatement(ThrowStatementNode),
+    ThrowStatement(Box<ThrowStatementNode>),
     #[kind(kind::EMPTY_STATEMENT)]
     #[node(edged)]
     EmptyStatement(::semmetree_core::options::Edges),
@@ -3054,7 +3049,7 @@ pub enum PrimaryExpressionNode {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::META_PROPERTY_NEW_TARGET, kind::META_PROPERTY_IMPORT_META, kind::META_PROPERTY)]
     MetaProperty(MetaPropertyNode),
     #[kind(kind::CALL_EXPRESSION_CALL, kind::CALL_EXPRESSION_TEMPLATE_CALL, kind::CALL_EXPRESSION_MEMBER, kind::CALL_EXPRESSION)]
@@ -3673,8 +3668,8 @@ impl ::semmetree_core::prepare::Prepare for MetaPropertyNode {
 impl ::semmetree_core::view::KindOf for MetaPropertyNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
         match self {
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4462,7 +4457,7 @@ impl ::semmetree_core::view::KindOf for ClassBodyMemberNode {
             Self::ConstructorDeclaration(inner) => inner.kind_in(kinds),
             Self::ConstructorSignature(inner) => inner.kind_in(kinds),
             Self::ClassBodyMemberDeclaration(inner) => inner.kind_in(kinds),
-            Self::EmptyMember(_) => [::semmetree_core::types::KindId(428)].iter().any(|k| kinds.contains(k)),
+            Self::EmptyMember(_) => [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4483,7 +4478,7 @@ impl ::semmetree_core::view::KindOf for ClassBodyMemberNodeRecord<'_> {
             Self::ConstructorDeclaration(inner) => inner.kind_in(kinds),
             Self::ConstructorSignature(inner) => inner.kind_in(kinds),
             Self::ClassBodyMemberDeclaration(inner) => inner.kind_in(kinds),
-            Self::EmptyMember(_) => [::semmetree_core::types::KindId(428)].iter().any(|k| kinds.contains(k)),
+            Self::EmptyMember(_) => [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4499,7 +4494,7 @@ impl ::semmetree_core::render::Render for ClassBodyMemberNodeRecord<'_> {
 #[node(choice, stamp = kind::decided_kind, view = EnumBodyElementNodeRecord)]
 pub enum EnumBodyElementNode {
     #[kind(kind::ENUM_BODY_ELEMENT_NAME)]
-    EnumBodyElementName(EnumBodyElementNameNode),
+    EnumBodyElementName(Box<EnumBodyElementNameNode>),
     #[kind(kind::ENUM_ASSIGNMENT)]
     EnumAssignment(Box<EnumAssignmentNode>),
 }
@@ -4649,9 +4644,9 @@ impl ::semmetree_core::render::Render for ExportDeclarationNodeRecord<'_> {
 #[node(choice, stamp = kind::decided_kind, view = ExportAssignmentNodeRecord)]
 pub enum ExportAssignmentNode {
     #[kind(kind::EXPORT_ASSIGNMENT_DEFAULT)]
-    ExportAssignmentDefault(ExportAssignmentDefaultNode),
+    ExportAssignmentDefault(Box<ExportAssignmentDefaultNode>),
     #[kind(kind::EXPORT_ASSIGNMENT_EQUALS)]
-    ExportAssignmentEquals(ExportAssignmentEqualsNode),
+    ExportAssignmentEquals(Box<ExportAssignmentEqualsNode>),
 }
 
 impl ::semmetree_core::prepare::Prepare for ExportAssignmentNode {
@@ -4869,7 +4864,7 @@ pub enum CaseClauseStatementNode {
     #[kind(kind::DEBUGGER_STATEMENT)]
     DebuggerStatement(DebuggerStatementNode),
     #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
+    ExpressionStatement(Box<ExpressionStatementNode>),
     #[kind(kind::FUNCTION_DECLARATION, kind::GENERATOR_FUNCTION_DECLARATION, kind::CLASS_DECLARATION, kind::LEXICAL_DECLARATION, kind::VARIABLE_DECLARATION, kind::FUNCTION_SIGNATURE, kind::ABSTRACT_CLASS_DECLARATION, kind::MODULE, kind::INTERNAL_MODULE, kind::TYPE_ALIAS_DECLARATION, kind::ENUM_DECLARATION, kind::INTERFACE_DECLARATION, kind::AMBIENT_DECLARATION, kind::_CASE_CLAUSE_DECLARATION)]
     CaseClauseDeclaration(CaseClauseDeclarationNode),
     #[kind(kind::STATEMENT_BLOCK)]
@@ -4895,9 +4890,9 @@ pub enum CaseClauseStatementNode {
     #[kind(kind::CONTINUE_STATEMENT)]
     ContinueStatement(ContinueStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
-    ReturnStatement(ReturnStatementNode),
+    ReturnStatement(Box<ReturnStatementNode>),
     #[kind(kind::THROW_STATEMENT)]
-    ThrowStatement(ThrowStatementNode),
+    ThrowStatement(Box<ThrowStatementNode>),
     #[kind(kind::EMPTY_STATEMENT)]
     #[node(edged)]
     EmptyStatement(::semmetree_core::options::Edges),
@@ -5060,7 +5055,7 @@ pub enum CaseClauseDeclarationNode {
     #[kind(kind::FUNCTION_SIGNATURE)]
     FunctionSignature(Box<FunctionSignatureNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::MODULE)]
     Module(ModuleNode),
     #[kind(kind::INTERNAL_MODULE)]
@@ -5072,7 +5067,7 @@ pub enum CaseClauseDeclarationNode {
     #[kind(kind::INTERFACE_DECLARATION)]
     InterfaceDeclaration(InterfaceDeclarationNode),
     #[kind(kind::AMBIENT_DECLARATION)]
-    AmbientDeclaration(AmbientDeclarationNode),
+    AmbientDeclaration(Box<AmbientDeclarationNode>),
 }
 
 impl ::semmetree_core::prepare::Prepare for CaseClauseDeclarationNode {
@@ -5205,7 +5200,7 @@ pub enum DeclarationWithoutUsingNode {
     #[kind(kind::FUNCTION_SIGNATURE)]
     FunctionSignature(Box<FunctionSignatureNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::MODULE)]
     Module(ModuleNode),
     #[kind(kind::INTERNAL_MODULE)]
@@ -5219,7 +5214,7 @@ pub enum DeclarationWithoutUsingNode {
     #[kind(kind::IMPORT_ALIAS_ENTITY_NAME, kind::IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE, kind::IMPORT_ALIAS)]
     ImportAlias(ImportAliasNode),
     #[kind(kind::AMBIENT_DECLARATION)]
-    AmbientDeclaration(AmbientDeclarationNode),
+    AmbientDeclaration(Box<AmbientDeclarationNode>),
 }
 
 impl ::semmetree_core::prepare::Prepare for DeclarationWithoutUsingNode {
@@ -5353,7 +5348,7 @@ pub enum DeclarationAfterDefaultNode {
     #[kind(kind::FUNCTION_SIGNATURE)]
     FunctionSignature(Box<FunctionSignatureNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::INTERFACE_DECLARATION)]
     InterfaceDeclaration(InterfaceDeclarationNode),
 }
@@ -5443,7 +5438,7 @@ pub enum SingleStatementNode {
     #[kind(kind::DEBUGGER_STATEMENT)]
     DebuggerStatement(DebuggerStatementNode),
     #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
+    ExpressionStatement(Box<ExpressionStatementNode>),
     #[kind(kind::FUNCTION_DECLARATION, kind::GENERATOR_FUNCTION_DECLARATION, kind::CLASS_DECLARATION, kind::VARIABLE_DECLARATION, kind::FUNCTION_SIGNATURE, kind::ABSTRACT_CLASS_DECLARATION, kind::ENUM_DECLARATION, kind::_SINGLE_STATEMENT_DECLARATION)]
     SingleStatementDeclaration(SingleStatementDeclarationNode),
     #[kind(kind::STATEMENT_BLOCK)]
@@ -5469,9 +5464,9 @@ pub enum SingleStatementNode {
     #[kind(kind::CONTINUE_STATEMENT)]
     ContinueStatement(ContinueStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
-    ReturnStatement(ReturnStatementNode),
+    ReturnStatement(Box<ReturnStatementNode>),
     #[kind(kind::THROW_STATEMENT)]
-    ThrowStatement(ThrowStatementNode),
+    ThrowStatement(Box<ThrowStatementNode>),
     #[kind(kind::EMPTY_STATEMENT)]
     #[node(edged)]
     EmptyStatement(::semmetree_core::options::Edges),
@@ -5624,7 +5619,7 @@ pub enum IfConsequenceNode {
     #[kind(kind::DEBUGGER_STATEMENT)]
     DebuggerStatement(DebuggerStatementNode),
     #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
+    ExpressionStatement(Box<ExpressionStatementNode>),
     #[kind(kind::FUNCTION_DECLARATION, kind::GENERATOR_FUNCTION_DECLARATION, kind::CLASS_DECLARATION, kind::VARIABLE_DECLARATION, kind::FUNCTION_SIGNATURE, kind::ABSTRACT_CLASS_DECLARATION, kind::ENUM_DECLARATION, kind::_SINGLE_STATEMENT_DECLARATION)]
     SingleStatementDeclaration(SingleStatementDeclarationNode),
     #[kind(kind::STATEMENT_BLOCK)]
@@ -5650,9 +5645,9 @@ pub enum IfConsequenceNode {
     #[kind(kind::CONTINUE_STATEMENT)]
     ContinueStatement(ContinueStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
-    ReturnStatement(ReturnStatementNode),
+    ReturnStatement(Box<ReturnStatementNode>),
     #[kind(kind::THROW_STATEMENT)]
-    ThrowStatement(ThrowStatementNode),
+    ThrowStatement(Box<ThrowStatementNode>),
     #[kind(kind::LABELED_STATEMENT)]
     LabeledStatement(LabeledStatementNode),
 }
@@ -5805,7 +5800,7 @@ pub enum SingleStatementDeclarationNode {
     #[kind(kind::FUNCTION_SIGNATURE)]
     FunctionSignature(Box<FunctionSignatureNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::ENUM_DECLARATION)]
     EnumDeclaration(EnumDeclarationNode),
 }
@@ -5900,7 +5895,7 @@ pub enum StatementWithoutDeclarationNode {
     #[kind(kind::DEBUGGER_STATEMENT)]
     DebuggerStatement(DebuggerStatementNode),
     #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
+    ExpressionStatement(Box<ExpressionStatementNode>),
     #[kind(kind::STATEMENT_BLOCK)]
     StatementBlock(StatementBlockNode),
     #[kind(kind::IF_STATEMENT)]
@@ -5924,9 +5919,9 @@ pub enum StatementWithoutDeclarationNode {
     #[kind(kind::CONTINUE_STATEMENT)]
     ContinueStatement(ContinueStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
-    ReturnStatement(ReturnStatementNode),
+    ReturnStatement(Box<ReturnStatementNode>),
     #[kind(kind::THROW_STATEMENT)]
-    ThrowStatement(ThrowStatementNode),
+    ThrowStatement(Box<ThrowStatementNode>),
     #[kind(kind::EMPTY_STATEMENT)]
     #[node(edged)]
     EmptyStatement(::semmetree_core::options::Edges),
@@ -6479,7 +6474,7 @@ pub enum ExpressionStatementExpressionNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -6783,8 +6778,8 @@ impl ::semmetree_core::view::KindOf for ExpressionStatementExpressionNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -6821,7 +6816,7 @@ impl ::semmetree_core::render::Render for ExpressionStatementExpressionNodeSlot 
             ExpressionStatementExpressionNodeSlot::Array(inner) => inner.render(w),
             ExpressionStatementExpressionNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             ExpressionStatementExpressionNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            ExpressionStatementExpressionNodeSlot::Class(inner) => inner.as_ref().render(w),
+            ExpressionStatementExpressionNodeSlot::Class(inner) => inner.render(w),
             ExpressionStatementExpressionNodeSlot::CallExpressionCall(inner) => inner.render(w),
             ExpressionStatementExpressionNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             ExpressionStatementExpressionNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -6845,8 +6840,8 @@ impl ::semmetree_core::render::Render for ExpressionStatementExpressionNodeSlot 
             ExpressionStatementExpressionNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ExpressionStatementExpressionNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ExpressionStatementExpressionNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ExpressionStatementExpressionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ExpressionStatementExpressionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ExpressionStatementExpressionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ExpressionStatementExpressionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ExpressionStatementExpressionNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -6908,8 +6903,8 @@ impl ::semmetree_core::view::KindOf for ExpressionStatementExpressionNodeSlotRec
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -6970,8 +6965,8 @@ impl ::semmetree_core::render::Render for ExpressionStatementExpressionNodeSlotR
             ExpressionStatementExpressionNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ExpressionStatementExpressionNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ExpressionStatementExpressionNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ExpressionStatementExpressionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ExpressionStatementExpressionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ExpressionStatementExpressionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ExpressionStatementExpressionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ExpressionStatementExpressionNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -7128,7 +7123,7 @@ pub enum ForStatementInitializerNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -7450,8 +7445,8 @@ impl ::semmetree_core::view::KindOf for ForStatementInitializerNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::semmetree_core::types::KindId(232)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
@@ -7492,7 +7487,7 @@ impl ::semmetree_core::render::Render for ForStatementInitializerNodeSlot {
             ForStatementInitializerNodeSlot::Array(inner) => inner.render(w),
             ForStatementInitializerNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             ForStatementInitializerNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            ForStatementInitializerNodeSlot::Class(inner) => inner.as_ref().render(w),
+            ForStatementInitializerNodeSlot::Class(inner) => inner.render(w),
             ForStatementInitializerNodeSlot::CallExpressionCall(inner) => inner.render(w),
             ForStatementInitializerNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             ForStatementInitializerNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -7516,8 +7511,8 @@ impl ::semmetree_core::render::Render for ForStatementInitializerNodeSlot {
             ForStatementInitializerNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ForStatementInitializerNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ForStatementInitializerNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ForStatementInitializerNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ForStatementInitializerNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ForStatementInitializerNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ForStatementInitializerNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ForStatementInitializerNodeSlot::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
             ForStatementInitializerNodeSlot::Verbatim(inner) => inner.render(w),
         }
@@ -7583,8 +7578,8 @@ impl ::semmetree_core::view::KindOf for ForStatementInitializerNodeSlotRecord<'_
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::semmetree_core::types::KindId(232)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
@@ -7649,8 +7644,8 @@ impl ::semmetree_core::render::Render for ForStatementInitializerNodeSlotRecord<
             ForStatementInitializerNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ForStatementInitializerNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ForStatementInitializerNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ForStatementInitializerNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ForStatementInitializerNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ForStatementInitializerNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ForStatementInitializerNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ForStatementInitializerNodeSlotRecord::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
             ForStatementInitializerNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
@@ -7718,7 +7713,7 @@ pub enum ForStatementConditionNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -8028,8 +8023,8 @@ impl ::semmetree_core::view::KindOf for ForStatementConditionNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::semmetree_core::types::KindId(232)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
@@ -8067,7 +8062,7 @@ impl ::semmetree_core::render::Render for ForStatementConditionNodeSlot {
             ForStatementConditionNodeSlot::Array(inner) => inner.render(w),
             ForStatementConditionNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             ForStatementConditionNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            ForStatementConditionNodeSlot::Class(inner) => inner.as_ref().render(w),
+            ForStatementConditionNodeSlot::Class(inner) => inner.render(w),
             ForStatementConditionNodeSlot::CallExpressionCall(inner) => inner.render(w),
             ForStatementConditionNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             ForStatementConditionNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -8091,8 +8086,8 @@ impl ::semmetree_core::render::Render for ForStatementConditionNodeSlot {
             ForStatementConditionNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ForStatementConditionNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ForStatementConditionNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ForStatementConditionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ForStatementConditionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ForStatementConditionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ForStatementConditionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ForStatementConditionNodeSlot::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
             ForStatementConditionNodeSlot::Verbatim(inner) => inner.render(w),
         }
@@ -8155,8 +8150,8 @@ impl ::semmetree_core::view::KindOf for ForStatementConditionNodeSlotRecord<'_> 
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::semmetree_core::types::KindId(232)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
@@ -8218,8 +8213,8 @@ impl ::semmetree_core::render::Render for ForStatementConditionNodeSlotRecord<'_
             ForStatementConditionNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ForStatementConditionNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ForStatementConditionNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ForStatementConditionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ForStatementConditionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ForStatementConditionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ForStatementConditionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ForStatementConditionNodeSlotRecord::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
             ForStatementConditionNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
@@ -8421,7 +8416,7 @@ impl ::semmetree_core::render::Render for DoStatementTerminatorNodeSlot {
 #[node(choice, stamp = kind::decided_kind, view = SwitchBodyCasesNodeSlotRecord)]
 pub enum SwitchBodyCasesNodeSlot {
     #[kind(kind::SWITCH_CASE)]
-    SwitchCase(SwitchCaseNode),
+    SwitchCase(Box<SwitchCaseNode>),
     #[kind(kind::SWITCH_DEFAULT)]
     SwitchDefault(SwitchDefaultNode),
 }
@@ -8465,7 +8460,7 @@ impl ::semmetree_core::view::KindOf for SwitchBodyCasesNodeSlot {
 impl ::semmetree_core::render::Render for SwitchBodyCasesNodeSlot {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
         match self {
-            SwitchBodyCasesNodeSlot::SwitchCase(inner) => inner.render(w),
+            SwitchBodyCasesNodeSlot::SwitchCase(inner) => inner.as_ref().render(w),
             SwitchBodyCasesNodeSlot::SwitchDefault(inner) => inner.render(w),
         }
     }
@@ -8553,7 +8548,7 @@ pub enum YieldExpressionExpressionNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -8855,8 +8850,8 @@ impl ::semmetree_core::view::KindOf for YieldExpressionExpressionNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -8894,7 +8889,7 @@ impl ::semmetree_core::render::Render for YieldExpressionExpressionNodeSlot {
             YieldExpressionExpressionNodeSlot::Array(inner) => inner.render(w),
             YieldExpressionExpressionNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             YieldExpressionExpressionNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            YieldExpressionExpressionNodeSlot::Class(inner) => inner.as_ref().render(w),
+            YieldExpressionExpressionNodeSlot::Class(inner) => inner.render(w),
             YieldExpressionExpressionNodeSlot::CallExpressionCall(inner) => inner.render(w),
             YieldExpressionExpressionNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             YieldExpressionExpressionNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -8917,8 +8912,8 @@ impl ::semmetree_core::render::Render for YieldExpressionExpressionNodeSlot {
             YieldExpressionExpressionNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             YieldExpressionExpressionNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             YieldExpressionExpressionNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            YieldExpressionExpressionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            YieldExpressionExpressionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            YieldExpressionExpressionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            YieldExpressionExpressionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             YieldExpressionExpressionNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -8980,8 +8975,8 @@ impl ::semmetree_core::view::KindOf for YieldExpressionExpressionNodeSlotRecord<
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -9042,8 +9037,8 @@ impl ::semmetree_core::render::Render for YieldExpressionExpressionNodeSlotRecor
             YieldExpressionExpressionNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             YieldExpressionExpressionNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             YieldExpressionExpressionNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            YieldExpressionExpressionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            YieldExpressionExpressionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            YieldExpressionExpressionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            YieldExpressionExpressionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             YieldExpressionExpressionNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -9202,7 +9197,7 @@ pub enum ArrayElementsNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -9506,8 +9501,8 @@ impl ::semmetree_core::view::KindOf for ArrayElementsNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -9544,7 +9539,7 @@ impl ::semmetree_core::render::Render for ArrayElementsNodeSlot {
             ArrayElementsNodeSlot::Array(inner) => inner.render(w),
             ArrayElementsNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             ArrayElementsNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            ArrayElementsNodeSlot::Class(inner) => inner.as_ref().render(w),
+            ArrayElementsNodeSlot::Class(inner) => inner.render(w),
             ArrayElementsNodeSlot::CallExpressionCall(inner) => inner.render(w),
             ArrayElementsNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             ArrayElementsNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -9568,8 +9563,8 @@ impl ::semmetree_core::render::Render for ArrayElementsNodeSlot {
             ArrayElementsNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ArrayElementsNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ArrayElementsNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ArrayElementsNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ArrayElementsNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ArrayElementsNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ArrayElementsNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ArrayElementsNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -9631,8 +9626,8 @@ impl ::semmetree_core::view::KindOf for ArrayElementsNodeSlotRecord<'_> {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -9693,8 +9688,8 @@ impl ::semmetree_core::render::Render for ArrayElementsNodeSlotRecord<'_> {
             ArrayElementsNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ArrayElementsNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ArrayElementsNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ArrayElementsNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ArrayElementsNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ArrayElementsNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ArrayElementsNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ArrayElementsNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -10001,7 +9996,7 @@ pub enum ArrowFunctionBodyNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -10305,8 +10300,8 @@ impl ::semmetree_core::view::KindOf for ArrowFunctionBodyNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -10343,7 +10338,7 @@ impl ::semmetree_core::render::Render for ArrowFunctionBodyNodeSlot {
             ArrowFunctionBodyNodeSlot::Array(inner) => inner.render(w),
             ArrowFunctionBodyNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             ArrowFunctionBodyNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            ArrowFunctionBodyNodeSlot::Class(inner) => inner.as_ref().render(w),
+            ArrowFunctionBodyNodeSlot::Class(inner) => inner.render(w),
             ArrowFunctionBodyNodeSlot::CallExpressionCall(inner) => inner.render(w),
             ArrowFunctionBodyNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             ArrowFunctionBodyNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -10367,8 +10362,8 @@ impl ::semmetree_core::render::Render for ArrowFunctionBodyNodeSlot {
             ArrowFunctionBodyNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ArrowFunctionBodyNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ArrowFunctionBodyNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ArrowFunctionBodyNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ArrowFunctionBodyNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ArrowFunctionBodyNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ArrowFunctionBodyNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ArrowFunctionBodyNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -10430,8 +10425,8 @@ impl ::semmetree_core::view::KindOf for ArrowFunctionBodyNodeSlotRecord<'_> {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -10492,8 +10487,8 @@ impl ::semmetree_core::render::Render for ArrowFunctionBodyNodeSlotRecord<'_> {
             ArrowFunctionBodyNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             ArrowFunctionBodyNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             ArrowFunctionBodyNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            ArrowFunctionBodyNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            ArrowFunctionBodyNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            ArrowFunctionBodyNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ArrowFunctionBodyNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             ArrowFunctionBodyNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -10626,7 +10621,7 @@ pub enum NewExpressionCalleeNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -10842,8 +10837,8 @@ impl ::semmetree_core::view::KindOf for NewExpressionCalleeNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -10876,7 +10871,7 @@ impl ::semmetree_core::render::Render for NewExpressionCalleeNodeSlot {
             NewExpressionCalleeNodeSlot::Array(inner) => inner.render(w),
             NewExpressionCalleeNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             NewExpressionCalleeNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            NewExpressionCalleeNodeSlot::Class(inner) => inner.as_ref().render(w),
+            NewExpressionCalleeNodeSlot::Class(inner) => inner.render(w),
             NewExpressionCalleeNodeSlot::CallExpressionCall(inner) => inner.render(w),
             NewExpressionCalleeNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             NewExpressionCalleeNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -10888,8 +10883,8 @@ impl ::semmetree_core::render::Render for NewExpressionCalleeNodeSlot {
             NewExpressionCalleeNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             NewExpressionCalleeNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             NewExpressionCalleeNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            NewExpressionCalleeNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            NewExpressionCalleeNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            NewExpressionCalleeNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            NewExpressionCalleeNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             NewExpressionCalleeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -10935,8 +10930,8 @@ impl ::semmetree_core::view::KindOf for NewExpressionCalleeNodeSlotRecord<'_> {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -10981,8 +10976,8 @@ impl ::semmetree_core::render::Render for NewExpressionCalleeNodeSlotRecord<'_> 
             NewExpressionCalleeNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             NewExpressionCalleeNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             NewExpressionCalleeNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            NewExpressionCalleeNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            NewExpressionCalleeNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            NewExpressionCalleeNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            NewExpressionCalleeNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             NewExpressionCalleeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -11041,7 +11036,7 @@ pub enum MemberExpressionObjectNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -11262,8 +11257,8 @@ impl ::semmetree_core::view::KindOf for MemberExpressionObjectNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Import => [::semmetree_core::types::KindId(202)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
@@ -11297,7 +11292,7 @@ impl ::semmetree_core::render::Render for MemberExpressionObjectNodeSlot {
             MemberExpressionObjectNodeSlot::Array(inner) => inner.render(w),
             MemberExpressionObjectNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             MemberExpressionObjectNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            MemberExpressionObjectNodeSlot::Class(inner) => inner.as_ref().render(w),
+            MemberExpressionObjectNodeSlot::Class(inner) => inner.render(w),
             MemberExpressionObjectNodeSlot::CallExpressionCall(inner) => inner.render(w),
             MemberExpressionObjectNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             MemberExpressionObjectNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -11309,8 +11304,8 @@ impl ::semmetree_core::render::Render for MemberExpressionObjectNodeSlot {
             MemberExpressionObjectNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             MemberExpressionObjectNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             MemberExpressionObjectNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            MemberExpressionObjectNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            MemberExpressionObjectNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            MemberExpressionObjectNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            MemberExpressionObjectNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             MemberExpressionObjectNodeSlot::Import => render_import(w),
             MemberExpressionObjectNodeSlot::Verbatim(inner) => inner.render(w),
         }
@@ -11357,8 +11352,8 @@ impl ::semmetree_core::view::KindOf for MemberExpressionObjectNodeSlotRecord<'_>
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Import => [::semmetree_core::types::KindId(202)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
@@ -11404,8 +11399,8 @@ impl ::semmetree_core::render::Render for MemberExpressionObjectNodeSlotRecord<'
             MemberExpressionObjectNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             MemberExpressionObjectNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             MemberExpressionObjectNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            MemberExpressionObjectNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            MemberExpressionObjectNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            MemberExpressionObjectNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            MemberExpressionObjectNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             MemberExpressionObjectNodeSlotRecord::Import => render_import(w),
             MemberExpressionObjectNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
@@ -12663,7 +12658,7 @@ pub enum NonNullExpressionExpressionNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -12885,8 +12880,8 @@ impl ::semmetree_core::view::KindOf for NonNullExpressionExpressionNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -12919,7 +12914,7 @@ impl ::semmetree_core::render::Render for NonNullExpressionExpressionNodeSlot {
             NonNullExpressionExpressionNodeSlot::Array(inner) => inner.render(w),
             NonNullExpressionExpressionNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             NonNullExpressionExpressionNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            NonNullExpressionExpressionNodeSlot::Class(inner) => inner.as_ref().render(w),
+            NonNullExpressionExpressionNodeSlot::Class(inner) => inner.render(w),
             NonNullExpressionExpressionNodeSlot::CallExpressionCall(inner) => inner.render(w),
             NonNullExpressionExpressionNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             NonNullExpressionExpressionNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -12932,8 +12927,8 @@ impl ::semmetree_core::render::Render for NonNullExpressionExpressionNodeSlot {
             NonNullExpressionExpressionNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             NonNullExpressionExpressionNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             NonNullExpressionExpressionNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            NonNullExpressionExpressionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            NonNullExpressionExpressionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            NonNullExpressionExpressionNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            NonNullExpressionExpressionNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             NonNullExpressionExpressionNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -12980,8 +12975,8 @@ impl ::semmetree_core::view::KindOf for NonNullExpressionExpressionNodeSlotRecor
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -13027,8 +13022,8 @@ impl ::semmetree_core::render::Render for NonNullExpressionExpressionNodeSlotRec
             NonNullExpressionExpressionNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             NonNullExpressionExpressionNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             NonNullExpressionExpressionNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            NonNullExpressionExpressionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            NonNullExpressionExpressionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            NonNullExpressionExpressionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            NonNullExpressionExpressionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             NonNullExpressionExpressionNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -13365,6 +13360,439 @@ impl ::semmetree_core::render::Render for AsExpressionTypeNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = ExtendsClauseValueNodeSlotRecord)]
+pub enum ExtendsClauseValueNodeSlot {
+    #[kind(kind::GENERIC_TYPE)]
+    GenericType(GenericTypeNode),
+    #[kind(kind::SUBSCRIPT_EXPRESSION)]
+    SubscriptExpression(SubscriptExpressionNode),
+    #[kind(kind::MEMBER_EXPRESSION)]
+    MemberExpression(MemberExpressionNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::NUMBER_HEX)]
+    NumberHex(NumberHexNode),
+    #[kind(kind::NUMBER_FLOAT_POINT)]
+    NumberFloatPoint(NumberFloatPointNode),
+    #[kind(kind::NUMBER_FLOAT_LEADING_POINT)]
+    NumberFloatLeadingPoint(NumberFloatLeadingPointNode),
+    #[kind(kind::NUMBER_FLOAT_SCIENTIFIC)]
+    NumberFloatScientific(NumberFloatScientificNode),
+    #[kind(kind::NUMBER_LEGACY_OCTAL)]
+    NumberLegacyOctal(NumberLegacyOctalNode),
+    #[kind(kind::NUMBER_DECIMAL)]
+    NumberDecimal(NumberDecimalNode),
+    #[kind(kind::NUMBER_BINARY)]
+    NumberBinary(NumberBinaryNode),
+    #[kind(kind::NUMBER_OCTAL)]
+    NumberOctal(NumberOctalNode),
+    #[kind(kind::NUMBER_BIGINT_HEX)]
+    NumberBigintHex(NumberBigintHexNode),
+    #[kind(kind::NUMBER_BIGINT_BINARY)]
+    NumberBigintBinary(NumberBigintBinaryNode),
+    #[kind(kind::NUMBER_BIGINT_OCTAL)]
+    NumberBigintOctal(NumberBigintOctalNode),
+    #[kind(kind::NUMBER_BIGINT_DECIMAL)]
+    NumberBigintDecimal(NumberBigintDecimalNode),
+    #[kind(kind::STRING_DOUBLE)]
+    StringDouble(StringDoubleNode),
+    #[kind(kind::STRING_SINGLE)]
+    StringSingle(StringSingleNode),
+    #[kind(kind::TEMPLATE_STRING)]
+    TemplateString(TemplateStringNode),
+    #[kind(kind::REGEX)]
+    Regex(RegexNode),
+    #[kind(kind::OBJECT)]
+    Object(ObjectNode),
+    #[kind(kind::ARRAY)]
+    Array(ArrayNode),
+    #[kind(kind::FUNCTION_EXPRESSION)]
+    FunctionExpression(Box<FunctionExpressionNode>),
+    #[kind(kind::GENERATOR_FUNCTION)]
+    GeneratorFunction(Box<GeneratorFunctionNode>),
+    #[kind(kind::CLASS)]
+    Class(ClassNode),
+    #[kind(kind::CALL_EXPRESSION_CALL)]
+    CallExpressionCall(CallExpressionCallNode),
+    #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
+    CallExpressionTemplateCall(CallExpressionTemplateCallNode),
+    #[kind(kind::CALL_EXPRESSION_MEMBER)]
+    CallExpressionMember(CallExpressionMemberNode),
+    #[kind(kind::NON_NULL_EXPRESSION)]
+    NonNullExpression(NonNullExpressionNode),
+    #[kind(kind::INSTANTIATION_EXPRESSION)]
+    InstantiationExpression(InstantiationExpressionNode),
+    #[kind(kind::NEW_EXPRESSION)]
+    NewExpression(NewExpressionNode),
+    #[kind(kind::UNDEFINED)]
+    #[node(edged)]
+    Undefined(::semmetree_core::options::Edges),
+    #[kind(kind::THIS)]
+    #[node(edged)]
+    This(::semmetree_core::options::Edges),
+    #[kind(kind::SUPER)]
+    #[node(edged)]
+    Super(::semmetree_core::options::Edges),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::semmetree_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::semmetree_core::options::Edges),
+    #[kind(kind::NULL)]
+    #[node(edged)]
+    Null(::semmetree_core::options::Edges),
+    #[kind(kind::META_PROPERTY_NEW_TARGET)]
+    #[node(edged)]
+    MetaPropertyNewTarget(::semmetree_core::options::Edges),
+    #[kind(kind::META_PROPERTY_IMPORT_META)]
+    #[node(edged)]
+    MetaPropertyImportMeta(::semmetree_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::semmetree_core::prepare::Prepare for ExtendsClauseValueNodeSlot {
+    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
+        match self {
+            ExtendsClauseValueNodeSlot::GenericType(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::SubscriptExpression(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::MemberExpression(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::Identifier(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberHex(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberFloatPoint(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberFloatLeadingPoint(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberFloatScientific(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberLegacyOctal(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberDecimal(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberBinary(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberOctal(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberBigintHex(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberBigintBinary(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberBigintOctal(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NumberBigintDecimal(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::StringDouble(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::StringSingle(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::TemplateString(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::Regex(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::Object(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::Array(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::FunctionExpression(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::GeneratorFunction(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::Class(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::CallExpressionCall(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::CallExpressionTemplateCall(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::CallExpressionMember(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NonNullExpression(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::InstantiationExpression(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::NewExpression(t) => t.prepare(ctx),
+            ExtendsClauseValueNodeSlot::Undefined(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::This(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::Super(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::True(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::False(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::Null(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::MetaPropertyNewTarget(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::MetaPropertyImportMeta(_) => Ok(()),
+            ExtendsClauseValueNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
+        match self {
+            ExtendsClauseValueNodeSlot::GenericType(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::SubscriptExpression(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::MemberExpression(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::Identifier(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberHex(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberFloatPoint(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberFloatLeadingPoint(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberFloatScientific(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberLegacyOctal(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberDecimal(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberBinary(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberOctal(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberBigintHex(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberBigintBinary(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberBigintOctal(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NumberBigintDecimal(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::StringDouble(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::StringSingle(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::TemplateString(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::Regex(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::Object(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::Array(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::FunctionExpression(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::GeneratorFunction(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::Class(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::CallExpressionCall(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::CallExpressionTemplateCall(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::CallExpressionMember(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NonNullExpression(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::InstantiationExpression(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::NewExpression(t) => t.gap_edges(),
+            ExtendsClauseValueNodeSlot::Undefined(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::This(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::Super(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::True(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::False(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::Null(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::MetaPropertyNewTarget(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::MetaPropertyImportMeta(edges) => Some(edges),
+            ExtendsClauseValueNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
+        match self {
+            ExtendsClauseValueNodeSlot::GenericType(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::SubscriptExpression(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::MemberExpression(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::Identifier(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberHex(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberFloatPoint(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberFloatLeadingPoint(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberFloatScientific(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberLegacyOctal(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberDecimal(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberBinary(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberOctal(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberBigintHex(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberBigintBinary(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberBigintOctal(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NumberBigintDecimal(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::StringDouble(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::StringSingle(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::TemplateString(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::Regex(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::Object(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::Array(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::FunctionExpression(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::GeneratorFunction(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::Class(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::CallExpressionCall(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::CallExpressionTemplateCall(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::CallExpressionMember(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NonNullExpression(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::InstantiationExpression(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::NewExpression(t) => t.source_coordinate(),
+            ExtendsClauseValueNodeSlot::Undefined(_) => None,
+            ExtendsClauseValueNodeSlot::This(_) => None,
+            ExtendsClauseValueNodeSlot::Super(_) => None,
+            ExtendsClauseValueNodeSlot::True(_) => None,
+            ExtendsClauseValueNodeSlot::False(_) => None,
+            ExtendsClauseValueNodeSlot::Null(_) => None,
+            ExtendsClauseValueNodeSlot::MetaPropertyNewTarget(_) => None,
+            ExtendsClauseValueNodeSlot::MetaPropertyImportMeta(_) => None,
+            ExtendsClauseValueNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
+        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
+        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::semmetree_core::view::KindOf for ExtendsClauseValueNodeSlot {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::SubscriptExpression(inner) => inner.kind_in(kinds),
+            Self::MemberExpression(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::NumberHex(inner) => inner.kind_in(kinds),
+            Self::NumberFloatPoint(inner) => inner.kind_in(kinds),
+            Self::NumberFloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::NumberFloatScientific(inner) => inner.kind_in(kinds),
+            Self::NumberLegacyOctal(inner) => inner.kind_in(kinds),
+            Self::NumberDecimal(inner) => inner.kind_in(kinds),
+            Self::NumberBinary(inner) => inner.kind_in(kinds),
+            Self::NumberOctal(inner) => inner.kind_in(kinds),
+            Self::NumberBigintHex(inner) => inner.kind_in(kinds),
+            Self::NumberBigintBinary(inner) => inner.kind_in(kinds),
+            Self::NumberBigintOctal(inner) => inner.kind_in(kinds),
+            Self::NumberBigintDecimal(inner) => inner.kind_in(kinds),
+            Self::StringDouble(inner) => inner.kind_in(kinds),
+            Self::StringSingle(inner) => inner.kind_in(kinds),
+            Self::TemplateString(inner) => inner.kind_in(kinds),
+            Self::Regex(inner) => inner.kind_in(kinds),
+            Self::Object(inner) => inner.kind_in(kinds),
+            Self::Array(inner) => inner.kind_in(kinds),
+            Self::FunctionExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorFunction(inner) => inner.kind_in(kinds),
+            Self::Class(inner) => inner.kind_in(kinds),
+            Self::CallExpressionCall(inner) => inner.kind_in(kinds),
+            Self::CallExpressionTemplateCall(inner) => inner.kind_in(kinds),
+            Self::CallExpressionMember(inner) => inner.kind_in(kinds),
+            Self::NonNullExpression(inner) => inner.kind_in(kinds),
+            Self::InstantiationExpression(inner) => inner.kind_in(kinds),
+            Self::NewExpression(inner) => inner.kind_in(kinds),
+            Self::Undefined(_) => [::semmetree_core::types::KindId(117)].iter().any(|k| kinds.contains(k)),
+            Self::This(_) => [::semmetree_core::types::KindId(284)].iter().any(|k| kinds.contains(k)),
+            Self::Super(_) => [::semmetree_core::types::KindId(285)].iter().any(|k| kinds.contains(k)),
+            Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
+            Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for ExtendsClauseValueNodeSlot {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            ExtendsClauseValueNodeSlot::GenericType(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::SubscriptExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::MemberExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::Identifier(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberHex(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberFloatPoint(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberFloatLeadingPoint(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberFloatScientific(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberLegacyOctal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberDecimal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberBinary(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberOctal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberBigintHex(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberBigintBinary(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberBigintOctal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NumberBigintDecimal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::StringDouble(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::StringSingle(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::TemplateString(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::Regex(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::Object(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::Array(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
+            ExtendsClauseValueNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
+            ExtendsClauseValueNodeSlot::Class(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::CallExpressionCall(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::CallExpressionMember(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NonNullExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::InstantiationExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::NewExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlot::Undefined(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(117), edges, w, render_undefined),
+            ExtendsClauseValueNodeSlot::This(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(284), edges, w, render_this),
+            ExtendsClauseValueNodeSlot::Super(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(285), edges, w, render_super),
+            ExtendsClauseValueNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
+            ExtendsClauseValueNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
+            ExtendsClauseValueNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
+            ExtendsClauseValueNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ExtendsClauseValueNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
+            ExtendsClauseValueNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::semmetree_core::records_codec! {
+impl ::semmetree_core::view::KindOf for ExtendsClauseValueNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::SubscriptExpression(inner) => inner.kind_in(kinds),
+            Self::MemberExpression(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::NumberHex(inner) => inner.kind_in(kinds),
+            Self::NumberFloatPoint(inner) => inner.kind_in(kinds),
+            Self::NumberFloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::NumberFloatScientific(inner) => inner.kind_in(kinds),
+            Self::NumberLegacyOctal(inner) => inner.kind_in(kinds),
+            Self::NumberDecimal(inner) => inner.kind_in(kinds),
+            Self::NumberBinary(inner) => inner.kind_in(kinds),
+            Self::NumberOctal(inner) => inner.kind_in(kinds),
+            Self::NumberBigintHex(inner) => inner.kind_in(kinds),
+            Self::NumberBigintBinary(inner) => inner.kind_in(kinds),
+            Self::NumberBigintOctal(inner) => inner.kind_in(kinds),
+            Self::NumberBigintDecimal(inner) => inner.kind_in(kinds),
+            Self::StringDouble(inner) => inner.kind_in(kinds),
+            Self::StringSingle(inner) => inner.kind_in(kinds),
+            Self::TemplateString(inner) => inner.kind_in(kinds),
+            Self::Regex(inner) => inner.kind_in(kinds),
+            Self::Object(inner) => inner.kind_in(kinds),
+            Self::Array(inner) => inner.kind_in(kinds),
+            Self::FunctionExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorFunction(inner) => inner.kind_in(kinds),
+            Self::Class(inner) => inner.kind_in(kinds),
+            Self::CallExpressionCall(inner) => inner.kind_in(kinds),
+            Self::CallExpressionTemplateCall(inner) => inner.kind_in(kinds),
+            Self::CallExpressionMember(inner) => inner.kind_in(kinds),
+            Self::NonNullExpression(inner) => inner.kind_in(kinds),
+            Self::InstantiationExpression(inner) => inner.kind_in(kinds),
+            Self::NewExpression(inner) => inner.kind_in(kinds),
+            Self::Undefined(_) => [::semmetree_core::types::KindId(117)].iter().any(|k| kinds.contains(k)),
+            Self::This(_) => [::semmetree_core::types::KindId(284)].iter().any(|k| kinds.contains(k)),
+            Self::Super(_) => [::semmetree_core::types::KindId(285)].iter().any(|k| kinds.contains(k)),
+            Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
+            Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for ExtendsClauseValueNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            ExtendsClauseValueNodeSlotRecord::GenericType(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::SubscriptExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::MemberExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::Identifier(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberHex(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberFloatPoint(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberFloatLeadingPoint(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberFloatScientific(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberLegacyOctal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberDecimal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberBinary(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberOctal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberBigintHex(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberBigintBinary(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberBigintOctal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NumberBigintDecimal(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::StringDouble(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::StringSingle(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::TemplateString(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::Regex(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::Object(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::Array(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::FunctionExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::GeneratorFunction(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::Class(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::CallExpressionCall(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::CallExpressionTemplateCall(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::CallExpressionMember(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NonNullExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::InstantiationExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::NewExpression(inner) => inner.render(w),
+            ExtendsClauseValueNodeSlotRecord::Undefined(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(117), edges, w, render_undefined),
+            ExtendsClauseValueNodeSlotRecord::This(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(284), edges, w, render_this),
+            ExtendsClauseValueNodeSlotRecord::Super(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(285), edges, w, render_super),
+            ExtendsClauseValueNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
+            ExtendsClauseValueNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
+            ExtendsClauseValueNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
+            ExtendsClauseValueNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            ExtendsClauseValueNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
+            ExtendsClauseValueNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AmbientDeclarationContentNodeSlotRecord)]
 pub enum AmbientDeclarationContentNodeSlot {
     #[kind(kind::FUNCTION_DECLARATION)]
@@ -13380,7 +13808,7 @@ pub enum AmbientDeclarationContentNodeSlot {
     #[kind(kind::FUNCTION_SIGNATURE)]
     FunctionSignature(Box<FunctionSignatureNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::MODULE)]
     Module(ModuleNode),
     #[kind(kind::INTERNAL_MODULE)]
@@ -13496,7 +13924,7 @@ impl ::semmetree_core::render::Render for AmbientDeclarationContentNodeSlot {
             AmbientDeclarationContentNodeSlot::LexicalDeclaration(inner) => inner.render(w),
             AmbientDeclarationContentNodeSlot::VariableDeclaration(inner) => inner.render(w),
             AmbientDeclarationContentNodeSlot::FunctionSignature(inner) => inner.as_ref().render(w),
-            AmbientDeclarationContentNodeSlot::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+            AmbientDeclarationContentNodeSlot::AbstractClassDeclaration(inner) => inner.render(w),
             AmbientDeclarationContentNodeSlot::Module(inner) => inner.render(w),
             AmbientDeclarationContentNodeSlot::InternalModule(inner) => inner.render(w),
             AmbientDeclarationContentNodeSlot::TypeAliasDeclaration(inner) => inner.as_ref().render(w),
@@ -16063,9 +16491,9 @@ pub enum ModuleBlockStatementsNodeSlot {
     #[kind(kind::EXPORT_DECLARATION_ALL)]
     ExportDeclarationAll(ExportDeclarationAllNode),
     #[kind(kind::EXPORT_ASSIGNMENT_DEFAULT)]
-    ExportAssignmentDefault(ExportAssignmentDefaultNode),
+    ExportAssignmentDefault(Box<ExportAssignmentDefaultNode>),
     #[kind(kind::EXPORT_ASSIGNMENT_EQUALS)]
-    ExportAssignmentEquals(ExportAssignmentEqualsNode),
+    ExportAssignmentEquals(Box<ExportAssignmentEqualsNode>),
     #[kind(kind::EXPORTED_DECLARATION_PLAIN)]
     ExportedDeclarationPlain(Box<ExportedDeclarationPlainNode>),
     #[kind(kind::EXPORTED_DECLARATION_DEFAULT)]
@@ -16077,7 +16505,7 @@ pub enum ModuleBlockStatementsNodeSlot {
     #[kind(kind::DEBUGGER_STATEMENT)]
     DebuggerStatement(DebuggerStatementNode),
     #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
+    ExpressionStatement(Box<ExpressionStatementNode>),
     #[kind(kind::FUNCTION_DECLARATION)]
     FunctionDeclaration(Box<FunctionDeclarationNode>),
     #[kind(kind::GENERATOR_FUNCTION_DECLARATION)]
@@ -16093,7 +16521,7 @@ pub enum ModuleBlockStatementsNodeSlot {
     #[kind(kind::FUNCTION_SIGNATURE)]
     FunctionSignature(Box<FunctionSignatureNode>),
     #[kind(kind::ABSTRACT_CLASS_DECLARATION)]
-    AbstractClassDeclaration(Box<AbstractClassDeclarationNode>),
+    AbstractClassDeclaration(AbstractClassDeclarationNode),
     #[kind(kind::MODULE)]
     Module(ModuleNode),
     #[kind(kind::INTERNAL_MODULE)]
@@ -16109,7 +16537,7 @@ pub enum ModuleBlockStatementsNodeSlot {
     #[kind(kind::IMPORT_ALIAS_EXTERNAL_MODULE_REFERENCE)]
     ImportAliasExternalModuleReference(ImportAliasExternalModuleReferenceNode),
     #[kind(kind::AMBIENT_DECLARATION)]
-    AmbientDeclaration(AmbientDeclarationNode),
+    AmbientDeclaration(Box<AmbientDeclarationNode>),
     #[kind(kind::STATEMENT_BLOCK)]
     StatementBlock(StatementBlockNode),
     #[kind(kind::IF_STATEMENT)]
@@ -16133,9 +16561,9 @@ pub enum ModuleBlockStatementsNodeSlot {
     #[kind(kind::CONTINUE_STATEMENT)]
     ContinueStatement(ContinueStatementNode),
     #[kind(kind::RETURN_STATEMENT)]
-    ReturnStatement(ReturnStatementNode),
+    ReturnStatement(Box<ReturnStatementNode>),
     #[kind(kind::THROW_STATEMENT)]
-    ThrowStatement(ThrowStatementNode),
+    ThrowStatement(Box<ThrowStatementNode>),
     #[kind(kind::LABELED_STATEMENT)]
     LabeledStatement(LabeledStatementNode),
     #[kind(kind::GLOBAL_MODULE_DECLARATION)]
@@ -16356,14 +16784,14 @@ impl ::semmetree_core::render::Render for ModuleBlockStatementsNodeSlot {
             ModuleBlockStatementsNodeSlot::ExportDeclarationFrom(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::ExportDeclarationNamespace(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::ExportDeclarationAll(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::ExportAssignmentDefault(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::ExportAssignmentEquals(inner) => inner.render(w),
+            ModuleBlockStatementsNodeSlot::ExportAssignmentDefault(inner) => inner.as_ref().render(w),
+            ModuleBlockStatementsNodeSlot::ExportAssignmentEquals(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::ExportedDeclarationPlain(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::ExportedDeclarationDefault(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::ExportStatementNamespaceExport(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::ImportStatement(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::DebuggerStatement(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::ExpressionStatement(inner) => inner.render(w),
+            ModuleBlockStatementsNodeSlot::ExpressionStatement(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::FunctionDeclaration(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::GeneratorFunctionDeclaration(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::ClassDeclaration(inner) => inner.as_ref().render(w),
@@ -16371,7 +16799,7 @@ impl ::semmetree_core::render::Render for ModuleBlockStatementsNodeSlot {
             ModuleBlockStatementsNodeSlot::VariableDeclaration(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::UsingDeclaration(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::FunctionSignature(inner) => inner.as_ref().render(w),
-            ModuleBlockStatementsNodeSlot::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+            ModuleBlockStatementsNodeSlot::AbstractClassDeclaration(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::Module(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::InternalModule(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::TypeAliasDeclaration(inner) => inner.as_ref().render(w),
@@ -16379,7 +16807,7 @@ impl ::semmetree_core::render::Render for ModuleBlockStatementsNodeSlot {
             ModuleBlockStatementsNodeSlot::InterfaceDeclaration(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::ImportAliasEntityName(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::ImportAliasExternalModuleReference(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::AmbientDeclaration(inner) => inner.render(w),
+            ModuleBlockStatementsNodeSlot::AmbientDeclaration(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::StatementBlock(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::IfStatement(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::SwitchStatement(inner) => inner.render(w),
@@ -16391,8 +16819,8 @@ impl ::semmetree_core::render::Render for ModuleBlockStatementsNodeSlot {
             ModuleBlockStatementsNodeSlot::WithStatement(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::BreakStatement(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::ContinueStatement(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::ReturnStatement(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::ThrowStatement(inner) => inner.render(w),
+            ModuleBlockStatementsNodeSlot::ReturnStatement(inner) => inner.as_ref().render(w),
+            ModuleBlockStatementsNodeSlot::ThrowStatement(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::LabeledStatement(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::GlobalModuleDeclaration(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
@@ -16850,7 +17278,7 @@ pub enum BinaryExpressionInLeftNodeSlot {
     #[kind(kind::GENERATOR_FUNCTION)]
     GeneratorFunction(Box<GeneratorFunctionNode>),
     #[kind(kind::CLASS)]
-    Class(Box<ClassNode>),
+    Class(ClassNode),
     #[kind(kind::CALL_EXPRESSION_CALL)]
     CallExpressionCall(CallExpressionCallNode),
     #[kind(kind::CALL_EXPRESSION_TEMPLATE_CALL)]
@@ -17154,8 +17582,8 @@ impl ::semmetree_core::view::KindOf for BinaryExpressionInLeftNodeSlot {
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -17192,7 +17620,7 @@ impl ::semmetree_core::render::Render for BinaryExpressionInLeftNodeSlot {
             BinaryExpressionInLeftNodeSlot::Array(inner) => inner.render(w),
             BinaryExpressionInLeftNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
             BinaryExpressionInLeftNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            BinaryExpressionInLeftNodeSlot::Class(inner) => inner.as_ref().render(w),
+            BinaryExpressionInLeftNodeSlot::Class(inner) => inner.render(w),
             BinaryExpressionInLeftNodeSlot::CallExpressionCall(inner) => inner.render(w),
             BinaryExpressionInLeftNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
             BinaryExpressionInLeftNodeSlot::CallExpressionMember(inner) => inner.render(w),
@@ -17216,8 +17644,8 @@ impl ::semmetree_core::render::Render for BinaryExpressionInLeftNodeSlot {
             BinaryExpressionInLeftNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             BinaryExpressionInLeftNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             BinaryExpressionInLeftNodeSlot::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            BinaryExpressionInLeftNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            BinaryExpressionInLeftNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            BinaryExpressionInLeftNodeSlot::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            BinaryExpressionInLeftNodeSlot::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             BinaryExpressionInLeftNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -17279,8 +17707,8 @@ impl ::semmetree_core::view::KindOf for BinaryExpressionInLeftNodeSlotRecord<'_>
             Self::True(_) => [::semmetree_core::types::KindId(286)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(140)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -17341,8 +17769,8 @@ impl ::semmetree_core::render::Render for BinaryExpressionInLeftNodeSlotRecord<'
             BinaryExpressionInLeftNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(286), edges, w, render_true),
             BinaryExpressionInLeftNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(287), edges, w, render_false),
             BinaryExpressionInLeftNodeSlotRecord::Null(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(288), edges, w, render_null),
-            BinaryExpressionInLeftNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            BinaryExpressionInLeftNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            BinaryExpressionInLeftNodeSlotRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            BinaryExpressionInLeftNodeSlotRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             BinaryExpressionInLeftNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -18504,7 +18932,7 @@ pub enum ObjectPatternPropertiesItemNodeSlot {
     #[kind(kind::REST_PATTERN)]
     RestPattern(RestPatternNode),
     #[kind(kind::OBJECT_ASSIGNMENT_PATTERN)]
-    ObjectAssignmentPattern(ObjectAssignmentPatternNode),
+    ObjectAssignmentPattern(Box<ObjectAssignmentPatternNode>),
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[node(verbatim)]
@@ -18564,7 +18992,7 @@ impl ::semmetree_core::render::Render for ObjectPatternPropertiesItemNodeSlot {
         match self {
             ObjectPatternPropertiesItemNodeSlot::PairPattern(inner) => inner.as_ref().render(w),
             ObjectPatternPropertiesItemNodeSlot::RestPattern(inner) => inner.render(w),
-            ObjectPatternPropertiesItemNodeSlot::ObjectAssignmentPattern(inner) => inner.render(w),
+            ObjectPatternPropertiesItemNodeSlot::ObjectAssignmentPattern(inner) => inner.as_ref().render(w),
             ObjectPatternPropertiesItemNodeSlot::Identifier(inner) => inner.render(w),
             ObjectPatternPropertiesItemNodeSlot::Verbatim(inner) => inner.render(w),
         }
@@ -22691,7 +23119,7 @@ pub struct ClassNode {
     pub type_parameters: Option<::semmetree_core::SlotValue<TypeParametersNode>>,
     #[wire(key = "_heritage")]
     #[slot(number = 3, field = field::HERITAGE, word = 5)]
-    pub heritage: Option<::semmetree_core::SlotValue<ClassHeritageNode>>,
+    pub heritage: Option<::semmetree_core::SlotValue<Box<ClassHeritageNode>>>,
     #[wire(key = "_body")]
     #[slot(number = 4, field = field::BODY, word = 6)]
     pub body: ::semmetree_core::SlotValue<ClassBodyNode>,
@@ -22889,7 +23317,7 @@ pub struct ClassHeritageNode {
     height: u16,
     #[wire(key = "_content")]
     #[slot(number = 0, word = 2)]
-    pub content: ::semmetree_core::SlotValue<ClassHeritageContentNodeSlot>,
+    pub content: ::semmetree_core::SlotValue<Box<ClassHeritageContentNodeSlot>>,
 }
 
 impl ::semmetree_core::view::KindOf for ClassHeritageNode {
@@ -26723,22 +27151,16 @@ fn prepare_instantiation_expression<N: InstantiationExpressionPrepare + ?Sized>(
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::EXTENDS_CLAUSE, layout = [kind::EXTENDS_KEYWORD], words = 3, order = [types], edges =([token(kind::EXTENDS_KEYWORD)], [slot(types)]), fields = ExtendsClauseFields, prepare = ExtendsClausePrepare, view = ExtendsClauseNodeRecord, prepare_fn = prepare_extends_clause)]
+#[node(kind = kind::EXTENDS_CLAUSE, layout = [kind::EXTENDS_KEYWORD], words = 3, order = [value], edges =([token(kind::EXTENDS_KEYWORD)], [slot(value)]), fields = ExtendsClauseFields, prepare = ExtendsClausePrepare, view = ExtendsClauseNodeRecord, prepare_fn = prepare_extends_clause)]
 pub struct ExtendsClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_types")]
-    #[slot(number = 0, field = field::TYPES, separator = kind::COMMA, word = 2, run, seated)]
-    pub types: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<ExtendsClauseSingleNode>>,
-    #[wire(key = "_types_separator_space_before")]
-    #[space(slot = 2, side = before, site = options::SITE_EXTENDS_CLAUSE_TYPES_SEPARATOR_SPACE_BEFORE)]
-    pub types_separator_space_before: Option<KindId>,
-    #[wire(key = "_types_separator_space_after")]
-    #[space(slot = 2, side = after, site = options::SITE_EXTENDS_CLAUSE_TYPES_SEPARATOR_SPACE_AFTER)]
-    pub types_separator_space_after: Option<KindId>,
+    #[wire(key = "_value")]
+    #[slot(number = 0, field = field::VALUE, word = 2)]
+    pub value: ::semmetree_core::SlotValue<Box<ExtendsClauseValueNodeSlot>>,
 }
 
 impl ::semmetree_core::view::KindOf for ExtendsClauseNode {
@@ -26801,93 +27223,7 @@ fn prepare_extends_clause<N: ExtendsClausePrepare + ?Sized>(node: &mut N, overla
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(312), (None, None), ctx);
-    {
-        let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types");
-        ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref());
-    }
-    ::semmetree_core::prepare::SeatSlot::fill_seats(&mut parts.types, overlay, options::SEATS_EXTENDS_CLAUSE_TYPES, ctx);
-    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::_EXTENDS_CLAUSE_SINGLE, words = 4, order = [value, type_arguments], edges =([slot(value)], [slot(type_arguments), slot(value)]), fields = ExtendsClauseSingleFields, prepare = ExtendsClauseSinglePrepare, view = ExtendsClauseSingleNodeRecord, prepare_fn = prepare_extends_clause_single)]
-pub struct ExtendsClauseSingleNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_value")]
-    #[slot(number = 0, field = field::VALUE, word = 2)]
-    pub value: ::semmetree_core::SlotValue<ExpressionNode>,
-    #[wire(key = "_type_arguments")]
-    #[slot(number = 1, field = field::TYPE_ARGUMENTS, word = 3)]
-    pub type_arguments: Option<::semmetree_core::SlotValue<TypeArgumentsNode>>,
-}
-
-impl ::semmetree_core::view::KindOf for ExtendsClauseSingleNode {
-    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(313)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::semmetree_core::options::Edged for ExtendsClauseSingleNode {
-    fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(313)
-    }
-    fn edges(&self) -> &::semmetree_core::options::Edges {
-        self.layout.edges()
-    }
-    fn edges_mut(&mut self) -> &mut ::semmetree_core::options::Edges {
-        self.layout.edges_mut()
-    }
-}
-
-impl ::semmetree_core::render::Render for ExtendsClauseSingleNode {
-    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(313)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_extends_clause_single(self, w))
-    }
-}
-
-::semmetree_core::records_codec! {
-impl ::semmetree_core::view::KindOf for ExtendsClauseSingleNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(313)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::semmetree_core::render::Render for ExtendsClauseSingleNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ExtendsClauseSingleFields::layout(self), Some(::semmetree_core::types::KindId(313)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_extends_clause_single(self, w))
-    }
-}
-}
-
-impl ::semmetree_core::prepare::Prepare for ExtendsClauseSingleNode {
-    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
-        prepare_extends_clause_single(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
-        ::semmetree_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
-        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
-        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_extends_clause_single<N: ExtendsClauseSinglePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(313), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
-    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     Ok(())
 }
 
@@ -26912,13 +27248,13 @@ pub struct ImplementsClauseNode {
 
 impl ::semmetree_core::view::KindOf for ImplementsClauseNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(314)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(313)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImplementsClauseNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(314)
+        ::semmetree_core::types::KindId(313)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -26930,20 +27266,20 @@ impl ::semmetree_core::options::Edged for ImplementsClauseNode {
 
 impl ::semmetree_core::render::Render for ImplementsClauseNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(314)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_implements_clause(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(313)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_implements_clause(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImplementsClauseNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(314)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(313)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImplementsClauseNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImplementsClauseFields::layout(self), Some(::semmetree_core::types::KindId(314)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_implements_clause(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImplementsClauseFields::layout(self), Some(::semmetree_core::types::KindId(313)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_implements_clause(self, w))
     }
 }
 }
@@ -26969,7 +27305,7 @@ impl ::semmetree_core::prepare::Prepare for ImplementsClauseNode {
 fn prepare_implements_clause<N: ImplementsClausePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(314), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(313), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_type");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.type_, overlay, slot.as_deref());
@@ -26994,13 +27330,13 @@ pub struct AmbientDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for AmbientDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(315)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(314)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for AmbientDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(315)
+        ::semmetree_core::types::KindId(314)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27012,20 +27348,20 @@ impl ::semmetree_core::options::Edged for AmbientDeclarationNode {
 
 impl ::semmetree_core::render::Render for AmbientDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(315)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_ambient_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(314)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_ambient_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for AmbientDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(315)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(314)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for AmbientDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(AmbientDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(315)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_ambient_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(AmbientDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(314)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_ambient_declaration(self, w))
     }
 }
 }
@@ -27051,7 +27387,7 @@ impl ::semmetree_core::prepare::Prepare for AmbientDeclarationNode {
 fn prepare_ambient_declaration<N: AmbientDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(315), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(314), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     Ok(())
 }
@@ -27086,13 +27422,13 @@ pub struct AbstractClassDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for AbstractClassDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(316)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(315)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for AbstractClassDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(316)
+        ::semmetree_core::types::KindId(315)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27104,20 +27440,20 @@ impl ::semmetree_core::options::Edged for AbstractClassDeclarationNode {
 
 impl ::semmetree_core::render::Render for AbstractClassDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(316)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_abstract_class_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(315)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_abstract_class_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for AbstractClassDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(316)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(315)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for AbstractClassDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(AbstractClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(316)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_abstract_class_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(AbstractClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(315)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_abstract_class_declaration(self, w))
     }
 }
 }
@@ -27143,7 +27479,7 @@ impl ::semmetree_core::prepare::Prepare for AbstractClassDeclarationNode {
 fn prepare_abstract_class_declaration<N: AbstractClassDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(316), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(315), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
@@ -27175,13 +27511,13 @@ pub struct ModuleNode {
 
 impl ::semmetree_core::view::KindOf for ModuleNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(317)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(316)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ModuleNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(317)
+        ::semmetree_core::types::KindId(316)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27193,20 +27529,20 @@ impl ::semmetree_core::options::Edged for ModuleNode {
 
 impl ::semmetree_core::render::Render for ModuleNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(317)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(316)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ModuleNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(317)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(316)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ModuleNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ModuleFields::layout(self), Some(::semmetree_core::types::KindId(317)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ModuleFields::layout(self), Some(::semmetree_core::types::KindId(316)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module(self, w))
     }
 }
 }
@@ -27232,7 +27568,7 @@ impl ::semmetree_core::prepare::Prepare for ModuleNode {
 fn prepare_module<N: ModulePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(317), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(316), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
@@ -27256,13 +27592,13 @@ pub struct InternalModuleNode {
 
 impl ::semmetree_core::view::KindOf for InternalModuleNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(318)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(317)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for InternalModuleNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(318)
+        ::semmetree_core::types::KindId(317)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27274,20 +27610,20 @@ impl ::semmetree_core::options::Edged for InternalModuleNode {
 
 impl ::semmetree_core::render::Render for InternalModuleNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(318)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_internal_module(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(317)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_internal_module(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for InternalModuleNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(318)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(317)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for InternalModuleNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(InternalModuleFields::layout(self), Some(::semmetree_core::types::KindId(318)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_internal_module(self, w))
+        ::semmetree_core::arena::RecordLayout::render(InternalModuleFields::layout(self), Some(::semmetree_core::types::KindId(317)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_internal_module(self, w))
     }
 }
 }
@@ -27313,7 +27649,7 @@ impl ::semmetree_core::prepare::Prepare for InternalModuleNode {
 fn prepare_internal_module<N: InternalModulePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(318), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(317), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
@@ -27343,13 +27679,13 @@ pub struct InterfaceDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for InterfaceDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(322)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(321)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for InterfaceDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(322)
+        ::semmetree_core::types::KindId(321)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27361,20 +27697,20 @@ impl ::semmetree_core::options::Edged for InterfaceDeclarationNode {
 
 impl ::semmetree_core::render::Render for InterfaceDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(322)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_interface_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(321)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_interface_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for InterfaceDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(322)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(321)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for InterfaceDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(InterfaceDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(322)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_interface_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(InterfaceDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(321)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_interface_declaration(self, w))
     }
 }
 }
@@ -27400,7 +27736,7 @@ impl ::semmetree_core::prepare::Prepare for InterfaceDeclarationNode {
 fn prepare_interface_declaration<N: InterfaceDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(322), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(321), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.extends_type_clause, overlay, ctx)?;
@@ -27429,13 +27765,13 @@ pub struct ExtendsTypeClauseNode {
 
 impl ::semmetree_core::view::KindOf for ExtendsTypeClauseNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(323)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(322)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ExtendsTypeClauseNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(323)
+        ::semmetree_core::types::KindId(322)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27447,20 +27783,20 @@ impl ::semmetree_core::options::Edged for ExtendsTypeClauseNode {
 
 impl ::semmetree_core::render::Render for ExtendsTypeClauseNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(323)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_extends_type_clause(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(322)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_extends_type_clause(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ExtendsTypeClauseNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(323)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(322)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ExtendsTypeClauseNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ExtendsTypeClauseFields::layout(self), Some(::semmetree_core::types::KindId(323)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_extends_type_clause(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ExtendsTypeClauseFields::layout(self), Some(::semmetree_core::types::KindId(322)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_extends_type_clause(self, w))
     }
 }
 }
@@ -27486,7 +27822,7 @@ impl ::semmetree_core::prepare::Prepare for ExtendsTypeClauseNode {
 fn prepare_extends_type_clause<N: ExtendsTypeClausePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(323), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(322), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_type");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.type_, overlay, slot.as_deref());
@@ -27517,13 +27853,13 @@ pub struct EnumDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for EnumDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(323)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for EnumDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(324)
+        ::semmetree_core::types::KindId(323)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27535,20 +27871,20 @@ impl ::semmetree_core::options::Edged for EnumDeclarationNode {
 
 impl ::semmetree_core::render::Render for EnumDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(323)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for EnumDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(323)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for EnumDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(EnumDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(EnumDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(323)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_declaration(self, w))
     }
 }
 }
@@ -27574,7 +27910,7 @@ impl ::semmetree_core::prepare::Prepare for EnumDeclarationNode {
 fn prepare_enum_declaration<N: EnumDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(324), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(323), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
@@ -27595,13 +27931,13 @@ pub struct EnumBodyNode {
 
 impl ::semmetree_core::view::KindOf for EnumBodyNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for EnumBodyNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(325)
+        ::semmetree_core::types::KindId(324)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27613,20 +27949,20 @@ impl ::semmetree_core::options::Edged for EnumBodyNode {
 
 impl ::semmetree_core::render::Render for EnumBodyNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for EnumBodyNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for EnumBodyNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(EnumBodyFields::layout(self), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body(self, w))
+        ::semmetree_core::arena::RecordLayout::render(EnumBodyFields::layout(self), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body(self, w))
     }
 }
 }
@@ -27652,7 +27988,7 @@ impl ::semmetree_core::prepare::Prepare for EnumBodyNode {
 fn prepare_enum_body<N: EnumBodyPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(325), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(324), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
 }
@@ -27675,13 +28011,13 @@ pub struct EnumAssignmentNode {
 
 impl ::semmetree_core::view::KindOf for EnumAssignmentNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(326)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for EnumAssignmentNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(326)
+        ::semmetree_core::types::KindId(325)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27693,20 +28029,20 @@ impl ::semmetree_core::options::Edged for EnumAssignmentNode {
 
 impl ::semmetree_core::render::Render for EnumAssignmentNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(326)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_assignment(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_assignment(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for EnumAssignmentNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(326)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for EnumAssignmentNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(EnumAssignmentFields::layout(self), Some(::semmetree_core::types::KindId(326)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_assignment(self, w))
+        ::semmetree_core::arena::RecordLayout::render(EnumAssignmentFields::layout(self), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_assignment(self, w))
     }
 }
 }
@@ -27732,7 +28068,7 @@ impl ::semmetree_core::prepare::Prepare for EnumAssignmentNode {
 fn prepare_enum_assignment<N: EnumAssignmentPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(326), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(325), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     Ok(())
@@ -27762,13 +28098,13 @@ pub struct TypeAliasDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for TypeAliasDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(327)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(326)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeAliasDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(327)
+        ::semmetree_core::types::KindId(326)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27780,20 +28116,20 @@ impl ::semmetree_core::options::Edged for TypeAliasDeclarationNode {
 
 impl ::semmetree_core::render::Render for TypeAliasDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(327)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_alias_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(326)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_alias_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeAliasDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(327)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(326)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeAliasDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeAliasDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(327)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_alias_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeAliasDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(326)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_alias_declaration(self, w))
     }
 }
 }
@@ -27819,7 +28155,7 @@ impl ::semmetree_core::prepare::Prepare for TypeAliasDeclarationNode {
 fn prepare_type_alias_declaration<N: TypeAliasDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(327), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(326), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_TYPE_ALIAS_DECLARATION_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
@@ -27880,7 +28216,7 @@ pub enum OverrideModifierNode {
 
 impl ::semmetree_core::view::KindOf for OverrideModifierNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(328)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -27938,13 +28274,13 @@ pub struct RequiredParameterNode {
 
 impl ::semmetree_core::view::KindOf for RequiredParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for RequiredParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(330)
+        ::semmetree_core::types::KindId(329)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -27956,20 +28292,20 @@ impl ::semmetree_core::options::Edged for RequiredParameterNode {
 
 impl ::semmetree_core::render::Render for RequiredParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_required_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(329)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_required_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for RequiredParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for RequiredParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(RequiredParameterFields::layout(self), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_required_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(RequiredParameterFields::layout(self), Some(::semmetree_core::types::KindId(329)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_required_parameter(self, w))
     }
 }
 }
@@ -27995,7 +28331,7 @@ impl ::semmetree_core::prepare::Prepare for RequiredParameterNode {
 fn prepare_required_parameter<N: RequiredParameterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(330), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(329), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
@@ -28045,13 +28381,13 @@ pub struct OptionalParameterNode {
 
 impl ::semmetree_core::view::KindOf for OptionalParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(331)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for OptionalParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(331)
+        ::semmetree_core::types::KindId(330)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28063,20 +28399,20 @@ impl ::semmetree_core::options::Edged for OptionalParameterNode {
 
 impl ::semmetree_core::render::Render for OptionalParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(331)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for OptionalParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(331)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for OptionalParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(OptionalParameterFields::layout(self), Some(::semmetree_core::types::KindId(331)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(OptionalParameterFields::layout(self), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_parameter(self, w))
     }
 }
 }
@@ -28102,7 +28438,7 @@ impl ::semmetree_core::prepare::Prepare for OptionalParameterNode {
 fn prepare_optional_parameter<N: OptionalParameterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(331), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(330), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
@@ -28131,13 +28467,13 @@ pub struct TypeAnnotationNode {
 
 impl ::semmetree_core::view::KindOf for TypeAnnotationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(333)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(332)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeAnnotationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(333)
+        ::semmetree_core::types::KindId(332)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28149,20 +28485,20 @@ impl ::semmetree_core::options::Edged for TypeAnnotationNode {
 
 impl ::semmetree_core::render::Render for TypeAnnotationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(333)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_annotation(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(332)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_annotation(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeAnnotationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(333)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(332)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeAnnotationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeAnnotationFields::layout(self), Some(::semmetree_core::types::KindId(333)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_annotation(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeAnnotationFields::layout(self), Some(::semmetree_core::types::KindId(332)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_annotation(self, w))
     }
 }
 }
@@ -28188,7 +28524,7 @@ impl ::semmetree_core::prepare::Prepare for TypeAnnotationNode {
 fn prepare_type_annotation<N: TypeAnnotationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(333), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(332), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -28208,13 +28544,13 @@ pub struct AssertsNode {
 
 impl ::semmetree_core::view::KindOf for AssertsNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(333)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for AssertsNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(334)
+        ::semmetree_core::types::KindId(333)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28226,20 +28562,20 @@ impl ::semmetree_core::options::Edged for AssertsNode {
 
 impl ::semmetree_core::render::Render for AssertsNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(333)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for AssertsNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(333)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for AssertsNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(AssertsFields::layout(self), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts(self, w))
+        ::semmetree_core::arena::RecordLayout::render(AssertsFields::layout(self), Some(::semmetree_core::types::KindId(333)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts(self, w))
     }
 }
 }
@@ -28265,7 +28601,7 @@ impl ::semmetree_core::prepare::Prepare for AssertsNode {
 fn prepare_asserts<N: AssertsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(334), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(333), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     Ok(())
 }
@@ -28285,13 +28621,13 @@ pub struct AssertsAnnotationNode {
 
 impl ::semmetree_core::view::KindOf for AssertsAnnotationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(335)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for AssertsAnnotationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(335)
+        ::semmetree_core::types::KindId(334)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28303,20 +28639,20 @@ impl ::semmetree_core::options::Edged for AssertsAnnotationNode {
 
 impl ::semmetree_core::render::Render for AssertsAnnotationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(335)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts_annotation(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts_annotation(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for AssertsAnnotationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(335)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for AssertsAnnotationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(AssertsAnnotationFields::layout(self), Some(::semmetree_core::types::KindId(335)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts_annotation(self, w))
+        ::semmetree_core::arena::RecordLayout::render(AssertsAnnotationFields::layout(self), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_asserts_annotation(self, w))
     }
 }
 }
@@ -28342,7 +28678,7 @@ impl ::semmetree_core::prepare::Prepare for AssertsAnnotationNode {
 fn prepare_asserts_annotation<N: AssertsAnnotationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(335), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(334), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.asserts, overlay, ctx)?;
     Ok(())
 }
@@ -28365,13 +28701,13 @@ pub struct TupleParameterNode {
 
 impl ::semmetree_core::view::KindOf for TupleParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(336)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TupleParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(337)
+        ::semmetree_core::types::KindId(336)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28383,20 +28719,20 @@ impl ::semmetree_core::options::Edged for TupleParameterNode {
 
 impl ::semmetree_core::render::Render for TupleParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(336)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TupleParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(336)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TupleParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TupleParameterFields::layout(self), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TupleParameterFields::layout(self), Some(::semmetree_core::types::KindId(336)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_parameter(self, w))
     }
 }
 }
@@ -28422,7 +28758,7 @@ impl ::semmetree_core::prepare::Prepare for TupleParameterNode {
 fn prepare_tuple_parameter<N: TupleParameterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(337), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(336), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
@@ -28446,13 +28782,13 @@ pub struct OptionalTupleParameterNode {
 
 impl ::semmetree_core::view::KindOf for OptionalTupleParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(338)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for OptionalTupleParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(338)
+        ::semmetree_core::types::KindId(337)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28464,20 +28800,20 @@ impl ::semmetree_core::options::Edged for OptionalTupleParameterNode {
 
 impl ::semmetree_core::render::Render for OptionalTupleParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(338)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_tuple_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_tuple_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for OptionalTupleParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(338)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for OptionalTupleParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(OptionalTupleParameterFields::layout(self), Some(::semmetree_core::types::KindId(338)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_tuple_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(OptionalTupleParameterFields::layout(self), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_tuple_parameter(self, w))
     }
 }
 }
@@ -28503,7 +28839,7 @@ impl ::semmetree_core::prepare::Prepare for OptionalTupleParameterNode {
 fn prepare_optional_tuple_parameter<N: OptionalTupleParameterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(338), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(337), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
@@ -28524,13 +28860,13 @@ pub struct OptionalTypeNode {
 
 impl ::semmetree_core::view::KindOf for OptionalTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(339)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(338)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for OptionalTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(339)
+        ::semmetree_core::types::KindId(338)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28542,20 +28878,20 @@ impl ::semmetree_core::options::Edged for OptionalTypeNode {
 
 impl ::semmetree_core::render::Render for OptionalTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(339)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(338)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for OptionalTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(339)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(338)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for OptionalTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(OptionalTypeFields::layout(self), Some(::semmetree_core::types::KindId(339)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(OptionalTypeFields::layout(self), Some(::semmetree_core::types::KindId(338)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_optional_type(self, w))
     }
 }
 }
@@ -28581,7 +28917,7 @@ impl ::semmetree_core::prepare::Prepare for OptionalTypeNode {
 fn prepare_optional_type<N: OptionalTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(339), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(338), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -28601,13 +28937,13 @@ pub struct RestTypeNode {
 
 impl ::semmetree_core::view::KindOf for RestTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(340)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(339)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for RestTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(340)
+        ::semmetree_core::types::KindId(339)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28619,20 +28955,20 @@ impl ::semmetree_core::options::Edged for RestTypeNode {
 
 impl ::semmetree_core::render::Render for RestTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(340)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_rest_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(339)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_rest_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for RestTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(340)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(339)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for RestTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(RestTypeFields::layout(self), Some(::semmetree_core::types::KindId(340)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_rest_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(RestTypeFields::layout(self), Some(::semmetree_core::types::KindId(339)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_rest_type(self, w))
     }
 }
 }
@@ -28658,7 +28994,7 @@ impl ::semmetree_core::prepare::Prepare for RestTypeNode {
 fn prepare_rest_type<N: RestTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(340), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(339), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -28687,13 +29023,13 @@ pub struct ConstructorTypeNode {
 
 impl ::semmetree_core::view::KindOf for ConstructorTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(342)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(341)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ConstructorTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(342)
+        ::semmetree_core::types::KindId(341)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28705,20 +29041,20 @@ impl ::semmetree_core::options::Edged for ConstructorTypeNode {
 
 impl ::semmetree_core::render::Render for ConstructorTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(342)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(341)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ConstructorTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(342)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(341)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ConstructorTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ConstructorTypeFields::layout(self), Some(::semmetree_core::types::KindId(342)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ConstructorTypeFields::layout(self), Some(::semmetree_core::types::KindId(341)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_type(self, w))
     }
 }
 }
@@ -28744,7 +29080,7 @@ impl ::semmetree_core::prepare::Prepare for ConstructorTypeNode {
 fn prepare_constructor_type<N: ConstructorTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(342), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(341), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
@@ -28766,13 +29102,13 @@ pub struct TemplateTypeNode {
 
 impl ::semmetree_core::view::KindOf for TemplateTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(344)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(343)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TemplateTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(344)
+        ::semmetree_core::types::KindId(343)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28784,20 +29120,20 @@ impl ::semmetree_core::options::Edged for TemplateTypeNode {
 
 impl ::semmetree_core::render::Render for TemplateTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(344)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(343)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TemplateTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(344)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(343)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TemplateTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TemplateTypeFields::layout(self), Some(::semmetree_core::types::KindId(344)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TemplateTypeFields::layout(self), Some(::semmetree_core::types::KindId(343)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_type(self, w))
     }
 }
 }
@@ -28842,13 +29178,13 @@ pub struct TemplateLiteralTypeNode {
 
 impl ::semmetree_core::view::KindOf for TemplateLiteralTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(345)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(344)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TemplateLiteralTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(345)
+        ::semmetree_core::types::KindId(344)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28860,20 +29196,20 @@ impl ::semmetree_core::options::Edged for TemplateLiteralTypeNode {
 
 impl ::semmetree_core::render::Render for TemplateLiteralTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(345)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_literal_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(344)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_literal_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TemplateLiteralTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(345)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(344)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TemplateLiteralTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TemplateLiteralTypeFields::layout(self), Some(::semmetree_core::types::KindId(345)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_literal_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TemplateLiteralTypeFields::layout(self), Some(::semmetree_core::types::KindId(344)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_template_literal_type(self, w))
     }
 }
 }
@@ -28899,7 +29235,7 @@ impl ::semmetree_core::prepare::Prepare for TemplateLiteralTypeNode {
 fn prepare_template_literal_type<N: TemplateLiteralTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(345), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(344), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
@@ -28926,13 +29262,13 @@ pub struct InferTypeNode {
 
 impl ::semmetree_core::view::KindOf for InferTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(346)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(345)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for InferTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(346)
+        ::semmetree_core::types::KindId(345)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28944,20 +29280,20 @@ impl ::semmetree_core::options::Edged for InferTypeNode {
 
 impl ::semmetree_core::render::Render for InferTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(346)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_infer_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(345)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_infer_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for InferTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(346)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(345)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for InferTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(InferTypeFields::layout(self), Some(::semmetree_core::types::KindId(346)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_infer_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(InferTypeFields::layout(self), Some(::semmetree_core::types::KindId(345)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_infer_type(self, w))
     }
 }
 }
@@ -28983,7 +29319,7 @@ impl ::semmetree_core::prepare::Prepare for InferTypeNode {
 fn prepare_infer_type<N: InferTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(346), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(345), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.bounds, overlay, ctx)?;
     Ok(())
@@ -29013,13 +29349,13 @@ pub struct ConditionalTypeNode {
 
 impl ::semmetree_core::view::KindOf for ConditionalTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(347)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(346)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ConditionalTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(347)
+        ::semmetree_core::types::KindId(346)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29031,20 +29367,20 @@ impl ::semmetree_core::options::Edged for ConditionalTypeNode {
 
 impl ::semmetree_core::render::Render for ConditionalTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(347)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_conditional_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(346)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_conditional_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ConditionalTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(347)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(346)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ConditionalTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ConditionalTypeFields::layout(self), Some(::semmetree_core::types::KindId(347)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_conditional_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ConditionalTypeFields::layout(self), Some(::semmetree_core::types::KindId(346)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_conditional_type(self, w))
     }
 }
 }
@@ -29070,7 +29406,7 @@ impl ::semmetree_core::prepare::Prepare for ConditionalTypeNode {
 fn prepare_conditional_type<N: ConditionalTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(347), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(346), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.check_type, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.extends_type, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.consequence, overlay, ctx)?;
@@ -29096,13 +29432,13 @@ pub struct GenericTypeNode {
 
 impl ::semmetree_core::view::KindOf for GenericTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(348)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(347)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for GenericTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(348)
+        ::semmetree_core::types::KindId(347)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29114,20 +29450,20 @@ impl ::semmetree_core::options::Edged for GenericTypeNode {
 
 impl ::semmetree_core::render::Render for GenericTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(348)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_generic_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(347)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_generic_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for GenericTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(348)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(347)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for GenericTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(GenericTypeFields::layout(self), Some(::semmetree_core::types::KindId(348)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_generic_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(GenericTypeFields::layout(self), Some(::semmetree_core::types::KindId(347)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_generic_type(self, w))
     }
 }
 }
@@ -29153,7 +29489,7 @@ impl ::semmetree_core::prepare::Prepare for GenericTypeNode {
 fn prepare_generic_type<N: GenericTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(348), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(347), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     Ok(())
@@ -29177,13 +29513,13 @@ pub struct TypePredicateNode {
 
 impl ::semmetree_core::view::KindOf for TypePredicateNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(349)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(348)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypePredicateNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(349)
+        ::semmetree_core::types::KindId(348)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29195,20 +29531,20 @@ impl ::semmetree_core::options::Edged for TypePredicateNode {
 
 impl ::semmetree_core::render::Render for TypePredicateNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(349)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(348)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypePredicateNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(349)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(348)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypePredicateNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypePredicateFields::layout(self), Some(::semmetree_core::types::KindId(349)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypePredicateFields::layout(self), Some(::semmetree_core::types::KindId(348)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate(self, w))
     }
 }
 }
@@ -29234,7 +29570,7 @@ impl ::semmetree_core::prepare::Prepare for TypePredicateNode {
 fn prepare_type_predicate<N: TypePredicatePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(349), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(348), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
@@ -29255,13 +29591,13 @@ pub struct TypePredicateAnnotationNode {
 
 impl ::semmetree_core::view::KindOf for TypePredicateAnnotationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(350)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(349)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypePredicateAnnotationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(350)
+        ::semmetree_core::types::KindId(349)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29273,20 +29609,20 @@ impl ::semmetree_core::options::Edged for TypePredicateAnnotationNode {
 
 impl ::semmetree_core::render::Render for TypePredicateAnnotationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(350)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate_annotation(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(349)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate_annotation(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypePredicateAnnotationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(350)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(349)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypePredicateAnnotationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypePredicateAnnotationFields::layout(self), Some(::semmetree_core::types::KindId(350)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate_annotation(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypePredicateAnnotationFields::layout(self), Some(::semmetree_core::types::KindId(349)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_predicate_annotation(self, w))
     }
 }
 }
@@ -29312,7 +29648,7 @@ impl ::semmetree_core::prepare::Prepare for TypePredicateAnnotationNode {
 fn prepare_type_predicate_annotation<N: TypePredicateAnnotationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(350), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(349), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_predicate, overlay, ctx)?;
     Ok(())
 }
@@ -29338,13 +29674,13 @@ pub struct TypeQueryMemberExpressionNode {
 
 impl ::semmetree_core::view::KindOf for TypeQueryMemberExpressionNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(351)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(350)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeQueryMemberExpressionNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(351)
+        ::semmetree_core::types::KindId(350)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29356,20 +29692,20 @@ impl ::semmetree_core::options::Edged for TypeQueryMemberExpressionNode {
 
 impl ::semmetree_core::render::Render for TypeQueryMemberExpressionNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(351)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_member_expression(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(350)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_member_expression(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeQueryMemberExpressionNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(351)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(350)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeQueryMemberExpressionNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeQueryMemberExpressionFields::layout(self), Some(::semmetree_core::types::KindId(351)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_member_expression(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeQueryMemberExpressionFields::layout(self), Some(::semmetree_core::types::KindId(350)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_member_expression(self, w))
     }
 }
 }
@@ -29395,7 +29731,7 @@ impl ::semmetree_core::prepare::Prepare for TypeQueryMemberExpressionNode {
 fn prepare_type_query_member_expression<N: TypeQueryMemberExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(351), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(350), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.object, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.property, overlay, ctx)?;
@@ -29423,13 +29759,13 @@ pub struct TypeQuerySubscriptExpressionNode {
 
 impl ::semmetree_core::view::KindOf for TypeQuerySubscriptExpressionNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(352)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(351)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeQuerySubscriptExpressionNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(352)
+        ::semmetree_core::types::KindId(351)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29441,20 +29777,20 @@ impl ::semmetree_core::options::Edged for TypeQuerySubscriptExpressionNode {
 
 impl ::semmetree_core::render::Render for TypeQuerySubscriptExpressionNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(352)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_subscript_expression(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(351)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_subscript_expression(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeQuerySubscriptExpressionNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(352)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(351)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeQuerySubscriptExpressionNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeQuerySubscriptExpressionFields::layout(self), Some(::semmetree_core::types::KindId(352)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_subscript_expression(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeQuerySubscriptExpressionFields::layout(self), Some(::semmetree_core::types::KindId(351)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_subscript_expression(self, w))
     }
 }
 }
@@ -29480,7 +29816,7 @@ impl ::semmetree_core::prepare::Prepare for TypeQuerySubscriptExpressionNode {
 fn prepare_type_query_subscript_expression<N: TypeQuerySubscriptExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(352), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(351), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.object, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.index, overlay, ctx)?;
     Ok(())
@@ -29504,13 +29840,13 @@ pub struct TypeQueryInstantiationExpressionNode {
 
 impl ::semmetree_core::view::KindOf for TypeQueryInstantiationExpressionNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(353)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(352)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeQueryInstantiationExpressionNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(353)
+        ::semmetree_core::types::KindId(352)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29522,20 +29858,20 @@ impl ::semmetree_core::options::Edged for TypeQueryInstantiationExpressionNode {
 
 impl ::semmetree_core::render::Render for TypeQueryInstantiationExpressionNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(353)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_instantiation_expression(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(352)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_instantiation_expression(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeQueryInstantiationExpressionNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(353)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(352)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeQueryInstantiationExpressionNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeQueryInstantiationExpressionFields::layout(self), Some(::semmetree_core::types::KindId(353)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_instantiation_expression(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeQueryInstantiationExpressionFields::layout(self), Some(::semmetree_core::types::KindId(352)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query_instantiation_expression(self, w))
     }
 }
 }
@@ -29561,7 +29897,7 @@ impl ::semmetree_core::prepare::Prepare for TypeQueryInstantiationExpressionNode
 fn prepare_type_query_instantiation_expression<N: TypeQueryInstantiationExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(353), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(352), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.function, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     Ok(())
@@ -29582,13 +29918,13 @@ pub struct TypeQueryNode {
 
 impl ::semmetree_core::view::KindOf for TypeQueryNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(354)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(353)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeQueryNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(354)
+        ::semmetree_core::types::KindId(353)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29600,20 +29936,20 @@ impl ::semmetree_core::options::Edged for TypeQueryNode {
 
 impl ::semmetree_core::render::Render for TypeQueryNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(354)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(353)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeQueryNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(354)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(353)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeQueryNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeQueryFields::layout(self), Some(::semmetree_core::types::KindId(354)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeQueryFields::layout(self), Some(::semmetree_core::types::KindId(353)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_query(self, w))
     }
 }
 }
@@ -29639,7 +29975,7 @@ impl ::semmetree_core::prepare::Prepare for TypeQueryNode {
 fn prepare_type_query<N: TypeQueryPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(354), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(353), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.expression, overlay, ctx)?;
     Ok(())
 }
@@ -29659,13 +29995,13 @@ pub struct IndexTypeQueryNode {
 
 impl ::semmetree_core::view::KindOf for IndexTypeQueryNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(355)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(354)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for IndexTypeQueryNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(355)
+        ::semmetree_core::types::KindId(354)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29677,20 +30013,20 @@ impl ::semmetree_core::options::Edged for IndexTypeQueryNode {
 
 impl ::semmetree_core::render::Render for IndexTypeQueryNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(355)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_type_query(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(354)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_type_query(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for IndexTypeQueryNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(355)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(354)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for IndexTypeQueryNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(IndexTypeQueryFields::layout(self), Some(::semmetree_core::types::KindId(355)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_type_query(self, w))
+        ::semmetree_core::arena::RecordLayout::render(IndexTypeQueryFields::layout(self), Some(::semmetree_core::types::KindId(354)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_type_query(self, w))
     }
 }
 }
@@ -29716,7 +30052,7 @@ impl ::semmetree_core::prepare::Prepare for IndexTypeQueryNode {
 fn prepare_index_type_query<N: IndexTypeQueryPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(355), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(354), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -29739,13 +30075,13 @@ pub struct LookupTypeNode {
 
 impl ::semmetree_core::view::KindOf for LookupTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(356)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(355)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for LookupTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(356)
+        ::semmetree_core::types::KindId(355)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29757,20 +30093,20 @@ impl ::semmetree_core::options::Edged for LookupTypeNode {
 
 impl ::semmetree_core::render::Render for LookupTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(356)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_lookup_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(355)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_lookup_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for LookupTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(356)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(355)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for LookupTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(LookupTypeFields::layout(self), Some(::semmetree_core::types::KindId(356)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_lookup_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(LookupTypeFields::layout(self), Some(::semmetree_core::types::KindId(355)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_lookup_type(self, w))
     }
 }
 }
@@ -29796,7 +30132,7 @@ impl ::semmetree_core::prepare::Prepare for LookupTypeNode {
 fn prepare_lookup_type<N: LookupTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(356), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(355), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.object_type, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.index_type, overlay, ctx)?;
     Ok(())
@@ -29817,13 +30153,13 @@ pub struct LiteralTypeNode {
 
 impl ::semmetree_core::view::KindOf for LiteralTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(357)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(356)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for LiteralTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(357)
+        ::semmetree_core::types::KindId(356)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29835,20 +30171,20 @@ impl ::semmetree_core::options::Edged for LiteralTypeNode {
 
 impl ::semmetree_core::render::Render for LiteralTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(357)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(356)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for LiteralTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(357)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(356)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for LiteralTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(LiteralTypeFields::layout(self), Some(::semmetree_core::types::KindId(357)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(LiteralTypeFields::layout(self), Some(::semmetree_core::types::KindId(356)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type(self, w))
     }
 }
 }
@@ -29893,13 +30229,13 @@ pub struct ParenthesizedTypeNode {
 
 impl ::semmetree_core::view::KindOf for ParenthesizedTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(359)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(358)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ParenthesizedTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(359)
+        ::semmetree_core::types::KindId(358)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29911,20 +30247,20 @@ impl ::semmetree_core::options::Edged for ParenthesizedTypeNode {
 
 impl ::semmetree_core::render::Render for ParenthesizedTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(359)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(358)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ParenthesizedTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(359)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(358)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ParenthesizedTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ParenthesizedTypeFields::layout(self), Some(::semmetree_core::types::KindId(359)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ParenthesizedTypeFields::layout(self), Some(::semmetree_core::types::KindId(358)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_type(self, w))
     }
 }
 }
@@ -29950,7 +30286,7 @@ impl ::semmetree_core::prepare::Prepare for ParenthesizedTypeNode {
 fn prepare_parenthesized_type<N: ParenthesizedTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(359), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(358), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -30100,13 +30436,13 @@ pub struct TypeArgumentsNode {
 
 impl ::semmetree_core::view::KindOf for TypeArgumentsNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(361)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(360)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeArgumentsNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(361)
+        ::semmetree_core::types::KindId(360)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30118,20 +30454,20 @@ impl ::semmetree_core::options::Edged for TypeArgumentsNode {
 
 impl ::semmetree_core::render::Render for TypeArgumentsNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(361)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_arguments(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(360)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_arguments(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeArgumentsNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(361)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(360)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeArgumentsNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeArgumentsFields::layout(self), Some(::semmetree_core::types::KindId(361)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_arguments(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeArgumentsFields::layout(self), Some(::semmetree_core::types::KindId(360)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_arguments(self, w))
     }
 }
 }
@@ -30157,7 +30493,7 @@ impl ::semmetree_core::prepare::Prepare for TypeArgumentsNode {
 fn prepare_type_arguments<N: TypeArgumentsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(361), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(360), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.types, overlay, ctx)?;
     Ok(())
 }
@@ -30185,7 +30521,7 @@ impl ::semmetree_core::view::KindOf for ObjectTypeNode {
 
 impl ::semmetree_core::options::Edged for ObjectTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(362)
+        ::semmetree_core::types::KindId(361)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30197,7 +30533,7 @@ impl ::semmetree_core::options::Edged for ObjectTypeNode {
 
 impl ::semmetree_core::render::Render for ObjectTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(362)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(361)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type(self, w))
     }
 }
 
@@ -30210,7 +30546,7 @@ impl ::semmetree_core::view::KindOf for ObjectTypeNodeRecord<'_> {
 
 impl ::semmetree_core::render::Render for ObjectTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ObjectTypeFields::layout(self), Some(::semmetree_core::types::KindId(362)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ObjectTypeFields::layout(self), Some(::semmetree_core::types::KindId(361)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type(self, w))
     }
 }
 }
@@ -30236,7 +30572,7 @@ impl ::semmetree_core::prepare::Prepare for ObjectTypeNode {
 fn prepare_object_type<N: ObjectTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(362), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(361), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.members, overlay, ctx)?;
     Ok(())
 }
@@ -30262,13 +30598,13 @@ pub struct CallSignatureNode {
 
 impl ::semmetree_core::view::KindOf for CallSignatureNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(363)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(362)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CallSignatureNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(363)
+        ::semmetree_core::types::KindId(362)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30280,20 +30616,20 @@ impl ::semmetree_core::options::Edged for CallSignatureNode {
 
 impl ::semmetree_core::render::Render for CallSignatureNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(363)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_signature(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(362)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_signature(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CallSignatureNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(363)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(362)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CallSignatureNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CallSignatureFields::layout(self), Some(::semmetree_core::types::KindId(363)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_signature(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CallSignatureFields::layout(self), Some(::semmetree_core::types::KindId(362)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_signature(self, w))
     }
 }
 }
@@ -30319,7 +30655,7 @@ impl ::semmetree_core::prepare::Prepare for CallSignatureNode {
 fn prepare_call_signature<N: CallSignaturePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(363), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(362), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.return_type, overlay, ctx)?;
@@ -30359,13 +30695,13 @@ pub struct PropertySignatureNode {
 
 impl ::semmetree_core::view::KindOf for PropertySignatureNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(364)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(363)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for PropertySignatureNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(364)
+        ::semmetree_core::types::KindId(363)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30377,20 +30713,20 @@ impl ::semmetree_core::options::Edged for PropertySignatureNode {
 
 impl ::semmetree_core::render::Render for PropertySignatureNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(364)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_property_signature(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(363)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_property_signature(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for PropertySignatureNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(364)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(363)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for PropertySignatureNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(PropertySignatureFields::layout(self), Some(::semmetree_core::types::KindId(364)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_property_signature(self, w))
+        ::semmetree_core::arena::RecordLayout::render(PropertySignatureFields::layout(self), Some(::semmetree_core::types::KindId(363)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_property_signature(self, w))
     }
 }
 }
@@ -30416,7 +30752,7 @@ impl ::semmetree_core::prepare::Prepare for PropertySignatureNode {
 fn prepare_property_signature<N: PropertySignaturePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(364), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(363), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
@@ -30438,13 +30774,13 @@ pub struct TypeParametersNode {
 
 impl ::semmetree_core::view::KindOf for TypeParametersNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(365)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(364)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeParametersNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(365)
+        ::semmetree_core::types::KindId(364)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30456,20 +30792,20 @@ impl ::semmetree_core::options::Edged for TypeParametersNode {
 
 impl ::semmetree_core::render::Render for TypeParametersNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(365)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(364)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeParametersNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(365)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(364)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeParametersNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeParametersFields::layout(self), Some(::semmetree_core::types::KindId(365)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeParametersFields::layout(self), Some(::semmetree_core::types::KindId(364)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters(self, w))
     }
 }
 }
@@ -30495,7 +30831,7 @@ impl ::semmetree_core::prepare::Prepare for TypeParametersNode {
 fn prepare_type_parameters<N: TypeParametersPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(365), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(364), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
 }
@@ -30530,13 +30866,13 @@ pub struct TypeParameterNode {
 
 impl ::semmetree_core::view::KindOf for TypeParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(366)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(365)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(366)
+        ::semmetree_core::types::KindId(365)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30548,20 +30884,20 @@ impl ::semmetree_core::options::Edged for TypeParameterNode {
 
 impl ::semmetree_core::render::Render for TypeParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(366)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(365)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(366)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(365)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeParameterFields::layout(self), Some(::semmetree_core::types::KindId(366)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeParameterFields::layout(self), Some(::semmetree_core::types::KindId(365)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameter(self, w))
     }
 }
 }
@@ -30587,7 +30923,7 @@ impl ::semmetree_core::prepare::Prepare for TypeParameterNode {
 fn prepare_type_parameter<N: TypeParameterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(366), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(365), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.constraint, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.default, overlay, ctx)?;
@@ -30609,13 +30945,13 @@ pub struct DefaultTypeNode {
 
 impl ::semmetree_core::view::KindOf for DefaultTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(367)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(366)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for DefaultTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(367)
+        ::semmetree_core::types::KindId(366)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30627,20 +30963,20 @@ impl ::semmetree_core::options::Edged for DefaultTypeNode {
 
 impl ::semmetree_core::render::Render for DefaultTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(367)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_default_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(366)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_default_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for DefaultTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(367)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(366)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for DefaultTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(DefaultTypeFields::layout(self), Some(::semmetree_core::types::KindId(367)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_default_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(DefaultTypeFields::layout(self), Some(::semmetree_core::types::KindId(366)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_default_type(self, w))
     }
 }
 }
@@ -30666,7 +31002,7 @@ impl ::semmetree_core::prepare::Prepare for DefaultTypeNode {
 fn prepare_default_type<N: DefaultTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(367), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(366), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -30689,13 +31025,13 @@ pub struct ConstraintNode {
 
 impl ::semmetree_core::view::KindOf for ConstraintNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(368)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(367)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ConstraintNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(368)
+        ::semmetree_core::types::KindId(367)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30707,20 +31043,20 @@ impl ::semmetree_core::options::Edged for ConstraintNode {
 
 impl ::semmetree_core::render::Render for ConstraintNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(368)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constraint(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(367)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constraint(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ConstraintNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(368)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(367)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ConstraintNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ConstraintFields::layout(self), Some(::semmetree_core::types::KindId(368)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constraint(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ConstraintFields::layout(self), Some(::semmetree_core::types::KindId(367)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constraint(self, w))
     }
 }
 }
@@ -30747,8 +31083,8 @@ fn prepare_constraint<N: ConstraintPrepare + ?Sized>(node: &mut N, overlay: &mut
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     {
-        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(368), ::semmetree_core::options::Side::Before)), None);
-        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(368), arms, ctx);
+        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(367), ::semmetree_core::options::Side::Before)), None);
+        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(367), arms, ctx);
     }
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.operator, overlay, ctx.options.site_arm(options::SITE_CONSTRAINT_OPERATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
@@ -30780,13 +31116,13 @@ pub struct ConstructSignatureNode {
 
 impl ::semmetree_core::view::KindOf for ConstructSignatureNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(369)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(368)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ConstructSignatureNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(369)
+        ::semmetree_core::types::KindId(368)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30798,20 +31134,20 @@ impl ::semmetree_core::options::Edged for ConstructSignatureNode {
 
 impl ::semmetree_core::render::Render for ConstructSignatureNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(369)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_construct_signature(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(368)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_construct_signature(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ConstructSignatureNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(369)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(368)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ConstructSignatureNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ConstructSignatureFields::layout(self), Some(::semmetree_core::types::KindId(369)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_construct_signature(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ConstructSignatureFields::layout(self), Some(::semmetree_core::types::KindId(368)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_construct_signature(self, w))
     }
 }
 }
@@ -30837,7 +31173,7 @@ impl ::semmetree_core::prepare::Prepare for ConstructSignatureNode {
 fn prepare_construct_signature<N: ConstructSignaturePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(369), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(368), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
@@ -30868,13 +31204,13 @@ pub struct IndexSignatureNode {
 
 impl ::semmetree_core::view::KindOf for IndexSignatureNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(370)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(369)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for IndexSignatureNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(370)
+        ::semmetree_core::types::KindId(369)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30886,20 +31222,20 @@ impl ::semmetree_core::options::Edged for IndexSignatureNode {
 
 impl ::semmetree_core::render::Render for IndexSignatureNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(370)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_signature(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(369)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_signature(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for IndexSignatureNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(370)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(369)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for IndexSignatureNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(IndexSignatureFields::layout(self), Some(::semmetree_core::types::KindId(370)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_signature(self, w))
+        ::semmetree_core::arena::RecordLayout::render(IndexSignatureFields::layout(self), Some(::semmetree_core::types::KindId(369)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_index_signature(self, w))
     }
 }
 }
@@ -30925,7 +31261,7 @@ impl ::semmetree_core::prepare::Prepare for IndexSignatureNode {
 fn prepare_index_signature<N: IndexSignaturePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(370), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(369), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.index_type, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
@@ -30947,13 +31283,13 @@ pub struct ArrayTypeNode {
 
 impl ::semmetree_core::view::KindOf for ArrayTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(371)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(370)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ArrayTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(371)
+        ::semmetree_core::types::KindId(370)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30965,20 +31301,20 @@ impl ::semmetree_core::options::Edged for ArrayTypeNode {
 
 impl ::semmetree_core::render::Render for ArrayTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(371)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_array_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(370)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_array_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ArrayTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(371)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(370)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ArrayTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ArrayTypeFields::layout(self), Some(::semmetree_core::types::KindId(371)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_array_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ArrayTypeFields::layout(self), Some(::semmetree_core::types::KindId(370)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_array_type(self, w))
     }
 }
 }
@@ -31004,7 +31340,7 @@ impl ::semmetree_core::prepare::Prepare for ArrayTypeNode {
 fn prepare_array_type<N: ArrayTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(371), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(370), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.element, overlay, ctx)?;
     Ok(())
 }
@@ -31024,13 +31360,13 @@ pub struct TupleTypeNode {
 
 impl ::semmetree_core::view::KindOf for TupleTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(372)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(371)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TupleTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(372)
+        ::semmetree_core::types::KindId(371)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31042,20 +31378,20 @@ impl ::semmetree_core::options::Edged for TupleTypeNode {
 
 impl ::semmetree_core::render::Render for TupleTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(372)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(371)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TupleTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(372)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(371)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TupleTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TupleTypeFields::layout(self), Some(::semmetree_core::types::KindId(372)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TupleTypeFields::layout(self), Some(::semmetree_core::types::KindId(371)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type(self, w))
     }
 }
 }
@@ -31081,7 +31417,7 @@ impl ::semmetree_core::prepare::Prepare for TupleTypeNode {
 fn prepare_tuple_type<N: TupleTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(372), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(371), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.tuple_type_members, overlay, ctx)?;
     Ok(())
 }
@@ -31101,13 +31437,13 @@ pub struct ReadonlyTypeNode {
 
 impl ::semmetree_core::view::KindOf for ReadonlyTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(373)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(372)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ReadonlyTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(373)
+        ::semmetree_core::types::KindId(372)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31119,20 +31455,20 @@ impl ::semmetree_core::options::Edged for ReadonlyTypeNode {
 
 impl ::semmetree_core::render::Render for ReadonlyTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(373)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_readonly_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(372)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_readonly_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ReadonlyTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(373)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(372)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ReadonlyTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ReadonlyTypeFields::layout(self), Some(::semmetree_core::types::KindId(373)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_readonly_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ReadonlyTypeFields::layout(self), Some(::semmetree_core::types::KindId(372)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_readonly_type(self, w))
     }
 }
 }
@@ -31158,7 +31494,7 @@ impl ::semmetree_core::prepare::Prepare for ReadonlyTypeNode {
 fn prepare_readonly_type<N: ReadonlyTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(373), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(372), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -31184,13 +31520,13 @@ pub struct FunctionTypeNode {
 
 impl ::semmetree_core::view::KindOf for FunctionTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(376)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(375)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for FunctionTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(376)
+        ::semmetree_core::types::KindId(375)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31202,20 +31538,20 @@ impl ::semmetree_core::options::Edged for FunctionTypeNode {
 
 impl ::semmetree_core::render::Render for FunctionTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(376)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_function_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(375)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_function_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for FunctionTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(376)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(375)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for FunctionTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(FunctionTypeFields::layout(self), Some(::semmetree_core::types::KindId(376)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_function_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(FunctionTypeFields::layout(self), Some(::semmetree_core::types::KindId(375)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_function_type(self, w))
     }
 }
 }
@@ -31241,7 +31577,7 @@ impl ::semmetree_core::prepare::Prepare for FunctionTypeNode {
 fn prepare_function_type<N: FunctionTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(376), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(375), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.return_type, overlay, ctx)?;
@@ -31272,13 +31608,13 @@ pub struct ExportSpecifiersNode {
 
 impl ::semmetree_core::view::KindOf for ExportSpecifiersNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(377)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(376)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ExportSpecifiersNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(377)
+        ::semmetree_core::types::KindId(376)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31290,20 +31626,20 @@ impl ::semmetree_core::options::Edged for ExportSpecifiersNode {
 
 impl ::semmetree_core::render::Render for ExportSpecifiersNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(377)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_specifiers(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(376)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_specifiers(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ExportSpecifiersNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(377)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(376)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ExportSpecifiersNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ExportSpecifiersFields::layout(self), Some(::semmetree_core::types::KindId(377)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_specifiers(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ExportSpecifiersFields::layout(self), Some(::semmetree_core::types::KindId(376)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_specifiers(self, w))
     }
 }
 }
@@ -31329,7 +31665,7 @@ impl ::semmetree_core::prepare::Prepare for ExportSpecifiersNode {
 fn prepare_export_specifiers<N: ExportSpecifiersPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(377), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(376), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -31365,13 +31701,13 @@ pub struct ImportSpecifiersNode {
 
 impl ::semmetree_core::view::KindOf for ImportSpecifiersNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(378)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(377)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImportSpecifiersNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(378)
+        ::semmetree_core::types::KindId(377)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31383,20 +31719,20 @@ impl ::semmetree_core::options::Edged for ImportSpecifiersNode {
 
 impl ::semmetree_core::render::Render for ImportSpecifiersNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(378)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_specifiers(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(377)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_specifiers(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImportSpecifiersNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(378)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(377)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImportSpecifiersNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImportSpecifiersFields::layout(self), Some(::semmetree_core::types::KindId(378)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_specifiers(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImportSpecifiersFields::layout(self), Some(::semmetree_core::types::KindId(377)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_specifiers(self, w))
     }
 }
 }
@@ -31422,7 +31758,7 @@ impl ::semmetree_core::prepare::Prepare for ImportSpecifiersNode {
 fn prepare_import_specifiers<N: ImportSpecifiersPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(378), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(377), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -31458,13 +31794,13 @@ pub struct FormalParametersElementsNode {
 
 impl ::semmetree_core::view::KindOf for FormalParametersElementsNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(380)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(379)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for FormalParametersElementsNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(380)
+        ::semmetree_core::types::KindId(379)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31476,20 +31812,20 @@ impl ::semmetree_core::options::Edged for FormalParametersElementsNode {
 
 impl ::semmetree_core::render::Render for FormalParametersElementsNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(380)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_formal_parameters_elements(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(379)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_formal_parameters_elements(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for FormalParametersElementsNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(380)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(379)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for FormalParametersElementsNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(FormalParametersElementsFields::layout(self), Some(::semmetree_core::types::KindId(380)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_formal_parameters_elements(self, w))
+        ::semmetree_core::arena::RecordLayout::render(FormalParametersElementsFields::layout(self), Some(::semmetree_core::types::KindId(379)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_formal_parameters_elements(self, w))
     }
 }
 }
@@ -31515,7 +31851,7 @@ impl ::semmetree_core::prepare::Prepare for FormalParametersElementsNode {
 fn prepare_formal_parameters_elements<N: FormalParametersElementsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(380), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(379), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -31542,13 +31878,13 @@ pub struct EnumBodyElementNameNode {
 
 impl ::semmetree_core::view::KindOf for EnumBodyElementNameNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(381)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(380)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for EnumBodyElementNameNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(381)
+        ::semmetree_core::types::KindId(380)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31560,20 +31896,20 @@ impl ::semmetree_core::options::Edged for EnumBodyElementNameNode {
 
 impl ::semmetree_core::render::Render for EnumBodyElementNameNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(381)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_element_name(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(380)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_element_name(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for EnumBodyElementNameNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(381)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(380)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for EnumBodyElementNameNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(EnumBodyElementNameFields::layout(self), Some(::semmetree_core::types::KindId(381)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_element_name(self, w))
+        ::semmetree_core::arena::RecordLayout::render(EnumBodyElementNameFields::layout(self), Some(::semmetree_core::types::KindId(380)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_element_name(self, w))
     }
 }
 }
@@ -31627,13 +31963,13 @@ pub struct EnumBodyElementsNode {
 
 impl ::semmetree_core::view::KindOf for EnumBodyElementsNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(383)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(382)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for EnumBodyElementsNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(383)
+        ::semmetree_core::types::KindId(382)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31645,20 +31981,20 @@ impl ::semmetree_core::options::Edged for EnumBodyElementsNode {
 
 impl ::semmetree_core::render::Render for EnumBodyElementsNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(383)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_elements(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(382)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_elements(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for EnumBodyElementsNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(383)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(382)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for EnumBodyElementsNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(EnumBodyElementsFields::layout(self), Some(::semmetree_core::types::KindId(383)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_elements(self, w))
+        ::semmetree_core::arena::RecordLayout::render(EnumBodyElementsFields::layout(self), Some(::semmetree_core::types::KindId(382)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_enum_body_elements(self, w))
     }
 }
 }
@@ -31684,7 +32020,7 @@ impl ::semmetree_core::prepare::Prepare for EnumBodyElementsNode {
 fn prepare_enum_body_elements<N: EnumBodyElementsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(383), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(382), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -31720,13 +32056,13 @@ pub struct TypesNode {
 
 impl ::semmetree_core::view::KindOf for TypesNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(384)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(383)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypesNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(384)
+        ::semmetree_core::types::KindId(383)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31738,20 +32074,20 @@ impl ::semmetree_core::options::Edged for TypesNode {
 
 impl ::semmetree_core::render::Render for TypesNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(384)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_types(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(383)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_types(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypesNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(384)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(383)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypesNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypesFields::layout(self), Some(::semmetree_core::types::KindId(384)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_types(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypesFields::layout(self), Some(::semmetree_core::types::KindId(383)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_types(self, w))
     }
 }
 }
@@ -31777,7 +32113,7 @@ impl ::semmetree_core::prepare::Prepare for TypesNode {
 fn prepare_types<N: TypesPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(384), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(383), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -31813,13 +32149,13 @@ pub struct TypeParametersElementsNode {
 
 impl ::semmetree_core::view::KindOf for TypeParametersElementsNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(385)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(384)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeParametersElementsNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(385)
+        ::semmetree_core::types::KindId(384)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31831,20 +32167,20 @@ impl ::semmetree_core::options::Edged for TypeParametersElementsNode {
 
 impl ::semmetree_core::render::Render for TypeParametersElementsNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(385)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters_elements(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(384)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters_elements(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeParametersElementsNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(385)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(384)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeParametersElementsNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeParametersElementsFields::layout(self), Some(::semmetree_core::types::KindId(385)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters_elements(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeParametersElementsFields::layout(self), Some(::semmetree_core::types::KindId(384)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_parameters_elements(self, w))
     }
 }
 }
@@ -31870,7 +32206,7 @@ impl ::semmetree_core::prepare::Prepare for TypeParametersElementsNode {
 fn prepare_type_parameters_elements<N: TypeParametersElementsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(385), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(384), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -31906,13 +32242,13 @@ pub struct TupleTypeMembersNode {
 
 impl ::semmetree_core::view::KindOf for TupleTypeMembersNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(386)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(385)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TupleTypeMembersNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(386)
+        ::semmetree_core::types::KindId(385)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -31924,20 +32260,20 @@ impl ::semmetree_core::options::Edged for TupleTypeMembersNode {
 
 impl ::semmetree_core::render::Render for TupleTypeMembersNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(386)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type_members(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(385)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type_members(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TupleTypeMembersNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(386)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(385)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TupleTypeMembersNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TupleTypeMembersFields::layout(self), Some(::semmetree_core::types::KindId(386)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type_members(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TupleTypeMembersFields::layout(self), Some(::semmetree_core::types::KindId(385)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_tuple_type_members(self, w))
     }
 }
 }
@@ -31963,7 +32299,7 @@ impl ::semmetree_core::prepare::Prepare for TupleTypeMembersNode {
 fn prepare_tuple_type_members<N: TupleTypeMembersPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(386), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(385), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -31990,13 +32326,13 @@ pub struct ImportClauseGroupNode {
 
 impl ::semmetree_core::view::KindOf for ImportClauseGroupNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(387)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(386)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImportClauseGroupNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(387)
+        ::semmetree_core::types::KindId(386)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32008,20 +32344,20 @@ impl ::semmetree_core::options::Edged for ImportClauseGroupNode {
 
 impl ::semmetree_core::render::Render for ImportClauseGroupNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(387)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_group(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(386)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_group(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImportClauseGroupNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(387)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(386)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImportClauseGroupNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImportClauseGroupFields::layout(self), Some(::semmetree_core::types::KindId(387)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_group(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImportClauseGroupFields::layout(self), Some(::semmetree_core::types::KindId(386)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_group(self, w))
     }
 }
 }
@@ -32047,7 +32383,7 @@ impl ::semmetree_core::prepare::Prepare for ImportClauseGroupNode {
 fn prepare_import_clause_group<N: ImportClauseGroupPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(387), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(386), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     Ok(())
 }
@@ -32070,13 +32406,13 @@ pub struct CatchClauseGroupNode {
 
 impl ::semmetree_core::view::KindOf for CatchClauseGroupNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(388)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(387)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CatchClauseGroupNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(388)
+        ::semmetree_core::types::KindId(387)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32088,20 +32424,20 @@ impl ::semmetree_core::options::Edged for CatchClauseGroupNode {
 
 impl ::semmetree_core::render::Render for CatchClauseGroupNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(388)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_catch_clause_group(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(387)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_catch_clause_group(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CatchClauseGroupNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(388)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(387)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CatchClauseGroupNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CatchClauseGroupFields::layout(self), Some(::semmetree_core::types::KindId(388)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_catch_clause_group(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CatchClauseGroupFields::layout(self), Some(::semmetree_core::types::KindId(387)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_catch_clause_group(self, w))
     }
 }
 }
@@ -32127,7 +32463,7 @@ impl ::semmetree_core::prepare::Prepare for CatchClauseGroupNode {
 fn prepare_catch_clause_group<N: CatchClauseGroupPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(388), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(387), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
@@ -32148,13 +32484,13 @@ pub struct GetAccessorSignatureNode {
 
 impl ::semmetree_core::view::KindOf for GetAccessorSignatureNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(389)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(388)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for GetAccessorSignatureNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(389)
+        ::semmetree_core::types::KindId(388)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32166,20 +32502,20 @@ impl ::semmetree_core::options::Edged for GetAccessorSignatureNode {
 
 impl ::semmetree_core::render::Render for GetAccessorSignatureNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(389)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_get_accessor_signature(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(388)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_get_accessor_signature(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for GetAccessorSignatureNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(389)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(388)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for GetAccessorSignatureNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(GetAccessorSignatureFields::layout(self), Some(::semmetree_core::types::KindId(389)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_get_accessor_signature(self, w))
+        ::semmetree_core::arena::RecordLayout::render(GetAccessorSignatureFields::layout(self), Some(::semmetree_core::types::KindId(388)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_get_accessor_signature(self, w))
     }
 }
 }
@@ -32205,7 +32541,7 @@ impl ::semmetree_core::prepare::Prepare for GetAccessorSignatureNode {
 fn prepare_get_accessor_signature<N: GetAccessorSignaturePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(389), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(388), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -32225,13 +32561,13 @@ pub struct GlobalModuleDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for GlobalModuleDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(391)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(390)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for GlobalModuleDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(391)
+        ::semmetree_core::types::KindId(390)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32243,20 +32579,20 @@ impl ::semmetree_core::options::Edged for GlobalModuleDeclarationNode {
 
 impl ::semmetree_core::render::Render for GlobalModuleDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(391)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_global_module_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(390)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_global_module_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for GlobalModuleDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(391)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(390)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for GlobalModuleDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(GlobalModuleDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(391)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_global_module_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(GlobalModuleDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(390)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_global_module_declaration(self, w))
     }
 }
 }
@@ -32282,7 +32618,7 @@ impl ::semmetree_core::prepare::Prepare for GlobalModuleDeclarationNode {
 fn prepare_global_module_declaration<N: GlobalModuleDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(391), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(390), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
 }
@@ -32308,13 +32644,13 @@ pub struct ModuleBlockNode {
 
 impl ::semmetree_core::view::KindOf for ModuleBlockNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(392)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(391)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ModuleBlockNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(392)
+        ::semmetree_core::types::KindId(391)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32326,20 +32662,20 @@ impl ::semmetree_core::options::Edged for ModuleBlockNode {
 
 impl ::semmetree_core::render::Render for ModuleBlockNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(392)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module_block(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(391)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module_block(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ModuleBlockNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(392)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(391)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ModuleBlockNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ModuleBlockFields::layout(self), Some(::semmetree_core::types::KindId(392)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module_block(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ModuleBlockFields::layout(self), Some(::semmetree_core::types::KindId(391)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_module_block(self, w))
     }
 }
 }
@@ -32365,7 +32701,7 @@ impl ::semmetree_core::prepare::Prepare for ModuleBlockNode {
 fn prepare_module_block<N: ModuleBlockPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(392), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(391), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_statements");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.statements, overlay, slot.as_deref());
@@ -32401,13 +32737,13 @@ pub struct ImportAttributeElementsNode {
 
 impl ::semmetree_core::view::KindOf for ImportAttributeElementsNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(394)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(393)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImportAttributeElementsNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(394)
+        ::semmetree_core::types::KindId(393)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32419,20 +32755,20 @@ impl ::semmetree_core::options::Edged for ImportAttributeElementsNode {
 
 impl ::semmetree_core::render::Render for ImportAttributeElementsNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(394)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_attribute_elements(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(393)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_attribute_elements(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImportAttributeElementsNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(394)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(393)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImportAttributeElementsNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImportAttributeElementsFields::layout(self), Some(::semmetree_core::types::KindId(394)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_attribute_elements(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImportAttributeElementsFields::layout(self), Some(::semmetree_core::types::KindId(393)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_attribute_elements(self, w))
     }
 }
 }
@@ -32458,7 +32794,7 @@ impl ::semmetree_core::prepare::Prepare for ImportAttributeElementsNode {
 fn prepare_import_attribute_elements<N: ImportAttributeElementsPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(394), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(393), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -32491,13 +32827,13 @@ pub struct ReexportSpecifierNode {
 
 impl ::semmetree_core::view::KindOf for ReexportSpecifierNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(395)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(394)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ReexportSpecifierNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(395)
+        ::semmetree_core::types::KindId(394)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32509,20 +32845,20 @@ impl ::semmetree_core::options::Edged for ReexportSpecifierNode {
 
 impl ::semmetree_core::render::Render for ReexportSpecifierNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(395)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifier(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(394)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifier(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ReexportSpecifierNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(395)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(394)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ReexportSpecifierNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ReexportSpecifierFields::layout(self), Some(::semmetree_core::types::KindId(395)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifier(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ReexportSpecifierFields::layout(self), Some(::semmetree_core::types::KindId(394)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifier(self, w))
     }
 }
 }
@@ -32548,7 +32884,7 @@ impl ::semmetree_core::prepare::Prepare for ReexportSpecifierNode {
 fn prepare_reexport_specifier<N: ReexportSpecifierPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(395), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(394), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.export, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     Ok(())
@@ -32578,13 +32914,13 @@ pub struct ReexportSpecifiersNode {
 
 impl ::semmetree_core::view::KindOf for ReexportSpecifiersNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(398)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(397)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ReexportSpecifiersNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(398)
+        ::semmetree_core::types::KindId(397)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32596,20 +32932,20 @@ impl ::semmetree_core::options::Edged for ReexportSpecifiersNode {
 
 impl ::semmetree_core::render::Render for ReexportSpecifiersNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(398)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifiers(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(397)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifiers(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ReexportSpecifiersNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(398)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(397)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ReexportSpecifiersNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ReexportSpecifiersFields::layout(self), Some(::semmetree_core::types::KindId(398)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifiers(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ReexportSpecifiersFields::layout(self), Some(::semmetree_core::types::KindId(397)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_specifiers(self, w))
     }
 }
 }
@@ -32635,7 +32971,7 @@ impl ::semmetree_core::prepare::Prepare for ReexportSpecifiersNode {
 fn prepare_reexport_specifiers<N: ReexportSpecifiersPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(398), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(397), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -32662,13 +32998,13 @@ pub struct ReexportClauseNode {
 
 impl ::semmetree_core::view::KindOf for ReexportClauseNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(399)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(398)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ReexportClauseNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(399)
+        ::semmetree_core::types::KindId(398)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32680,20 +33016,20 @@ impl ::semmetree_core::options::Edged for ReexportClauseNode {
 
 impl ::semmetree_core::render::Render for ReexportClauseNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(399)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_clause(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(398)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_clause(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ReexportClauseNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(399)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(398)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ReexportClauseNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ReexportClauseFields::layout(self), Some(::semmetree_core::types::KindId(399)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_clause(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ReexportClauseFields::layout(self), Some(::semmetree_core::types::KindId(398)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_reexport_clause(self, w))
     }
 }
 }
@@ -32719,7 +33055,7 @@ impl ::semmetree_core::prepare::Prepare for ReexportClauseNode {
 fn prepare_reexport_clause<N: ReexportClausePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(399), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(398), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.specifiers, overlay, ctx)?;
     Ok(())
 }
@@ -32742,13 +33078,13 @@ pub struct ImportTypeAttributesNode {
 
 impl ::semmetree_core::view::KindOf for ImportTypeAttributesNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(402)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(401)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImportTypeAttributesNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(402)
+        ::semmetree_core::types::KindId(401)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32760,20 +33096,20 @@ impl ::semmetree_core::options::Edged for ImportTypeAttributesNode {
 
 impl ::semmetree_core::render::Render for ImportTypeAttributesNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(402)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type_attributes(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(401)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type_attributes(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImportTypeAttributesNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(402)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(401)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImportTypeAttributesNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImportTypeAttributesFields::layout(self), Some(::semmetree_core::types::KindId(402)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type_attributes(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImportTypeAttributesFields::layout(self), Some(::semmetree_core::types::KindId(401)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type_attributes(self, w))
     }
 }
 }
@@ -32799,7 +33135,7 @@ impl ::semmetree_core::prepare::Prepare for ImportTypeAttributesNode {
 fn prepare_import_type_attributes<N: ImportTypeAttributesPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(402), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(401), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.trailing_comma, overlay, ctx.options.site_arm(options::SITE_IMPORT_TYPE_ATTRIBUTES_TRAILING_COMMA).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.trailing_comma, overlay, ctx)?;
@@ -32830,13 +33166,13 @@ pub struct ImportTypeNode {
 
 impl ::semmetree_core::view::KindOf for ImportTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(405)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(404)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImportTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(405)
+        ::semmetree_core::types::KindId(404)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32848,20 +33184,20 @@ impl ::semmetree_core::options::Edged for ImportTypeNode {
 
 impl ::semmetree_core::render::Render for ImportTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(405)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(404)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImportTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(405)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(404)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImportTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImportTypeFields::layout(self), Some(::semmetree_core::types::KindId(405)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImportTypeFields::layout(self), Some(::semmetree_core::types::KindId(404)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_type(self, w))
     }
 }
 }
@@ -32887,7 +33223,7 @@ impl ::semmetree_core::prepare::Prepare for ImportTypeNode {
 fn prepare_import_type<N: ImportTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(405), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(404), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.module, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.qualifier, overlay, ctx)?;
@@ -32913,13 +33249,13 @@ pub struct MappedTypeTypeParameterNode {
 
 impl ::semmetree_core::view::KindOf for MappedTypeTypeParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(406)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(405)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MappedTypeTypeParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(406)
+        ::semmetree_core::types::KindId(405)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -32931,20 +33267,20 @@ impl ::semmetree_core::options::Edged for MappedTypeTypeParameterNode {
 
 impl ::semmetree_core::render::Render for MappedTypeTypeParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(406)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_type_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(405)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_type_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MappedTypeTypeParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(406)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(405)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MappedTypeTypeParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MappedTypeTypeParameterFields::layout(self), Some(::semmetree_core::types::KindId(406)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_type_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MappedTypeTypeParameterFields::layout(self), Some(::semmetree_core::types::KindId(405)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_type_parameter(self, w))
     }
 }
 }
@@ -32970,7 +33306,7 @@ impl ::semmetree_core::prepare::Prepare for MappedTypeTypeParameterNode {
 fn prepare_mapped_type_type_parameter<N: MappedTypeTypeParameterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(406), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(405), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.bounds, overlay, ctx)?;
     Ok(())
@@ -32991,13 +33327,13 @@ pub struct MappedTypeReadonlyTokenNode {
 
 impl ::semmetree_core::view::KindOf for MappedTypeReadonlyTokenNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(407)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MappedTypeReadonlyTokenNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(408)
+        ::semmetree_core::types::KindId(407)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33009,20 +33345,20 @@ impl ::semmetree_core::options::Edged for MappedTypeReadonlyTokenNode {
 
 impl ::semmetree_core::render::Render for MappedTypeReadonlyTokenNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(408)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_readonly_token(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(407)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_readonly_token(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MappedTypeReadonlyTokenNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(407)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MappedTypeReadonlyTokenNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MappedTypeReadonlyTokenFields::layout(self), Some(::semmetree_core::types::KindId(408)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_readonly_token(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MappedTypeReadonlyTokenFields::layout(self), Some(::semmetree_core::types::KindId(407)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_readonly_token(self, w))
     }
 }
 }
@@ -33048,7 +33384,7 @@ impl ::semmetree_core::prepare::Prepare for MappedTypeReadonlyTokenNode {
 fn prepare_mapped_type_readonly_token<N: MappedTypeReadonlyTokenPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(408), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(407), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.sign, overlay, ctx)?;
     Ok(())
 }
@@ -33068,13 +33404,13 @@ pub struct MappedTypeQuestionTokenNode {
 
 impl ::semmetree_core::view::KindOf for MappedTypeQuestionTokenNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MappedTypeQuestionTokenNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(409)
+        ::semmetree_core::types::KindId(408)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33086,20 +33422,20 @@ impl ::semmetree_core::options::Edged for MappedTypeQuestionTokenNode {
 
 impl ::semmetree_core::render::Render for MappedTypeQuestionTokenNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(409)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_question_token(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(408)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_question_token(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MappedTypeQuestionTokenNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MappedTypeQuestionTokenNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MappedTypeQuestionTokenFields::layout(self), Some(::semmetree_core::types::KindId(409)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_question_token(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MappedTypeQuestionTokenFields::layout(self), Some(::semmetree_core::types::KindId(408)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type_question_token(self, w))
     }
 }
 }
@@ -33125,7 +33461,7 @@ impl ::semmetree_core::prepare::Prepare for MappedTypeQuestionTokenNode {
 fn prepare_mapped_type_question_token<N: MappedTypeQuestionTokenPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(409), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(408), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.sign, overlay, ctx)?;
     Ok(())
 }
@@ -33163,13 +33499,13 @@ pub struct MappedTypeNode {
 
 impl ::semmetree_core::view::KindOf for MappedTypeNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MappedTypeNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(410)
+        ::semmetree_core::types::KindId(409)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33181,20 +33517,20 @@ impl ::semmetree_core::options::Edged for MappedTypeNode {
 
 impl ::semmetree_core::render::Render for MappedTypeNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(410)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(409)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MappedTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MappedTypeNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MappedTypeFields::layout(self), Some(::semmetree_core::types::KindId(410)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MappedTypeFields::layout(self), Some(::semmetree_core::types::KindId(409)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_mapped_type(self, w))
     }
 }
 }
@@ -33220,7 +33556,7 @@ impl ::semmetree_core::prepare::Prepare for MappedTypeNode {
 fn prepare_mapped_type<N: MappedTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(410), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(409), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_MAPPED_TYPE_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.readonly_token, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameter, overlay, ctx)?;
@@ -33259,13 +33595,13 @@ pub struct ConstructorDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for ConstructorDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(411)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ConstructorDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(411)
+        ::semmetree_core::types::KindId(410)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33277,20 +33613,20 @@ impl ::semmetree_core::options::Edged for ConstructorDeclarationNode {
 
 impl ::semmetree_core::render::Render for ConstructorDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(411)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(410)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ConstructorDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(411)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ConstructorDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ConstructorDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(411)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ConstructorDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(410)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
     }
 }
 }
@@ -33316,7 +33652,7 @@ impl ::semmetree_core::prepare::Prepare for ConstructorDeclarationNode {
 fn prepare_constructor_declaration<N: ConstructorDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(411), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(410), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
@@ -33356,13 +33692,13 @@ pub struct ConstructorSignatureNode {
 
 impl ::semmetree_core::view::KindOf for ConstructorSignatureNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(412)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(411)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ConstructorSignatureNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(412)
+        ::semmetree_core::types::KindId(411)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33374,20 +33710,20 @@ impl ::semmetree_core::options::Edged for ConstructorSignatureNode {
 
 impl ::semmetree_core::render::Render for ConstructorSignatureNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(412)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_signature(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(411)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_signature(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ConstructorSignatureNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(412)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(411)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ConstructorSignatureNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ConstructorSignatureFields::layout(self), Some(::semmetree_core::types::KindId(412)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_signature(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ConstructorSignatureFields::layout(self), Some(::semmetree_core::types::KindId(411)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_signature(self, w))
     }
 }
 }
@@ -33413,7 +33749,7 @@ impl ::semmetree_core::prepare::Prepare for ConstructorSignatureNode {
 fn prepare_constructor_signature<N: ConstructorSignaturePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(412), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(411), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
@@ -33442,13 +33778,13 @@ pub struct ForBindingNode {
 
 impl ::semmetree_core::view::KindOf for ForBindingNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(421)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(420)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ForBindingNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(421)
+        ::semmetree_core::types::KindId(420)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33460,20 +33796,20 @@ impl ::semmetree_core::options::Edged for ForBindingNode {
 
 impl ::semmetree_core::render::Render for ForBindingNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(421)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_binding(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(420)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_binding(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ForBindingNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(421)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(420)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ForBindingNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ForBindingFields::layout(self), Some(::semmetree_core::types::KindId(421)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_binding(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ForBindingFields::layout(self), Some(::semmetree_core::types::KindId(420)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_binding(self, w))
     }
 }
 }
@@ -33530,13 +33866,13 @@ pub struct ObjectTypeContentNode {
 
 impl ::semmetree_core::view::KindOf for ObjectTypeContentNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(422)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(421)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ObjectTypeContentNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(422)
+        ::semmetree_core::types::KindId(421)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33548,20 +33884,20 @@ impl ::semmetree_core::options::Edged for ObjectTypeContentNode {
 
 impl ::semmetree_core::render::Render for ObjectTypeContentNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(422)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type_content(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(421)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type_content(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ObjectTypeContentNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(422)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(421)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ObjectTypeContentNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ObjectTypeContentFields::layout(self), Some(::semmetree_core::types::KindId(422)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type_content(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ObjectTypeContentFields::layout(self), Some(::semmetree_core::types::KindId(421)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_object_type_content(self, w))
     }
 }
 }
@@ -33587,7 +33923,7 @@ impl ::semmetree_core::prepare::Prepare for ObjectTypeContentNode {
 fn prepare_object_type_content<N: ObjectTypeContentPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(422), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(421), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
@@ -33782,13 +34118,13 @@ pub struct LiteralTypeNegativeNumberNode {
 
 impl ::semmetree_core::view::KindOf for LiteralTypeNegativeNumberNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(423)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(422)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for LiteralTypeNegativeNumberNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(423)
+        ::semmetree_core::types::KindId(422)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -33800,20 +34136,20 @@ impl ::semmetree_core::options::Edged for LiteralTypeNegativeNumberNode {
 
 impl ::semmetree_core::render::Render for LiteralTypeNegativeNumberNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(423)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type_negative_number(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(422)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type_negative_number(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for LiteralTypeNegativeNumberNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(423)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(422)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for LiteralTypeNegativeNumberNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(LiteralTypeNegativeNumberFields::layout(self), Some(::semmetree_core::types::KindId(423)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type_negative_number(self, w))
+        ::semmetree_core::arena::RecordLayout::render(LiteralTypeNegativeNumberFields::layout(self), Some(::semmetree_core::types::KindId(422)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_literal_type_negative_number(self, w))
     }
 }
 }
@@ -33839,7 +34175,7 @@ impl ::semmetree_core::prepare::Prepare for LiteralTypeNegativeNumberNode {
 fn prepare_literal_type_negative_number<N: LiteralTypeNegativeNumberPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(423), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(422), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     Ok(())
 }
@@ -34876,13 +35212,13 @@ pub struct BinaryExpressionInNode {
 
 impl ::semmetree_core::view::KindOf for BinaryExpressionInNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(425)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(424)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for BinaryExpressionInNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(425)
+        ::semmetree_core::types::KindId(424)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -34894,20 +35230,20 @@ impl ::semmetree_core::options::Edged for BinaryExpressionInNode {
 
 impl ::semmetree_core::render::Render for BinaryExpressionInNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(425)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_in(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(424)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_in(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for BinaryExpressionInNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(425)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(424)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for BinaryExpressionInNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(BinaryExpressionInFields::layout(self), Some(::semmetree_core::types::KindId(425)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_in(self, w))
+        ::semmetree_core::arena::RecordLayout::render(BinaryExpressionInFields::layout(self), Some(::semmetree_core::types::KindId(424)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_in(self, w))
     }
 }
 }
@@ -34933,7 +35269,7 @@ impl ::semmetree_core::prepare::Prepare for BinaryExpressionInNode {
 fn prepare_binary_expression_in<N: BinaryExpressionInPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(425), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(424), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.left, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.right, overlay, ctx)?;
     Ok(())
@@ -34960,13 +35296,13 @@ pub struct BinaryExpressionDefaultNode {
 
 impl ::semmetree_core::view::KindOf for BinaryExpressionDefaultNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(426)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(425)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for BinaryExpressionDefaultNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(426)
+        ::semmetree_core::types::KindId(425)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -34978,20 +35314,20 @@ impl ::semmetree_core::options::Edged for BinaryExpressionDefaultNode {
 
 impl ::semmetree_core::render::Render for BinaryExpressionDefaultNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(426)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_default(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(425)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_default(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for BinaryExpressionDefaultNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(426)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(425)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for BinaryExpressionDefaultNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(BinaryExpressionDefaultFields::layout(self), Some(::semmetree_core::types::KindId(426)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_default(self, w))
+        ::semmetree_core::arena::RecordLayout::render(BinaryExpressionDefaultFields::layout(self), Some(::semmetree_core::types::KindId(425)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_binary_expression_default(self, w))
     }
 }
 }
@@ -35017,7 +35353,7 @@ impl ::semmetree_core::prepare::Prepare for BinaryExpressionDefaultNode {
 fn prepare_binary_expression_default<N: BinaryExpressionDefaultPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(426), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(425), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.left, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.right, overlay, ctx)?;
@@ -35033,7 +35369,7 @@ pub enum DefaultCaseLabelNode {
 
 impl ::semmetree_core::view::KindOf for DefaultCaseLabelNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(426)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -35065,7 +35401,7 @@ pub enum EmptyMemberNode {
 
 impl ::semmetree_core::view::KindOf for EmptyMemberNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(428)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -35096,7 +35432,7 @@ impl ::semmetree_core::prepare::Prepare for EmptyMemberNode {
 impl ::semmetree_core::render::Render for EmptyMemberNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
         match self {
-            Self::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(428), edges, w, render_empty_member),
+            Self::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(427), edges, w, render_empty_member),
         }
     }
 }
@@ -35125,13 +35461,13 @@ pub struct ClassBodyMemberMethodNode {
 
 impl ::semmetree_core::view::KindOf for ClassBodyMemberMethodNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(429)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(428)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ClassBodyMemberMethodNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(429)
+        ::semmetree_core::types::KindId(428)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35143,20 +35479,20 @@ impl ::semmetree_core::options::Edged for ClassBodyMemberMethodNode {
 
 impl ::semmetree_core::render::Render for ClassBodyMemberMethodNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(429)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(428)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ClassBodyMemberMethodNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(429)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(428)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ClassBodyMemberMethodNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ClassBodyMemberMethodFields::layout(self), Some(::semmetree_core::types::KindId(429)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ClassBodyMemberMethodFields::layout(self), Some(::semmetree_core::types::KindId(428)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method(self, w))
     }
 }
 }
@@ -35182,7 +35518,7 @@ impl ::semmetree_core::prepare::Prepare for ClassBodyMemberMethodNode {
 fn prepare_class_body_member_method<N: ClassBodyMemberMethodPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(429), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(428), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_decorator");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.decorator, overlay, slot.as_deref());
@@ -35213,13 +35549,13 @@ pub struct ClassBodyMemberMethodSigNode {
 
 impl ::semmetree_core::view::KindOf for ClassBodyMemberMethodSigNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(430)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(429)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ClassBodyMemberMethodSigNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(430)
+        ::semmetree_core::types::KindId(429)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35231,20 +35567,20 @@ impl ::semmetree_core::options::Edged for ClassBodyMemberMethodSigNode {
 
 impl ::semmetree_core::render::Render for ClassBodyMemberMethodSigNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(430)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method_sig(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(429)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method_sig(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ClassBodyMemberMethodSigNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(430)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(429)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ClassBodyMemberMethodSigNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ClassBodyMemberMethodSigFields::layout(self), Some(::semmetree_core::types::KindId(430)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method_sig(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ClassBodyMemberMethodSigFields::layout(self), Some(::semmetree_core::types::KindId(429)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_method_sig(self, w))
     }
 }
 }
@@ -35270,7 +35606,7 @@ impl ::semmetree_core::prepare::Prepare for ClassBodyMemberMethodSigNode {
 fn prepare_class_body_member_method_sig<N: ClassBodyMemberMethodSigPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(430), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(429), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_CLASS_BODY_MEMBER_METHOD_SIG_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.method_signature, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
@@ -35295,13 +35631,13 @@ pub struct ClassBodyMemberDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for ClassBodyMemberDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(431)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(430)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ClassBodyMemberDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(431)
+        ::semmetree_core::types::KindId(430)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35313,20 +35649,20 @@ impl ::semmetree_core::options::Edged for ClassBodyMemberDeclarationNode {
 
 impl ::semmetree_core::render::Render for ClassBodyMemberDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(431)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(430)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ClassBodyMemberDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(431)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(430)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ClassBodyMemberDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ClassBodyMemberDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(431)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ClassBodyMemberDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(430)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_body_member_declaration(self, w))
     }
 }
 }
@@ -35352,7 +35688,7 @@ impl ::semmetree_core::prepare::Prepare for ClassBodyMemberDeclarationNode {
 fn prepare_class_body_member_declaration<N: ClassBodyMemberDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(431), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(430), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_CLASS_BODY_MEMBER_DECLARATION_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.member, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
@@ -35377,13 +35713,13 @@ pub struct ImportStatementClauseNode {
 
 impl ::semmetree_core::view::KindOf for ImportStatementClauseNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(432)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(431)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImportStatementClauseNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(432)
+        ::semmetree_core::types::KindId(431)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35395,20 +35731,20 @@ impl ::semmetree_core::options::Edged for ImportStatementClauseNode {
 
 impl ::semmetree_core::render::Render for ImportStatementClauseNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(432)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_statement_clause(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(431)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_statement_clause(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImportStatementClauseNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(432)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(431)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImportStatementClauseNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImportStatementClauseFields::layout(self), Some(::semmetree_core::types::KindId(432)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_statement_clause(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImportStatementClauseFields::layout(self), Some(::semmetree_core::types::KindId(431)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_statement_clause(self, w))
     }
 }
 }
@@ -35434,7 +35770,7 @@ impl ::semmetree_core::prepare::Prepare for ImportStatementClauseNode {
 fn prepare_import_statement_clause<N: ImportStatementClausePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(432), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(431), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.import_clause, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.source, overlay, ctx)?;
     Ok(())
@@ -35455,13 +35791,13 @@ pub struct YieldExpressionDelegateNode {
 
 impl ::semmetree_core::view::KindOf for YieldExpressionDelegateNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(433)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(432)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for YieldExpressionDelegateNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(433)
+        ::semmetree_core::types::KindId(432)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35473,20 +35809,20 @@ impl ::semmetree_core::options::Edged for YieldExpressionDelegateNode {
 
 impl ::semmetree_core::render::Render for YieldExpressionDelegateNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(433)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_yield_expression_delegate(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(432)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_yield_expression_delegate(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for YieldExpressionDelegateNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(433)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(432)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for YieldExpressionDelegateNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(YieldExpressionDelegateFields::layout(self), Some(::semmetree_core::types::KindId(433)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_yield_expression_delegate(self, w))
+        ::semmetree_core::arena::RecordLayout::render(YieldExpressionDelegateFields::layout(self), Some(::semmetree_core::types::KindId(432)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_yield_expression_delegate(self, w))
     }
 }
 }
@@ -35512,7 +35848,7 @@ impl ::semmetree_core::prepare::Prepare for YieldExpressionDelegateNode {
 fn prepare_yield_expression_delegate<N: YieldExpressionDelegatePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(433), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(432), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.expression, overlay, ctx)?;
     Ok(())
 }
@@ -35526,7 +35862,7 @@ pub enum OptionalChainMarkerNode {
 
 impl ::semmetree_core::view::KindOf for OptionalChainMarkerNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(434)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(433)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -35566,13 +35902,13 @@ pub struct ExportStatementNamespaceExportNode {
 
 impl ::semmetree_core::view::KindOf for ExportStatementNamespaceExportNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(435)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(434)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ExportStatementNamespaceExportNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(435)
+        ::semmetree_core::types::KindId(434)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35584,20 +35920,20 @@ impl ::semmetree_core::options::Edged for ExportStatementNamespaceExportNode {
 
 impl ::semmetree_core::render::Render for ExportStatementNamespaceExportNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(435)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_statement_namespace_export(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(434)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_statement_namespace_export(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ExportStatementNamespaceExportNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(435)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(434)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ExportStatementNamespaceExportNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ExportStatementNamespaceExportFields::layout(self), Some(::semmetree_core::types::KindId(435)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_statement_namespace_export(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ExportStatementNamespaceExportFields::layout(self), Some(::semmetree_core::types::KindId(434)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_export_statement_namespace_export(self, w))
     }
 }
 }
@@ -35623,7 +35959,7 @@ impl ::semmetree_core::prepare::Prepare for ExportStatementNamespaceExportNode {
 fn prepare_export_statement_namespace_export<N: ExportStatementNamespaceExportPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(435), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(434), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
@@ -35651,13 +35987,13 @@ pub struct CallExpressionCallNode {
 
 impl ::semmetree_core::view::KindOf for CallExpressionCallNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(436)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(435)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CallExpressionCallNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(436)
+        ::semmetree_core::types::KindId(435)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35669,20 +36005,20 @@ impl ::semmetree_core::options::Edged for CallExpressionCallNode {
 
 impl ::semmetree_core::render::Render for CallExpressionCallNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(436)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_call(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(435)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_call(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CallExpressionCallNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(436)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(435)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CallExpressionCallNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CallExpressionCallFields::layout(self), Some(::semmetree_core::types::KindId(436)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_call(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CallExpressionCallFields::layout(self), Some(::semmetree_core::types::KindId(435)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_call(self, w))
     }
 }
 }
@@ -35708,7 +36044,7 @@ impl ::semmetree_core::prepare::Prepare for CallExpressionCallNode {
 fn prepare_call_expression_call<N: CallExpressionCallPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(436), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(435), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.callee, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
@@ -35733,13 +36069,13 @@ pub struct CallExpressionTemplateCallNode {
 
 impl ::semmetree_core::view::KindOf for CallExpressionTemplateCallNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(437)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(436)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CallExpressionTemplateCallNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(437)
+        ::semmetree_core::types::KindId(436)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35751,20 +36087,20 @@ impl ::semmetree_core::options::Edged for CallExpressionTemplateCallNode {
 
 impl ::semmetree_core::render::Render for CallExpressionTemplateCallNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(437)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_template_call(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(436)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_template_call(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CallExpressionTemplateCallNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(437)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(436)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CallExpressionTemplateCallNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CallExpressionTemplateCallFields::layout(self), Some(::semmetree_core::types::KindId(437)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_template_call(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CallExpressionTemplateCallFields::layout(self), Some(::semmetree_core::types::KindId(436)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_template_call(self, w))
     }
 }
 }
@@ -35790,7 +36126,7 @@ impl ::semmetree_core::prepare::Prepare for CallExpressionTemplateCallNode {
 fn prepare_call_expression_template_call<N: CallExpressionTemplateCallPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(437), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(436), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.callee, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
@@ -35817,13 +36153,13 @@ pub struct CallExpressionMemberNode {
 
 impl ::semmetree_core::view::KindOf for CallExpressionMemberNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(438)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(437)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CallExpressionMemberNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(438)
+        ::semmetree_core::types::KindId(437)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35835,20 +36171,20 @@ impl ::semmetree_core::options::Edged for CallExpressionMemberNode {
 
 impl ::semmetree_core::render::Render for CallExpressionMemberNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(438)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_member(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(437)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_member(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CallExpressionMemberNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(438)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(437)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CallExpressionMemberNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CallExpressionMemberFields::layout(self), Some(::semmetree_core::types::KindId(438)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_member(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CallExpressionMemberFields::layout(self), Some(::semmetree_core::types::KindId(437)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_call_expression_member(self, w))
     }
 }
 }
@@ -35874,7 +36210,7 @@ impl ::semmetree_core::prepare::Prepare for CallExpressionMemberNode {
 fn prepare_call_expression_member<N: CallExpressionMemberPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(438), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(437), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.callee, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
@@ -35896,13 +36232,13 @@ pub struct StringDoubleNode {
 
 impl ::semmetree_core::view::KindOf for StringDoubleNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(439)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(438)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for StringDoubleNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(439)
+        ::semmetree_core::types::KindId(438)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35914,20 +36250,20 @@ impl ::semmetree_core::options::Edged for StringDoubleNode {
 
 impl ::semmetree_core::render::Render for StringDoubleNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(439)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_double(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(438)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_double(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for StringDoubleNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(439)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(438)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for StringDoubleNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(StringDoubleFields::layout(self), Some(::semmetree_core::types::KindId(439)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_double(self, w))
+        ::semmetree_core::arena::RecordLayout::render(StringDoubleFields::layout(self), Some(::semmetree_core::types::KindId(438)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_double(self, w))
     }
 }
 }
@@ -35953,7 +36289,7 @@ impl ::semmetree_core::prepare::Prepare for StringDoubleNode {
 fn prepare_string_double<N: StringDoublePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(439), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(438), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
@@ -35977,13 +36313,13 @@ pub struct StringSingleNode {
 
 impl ::semmetree_core::view::KindOf for StringSingleNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(440)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(439)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for StringSingleNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(440)
+        ::semmetree_core::types::KindId(439)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -35995,20 +36331,20 @@ impl ::semmetree_core::options::Edged for StringSingleNode {
 
 impl ::semmetree_core::render::Render for StringSingleNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(440)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_single(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(439)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_single(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for StringSingleNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(440)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(439)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for StringSingleNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(StringSingleFields::layout(self), Some(::semmetree_core::types::KindId(440)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_single(self, w))
+        ::semmetree_core::arena::RecordLayout::render(StringSingleFields::layout(self), Some(::semmetree_core::types::KindId(439)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_string_single(self, w))
     }
 }
 }
@@ -36034,7 +36370,7 @@ impl ::semmetree_core::prepare::Prepare for StringSingleNode {
 fn prepare_string_single<N: StringSinglePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(440), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(439), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_elements");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.elements, overlay, slot.as_deref());
@@ -36061,13 +36397,13 @@ pub struct UpdateExpressionPostfixNode {
 
 impl ::semmetree_core::view::KindOf for UpdateExpressionPostfixNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(441)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(440)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for UpdateExpressionPostfixNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(441)
+        ::semmetree_core::types::KindId(440)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36079,20 +36415,20 @@ impl ::semmetree_core::options::Edged for UpdateExpressionPostfixNode {
 
 impl ::semmetree_core::render::Render for UpdateExpressionPostfixNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(441)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_postfix(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(440)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_postfix(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for UpdateExpressionPostfixNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(441)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(440)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for UpdateExpressionPostfixNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(UpdateExpressionPostfixFields::layout(self), Some(::semmetree_core::types::KindId(441)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_postfix(self, w))
+        ::semmetree_core::arena::RecordLayout::render(UpdateExpressionPostfixFields::layout(self), Some(::semmetree_core::types::KindId(440)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_postfix(self, w))
     }
 }
 }
@@ -36119,8 +36455,8 @@ fn prepare_update_expression_postfix<N: UpdateExpressionPostfixPrepare + ?Sized>
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     {
-        let arms = (None, ::semmetree_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(441), ::semmetree_core::options::Side::After)));
-        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(441), arms, ctx);
+        let arms = (None, ::semmetree_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(440), ::semmetree_core::options::Side::After)));
+        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(440), arms, ctx);
     }
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.argument, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
@@ -36145,13 +36481,13 @@ pub struct UpdateExpressionPrefixNode {
 
 impl ::semmetree_core::view::KindOf for UpdateExpressionPrefixNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(442)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(441)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for UpdateExpressionPrefixNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(442)
+        ::semmetree_core::types::KindId(441)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36163,20 +36499,20 @@ impl ::semmetree_core::options::Edged for UpdateExpressionPrefixNode {
 
 impl ::semmetree_core::render::Render for UpdateExpressionPrefixNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(442)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_prefix(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(441)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_prefix(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for UpdateExpressionPrefixNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(442)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(441)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for UpdateExpressionPrefixNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(UpdateExpressionPrefixFields::layout(self), Some(::semmetree_core::types::KindId(442)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_prefix(self, w))
+        ::semmetree_core::arena::RecordLayout::render(UpdateExpressionPrefixFields::layout(self), Some(::semmetree_core::types::KindId(441)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_update_expression_prefix(self, w))
     }
 }
 }
@@ -36203,8 +36539,8 @@ fn prepare_update_expression_prefix<N: UpdateExpressionPrefixPrepare + ?Sized>(n
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     {
-        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(442), ::semmetree_core::options::Side::Before)), None);
-        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(442), arms, ctx);
+        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(441), ::semmetree_core::options::Side::Before)), None);
+        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(441), arms, ctx);
     }
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.argument, overlay, ctx)?;
@@ -36226,13 +36562,13 @@ pub struct ArrowFunctionParameterNode {
 
 impl ::semmetree_core::view::KindOf for ArrowFunctionParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(443)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(442)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ArrowFunctionParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(443)
+        ::semmetree_core::types::KindId(442)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36244,20 +36580,20 @@ impl ::semmetree_core::options::Edged for ArrowFunctionParameterNode {
 
 impl ::semmetree_core::render::Render for ArrowFunctionParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(443)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_arrow_function_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(442)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_arrow_function_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ArrowFunctionParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(443)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(442)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ArrowFunctionParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ArrowFunctionParameterFields::layout(self), Some(::semmetree_core::types::KindId(443)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_arrow_function_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ArrowFunctionParameterFields::layout(self), Some(::semmetree_core::types::KindId(442)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_arrow_function_parameter(self, w))
     }
 }
 }
@@ -36297,7 +36633,7 @@ pub struct ClassHeritageExtendsClauseNode {
     height: u16,
     #[wire(key = "_extends_clause")]
     #[slot(number = 0, field = field::EXTENDS_CLAUSE, word = 2)]
-    pub extends_clause: ::semmetree_core::SlotValue<ExtendsClauseNode>,
+    pub extends_clause: ::semmetree_core::SlotValue<Box<ExtendsClauseNode>>,
     #[wire(key = "_implements_clause")]
     #[slot(number = 1, word = 3)]
     pub implements_clause: Option<::semmetree_core::SlotValue<ImplementsClauseNode>>,
@@ -36305,13 +36641,13 @@ pub struct ClassHeritageExtendsClauseNode {
 
 impl ::semmetree_core::view::KindOf for ClassHeritageExtendsClauseNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(444)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(443)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ClassHeritageExtendsClauseNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(444)
+        ::semmetree_core::types::KindId(443)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36323,20 +36659,20 @@ impl ::semmetree_core::options::Edged for ClassHeritageExtendsClauseNode {
 
 impl ::semmetree_core::render::Render for ClassHeritageExtendsClauseNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(444)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_heritage_extends_clause(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(443)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_heritage_extends_clause(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ClassHeritageExtendsClauseNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(444)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(443)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ClassHeritageExtendsClauseNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ClassHeritageExtendsClauseFields::layout(self), Some(::semmetree_core::types::KindId(444)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_heritage_extends_clause(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ClassHeritageExtendsClauseFields::layout(self), Some(::semmetree_core::types::KindId(443)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_class_heritage_extends_clause(self, w))
     }
 }
 }
@@ -36362,7 +36698,7 @@ impl ::semmetree_core::prepare::Prepare for ClassHeritageExtendsClauseNode {
 fn prepare_class_heritage_extends_clause<N: ClassHeritageExtendsClausePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(444), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(443), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.extends_clause, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.implements_clause, overlay, ctx)?;
     Ok(())
@@ -36386,13 +36722,13 @@ pub struct ImportClauseDefaultImportNode {
 
 impl ::semmetree_core::view::KindOf for ImportClauseDefaultImportNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(445)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(444)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ImportClauseDefaultImportNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(445)
+        ::semmetree_core::types::KindId(444)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36404,20 +36740,20 @@ impl ::semmetree_core::options::Edged for ImportClauseDefaultImportNode {
 
 impl ::semmetree_core::render::Render for ImportClauseDefaultImportNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(445)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_default_import(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(444)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_default_import(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ImportClauseDefaultImportNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(445)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(444)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ImportClauseDefaultImportNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ImportClauseDefaultImportFields::layout(self), Some(::semmetree_core::types::KindId(445)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_default_import(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ImportClauseDefaultImportFields::layout(self), Some(::semmetree_core::types::KindId(444)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_import_clause_default_import(self, w))
     }
 }
 }
@@ -36443,7 +36779,7 @@ impl ::semmetree_core::prepare::Prepare for ImportClauseDefaultImportNode {
 fn prepare_import_clause_default_import<N: ImportClauseDefaultImportPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(445), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(444), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.identifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.import_clause_group, overlay, ctx)?;
     Ok(())
@@ -36470,13 +36806,13 @@ pub struct VariableDeclaratorPlainNode {
 
 impl ::semmetree_core::view::KindOf for VariableDeclaratorPlainNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(446)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(445)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for VariableDeclaratorPlainNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(446)
+        ::semmetree_core::types::KindId(445)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36488,20 +36824,20 @@ impl ::semmetree_core::options::Edged for VariableDeclaratorPlainNode {
 
 impl ::semmetree_core::render::Render for VariableDeclaratorPlainNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(446)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_plain(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(445)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_plain(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for VariableDeclaratorPlainNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(446)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(445)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for VariableDeclaratorPlainNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(VariableDeclaratorPlainFields::layout(self), Some(::semmetree_core::types::KindId(446)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_plain(self, w))
+        ::semmetree_core::arena::RecordLayout::render(VariableDeclaratorPlainFields::layout(self), Some(::semmetree_core::types::KindId(445)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_plain(self, w))
     }
 }
 }
@@ -36527,7 +36863,7 @@ impl ::semmetree_core::prepare::Prepare for VariableDeclaratorPlainNode {
 fn prepare_variable_declarator_plain<N: VariableDeclaratorPlainPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(446), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(445), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
@@ -36552,13 +36888,13 @@ pub struct VariableDeclaratorDefiniteNode {
 
 impl ::semmetree_core::view::KindOf for VariableDeclaratorDefiniteNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(446)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for VariableDeclaratorDefiniteNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(447)
+        ::semmetree_core::types::KindId(446)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36570,20 +36906,20 @@ impl ::semmetree_core::options::Edged for VariableDeclaratorDefiniteNode {
 
 impl ::semmetree_core::render::Render for VariableDeclaratorDefiniteNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(447)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_definite(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(446)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_definite(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for VariableDeclaratorDefiniteNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(446)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for VariableDeclaratorDefiniteNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(VariableDeclaratorDefiniteFields::layout(self), Some(::semmetree_core::types::KindId(447)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_definite(self, w))
+        ::semmetree_core::arena::RecordLayout::render(VariableDeclaratorDefiniteFields::layout(self), Some(::semmetree_core::types::KindId(446)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_variable_declarator_definite(self, w))
     }
 }
 }
@@ -36609,7 +36945,7 @@ impl ::semmetree_core::prepare::Prepare for VariableDeclaratorDefiniteNode {
 fn prepare_variable_declarator_definite<N: VariableDeclaratorDefinitePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(447), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(446), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
@@ -36625,7 +36961,7 @@ pub enum MetaPropertyNewTargetNode {
 
 impl ::semmetree_core::view::KindOf for MetaPropertyNewTargetNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -36656,7 +36992,7 @@ impl ::semmetree_core::prepare::Prepare for MetaPropertyNewTargetNode {
 impl ::semmetree_core::render::Render for MetaPropertyNewTargetNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
         match self {
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
         }
     }
 }
@@ -36671,7 +37007,7 @@ pub enum MetaPropertyImportMetaNode {
 
 impl ::semmetree_core::view::KindOf for MetaPropertyImportMetaNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -36702,7 +37038,7 @@ impl ::semmetree_core::prepare::Prepare for MetaPropertyImportMetaNode {
 impl ::semmetree_core::render::Render for MetaPropertyImportMetaNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
         match self {
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
         }
     }
 }
@@ -36722,13 +37058,13 @@ pub struct ForDeclarationFunctionScopedNode {
 
 impl ::semmetree_core::view::KindOf for ForDeclarationFunctionScopedNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ForDeclarationFunctionScopedNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(450)
+        ::semmetree_core::types::KindId(449)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36740,20 +37076,20 @@ impl ::semmetree_core::options::Edged for ForDeclarationFunctionScopedNode {
 
 impl ::semmetree_core::render::Render for ForDeclarationFunctionScopedNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(450)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_function_scoped(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(449)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_function_scoped(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ForDeclarationFunctionScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ForDeclarationFunctionScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ForDeclarationFunctionScopedFields::layout(self), Some(::semmetree_core::types::KindId(450)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_function_scoped(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ForDeclarationFunctionScopedFields::layout(self), Some(::semmetree_core::types::KindId(449)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_function_scoped(self, w))
     }
 }
 }
@@ -36779,7 +37115,7 @@ impl ::semmetree_core::prepare::Prepare for ForDeclarationFunctionScopedNode {
 fn prepare_for_declaration_function_scoped<N: ForDeclarationFunctionScopedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(450), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(449), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.declarators, overlay, ctx)?;
     Ok(())
 }
@@ -36805,13 +37141,13 @@ pub struct ForDeclarationBlockScopedNode {
 
 impl ::semmetree_core::view::KindOf for ForDeclarationBlockScopedNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(451)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ForDeclarationBlockScopedNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(451)
+        ::semmetree_core::types::KindId(450)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36823,20 +37159,20 @@ impl ::semmetree_core::options::Edged for ForDeclarationBlockScopedNode {
 
 impl ::semmetree_core::render::Render for ForDeclarationBlockScopedNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(451)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_block_scoped(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(450)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_block_scoped(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ForDeclarationBlockScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(451)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(450)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ForDeclarationBlockScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ForDeclarationBlockScopedFields::layout(self), Some(::semmetree_core::types::KindId(451)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_block_scoped(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ForDeclarationBlockScopedFields::layout(self), Some(::semmetree_core::types::KindId(450)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_block_scoped(self, w))
     }
 }
 }
@@ -36863,8 +37199,8 @@ fn prepare_for_declaration_block_scoped<N: ForDeclarationBlockScopedPrepare + ?S
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     {
-        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.kind, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(451), ::semmetree_core::options::Side::Before)), None);
-        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(451), arms, ctx);
+        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.kind, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(450), ::semmetree_core::options::Side::Before)), None);
+        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(450), arms, ctx);
     }
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_FOR_DECLARATION_BLOCK_SCOPED_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.kind, overlay, ctx)?;
@@ -36894,13 +37230,13 @@ pub struct ForDeclarationDisposableNode {
 
 impl ::semmetree_core::view::KindOf for ForDeclarationDisposableNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(451)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ForDeclarationDisposableNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(452)
+        ::semmetree_core::types::KindId(451)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -36912,20 +37248,20 @@ impl ::semmetree_core::options::Edged for ForDeclarationDisposableNode {
 
 impl ::semmetree_core::render::Render for ForDeclarationDisposableNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(452)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_disposable(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(451)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_disposable(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ForDeclarationDisposableNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(451)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ForDeclarationDisposableNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ForDeclarationDisposableFields::layout(self), Some(::semmetree_core::types::KindId(452)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_disposable(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ForDeclarationDisposableFields::layout(self), Some(::semmetree_core::types::KindId(451)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_declaration_disposable(self, w))
     }
 }
 }
@@ -36951,7 +37287,7 @@ impl ::semmetree_core::prepare::Prepare for ForDeclarationDisposableNode {
 fn prepare_for_declaration_disposable<N: ForDeclarationDisposablePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(452), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(451), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_FOR_DECLARATION_DISPOSABLE_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.declarators, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
@@ -36982,13 +37318,13 @@ pub struct ForInitializerBlockScopedNode {
 
 impl ::semmetree_core::view::KindOf for ForInitializerBlockScopedNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(453)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ForInitializerBlockScopedNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(453)
+        ::semmetree_core::types::KindId(452)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37000,20 +37336,20 @@ impl ::semmetree_core::options::Edged for ForInitializerBlockScopedNode {
 
 impl ::semmetree_core::render::Render for ForInitializerBlockScopedNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(453)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_block_scoped(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(452)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_block_scoped(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ForInitializerBlockScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(453)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(452)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ForInitializerBlockScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ForInitializerBlockScopedFields::layout(self), Some(::semmetree_core::types::KindId(453)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_block_scoped(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ForInitializerBlockScopedFields::layout(self), Some(::semmetree_core::types::KindId(452)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_block_scoped(self, w))
     }
 }
 }
@@ -37040,8 +37376,8 @@ fn prepare_for_initializer_block_scoped<N: ForInitializerBlockScopedPrepare + ?S
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     {
-        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.kind, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(453), ::semmetree_core::options::Side::Before)), None);
-        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(453), arms, ctx);
+        let arms = (::semmetree_core::prepare::ArmOf::arm_among(&parts.kind, overlay, ctx, ctx.options.edge_arm_sites(::semmetree_core::types::KindId(452), ::semmetree_core::options::Side::Before)), None);
+        ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(452), arms, ctx);
     }
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_declarators");
@@ -37074,13 +37410,13 @@ pub struct ForInitializerFunctionScopedNode {
 
 impl ::semmetree_core::view::KindOf for ForInitializerFunctionScopedNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(454)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(453)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ForInitializerFunctionScopedNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(454)
+        ::semmetree_core::types::KindId(453)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37092,20 +37428,20 @@ impl ::semmetree_core::options::Edged for ForInitializerFunctionScopedNode {
 
 impl ::semmetree_core::render::Render for ForInitializerFunctionScopedNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(454)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_function_scoped(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(453)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_function_scoped(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ForInitializerFunctionScopedNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(454)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(453)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ForInitializerFunctionScopedNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ForInitializerFunctionScopedFields::layout(self), Some(::semmetree_core::types::KindId(454)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_function_scoped(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ForInitializerFunctionScopedFields::layout(self), Some(::semmetree_core::types::KindId(453)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_function_scoped(self, w))
     }
 }
 }
@@ -37131,7 +37467,7 @@ impl ::semmetree_core::prepare::Prepare for ForInitializerFunctionScopedNode {
 fn prepare_for_initializer_function_scoped<N: ForInitializerFunctionScopedPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(454), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(453), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_declarators");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.declarators, overlay, slot.as_deref());
@@ -37165,13 +37501,13 @@ pub struct ForInitializerDisposableNode {
 
 impl ::semmetree_core::view::KindOf for ForInitializerDisposableNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(455)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(454)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ForInitializerDisposableNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(455)
+        ::semmetree_core::types::KindId(454)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37183,20 +37519,20 @@ impl ::semmetree_core::options::Edged for ForInitializerDisposableNode {
 
 impl ::semmetree_core::render::Render for ForInitializerDisposableNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(455)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_disposable(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(454)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_disposable(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ForInitializerDisposableNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(455)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(454)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ForInitializerDisposableNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ForInitializerDisposableFields::layout(self), Some(::semmetree_core::types::KindId(455)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_disposable(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ForInitializerDisposableFields::layout(self), Some(::semmetree_core::types::KindId(454)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_for_initializer_disposable(self, w))
     }
 }
 }
@@ -37222,7 +37558,7 @@ impl ::semmetree_core::prepare::Prepare for ForInitializerDisposableNode {
 fn prepare_for_initializer_disposable<N: ForInitializerDisposablePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(455), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(454), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_declarators");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.declarators, overlay, slot.as_deref());
@@ -37241,7 +37577,7 @@ pub enum FormalParametersGetAccessorSignatureNode {
 
 impl ::semmetree_core::view::KindOf for FormalParametersGetAccessorSignatureNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(462)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(461)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -37281,13 +37617,13 @@ pub struct SetterParametersNode {
 
 impl ::semmetree_core::view::KindOf for SetterParametersNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(463)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(462)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for SetterParametersNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(463)
+        ::semmetree_core::types::KindId(462)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37299,20 +37635,20 @@ impl ::semmetree_core::options::Edged for SetterParametersNode {
 
 impl ::semmetree_core::render::Render for SetterParametersNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(463)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameters(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(462)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameters(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for SetterParametersNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(463)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(462)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for SetterParametersNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(SetterParametersFields::layout(self), Some(::semmetree_core::types::KindId(463)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameters(self, w))
+        ::semmetree_core::arena::RecordLayout::render(SetterParametersFields::layout(self), Some(::semmetree_core::types::KindId(462)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameters(self, w))
     }
 }
 }
@@ -37338,7 +37674,7 @@ impl ::semmetree_core::prepare::Prepare for SetterParametersNode {
 fn prepare_setter_parameters<N: SetterParametersPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(463), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(462), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.trailing_comma, overlay, ctx.options.site_arm(options::SITE_SETTER_PARAMETERS_TRAILING_COMMA).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.trailing_comma, overlay, ctx)?;
@@ -37378,13 +37714,13 @@ pub struct SetterParameterNode {
 
 impl ::semmetree_core::view::KindOf for SetterParameterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(464)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(463)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for SetterParameterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(464)
+        ::semmetree_core::types::KindId(463)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37396,20 +37732,20 @@ impl ::semmetree_core::options::Edged for SetterParameterNode {
 
 impl ::semmetree_core::render::Render for SetterParameterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(464)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(463)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for SetterParameterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(464)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(463)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for SetterParameterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(SetterParameterFields::layout(self), Some(::semmetree_core::types::KindId(464)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(SetterParameterFields::layout(self), Some(::semmetree_core::types::KindId(463)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_setter_parameter(self, w))
     }
 }
 }
@@ -37435,7 +37771,7 @@ impl ::semmetree_core::prepare::Prepare for SetterParameterNode {
 fn prepare_setter_parameter<N: SetterParameterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(464), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(463), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_decorator");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.decorator, overlay, slot.as_deref());
@@ -37496,13 +37832,13 @@ pub struct MethodDefinitionPlainNode {
 
 impl ::semmetree_core::view::KindOf for MethodDefinitionPlainNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(487)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(486)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MethodDefinitionPlainNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(487)
+        ::semmetree_core::types::KindId(486)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37514,20 +37850,20 @@ impl ::semmetree_core::options::Edged for MethodDefinitionPlainNode {
 
 impl ::semmetree_core::render::Render for MethodDefinitionPlainNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(487)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_plain(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(486)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_plain(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MethodDefinitionPlainNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(487)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(486)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MethodDefinitionPlainNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MethodDefinitionPlainFields::layout(self), Some(::semmetree_core::types::KindId(487)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_plain(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MethodDefinitionPlainFields::layout(self), Some(::semmetree_core::types::KindId(486)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_plain(self, w))
     }
 }
 }
@@ -37553,7 +37889,7 @@ impl ::semmetree_core::prepare::Prepare for MethodDefinitionPlainNode {
 fn prepare_method_definition_plain<N: MethodDefinitionPlainPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(487), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(486), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
@@ -37593,13 +37929,13 @@ pub struct MethodDefinitionGetterNode {
 
 impl ::semmetree_core::view::KindOf for MethodDefinitionGetterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(488)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(487)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MethodDefinitionGetterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(488)
+        ::semmetree_core::types::KindId(487)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37611,20 +37947,20 @@ impl ::semmetree_core::options::Edged for MethodDefinitionGetterNode {
 
 impl ::semmetree_core::render::Render for MethodDefinitionGetterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(488)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_getter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(487)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_getter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MethodDefinitionGetterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(488)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(487)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MethodDefinitionGetterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MethodDefinitionGetterFields::layout(self), Some(::semmetree_core::types::KindId(488)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_getter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MethodDefinitionGetterFields::layout(self), Some(::semmetree_core::types::KindId(487)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_getter(self, w))
     }
 }
 }
@@ -37650,7 +37986,7 @@ impl ::semmetree_core::prepare::Prepare for MethodDefinitionGetterNode {
 fn prepare_method_definition_getter<N: MethodDefinitionGetterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(488), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(487), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
@@ -37688,13 +38024,13 @@ pub struct MethodDefinitionSetterNode {
 
 impl ::semmetree_core::view::KindOf for MethodDefinitionSetterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(489)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(488)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MethodDefinitionSetterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(489)
+        ::semmetree_core::types::KindId(488)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37706,20 +38042,20 @@ impl ::semmetree_core::options::Edged for MethodDefinitionSetterNode {
 
 impl ::semmetree_core::render::Render for MethodDefinitionSetterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(489)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_setter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(488)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_setter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MethodDefinitionSetterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(489)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(488)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MethodDefinitionSetterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MethodDefinitionSetterFields::layout(self), Some(::semmetree_core::types::KindId(489)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_setter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MethodDefinitionSetterFields::layout(self), Some(::semmetree_core::types::KindId(488)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_definition_setter(self, w))
     }
 }
 }
@@ -37745,7 +38081,7 @@ impl ::semmetree_core::prepare::Prepare for MethodDefinitionSetterNode {
 fn prepare_method_definition_setter<N: MethodDefinitionSetterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(489), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(488), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
@@ -37798,13 +38134,13 @@ pub struct MethodSignaturePlainNode {
 
 impl ::semmetree_core::view::KindOf for MethodSignaturePlainNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(490)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(489)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MethodSignaturePlainNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(490)
+        ::semmetree_core::types::KindId(489)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37816,20 +38152,20 @@ impl ::semmetree_core::options::Edged for MethodSignaturePlainNode {
 
 impl ::semmetree_core::render::Render for MethodSignaturePlainNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(490)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_plain(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(489)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_plain(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MethodSignaturePlainNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(490)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(489)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MethodSignaturePlainNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MethodSignaturePlainFields::layout(self), Some(::semmetree_core::types::KindId(490)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_plain(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MethodSignaturePlainFields::layout(self), Some(::semmetree_core::types::KindId(489)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_plain(self, w))
     }
 }
 }
@@ -37855,7 +38191,7 @@ impl ::semmetree_core::prepare::Prepare for MethodSignaturePlainNode {
 fn prepare_method_signature_plain<N: MethodSignaturePlainPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(490), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(489), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
@@ -37891,13 +38227,13 @@ pub struct MethodSignatureGetterNode {
 
 impl ::semmetree_core::view::KindOf for MethodSignatureGetterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(491)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(490)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MethodSignatureGetterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(491)
+        ::semmetree_core::types::KindId(490)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -37909,20 +38245,20 @@ impl ::semmetree_core::options::Edged for MethodSignatureGetterNode {
 
 impl ::semmetree_core::render::Render for MethodSignatureGetterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(491)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_getter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(490)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_getter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MethodSignatureGetterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(491)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(490)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MethodSignatureGetterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MethodSignatureGetterFields::layout(self), Some(::semmetree_core::types::KindId(491)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_getter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MethodSignatureGetterFields::layout(self), Some(::semmetree_core::types::KindId(490)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_getter(self, w))
     }
 }
 }
@@ -37948,7 +38284,7 @@ impl ::semmetree_core::prepare::Prepare for MethodSignatureGetterNode {
 fn prepare_method_signature_getter<N: MethodSignatureGetterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(491), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(490), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
@@ -37982,13 +38318,13 @@ pub struct MethodSignatureSetterNode {
 
 impl ::semmetree_core::view::KindOf for MethodSignatureSetterNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(492)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(491)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for MethodSignatureSetterNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(492)
+        ::semmetree_core::types::KindId(491)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -38000,20 +38336,20 @@ impl ::semmetree_core::options::Edged for MethodSignatureSetterNode {
 
 impl ::semmetree_core::render::Render for MethodSignatureSetterNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(492)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_setter(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(491)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_setter(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for MethodSignatureSetterNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(492)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(491)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for MethodSignatureSetterNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(MethodSignatureSetterFields::layout(self), Some(::semmetree_core::types::KindId(492)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_setter(self, w))
+        ::semmetree_core::arena::RecordLayout::render(MethodSignatureSetterFields::layout(self), Some(::semmetree_core::types::KindId(491)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_method_signature_setter(self, w))
     }
 }
 }
@@ -38039,7 +38375,7 @@ impl ::semmetree_core::prepare::Prepare for MethodSignatureSetterNode {
 fn prepare_method_signature_setter<N: MethodSignatureSetterPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(492), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(491), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
@@ -40801,13 +41137,13 @@ pub struct OrTypeExpressionNode {
 
 impl ::semmetree_core::view::KindOf for OrTypeExpressionNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(456)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(455)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for OrTypeExpressionNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(456)
+        ::semmetree_core::types::KindId(455)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -40819,20 +41155,20 @@ impl ::semmetree_core::options::Edged for OrTypeExpressionNode {
 
 impl ::semmetree_core::render::Render for OrTypeExpressionNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(456)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_or_type_expression(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(455)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_or_type_expression(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for OrTypeExpressionNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(456)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(455)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for OrTypeExpressionNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(OrTypeExpressionFields::layout(self), Some(::semmetree_core::types::KindId(456)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_or_type_expression(self, w))
+        ::semmetree_core::arena::RecordLayout::render(OrTypeExpressionFields::layout(self), Some(::semmetree_core::types::KindId(455)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_or_type_expression(self, w))
     }
 }
 }
@@ -40858,7 +41194,7 @@ impl ::semmetree_core::prepare::Prepare for OrTypeExpressionNode {
 fn prepare_or_type_expression<N: OrTypeExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(456), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(455), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref());
@@ -40894,13 +41230,13 @@ pub struct AndTypeExpressionNode {
 
 impl ::semmetree_core::view::KindOf for AndTypeExpressionNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(458)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(457)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for AndTypeExpressionNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(458)
+        ::semmetree_core::types::KindId(457)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -40912,20 +41248,20 @@ impl ::semmetree_core::options::Edged for AndTypeExpressionNode {
 
 impl ::semmetree_core::render::Render for AndTypeExpressionNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(458)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_and_type_expression(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(457)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_and_type_expression(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for AndTypeExpressionNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(458)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(457)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for AndTypeExpressionNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(AndTypeExpressionFields::layout(self), Some(::semmetree_core::types::KindId(458)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_and_type_expression(self, w))
+        ::semmetree_core::arena::RecordLayout::render(AndTypeExpressionFields::layout(self), Some(::semmetree_core::types::KindId(457)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_and_type_expression(self, w))
     }
 }
 }
@@ -40951,7 +41287,7 @@ impl ::semmetree_core::prepare::Prepare for AndTypeExpressionNode {
 fn prepare_and_type_expression<N: AndTypeExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(458), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(457), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_types");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.types, overlay, slot.as_deref());
@@ -46016,18 +46352,9 @@ impl ::semmetree_core::prepare::SeatTarget for InstantiationExpressionNode {
     }
 }
 
-impl ::semmetree_core::prepare::SeatTarget for ExtendsClauseSingleNode {
-    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(313)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
 impl ::semmetree_core::prepare::SeatTarget for AmbientDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(315)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(314)) {
             return Some((self.layout.edges_mut(), site));
         }
         match Some(&mut self.content) {
@@ -46045,7 +46372,7 @@ impl ::semmetree_core::prepare::SeatTarget for AmbientDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for AbstractClassDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(316)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(315)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46054,7 +46381,7 @@ impl ::semmetree_core::prepare::SeatTarget for AbstractClassDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ModuleNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(317)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(316)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46063,7 +46390,7 @@ impl ::semmetree_core::prepare::SeatTarget for ModuleNode {
 
 impl ::semmetree_core::prepare::SeatTarget for InternalModuleNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(318)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(317)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46072,7 +46399,7 @@ impl ::semmetree_core::prepare::SeatTarget for InternalModuleNode {
 
 impl ::semmetree_core::prepare::SeatTarget for InterfaceDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(322)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(321)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46081,7 +46408,7 @@ impl ::semmetree_core::prepare::SeatTarget for InterfaceDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for EnumDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(324)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(323)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46090,7 +46417,7 @@ impl ::semmetree_core::prepare::SeatTarget for EnumDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for EnumAssignmentNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(326)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(325)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46099,7 +46426,7 @@ impl ::semmetree_core::prepare::SeatTarget for EnumAssignmentNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TypeAliasDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(327)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(326)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46108,7 +46435,7 @@ impl ::semmetree_core::prepare::SeatTarget for TypeAliasDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for RequiredParameterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(330)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(329)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46117,7 +46444,7 @@ impl ::semmetree_core::prepare::SeatTarget for RequiredParameterNode {
 
 impl ::semmetree_core::prepare::SeatTarget for OptionalParameterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(331)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(330)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46141,7 +46468,7 @@ impl ::semmetree_core::prepare::SeatTarget for AssertsNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TupleParameterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(337)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(336)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46150,7 +46477,7 @@ impl ::semmetree_core::prepare::SeatTarget for TupleParameterNode {
 
 impl ::semmetree_core::prepare::SeatTarget for OptionalTupleParameterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(338)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(337)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46159,7 +46486,7 @@ impl ::semmetree_core::prepare::SeatTarget for OptionalTupleParameterNode {
 
 impl ::semmetree_core::prepare::SeatTarget for OptionalTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(339)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(338)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46168,7 +46495,7 @@ impl ::semmetree_core::prepare::SeatTarget for OptionalTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for RestTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(340)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(339)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46177,7 +46504,7 @@ impl ::semmetree_core::prepare::SeatTarget for RestTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ConstructorTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(342)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(341)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46186,7 +46513,7 @@ impl ::semmetree_core::prepare::SeatTarget for ConstructorTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TemplateLiteralTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(345)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(344)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46195,7 +46522,7 @@ impl ::semmetree_core::prepare::SeatTarget for TemplateLiteralTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for InferTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(346)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(345)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46204,7 +46531,7 @@ impl ::semmetree_core::prepare::SeatTarget for InferTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ConditionalTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(347)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(346)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46213,7 +46540,7 @@ impl ::semmetree_core::prepare::SeatTarget for ConditionalTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for GenericTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(348)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(347)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46222,7 +46549,7 @@ impl ::semmetree_core::prepare::SeatTarget for GenericTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TypeQueryNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(354)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(353)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46231,7 +46558,7 @@ impl ::semmetree_core::prepare::SeatTarget for TypeQueryNode {
 
 impl ::semmetree_core::prepare::SeatTarget for IndexTypeQueryNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(355)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(354)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46240,7 +46567,7 @@ impl ::semmetree_core::prepare::SeatTarget for IndexTypeQueryNode {
 
 impl ::semmetree_core::prepare::SeatTarget for LookupTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(356)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(355)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46264,7 +46591,7 @@ impl ::semmetree_core::prepare::SeatTarget for LiteralTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ParenthesizedTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(359)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(358)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46273,7 +46600,7 @@ impl ::semmetree_core::prepare::SeatTarget for ParenthesizedTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ObjectTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(362)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(361)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46282,7 +46609,7 @@ impl ::semmetree_core::prepare::SeatTarget for ObjectTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for CallSignatureNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(363)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(362)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46291,7 +46618,7 @@ impl ::semmetree_core::prepare::SeatTarget for CallSignatureNode {
 
 impl ::semmetree_core::prepare::SeatTarget for PropertySignatureNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(364)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(363)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46300,7 +46627,7 @@ impl ::semmetree_core::prepare::SeatTarget for PropertySignatureNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TypeParameterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(366)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(365)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46309,7 +46636,7 @@ impl ::semmetree_core::prepare::SeatTarget for TypeParameterNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ConstructSignatureNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(369)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(368)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46318,7 +46645,7 @@ impl ::semmetree_core::prepare::SeatTarget for ConstructSignatureNode {
 
 impl ::semmetree_core::prepare::SeatTarget for IndexSignatureNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(370)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(369)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46327,7 +46654,7 @@ impl ::semmetree_core::prepare::SeatTarget for IndexSignatureNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ArrayTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(371)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(370)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46336,7 +46663,7 @@ impl ::semmetree_core::prepare::SeatTarget for ArrayTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TupleTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(372)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(371)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46345,7 +46672,7 @@ impl ::semmetree_core::prepare::SeatTarget for TupleTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ReadonlyTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(373)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(372)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46354,7 +46681,7 @@ impl ::semmetree_core::prepare::SeatTarget for ReadonlyTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for FunctionTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(376)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(375)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46363,7 +46690,7 @@ impl ::semmetree_core::prepare::SeatTarget for FunctionTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for GlobalModuleDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(391)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(390)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46372,7 +46699,7 @@ impl ::semmetree_core::prepare::SeatTarget for GlobalModuleDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ReexportSpecifierNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(395)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(394)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46381,7 +46708,7 @@ impl ::semmetree_core::prepare::SeatTarget for ReexportSpecifierNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ImportTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(405)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(404)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46390,7 +46717,7 @@ impl ::semmetree_core::prepare::SeatTarget for ImportTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for MappedTypeNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(410)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(409)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46399,7 +46726,7 @@ impl ::semmetree_core::prepare::SeatTarget for MappedTypeNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ConstructorDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(411)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(410)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46408,7 +46735,7 @@ impl ::semmetree_core::prepare::SeatTarget for ConstructorDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ConstructorSignatureNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(412)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(411)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46417,7 +46744,7 @@ impl ::semmetree_core::prepare::SeatTarget for ConstructorSignatureNode {
 
 impl ::semmetree_core::prepare::SeatTarget for LiteralTypeNegativeNumberNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(423)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(422)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46426,7 +46753,7 @@ impl ::semmetree_core::prepare::SeatTarget for LiteralTypeNegativeNumberNode {
 
 impl ::semmetree_core::prepare::SeatTarget for BinaryExpressionInNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(425)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(424)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46435,7 +46762,7 @@ impl ::semmetree_core::prepare::SeatTarget for BinaryExpressionInNode {
 
 impl ::semmetree_core::prepare::SeatTarget for BinaryExpressionDefaultNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(426)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(425)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46445,14 +46772,14 @@ impl ::semmetree_core::prepare::SeatTarget for BinaryExpressionDefaultNode {
 impl ::semmetree_core::prepare::SeatTarget for EmptyMemberNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
         match self {
-            Self::EmptyMember(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(428)).map(|site| (edges, site)),
+            Self::EmptyMember(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(427)).map(|site| (edges, site)),
         }
     }
 }
 
 impl ::semmetree_core::prepare::SeatTarget for ClassBodyMemberMethodNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(429)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(428)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46461,7 +46788,7 @@ impl ::semmetree_core::prepare::SeatTarget for ClassBodyMemberMethodNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ClassBodyMemberMethodSigNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(430)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(429)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46470,7 +46797,7 @@ impl ::semmetree_core::prepare::SeatTarget for ClassBodyMemberMethodSigNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ClassBodyMemberDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(431)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(430)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46479,7 +46806,7 @@ impl ::semmetree_core::prepare::SeatTarget for ClassBodyMemberDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ExportStatementNamespaceExportNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(435)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(434)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46488,7 +46815,7 @@ impl ::semmetree_core::prepare::SeatTarget for ExportStatementNamespaceExportNod
 
 impl ::semmetree_core::prepare::SeatTarget for CallExpressionCallNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(436)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(435)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46497,7 +46824,7 @@ impl ::semmetree_core::prepare::SeatTarget for CallExpressionCallNode {
 
 impl ::semmetree_core::prepare::SeatTarget for CallExpressionTemplateCallNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(437)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(436)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46506,7 +46833,7 @@ impl ::semmetree_core::prepare::SeatTarget for CallExpressionTemplateCallNode {
 
 impl ::semmetree_core::prepare::SeatTarget for CallExpressionMemberNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(438)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(437)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46515,7 +46842,7 @@ impl ::semmetree_core::prepare::SeatTarget for CallExpressionMemberNode {
 
 impl ::semmetree_core::prepare::SeatTarget for StringDoubleNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(439)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(438)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46524,7 +46851,7 @@ impl ::semmetree_core::prepare::SeatTarget for StringDoubleNode {
 
 impl ::semmetree_core::prepare::SeatTarget for StringSingleNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(440)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(439)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46533,7 +46860,7 @@ impl ::semmetree_core::prepare::SeatTarget for StringSingleNode {
 
 impl ::semmetree_core::prepare::SeatTarget for UpdateExpressionPostfixNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(441)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(440)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46542,7 +46869,7 @@ impl ::semmetree_core::prepare::SeatTarget for UpdateExpressionPostfixNode {
 
 impl ::semmetree_core::prepare::SeatTarget for UpdateExpressionPrefixNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(442)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(441)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46551,7 +46878,7 @@ impl ::semmetree_core::prepare::SeatTarget for UpdateExpressionPrefixNode {
 
 impl ::semmetree_core::prepare::SeatTarget for VariableDeclaratorPlainNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(446)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(445)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46560,7 +46887,7 @@ impl ::semmetree_core::prepare::SeatTarget for VariableDeclaratorPlainNode {
 
 impl ::semmetree_core::prepare::SeatTarget for VariableDeclaratorDefiniteNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(446)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46570,7 +46897,7 @@ impl ::semmetree_core::prepare::SeatTarget for VariableDeclaratorDefiniteNode {
 impl ::semmetree_core::prepare::SeatTarget for MetaPropertyNewTargetNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
         match self {
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
         }
     }
 }
@@ -46578,14 +46905,14 @@ impl ::semmetree_core::prepare::SeatTarget for MetaPropertyNewTargetNode {
 impl ::semmetree_core::prepare::SeatTarget for MetaPropertyImportMetaNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
         match self {
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
         }
     }
 }
 
 impl ::semmetree_core::prepare::SeatTarget for MethodDefinitionPlainNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(487)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(486)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46594,7 +46921,7 @@ impl ::semmetree_core::prepare::SeatTarget for MethodDefinitionPlainNode {
 
 impl ::semmetree_core::prepare::SeatTarget for MethodDefinitionGetterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(488)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(487)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46603,7 +46930,7 @@ impl ::semmetree_core::prepare::SeatTarget for MethodDefinitionGetterNode {
 
 impl ::semmetree_core::prepare::SeatTarget for MethodDefinitionSetterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(489)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(488)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46612,7 +46939,7 @@ impl ::semmetree_core::prepare::SeatTarget for MethodDefinitionSetterNode {
 
 impl ::semmetree_core::prepare::SeatTarget for MethodSignaturePlainNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(490)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(489)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46621,7 +46948,7 @@ impl ::semmetree_core::prepare::SeatTarget for MethodSignaturePlainNode {
 
 impl ::semmetree_core::prepare::SeatTarget for MethodSignatureGetterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(491)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(490)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46630,7 +46957,7 @@ impl ::semmetree_core::prepare::SeatTarget for MethodSignatureGetterNode {
 
 impl ::semmetree_core::prepare::SeatTarget for MethodSignatureSetterNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(492)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(491)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46738,7 +47065,7 @@ impl ::semmetree_core::prepare::SeatTarget for QualifiedIdentifierNode {
 
 impl ::semmetree_core::prepare::SeatTarget for OrTypeExpressionNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(456)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(455)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46747,7 +47074,7 @@ impl ::semmetree_core::prepare::SeatTarget for OrTypeExpressionNode {
 
 impl ::semmetree_core::prepare::SeatTarget for AndTypeExpressionNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(458)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(457)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -46917,8 +47244,8 @@ impl ::semmetree_core::prepare::SeatTarget for StringNode {
 impl ::semmetree_core::prepare::SeatTarget for MetaPropertyNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
         match self {
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
         }
     }
 }
@@ -47028,7 +47355,7 @@ impl ::semmetree_core::prepare::SeatTarget for ClassBodyMemberNode {
             Self::ConstructorDeclaration(t) => t.seat_target(table, ctx),
             Self::ConstructorSignature(t) => t.seat_target(table, ctx),
             Self::ClassBodyMemberDeclaration(t) => t.seat_target(table, ctx),
-            Self::EmptyMember(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(428)).map(|site| (edges, site)),
+            Self::EmptyMember(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(427)).map(|site| (edges, site)),
         }
     }
 }
@@ -47285,8 +47612,8 @@ impl ::semmetree_core::prepare::SeatTarget for ExpressionStatementExpressionNode
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47348,8 +47675,8 @@ impl ::semmetree_core::prepare::SeatTarget for ForStatementInitializerNodeSlot {
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47415,8 +47742,8 @@ impl ::semmetree_core::prepare::SeatTarget for ForStatementConditionNodeSlot {
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47501,8 +47828,8 @@ impl ::semmetree_core::prepare::SeatTarget for YieldExpressionExpressionNodeSlot
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47564,8 +47891,8 @@ impl ::semmetree_core::prepare::SeatTarget for ArrayElementsNodeSlot {
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47637,8 +47964,8 @@ impl ::semmetree_core::prepare::SeatTarget for ArrowFunctionBodyNodeSlot {
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47705,8 +48032,8 @@ impl ::semmetree_core::prepare::SeatTarget for NewExpressionCalleeNodeSlot {
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47752,8 +48079,8 @@ impl ::semmetree_core::prepare::SeatTarget for MemberExpressionObjectNodeSlot {
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47889,8 +48216,8 @@ impl ::semmetree_core::prepare::SeatTarget for NonNullExpressionExpressionNodeSl
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -47943,6 +48270,55 @@ impl ::semmetree_core::prepare::SeatTarget for AsExpressionTypeNodeSlot {
                 Self::Identifier { .. } |
                 Self::This { .. } |
                 Self::ConstKeyword { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
+impl ::semmetree_core::prepare::SeatTarget for ExtendsClauseValueNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::GenericType(t) => t.seat_target(table, ctx),
+            Self::SubscriptExpression(t) => t.seat_target(table, ctx),
+            Self::MemberExpression(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::Undefined(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(117)).map(|site| (edges, site)),
+            Self::This(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(284)).map(|site| (edges, site)),
+            Self::Super(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(285)).map(|site| (edges, site)),
+            Self::StringDouble(t) => t.seat_target(table, ctx),
+            Self::StringSingle(t) => t.seat_target(table, ctx),
+            Self::TemplateString(t) => t.seat_target(table, ctx),
+            Self::Regex(t) => t.seat_target(table, ctx),
+            Self::True(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(286)).map(|site| (edges, site)),
+            Self::False(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(287)).map(|site| (edges, site)),
+            Self::Null(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(288)).map(|site| (edges, site)),
+            Self::Object(t) => t.seat_target(table, ctx),
+            Self::Array(t) => t.seat_target(table, ctx),
+            Self::FunctionExpression(t) => t.seat_target(table, ctx),
+            Self::GeneratorFunction(t) => t.seat_target(table, ctx),
+            Self::Class(t) => t.seat_target(table, ctx),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
+            Self::CallExpressionCall(t) => t.seat_target(table, ctx),
+            Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
+            Self::CallExpressionMember(t) => t.seat_target(table, ctx),
+            Self::NonNullExpression(t) => t.seat_target(table, ctx),
+            Self::InstantiationExpression(t) => t.seat_target(table, ctx),
+            Self::NewExpression(t) => t.seat_target(table, ctx),
+                Self::Identifier { .. } |
+                Self::NumberHex { .. } |
+                Self::NumberFloatPoint { .. } |
+                Self::NumberFloatLeadingPoint { .. } |
+                Self::NumberFloatScientific { .. } |
+                Self::NumberLegacyOctal { .. } |
+                Self::NumberDecimal { .. } |
+                Self::NumberBinary { .. } |
+                Self::NumberOctal { .. } |
+                Self::NumberBigintHex { .. } |
+                Self::NumberBigintBinary { .. } |
+                Self::NumberBigintOctal { .. } |
+                Self::NumberBigintDecimal { .. } |
                 Self::Verbatim { .. }
             => None,
         }
@@ -48332,8 +48708,8 @@ impl ::semmetree_core::prepare::SeatTarget for BinaryExpressionInLeftNodeSlot {
             Self::FunctionExpression(t) => t.seat_target(table, ctx),
             Self::GeneratorFunction(t) => t.seat_target(table, ctx),
             Self::Class(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::CallExpressionCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionTemplateCall(t) => t.seat_target(table, ctx),
             Self::CallExpressionMember(t) => t.seat_target(table, ctx),
@@ -48571,7 +48947,6 @@ impl ::semmetree_core::prepare::SeatTarget for AnyNode {
             Self::AsExpression(t) => t.seat_target(table, ctx),
             Self::SatisfiesExpression(t) => t.seat_target(table, ctx),
             Self::InstantiationExpression(t) => t.seat_target(table, ctx),
-            Self::ExtendsClauseSingle(t) => t.seat_target(table, ctx),
             Self::AmbientDeclaration(t) => t.seat_target(table, ctx),
             Self::AbstractClassDeclaration(t) => t.seat_target(table, ctx),
             Self::Module(t) => t.seat_target(table, ctx),
@@ -48616,7 +48991,7 @@ impl ::semmetree_core::prepare::SeatTarget for AnyNode {
             Self::LiteralTypeNegativeNumber(t) => t.seat_target(table, ctx),
             Self::BinaryExpressionIn(t) => t.seat_target(table, ctx),
             Self::BinaryExpressionDefault(t) => t.seat_target(table, ctx),
-            Self::EmptyMember(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(428)).map(|site| (edges, site)),
+            Self::EmptyMember(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(427)).map(|site| (edges, site)),
             Self::ClassBodyMemberMethod(t) => t.seat_target(table, ctx),
             Self::ClassBodyMemberMethodSig(t) => t.seat_target(table, ctx),
             Self::ClassBodyMemberDeclaration(t) => t.seat_target(table, ctx),
@@ -48630,8 +49005,8 @@ impl ::semmetree_core::prepare::SeatTarget for AnyNode {
             Self::UpdateExpressionPrefix(t) => t.seat_target(table, ctx),
             Self::VariableDeclaratorPlain(t) => t.seat_target(table, ctx),
             Self::VariableDeclaratorDefinite(t) => t.seat_target(table, ctx),
-            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
-            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(449)).map(|site| (edges, site)),
+            Self::MetaPropertyNewTarget(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(447)).map(|site| (edges, site)),
+            Self::MetaPropertyImportMeta(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(448)).map(|site| (edges, site)),
             Self::MethodDefinitionPlain(t) => t.seat_target(table, ctx),
             Self::MethodDefinitionGetter(t) => t.seat_target(table, ctx),
             Self::MethodDefinitionSetter(t) => t.seat_target(table, ctx),
@@ -49373,21 +49748,21 @@ fn render_for_statement<N: ForStatementFields + ?Sized>(node: &N, w: &mut dyn ::
             ::semmetree_core::types::KindId(309),
             ::semmetree_core::types::KindId(310),
             ::semmetree_core::types::KindId(311),
-            ::semmetree_core::types::KindId(393),
+            ::semmetree_core::types::KindId(392),
+            ::semmetree_core::types::KindId(424),
             ::semmetree_core::types::KindId(425),
-            ::semmetree_core::types::KindId(426),
+            ::semmetree_core::types::KindId(435),
             ::semmetree_core::types::KindId(436),
             ::semmetree_core::types::KindId(437),
             ::semmetree_core::types::KindId(438),
             ::semmetree_core::types::KindId(439),
             ::semmetree_core::types::KindId(440),
             ::semmetree_core::types::KindId(441),
-            ::semmetree_core::types::KindId(442),
+            ::semmetree_core::types::KindId(447),
             ::semmetree_core::types::KindId(448),
-            ::semmetree_core::types::KindId(449),
+            ::semmetree_core::types::KindId(452),
             ::semmetree_core::types::KindId(453),
             ::semmetree_core::types::KindId(454),
-            ::semmetree_core::types::KindId(455),
         ],
     ) {
         w.site_at(options::SITE_FOR_STATEMENT_SEMI_BEFORE);
@@ -49449,17 +49824,17 @@ fn render_for_statement<N: ForStatementFields + ?Sized>(node: &N, w: &mut dyn ::
             ::semmetree_core::types::KindId(309),
             ::semmetree_core::types::KindId(310),
             ::semmetree_core::types::KindId(311),
+            ::semmetree_core::types::KindId(424),
             ::semmetree_core::types::KindId(425),
-            ::semmetree_core::types::KindId(426),
+            ::semmetree_core::types::KindId(435),
             ::semmetree_core::types::KindId(436),
             ::semmetree_core::types::KindId(437),
             ::semmetree_core::types::KindId(438),
             ::semmetree_core::types::KindId(439),
             ::semmetree_core::types::KindId(440),
             ::semmetree_core::types::KindId(441),
-            ::semmetree_core::types::KindId(442),
+            ::semmetree_core::types::KindId(447),
             ::semmetree_core::types::KindId(448),
-            ::semmetree_core::types::KindId(449),
         ],
     ) {
         w.site_at(options::SITE_FOR_STATEMENT_SEMI_BEFORE);
@@ -50635,38 +51010,12 @@ fn render_instantiation_expression<N: InstantiationExpressionFields + ?Sized>(no
 }
 
 fn render_extends_clause<N: ExtendsClauseFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    let types = ListView {
-        items: node.types(),
-        template: "{}",
-        token: ",",
-        before: SeparatorSpacing { stamped: node.types_separator_space_before(), site: Some(options::SITE_EXTENDS_CLAUSE_TYPES_SEPARATOR_SPACE_BEFORE) },
-        after: SeparatorSpacing { stamped: node.types_separator_space_after(), site: Some(options::SITE_EXTENDS_CLAUSE_TYPES_SEPARATOR_SPACE_AFTER) },
-        leading: ::semmetree_core::view::Leading::No,
-        trailing: ::semmetree_core::view::Trailing::No,
-        head: Some(options::SITE_EXTENDS_CLAUSE_TYPES_START),
-        tail: Some(options::SITE_EXTENDS_CLAUSE_TYPES_END),
-        units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_types"),
-        join: ::semmetree_core::render::JoinArm::NEXT.ending("+-"),
-    };
+    let value = node.value();
     w.edge(::semmetree_core::types::KindId(312), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("extends")?;
     w.site_at(options::SITE_EXTENDS_CLAUSE_EXTENDS_KEYWORD_AFTER);
-    w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("+-"));
-    types.render(w)?;
-    w.edge(::semmetree_core::types::KindId(312), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_extends_clause_single<N: ExtendsClauseSingleFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    let type_arguments = View::new(node.type_arguments(), "{}");
-    let value = node.value();
-    w.edge(::semmetree_core::types::KindId(313), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::semmetree_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    if type_arguments.is_present() {
-        w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("<"));
-    }
-    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
-    w.edge(::semmetree_core::types::KindId(313), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(312), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50684,21 +51033,21 @@ fn render_implements_clause<N: ImplementsClauseFields + ?Sized>(node: &N, w: &mu
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_type"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(314), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(313), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("implements")?;
     w.site_at(options::SITE_IMPLEMENTS_CLAUSE_IMPLEMENTS_KEYWORD_AFTER);
     type_.render(w)?;
-    w.edge(::semmetree_core::types::KindId(314), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(313), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_ambient_declaration<N: AmbientDeclarationFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let content = node.content();
-    w.edge(::semmetree_core::types::KindId(315), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(314), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("declare")?;
     w.site_at(options::SITE_AMBIENT_DECLARATION_DECLARE_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::semmetree_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    w.edge(::semmetree_core::types::KindId(315), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(314), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50720,7 +51069,7 @@ fn render_abstract_class_declaration<N: AbstractClassDeclarationFields + ?Sized>
     let heritage = View::new(node.heritage(), "{}");
     let name = node.name();
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(316), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(315), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     attributes.render(w)?;
     w.site_at(options::SITE_ABSTRACT_CLASS_DECLARATION_ABSTRACT_BEFORE);
     w.text("abstract")?;
@@ -50732,31 +51081,31 @@ fn render_abstract_class_declaration<N: AbstractClassDeclarationFields + ?Sized>
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_heritage", ::semmetree_core::types::ItemIndex(0), w, |w| heritage.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(316), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(315), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_module<N: ModuleFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let body = View::new(node.body(), "{}");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(317), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(316), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("module")?;
     w.site_at(options::SITE_MODULE_MODULE_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(317), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(316), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_internal_module<N: InternalModuleFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let body = View::new(node.body(), "{}");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(318), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(317), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("namespace")?;
     w.site_at(options::SITE_INTERNAL_MODULE_NAMESPACE_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(318), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(317), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50765,14 +51114,14 @@ fn render_interface_declaration<N: InterfaceDeclarationFields + ?Sized>(node: &N
     let extends_type_clause = View::new(node.extends_type_clause(), "{}");
     let name = node.name();
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(322), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(321), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("interface")?;
     w.site_at(options::SITE_INTERFACE_DECLARATION_INTERFACE_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_extends_type_clause", ::semmetree_core::types::ItemIndex(0), w, |w| extends_type_clause.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(322), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(321), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50790,11 +51139,11 @@ fn render_extends_type_clause<N: ExtendsTypeClauseFields + ?Sized>(node: &N, w: 
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_type"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(323), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(322), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("extends")?;
     w.site_at(options::SITE_EXTENDS_TYPE_CLAUSE_EXTENDS_KEYWORD_AFTER);
     type_.render(w)?;
-    w.edge(::semmetree_core::types::KindId(323), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(322), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50802,7 +51151,7 @@ fn render_enum_declaration<N: EnumDeclarationFields + ?Sized>(node: &N, w: &mut 
     let body = node.body();
     let const_ = View::new(node.const_(), "const");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(323), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if const_.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_const", ::semmetree_core::types::ItemIndex(0), w, |w| const_.render(w))?;
         w.site_at(options::SITE_ENUM_DECLARATION_CONST_AFTER);
@@ -50812,34 +51161,34 @@ fn render_enum_declaration<N: EnumDeclarationFields + ?Sized>(node: &N, w: &mut 
     w.site_at(options::SITE_ENUM_DECLARATION_ENUM_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(323), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_enum_body<N: EnumBodyFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let elements = View::new(node.elements(), "{}");
-    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_ENUM_BODY_LBRACE_AFTER);
     ::semmetree_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::semmetree_core::types::ItemIndex(0), w, |w| elements.render(w))?;
     w.site_at(options::SITE_ENUM_BODY_RBRACE_BEFORE);
     w.text("}")?;
-    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_enum_assignment<N: EnumAssignmentFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let name = node.name();
     let value = node.value();
-    w.edge(::semmetree_core::types::KindId(326), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.site_at(options::SITE_ENUM_ASSIGNMENT_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_ENUM_ASSIGNMENT_EQ_AFTER);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("+-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::semmetree_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    w.edge(::semmetree_core::types::KindId(326), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50848,7 +51197,7 @@ fn render_type_alias_declaration<N: TypeAliasDeclarationFields + ?Sized>(node: &
     let terminator = View::new(node.terminator(), "{}");
     let type_parameters = View::new(node.type_parameters(), "{}");
     let value = node.value();
-    w.edge(::semmetree_core::types::KindId(327), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(326), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("type")?;
     w.site_at(options::SITE_TYPE_ALIAS_DECLARATION_TYPE_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
@@ -50861,7 +51210,7 @@ fn render_type_alias_declaration<N: TypeAliasDeclarationFields + ?Sized>(node: &
         w.site_at(options::SITE_TYPE_ALIAS_DECLARATION_SEMI_BEFORE);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(327), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(326), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50885,7 +51234,7 @@ fn render_required_parameter<N: RequiredParameterFields + ?Sized>(node: &N, w: &
     let readonly = View::new(node.readonly(), "readonly");
     let type_ = View::new(node.type_(), "{}");
     let value = View::new(node.value(), "{}");
-    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(329), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     attributes.render(w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
     if override_.is_present() {
@@ -50911,7 +51260,7 @@ fn render_required_parameter<N: RequiredParameterFields + ?Sized>(node: &N, w: &
         }
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::semmetree_core::types::ItemIndex(0), w, |w| value.render(w))?;
     }
-    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(329), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -50935,7 +51284,7 @@ fn render_optional_parameter<N: OptionalParameterFields + ?Sized>(node: &N, w: &
     let readonly = View::new(node.readonly(), "readonly");
     let type_ = View::new(node.type_(), "{}");
     let value = View::new(node.value(), "{}");
-    w.edge(::semmetree_core::types::KindId(331), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     attributes.render(w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
     if override_.is_present() {
@@ -50963,83 +51312,83 @@ fn render_optional_parameter<N: OptionalParameterFields + ?Sized>(node: &N, w: &
         }
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::semmetree_core::types::ItemIndex(0), w, |w| value.render(w))?;
     }
-    w.edge(::semmetree_core::types::KindId(331), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_annotation<N: TypeAnnotationFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(333), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(332), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text(":")?;
     w.site_at(options::SITE_TYPE_ANNOTATION_COLON_AFTER);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(333), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(332), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_asserts<N: AssertsFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let content = node.content();
-    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(333), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("asserts")?;
     w.site_at(options::SITE_ASSERTS_ASSERTS_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::semmetree_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(333), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_asserts_annotation<N: AssertsAnnotationFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let asserts = node.asserts();
-    w.edge(::semmetree_core::types::KindId(335), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text(":")?;
     w.site_at(options::SITE_ASSERTS_ANNOTATION_COLON_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_asserts", ::semmetree_core::types::ItemIndex(0), w, |w| asserts.render(w))?;
-    w.edge(::semmetree_core::types::KindId(335), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_tuple_parameter<N: TupleParameterFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let name = node.name();
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(336), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(336), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_optional_tuple_parameter<N: OptionalTupleParameterFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let name = node.name();
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(338), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.site_at(options::SITE_OPTIONAL_TUPLE_PARAMETER_QMARK_BEFORE);
     w.text("?")?;
     w.site_at(options::SITE_OPTIONAL_TUPLE_PARAMETER_QMARK_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(338), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_optional_type<N: OptionalTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(339), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(338), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.site_at(options::SITE_OPTIONAL_TYPE_QMARK_BEFORE);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT);
     w.text("?")?;
-    w.edge(::semmetree_core::types::KindId(339), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(338), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_rest_type<N: RestTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(340), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(339), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("...")?;
     w.site_at(options::SITE_REST_TYPE_DOT_DOT_DOT_AFTER);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(340), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(339), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51048,7 +51397,7 @@ fn render_constructor_type<N: ConstructorTypeFields + ?Sized>(node: &N, w: &mut 
     let parameters = node.parameters();
     let type_ = node.type_();
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(342), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(341), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if abstract_.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_abstract", ::semmetree_core::types::ItemIndex(0), w, |w| abstract_.render(w))?;
         w.site_at(options::SITE_CONSTRUCTOR_TYPE_ABSTRACT_AFTER);
@@ -51062,7 +51411,7 @@ fn render_constructor_type<N: ConstructorTypeFields + ?Sized>(node: &N, w: &mut 
     w.text("=>")?;
     w.site_at(options::SITE_CONSTRUCTOR_TYPE_EQ_GT_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(342), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(341), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51091,19 +51440,19 @@ fn render_template_literal_type<N: TemplateLiteralTypeFields + ?Sized>(node: &N,
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(345), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(344), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("`")?;
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::TIGHT);
     elements.render(w)?;
     w.text("`")?;
-    w.edge(::semmetree_core::types::KindId(345), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(344), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_infer_type<N: InferTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let bounds = View::new(node.bounds(), "{}");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(346), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(345), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("infer")?;
     w.site_at(options::SITE_INFER_TYPE_INFER_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
@@ -51113,7 +51462,7 @@ fn render_infer_type<N: InferTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmet
         w.site_at(options::SITE_INFER_TYPE_EXTENDS_KEYWORD_AFTER);
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_bounds", ::semmetree_core::types::ItemIndex(0), w, |w| bounds.render(w))?;
     }
-    w.edge(::semmetree_core::types::KindId(346), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(345), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51122,7 +51471,7 @@ fn render_conditional_type<N: ConditionalTypeFields + ?Sized>(node: &N, w: &mut 
     let check_type = node.check_type();
     let consequence = node.consequence();
     let extends_type = node.extends_type();
-    w.edge(::semmetree_core::types::KindId(347), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(346), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_check_type", ::semmetree_core::types::ItemIndex(0), w, |w| check_type.render(w))?;
     w.site_at(options::SITE_CONDITIONAL_TYPE_EXTENDS_KEYWORD_BEFORE);
     w.text("extends")?;
@@ -51138,41 +51487,41 @@ fn render_conditional_type<N: ConditionalTypeFields + ?Sized>(node: &N, w: &mut 
     w.text(":")?;
     w.site_at(options::SITE_CONDITIONAL_TYPE_COLON_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_alternative", ::semmetree_core::types::ItemIndex(0), w, |w| alternative.render(w))?;
-    w.edge(::semmetree_core::types::KindId(347), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(346), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_generic_type<N: GenericTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
     let type_arguments = node.type_arguments();
-    w.edge(::semmetree_core::types::KindId(348), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(347), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("<"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
-    w.edge(::semmetree_core::types::KindId(348), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(347), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_predicate<N: TypePredicateFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let parameter = node.parameter();
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(349), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(348), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::semmetree_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
     w.site_at(options::SITE_TYPE_PREDICATE_IS_KEYWORD_BEFORE);
     w.text("is")?;
     w.site_at(options::SITE_TYPE_PREDICATE_IS_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(349), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(348), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_predicate_annotation<N: TypePredicateAnnotationFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_predicate = node.type_predicate();
-    w.edge(::semmetree_core::types::KindId(350), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(349), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text(":")?;
     w.site_at(options::SITE_TYPE_PREDICATE_ANNOTATION_COLON_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_predicate", ::semmetree_core::types::ItemIndex(0), w, |w| type_predicate.render(w))?;
-    w.edge(::semmetree_core::types::KindId(350), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(349), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51180,7 +51529,7 @@ fn render_type_query_member_expression<N: TypeQueryMemberExpressionFields + ?Siz
     let object = node.object();
     let operator = node.operator();
     let property = node.property();
-    w.edge(::semmetree_core::types::KindId(351), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(350), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::semmetree_core::types::ItemIndex(0), w, |w| object.render(w))?;
     if operator.kind_in(&*w, &[::semmetree_core::types::KindId(79)]) {
         w.site_at(options::SITE_TYPE_QUERY_MEMBER_EXPRESSION_DOT_BEFORE);
@@ -51196,7 +51545,7 @@ fn render_type_query_member_expression<N: TypeQueryMemberExpressionFields + ?Siz
         w.site_at(options::SITE_TYPE_QUERY_MEMBER_EXPRESSION_QMARK_DOT_AFTER);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_property", ::semmetree_core::types::ItemIndex(0), w, |w| property.render(w))?;
-    w.edge(::semmetree_core::types::KindId(351), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(350), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51204,7 +51553,7 @@ fn render_type_query_subscript_expression<N: TypeQuerySubscriptExpressionFields 
     let index = node.index();
     let object = node.object();
     let optional_chain = View::new(::semmetree_core::view::Presence::new(node.optional_chain(), OptionalChainMarkerNode::OptionalChainMarker), "{}");
-    w.edge(::semmetree_core::types::KindId(352), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(351), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::semmetree_core::types::ItemIndex(0), w, |w| object.render(w))?;
     if optional_chain.is_present() {
         w.site_at(options::SITE_TYPE_QUERY_SUBSCRIPT_EXPRESSION_QMARK_DOT_BEFORE);
@@ -51217,45 +51566,45 @@ fn render_type_query_subscript_expression<N: TypeQuerySubscriptExpressionFields 
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_index", ::semmetree_core::types::ItemIndex(0), w, |w| index.render(w))?;
     w.site_at(options::SITE_TYPE_QUERY_SUBSCRIPT_EXPRESSION_RBRACK_BEFORE);
     w.text("]")?;
-    w.edge(::semmetree_core::types::KindId(352), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(351), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_query_instantiation_expression<N: TypeQueryInstantiationExpressionFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let function = node.function();
     let type_arguments = node.type_arguments();
-    w.edge(::semmetree_core::types::KindId(353), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(352), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_function", ::semmetree_core::types::ItemIndex(0), w, |w| function.render(w))?;
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("<"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
-    w.edge(::semmetree_core::types::KindId(353), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(352), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_query<N: TypeQueryFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let expression = node.expression();
-    w.edge(::semmetree_core::types::KindId(354), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(353), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("typeof")?;
     w.site_at(options::SITE_TYPE_QUERY_TYPEOF_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::semmetree_core::types::ItemIndex(0), w, |w| expression.render(w))?;
-    w.edge(::semmetree_core::types::KindId(354), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(353), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_index_type_query<N: IndexTypeQueryFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(355), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(354), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("keyof")?;
     w.site_at(options::SITE_INDEX_TYPE_QUERY_KEYOF_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(355), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(354), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_lookup_type<N: LookupTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let index_type = node.index_type();
     let object_type = node.object_type();
-    w.edge(::semmetree_core::types::KindId(356), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(355), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_object_type", ::semmetree_core::types::ItemIndex(0), w, |w| object_type.render(w))?;
     w.site_at(options::SITE_LOOKUP_TYPE_LBRACK_BEFORE);
     w.text("[")?;
@@ -51263,7 +51612,7 @@ fn render_lookup_type<N: LookupTypeFields + ?Sized>(node: &N, w: &mut dyn ::semm
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_index_type", ::semmetree_core::types::ItemIndex(0), w, |w| index_type.render(w))?;
     w.site_at(options::SITE_LOOKUP_TYPE_RBRACK_BEFORE);
     w.text("]")?;
-    w.edge(::semmetree_core::types::KindId(356), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(355), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51275,41 +51624,41 @@ fn render_literal_type<N: LiteralTypeFields + ?Sized>(node: &N, w: &mut dyn ::se
 
 fn render_parenthesized_type<N: ParenthesizedTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(359), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(358), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_PARENTHESIZED_TYPE_LPAREN_AFTER);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.site_at(options::SITE_PARENTHESIZED_TYPE_RPAREN_BEFORE);
     w.text(")")?;
-    w.edge(::semmetree_core::types::KindId(359), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(358), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_arguments<N: TypeArgumentsFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let types = node.types();
-    w.edge(::semmetree_core::types::KindId(361), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(360), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT);
     w.text("<")?;
     w.site_at(options::SITE_TYPE_ARGUMENTS_LT_AFTER);
-    w.join_arm(::semmetree_core::render::JoinArm::BOTH.ending("-"));
+    w.join_arm(::semmetree_core::render::JoinArm::PREVIOUS);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_types", ::semmetree_core::types::ItemIndex(0), w, |w| types.render(w))?;
     w.site_at(options::SITE_TYPE_ARGUMENTS_GT_BEFORE);
     w.text(">")?;
-    w.edge(::semmetree_core::types::KindId(361), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(360), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_object_type<N: ObjectTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let members = View::new(node.members(), "{}");
-    w.edge(::semmetree_core::types::KindId(362), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(361), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_OBJECT_TYPE_LBRACE_AFTER);
     ::semmetree_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_members", ::semmetree_core::types::ItemIndex(0), w, |w| members.render(w))?;
     w.site_at(options::SITE_OBJECT_TYPE_RBRACE_BEFORE);
     w.text("}")?;
-    w.edge(::semmetree_core::types::KindId(362), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(361), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51317,11 +51666,11 @@ fn render_call_signature<N: CallSignatureFields + ?Sized>(node: &N, w: &mut dyn 
     let parameters = node.parameters();
     let return_type = View::new(node.return_type(), "{}");
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(363), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(362), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::semmetree_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
-    w.edge(::semmetree_core::types::KindId(363), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(362), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51333,7 +51682,7 @@ fn render_property_signature<N: PropertySignatureFields + ?Sized>(node: &N, w: &
     let readonly = View::new(node.readonly(), "readonly");
     let static_ = View::new(node.static_(), "static");
     let type_ = View::new(node.type_(), "{}");
-    w.edge(::semmetree_core::types::KindId(364), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(363), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if accessibility_modifier.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_PROPERTY_SIGNATURE_ACCESSIBILITY_MODIFIER_AFTER);
@@ -51360,19 +51709,19 @@ fn render_property_signature<N: PropertySignatureFields + ?Sized>(node: &N, w: &
         w.site_at(options::SITE_PROPERTY_SIGNATURE_OPTIONAL_AFTER);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(364), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(363), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_parameters<N: TypeParametersFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let elements = node.elements();
-    w.edge(::semmetree_core::types::KindId(365), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(364), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("<")?;
     w.site_at(options::SITE_TYPE_PARAMETERS_LT_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::semmetree_core::types::ItemIndex(0), w, |w| elements.render(w))?;
     w.site_at(options::SITE_TYPE_PARAMETERS_GT_BEFORE);
     w.text(">")?;
-    w.edge(::semmetree_core::types::KindId(365), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(364), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51383,7 +51732,7 @@ fn render_type_parameter<N: TypeParameterFields + ?Sized>(node: &N, w: &mut dyn 
     let covariant = View::new(::semmetree_core::view::Presence::new(node.covariant(), OutModifierNode::OutModifier), "{}");
     let default = View::new(node.default(), "{}");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(366), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(365), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if const_.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_const", ::semmetree_core::types::ItemIndex(0), w, |w| const_.render(w))?;
         w.site_at(options::SITE_TYPE_PARAMETER_CONST_AFTER);
@@ -51401,24 +51750,24 @@ fn render_type_parameter<N: TypeParameterFields + ?Sized>(node: &N, w: &mut dyn 
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_constraint", ::semmetree_core::types::ItemIndex(0), w, |w| constraint.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_default", ::semmetree_core::types::ItemIndex(0), w, |w| default.render(w))?;
-    w.edge(::semmetree_core::types::KindId(366), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(365), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_default_type<N: DefaultTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(367), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(366), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("=")?;
     w.site_at(options::SITE_DEFAULT_TYPE_EQ_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(367), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(366), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_constraint<N: ConstraintFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let operator = View::new(node.operator(), "{}");
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(368), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(367), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if operator.kind_in(&*w, &[::semmetree_core::types::KindId(19)]) {
         w.site_at(options::SITE_CONSTRAINT_EXTENDS_KEYWORD_BEFORE);
     }
@@ -51433,7 +51782,7 @@ fn render_constraint<N: ConstraintFields + ?Sized>(node: &N, w: &mut dyn ::semme
         w.site_at(options::SITE_CONSTRAINT_COLON_AFTER);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(368), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(367), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51442,7 +51791,7 @@ fn render_construct_signature<N: ConstructSignatureFields + ?Sized>(node: &N, w:
     let parameters = node.parameters();
     let type_ = View::new(node.type_(), "{}");
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(369), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(368), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if abstract_.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_abstract", ::semmetree_core::types::ItemIndex(0), w, |w| abstract_.render(w))?;
         w.site_at(options::SITE_CONSTRUCT_SIGNATURE_ABSTRACT_AFTER);
@@ -51453,7 +51802,7 @@ fn render_construct_signature<N: ConstructSignatureFields + ?Sized>(node: &N, w:
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(369), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(368), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51462,7 +51811,7 @@ fn render_index_signature<N: IndexSignatureFields + ?Sized>(node: &N, w: &mut dy
     let name = node.name();
     let readonly = View::new(node.readonly(), "readonly");
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(370), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(369), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if readonly.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_readonly", ::semmetree_core::types::ItemIndex(0), w, |w| readonly.render(w))?;
         w.site_at(options::SITE_INDEX_SIGNATURE_READONLY_AFTER);
@@ -51479,26 +51828,26 @@ fn render_index_signature<N: IndexSignatureFields + ?Sized>(node: &N, w: &mut dy
     w.text("]")?;
     w.site_at(options::SITE_INDEX_SIGNATURE_RBRACK_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(370), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(369), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_array_type<N: ArrayTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let element = node.element();
-    w.edge(::semmetree_core::types::KindId(371), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(370), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_element", ::semmetree_core::types::ItemIndex(0), w, |w| element.render(w))?;
     w.site_at(options::SITE_ARRAY_TYPE_LBRACK_BEFORE);
     w.text("[")?;
     w.site_at(options::SITE_ARRAY_TYPE_LBRACK_AFTER);
     w.site_at(options::SITE_ARRAY_TYPE_RBRACK_BEFORE);
     w.text("]")?;
-    w.edge(::semmetree_core::types::KindId(371), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(370), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_tuple_type<N: TupleTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let tuple_type_members = View::new(node.tuple_type_members(), "{}");
-    w.edge(::semmetree_core::types::KindId(372), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(371), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("[")?;
     w.site_at(options::SITE_TUPLE_TYPE_LBRACK_AFTER);
     ::semmetree_core::layout::BodyLayout::render_inner(node.layout(), w)?;
@@ -51508,17 +51857,17 @@ fn render_tuple_type<N: TupleTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmet
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_tuple_type_members", ::semmetree_core::types::ItemIndex(0), w, |w| tuple_type_members.render(w))?;
     w.site_at(options::SITE_TUPLE_TYPE_RBRACK_BEFORE);
     w.text("]")?;
-    w.edge(::semmetree_core::types::KindId(372), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(371), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_readonly_type<N: ReadonlyTypeFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(373), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(372), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("readonly")?;
     w.site_at(options::SITE_READONLY_TYPE_READONLY_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(373), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(372), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51526,14 +51875,14 @@ fn render_function_type<N: FunctionTypeFields + ?Sized>(node: &N, w: &mut dyn ::
     let parameters = node.parameters();
     let return_type = node.return_type();
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(376), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(375), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     w.site_at(options::SITE_FUNCTION_TYPE_EQ_GT_BEFORE);
     w.text("=>")?;
     w.site_at(options::SITE_FUNCTION_TYPE_EQ_GT_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::semmetree_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
-    w.edge(::semmetree_core::types::KindId(376), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(375), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51551,9 +51900,9 @@ fn render_export_specifiers<N: ExportSpecifiersFields + ?Sized>(node: &N, w: &mu
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(377), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(376), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(377), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(376), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51571,9 +51920,9 @@ fn render_import_specifiers<N: ImportSpecifiersFields + ?Sized>(node: &N, w: &mu
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(378), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(377), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(378), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(377), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51591,9 +51940,9 @@ fn render_formal_parameters_elements<N: FormalParametersElementsFields + ?Sized>
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(380), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(379), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(380), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(379), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51617,9 +51966,9 @@ fn render_enum_body_elements<N: EnumBodyElementsFields + ?Sized>(node: &N, w: &m
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(383), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(382), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(383), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(382), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51637,9 +51986,9 @@ fn render_types<N: TypesFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core:
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(384), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(383), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(384), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(383), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51657,9 +52006,9 @@ fn render_type_parameters_elements<N: TypeParametersElementsFields + ?Sized>(nod
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(385), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(384), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(385), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(384), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51677,33 +52026,33 @@ fn render_tuple_type_members<N: TupleTypeMembersFields + ?Sized>(node: &N, w: &m
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(386), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(385), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(386), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(385), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_import_clause_group<N: ImportClauseGroupFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let content = node.content();
-    w.edge(::semmetree_core::types::KindId(387), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(386), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text(",")?;
     w.site_at(options::SITE_IMPORT_CLAUSE_GROUP_COMMA_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::semmetree_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    w.edge(::semmetree_core::types::KindId(387), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(386), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_catch_clause_group<N: CatchClauseGroupFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let parameter = node.parameter();
     let type_ = View::new(node.type_(), "{}");
-    w.edge(::semmetree_core::types::KindId(388), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(387), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_CATCH_CLAUSE_GROUP_LPAREN_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::semmetree_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.site_at(options::SITE_CATCH_CLAUSE_GROUP_RPAREN_BEFORE);
     w.text(")")?;
-    w.edge(::semmetree_core::types::KindId(388), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(387), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51714,11 +52063,11 @@ fn render_get_accessor_signature<N: GetAccessorSignatureFields + ?Sized>(node: &
 
 fn render_global_module_declaration<N: GlobalModuleDeclarationFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let body = node.body();
-    w.edge(::semmetree_core::types::KindId(391), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(390), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("global")?;
     w.site_at(options::SITE_GLOBAL_MODULE_DECLARATION_GLOBAL_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(391), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(390), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51737,7 +52086,7 @@ fn render_module_block<N: ModuleBlockFields + ?Sized>(node: &N, w: &mut dyn ::se
         join: ::semmetree_core::render::JoinArm::NEXT.ending("!+-/<"),
     };
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(392), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(391), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_MODULE_BLOCK_LBRACE_AFTER);
     ::semmetree_core::layout::BodyLayout::render_inner(node.layout(), w)?;
@@ -51749,7 +52098,7 @@ fn render_module_block<N: ModuleBlockFields + ?Sized>(node: &N, w: &mut dyn ::se
     w.text("}")?;
     w.site_at(options::SITE_MODULE_BLOCK_RBRACE_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(392), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(391), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51767,9 +52116,9 @@ fn render_import_attribute_elements<N: ImportAttributeElementsFields + ?Sized>(n
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(394), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(393), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(394), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(393), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51777,7 +52126,7 @@ fn render_reexport_specifier<N: ReexportSpecifierFields + ?Sized>(node: &N, w: &
     let export = View::new(node.export(), "{}");
     let name = node.name();
     let type_only = View::new(node.type_only(), "type");
-    w.edge(::semmetree_core::types::KindId(395), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(394), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if type_only.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_only", ::semmetree_core::types::ItemIndex(0), w, |w| type_only.render(w))?;
         w.site_at(options::SITE_REEXPORT_SPECIFIER_TYPE_ONLY_AFTER);
@@ -51801,7 +52150,7 @@ fn render_reexport_specifier<N: ReexportSpecifierFields + ?Sized>(node: &N, w: &
     if name.kind_in(&*w, &[::semmetree_core::types::KindId(7)]) {
         w.site_at(options::SITE_REEXPORT_SPECIFIER_DEFAULT_KEYWORD_AFTER);
     }
-    w.edge(::semmetree_core::types::KindId(395), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(394), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51819,29 +52168,29 @@ fn render_reexport_specifiers<N: ReexportSpecifiersFields + ?Sized>(node: &N, w:
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(398), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(397), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(398), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(397), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_reexport_clause<N: ReexportClauseFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let specifiers = View::new(node.specifiers(), "{}");
-    w.edge(::semmetree_core::types::KindId(399), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(398), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_REEXPORT_CLAUSE_LBRACE_AFTER);
     ::semmetree_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_specifiers", ::semmetree_core::types::ItemIndex(0), w, |w| specifiers.render(w))?;
     w.site_at(options::SITE_REEXPORT_CLAUSE_RBRACE_BEFORE);
     w.text("}")?;
-    w.edge(::semmetree_core::types::KindId(399), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(398), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_import_type_attributes<N: ImportTypeAttributesFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let elements = View::new(node.elements(), "{}");
     let trailing_comma = View::new(node.trailing_comma(), "{}");
-    w.edge(::semmetree_core::types::KindId(402), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(401), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_IMPORT_TYPE_ATTRIBUTES_LBRACE_AFTER);
     w.site_at(options::SITE_IMPORT_TYPE_ATTRIBUTES_WITH_KEYWORD_BEFORE);
@@ -51869,7 +52218,7 @@ fn render_import_type_attributes<N: ImportTypeAttributesFields + ?Sized>(node: &
     }
     w.site_at(options::SITE_IMPORT_TYPE_ATTRIBUTES_RBRACE_BEFORE);
     w.text("}")?;
-    w.edge(::semmetree_core::types::KindId(402), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(401), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51878,7 +52227,7 @@ fn render_import_type<N: ImportTypeFields + ?Sized>(node: &N, w: &mut dyn ::semm
     let module = node.module();
     let qualifier = View::new(node.qualifier(), "{}");
     let type_arguments = View::new(node.type_arguments(), "{}");
-    w.edge(::semmetree_core::types::KindId(405), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(404), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("import")?;
     w.site_at(options::SITE_IMPORT_TYPE_IMPORT_KEYWORD_AFTER);
     w.site_at(options::SITE_IMPORT_TYPE_LPAREN_BEFORE);
@@ -51904,46 +52253,46 @@ fn render_import_type<N: ImportTypeFields + ?Sized>(node: &N, w: &mut dyn ::semm
         w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("<"));
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
-    w.edge(::semmetree_core::types::KindId(405), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(404), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_mapped_type_type_parameter<N: MappedTypeTypeParameterFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let bounds = node.bounds();
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(406), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(405), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.site_at(options::SITE_MAPPED_TYPE_TYPE_PARAMETER_IN_KEYWORD_BEFORE);
     w.text("in")?;
     w.site_at(options::SITE_MAPPED_TYPE_TYPE_PARAMETER_IN_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_bounds", ::semmetree_core::types::ItemIndex(0), w, |w| bounds.render(w))?;
-    w.edge(::semmetree_core::types::KindId(406), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(405), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_mapped_type_readonly_token<N: MappedTypeReadonlyTokenFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let sign = View::new(node.sign(), "{}");
-    w.edge(::semmetree_core::types::KindId(408), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(407), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if sign.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_sign", ::semmetree_core::types::ItemIndex(0), w, |w| sign.render(w))?;
         w.site_at(options::SITE_MAPPED_TYPE_READONLY_TOKEN_SIGN_AFTER);
     }
     w.site_at(options::SITE_MAPPED_TYPE_READONLY_TOKEN_READONLY_BEFORE);
     w.text("readonly")?;
-    w.edge(::semmetree_core::types::KindId(408), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(407), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_mapped_type_question_token<N: MappedTypeQuestionTokenFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let sign = View::new(node.sign(), "{}");
-    w.edge(::semmetree_core::types::KindId(409), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(408), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if sign.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_sign", ::semmetree_core::types::ItemIndex(0), w, |w| sign.render(w))?;
         w.site_at(options::SITE_MAPPED_TYPE_QUESTION_TOKEN_SIGN_AFTER);
     }
     w.site_at(options::SITE_MAPPED_TYPE_QUESTION_TOKEN_QMARK_BEFORE);
     w.text("?")?;
-    w.edge(::semmetree_core::types::KindId(409), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(408), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -51955,7 +52304,7 @@ fn render_mapped_type<N: MappedTypeFields + ?Sized>(node: &N, w: &mut dyn ::semm
     let terminator = View::new(node.terminator(), "{}");
     let type_ = View::new(node.type_(), "{}");
     let type_parameter = node.type_parameter();
-    w.edge(::semmetree_core::types::KindId(410), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(409), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_MAPPED_TYPE_LBRACE_AFTER);
     if readonly_token.is_present() {
@@ -51986,7 +52335,7 @@ fn render_mapped_type<N: MappedTypeFields + ?Sized>(node: &N, w: &mut dyn ::semm
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_members", ::semmetree_core::types::ItemIndex(0), w, |w| members.render(w))?;
     w.site_at(options::SITE_MAPPED_TYPE_RBRACE_BEFORE);
     w.text("}")?;
-    w.edge(::semmetree_core::types::KindId(410), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(409), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52007,7 +52356,7 @@ fn render_constructor_declaration<N: ConstructorDeclarationFields + ?Sized>(node
     };
     let body = node.body();
     let parameters = node.parameters();
-    w.edge(::semmetree_core::types::KindId(411), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(410), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     attributes.render(w)?;
     if accessibility_modifier.is_present() {
         w.site_at(options::SITE_CONSTRUCTOR_DECLARATION_ACCESSIBILITY_MODIFIER_BEFORE);
@@ -52017,7 +52366,7 @@ fn render_constructor_declaration<N: ConstructorDeclarationFields + ?Sized>(node
     w.text("constructor")?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(411), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(410), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52038,7 +52387,7 @@ fn render_constructor_signature<N: ConstructorSignatureFields + ?Sized>(node: &N
     };
     let parameters = node.parameters();
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(412), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(411), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     attributes.render(w)?;
     if accessibility_modifier.is_present() {
         w.site_at(options::SITE_CONSTRUCTOR_SIGNATURE_ACCESSIBILITY_MODIFIER_BEFORE);
@@ -52051,7 +52400,7 @@ fn render_constructor_signature<N: ConstructorSignatureFields + ?Sized>(node: &N
         w.site_at(options::SITE_CONSTRUCTOR_SIGNATURE_SEMI_BEFORE);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(412), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(411), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52081,9 +52430,9 @@ fn render_object_type_content<N: ObjectTypeContentFields + ?Sized>(node: &N, w: 
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_item"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(422), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(421), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     item.render(w)?;
-    w.edge(::semmetree_core::types::KindId(422), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(421), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52107,11 +52456,11 @@ fn render_comment_block<N: CommentBlockFields + ?Sized>(node: &N, w: &mut dyn ::
 
 fn render_literal_type_negative_number<N: LiteralTypeNegativeNumberFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let value = node.value();
-    w.edge(::semmetree_core::types::KindId(423), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(422), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("-")?;
     w.site_at(options::SITE_LITERAL_TYPE_NEGATIVE_NUMBER_OPERATOR_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::semmetree_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    w.edge(::semmetree_core::types::KindId(423), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(422), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52264,14 +52613,14 @@ fn render_number_bigint_decimal<N: NumberBigintDecimalFields + ?Sized>(node: &N,
 fn render_binary_expression_in<N: BinaryExpressionInFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let left = node.left();
     let right = node.right();
-    w.edge(::semmetree_core::types::KindId(425), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(424), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::semmetree_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_BINARY_EXPRESSION_IN_OPERATOR_BEFORE);
     w.text("in")?;
     w.site_at(options::SITE_BINARY_EXPRESSION_IN_OPERATOR_AFTER);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("+-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::semmetree_core::types::ItemIndex(0), w, |w| right.render(w))?;
-    w.edge(::semmetree_core::types::KindId(425), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(424), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52279,7 +52628,7 @@ fn render_binary_expression_default<N: BinaryExpressionDefaultFields + ?Sized>(n
     let left = node.left();
     let operator = node.operator();
     let right = node.right();
-    w.edge(::semmetree_core::types::KindId(426), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(425), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::semmetree_core::types::ItemIndex(0), w, |w| left.render(w))?;
     if operator.kind_in(&*w, &[::semmetree_core::types::KindId(27)]) {
         w.seam(::semmetree_core::layout_kinds::LayoutKinds::SEPARATING);
@@ -52295,7 +52644,7 @@ fn render_binary_expression_default<N: BinaryExpressionDefaultFields + ?Sized>(n
     }
     w.join_arm(::semmetree_core::render::JoinArm::BOTH.ending("+-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::semmetree_core::types::ItemIndex(0), w, |w| right.render(w))?;
-    w.edge(::semmetree_core::types::KindId(426), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(425), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52315,34 +52664,34 @@ fn render_class_body_member_method<N: ClassBodyMemberMethodFields + ?Sized>(node
     };
     let method_definition = node.method_definition();
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(429), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(428), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     decorator.render(w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_method_definition", ::semmetree_core::types::ItemIndex(0), w, |w| method_definition.render(w))?;
     if terminator.kind_in(&*w, &[::semmetree_core::types::KindId(48)]) {
         w.site_at(options::SITE_CLASS_BODY_MEMBER_METHOD_SEMI_BEFORE);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(429), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(428), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_class_body_member_method_sig<N: ClassBodyMemberMethodSigFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let method_signature = node.method_signature();
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(430), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(429), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_method_signature", ::semmetree_core::types::ItemIndex(0), w, |w| method_signature.render(w))?;
     if terminator.kind_in(&*w, &[::semmetree_core::types::KindId(46)]) {
         w.site_at(options::SITE_CLASS_BODY_MEMBER_METHOD_SIG_COMMA_BEFORE);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(430), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(429), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_class_body_member_declaration<N: ClassBodyMemberDeclarationFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let member = node.member();
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(431), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(430), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_member", ::semmetree_core::types::ItemIndex(0), w, |w| member.render(w))?;
     if terminator.kind_in(&*w, &[::semmetree_core::types::KindId(48)]) {
         w.site_at(options::SITE_CLASS_BODY_MEMBER_DECLARATION_SEMI_BEFORE);
@@ -52351,38 +52700,38 @@ fn render_class_body_member_declaration<N: ClassBodyMemberDeclarationFields + ?S
         w.site_at(options::SITE_CLASS_BODY_MEMBER_DECLARATION_COMMA_BEFORE);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(431), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(430), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_import_statement_clause<N: ImportStatementClauseFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let import_clause = node.import_clause();
     let source = node.source();
-    w.edge(::semmetree_core::types::KindId(432), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(431), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_import_clause", ::semmetree_core::types::ItemIndex(0), w, |w| import_clause.render(w))?;
     w.site_at(options::SITE_IMPORT_STATEMENT_CLAUSE_FROM_KEYWORD_BEFORE);
     w.text("from")?;
     w.site_at(options::SITE_IMPORT_STATEMENT_CLAUSE_FROM_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::semmetree_core::types::ItemIndex(0), w, |w| source.render(w))?;
-    w.edge(::semmetree_core::types::KindId(432), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(431), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_yield_expression_delegate<N: YieldExpressionDelegateFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let expression = node.expression();
-    w.edge(::semmetree_core::types::KindId(433), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(432), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("*")?;
     w.site_at(options::SITE_YIELD_EXPRESSION_DELEGATE_STAR_AFTER);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("+-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::semmetree_core::types::ItemIndex(0), w, |w| expression.render(w))?;
-    w.edge(::semmetree_core::types::KindId(433), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(432), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_export_statement_namespace_export<N: ExportStatementNamespaceExportFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let name = node.name();
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(435), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(434), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("export")?;
     w.site_at(options::SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_EXPORT_KEYWORD_AFTER);
     w.site_at(options::SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_AS_KEYWORD_BEFORE);
@@ -52396,7 +52745,7 @@ fn render_export_statement_namespace_export<N: ExportStatementNamespaceExportFie
         w.site_at(options::SITE_EXPORT_STATEMENT_NAMESPACE_EXPORT_SEMI_BEFORE);
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(435), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(434), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52404,24 +52753,24 @@ fn render_call_expression_call<N: CallExpressionCallFields + ?Sized>(node: &N, w
     let arguments = node.arguments();
     let callee = node.callee();
     let type_arguments = View::new(node.type_arguments(), "{}");
-    w.edge(::semmetree_core::types::KindId(436), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(435), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::semmetree_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     if type_arguments.is_present() {
         w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("<"));
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
-    w.edge(::semmetree_core::types::KindId(436), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(435), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_call_expression_template_call<N: CallExpressionTemplateCallFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let arguments = node.arguments();
     let callee = node.callee();
-    w.edge(::semmetree_core::types::KindId(437), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(436), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::semmetree_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
-    w.edge(::semmetree_core::types::KindId(437), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(436), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52429,14 +52778,14 @@ fn render_call_expression_member<N: CallExpressionMemberFields + ?Sized>(node: &
     let arguments = node.arguments();
     let callee = node.callee();
     let type_arguments = View::new(node.type_arguments(), "{}");
-    w.edge(::semmetree_core::types::KindId(438), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(437), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::semmetree_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     w.site_at(options::SITE_CALL_EXPRESSION_MEMBER_OPTIONAL_CHAIN_BEFORE);
     w.text("?.")?;
     w.site_at(options::SITE_CALL_EXPRESSION_MEMBER_OPTIONAL_CHAIN_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
-    w.edge(::semmetree_core::types::KindId(438), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(437), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52454,12 +52803,12 @@ fn render_string_double<N: StringDoubleFields + ?Sized>(node: &N, w: &mut dyn ::
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(439), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(438), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("\"")?;
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::TIGHT);
     elements.render(w)?;
     w.text("\"")?;
-    w.edge(::semmetree_core::types::KindId(439), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(438), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52477,19 +52826,19 @@ fn render_string_single<N: StringSingleFields + ?Sized>(node: &N, w: &mut dyn ::
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(440), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(439), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("'")?;
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::TIGHT);
     elements.render(w)?;
     w.text("'")?;
-    w.edge(::semmetree_core::types::KindId(440), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(439), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_update_expression_postfix<N: UpdateExpressionPostfixFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let argument = node.argument();
     let operator = node.operator();
-    w.edge(::semmetree_core::types::KindId(441), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(440), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_argument", ::semmetree_core::types::ItemIndex(0), w, |w| argument.render(w))?;
     w.site_at(options::SITE_UPDATE_EXPRESSION_POSTFIX_OPERATOR_BEFORE);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::semmetree_core::types::ItemIndex(0), w, |w| operator.render(w))?;
@@ -52499,14 +52848,14 @@ fn render_update_expression_postfix<N: UpdateExpressionPostfixFields + ?Sized>(n
     if operator.kind_in(&*w, &[::semmetree_core::types::KindId(166)]) {
         w.site_at(options::SITE_UPDATE_EXPRESSION_POSTFIX_DASH_DASH_AFTER);
     }
-    w.edge(::semmetree_core::types::KindId(441), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(440), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_update_expression_prefix<N: UpdateExpressionPrefixFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let argument = node.argument();
     let operator = node.operator();
-    w.edge(::semmetree_core::types::KindId(442), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(441), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if operator.kind_in(&*w, &[::semmetree_core::types::KindId(165)]) {
         w.site_at(options::SITE_UPDATE_EXPRESSION_PREFIX_PLUS_PLUS_BEFORE);
     }
@@ -52517,7 +52866,7 @@ fn render_update_expression_prefix<N: UpdateExpressionPrefixFields + ?Sized>(nod
     w.site_at(options::SITE_UPDATE_EXPRESSION_PREFIX_OPERATOR_AFTER);
     w.join_arm(::semmetree_core::render::JoinArm::NEXT.ending("+-"));
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_argument", ::semmetree_core::types::ItemIndex(0), w, |w| argument.render(w))?;
-    w.edge(::semmetree_core::types::KindId(442), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(441), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52530,20 +52879,20 @@ fn render_arrow_function_parameter<N: ArrowFunctionParameterFields + ?Sized>(nod
 fn render_class_heritage_extends_clause<N: ClassHeritageExtendsClauseFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let extends_clause = node.extends_clause();
     let implements_clause = View::new(node.implements_clause(), "{}");
-    w.edge(::semmetree_core::types::KindId(444), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(443), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_extends_clause", ::semmetree_core::types::ItemIndex(0), w, |w| extends_clause.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_implements_clause", ::semmetree_core::types::ItemIndex(0), w, |w| implements_clause.render(w))?;
-    w.edge(::semmetree_core::types::KindId(444), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(443), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_import_clause_default_import<N: ImportClauseDefaultImportFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let identifier = node.identifier();
     let import_clause_group = View::new(node.import_clause_group(), "{}");
-    w.edge(::semmetree_core::types::KindId(445), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(444), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_identifier", ::semmetree_core::types::ItemIndex(0), w, |w| identifier.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_import_clause_group", ::semmetree_core::types::ItemIndex(0), w, |w| import_clause_group.render(w))?;
-    w.edge(::semmetree_core::types::KindId(445), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(444), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52551,7 +52900,7 @@ fn render_variable_declarator_plain<N: VariableDeclaratorPlainFields + ?Sized>(n
     let name = node.name();
     let type_ = View::new(node.type_(), "{}");
     let value = View::new(node.value(), "{}");
-    w.edge(::semmetree_core::types::KindId(446), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(445), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     if value.is_present() {
@@ -52563,30 +52912,30 @@ fn render_variable_declarator_plain<N: VariableDeclaratorPlainFields + ?Sized>(n
         }
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::semmetree_core::types::ItemIndex(0), w, |w| value.render(w))?;
     }
-    w.edge(::semmetree_core::types::KindId(446), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(445), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_variable_declarator_definite<N: VariableDeclaratorDefiniteFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let name = node.name();
     let type_ = node.type_();
-    w.edge(::semmetree_core::types::KindId(447), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(446), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.site_at(options::SITE_VARIABLE_DECLARATOR_DEFINITE_DEFINITE_BEFORE);
     w.text("!")?;
     w.site_at(options::SITE_VARIABLE_DECLARATOR_DEFINITE_DEFINITE_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(447), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(446), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_for_declaration_function_scoped<N: ForDeclarationFunctionScopedFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let declarators = node.declarators();
-    w.edge(::semmetree_core::types::KindId(450), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(449), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("var")?;
     w.site_at(options::SITE_FOR_DECLARATION_FUNCTION_SCOPED_KIND_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_declarators", ::semmetree_core::types::ItemIndex(0), w, |w| declarators.render(w))?;
-    w.edge(::semmetree_core::types::KindId(450), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(449), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52594,7 +52943,7 @@ fn render_for_declaration_block_scoped<N: ForDeclarationBlockScopedFields + ?Siz
     let declarators = node.declarators();
     let kind = node.kind();
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(451), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(450), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if kind.kind_in(&*w, &[::semmetree_core::types::KindId(69)]) {
         w.site_at(options::SITE_FOR_DECLARATION_BLOCK_SCOPED_LET_KEYWORD_BEFORE);
     }
@@ -52605,7 +52954,7 @@ fn render_for_declaration_block_scoped<N: ForDeclarationBlockScopedFields + ?Siz
     w.site_at(options::SITE_FOR_DECLARATION_BLOCK_SCOPED_KIND_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_declarators", ::semmetree_core::types::ItemIndex(0), w, |w| declarators.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(451), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(450), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52613,7 +52962,7 @@ fn render_for_declaration_disposable<N: ForDeclarationDisposableFields + ?Sized>
     let async_ = View::new(node.async_(), "await");
     let declarators = node.declarators();
     let terminator = View::new(node.terminator(), "{}");
-    w.edge(::semmetree_core::types::KindId(452), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(451), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::semmetree_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FOR_DECLARATION_DISPOSABLE_ASYNC_AFTER);
@@ -52623,7 +52972,7 @@ fn render_for_declaration_disposable<N: ForDeclarationDisposableFields + ?Sized>
     w.site_at(options::SITE_FOR_DECLARATION_DISPOSABLE_DISPOSABLE_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_declarators", ::semmetree_core::types::ItemIndex(0), w, |w| declarators.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::semmetree_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
-    w.edge(::semmetree_core::types::KindId(452), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(451), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52642,7 +52991,7 @@ fn render_for_initializer_block_scoped<N: ForInitializerBlockScopedFields + ?Siz
         join: ::semmetree_core::render::JoinArm::NONE,
     };
     let kind = node.kind();
-    w.edge(::semmetree_core::types::KindId(453), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(452), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if kind.kind_in(&*w, &[::semmetree_core::types::KindId(69)]) {
         w.site_at(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_LET_KEYWORD_BEFORE);
     }
@@ -52652,7 +53001,7 @@ fn render_for_initializer_block_scoped<N: ForInitializerBlockScopedFields + ?Siz
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_kind", ::semmetree_core::types::ItemIndex(0), w, |w| kind.render(w))?;
     w.site_at(options::SITE_FOR_INITIALIZER_BLOCK_SCOPED_KIND_AFTER);
     declarators.render(w)?;
-    w.edge(::semmetree_core::types::KindId(453), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(452), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52670,11 +53019,11 @@ fn render_for_initializer_function_scoped<N: ForInitializerFunctionScopedFields 
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_declarators"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(454), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(453), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("var")?;
     w.site_at(options::SITE_FOR_INITIALIZER_FUNCTION_SCOPED_VAR_KEYWORD_AFTER);
     declarators.render(w)?;
-    w.edge(::semmetree_core::types::KindId(454), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(453), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52693,7 +53042,7 @@ fn render_for_initializer_disposable<N: ForInitializerDisposableFields + ?Sized>
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_declarators"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(455), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(454), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::semmetree_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_FOR_INITIALIZER_DISPOSABLE_ASYNC_AFTER);
@@ -52702,14 +53051,14 @@ fn render_for_initializer_disposable<N: ForInitializerDisposableFields + ?Sized>
     w.text("using")?;
     w.site_at(options::SITE_FOR_INITIALIZER_DISPOSABLE_DISPOSABLE_AFTER);
     declarators.render(w)?;
-    w.edge(::semmetree_core::types::KindId(455), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(454), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_setter_parameters<N: SetterParametersFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let parameter = node.parameter();
     let trailing_comma = View::new(node.trailing_comma(), "{}");
-    w.edge(::semmetree_core::types::KindId(463), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(462), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_SETTER_PARAMETERS_LPAREN_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::semmetree_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
@@ -52722,7 +53071,7 @@ fn render_setter_parameters<N: SetterParametersFields + ?Sized>(node: &N, w: &mu
     }
     w.site_at(options::SITE_SETTER_PARAMETERS_RPAREN_BEFORE);
     w.text(")")?;
-    w.edge(::semmetree_core::types::KindId(463), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(462), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52745,7 +53094,7 @@ fn render_setter_parameter<N: SetterParameterFields + ?Sized>(node: &N, w: &mut 
     let pattern = node.pattern();
     let readonly = View::new(node.readonly(), "readonly");
     let type_ = View::new(node.type_(), "{}");
-    w.edge(::semmetree_core::types::KindId(464), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(463), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     decorator.render(w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
     if override_.is_present() {
@@ -52760,7 +53109,7 @@ fn render_setter_parameter<N: SetterParameterFields + ?Sized>(node: &N, w: &mut 
     }
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::semmetree_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(464), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(463), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52777,7 +53126,7 @@ fn render_method_definition_plain<N: MethodDefinitionPlainFields + ?Sized>(node:
     let return_type = View::new(node.return_type(), "{}");
     let static_ = View::new(node.static_(), "static");
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(487), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(486), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if accessibility_modifier.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_PLAIN_ACCESSIBILITY_MODIFIER_AFTER);
@@ -52820,7 +53169,7 @@ fn render_method_definition_plain<N: MethodDefinitionPlainFields + ?Sized>(node:
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::semmetree_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(487), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(486), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52831,7 +53180,7 @@ fn render_method_definition_getter<N: MethodDefinitionGetterFields + ?Sized>(nod
     let override_ = View::new(::semmetree_core::view::Presence::new(node.override_(), OverrideModifierNode::OverrideModifier), "{}");
     let static_ = View::new(node.static_(), "static");
     let type_ = View::new(node.type_(), "{}");
-    w.edge(::semmetree_core::types::KindId(488), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(487), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if accessibility_modifier.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_GETTER_ACCESSIBILITY_MODIFIER_AFTER);
@@ -52853,7 +53202,7 @@ fn render_method_definition_getter<N: MethodDefinitionGetterFields + ?Sized>(nod
     w.text("()")?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(488), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(487), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52864,7 +53213,7 @@ fn render_method_definition_setter<N: MethodDefinitionSetterFields + ?Sized>(nod
     let override_ = View::new(::semmetree_core::view::Presence::new(node.override_(), OverrideModifierNode::OverrideModifier), "{}");
     let parameter = node.parameter();
     let static_ = View::new(node.static_(), "static");
-    w.edge(::semmetree_core::types::KindId(489), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(488), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if accessibility_modifier.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_METHOD_DEFINITION_SETTER_ACCESSIBILITY_MODIFIER_AFTER);
@@ -52885,7 +53234,7 @@ fn render_method_definition_setter<N: MethodDefinitionSetterFields + ?Sized>(nod
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::semmetree_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(489), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(488), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52901,7 +53250,7 @@ fn render_method_signature_plain<N: MethodSignaturePlainFields + ?Sized>(node: &
     let return_type = View::new(node.return_type(), "{}");
     let static_ = View::new(node.static_(), "static");
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(490), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(489), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if accessibility_modifier.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_PLAIN_ACCESSIBILITY_MODIFIER_AFTER);
@@ -52940,7 +53289,7 @@ fn render_method_signature_plain<N: MethodSignaturePlainFields + ?Sized>(node: &
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::semmetree_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_return_type", ::semmetree_core::types::ItemIndex(0), w, |w| return_type.render(w))?;
-    w.edge(::semmetree_core::types::KindId(490), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(489), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52950,7 +53299,7 @@ fn render_method_signature_getter<N: MethodSignatureGetterFields + ?Sized>(node:
     let override_ = View::new(::semmetree_core::view::Presence::new(node.override_(), OverrideModifierNode::OverrideModifier), "{}");
     let static_ = View::new(node.static_(), "static");
     let type_ = View::new(node.type_(), "{}");
-    w.edge(::semmetree_core::types::KindId(491), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(490), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if accessibility_modifier.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_GETTER_ACCESSIBILITY_MODIFIER_AFTER);
@@ -52971,7 +53320,7 @@ fn render_method_signature_getter<N: MethodSignatureGetterFields + ?Sized>(node:
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.text("()")?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::semmetree_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    w.edge(::semmetree_core::types::KindId(491), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(490), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -52981,7 +53330,7 @@ fn render_method_signature_setter<N: MethodSignatureSetterFields + ?Sized>(node:
     let override_ = View::new(::semmetree_core::view::Presence::new(node.override_(), OverrideModifierNode::OverrideModifier), "{}");
     let parameter = node.parameter();
     let static_ = View::new(node.static_(), "static");
-    w.edge(::semmetree_core::types::KindId(492), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(491), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if accessibility_modifier.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::semmetree_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_METHOD_SIGNATURE_SETTER_ACCESSIBILITY_MODIFIER_AFTER);
@@ -53001,7 +53350,7 @@ fn render_method_signature_setter<N: MethodSignatureSetterFields + ?Sized>(node:
     w.site_at(options::SITE_METHOD_SIGNATURE_SETTER_ACCESSOR_KIND_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::semmetree_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
-    w.edge(::semmetree_core::types::KindId(492), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(491), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -53717,9 +54066,9 @@ fn render_or_type_expression<N: OrTypeExpressionFields + ?Sized>(node: &N, w: &m
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_types"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(456), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(455), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     types.render(w)?;
-    w.edge(::semmetree_core::types::KindId(456), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(455), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -53741,9 +54090,9 @@ fn render_and_type_expression<N: AndTypeExpressionFields + ?Sized>(node: &N, w: 
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_types"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(458), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(457), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     types.render(w)?;
-    w.edge(::semmetree_core::types::KindId(458), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(457), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -53784,31 +54133,31 @@ fn render_undefined(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semme
 }
 
 fn render_override_modifier(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    NodeLayout::render(None, Some(::semmetree_core::types::KindId(329)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("override"))
+    NodeLayout::render(None, Some(::semmetree_core::types::KindId(328)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("override"))
 }
 
 fn render_default_case_label(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    NodeLayout::render(None, Some(::semmetree_core::types::KindId(427)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("default"))
+    NodeLayout::render(None, Some(::semmetree_core::types::KindId(426)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("default"))
 }
 
 fn render_empty_member(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    NodeLayout::render(None, Some(::semmetree_core::types::KindId(428)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text(";"))
+    NodeLayout::render(None, Some(::semmetree_core::types::KindId(427)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text(";"))
 }
 
 fn render_optional_chain_marker(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    NodeLayout::render(None, Some(::semmetree_core::types::KindId(434)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("?."))
+    NodeLayout::render(None, Some(::semmetree_core::types::KindId(433)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("?."))
 }
 
 fn render_meta_property_new_target(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    NodeLayout::render(None, Some(::semmetree_core::types::KindId(448)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("new.target"))
+    NodeLayout::render(None, Some(::semmetree_core::types::KindId(447)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("new.target"))
 }
 
 fn render_meta_property_import_meta(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    NodeLayout::render(None, Some(::semmetree_core::types::KindId(449)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("import.meta"))
+    NodeLayout::render(None, Some(::semmetree_core::types::KindId(448)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("import.meta"))
 }
 
 fn render_formal_parameters_get_accessor_signature(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    NodeLayout::render(None, Some(::semmetree_core::types::KindId(462)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("()"))
+    NodeLayout::render(None, Some(::semmetree_core::types::KindId(461)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| w.text("()"))
 }
 
 fn render_automatic_semicolon(w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
@@ -54493,14 +54842,14 @@ fn render_declaration(t: &DeclarationNode, w: &mut dyn ::semmetree_core::render:
         DeclarationNode::VariableDeclaration(inner) => inner.render(w),
         DeclarationNode::UsingDeclaration(inner) => inner.render(w),
         DeclarationNode::FunctionSignature(inner) => inner.as_ref().render(w),
-        DeclarationNode::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+        DeclarationNode::AbstractClassDeclaration(inner) => inner.render(w),
         DeclarationNode::Module(inner) => inner.render(w),
         DeclarationNode::InternalModule(inner) => inner.render(w),
         DeclarationNode::TypeAliasDeclaration(inner) => inner.as_ref().render(w),
         DeclarationNode::EnumDeclaration(inner) => inner.render(w),
         DeclarationNode::InterfaceDeclaration(inner) => inner.render(w),
         DeclarationNode::ImportAlias(inner) => inner.render(w),
-        DeclarationNode::AmbientDeclaration(inner) => inner.render(w),
+        DeclarationNode::AmbientDeclaration(inner) => inner.as_ref().render(w),
     }
 }
 
@@ -54531,7 +54880,7 @@ fn render_statement(t: &StatementNode, w: &mut dyn ::semmetree_core::render::Ren
         StatementNode::ExportStatement(inner) => inner.render(w),
         StatementNode::ImportStatement(inner) => inner.as_ref().render(w),
         StatementNode::DebuggerStatement(inner) => inner.render(w),
-        StatementNode::ExpressionStatement(inner) => inner.render(w),
+        StatementNode::ExpressionStatement(inner) => inner.as_ref().render(w),
         StatementNode::Declaration(inner) => inner.render(w),
         StatementNode::StatementBlock(inner) => inner.render(w),
         StatementNode::IfStatement(inner) => inner.render(w),
@@ -54544,8 +54893,8 @@ fn render_statement(t: &StatementNode, w: &mut dyn ::semmetree_core::render::Ren
         StatementNode::WithStatement(inner) => inner.render(w),
         StatementNode::BreakStatement(inner) => inner.render(w),
         StatementNode::ContinueStatement(inner) => inner.render(w),
-        StatementNode::ReturnStatement(inner) => inner.render(w),
-        StatementNode::ThrowStatement(inner) => inner.render(w),
+        StatementNode::ReturnStatement(inner) => inner.as_ref().render(w),
+        StatementNode::ThrowStatement(inner) => inner.as_ref().render(w),
         StatementNode::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
         StatementNode::LabeledStatement(inner) => inner.render(w),
     }
@@ -54658,7 +55007,7 @@ fn render_primary_expression(t: &PrimaryExpressionNode, w: &mut dyn ::semmetree_
         PrimaryExpressionNode::Array(inner) => inner.render(w),
         PrimaryExpressionNode::FunctionExpression(inner) => inner.as_ref().render(w),
         PrimaryExpressionNode::GeneratorFunction(inner) => inner.as_ref().render(w),
-        PrimaryExpressionNode::Class(inner) => inner.as_ref().render(w),
+        PrimaryExpressionNode::Class(inner) => inner.render(w),
         PrimaryExpressionNode::MetaProperty(inner) => inner.render(w),
         PrimaryExpressionNode::CallExpression(inner) => inner.render(w),
         PrimaryExpressionNode::NonNullExpression(inner) => inner.render(w),
@@ -54796,8 +55145,8 @@ fn render_number_record(t: &NumberNodeRecord<'_>, w: &mut dyn ::semmetree_core::
 
 fn render_meta_property(t: &MetaPropertyNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
-        MetaPropertyNode::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-        MetaPropertyNode::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+        MetaPropertyNode::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+        MetaPropertyNode::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
     }
 }
 
@@ -54983,7 +55332,7 @@ fn render_class_body_member(t: &ClassBodyMemberNode, w: &mut dyn ::semmetree_cor
         ClassBodyMemberNode::ConstructorDeclaration(inner) => inner.render(w),
         ClassBodyMemberNode::ConstructorSignature(inner) => inner.render(w),
         ClassBodyMemberNode::ClassBodyMemberDeclaration(inner) => inner.render(w),
-        ClassBodyMemberNode::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(428), edges, w, render_empty_member),
+        ClassBodyMemberNode::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(427), edges, w, render_empty_member),
     }
 }
 
@@ -54996,14 +55345,14 @@ fn render_class_body_member_record(t: &ClassBodyMemberNodeRecord<'_>, w: &mut dy
         ClassBodyMemberNodeRecord::ConstructorDeclaration(inner) => inner.render(w),
         ClassBodyMemberNodeRecord::ConstructorSignature(inner) => inner.render(w),
         ClassBodyMemberNodeRecord::ClassBodyMemberDeclaration(inner) => inner.render(w),
-        ClassBodyMemberNodeRecord::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(428), edges, w, render_empty_member),
+        ClassBodyMemberNodeRecord::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(427), edges, w, render_empty_member),
     }
 }
 }
 
 fn render_enum_body_element(t: &EnumBodyElementNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
-        EnumBodyElementNode::EnumBodyElementName(inner) => inner.render(w),
+        EnumBodyElementNode::EnumBodyElementName(inner) => inner.as_ref().render(w),
         EnumBodyElementNode::EnumAssignment(inner) => inner.as_ref().render(w),
     }
 }
@@ -55039,8 +55388,8 @@ fn render_export_declaration_record(t: &ExportDeclarationNodeRecord<'_>, w: &mut
 
 fn render_export_assignment(t: &ExportAssignmentNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
-        ExportAssignmentNode::ExportAssignmentDefault(inner) => inner.render(w),
-        ExportAssignmentNode::ExportAssignmentEquals(inner) => inner.render(w),
+        ExportAssignmentNode::ExportAssignmentDefault(inner) => inner.as_ref().render(w),
+        ExportAssignmentNode::ExportAssignmentEquals(inner) => inner.as_ref().render(w),
     }
 }
 
@@ -55092,7 +55441,7 @@ fn render_number_bigint_record(t: &NumberBigintNodeRecord<'_>, w: &mut dyn ::sem
 fn render_case_clause_statement(t: &CaseClauseStatementNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
         CaseClauseStatementNode::DebuggerStatement(inner) => inner.render(w),
-        CaseClauseStatementNode::ExpressionStatement(inner) => inner.render(w),
+        CaseClauseStatementNode::ExpressionStatement(inner) => inner.as_ref().render(w),
         CaseClauseStatementNode::CaseClauseDeclaration(inner) => inner.render(w),
         CaseClauseStatementNode::StatementBlock(inner) => inner.render(w),
         CaseClauseStatementNode::IfStatement(inner) => inner.render(w),
@@ -55105,8 +55454,8 @@ fn render_case_clause_statement(t: &CaseClauseStatementNode, w: &mut dyn ::semme
         CaseClauseStatementNode::WithStatement(inner) => inner.render(w),
         CaseClauseStatementNode::BreakStatement(inner) => inner.render(w),
         CaseClauseStatementNode::ContinueStatement(inner) => inner.render(w),
-        CaseClauseStatementNode::ReturnStatement(inner) => inner.render(w),
-        CaseClauseStatementNode::ThrowStatement(inner) => inner.render(w),
+        CaseClauseStatementNode::ReturnStatement(inner) => inner.as_ref().render(w),
+        CaseClauseStatementNode::ThrowStatement(inner) => inner.as_ref().render(w),
         CaseClauseStatementNode::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
         CaseClauseStatementNode::LabeledStatement(inner) => inner.render(w),
     }
@@ -55145,13 +55494,13 @@ fn render_case_clause_declaration(t: &CaseClauseDeclarationNode, w: &mut dyn ::s
         CaseClauseDeclarationNode::LexicalDeclaration(inner) => inner.render(w),
         CaseClauseDeclarationNode::VariableDeclaration(inner) => inner.render(w),
         CaseClauseDeclarationNode::FunctionSignature(inner) => inner.as_ref().render(w),
-        CaseClauseDeclarationNode::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+        CaseClauseDeclarationNode::AbstractClassDeclaration(inner) => inner.render(w),
         CaseClauseDeclarationNode::Module(inner) => inner.render(w),
         CaseClauseDeclarationNode::InternalModule(inner) => inner.render(w),
         CaseClauseDeclarationNode::TypeAliasDeclaration(inner) => inner.as_ref().render(w),
         CaseClauseDeclarationNode::EnumDeclaration(inner) => inner.render(w),
         CaseClauseDeclarationNode::InterfaceDeclaration(inner) => inner.render(w),
-        CaseClauseDeclarationNode::AmbientDeclaration(inner) => inner.render(w),
+        CaseClauseDeclarationNode::AmbientDeclaration(inner) => inner.as_ref().render(w),
     }
 }
 
@@ -55183,14 +55532,14 @@ fn render_declaration_without_using(t: &DeclarationWithoutUsingNode, w: &mut dyn
         DeclarationWithoutUsingNode::LexicalDeclaration(inner) => inner.render(w),
         DeclarationWithoutUsingNode::VariableDeclaration(inner) => inner.render(w),
         DeclarationWithoutUsingNode::FunctionSignature(inner) => inner.as_ref().render(w),
-        DeclarationWithoutUsingNode::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+        DeclarationWithoutUsingNode::AbstractClassDeclaration(inner) => inner.render(w),
         DeclarationWithoutUsingNode::Module(inner) => inner.render(w),
         DeclarationWithoutUsingNode::InternalModule(inner) => inner.render(w),
         DeclarationWithoutUsingNode::TypeAliasDeclaration(inner) => inner.as_ref().render(w),
         DeclarationWithoutUsingNode::EnumDeclaration(inner) => inner.render(w),
         DeclarationWithoutUsingNode::InterfaceDeclaration(inner) => inner.render(w),
         DeclarationWithoutUsingNode::ImportAlias(inner) => inner.render(w),
-        DeclarationWithoutUsingNode::AmbientDeclaration(inner) => inner.render(w),
+        DeclarationWithoutUsingNode::AmbientDeclaration(inner) => inner.as_ref().render(w),
     }
 }
 
@@ -55221,7 +55570,7 @@ fn render_declaration_after_default(t: &DeclarationAfterDefaultNode, w: &mut dyn
         DeclarationAfterDefaultNode::GeneratorFunctionDeclaration(inner) => inner.as_ref().render(w),
         DeclarationAfterDefaultNode::ClassDeclaration(inner) => inner.as_ref().render(w),
         DeclarationAfterDefaultNode::FunctionSignature(inner) => inner.as_ref().render(w),
-        DeclarationAfterDefaultNode::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+        DeclarationAfterDefaultNode::AbstractClassDeclaration(inner) => inner.render(w),
         DeclarationAfterDefaultNode::InterfaceDeclaration(inner) => inner.render(w),
     }
 }
@@ -55242,7 +55591,7 @@ fn render_declaration_after_default_record(t: &DeclarationAfterDefaultNodeRecord
 fn render_single_statement(t: &SingleStatementNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
         SingleStatementNode::DebuggerStatement(inner) => inner.render(w),
-        SingleStatementNode::ExpressionStatement(inner) => inner.render(w),
+        SingleStatementNode::ExpressionStatement(inner) => inner.as_ref().render(w),
         SingleStatementNode::SingleStatementDeclaration(inner) => inner.render(w),
         SingleStatementNode::StatementBlock(inner) => inner.render(w),
         SingleStatementNode::IfStatement(inner) => inner.render(w),
@@ -55255,8 +55604,8 @@ fn render_single_statement(t: &SingleStatementNode, w: &mut dyn ::semmetree_core
         SingleStatementNode::WithStatement(inner) => inner.render(w),
         SingleStatementNode::BreakStatement(inner) => inner.render(w),
         SingleStatementNode::ContinueStatement(inner) => inner.render(w),
-        SingleStatementNode::ReturnStatement(inner) => inner.render(w),
-        SingleStatementNode::ThrowStatement(inner) => inner.render(w),
+        SingleStatementNode::ReturnStatement(inner) => inner.as_ref().render(w),
+        SingleStatementNode::ThrowStatement(inner) => inner.as_ref().render(w),
         SingleStatementNode::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
         SingleStatementNode::LabeledStatement(inner) => inner.render(w),
     }
@@ -55290,7 +55639,7 @@ fn render_single_statement_record(t: &SingleStatementNodeRecord<'_>, w: &mut dyn
 fn render_if_consequence(t: &IfConsequenceNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
         IfConsequenceNode::DebuggerStatement(inner) => inner.render(w),
-        IfConsequenceNode::ExpressionStatement(inner) => inner.render(w),
+        IfConsequenceNode::ExpressionStatement(inner) => inner.as_ref().render(w),
         IfConsequenceNode::SingleStatementDeclaration(inner) => inner.render(w),
         IfConsequenceNode::StatementBlock(inner) => inner.render(w),
         IfConsequenceNode::IfStatement(inner) => inner.render(w),
@@ -55303,8 +55652,8 @@ fn render_if_consequence(t: &IfConsequenceNode, w: &mut dyn ::semmetree_core::re
         IfConsequenceNode::WithStatement(inner) => inner.render(w),
         IfConsequenceNode::BreakStatement(inner) => inner.render(w),
         IfConsequenceNode::ContinueStatement(inner) => inner.render(w),
-        IfConsequenceNode::ReturnStatement(inner) => inner.render(w),
-        IfConsequenceNode::ThrowStatement(inner) => inner.render(w),
+        IfConsequenceNode::ReturnStatement(inner) => inner.as_ref().render(w),
+        IfConsequenceNode::ThrowStatement(inner) => inner.as_ref().render(w),
         IfConsequenceNode::LabeledStatement(inner) => inner.render(w),
     }
 }
@@ -55340,7 +55689,7 @@ fn render_single_statement_declaration(t: &SingleStatementDeclarationNode, w: &m
         SingleStatementDeclarationNode::ClassDeclaration(inner) => inner.as_ref().render(w),
         SingleStatementDeclarationNode::VariableDeclaration(inner) => inner.render(w),
         SingleStatementDeclarationNode::FunctionSignature(inner) => inner.as_ref().render(w),
-        SingleStatementDeclarationNode::AbstractClassDeclaration(inner) => inner.as_ref().render(w),
+        SingleStatementDeclarationNode::AbstractClassDeclaration(inner) => inner.render(w),
         SingleStatementDeclarationNode::EnumDeclaration(inner) => inner.render(w),
     }
 }
@@ -55362,7 +55711,7 @@ fn render_single_statement_declaration_record(t: &SingleStatementDeclarationNode
 fn render_statement_without_declaration(t: &StatementWithoutDeclarationNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
         StatementWithoutDeclarationNode::DebuggerStatement(inner) => inner.render(w),
-        StatementWithoutDeclarationNode::ExpressionStatement(inner) => inner.render(w),
+        StatementWithoutDeclarationNode::ExpressionStatement(inner) => inner.as_ref().render(w),
         StatementWithoutDeclarationNode::StatementBlock(inner) => inner.render(w),
         StatementWithoutDeclarationNode::IfStatement(inner) => inner.render(w),
         StatementWithoutDeclarationNode::SwitchStatement(inner) => inner.render(w),
@@ -55374,8 +55723,8 @@ fn render_statement_without_declaration(t: &StatementWithoutDeclarationNode, w: 
         StatementWithoutDeclarationNode::WithStatement(inner) => inner.render(w),
         StatementWithoutDeclarationNode::BreakStatement(inner) => inner.render(w),
         StatementWithoutDeclarationNode::ContinueStatement(inner) => inner.render(w),
-        StatementWithoutDeclarationNode::ReturnStatement(inner) => inner.render(w),
-        StatementWithoutDeclarationNode::ThrowStatement(inner) => inner.render(w),
+        StatementWithoutDeclarationNode::ReturnStatement(inner) => inner.as_ref().render(w),
+        StatementWithoutDeclarationNode::ThrowStatement(inner) => inner.as_ref().render(w),
         StatementWithoutDeclarationNode::EmptyStatement(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(232), edges, w, render_empty_statement),
         StatementWithoutDeclarationNode::LabeledStatement(inner) => inner.render(w),
     }
@@ -55718,7 +56067,6 @@ impl ::semmetree_core::view::KindOf for AnyNode {
             Self::SatisfiesExpression(inner) => inner.kind_in(kinds),
             Self::InstantiationExpression(inner) => inner.kind_in(kinds),
             Self::ExtendsClause(inner) => inner.kind_in(kinds),
-            Self::ExtendsClauseSingle(inner) => inner.kind_in(kinds),
             Self::ImplementsClause(inner) => inner.kind_in(kinds),
             Self::AmbientDeclaration(inner) => inner.kind_in(kinds),
             Self::AbstractClassDeclaration(inner) => inner.kind_in(kinds),
@@ -55886,13 +56234,13 @@ impl ::semmetree_core::view::KindOf for AnyNode {
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
             Self::Undefined(_) => [::semmetree_core::types::KindId(117)].iter().any(|k| kinds.contains(k)),
-            Self::OverrideModifier => [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k)),
-            Self::DefaultCaseLabel => [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k)),
-            Self::EmptyMember(_) => [::semmetree_core::types::KindId(428)].iter().any(|k| kinds.contains(k)),
-            Self::OptionalChainMarker => [::semmetree_core::types::KindId(434)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
-            Self::FormalParametersGetAccessorSignature => [::semmetree_core::types::KindId(462)].iter().any(|k| kinds.contains(k)),
+            Self::OverrideModifier => [::semmetree_core::types::KindId(328)].iter().any(|k| kinds.contains(k)),
+            Self::DefaultCaseLabel => [::semmetree_core::types::KindId(426)].iter().any(|k| kinds.contains(k)),
+            Self::EmptyMember(_) => [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k)),
+            Self::OptionalChainMarker => [::semmetree_core::types::KindId(433)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
+            Self::FormalParametersGetAccessorSignature => [::semmetree_core::types::KindId(461)].iter().any(|k| kinds.contains(k)),
             Self::AutomaticSemicolon => [::semmetree_core::types::KindId(170)].iter().any(|k| kinds.contains(k)),
             Self::OutModifier => [::semmetree_core::types::KindId(188)].iter().any(|k| kinds.contains(k)),
             Self::FunctionSignatureAutomaticSemicolon => [::semmetree_core::types::KindId(175)].iter().any(|k| kinds.contains(k)),
@@ -56047,7 +56395,7 @@ impl ::semmetree_core::view::KindOf for AnyNode {
             Self::SetKeyword => [::semmetree_core::types::KindId(65)].iter().any(|k| kinds.contains(k)),
             Self::RequireKeyword => [::semmetree_core::types::KindId(169)].iter().any(|k| kinds.contains(k)),
             Self::AccessorKeyword => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
-            Self::ThisType(_) => [::semmetree_core::types::KindId(555)].iter().any(|k| kinds.contains(k)),
+            Self::ThisType(_) => [::semmetree_core::types::KindId(554)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => false,
         }
     }
@@ -56146,7 +56494,6 @@ impl ::semmetree_core::render::Render for AnyNode {
             AnyNode::SatisfiesExpression(t) => t.render(w),
             AnyNode::InstantiationExpression(t) => t.render(w),
             AnyNode::ExtendsClause(t) => t.render(w),
-            AnyNode::ExtendsClauseSingle(t) => t.render(w),
             AnyNode::ImplementsClause(t) => t.render(w),
             AnyNode::AmbientDeclaration(t) => t.render(w),
             AnyNode::AbstractClassDeclaration(t) => t.render(w),
@@ -56316,10 +56663,10 @@ impl ::semmetree_core::render::Render for AnyNode {
             AnyNode::Undefined(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(117), edges, w, render_undefined),
             AnyNode::OverrideModifier => render_override_modifier(w),
             AnyNode::DefaultCaseLabel => render_default_case_label(w),
-            AnyNode::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(428), edges, w, render_empty_member),
+            AnyNode::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(427), edges, w, render_empty_member),
             AnyNode::OptionalChainMarker => render_optional_chain_marker(w),
-            AnyNode::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            AnyNode::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            AnyNode::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            AnyNode::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             AnyNode::FormalParametersGetAccessorSignature => render_formal_parameters_get_accessor_signature(w),
             AnyNode::AutomaticSemicolon => render_automatic_semicolon(w),
             AnyNode::OutModifier => render_out_modifier(w),
@@ -56575,7 +56922,6 @@ impl ::semmetree_core::view::KindOf for AnyNodeRecord<'_> {
             Self::SatisfiesExpression(inner) => inner.kind_in(kinds),
             Self::InstantiationExpression(inner) => inner.kind_in(kinds),
             Self::ExtendsClause(inner) => inner.kind_in(kinds),
-            Self::ExtendsClauseSingle(inner) => inner.kind_in(kinds),
             Self::ImplementsClause(inner) => inner.kind_in(kinds),
             Self::AmbientDeclaration(inner) => inner.kind_in(kinds),
             Self::AbstractClassDeclaration(inner) => inner.kind_in(kinds),
@@ -56743,13 +57089,13 @@ impl ::semmetree_core::view::KindOf for AnyNodeRecord<'_> {
             Self::False(_) => [::semmetree_core::types::KindId(287)].iter().any(|k| kinds.contains(k)),
             Self::Null(_) => [::semmetree_core::types::KindId(288)].iter().any(|k| kinds.contains(k)),
             Self::Undefined(_) => [::semmetree_core::types::KindId(117)].iter().any(|k| kinds.contains(k)),
-            Self::OverrideModifier => [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k)),
-            Self::DefaultCaseLabel => [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k)),
-            Self::EmptyMember(_) => [::semmetree_core::types::KindId(428)].iter().any(|k| kinds.contains(k)),
-            Self::OptionalChainMarker => [::semmetree_core::types::KindId(434)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
-            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(449)].iter().any(|k| kinds.contains(k)),
-            Self::FormalParametersGetAccessorSignature => [::semmetree_core::types::KindId(462)].iter().any(|k| kinds.contains(k)),
+            Self::OverrideModifier => [::semmetree_core::types::KindId(328)].iter().any(|k| kinds.contains(k)),
+            Self::DefaultCaseLabel => [::semmetree_core::types::KindId(426)].iter().any(|k| kinds.contains(k)),
+            Self::EmptyMember(_) => [::semmetree_core::types::KindId(427)].iter().any(|k| kinds.contains(k)),
+            Self::OptionalChainMarker => [::semmetree_core::types::KindId(433)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyNewTarget(_) => [::semmetree_core::types::KindId(447)].iter().any(|k| kinds.contains(k)),
+            Self::MetaPropertyImportMeta(_) => [::semmetree_core::types::KindId(448)].iter().any(|k| kinds.contains(k)),
+            Self::FormalParametersGetAccessorSignature => [::semmetree_core::types::KindId(461)].iter().any(|k| kinds.contains(k)),
             Self::AutomaticSemicolon => [::semmetree_core::types::KindId(170)].iter().any(|k| kinds.contains(k)),
             Self::OutModifier => [::semmetree_core::types::KindId(188)].iter().any(|k| kinds.contains(k)),
             Self::FunctionSignatureAutomaticSemicolon => [::semmetree_core::types::KindId(175)].iter().any(|k| kinds.contains(k)),
@@ -56904,7 +57250,7 @@ impl ::semmetree_core::view::KindOf for AnyNodeRecord<'_> {
             Self::SetKeyword => [::semmetree_core::types::KindId(65)].iter().any(|k| kinds.contains(k)),
             Self::RequireKeyword => [::semmetree_core::types::KindId(169)].iter().any(|k| kinds.contains(k)),
             Self::AccessorKeyword => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
-            Self::ThisType(_) => [::semmetree_core::types::KindId(555)].iter().any(|k| kinds.contains(k)),
+            Self::ThisType(_) => [::semmetree_core::types::KindId(554)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => false,
         }
     }
@@ -57003,7 +57349,6 @@ impl ::semmetree_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::SatisfiesExpression(t) => t.render(w),
             AnyNodeRecord::InstantiationExpression(t) => t.render(w),
             AnyNodeRecord::ExtendsClause(t) => t.render(w),
-            AnyNodeRecord::ExtendsClauseSingle(t) => t.render(w),
             AnyNodeRecord::ImplementsClause(t) => t.render(w),
             AnyNodeRecord::AmbientDeclaration(t) => t.render(w),
             AnyNodeRecord::AbstractClassDeclaration(t) => t.render(w),
@@ -57173,10 +57518,10 @@ impl ::semmetree_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::Undefined(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(117), edges, w, render_undefined),
             AnyNodeRecord::OverrideModifier => render_override_modifier(w),
             AnyNodeRecord::DefaultCaseLabel => render_default_case_label(w),
-            AnyNodeRecord::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(428), edges, w, render_empty_member),
+            AnyNodeRecord::EmptyMember(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(427), edges, w, render_empty_member),
             AnyNodeRecord::OptionalChainMarker => render_optional_chain_marker(w),
-            AnyNodeRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_new_target),
-            AnyNodeRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(449), edges, w, render_meta_property_import_meta),
+            AnyNodeRecord::MetaPropertyNewTarget(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(447), edges, w, render_meta_property_new_target),
+            AnyNodeRecord::MetaPropertyImportMeta(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(448), edges, w, render_meta_property_import_meta),
             AnyNodeRecord::FormalParametersGetAccessorSignature => render_formal_parameters_get_accessor_signature(w),
             AnyNodeRecord::AutomaticSemicolon => render_automatic_semicolon(w),
             AnyNodeRecord::OutModifier => render_out_modifier(w),
@@ -57356,8 +57701,7 @@ pub fn render_node_parts(mut node: RenderRoot, ctx: &::semmetree_core::prepare::
     Ok((NodeSource::Factory, rendered?))
 }
 
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>()> 256, "AbstractClassDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>() <= 256, "AbstractClassDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractMethodSignatureGetterNode>()> 256, "AbstractMethodSignatureGetterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 #[cfg(target_pointer_width = "64")]
@@ -57365,7 +57709,8 @@ const _: () = assert!(::core::mem::size_of::<AbstractMethodSignaturePlainNode>()
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractMethodSignatureSetterNode>()> 256, "AbstractMethodSignatureSetterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AccessibilityModifierEnum>() <= 256, "AccessibilityModifierEnum is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<AmbientDeclarationNode>() <= 256, "AmbientDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<AmbientDeclarationNode>()> 256, "AmbientDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AndTypeExpressionNode>() <= 256, "AndTypeExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArgumentsNode>() <= 256, "ArgumentsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArrayNode>() <= 256, "ArrayNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57401,8 +57746,7 @@ const _: () = assert!(::core::mem::size_of::<ClassBodyNode>() <= 256, "ClassBody
 const _: () = assert!(::core::mem::size_of::<ClassDeclarationNode>()> 256, "ClassDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ClassHeritageExtendsClauseNode>() <= 256, "ClassHeritageExtendsClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ClassHeritageNode>() <= 256, "ClassHeritageNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassNode>()> 256, "ClassNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ClassNode>() <= 256, "ClassNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ClassStaticBlockNode>() <= 256, "ClassStaticBlockNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CommentBlockNode>() <= 256, "CommentBlockNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CommentLineNode>() <= 256, "CommentLineNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57424,14 +57768,17 @@ const _: () = assert!(::core::mem::size_of::<DoStatementNode>() <= 256, "DoState
 const _: () = assert!(::core::mem::size_of::<ElseClauseNode>() <= 256, "ElseClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EnumAssignmentNode>()> 256, "EnumAssignmentNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<EnumBodyElementNameNode>() <= 256, "EnumBodyElementNameNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<EnumBodyElementNameNode>()> 256, "EnumBodyElementNameNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<EnumBodyElementsNode>() <= 256, "EnumBodyElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<EnumBodyNode>() <= 256, "EnumBodyNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<EnumDeclarationNode>() <= 256, "EnumDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ErrorRecoveryNode>() <= 256, "ErrorRecoveryNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<EscapeSequenceNode>() <= 256, "EscapeSequenceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportAssignmentDefaultNode>() <= 256, "ExportAssignmentDefaultNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportAssignmentEqualsNode>() <= 256, "ExportAssignmentEqualsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExportAssignmentDefaultNode>()> 256, "ExportAssignmentDefaultNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExportAssignmentEqualsNode>()> 256, "ExportAssignmentEqualsNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ExportAssignmentNode>() <= 256, "ExportAssignmentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportClauseNode>() <= 256, "ExportClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportDeclarationAllNode>() <= 256, "ExportDeclarationAllNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57450,9 +57797,9 @@ const _: () = assert!(::core::mem::size_of::<ExportedDeclarationDefaultNode>()> 
 const _: () = assert!(::core::mem::size_of::<ExportedDeclarationNode>() <= 256, "ExportedDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportedDeclarationPlainNode>()> 256, "ExportedDeclarationPlainNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() <= 256, "ExpressionStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>()> 256, "ExpressionStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ExtendsClauseNode>() <= 256, "ExtendsClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExtendsClauseSingleNode>() <= 256, "ExtendsClauseSingleNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExtendsTypeClauseNode>() <= 256, "ExtendsTypeClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FinallyClauseNode>() <= 256, "FinallyClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ForBindingNode>() <= 256, "ForBindingNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57560,7 +57907,8 @@ const _: () = assert!(::core::mem::size_of::<NumberHexNode>() <= 256, "NumberHex
 const _: () = assert!(::core::mem::size_of::<NumberLegacyOctalNode>() <= 256, "NumberLegacyOctalNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<NumberNode>() <= 256, "NumberNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<NumberOctalNode>() <= 256, "NumberOctalNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ObjectAssignmentPatternNode>() <= 256, "ObjectAssignmentPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ObjectAssignmentPatternNode>()> 256, "ObjectAssignmentPatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ObjectNode>() <= 256, "ObjectNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ObjectPatternNode>() <= 256, "ObjectPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ObjectPatternPropertiesNode>() <= 256, "ObjectPatternPropertiesNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57604,7 +57952,8 @@ const _: () = assert!(::core::mem::size_of::<RegexPatternNode>() <= 256, "RegexP
 const _: () = assert!(::core::mem::size_of::<RequiredParameterNode>()> 256, "RequiredParameterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<RestPatternNode>() <= 256, "RestPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<RestTypeNode>() <= 256, "RestTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ReturnStatementNode>() <= 256, "ReturnStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ReturnStatementNode>()> 256, "ReturnStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<SatisfiesExpressionNode>() <= 256, "SatisfiesExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SequenceExpressionNode>() <= 256, "SequenceExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SetterParameterNode>() <= 256, "SetterParameterNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57617,7 +57966,8 @@ const _: () = assert!(::core::mem::size_of::<StringNode>() <= 256, "StringNode i
 const _: () = assert!(::core::mem::size_of::<StringSingleNode>() <= 256, "StringSingleNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SubscriptExpressionNode>() <= 256, "SubscriptExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SwitchBodyNode>() <= 256, "SwitchBodyNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<SwitchCaseNode>() <= 256, "SwitchCaseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<SwitchCaseNode>()> 256, "SwitchCaseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<SwitchDefaultNode>() <= 256, "SwitchDefaultNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SwitchStatementNode>() <= 256, "SwitchStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TemplateCharsNode>() <= 256, "TemplateCharsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57627,7 +57977,8 @@ const _: () = assert!(::core::mem::size_of::<TemplateSubstitutionNode>() <= 256,
 const _: () = assert!(::core::mem::size_of::<TemplateTypeNode>() <= 256, "TemplateTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TernaryExpressionNode>() <= 256, "TernaryExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TernaryQmarkNode>() <= 256, "TernaryQmarkNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ThrowStatementNode>() <= 256, "ThrowStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ThrowStatementNode>()> 256, "ThrowStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TryStatementNode>()> 256, "TryStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TupleParameterNode>() <= 256, "TupleParameterNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57667,28 +58018,28 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldExpressionDelegateNode>() <= 256, "YieldExpressionDelegateNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, StatementNode, VariableDeclaratorNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodDefinitionNode, MethodSignatureNode, ImportAliasNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, ExportDeclarationNode, ExportAssignmentNode, ExportedDeclarationNode, NumberBigintNode, CaseClauseStatementNode, CaseClauseDeclarationNode, DeclarationWithoutUsingNode, DeclarationAfterDefaultNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectAssignmentPatternNameNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, NewExpressionCalleeNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, NonNullExpressionExpressionNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeTypeNodeSlot, TypePredicateParameterNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ModuleBlockStatementsNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, ImportTypeQualifierNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, SetterParameterPatternNodeSlot, ImportAliasEntityNamePathNodeSlot, AbstractMethodSignaturePlainNameNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ObjectPropertiesItemNodeSlot, ObjectPatternPropertiesItemNodeSlot, QualifiedIdentifierQualifierNodeSlot, OrTypeExpressionTypesNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportSpecifierNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, ParenthesizedExpressionNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, GetAccessorSignatureNode, GlobalModuleDeclarationNode, ModuleBlockNode, ImportAttributeElementsNode, ReexportSpecifierNode, ReexportSpecifiersNode, ReexportClauseNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, ConstructorDeclarationNode, ConstructorSignatureNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationFunctionScopedNode, ForDeclarationBlockScopedNode, ForDeclarationDisposableNode, ForInitializerBlockScopedNode, ForInitializerFunctionScopedNode, ForInitializerDisposableNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, ImportAliasEntityNameNode, ImportAliasExternalModuleReferenceNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, PublicFieldDefinitionAccessorDefiniteNode, ObjectPropertiesNode, ObjectPatternPropertiesNode, ExportDeclarationNamedNode, ExportDeclarationFromNode, ExportDeclarationNamespaceNode, ExportDeclarationAllNode, ExportAssignmentDefaultNode, ExportAssignmentEqualsNode, ExportedDeclarationPlainNode, ExportedDeclarationDefaultNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, OutModifierNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, OrTypeExpressionNode, AndTypeExpressionNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, BigintKeywordNode, CommaNode, GlobalKeywordNode, ConstructorKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, RequireKeywordNode, AccessorKeywordNode, TriviaNode);
+::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, StatementNode, VariableDeclaratorNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodDefinitionNode, MethodSignatureNode, ImportAliasNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, ExportDeclarationNode, ExportAssignmentNode, ExportedDeclarationNode, NumberBigintNode, CaseClauseStatementNode, CaseClauseDeclarationNode, DeclarationWithoutUsingNode, DeclarationAfterDefaultNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectAssignmentPatternNameNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, NewExpressionCalleeNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, NonNullExpressionExpressionNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, ExtendsClauseValueNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeTypeNodeSlot, TypePredicateParameterNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ModuleBlockStatementsNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, ImportTypeQualifierNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, SetterParameterPatternNodeSlot, ImportAliasEntityNamePathNodeSlot, AbstractMethodSignaturePlainNameNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ObjectPropertiesItemNodeSlot, ObjectPatternPropertiesItemNodeSlot, QualifiedIdentifierQualifierNodeSlot, OrTypeExpressionTypesNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportSpecifierNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, ParenthesizedExpressionNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ExtendsClauseNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, GetAccessorSignatureNode, GlobalModuleDeclarationNode, ModuleBlockNode, ImportAttributeElementsNode, ReexportSpecifierNode, ReexportSpecifiersNode, ReexportClauseNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, ConstructorDeclarationNode, ConstructorSignatureNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationFunctionScopedNode, ForDeclarationBlockScopedNode, ForDeclarationDisposableNode, ForInitializerBlockScopedNode, ForInitializerFunctionScopedNode, ForInitializerDisposableNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, ImportAliasEntityNameNode, ImportAliasExternalModuleReferenceNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, PublicFieldDefinitionAccessorDefiniteNode, ObjectPropertiesNode, ObjectPatternPropertiesNode, ExportDeclarationNamedNode, ExportDeclarationFromNode, ExportDeclarationNamespaceNode, ExportDeclarationAllNode, ExportAssignmentDefaultNode, ExportAssignmentEqualsNode, ExportedDeclarationPlainNode, ExportedDeclarationDefaultNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, OutModifierNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, OrTypeExpressionNode, AndTypeExpressionNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, BigintKeywordNode, CommaNode, GlobalKeywordNode, ConstructorKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, RequireKeywordNode, AccessorKeywordNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>() == 320, "AbstractClassDeclarationNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>() == 248, "AbstractClassDeclarationNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AbstractMethodSignatureGetterNode>() == 312, "AbstractMethodSignatureGetterNode is not the 312 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AbstractMethodSignatureGetterNode>() == 368, "AbstractMethodSignatureGetterNode is not the 368 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AbstractMethodSignaturePlainNameNodeSlot>() == 192, "AbstractMethodSignaturePlainNameNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AbstractMethodSignaturePlainNameNodeSlot>() == 248, "AbstractMethodSignaturePlainNameNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AbstractMethodSignaturePlainNode>() == 432, "AbstractMethodSignaturePlainNode is not the 432 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AbstractMethodSignaturePlainNode>() == 488, "AbstractMethodSignaturePlainNode is not the 488 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AbstractMethodSignatureSetterNode>() == 496, "AbstractMethodSignatureSetterNode is not the 496 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AbstractMethodSignatureSetterNode>() == 552, "AbstractMethodSignatureSetterNode is not the 552 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AccessibilityModifierEnum>() == 1, "AccessibilityModifierEnum is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AccessorKeywordNode>() == 0, "AccessorKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AmbientDeclarationContentNodeSlot>() == 232, "AmbientDeclarationContentNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AmbientDeclarationContentNodeSlot>() == 248, "AmbientDeclarationContentNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AmbientDeclarationNode>() == 248, "AmbientDeclarationNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AmbientDeclarationNode>() == 264, "AmbientDeclarationNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AmpAmpEqNode>() == 0, "AmpAmpEqNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57702,11 +58053,11 @@ const _: () = assert!(::core::mem::size_of::<AndTypeExpressionNode>() == 48, "An
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AnyKeywordNode>() == 0, "AnyKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AnyNode>() == 264, "AnyNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AnyNode>() == 256, "AnyNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ArgumentsNode>() == 48, "ArgumentsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ArrayElementsNodeSlot>() == 192, "ArrayElementsNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ArrayElementsNodeSlot>() == 248, "ArrayElementsNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ArrayNode>() == 48, "ArrayNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57716,7 +58067,7 @@ const _: () = assert!(::core::mem::size_of::<ArrayPatternNode>() == 48, "ArrayPa
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ArrayTypeNode>() == 56, "ArrayTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ArrowFunctionBodyNodeSlot>() == 176, "ArrowFunctionBodyNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ArrowFunctionBodyNodeSlot>() == 232, "ArrowFunctionBodyNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ArrowFunctionContentNodeSlot>() == 160, "ArrowFunctionContentNodeSlot is not the 160 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57744,7 +58095,7 @@ const _: () = assert!(::core::mem::size_of::<AssignmentExpressionLeftNodeSlot>()
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AssignmentExpressionNode>() == 96, "AssignmentExpressionNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AssignmentPatternNode>() == 360, "AssignmentPatternNode is not the 360 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AssignmentPatternNode>() == 416, "AssignmentPatternNode is not the 416 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AsyncKeywordNode>() == 0, "AsyncKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57774,7 +58125,7 @@ const _: () = assert!(::core::mem::size_of::<BinaryExpressionDefaultNode>() == 1
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BinaryExpressionDefaultOperatorNodeSlot>() == 1, "BinaryExpressionDefaultOperatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<BinaryExpressionInLeftNodeSlot>() == 176, "BinaryExpressionInLeftNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<BinaryExpressionInLeftNodeSlot>() == 232, "BinaryExpressionInLeftNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BinaryExpressionInNode>() == 96, "BinaryExpressionInNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57832,17 +58183,17 @@ const _: () = assert!(::core::mem::size_of::<ClassBodyMemberNode>() == 216, "Cla
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ClassBodyNode>() == 40, "ClassBodyNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassDeclarationNode>() == 360, "ClassDeclarationNode is not the 360 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ClassDeclarationNode>() == 288, "ClassDeclarationNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassHeritageContentNodeSlot>() == 112, "ClassHeritageContentNodeSlot is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ClassHeritageContentNodeSlot>() == 104, "ClassHeritageContentNodeSlot is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassHeritageExtendsClauseNode>() == 112, "ClassHeritageExtendsClauseNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ClassHeritageExtendsClauseNode>() == 104, "ClassHeritageExtendsClauseNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassHeritageNode>() == 128, "ClassHeritageNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ClassHeritageNode>() == 56, "ClassHeritageNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ClassKeywordNode>() == 0, "ClassKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassNode>() == 320, "ClassNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ClassNode>() == 232, "ClassNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ClassStaticBlockNode>() == 136, "ClassStaticBlockNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57854,7 +58205,7 @@ const _: () = assert!(::core::mem::size_of::<CommentBlockNode>() == 56, "Comment
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CommentLineNode>() == 56, "CommentLineNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ComputedPropertyNameNode>() == 192, "ComputedPropertyNameNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ComputedPropertyNameNode>() == 248, "ComputedPropertyNameNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConditionalTypeNode>() == 176, "ConditionalTypeNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57888,7 +58239,7 @@ const _: () = assert!(::core::mem::size_of::<DebuggerKeywordNode>() == 0, "Debug
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DebuggerStatementNode>() == 56, "DebuggerStatementNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<DeclarationAfterDefaultNode>() == 232, "DeclarationAfterDefaultNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<DeclarationAfterDefaultNode>() == 248, "DeclarationAfterDefaultNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DeclarationNode>() == 248, "DeclarationNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57938,11 +58289,11 @@ const _: () = assert!(::core::mem::size_of::<EmptyMemberNode>() == 8, "EmptyMemb
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EmptyStatementNode>() == 8, "EmptyStatementNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<EnumAssignmentNode>() == 384, "EnumAssignmentNode is not the 384 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<EnumAssignmentNode>() == 496, "EnumAssignmentNode is not the 496 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<EnumBodyElementNameNode>() == 208, "EnumBodyElementNameNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<EnumBodyElementNameNode>() == 264, "EnumBodyElementNameNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<EnumBodyElementNode>() == 208, "EnumBodyElementNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<EnumBodyElementNode>() == 16, "EnumBodyElementNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EnumBodyElementsNode>() == 48, "EnumBodyElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57964,11 +58315,11 @@ const _: () = assert!(::core::mem::size_of::<ErrorRecoveryNode>() == 32, "ErrorR
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EscapeSequenceNode>() == 56, "EscapeSequenceNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportAssignmentDefaultNode>() == 256, "ExportAssignmentDefaultNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportAssignmentDefaultNode>() == 312, "ExportAssignmentDefaultNode is not the 312 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportAssignmentEqualsNode>() == 232, "ExportAssignmentEqualsNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportAssignmentEqualsNode>() == 288, "ExportAssignmentEqualsNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportAssignmentNode>() == 256, "ExportAssignmentNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportAssignmentNode>() == 16, "ExportAssignmentNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportClauseNode>() == 64, "ExportClauseNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57990,23 +58341,23 @@ const _: () = assert!(::core::mem::size_of::<ExportSpecifiersNode>() == 48, "Exp
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportStatementNamespaceExportNode>() == 96, "ExportStatementNamespaceExportNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportStatementNode>() == 256, "ExportStatementNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportStatementNode>() == 208, "ExportStatementNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportedDeclarationDefaultNode>() == 272, "ExportedDeclarationDefaultNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportedDeclarationDefaultNode>() == 288, "ExportedDeclarationDefaultNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportedDeclarationNode>() == 16, "ExportedDeclarationNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportedDeclarationPlainNode>() == 288, "ExportedDeclarationPlainNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExpressionNode>() == 176, "ExpressionNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExpressionNode>() == 232, "ExpressionNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExpressionStatementExpressionNodeSlot>() == 176, "ExpressionStatementExpressionNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExpressionStatementExpressionNodeSlot>() == 232, "ExpressionStatementExpressionNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() == 232, "ExpressionStatementNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() == 288, "ExpressionStatementNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExtendsClauseNode>() == 48, "ExtendsClauseNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExtendsClauseNode>() == 56, "ExtendsClauseNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExtendsClauseSingleNode>() == 256, "ExtendsClauseSingleNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExtendsClauseValueNodeSlot>() == 232, "ExtendsClauseValueNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExtendsKeywordNode>() == 0, "ExtendsKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58030,7 +58381,7 @@ const _: () = assert!(::core::mem::size_of::<ForDeclarationDisposableNode>() == 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForDeclarationFunctionScopedNode>() == 96, "ForDeclarationFunctionScopedNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForInStatementNode>() == 448, "ForInStatementNode is not the 448 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForInStatementNode>() == 504, "ForInStatementNode is not the 504 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForInStatementOperatorNodeSlot>() == 1, "ForInStatementOperatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58044,11 +58395,11 @@ const _: () = assert!(::core::mem::size_of::<ForInitializerFunctionScopedNode>()
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForKeywordNode>() == 0, "ForKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForStatementConditionNodeSlot>() == 176, "ForStatementConditionNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForStatementConditionNodeSlot>() == 232, "ForStatementConditionNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForStatementInitializerNodeSlot>() == 176, "ForStatementInitializerNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForStatementInitializerNodeSlot>() == 232, "ForStatementInitializerNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForStatementNode>() == 584, "ForStatementNode is not the 584 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForStatementNode>() == 752, "ForStatementNode is not the 752 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FormalParametersElementsItemNodeSlot>() == 16, "FormalParametersElementsItemNodeSlot is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58118,7 +58469,7 @@ const _: () = assert!(::core::mem::size_of::<HtmlCommentNode>() == 32, "HtmlComm
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IdentifierNode>() == 32, "IdentifierNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<IfConsequenceNode>() == 240, "IfConsequenceNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<IfConsequenceNode>() == 248, "IfConsequenceNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IfKeywordNode>() == 0, "IfKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58254,7 +58605,7 @@ const _: () = assert!(::core::mem::size_of::<MappedTypeTypeParameterNode>() == 9
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MemberExpressionNode>() == 152, "MemberExpressionNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MemberExpressionObjectNodeSlot>() == 176, "MemberExpressionObjectNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MemberExpressionObjectNodeSlot>() == 232, "MemberExpressionObjectNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MemberExpressionOperatorNodeSlot>() == 1, "MemberExpressionOperatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58268,25 +58619,25 @@ const _: () = assert!(::core::mem::size_of::<MetaPropertyNewTargetNode>() == 8, 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MetaPropertyNode>() == 10, "MetaPropertyNode is not the 10 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodDefinitionGetterNode>() == 392, "MethodDefinitionGetterNode is not the 392 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodDefinitionGetterNode>() == 448, "MethodDefinitionGetterNode is not the 448 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodDefinitionNode>() == 16, "MethodDefinitionNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodDefinitionPlainNode>() == 512, "MethodDefinitionPlainNode is not the 512 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodDefinitionPlainNode>() == 568, "MethodDefinitionPlainNode is not the 568 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodDefinitionSetterNode>() == 576, "MethodDefinitionSetterNode is not the 576 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodDefinitionSetterNode>() == 632, "MethodDefinitionSetterNode is not the 632 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodSignatureGetterNode>() == 312, "MethodSignatureGetterNode is not the 312 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodSignatureGetterNode>() == 368, "MethodSignatureGetterNode is not the 368 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodSignatureNode>() == 16, "MethodSignatureNode is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodSignaturePlainNode>() == 432, "MethodSignaturePlainNode is not the 432 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodSignaturePlainNode>() == 488, "MethodSignaturePlainNode is not the 488 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodSignatureSetterNode>() == 496, "MethodSignatureSetterNode is not the 496 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodSignatureSetterNode>() == 552, "MethodSignatureSetterNode is not the 552 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ModuleBlockNode>() == 80, "ModuleBlockNode is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ModuleBlockStatementsNodeSlot>() == 256, "ModuleBlockStatementsNodeSlot is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ModuleBlockStatementsNodeSlot>() == 248, "ModuleBlockStatementsNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ModuleKeywordNode>() == 0, "ModuleKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58306,7 +58657,7 @@ const _: () = assert!(::core::mem::size_of::<NamespaceKeywordNode>() == 0, "Name
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NeverKeywordNode>() == 0, "NeverKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<NewExpressionCalleeNodeSlot>() == 176, "NewExpressionCalleeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<NewExpressionCalleeNodeSlot>() == 232, "NewExpressionCalleeNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NewExpressionNode>() == 168, "NewExpressionNode is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58314,7 +58665,7 @@ const _: () = assert!(::core::mem::size_of::<NewKeywordNode>() == 0, "NewKeyword
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NewlineNode>() == 0, "NewlineNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<NonNullExpressionExpressionNodeSlot>() == 176, "NonNullExpressionExpressionNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<NonNullExpressionExpressionNodeSlot>() == 232, "NonNullExpressionExpressionNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NonNullExpressionNode>() == 56, "NonNullExpressionNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58354,7 +58705,7 @@ const _: () = assert!(::core::mem::size_of::<NumberOctalNode>() == 80, "NumberOc
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ObjectAssignmentPatternNameNodeSlot>() == 64, "ObjectAssignmentPatternNameNodeSlot is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ObjectAssignmentPatternNode>() == 256, "ObjectAssignmentPatternNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ObjectAssignmentPatternNode>() == 312, "ObjectAssignmentPatternNode is not the 312 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ObjectKeywordNode>() == 0, "ObjectKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58362,11 +58713,11 @@ const _: () = assert!(::core::mem::size_of::<ObjectNode>() == 64, "ObjectNode is
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ObjectPatternNode>() == 64, "ObjectPatternNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ObjectPatternPropertiesItemNodeSlot>() == 256, "ObjectPatternPropertiesItemNodeSlot is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ObjectPatternPropertiesItemNodeSlot>() == 168, "ObjectPatternPropertiesItemNodeSlot is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ObjectPatternPropertiesNode>() == 48, "ObjectPatternPropertiesNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ObjectPropertiesItemNodeSlot>() == 192, "ObjectPropertiesItemNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ObjectPropertiesItemNodeSlot>() == 248, "ObjectPropertiesItemNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ObjectPropertiesNode>() == 48, "ObjectPropertiesNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58382,7 +58733,7 @@ const _: () = assert!(::core::mem::size_of::<OptionalChainMarkerNode>() == 0, "O
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<OptionalChainNode>() == 0, "OptionalChainNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<OptionalParameterNode>() == 480, "OptionalParameterNode is not the 480 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<OptionalParameterNode>() == 536, "OptionalParameterNode is not the 536 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<OptionalTupleParameterNode>() == 112, "OptionalTupleParameterNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58398,11 +58749,11 @@ const _: () = assert!(::core::mem::size_of::<OverrideKeywordNode>() == 0, "Overr
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<OverrideModifierNode>() == 0, "OverrideModifierNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PairKeyNodeSlot>() == 192, "PairKeyNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PairKeyNodeSlot>() == 248, "PairKeyNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PairNode>() == 384, "PairNode is not the 384 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PairNode>() == 496, "PairNode is not the 496 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PairPatternNode>() == 376, "PairPatternNode is not the 376 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PairPatternNode>() == 432, "PairPatternNode is not the 432 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ParenthesizedExpressionNode>() == 56, "ParenthesizedExpressionNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58430,7 +58781,7 @@ const _: () = assert!(::core::mem::size_of::<PlusPlusNode>() == 0, "PlusPlusNode
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PredefinedTypeEnum>() == 1, "PredefinedTypeEnum is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PrimaryExpressionNode>() == 176, "PrimaryExpressionNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PrimaryExpressionNode>() == 232, "PrimaryExpressionNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PrimaryTypeNode>() == 224, "PrimaryTypeNode is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58440,15 +58791,15 @@ const _: () = assert!(::core::mem::size_of::<PrivatePropertyIdentifierNode>() ==
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ProgramNode>() == 96, "ProgramNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PropertySignatureNode>() == 304, "PropertySignatureNode is not the 304 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PropertySignatureNode>() == 360, "PropertySignatureNode is not the 360 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ProtectedKeywordNode>() == 0, "ProtectedKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PublicFieldDefinitionAccessorDefiniteNode>() == 328, "PublicFieldDefinitionAccessorDefiniteNode is not the 328 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PublicFieldDefinitionAccessorDefiniteNode>() == 384, "PublicFieldDefinitionAccessorDefiniteNode is not the 384 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PublicFieldDefinitionAccessorNode>() == 512, "PublicFieldDefinitionAccessorNode is not the 512 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PublicFieldDefinitionAccessorNode>() == 624, "PublicFieldDefinitionAccessorNode is not the 624 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PublicFieldDefinitionPlainNode>() == 552, "PublicFieldDefinitionPlainNode is not the 552 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PublicFieldDefinitionPlainNode>() == 664, "PublicFieldDefinitionPlainNode is not the 664 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PublicFieldDefinitionPlainOperatorNodeSlot>() == 1, "PublicFieldDefinitionPlainOperatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58490,7 +58841,7 @@ const _: () = assert!(::core::mem::size_of::<RegexPatternNode>() == 32, "RegexPa
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<RequireKeywordNode>() == 0, "RequireKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<RequiredParameterNode>() == 480, "RequiredParameterNode is not the 480 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<RequiredParameterNode>() == 536, "RequiredParameterNode is not the 536 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<RestPatternNode>() == 168, "RestPatternNode is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58498,7 +58849,7 @@ const _: () = assert!(::core::mem::size_of::<RestTypeNode>() == 240, "RestTypeNo
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ReturnKeywordNode>() == 0, "ReturnKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ReturnStatementNode>() == 232, "ReturnStatementNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ReturnStatementNode>() == 288, "ReturnStatementNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<RparenNode>() == 0, "RparenNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58518,9 +58869,9 @@ const _: () = assert!(::core::mem::size_of::<SetterParameterPatternNodeSlot>() =
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SetterParametersNode>() == 248, "SetterParametersNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SingleStatementDeclarationNode>() == 120, "SingleStatementDeclarationNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SingleStatementDeclarationNode>() == 248, "SingleStatementDeclarationNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SingleStatementNode>() == 240, "SingleStatementNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SingleStatementNode>() == 248, "SingleStatementNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SlashEqNode>() == 0, "SlashEqNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58528,7 +58879,7 @@ const _: () = assert!(::core::mem::size_of::<SlashNode>() == 0, "SlashNode is no
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SpaceNode>() == 0, "SpaceNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SpreadElementNode>() == 192, "SpreadElementNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SpreadElementNode>() == 248, "SpreadElementNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SquoteNode>() == 0, "SquoteNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58544,9 +58895,9 @@ const _: () = assert!(::core::mem::size_of::<StatementBlockNode>() == 80, "State
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StatementBlockTerminatorNodeSlot>() == 1, "StatementBlockTerminatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StatementNode>() == 256, "StatementNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StatementNode>() == 248, "StatementNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StatementWithoutDeclarationNode>() == 240, "StatementWithoutDeclarationNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StatementWithoutDeclarationNode>() == 160, "StatementWithoutDeclarationNode is not the 160 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StaticKeywordNode>() == 0, "StaticKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58568,11 +58919,11 @@ const _: () = assert!(::core::mem::size_of::<SuperKeywordNode>() == 0, "SuperKey
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SuperNode>() == 8, "SuperNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SwitchBodyCasesNodeSlot>() == 216, "SwitchBodyCasesNodeSlot is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SwitchBodyCasesNodeSlot>() == 40, "SwitchBodyCasesNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SwitchBodyNode>() == 40, "SwitchBodyNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SwitchCaseNode>() == 216, "SwitchCaseNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SwitchCaseNode>() == 272, "SwitchCaseNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SwitchDefaultNode>() == 40, "SwitchDefaultNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58592,11 +58943,11 @@ const _: () = assert!(::core::mem::size_of::<TemplateLiteralTypeElementsNodeSlot
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TemplateLiteralTypeNode>() == 40, "TemplateLiteralTypeNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TemplateStringElementsNodeSlot>() == 192, "TemplateStringElementsNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TemplateStringElementsNodeSlot>() == 248, "TemplateStringElementsNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TemplateStringNode>() == 40, "TemplateStringNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TemplateSubstitutionNode>() == 192, "TemplateSubstitutionNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TemplateSubstitutionNode>() == 248, "TemplateSubstitutionNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TemplateTypeNode>() == 240, "TemplateTypeNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58610,7 +58961,7 @@ const _: () = assert!(::core::mem::size_of::<ThisNode>() == 8, "ThisNode is not 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ThrowKeywordNode>() == 0, "ThrowKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ThrowStatementNode>() == 232, "ThrowStatementNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ThrowStatementNode>() == 288, "ThrowStatementNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TightNode>() == 0, "TightNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58718,7 +59069,7 @@ const _: () = assert!(::core::mem::size_of::<VariableDeclaratorDefiniteNode>() =
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VariableDeclaratorNode>() == 112, "VariableDeclaratorNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VariableDeclaratorPlainNode>() == 312, "VariableDeclaratorPlainNode is not the 312 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VariableDeclaratorPlainNode>() == 368, "VariableDeclaratorPlainNode is not the 368 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VoidKeywordNode>() == 0, "VoidKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58732,7 +59083,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() == 112, "WithS
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<YieldExpressionDelegateNode>() == 56, "YieldExpressionDelegateNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<YieldExpressionExpressionNodeSlot>() == 176, "YieldExpressionExpressionNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<YieldExpressionExpressionNodeSlot>() == 232, "YieldExpressionExpressionNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() == 56, "YieldExpressionNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

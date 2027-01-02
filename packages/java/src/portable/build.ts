@@ -79587,6 +79587,8 @@ const declaration_constant_public$lacked = (slot: string) => {
 };
 const declaration_member_constructor_compact$lacked = (slot: string) => {
 	switch (slot) {
+		case 'arguments':
+			return 'java lacks the feature ConstructorInitializers';
 		case 'thrown':
 		case 'typeParameters':
 			return null;
@@ -79596,6 +79598,8 @@ const declaration_member_constructor_compact$lacked = (slot: string) => {
 };
 const declaration_member_constructor_compact_private$lacked = (slot: string) => {
 	switch (slot) {
+		case 'arguments':
+			return 'java lacks the feature ConstructorInitializers';
 		case 'thrown':
 		case 'typeParameters':
 			return null;
@@ -79605,6 +79609,8 @@ const declaration_member_constructor_compact_private$lacked = (slot: string) => 
 };
 const declaration_member_constructor_compact_protected_internal$lacked = (slot: string) => {
 	switch (slot) {
+		case 'arguments':
+			return 'java lacks the feature ConstructorInitializers';
 		case 'thrown':
 		case 'typeParameters':
 			return null;
@@ -79614,6 +79620,8 @@ const declaration_member_constructor_compact_protected_internal$lacked = (slot: 
 };
 const declaration_member_constructor_compact_public$lacked = (slot: string) => {
 	switch (slot) {
+		case 'arguments':
+			return 'java lacks the feature ConstructorInitializers';
 		case 'thrown':
 		case 'typeParameters':
 			return null;
@@ -80017,88 +80025,92 @@ const declaration_parameter_variadic_constant$lacked = (slot: string) => {
 };
 const declaration_type_class$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}
 };
 const declaration_type_class_private$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}
 };
 const declaration_type_class_protected_internal$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}
 };
 const declaration_type_class_public$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}
 };
 const declaration_type_class_record$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'extends':
 		case 'permitting':
 			return null;
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}
 };
 const declaration_type_class_record_private$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'extends':
 		case 'permitting':
 			return null;
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}
 };
 const declaration_type_class_record_protected_internal$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'extends':
 		case 'permitting':
 			return null;
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}
 };
 const declaration_type_class_record_public$lacked = (slot: string) => {
 	switch (slot) {
-		case 'bases':
-			return 'java lacks the feature BaseLists';
 		case 'bounds':
 			return 'java lacks the feature ClassWhereClauses';
+		case 'extends':
 		case 'permitting':
 			return null;
+		case 'keywords':
+			return 'java lacks the feature MultipleInheritance';
 		default:
 			return undefined;
 	}

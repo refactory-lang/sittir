@@ -1248,31 +1248,10 @@ export function buildInstantiationExpression$data(
 }
 
 export function buildExtendsClause$data(
-	children: NonEmptyArgs<Admit<T.ExtendsClauseSingle>>
-): Pick<T.ExtendsClause, '_types'> {
-	const _types = rejectBareText(children, 'ExtendsClause.types', 'a built ExtendsClauseSingle');
-	return { _types } as unknown as Pick<T.ExtendsClause, '_types'>;
-}
-
-export function buildExtendsClauseSingle$data(
-	config: T.ExtendsClauseSingle.Config,
-	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
-	buildTypes: (...args: any[]) => T.Types.Bound
-): Pick<T.ExtendsClauseSingle, '_value' | '_type_arguments'> {
-	const _value = kindIdStorage<NonNullable<T.ExtendsClauseSingle['_value']>>(config.value);
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeArguments(
-						isNodeOfKind(v, TSKindId.Types)
-							? (v as never)
-							: (buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeArguments
-	);
-	return { _value, _type_arguments } as unknown as Pick<T.ExtendsClauseSingle, '_value' | '_type_arguments'>;
+	value: Admit<T.GenericType | T.PrimaryExpression | T.InstantiationExpression | T.NewExpression>
+): Pick<T.ExtendsClause, '_value'> {
+	const _value = kindIdStorage<NonNullable<T.ExtendsClause['_value']>>(value);
+	return { _value } as unknown as Pick<T.ExtendsClause, '_value'>;
 }
 
 export function buildImplementsClause$data(children: NonEmptyArgs<Admit<T.Type>>): Pick<T.ImplementsClause, '_type'> {
@@ -2957,7 +2936,7 @@ export function buildClassHeritageExtendsClause$data(
 ): Pick<T.ClassHeritageExtendsClause, '_extends_clause' | '_implements_clause'> {
 	const _extends_clause = wrapHoisted(
 		config.extendsClause,
-		(v: readonly never[]) => (buildExtendsClause as unknown as (...items: never[]) => never)(...(v as never[])),
+		(v: never) => buildExtendsClause(v),
 		TSKindId.ExtendsClause
 	);
 	const _implements_clause = wrapHoisted(

@@ -278,13 +278,6 @@ export function buildNamedExpression$data(
 	return { _left, _right } as unknown as Pick<T.NamedExpression, '_left' | '_right'>;
 }
 
-export function buildNamedExpressionLhs$data(
-	config: T.NamedExpressionLhs.Config
-): Pick<T.NamedExpressionLhs, '_identifier'> {
-	const _identifier = config.identifier;
-	return { _identifier } as unknown as Pick<T.NamedExpressionLhs, '_identifier'>;
-}
-
 export function buildReturnStatement$data(
 	value: Admit<T.Expression | T.ExpressionList> | undefined
 ): Pick<T.ReturnStatement, '_expressions'> {
@@ -573,7 +566,7 @@ export function buildClassDefinition$data(
 	config: T.ClassDefinition.Config,
 	buildTypeParams: (...args: any[]) => T.TypeParams.Bound,
 	buildTypeParamsItems: (...args: any[]) => T.TypeParamsItems.Bound
-): Pick<T.ClassDefinition, '_name' | '_type_parameters' | '_bases' | '_body'> {
+): Pick<T.ClassDefinition, '_name' | '_type_parameters' | '_superclasses' | '_body'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -587,11 +580,11 @@ export function buildClassDefinition$data(
 					),
 		TSKindId.TypeParams
 	);
-	const _bases = config.bases;
+	const _superclasses = config.superclasses;
 	const _body = config.body;
-	return { _name, _type_parameters, _bases, _body } as unknown as Pick<
+	return { _name, _type_parameters, _superclasses, _body } as unknown as Pick<
 		T.ClassDefinition,
-		'_name' | '_type_parameters' | '_bases' | '_body'
+		'_name' | '_type_parameters' | '_superclasses' | '_body'
 	>;
 }
 

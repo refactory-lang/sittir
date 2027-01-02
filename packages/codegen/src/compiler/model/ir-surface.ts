@@ -439,7 +439,7 @@ function deriveArmRoutes(
 				}
 				return keyByKind.has(child.kind);
 			}
-			return true;
+			return !isNamespaceArm(sub) || keyByKind.has(sub.arm.child.kind);
 		});
 		const aliases = variantAliasWires(node, nodeMap, isEmitted, subs);
 		visiting.add(node.kind);

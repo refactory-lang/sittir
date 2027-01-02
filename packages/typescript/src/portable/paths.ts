@@ -329,21 +329,21 @@ export const fixedText = (kind: number): any => {
 			return 'false';
 		case 288:
 			return 'null';
-		case 329:
+		case 328:
 			return 'override';
-		case 427:
+		case 426:
 			return 'default';
-		case 428:
+		case 427:
 			return ';';
-		case 434:
+		case 433:
 			return '?.';
-		case 448:
+		case 447:
 			return 'new.target';
-		case 449:
+		case 448:
 			return 'import.meta';
-		case 462:
+		case 461:
 			return '()';
-		case 555:
+		case 554:
 			return 'this';
 		default:
 			return undefined;
@@ -367,7 +367,7 @@ const kinds1 = (kind: number): any => {
 		case 52:
 		case 53:
 		case 54:
-		case 328:
+		case 327:
 			return true;
 		default:
 			return false;
@@ -399,17 +399,17 @@ const holds7 = (items: any) =>
 const holds8 = (items: any) => items.some((item0: any) => valueKind(item0) === 284);
 const holds9 = (items: any) => items.some((item0: any) => valueKind(item0) === 116);
 const holds10 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 407) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 407 ? presentItems(item.sign()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === '-');
+const holds11 = (items: any) =>
 	items.some((item0: any) => valueKind(item0) === 408) &&
 	items
 		.flatMap((item: any) => (isNode(item) ? (item.$type === 408 ? presentItems(item.sign()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === '-');
-const holds11 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 409) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 409 ? presentItems(item.sign()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === '-');
-const holds12 = (items: any) => items.some((item0: any) => valueKind(item0) === 408);
-const holds13 = (items: any) => items.some((item0: any) => valueKind(item0) === 409);
+const holds12 = (items: any) => items.some((item0: any) => valueKind(item0) === 407);
+const holds13 = (items: any) => items.some((item0: any) => valueKind(item0) === 408);
 const holds14 = (items: any) => items.some((item0: any) => kinds2(valueKind(item0)));
 const holds15 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '++');
 const holds16 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '--');
@@ -453,7 +453,7 @@ export const pathOf233 = (node: any): any => {
 export const pathOf242 = (node: any): any => {
 	const node_expression = node.expression();
 	const node_expression_items = presentItems(node_expression);
-	const held1 = node_expression_items.some((item0: any) => valueKind(item0) === 433);
+	const held1 = node_expression_items.some((item0: any) => valueKind(item0) === 432);
 	if (!held1) return 'expression.yield';
 	return 'expression.yield.delegate';
 };
@@ -521,7 +521,7 @@ export const pathOf275 = (node: any): any => {
 	return 'expression.unary.delete';
 };
 
-export const pathOf330 = (node: any): any => {
+export const pathOf329 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -537,7 +537,7 @@ export const pathOf330 = (node: any): any => {
 	return 'declaration.parameter';
 };
 
-export const pathOf331 = (node: any): any => {
+export const pathOf330 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -549,7 +549,7 @@ export const pathOf331 = (node: any): any => {
 	return 'declaration.parameter';
 };
 
-export const pathOf351 = (node: any): any => {
+export const pathOf350 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '.');
@@ -557,7 +557,7 @@ export const pathOf351 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf364 = (node: any): any => {
+export const pathOf363 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -573,7 +573,7 @@ export const pathOf364 = (node: any): any => {
 	return 'declaration.member.field.signature';
 };
 
-export const pathOf410 = (node: any): any => {
+export const pathOf409 = (node: any): any => {
 	const node_readonlyToken = node.readonlyToken();
 	const node_readonlyToken_items = presentItems(node_readonlyToken);
 	const node_questionToken = node.questionToken();
@@ -604,7 +604,7 @@ export const pathOf410 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf411 = (node: any): any => {
+export const pathOf410 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held1 = holds5(node_accessibilityModifier_items);
@@ -616,7 +616,7 @@ export const pathOf411 = (node: any): any => {
 	return 'declaration.member.constructor.public';
 };
 
-export const pathOf412 = (node: any): any => {
+export const pathOf411 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -628,7 +628,7 @@ export const pathOf412 = (node: any): any => {
 	return 'declaration.member.constructor.signature';
 };
 
-export const pathOf421 = (node: any): any => {
+export const pathOf420 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = holds14(node_name_items);
@@ -636,7 +636,7 @@ export const pathOf421 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf426 = (node: any): any => {
+export const pathOf425 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '<<');
@@ -690,7 +690,7 @@ export const pathOf426 = (node: any): any => {
 	return 'expression.binary';
 };
 
-export const pathOf436 = (node: any): any => {
+export const pathOf435 = (node: any): any => {
 	const node_callee = node.callee();
 	const node_callee_items = presentItems(node_callee);
 	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 264);
@@ -698,6 +698,16 @@ export const pathOf436 = (node: any): any => {
 	const held1 = node_callee_items.some((item0: any) => valueKind(item0) === 202);
 	if (held1) return 'expression.call.import';
 	return 'expression.call';
+};
+
+export const pathOf440 = (node: any): any => {
+	const node_operator = node.operator();
+	const node_operator_items = presentItems(node_operator);
+	const held0 = holds15(node_operator_items);
+	if (held0) return 'expression.update.increment';
+	const held1 = holds16(node_operator_items);
+	if (held1) return 'expression.update.decrement';
+	return 'expression.update';
 };
 
 export const pathOf441 = (node: any): any => {
@@ -710,17 +720,7 @@ export const pathOf441 = (node: any): any => {
 	return 'expression.update';
 };
 
-export const pathOf442 = (node: any): any => {
-	const node_operator = node.operator();
-	const node_operator_items = presentItems(node_operator);
-	const held0 = holds15(node_operator_items);
-	if (held0) return 'expression.update.increment';
-	const held1 = holds16(node_operator_items);
-	if (held1) return 'expression.update.decrement';
-	return 'expression.update';
-};
-
-export const pathOf446 = (node: any): any => {
+export const pathOf445 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = holds14(node_name_items);
@@ -728,7 +728,7 @@ export const pathOf446 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf451 = (node: any): any => {
+export const pathOf450 = (node: any): any => {
 	const node_kind = node.kind();
 	const node_kind_items = presentItems(node_kind);
 	const held0 = holds0(node_kind_items);
@@ -738,7 +738,7 @@ export const pathOf451 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf453 = (node: any): any => {
+export const pathOf452 = (node: any): any => {
 	const node_kind = node.kind();
 	const node_kind_items = presentItems(node_kind);
 	const held0 = holds0(node_kind_items);
@@ -748,7 +748,7 @@ export const pathOf453 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf464 = (node: any): any => {
+export const pathOf463 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -760,7 +760,7 @@ export const pathOf464 = (node: any): any => {
 	return 'declaration.parameter';
 };
 
-export const pathOf481 = (node: any): any => {
+export const pathOf480 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -776,7 +776,7 @@ export const pathOf481 = (node: any): any => {
 	return 'declaration.parameter';
 };
 
-export const pathOf487 = (node: any): any => {
+export const pathOf486 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const node_static = node.static();
@@ -811,7 +811,7 @@ export const pathOf487 = (node: any): any => {
 	return 'declaration.member.method';
 };
 
-export const pathOf488 = (node: any): any => {
+export const pathOf487 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -827,7 +827,7 @@ export const pathOf488 = (node: any): any => {
 	return 'declaration.member.accessor.getter';
 };
 
-export const pathOf489 = (node: any): any => {
+export const pathOf488 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -843,7 +843,7 @@ export const pathOf489 = (node: any): any => {
 	return 'declaration.member.accessor.setter';
 };
 
-export const pathOf490 = (node: any): any => {
+export const pathOf489 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const node_static = node.static();
@@ -878,7 +878,7 @@ export const pathOf490 = (node: any): any => {
 	return 'declaration.member.method.signature';
 };
 
-export const pathOf491 = (node: any): any => {
+export const pathOf490 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);
@@ -894,7 +894,7 @@ export const pathOf491 = (node: any): any => {
 	return 'declaration.member.accessor.getter.signature';
 };
 
-export const pathOf492 = (node: any): any => {
+export const pathOf491 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
 	const held0 = holds5(node_accessibilityModifier_items);

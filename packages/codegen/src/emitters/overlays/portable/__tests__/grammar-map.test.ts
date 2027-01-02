@@ -225,12 +225,11 @@ describe('emitGrammarMap, typescript', () => {
 	});
 
 	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
-		expect(armsAt(map, 'clause.extends', 'types')).toEqual(['V.Unmapped<"typescript:extends_clause_single">']);
+		expect(armsAt(map, 'type.expression.unary.typeof', 'expression')).toContain('V.Unmapped<"typescript:type_query_subscript_expression">');
 		const registry = map.slice(map.indexOf('declare module "@semmetree/types/vocabulary" {'));
 		expect(registry.trimEnd().split('\n')).toEqual([
 			'declare module "@semmetree/types/vocabulary" {',
 			'\tinterface UnmappedKinds {',
-			'\t\treadonly "typescript:extends_clause_single": T.ExtendsClauseSingle.Parsed;',
 			'\t\treadonly "typescript:private_property_identifier": T.PrivatePropertyIdentifier.Parsed;',
 			'\t\treadonly "typescript:type_query_subscript_expression": T.TypeQuerySubscriptExpression.Parsed;',
 			'\t}',

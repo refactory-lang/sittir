@@ -492,7 +492,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('primary_constructor_base_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.primaryConstructorBaseType({
-				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				argumentList: [TSKindId.BaseKeyword as never]
 			});
 			expect(node.$type).toBe(TSKindId.PrimaryConstructorBaseType);
@@ -500,7 +500,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.primaryConstructorBaseType({
-				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				argumentList: [TSKindId.BaseKeyword as never]
 			});
 			const rendered = node.$render!();
@@ -544,20 +544,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.typeParameter({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('base_list', () => {
-		it('factory produces correct type', () => {
-			const node = ir.baseList(TSKindId.ImplicitType as never);
-			expect(node.$type).toBe(TSKindId.BaseList);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.baseList(TSKindId.ImplicitType as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('var');
 		});
 	});
 
@@ -4285,6 +4271,58 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('statement_expression_list', () => {
+		it('factory produces correct type', () => {
+			const node = ir.statementExpressionList({
+				$type: TSKindId.AssignmentExpression,
+				left: TSKindId.BaseKeyword as never,
+				operator: TSKindId.Eq,
+				right: TSKindId.BaseKeyword as never
+			} as never);
+			expect(node.$type).toBe(TSKindId.StatementExpressionList);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.statementExpressionList({
+				$type: TSKindId.AssignmentExpression,
+				left: TSKindId.BaseKeyword as never,
+				operator: TSKindId.Eq,
+				right: TSKindId.BaseKeyword as never
+			} as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('base');
+		});
+	});
+
+	describe('interface_base', () => {
+		it('factory produces correct type', () => {
+			const node = ir.interfaceBase({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.InterfaceBase);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.interfaceBase({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('enum_base', () => {
+		it('factory produces correct type', () => {
+			const node = ir.enumBase({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.EnumBase);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.enumBase({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('default_switch_label', () => {
 		it('is the kind id', () => {
 			expect(ir.defaultSwitchLabel).toBe(TSKindId.DefaultSwitchLabel);
@@ -4696,6 +4734,33 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render does not throw on minimal config', () => {
 			const node = ir.interpolatedStringExpressionRegular();
 			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('base_list_class', () => {
+		it('factory produces correct type', () => {
+			const node = ir.baseListClass({ extends: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.BaseListClass);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.baseListClass({ extends: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('base_list_interfaces', () => {
+		it('factory produces correct type', () => {
+			const node = ir.baseListInterfaces({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.BaseListInterfaces);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.baseListInterfaces({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 

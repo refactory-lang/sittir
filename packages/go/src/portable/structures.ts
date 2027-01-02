@@ -41,8 +41,6 @@ export const portableStructures = (is: any, kinds: any) =>
 					let: unreadGuard(pathsUnder('clause.comprehension.let')),
 					sort: unreadGuard(pathsUnder('clause.comprehension.sort'))
 				}),
-				extends: unreadGuard(pathsUnder('clause.extends'), { type: unreadGuard(pathsUnder('clause.extends.type')) }),
-				implements: unreadGuard(pathsUnder('clause.implements')),
 				let: unreadGuard(pathsUnder('clause.let'), { chain: unreadGuard(pathsUnder('clause.let.chain')) }),
 				module: unreadGuard(pathsUnder('clause.module'), {
 					exports: unreadGuard(pathsUnder('clause.module.exports')),
@@ -4883,8 +4881,6 @@ export const portableStructures = (is: any, kinds: any) =>
 					let: pathKind('clause.comprehension.let'),
 					sort: pathKind('clause.comprehension.sort')
 				}),
-				extends: pathKind('clause.extends', { type: pathKind('clause.extends.type') }),
-				implements: pathKind('clause.implements'),
 				let: pathKind('clause.let', { chain: pathKind('clause.let.chain') }),
 				module: namespaceKind('clause.module', {
 					exports: pathKind('clause.module.exports'),

@@ -1664,8 +1664,8 @@ function fieldInputHintMembers(
 		return hintType ? [entry(field.name, hintType, omittable || !isRequired(field))] : [];
 	});
 	const refusedWords = slots.flatMap((field) => {
-		const words = wordSiteOf(field, nodeMap, kindEntries);
-		return words === undefined ? [] : [entry(field.propertyName, wordUnions.nameOf(stringUnionType([...words.keys()])), false)];
+		const words = [...(wordSiteOf(field, nodeMap, kindEntries) ?? [])].flatMap(([text, refusal]) => (typeof refusal === 'string' ? [text] : []));
+		return words.length === 0 ? [] : [entry(field.propertyName, wordUnions.nameOf(stringUnionType(words)), false)];
 	});
 	const foldKeywords = slots.flatMap((field) => {
 		const entries = foldKeywordEntries(field, nodeMap, kindEntries);

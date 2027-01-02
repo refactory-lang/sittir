@@ -391,7 +391,9 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 					const bySelector = route.route === 'nested' && capturedKinds(route) === null;
 					const kinds = route.route === 'presence' || route.route === 'delimiter' ? [] : (capturedKinds(route) ?? [...(route.slot?.kinds ?? [])]);
 					const multiple = route.route === 'nested' && ((bySelector && (route.slot?.multiple ?? false)) || route.multiple);
-					if (route.route === 'presence' || route.route === 'delimiter' || (bySelector && route.slot?.storage === 'boolean')) f.kinds.add('boolean');
+					const flag = route.route === 'presence' || route.route === 'delimiter' || (bySelector && route.slot?.storage === 'boolean');
+					if (flag) f.kinds.add('boolean');
+					else if (bySelector) for (const text of route.slot?.terminals ?? []) f.kinds.add(`text:${text}`);
 					let list = multiple;
 					let scalar = false;
 					for (const k of kinds) {

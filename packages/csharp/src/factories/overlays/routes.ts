@@ -1433,6 +1433,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly withBody: Builders['buildDeclarationListBodyWithBody'];
 		readonly withoutBody: typeof F.buildDeclarationListBodyWithoutBody;
 	};
+	readonly baseList: {
+		readonly class: Builders['buildBaseListClass'];
+		readonly interfaces: Builders['buildBaseListInterfaces'];
+	};
 	readonly typeParameterConstraint: Overlay.Routes<Builders>['typeParameterConstraintDefault'] & {
 		readonly class: Builders['buildTypeParameterConstraintClass'];
 		readonly struct: typeof F.buildTypeParameterConstraintStruct;

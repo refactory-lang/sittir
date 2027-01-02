@@ -1027,7 +1027,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.classHeritage({
 				$type: TSKindId.ClassHeritageExtendsClause,
-				extendsClause: [{ $type: TSKindId.ExtendsClauseSingle, value: TSKindId.Undefined as never } as never],
+				extendsClause: TSKindId.Undefined as never,
 				implementsClause: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			} as never);
 			expect(node.$type).toBe(TSKindId.ClassHeritage);
@@ -1036,7 +1036,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.classHeritage({
 				$type: TSKindId.ClassHeritageExtendsClause,
-				extendsClause: [{ $type: TSKindId.ExtendsClauseSingle, value: TSKindId.Undefined as never } as never],
+				extendsClause: TSKindId.Undefined as never,
 				implementsClause: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			} as never);
 			const rendered = node.$render!();
@@ -1048,9 +1048,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('class_heritage sub-factories', () => {
 		it('extendsClause builds the parent', () => {
-			const node = ir.classHeritage.extendsClause({
-				extendsClause: [{ $type: TSKindId.ExtendsClauseSingle, value: TSKindId.Undefined as never } as never]
-			});
+			const node = ir.classHeritage.extendsClause({ extendsClause: TSKindId.Undefined as never });
 			expect(node.$type).toBe(TSKindId.ClassHeritage);
 			expect((node as any).content()?.$type).toBe(TSKindId.ClassHeritageExtendsClause);
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -1893,37 +1891,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('extends_clause', () => {
 		it('factory produces correct type', () => {
-			const node = ir.extendsClause({
-				$type: TSKindId.ExtendsClauseSingle,
-				value: TSKindId.Undefined as never,
-				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
-			} as never);
+			const node = ir.extendsClause(TSKindId.Undefined as never);
 			expect(node.$type).toBe(TSKindId.ExtendsClause);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.extendsClause({
-				$type: TSKindId.ExtendsClauseSingle,
-				value: TSKindId.Undefined as never,
-				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
-			} as never);
+			const node = ir.extendsClause(TSKindId.Undefined as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('undefined');
-			expect(rendered).toContain('test');
-		});
-	});
-
-	describe('extends_clause_single', () => {
-		it('factory produces correct type', () => {
-			const node = ir.extendsClauseSingle({ value: TSKindId.Undefined as never });
-			expect(node.$type).toBe(TSKindId.ExtendsClauseSingle);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.extendsClauseSingle({ value: TSKindId.Undefined as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 

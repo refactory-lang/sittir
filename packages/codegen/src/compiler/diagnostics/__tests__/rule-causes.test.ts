@@ -1153,6 +1153,12 @@ describe('a reserved set reauthored because upstream accepts a word the language
 		expect(bare({ tokens: [] }, { global: [str('fn')] })).toEqual([]);
 	});
 
+	it("passes a bare set that repeats the grammar's own global words, which its global declares, and refuses one with other words", () => {
+		const global = [str('class'), str('if')];
+		expect(codesOf(bare({ global, class_name: [str('if'), str('class'), sym('_upper')] }, {}))).toEqual(['rule-cause-missing:global']);
+		expect(codesOf(bare({ global, class_name: [str('if')] }, {}))).toEqual(['rule-cause-missing:class_name', 'rule-cause-missing:global']);
+	});
+
 	it('refuses a bare set with one word added to upstream’s', () => {
 		const ds = bare({ global: [str('print'), str('exec'), str('async')] }, { global: [str('print'), str('exec')] });
 		expect(codesOf(ds)).toEqual(['rule-cause-missing:global']);

@@ -142,16 +142,6 @@
         }
       ]
     },
-    "_named_expression_lhs": {
-      "container": {
-        "slot": "identifier",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "_simple_pattern": {
       "container": {
         "slot": "content",
@@ -2155,13 +2145,72 @@
           ]
         },
         {
-          "name": "bases",
-          "route": "slot",
-          "slot": "bases",
+          "name": "extends",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "argument_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "superclasses",
+              "kind": "argument_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "argument_list_elements",
+          "slot": "item",
+          "multiple": true,
           "path": [
             {
               "owner": "class_definition",
-              "slot": "bases"
+              "slot": "superclasses"
+            },
+            {
+              "owner": "argument_list",
+              "slot": "arguments"
+            },
+            {
+              "owner": "argument_list_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "keywords",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "argument_list_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "superclasses",
+              "kind": "argument_list",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "argument_list_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "class_definition",
+              "slot": "superclasses"
+            },
+            {
+              "owner": "argument_list",
+              "slot": "arguments"
+            },
+            {
+              "owner": "argument_list_elements",
+              "slot": "item"
             }
           ]
         },

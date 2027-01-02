@@ -15,7 +15,7 @@ import type {
 } from '@semmetree/typescript';
 import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
 import { isPlaceName } from './facts.ts';
-import { ANY_WITH, DEFAULT_FORM, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
+import { ANY_WITH, type ArityArm, arityOfArms, DEFAULT_FORM, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 
 interface Source extends Omit<TypescriptSource, 'spelled'> {
 	readonly text: (item: object | number) => string;
@@ -292,14 +292,28 @@ function arrayType(type: Annotation | undefined, source: Source): boolean {
 	return type.$type === K.ReadonlyType && arrayType(type.type(), source);
 }
 
-function hasArrayArm(type: Annotation | undefined, source: Source): boolean {
-	const { K } = source;
-	if (!isNode(type) || type.$type !== K.OrTypeExpression) return arrayType(type, source);
-	return type.types().some((member) => hasArrayArm(member, source));
+const FEATURES = 'features.';
+
+function featuresIn(type: Annotation | undefined, source: Source): readonly string[] {
+	const { K, text, engine } = source;
+	if (!isNode(type)) return [];
+	const names = [...(type.$type === K.QualifiedIdentifier ? [type] : []), ...engine.query(type).$descendants.ofType(K.QualifiedIdentifier)];
+	return names.map((name) => text(name)).filter((name) => name.startsWith(FEATURES)).map((name) => name.slice(FEATURES.length));
 }
 
-function arityOf(type: Annotation | undefined, source: Source): { readonly arity?: SlotArity } {
-	return arrayType(type, source) ? { arity: 'list' } : hasArrayArm(type, source) ? { arity: 'either' } : {};
+function arityArms(type: Annotation | undefined, source: Source): readonly ArityArm[] {
+	const { K, text } = source;
+	if (!isNode(type)) return ['one'];
+	if (type.$type === K.OrTypeExpression) return type.types().flatMap((member) => arityArms(member, source));
+	if (type.$type !== K.GenericType || text(type.type()) !== GATED) return [arrayType(type, source) ? 'list' : 'one'];
+	const [, feature, within, without] = type.typeArguments();
+	return [{ features: featuresIn(feature, source), within: arityArms(within, source), without: without === undefined ? [] : arityArms(without, source) }];
+}
+
+function arityOf(type: Annotation | undefined, source: Source): { readonly arity?: SlotArity; readonly gatedArity?: readonly ArityArm[] } {
+	const arms = arityArms(type, source);
+	const arity = arityOfArms(arms);
+	return { ...(arity === undefined ? {} : { arity }), ...(arms.every((arm) => typeof arm === 'string') ? {} : { gatedArity: arms }) };
 }
 
 function stringLiterals(type: AliasType, source: Source): string[] | undefined {

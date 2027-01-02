@@ -11,7 +11,6 @@ const forms = [
 		grammar: 'typescript',
 		owner: 'interface_declaration',
 		path: 'declaration.type.interface',
-		clause: 'clause.extends.type',
 		cases: [
 			['interface A {}', []],
 			['interface A extends B {}', ['B']],
@@ -22,7 +21,6 @@ const forms = [
 		grammar: 'rust',
 		owner: 'trait_item',
 		path: 'declaration.type.interface.trait',
-		clause: 'clause.bounds',
 		cases: [
 			['trait A {}', []],
 			['trait A: B {}', ['B']],
@@ -43,7 +41,7 @@ for (const form of forms) {
 			expect(slot?.scalar).toBe(false);
 			expect(slot?.optional).toBe(true);
 			expect(slot?.kinds.has('identifier.simple')).toBe(true);
-			expect(slot?.kinds.has(form.clause)).toBe(false);
+			expect(slot?.kinds.has('clause.bounds')).toBe(false);
 		}, FULL_PIPELINE_TIMEOUT);
 
 		for (const [source, expected] of form.cases) {

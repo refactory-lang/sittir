@@ -401,24 +401,6 @@ export function buildNamedExpression(config: T.NamedExpression.Config): T.NamedE
 	});
 }
 
-export function buildNamedExpressionLhs<IdentifierSlot extends T.NamedExpressionLhs.Config['identifier']>(
-	config: RefusingConfig<T.NamedExpressionLhs.Config, { identifier: IdentifierSlot }, T.NamedExpressionLhs>
-): T.NamedExpressionLhs.Bound;
-export function buildNamedExpressionLhs(config: T.NamedExpressionLhs.Config): T.NamedExpressionLhs.Bound {
-	currentHandle()?.admit?.(TSKindId.NamedExpressionLhs, [config]);
-	const { _identifier } = D.buildNamedExpressionLhs$data(config);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_named_expression_lhs', { identifier: _identifier });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NamedExpressionLhs as const, { _identifier });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.NamedExpressionLhs as const);
-		storeCell(arena, record, 2, _identifier);
-		const node = arena.view(record);
-		return node as unknown as T.NamedExpressionLhs.Bound;
-	});
-}
-
 export function buildReturnStatement<V extends Admit<T.Expression | T.ExpressionList>>(
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ReturnStatement, 'expressions'>>
 ): T.ReturnStatement.Bound;
@@ -1148,18 +1130,18 @@ export function buildTypeAliasStatement(config: T.TypeAliasStatement.Config): T.
 export function buildClassDefinition<
 	NameSlot extends T.ClassDefinition.Config['name'],
 	TypeParametersSlot extends T.ClassDefinition.Config['typeParameters'],
-	BasesSlot extends T.ClassDefinition.Config['bases'],
+	SuperclassesSlot extends T.ClassDefinition.Config['superclasses'],
 	BodySlot extends T.ClassDefinition.Config['body']
 >(
 	config: RefusingConfig<
 		T.ClassDefinition.Config,
-		{ name: NameSlot; typeParameters: TypeParametersSlot; bases: BasesSlot; body: BodySlot },
+		{ name: NameSlot; typeParameters: TypeParametersSlot; superclasses: SuperclassesSlot; body: BodySlot },
 		T.ClassDefinition
 	>
 ): T.ClassDefinition.Bound;
 export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDefinition, [config]);
-	const { _name, _type_parameters, _bases, _body } = D.buildClassDefinition$data(
+	const { _name, _type_parameters, _superclasses, _body } = D.buildClassDefinition$data(
 		config,
 		buildTypeParams,
 		buildTypeParamsItems
@@ -1169,16 +1151,16 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 		admitChildren(handle, 'class_definition', {
 			name: _name,
 			typeParameters: _type_parameters,
-			bases: _bases,
+			superclasses: _superclasses,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ClassDefinition as const, { _name, _type_parameters, _bases, _body });
+	handle?.verifyStored?.(TSKindId.ClassDefinition as const, { _name, _type_parameters, _superclasses, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClassDefinition as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _type_parameters);
-		storeCell(arena, record, 4, _bases);
+		storeCell(arena, record, 4, _superclasses);
 		storeCell(arena, record, 5, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ClassDefinition.Bound;
@@ -6619,7 +6601,6 @@ export type FluentKindMap = {
 	assert_statement: T.AssertStatement.Bound;
 	expression_statement: T.ExpressionStatement.Bound;
 	named_expression: T.NamedExpression.Bound;
-	_named_expression_lhs: T.NamedExpressionLhs.Bound;
 	return_statement: T.ReturnStatement.Bound;
 	delete_statement: T.DeleteStatement.Bound;
 	raise_statement: T.RaiseStatement.Bound;
@@ -6857,7 +6838,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		149: 4,
 		150: 3,
 		151: 4,
-		152: 3,
 		153: 3,
 		154: 3,
 		155: 4,
@@ -7122,7 +7102,6 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		152: [[2, false, '_identifier']],
 		153: [[2, false, '_expressions']],
 		154: [[2, false, '_expressions']],
 		155: [
@@ -7207,7 +7186,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		182: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
-			[4, false, '_bases'],
+			[4, false, '_superclasses'],
 			[5, false, '_body']
 		],
 		183: [[2, false, '_types']],

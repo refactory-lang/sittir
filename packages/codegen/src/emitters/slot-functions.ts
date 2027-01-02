@@ -22,11 +22,12 @@ import { emptyArrayIsAbsent, fixedTextEntryOf, isWrapChildrenKind, kindEnumSpell
 import { placerAt } from './place.ts';
 import { storedElementType } from './types.ts';
 import { printTypeExpression } from './type-expression.ts';
+import type { RefusedWords, Refusal } from '@semmetree/model/portable-table';
 import { asciiJson } from '../util/generated-source.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { escapeRegexLiteral } from '../util/word-matcher.ts';
 
-export type Words = readonly (readonly [text: string, reason: string])[];
+export type Words = RefusedWords['words'];
 
 interface TextRule {
 	readonly check: TextKindCheck;
@@ -384,14 +385,14 @@ export class SlotFunctions {
 		);
 	}
 
-	#wordsOf(words: ReadonlyMap<string, string>): number {
+	#wordsOf(words: ReadonlyMap<string, Refusal>): number {
 		const list = [...words].sort(([a], [b]) => (a < b ? -1 : 1));
 		const key = asciiJson(list);
 		if (!this.#words.has(key)) this.#words.set(key, list);
 		return [...this.#words.keys()].indexOf(key);
 	}
 
-	#builtFrom(kind: string, words: ReadonlyMap<string, string> | undefined): TextRule['becomes'] {
+	#builtFrom(kind: string, words: ReadonlyMap<string, Refusal> | undefined): TextRule['becomes'] {
 		const entry = this.#texts.get(kind)!;
 		switch (entry.form) {
 			case 'fixed':
@@ -421,7 +422,7 @@ export class SlotFunctions {
 		facts: {
 			readonly spelled: readonly { readonly text: string; readonly discriminant: string }[];
 			readonly refusedMembers: ReadonlyMap<string, KindRefInput>;
-			readonly words: ReadonlyMap<string, string> | undefined;
+			readonly words: ReadonlyMap<string, Refusal> | undefined;
 			readonly enumOnly: boolean;
 		}
 	): Pick<SlotFunctionInput, 'fixed' | 'patterns' | 'text'> {
@@ -483,7 +484,7 @@ export class SlotFunctions {
 		const candidates = new Set([...spelled.map((entry) => entry.text), ...[...rules, ...later].flatMap(({ check }) => check.values ?? []), ...keywordTexts.map((entry) => entry.text), ...refusedMembers.keys()]);
 		const fixed: FixedText[] = [...candidates].flatMap((candidate): FixedText[] => {
 			const { rule, becomes } = outcomeOf(candidate);
-			const refusedWord = 'result' in becomes && becomes.result === 'built' && becomes.words !== undefined && words?.has(candidate) === true;
+			const refusedWord = 'result' in becomes && becomes.result === 'built' && becomes.words !== undefined && typeof words?.get(candidate) === 'string';
 			const refused = refusedWord || ('result' in becomes && becomes.result === 'refused');
 			const member = refusedMembers.get(candidate);
 			if (refused && member !== undefined) return [{ text: candidate, becomes: { result: 'refused', member } }];
@@ -522,7 +523,7 @@ export class SlotFunctions {
 		});
 	}
 
-	#taggedResult(kind: string, words: ReadonlyMap<string, string> | undefined): TaggedResult {
+	#taggedResult(kind: string, words: ReadonlyMap<string, Refusal> | undefined): TaggedResult {
 		const entry = this.#hasCoercer(kind) ? this.#texts.get(kind) : undefined;
 		const coercer = this.#coercerOf(kind)!;
 		switch (entry?.form) {
@@ -541,7 +542,7 @@ export class SlotFunctions {
 		}
 	}
 
-	#taggedOf(taken: ReadonlySet<string>, words: ReadonlyMap<string, string> | undefined): { readonly tagged?: TaggedCall } {
+	#taggedOf(taken: ReadonlySet<string>, words: ReadonlyMap<string, Refusal> | undefined): { readonly tagged?: TaggedCall } {
 		const cases = kindNamesById(this.#kindEntries).flatMap(([id, name]) => (taken.has(name) && this.#coercerOf(name) !== undefined ? [{ member: this.#ref(id), becomes: this.#taggedResult(name, words) }] : []));
 		if (cases.length === 0) return {};
 		const key = asciiJson(cases);

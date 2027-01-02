@@ -152,7 +152,7 @@ export enum TSKindId {
 	AssertStatement = 149,
 	ExpressionStatement = 150,
 	NamedExpression = 151,
-	NamedExpressionLhs = 152,
+	_NamedExpressionLhs = 152,
 	ReturnStatement = 153,
 	DeleteStatement = 154,
 	RaiseStatement = 155,

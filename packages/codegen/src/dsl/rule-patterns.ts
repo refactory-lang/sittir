@@ -1919,11 +1919,11 @@ function escapeControlChar(char: string, next: string | undefined): string {
 const REGEX_SYNTAX_CHARS = /[.*+?^${}()|[\]\\]/g;
 
 export function composeTokenText(
-	rule: Rule<'link'>,
-	lookup?: (name: string) => Rule<'link'> | undefined,
+	rule: Rule<'link'> | Rule<'evaluate'>,
+	lookup?: (name: string) => Rule<'link'> | Rule<'evaluate'> | undefined,
 	seen: ReadonlySet<string> = new Set()
 ): string | undefined {
-	const compose = (inner: Rule<'link'>): string | undefined => composeTokenText(inner, lookup, seen);
+	const compose = (inner: Rule<'link'> | Rule<'evaluate'>): string | undefined => composeTokenText(inner, lookup, seen);
 	switch (rule.type) {
 		case STRING:
 			return escapeControlChars(rule.value.replace(REGEX_SYNTAX_CHARS, '\\$&'));

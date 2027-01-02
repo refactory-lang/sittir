@@ -10,7 +10,7 @@ import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, unitKindIds } from './wrap.ts';
 import { innerRegions, namedExtras, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { displayClaimedIds } from './node-projection.ts';
-import { relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
+import { relaxedTokensOf, relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
 
 export interface EmitKindIdRustConfig extends InnerSideCtx {
 	grammar: string;
@@ -64,9 +64,11 @@ export function relaxedWordTokenIds(nodeMap: NodeMap, entries: readonly KindEnum
 
 export type TokenFolds = ReadonlyMap<number, readonly number[]>;
 
+const wordIdOf = ({ word }: Pick<NodeMap, 'word'>, entries: readonly KindEnumEntry[]): number | undefined => (word === null || word === undefined ? undefined : findEntryForKindName(entries, word)?.id);
+
 export function shownFolds(folds: TokenFolds, nodeMap: NodeMap, entries: readonly KindEnumEntry[]): TokenFolds {
 	const relaxed = relaxedWordTokenIds(nodeMap, entries);
-	const word = nodeMap.word === null || nodeMap.word === undefined ? undefined : findEntryForKindName(entries, nodeMap.word)?.id;
+	const word = wordIdOf(nodeMap, entries);
 	if (relaxed.length === 0 || word === undefined) return folds;
 	return new Map(folds).set(word, [...new Set([...(folds.get(word) ?? []), ...relaxed])]);
 }
@@ -97,8 +99,10 @@ export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKin
 	const claimed = ascending(displayClaimedIds(nodeMap));
 	const claims = new Set(claimed);
 	const folds = shownFolds(ctx.folds, nodeMap, ctx.entries);
-	const folded = ascending(folds.keys()).flatMap((display) => {
-		const grammarIds = claims.has(display) ? [] : ascending(foldedTokens(folds, display, ctx.entries, nodeMap));
+	const word = wordIdOf(nodeMap, ctx.entries);
+	const wordTokens = word === undefined ? [] : relaxedTokensOf(nodeMap).flatMap((token) => findEntryForKindName(ctx.entries, token)?.id ?? []);
+	const folded = ascending([...folds.keys(), ...(wordTokens.length === 0 ? [] : [word!])]).flatMap((display) => {
+		const grammarIds = claims.has(display) ? [] : ascending([...foldedTokens(folds, display, ctx.entries, nodeMap), ...(display === word ? wordTokens : [])]);
 		return grammarIds.length === 0 ? [] : [{ display, grammarIds }];
 	});
 	return {

@@ -1,29 +1,29 @@
 /**
  * Type-level pin: a coercer declared by its seat's signatures has the seat alias's type, so it accepts and refuses
  * exactly what the alias does. `global_statement`'s loose input is a union of 351 forms, too complex for TypeScript to
- * check a plain implementation against its seat; `base_list` is a row call.
+ * check a plain implementation against its seat; `interface_base` is a row call.
  *
  * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
 import type { ConfigSeat, RefusingInput, ShadowedTextsAt } from '@semmetree/types';
 import type { Expect, Identical } from '../../types/tests/support/coercer-is-its-seat.ts';
-import type { coerceToBaseList, coerceToGlobalStatement } from '../src/factories/coerce.ts';
+import type { coerceToInterfaceBase, coerceToGlobalStatement } from '../src/factories/coerce.ts';
 import type * as T from '../src/types.ts';
 
 type GlobalStatementSeat = ConfigSeat<T.GlobalStatement.Loose, ReturnType<typeof coerceToGlobalStatement>>;
 
 export type GlobalStatementIsItsSeat = Expect<Identical<typeof coerceToGlobalStatement, GlobalStatementSeat>>;
 
-type BaseListSeat = <const A extends T.BaseList.LooseArgs>(
+type InterfaceBaseSeat = <const A extends T.InterfaceBase.LooseArgs>(
 	...args: RefusingInput<
 		A,
-		T.BaseList.LooseArgs | ShadowedTextsAt<T.BaseList, 'types'>
+		T.InterfaceBase.LooseArgs | ShadowedTextsAt<T.InterfaceBase, 'types'>
 	>
-) => ReturnType<typeof coerceToBaseList>;
+) => ReturnType<typeof coerceToInterfaceBase>;
 
-export type BaseListIsItsSeat = Expect<
-	Identical<typeof coerceToBaseList, BaseListSeat>
+export type InterfaceBaseIsItsSeat = Expect<
+	Identical<typeof coerceToInterfaceBase, InterfaceBaseSeat>
 >;
 
 export function acceptsAndRefusesAsItsSeat(

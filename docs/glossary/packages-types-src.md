@@ -2220,10 +2220,6 @@ The `if`'s member under if alternatives: an optional `alternative` list, the sta
 
 Python statements: an interface marked `'python-statements': true`. It covers Python's `elif` clause, its `del` statement, and `else` on loops.
 
-### `packages/types/src/vocabulary/features/typescript-declarations/clause.ts::Clause::Implements`
-
-The `clause.implements` node, claimed by the `t` claim tag. Its `types` slot lists the interfaces or types a class implements, each an identifier or a type.
-
 ### `packages/types/src/vocabulary/features/interface-conformance/declaration.ts::Declaration::Type::Class`
 
 The `declaration.type.class` node with an `implements` slot listing the interfaces or types the class conforms to, each an identifier or a type. The `t` claim tag claims the node.
@@ -4606,17 +4602,17 @@ The `Member` namespace of abstract fields: `declaration.member.field` gains the 
 
 The abstract-fields feature: a class declares a field that its derived classes write. C# and TypeScript compose it.
 
-### `packages/types/src/vocabulary/features/methods/classes/base-lists/declaration.ts::Declaration`
+### `packages/types/src/vocabulary/features/methods/classes/multiple-inheritance/declaration.ts::Declaration`
 
-The base-lists declaration of the vocabulary.
+The multiple-inheritance declaration of the vocabulary.
 
-### `packages/types/src/vocabulary/features/methods/classes/base-lists/declaration.ts::Declaration::Type`
+### `packages/types/src/vocabulary/features/methods/classes/multiple-inheritance/declaration.ts::Declaration::Type`
 
-The `Type` namespace of base lists: `declaration.type.class` gains the slot `bases`. A list that doesn't say which base is a class and which an interface stays one list, in its order.
+The `Type` namespace of multiple inheritance: `declaration.type.class` gains `keywords`, the keyword arguments a class hands to what makes it (`metaclass=M`, `**kw`). Its `extends` is declared with the class itself, where it is a list under this feature and one class under single inheritance.
 
-### `packages/types/src/vocabulary/features/methods/classes/base-lists/index.ts::BaseLists`
+### `packages/types/src/vocabulary/features/methods/classes/multiple-inheritance/index.ts::MultipleInheritance`
 
-The base-lists feature: a class lists what it derives from in one list, which doesn't say which entry is a class and which an interface. C# and Python compose it.
+The multiple-inheritance feature: a class extends any number of classes, and hands keyword arguments to what makes it. Python composes it.
 
 ### `packages/types/src/vocabulary/features/type-annotations/definite-assignments/declaration.ts::Declaration::Member::Field::Definite`
 
@@ -5296,7 +5292,7 @@ The `Type` namespace of primary constructors: `declaration.type.class` gains the
 
 ### `packages/types/src/vocabulary/features/methods/classes/primary-constructors/index.ts::PrimaryConstructors`
 
-The primary-constructors feature: a class or a struct takes its constructor's parameters in its head. C# and Java compose it.
+The primary-constructors feature: a class or a struct takes its constructor's parameters in its head, and a class what it hands the class it extends. C# composes it. Java doesn't: only its records take parameters in the head, and the records feature owns those.
 
 ### `packages/types/src/vocabulary/features/nullish-coalescing/index.ts::NullishCoalescing`
 

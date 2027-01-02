@@ -6119,9 +6119,17 @@ The kinds whose text is the grammar's word: the word rule and the aliases over i
 
 Every keyword some slot value relaxes into the word.
 
+### `packages/codegen/src/compiler/model/reserved-wordsets.ts::relaxedTokensOf`
+
+The pattern tokens the grammar shows as its word, from every slot that holds the word (`relaxedTokens`), as `relaxedKeywordsOf` lists its keywords. C# has one, `_interface_identifier`.
+
 ### `packages/codegen/src/compiler/model/reserved-wordsets.ts::relaxedWordTexts`
 
 The texts a keyword token read as the word may have: the relaxed keywords of the slots and the names the grammar fixes on the word.
+
+### `packages/codegen/src/compiler/model/reserved-wordsets.ts::reservedPatternOf`
+
+The pattern of a token a reserved wordset names, anchored to the whole text, or `undefined` for a name that is no pattern token. A slot of that wordset refuses every text the token matches (`AssembledNonterminal::reservedTokens`): the lexer prefers the token, so the text would be read into another slot. C#'s `extends` names `_interface_identifier`, since `class A : IFoo` reads `IFoo` as an interface.
 
 ### `packages/codegen/src/compiler/model/slot-kinds.ts::expandAndDedupeContentTypes`
 
@@ -7511,7 +7519,7 @@ The single derivation of which sub-factories and alias forms route under a paren
 
 `keyByKind` gives each parent its key: its bundle export name; for a hoisted compound with no bundle key, its `factoryName` (`_visibilityModifierPublic`) — a private key, never exported, that exists so a parent's arm routed two hops down through the hoisted form (`visibilityModifier.inPath`) has a child to reference; and for each flattened variant parent, its const's key, so an arm whose child is a variant-bearing supertype resolves to that const.
 
-A parent's children are visited first (DFS post-order). A value arm and a direct node arm always route. A nested arm (path through its child) routes when the child has a key and the child's own settled arms carry the referenced step: the child's context-sensitive derivation under this parent can name entries the child's own top-level set resolved away. A child with no arms of its own falls back to its variants (`variantArmsOf`) when it is a variant-bearing supertype; any other child is a context mismatch. Alias wires (`variantAliasWires`) are settled against the routed subs.
+A parent's children are visited first (DFS post-order). A value arm and a direct node arm always route, except an arm that only names other forms (`isNamespaceArm`): where its child has no key, none of those forms routes and there is nothing to name. A nested arm (path through its child) routes when the child has a key and the child's own settled arms carry the referenced step: the child's context-sensitive derivation under this parent can name entries the child's own top-level set resolved away. A child with no arms of its own falls back to its variants (`variantArmsOf`) when it is a variant-bearing supertype; any other child is a context mismatch. Alias wires (`variantAliasWires`) are settled against the routed subs.
 
 ### `packages/codegen/src/compiler/model/ir-surface.ts::memberKeyFor`
 

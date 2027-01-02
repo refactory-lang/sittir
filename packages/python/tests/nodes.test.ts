@@ -400,15 +400,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('named.identifier builds the parent', () => {
-			const node = ir.expressionStatement.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
-			expect(node.$type).toBe(TSKindId.ExpressionStatement);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('yield.fromClause builds the parent', () => {
 			const node = ir.expressionStatement.yield.fromClause({ $type: TSKindId.Identifier, text: 'test' } as never);
 			expect(node.$type).toBe(TSKindId.ExpressionStatement);
@@ -535,24 +526,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('yield.fromClause.named.identifier builds the parent', () => {
-			const node = ir.expressionStatement.yield.fromClause.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
-			expect(node.$type).toBe(TSKindId.ExpressionStatement);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('yield.named.identifier builds the parent', () => {
-			const node = ir.expressionStatement.yield.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
-			expect(node.$type).toBe(TSKindId.ExpressionStatement);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 	});
 
 	describe('named_expression', () => {
@@ -571,18 +544,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('named_expression sub-factories', () => {
-		it('identifier builds the parent', () => {
-			const node = ir.namedExpression.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
-			expect(node.$type).toBe(TSKindId.NamedExpression);
-			expect((node as any).left()?.$type).toBe(TSKindId.Identifier);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -657,15 +618,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('expressionList builds the parent', () => {
 			const node = ir.returnStatement.expressionList({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.ReturnStatement);
-			expect((node as any).expressions()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('named.identifier builds the parent', () => {
-			const node = ir.returnStatement.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
 			expect(node.$type).toBe(TSKindId.ReturnStatement);
 			expect((node as any).expressions()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -749,15 +701,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).expressions()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('named.identifier builds the parent', () => {
-			const node = ir.deleteStatement.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
-			expect(node.$type).toBe(TSKindId.DeleteStatement);
-			expect((node as any).expressions()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 	});
 
 	describe('raise_statement', () => {
@@ -832,14 +775,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('expressionList builds the parent', () => {
 			const node = ir.raiseStatement.expressionList({
 				expressions: [{ $type: TSKindId.Identifier, text: 'test' } as never]
-			});
-			expect(node.$type).toBe(TSKindId.RaiseStatement);
-			expect((node as any).expressions()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('named.identifier builds the parent', () => {
-			const node = ir.raiseStatement.named.identifier({
-				expressions: [{ right: { $type: TSKindId.Identifier, text: 'test' } as never, left: ['test'] }]
 			});
 			expect(node.$type).toBe(TSKindId.RaiseStatement);
 			expect((node as any).expressions()).toBeDefined();
@@ -2772,24 +2707,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('fromClause.named.identifier builds the parent', () => {
-			const node = ir.yield.fromClause.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
-			expect(node.$type).toBe(TSKindId.Yield);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('named.identifier builds the parent', () => {
-			const node = ir.yield.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
-			});
-			expect(node.$type).toBe(TSKindId.Yield);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 	});
 
 	describe('attribute', () => {
@@ -3018,15 +2935,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					typeParameter: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 				} as never,
 				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.Type);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('named.identifier builds the parent', () => {
-			const node = ir.type.named.identifier({
-				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				left: ['test']
 			});
 			expect(node.$type).toBe(TSKindId.Type);
 			expect((node as any).content()).toBeDefined();

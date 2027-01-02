@@ -30,14 +30,15 @@ export type Modifier<Values = true> = { readonly [modifier]: Values };
 /** The facts a path keeps, in the order it writes them. */
 export type PathFacts = readonly ['extern', 'accessLevel'];
 
-type Composing<C, F, T> = C extends F ? T : Missing<F>;
+type Composing<C, F, T, Else> = C extends F ? T : Else;
 
 /**
  * `T` where the grammar map `G` has the feature `F`, else `Missing<F>`: a path or member the map's features lack
- * holds no value, so a language without the feature refuses it by naming the feature. Over a union of maps it is the
- * union of each map's, so a union of maps is a supertype of each of them, member by member.
+ * holds no value, so a language without the feature refuses it by naming the feature. `Else` takes that place where a
+ * slot without the feature holds something else, as a class that extends one class does beside one that extends a list.
+ * Over a union of maps it is the union of each map's, so a union of maps is a supertype of each of them, member by member.
  */
-export type In<G extends GrammarMap, F, T> = Composing<G['features'], F, T>;
+export type In<G extends GrammarMap, F, T, Else = Missing<F>> = Composing<G['features'], F, T, Else>;
 
 /** What a path or member of the feature `F` is under a grammar map without `F`: a type no value has. */
 export interface Missing<F> {

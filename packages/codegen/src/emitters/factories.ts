@@ -5,6 +5,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@semmetree/common/utils';
 import { NO_REPARSE_HOSTS, hostTemplateFor } from '@semmetree/common';
 import { armsAfter, armsRequireSlot } from '@semmetree/model/arms';
+import type { Refusal } from '@semmetree/model/portable-table';
 import { withHoists, groupSeatReaders, triviaPositionsOf, listSelfViewParts, ObjectViewTable, ownerViewParts, seatedSetters, triviaInnerImports, appliedSetter, hoistedArgsWrap, type HeldRead, type SetterEntry, type StoredAccessor, type StoredHoist } from './node-members.ts';
 import { viewedKinds } from './viewed-kinds.ts';
 import { findOwnKindEntry } from '@semmetree/model/symbol-table';
@@ -16,7 +17,7 @@ import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { JoinFacts } from '@semmetree/model/join-seams';
 import { depthTriviaKinds, whitespaceTriviaKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
-import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
+import { relaxedKeywordsOf, reservedPatternOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs, groupedTextGuard, storedTextExpression } from './interior.ts';
 import { interiorOf, leafNumberShape, slotNumberShape } from '../compiler/model/interior.ts';
@@ -402,8 +403,12 @@ export function foldKeywordEntries(f: AssembledNonterminal, nodeMap: NodeMap, ki
 	return keywordArmTextEntries(f, nodeMap, kindEntries).filter((entry) => !shared.includes(entry.text));
 }
 
-export function wordSiteOf(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, string> | undefined {
-	const refused = new Map<string, string>((f.reservedWords ?? []).map((text) => [text, 'is a reserved word']));
+export function wordSiteOf(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, Refusal> | undefined {
+	const refused = new Map<string, Refusal>((f.reservedWords ?? []).map((text) => [text, 'is a reserved word']));
+	for (const token of f.reservedTokens ?? []) {
+		const { source, flags } = reservedPatternOf(nodeMap, token)!;
+		refused.set(token, { pattern: { source, flags }, reason: `reads as ${token.replace(/^_+/, '')}` });
+	}
 	for (const text of seatedKeywordTexts(f, nodeMap, kindEntries)) refused.set(text, "is this slot's keyword");
 	return refused.size === 0 ? undefined : refused;
 }

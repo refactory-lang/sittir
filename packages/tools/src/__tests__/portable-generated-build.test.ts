@@ -1103,7 +1103,7 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 });
 
 describe("python: a declaration whose slots' texts read it as another path", () => {
-	const inClass = (member: Readonly<Record<string, unknown>>) => ({ $path: 'declaration.type.class', name: 'A', bases: [], members: [{ statements: ['pass'], ...member }] });
+	const inClass = (member: Readonly<Record<string, unknown>>) => ({ $path: 'declaration.type.class', name: 'A', members: [{ statements: ['pass'], ...member }] });
 	const plain = (name: string, ...parameters: readonly string[]) => inClass({ $path: 'declaration.function', name, parameters });
 	const cases: readonly (readonly [shown: string, structure: object, written: string])[] = [
 		['a constant with a constant name', { $path: 'declaration.constant', name: 'FOO', value: 1 }, 'FOO = 1'],

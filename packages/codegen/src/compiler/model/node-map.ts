@@ -252,6 +252,7 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFac
 	readonly copyOf?: string;
 	readonly final?: true;
 	readonly relaxedKeywords?: readonly string[];
+	readonly relaxedTokens?: readonly string[];
 	readonly reservedWordsets?: readonly string[];
 }
 
@@ -1149,9 +1150,10 @@ export function deriveValuesForRule(
 	}
 }
 
-function wordFactsOf(rule: SymbolRule<'normalize'>): Pick<NodeRef, 'relaxedKeywords' | 'reservedWordsets'> {
+function wordFactsOf(rule: SymbolRule<'normalize'>): Pick<NodeRef, 'relaxedKeywords' | 'relaxedTokens' | 'reservedWordsets'> {
 	return {
 		...(rule.relaxedKeywords === undefined ? {} : { relaxedKeywords: rule.relaxedKeywords }),
+		...(rule.relaxedTokens === undefined ? {} : { relaxedTokens: rule.relaxedTokens }),
 		...(rule.reservedWordsets === undefined ? {} : { reservedWordsets: rule.reservedWordsets })
 	};
 }
@@ -1177,10 +1179,8 @@ export function dedupeValues(values: NodeOrTerminal[]): NodeOrTerminal[] {
 			return least === minimum && most === maximum ? held : ({ ...rest, ...(least === undefined ? {} : { minimum: least }), ...(most === undefined ? {} : { maximum: most }) } as NodeOrTerminal);
 		}
 		function withUnitedWordFacts(held: NodeOrTerminal): NodeOrTerminal {
-			if (v.relaxedKeywords === undefined && v.reservedWordsets === undefined) return held;
-			const relaxed = new Set([...(held.relaxedKeywords ?? []), ...(v.relaxedKeywords ?? [])]);
-			const wordsets = new Set([...(held.reservedWordsets ?? []), ...(v.reservedWordsets ?? [])]);
-			return { ...held, ...(relaxed.size === 0 ? {} : { relaxedKeywords: [...relaxed] }), ...(wordsets.size === 0 ? {} : { reservedWordsets: [...wordsets] }) };
+			const added = (['relaxedKeywords', 'relaxedTokens', 'reservedWordsets'] as const).filter((fact) => v[fact] !== undefined);
+			return added.length === 0 ? held : { ...held, ...Object.fromEntries(added.map((fact) => [fact, [...new Set([...(held[fact] ?? []), ...v[fact]!])]])) };
 		}
 	}
 	return result;
@@ -1746,6 +1746,7 @@ export class AssembledNonterminal implements SlotShape {
 	contentLeaf?: string;
 	effectiveWordsets?: readonly string[];
 	reservedWords?: readonly string[];
+	reservedTokens?: readonly string[];
 	foldedSlots?: readonly (readonly AssembledNonterminal[])[];
 
 	get storageName(): string {

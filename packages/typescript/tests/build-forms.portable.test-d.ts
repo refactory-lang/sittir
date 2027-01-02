@@ -9,13 +9,14 @@ declare const sequence: At<'expression.sequence'>;
 
 export const grouped: In<'expression.parenthesized'> = { $path: 'expression.parenthesized', expression: sequence };
 
-declare const extended: At<'clause.extends'>['types'][number];
-export const oneExtended: In<'clause.extends'> = { $path: 'clause.extends', types: [extended] };
-// @ts-expect-error an extends clause holds at least one type
-export const noneExtended: In<'clause.extends'> = { $path: 'clause.extends', types: [] };
-
 type Build<P extends Path> = V.BuildInput<TypeScriptMap, P>;
 type Own<P extends Path> = V.PathInput<TypeScriptMap, P>;
+
+declare const instantiated: At<'type.expression.instantiation'>;
+export const extendsName: Build<'declaration.type.class'>['extends'] = 'B';
+export const extendsInstantiation: Build<'declaration.type.class'>['extends'] = instantiated;
+// @ts-expect-error a class extends one class
+export const extendsSeveral: Build<'declaration.type.class'>['extends'] = ['A', 'B'];
 
 declare const qualified: At<'identifier.qualified'>;
 // @ts-expect-error a class is named by an identifier, never by a.b

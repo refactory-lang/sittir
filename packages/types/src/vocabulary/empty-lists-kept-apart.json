@@ -96,25 +96,74 @@
 		"statements"
 	],
 	"declaration.member.constructor": [
+		"arguments",
 		"statements"
 	],
 	"declaration.member.constructor.private": [
+		"arguments",
 		"statements"
 	],
 	"declaration.member.constructor.private.protected": [
+		"arguments",
 		"statements"
 	],
 	"declaration.member.constructor.protected": [
+		"arguments",
 		"statements"
 	],
 	"declaration.member.constructor.protected.internal": [
+		"arguments",
 		"statements"
 	],
 	"declaration.member.constructor.public": [
+		"arguments",
 		"statements"
 	],
 	"declaration.member.constructor.public.internal": [
+		"arguments",
 		"statements"
+	],
+	"declaration.member.constructor.signature": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.extern": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.extern.private": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.extern.private.protected": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.extern.protected": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.extern.protected.internal": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.extern.public": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.extern.public.internal": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.private": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.private.protected": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.protected": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.protected.internal": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.public": [
+		"arguments"
+	],
+	"declaration.member.constructor.signature.public.internal": [
+		"arguments"
 	],
 	"declaration.member.destructor": [
 		"statements"
@@ -463,51 +512,67 @@
 		"statements"
 	],
 	"declaration.type.class": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.private": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.private.file": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.private.protected": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.protected": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.protected.internal": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.public": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.public.internal": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record.private": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record.private.file": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record.private.protected": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record.protected": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record.protected.internal": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record.public": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.class.record.public.internal": [
+		"arguments",
 		"parameters"
 	],
 	"declaration.type.enum": [

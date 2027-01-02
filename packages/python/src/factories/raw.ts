@@ -43,9 +43,6 @@ export const buildExpressionStatement = /* @__PURE__ */ dispatched(
 export const buildNamedExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildNamedExpression ?? O.buildNamedExpression
 );
-export const buildNamedExpressionLhs = /* @__PURE__ */ dispatched(
-	() => records()?.buildNamedExpressionLhs ?? O.buildNamedExpressionLhs
-);
 export const buildReturnStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildReturnStatement ?? O.buildReturnStatement
 );

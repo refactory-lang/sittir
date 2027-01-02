@@ -103,7 +103,6 @@ export {
 	coerceToSatisfiesExpression as buildSatisfiesExpression,
 	coerceToInstantiationExpression as buildInstantiationExpression,
 	coerceToExtendsClause as buildExtendsClause,
-	coerceToExtendsClauseSingle as buildExtendsClauseSingle,
 	coerceToImplementsClause as buildImplementsClause,
 	coerceToAmbientDeclaration as buildAmbientDeclaration,
 	coerceToAbstractClassDeclaration as buildAbstractClassDeclaration,

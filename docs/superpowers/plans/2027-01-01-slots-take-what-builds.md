@@ -16,7 +16,7 @@
 
 - Only Task 1 changes a parser. `f()++` keeps parsing in every language.
 - A read of a path goes into that path's build: `reads-fit.portable.test-d.ts` and `map-fits.portable.test-d.ts` stay as they are and pass in every language.
-- The rows of "the type names a path whose kind the slot's build has no route for" leave `packages/tools/portable-input-exceptions.json`: c# 157, java 26, go 10, typescript 1. No row is added to the file.
+- The rows of "the type names a path whose kind the slot's build has no route for" leave `packages/tools/portable-input-exceptions.json`: c# 157, java 26, go 10, typescript 1. No row is added to the file, save for the two causes of [issue 1999](https://github.com/refactory-lang/sittir/issues/1999).
 - A type never takes less than the compiler does. Where the two can't agree, it takes more.
 - Nothing generated reads a table at run time.
 - No validation count falls. A corpus entry that its own compiler refuses is replaced by a local entry.
