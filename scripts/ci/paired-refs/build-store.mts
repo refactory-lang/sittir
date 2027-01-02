@@ -45,8 +45,11 @@
 // bundles push out master's. A release holds 1000 files. When it is full, upload
 // says so and stores no more, without failing the run.
 // A delete that fails is tried three times, since gh can fail to read the answer
-// to a delete that took. A file still there is left with a warning, and a
-// cleaning fails only when it can delete nothing.
+// to a delete that took. A bundle's manifest goes first, and its archive stays
+// while the manifest cannot be deleted, so no manifest is left to name an
+// archive that is gone. A file still there is left with a warning. A cleaning
+// gives up after five files in a row, so it leaves the job time to upload, and
+// fails only when it has deleted nothing.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -230,6 +233,7 @@ export interface AssetRemover {
 
 const DELETE_TRIES = 3;
 const DELETE_WAIT_MS = 2_000;
+const GIVE_UP_AFTER = 5;
 
 async function removed(asset: string, remover: AssetRemover): Promise<'pruned' | 'already deleted'> {
 	for (let tried = 1; ; tried++) {
@@ -245,13 +249,25 @@ async function removed(asset: string, remover: AssetRemover): Promise<'pruned' |
 }
 
 export async function deleteAssets(assets: readonly { readonly asset: string; readonly name: string }[], remover: AssetRemover, say: (line: string) => void): Promise<void> {
+	const bundles = Map.groupBy(assets, ({ name }) => labelOf(name));
+	const order = ({ name }: { readonly name: string }): number => (name.endsWith('.manifest.json') ? 0 : 1);
 	let gone = 0;
-	for (const { asset, name } of assets) {
-		try {
-			say(`${await removed(asset, remover)} ${name}`);
-			gone++;
-		} catch (err) {
-			say(`::warning::could not delete ${name}: ${stderrOf(err).trim() || String(err)}`);
+	let failedInARow = 0;
+	for (const files of bundles.values()) {
+		for (const { asset, name } of files.toSorted((a, b) => order(a) - order(b))) {
+			try {
+				say(`${await removed(asset, remover)} ${name}`);
+				gone++;
+				failedInARow = 0;
+			} catch (err) {
+				say(`::warning::could not delete ${name}: ${stderrOf(err).trim() || String(err)}`);
+				failedInARow++;
+				break;
+			}
+		}
+		if (failedInARow === GIVE_UP_AFTER) {
+			say(`::warning::gave up after ${GIVE_UP_AFTER} files in a row could not be deleted`);
+			break;
 		}
 	}
 	if (assets.length > 0 && gone === 0) throw new Error(`none of ${assets.length} files could be deleted`);

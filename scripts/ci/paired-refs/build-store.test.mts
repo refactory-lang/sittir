@@ -214,3 +214,17 @@ test('a cleaning that can delete nothing fails, and one with nothing to delete d
 	await assert.rejects(cleaned(named('a', 'b'), () => 'gh: Forbidden (HTTP 403)'), /none of 2 files could be deleted/);
 	assert.deepEqual((await cleaned([], () => undefined)).said, []);
 });
+
+const bundled = (...labels: string[]) => named(...labels.flatMap(bundle));
+
+test("a bundle's manifest goes first, and its archive stays while the manifest cannot be deleted", async () => {
+	const run = await cleaned(bundled('a', 'b'), (asset) => (asset === 'a.manifest.json' ? 'gh: Server Error (HTTP 502)' : undefined));
+	assert.deepEqual(run.tried, ['a.manifest.json', 'a.manifest.json', 'a.manifest.json', 'b.manifest.json', 'b.tar.gz']);
+});
+
+test('a cleaning gives up after five files in a row cannot be deleted', async () => {
+	const run = await cleaned(named('ok', 'b', 'c', 'd', 'e', 'f', 'g', 'h'), (asset) => (asset === 'ok' ? undefined : 'gh: Server Error (HTTP 502)'));
+	assert.equal(run.tried.length, 16);
+	assert.equal(run.said.at(-1), '::warning::gave up after 5 files in a row could not be deleted');
+	await assert.rejects(cleaned(named('b', 'c', 'd', 'e', 'f', 'g'), () => 'gh: Forbidden (HTTP 403)'), /none of 6 files could be deleted/);
+});
