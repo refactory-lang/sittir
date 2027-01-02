@@ -1417,7 +1417,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                     text = &text[run.open_before..];
                     from = run.open_before;
                 }
-            } else if run.spaced && self.tail.is_none() && !self.at_line_start() && !matches!(text.first(), Some(b' ' | b'\t')) {
+            } else if run.spaced && self.tail.is_none() && !self.at_line_start() && !matches!(self.last, Some(' ' | '\t')) && !matches!(text.first(), Some(b' ' | b'\t')) {
                 let space = self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE });
                 self.write_as(space.as_bytes(), if run.held { Write::Unmeasured } else { Write::Layout });
             }
@@ -2168,13 +2168,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// whether it held one, and writes nothing where it does not.
     fn try_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
         use crate::render::SideEntries;
-        // A held comment stands a space from the code before it: the one the
-        // waiting seam writes, or, with no seam waiting, as behind copied
-        // source, one of its own.
-        let spaced = match self.seam {
-            Some(_) => !self.payload_text(self.held_payload()).is_empty(),
-            None => !self.last.is_some_and(char::is_whitespace),
-        };
+        // A held comment stands a space from the code before it, save where
+        // the seam waiting there writes none. With no seam waiting, as behind
+        // copied source, it asks for one of its own, which a blank already
+        // written there answers (`write_deferred`).
+        let spaced = self.seam.is_none() || !self.payload_text(self.held_payload()).is_empty();
         let Some(mut comment) = self.comment_to_hold(render)? else {
             return Ok(false);
         };
