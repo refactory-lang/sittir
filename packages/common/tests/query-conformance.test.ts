@@ -488,6 +488,76 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 		});
 	});
 
+	describe('a test that a condition makes', () => {
+		const { facet: functions } = read('async fn s() {}\nfn t() {}\nasync fn t() {}\nfn u() {}\n');
+		const { facet: nested } = read('fn a() { async fn t() {} }\nfn b() { fn t() {} }\n');
+		type Condition = Parameters<View['where']>[0];
+		type Tests = Parameters<Condition>[0];
+		const found = (where: Condition) => [...functions.$descendants.ofType(K.FunctionItem!).where(where)].map((node) => sourceTextOf(node as object));
+		const holding = (some: Condition) => [...nested.$descendants.ofType(K.Block!).where((block) => block.statements!.some(some))].map((node) => sourceTextOf(node as object));
+		const isT = (c: Tests) => c.name!.eq('t');
+		const isAsync = (c: Tests) => c.async!.eq(true);
+		const DROPPED = /a test this condition makes isn't part of what it returns.*\.and\(\), \.or\(\) and \.not\(\).*in the branch that returns it/;
+
+		it.each<readonly [string, Condition]>([
+			['a && b', (c) => isT(c) && isAsync(c)],
+			['a ? b : c', (c) => (isT(c) ? isAsync(c) : c.name!.eq('s'))],
+			['one it only makes', (c) => (isT(c), isAsync(c))],
+			['one it joins and then leaves', (c) => (isT(c).and(isAsync(c)), isT(c))],
+			['one it turns round and then leaves', (c) => (isT(c).not(), isAsync(c))],
+			['two made first, one of them picked by a flag', (c) => [isT(c), isAsync(c)][0]!]
+		])('is refused when it is not in what the condition returns: %s', (_, where) => {
+			expect(() => found(where)).toThrow(DROPPED);
+			expect(() => functions.$descendants.where(where), 'where the kinds are not known yet').toThrow(DROPPED);
+			expect(() => holding(where), 'inside some').toThrow(DROPPED);
+		});
+
+		it('counts when it is made in the branch that returns it, or joined more than once', () => {
+			const either = (flag: boolean) => found((c) => (flag ? isT(c) : isAsync(c)));
+			expect([either(true), either(false)]).toEqual([['fn t() {}', 'async fn t() {}'], ['async fn s() {}', 'async fn t() {}']]);
+			const twice: Condition = (c) => {
+				const t = isT(c);
+				return t.and(isAsync(c)).or(t.not().and(isAsync(c).not()));
+			};
+			expect(found(twice)).toEqual(['async fn t() {}', 'fn u() {}']);
+			expect(holding((c) => isT(c).and(isAsync(c)))).toEqual(['{ async fn t() {} }']);
+		});
+
+		it('is alone in a || b, which never makes b', () => {
+			expect(found((c) => isT(c) || isAsync(c))).toEqual(found(isT));
+		});
+
+		it('is told apart from those of a condition made inside', () => {
+			const inside = (inner: Condition): Condition => (c) => {
+				const t = isT(c);
+				found(inner);
+				return t;
+			};
+			expect(found(inside(isAsync))).toEqual(found(isT));
+			expect(() => found(inside((c) => isT(c) && isAsync(c)))).toThrow(DROPPED);
+		});
+
+		it('is forgotten when its condition throws', () => {
+			const throwing: Condition = (c) => {
+				isT(c);
+				throw new Error('the condition threw');
+			};
+			expect(() => found(throwing)).toThrow('the condition threw');
+			expect(found(isAsync)).toEqual(['async fn s() {}', 'async fn t() {}']);
+			expect(
+				found((c) => {
+					const t = isT(c);
+					expect(() => found(throwing)).toThrow('the condition threw');
+					return t;
+				})
+			).toEqual(found(isT));
+		});
+
+		it('does not change what is said of a condition that returns none', () => {
+			expect(() => found(((c: Tests) => void isT(c)) as unknown as Condition)).toThrow(/where takes a callback returning a recorded condition/);
+		});
+	});
+
 	describe('a slot whose getter reads through the nodes that wrap its value', () => {
 		const inside = (holder: SlotSubject, of: QueryPlan): QueryPlan => ({ op: 'child', ...holder, of });
 		const orNone = (holder: SlotSubject, of: QueryPlan): QueryPlan => ({ op: 'or', of: [{ op: 'absent', ...holder }, inside(holder, of)] });
