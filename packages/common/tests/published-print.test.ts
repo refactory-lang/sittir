@@ -9,15 +9,10 @@ import rust from '@semmetree/rust';
 import typescript from '@semmetree/typescript';
 import { Delimiter } from '@semmetree/common/utils';
 import { publication } from '../src/built-arena.ts';
-import { arenaRefOf } from '../src/built-ref.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const LANGUAGES: Record<string, any> = { go, java, python, rust, typescript };
 const opened = async (language: string): Promise<any> => LANGUAGES[language].createEngine({ nodeStorage: 'arena' });
-const standsAsRead = (node: object): boolean => {
-	const { arena, at } = arenaRefOf(node)!;
-	return arena.standsAsRead(at!);
-};
 
 beforeAll(() => void (publication.on = true));
 afterAll(() => void (publication.on = false));
@@ -29,7 +24,6 @@ describe('a tree whose print was published', () => {
 		const item = build.attribute({ object: build.identifier('m'), property: build.identifier('n') });
 		const made = engine.parse('class C(a, b):\n    pass\n').statements()[0].$with.bases({ delimiter: Delimiter.Trailing }, item);
 		expect(String(made)).toBe('class C(m.n,):\n    pass');
-		expect(standsAsRead(made)).toBe(true);
 		item.$update((draft: any) => void (draft.property = build.identifier('z')));
 		expect(String(made)).toBe('class C(m.z,):\n    pass');
 	});
@@ -56,7 +50,6 @@ describe('a tree whose print was published', () => {
 			.body()
 			.$update((draft: any) => void (draft.$trivia.inner = [build.blockComment(build.blockCommentRegular(' n '))]));
 		expect(String(root)).toBe('fn f() {\n    /* n */\n}\nfn g() {}\n');
-		expect([root, fn()].map(standsAsRead)).toEqual([true, true]);
 	});
 
 	describe.each([
@@ -75,7 +68,6 @@ describe('a tree whose print was published', () => {
 			const call = (): any => root.statements()[0].body().statements()[0].content().expression();
 			call().$update((draft: any) => void (draft.arguments[1] = commented(engine)));
 			expect(String(root)).toBe(`fn f() { h(a, ${spelled}, b); }\n`);
-			expect(standsAsRead(root)).toBe(true);
 			call().$update((draft: any) => void (draft.arguments[2] = engine.build.identifier('d')));
 			expect(String(root)).toBe(`fn f() { h(a, ${spelled}, d); }\n`);
 		});
@@ -99,7 +91,6 @@ describe('a tree whose print was published', () => {
 		const put = (text: string): void => list().$update((draft: any) => void (draft.elements[69_999] = engine.build.number(text)));
 		put('7');
 		expect(String(root).endsWith(' 69998, 7];\n')).toBe(true);
-		expect(standsAsRead(root)).toBe(true);
 		put('8');
 		expect(String(root).endsWith(' 69998, 8];\n')).toBe(true);
 	});
@@ -122,22 +113,9 @@ describe('a tree whose print was published', () => {
 		const root = engine.parse('\n&a;\n&b;\n&c;\n');
 		root.$update((draft: any) => edit(draft.statements));
 		const printed = String(root);
-		expect(standsAsRead(root)).toBe(true);
 		const [published, fresh] = [root, engine.parse(printed)];
 		for (const file of [published, fresh]) file.$update((draft: any) => void (draft.$trivia.trailing = [engine.build.lineComment(' end')]));
 		expect(String(published)).toBe(String(fresh));
-	});
-
-	it('keeps the gaps of that print where a later one is given options, as a read of it does', async () => {
-		using engine = await opened('rust');
-		const { build, kinds } = engine;
-		const root = engine.parse('fn k(a: T) {}\n');
-		root.statements()[0].parameters()[0].$update((draft: any) => void (draft.$trivia.leading = [build.blockComment(build.blockCommentRegular(' c '))]));
-		const print = (node: object): string => String(engine.render(node, { blockComment: { after: kinds.Newline } }));
-		expect(print(root)).toBe('fn k(/* c */\na: T) {}\n');
-		const printed = String(root);
-		expect(printed).toBe('fn k(/* c */ a: T) {}\n');
-		expect([print(root), print(engine.parse(printed))]).toEqual([printed, printed]);
 	});
 
 	it.each([65_533, 65_534, 65_535, 65_540])('ends a list of %i bytes that has a delimiter of its own at its last value, where a comment stands behind that', async (length) => {
@@ -148,8 +126,6 @@ describe('a tree whose print was published', () => {
 		const made = line().$with.items({ delimiter: Delimiter.None }, ...[...line().items()].slice(1));
 		root.$update((draft: any) => void (draft.statements[0].statements = made));
 		expect(String(root)).toBe(`b; ${last} # bye\nc\n`);
-		const { arena, at } = arenaRefOf(line())!;
-		expect(arena.standingText(at!)).toBe(`b; ${last}`);
 		line().$update((draft: any) => void draft.items.shift());
 		expect(String(root)).toBe(`${last} # bye\nc\n`);
 	});
@@ -159,22 +135,7 @@ describe('a tree whose print was published', () => {
 		const made = engine.parse('// lead\nfn f() {} // trail\n').statements()[0].$withEdits((draft: any) => void (draft.name = 'g'));
 		const printed = String(made);
 		expect(printed.match(/lead|trail/g)).toEqual(['lead', 'trail']);
-		expect(standsAsRead(made)).toBe(true);
 		expect(String(made)).toBe(printed);
-	});
-
-	it.each([
-		['put in', (items: any[], nine: unknown) => void items.splice(1, 0, nine), '[\n    9,\n    2,\n    3,\n]'],
-		['put in place of another', (items: any[], nine: unknown) => void (items[1] = nine), '[\n    9,\n    3,\n]']
-	])('keeps the lines of a list a built item was %s', async (_how, edit, expected) => {
-		using engine = await opened('rust');
-		const root = engine.parse('const A: T = [\n    1,\n    2,\n    3,\n];\n');
-		const list = (): any => root.statements()[0].value();
-		list().$update((draft: any) => edit(draft.elements, engine.build.integerLiteral('9')));
-		String(root);
-		expect(standsAsRead(root)).toBe(true);
-		list().$update((draft: any) => void draft.elements.shift());
-		expect(String(list())).toBe(expected);
 	});
 
 	it('takes an edit of a list at an edge of which a built node stands', async () => {
@@ -184,7 +145,6 @@ describe('a tree whose print was published', () => {
 		const made = build.ifStatement({ condition: root.statements()[0].condition(), consequence: root.statements()[0].consequence() });
 		root.$update((draft: any) => void (draft.statements[0] = made));
 		const printed = String(root);
-		expect(standsAsRead(root)).toBe(true);
 		root.$update((draft: any) => void draft.statements.push(draft.statements[0]));
 		const fresh = engine.parse(printed);
 		fresh.$update((draft: any) => void draft.statements.push(draft.statements[0]));
@@ -197,7 +157,6 @@ describe('a tree whose print was published', () => {
 		const right = (): any => root.statements()[0].statements().items()[0].content().value();
 		right().$update((draft: any) => void draft.elements.push(draft.elements[0]));
 		expect(String(root)).toBe('a, b = c, d, c\n');
-		expect(standsAsRead(root)).toBe(true);
 		expect(String(right())).toBe('c, d, c');
 	});
 
@@ -215,8 +174,6 @@ describe('a tree whose print was published', () => {
 		const text = expected.slice(2, -1);
 		list().$update((draft: any) => edit(draft.elements, engine.build.integer('9')));
 		expect(String(root)).toBe(`x = 1\nd = ${text} # end\ny = 2\n`);
-		expect(standsAsRead(root)).toBe(true);
-		expect(standsAsRead(list())).toBe(true);
 		expect(String(list())).toBe(text);
 		list().$update((draft: any) => void draft.elements.push(engine.build.identifier('zz')));
 		expect(String(root)).toBe(`x = 1\nd = ${text}, zz # end\ny = 2\n`);
@@ -244,7 +201,6 @@ describe('a tree whose print was published', () => {
 		const put = (name: string): void => string().$update((draft: any) => void (draft.elements[1] = build.templateSubstitution(build.identifier(name))));
 		put('other');
 		expect(String(root)).toBe('const s = `Hello ${other} !`;\n');
-		expect(standsAsRead(root)).toBe(true);
 		put('last');
 		expect(String(root)).toBe('const s = `Hello ${last} !`;\n');
 	});
@@ -255,7 +211,6 @@ describe('a tree whose print was published', () => {
 		const string = (): any => root.statements()[0].expression().right();
 		string().$update((draft: any) => void draft.elements.reverse());
 		expect(String(root)).toBe('x = "\\t one two \\n";\n');
-		expect(standsAsRead(root)).toBe(true);
 		expect([...string().elements()].map(String)).toEqual(['\\t', ' one two ', '\\n']);
 	});
 
@@ -268,17 +223,6 @@ describe('a tree whose print was published', () => {
 		const printed = String(copy);
 		expect(printed.trim()).not.toBe(printed);
 		expect(String(copy)).toBe(printed);
-	});
-
-	it('whose print spells the text it was read from takes an edit of what changed places', async () => {
-		using engine = await opened('rust');
-		const root = engine.parse('fn f(a: A, a: A) {}\n');
-		const fn = (): any => root.statements()[0];
-		fn().$update((draft: any) => void draft.parameters.reverse());
-		expect(String(root)).toBe('fn f(a: A, a: A) {}\n');
-		expect(standsAsRead(root)).toBe(true);
-		fn().$update((draft: any) => void draft.parameters.shift());
-		expect(String(root)).toBe('fn f(a: A) {}\n');
 	});
 
 	it.each([
@@ -331,7 +275,6 @@ describe('a tree whose print was published', () => {
 		text.$update((draft: any) => void (draft.elements = [...text.elements()]));
 		engine.parse('y = 1;\n');
 		expect(String(root)).toBe('x = """\n a q\\""" b\n""";\n');
-		expect(standsAsRead(root)).toBe(true);
 	});
 
 	describe.each(['$update', '$withEdits'])('changed by %s, is searched as before the print', (editor) => {
@@ -347,7 +290,6 @@ describe('a tree whose print was published', () => {
 			const root = edited(engine.parse('fn f(a: A) { m(); }\nfn g() {}\n'), edit);
 			const before = texts(root);
 			expect(String(root)).toBe(printed);
-			expect(standsAsRead(root)).toBe(true);
 			expect(texts(root)).toEqual(before);
 			expect(before).toEqual(texts(engine.parse(printed)));
 		});
@@ -359,7 +301,6 @@ describe('a tree whose print was published', () => {
 			const root = edited(first, (draft) => void (draft.statements[0].body[1].name = 'k'));
 			const printed = String(root);
 			expect(printed).toBe('mod m {\n    fn f(a: A, q: Q) {}\n    fn k() {}\n}\n');
-			expect(standsAsRead(root)).toBe(true);
 			expect(texts(root)).toEqual(texts(engine.parse(printed)));
 		});
 
@@ -368,25 +309,7 @@ describe('a tree whose print was published', () => {
 			const root = edited(engine.parse('b(2) # bye\nc\n'), (draft, build) => void (draft.statements[0].statements.items[0].content = build.call({ callee: 'k', arguments: [build.integer('1')] })));
 			const printed = String(root);
 			expect(printed).toBe('k(1) # bye\nc\n');
-			expect(standsAsRead(root)).toBe(true);
 			expect(texts(root)).toEqual(texts(engine.parse(printed)));
-		});
-
-		it.each<[string, string, string, string, (draft: any, name: string) => void]>([
-			['behind its last value', 'python', 'b # bye\nc\n', 'bx # bye\nc\n', (draft, name) => void (draft.statements[0].statements.items[0].content = name)],
-			['behind the last value of its last value', 'python', 'if a:\n    b # bye\nc\n', 'if a:\n    bx # bye\nc\n', (draft, name) => void (draft.statements[0].consequence.block[0].statements.items[0].content = name)],
-			['before its first value', 'go', 'package p\n\ntype t struct {\n\t// first\n\tb int\n\tc int\n}\n', 'package p\n\ntype t struct {\n\t// first\n\tbx int\n\tc int\n}\n', (draft, name) => void (draft.statements[0].declarators.value.members[0].names[0] = name)],
-			['between its last value and a token', 'rust', 'fn f() { g(b) /* c */ }\n', 'fn f() { g(bx) /* c */ }\n', (draft, name) => void (draft.statements[0].body.trailingExpression.arguments[0] = name)]
-		])('by the text of a node with a comment %s, which a read leaves out of it or not', async (_where, language, source, printed, edit) => {
-			using engine = await opened(language);
-			const ownTexts = (root: any): (string | undefined)[] => [root, ...root.$query().$descendants].flatMap((node) => { const ref = typeof node === 'object' ? arenaRefOf(node) : undefined; return ref?.at === undefined ? [] : [ref.arena.standingText(ref.at)]; });
-			const root = ['by', 'bx'].reduce((tree, name) => edited(tree, (draft) => edit(draft, name)), engine.parse(source));
-			for (let print = 0; print < 2; print++) {
-				expect(String(root)).toBe(printed);
-				expect(standsAsRead(root)).toBe(true);
-				const read = ownTexts(engine.parse(printed));
-				expect(ownTexts(root).map((text, n) => text ?? read[n])).toEqual(read);
-			}
 		});
 
 		it.each(['leading', 'trailing'])('and prints a comment written on the %s side of its value at that edge each time', async (side) => {
@@ -396,7 +319,6 @@ describe('a tree whose print was published', () => {
 			const made = edited(sum.$withEdits((draft: any) => void draft.left.elements.push(engine.build.identifier('c'))), (draft) => void (draft[side === 'leading' ? 'left' : 'right'].$trivia[side] = [note]));
 			const printed = side === 'leading' ? '/* n */ [a, c] + [b]' : '[a, c] + [b] /* n */';
 			for (let print = 0; print < 3; print++) expect(String(made)).toBe(printed);
-			expect(standsAsRead(made)).toBe(true);
 		});
 
 		it('by the text of a part whose bytes are still to move', async () => {

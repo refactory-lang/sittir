@@ -20,14 +20,12 @@ export interface BackerParityRead {
 }
 
 /**
- * What `arenaDrain` answers: whether another turn has work, the freed
- * chunks JavaScript was not told of (`ArenaChunks::untold`), and why moves
- * of a published tree were refused in the turn, if any were.
+ * What `arenaDrain` answers: whether another turn has work, and the freed
+ * chunks JavaScript was not told of (`ArenaChunks::untold`).
  */
 export interface Drained {
   more: boolean
   freed: Array<number>
-  refused?: string
 }
 
 /**
@@ -181,27 +179,14 @@ export declare function arenaDescendantsOfEach(engine: object, starts: string, k
 
 /**
  * r" One turn of the engine's cleanup, which the binding runs
- * r" from the event loop once chunks were freed or a print was
- * r" published: published trees move on (`arenaMoveToOutput`), and
- * r" the memory of freed chunks no chunk took since is given up,
- * r" each buffer detached and then left to its finalizer, within
- * r" `budget` (`drain`). `told` is as `arenaRelease` takes it. Answers
+ * r" from the event loop once chunks were freed: the memory of
+ * r" freed chunks no chunk took since is given up, at most
+ * r" `budget` buffers, each detached and then left to its
+ * r" finalizer. `told` is as `arenaRelease` takes it. Answers
  * r" `{ more, freed }`: whether another turn has work, and the
  * r" freed chunks JavaScript was not told of.
  */
 export declare function arenaDrain(engine: object, budget: number, told?: number | undefined | null): Drained
-
-/**
- * r" Finishes the moves the tree whose root is at `owner` waits
- * r" for since `arenaMoveToOutput`, or with `parts`, the addresses
- * r" of records of it, and `holders`, those of the records that
- * r" hold them, up to its root, those of what the first hold and of
- * r" the subtrees they lie in, and no other, with no `parts` those
- * r" of the subtrees among `holders`, and answers whether
- * r" the tree waits for none any more
- * r" (`ArenaChunks::finish_moves`).
- */
-export declare function arenaFinishMoves(engine: object, owner: number, parts?: number[], holders?: number[]): boolean
 
 /**
  * r" The bytes the built arena's chunks take, of them the bytes
@@ -211,29 +196,6 @@ export declare function arenaFinishMoves(engine: object, owner: number, parts?: 
  * r" diagnostic.
  */
 export declare function arenaMemory(engine: object, builders: Float64Array): { chunks: number; counts: number; live: number }
-
-/**
- * r" Has the subtrees the records of `records` root and the leaves
- * r" of the `TextRef`s of `leaves`, what changed records of the
- * r" tree whose root is at `owner` hold, the records of `beside`,
- * r" what their sides hold (six words of `holders` say of each
- * r" changed record where its bytes in the output start and end,
- * r" how many of the three are its, and how many of its leaves, the
- * r" first ones, its sides hold), and those of `builtRecords` and
- * r" `builtLeaves`, what its built records hold, move onto the
- * r" output at `to`, the one the last `arenaPublish` kept: what
- * r" lies inside the subtrees a part each turn of `arenaDrain`, or
- * r" when `arenaFinishMoves` asks, the rest now. Gives each leaf that
- * r" print wrote anew a `TextRef` of its bytes there:
- * r" `written` holds four words for each, the address of the record
- * r" or the run its cell is in, how many words past that address
- * r" the cell is, and where its bytes start and end. All or none:
- * r" it answers the places among the changed records of those that
- * r" can't stand there, none when all moved, after which another
- * r" call without them can follow, and `null` where no call can
- * r" (`ArenaChunks::move_to_output`).
- */
-export declare function arenaMoveToOutput(engine: object, owner: number, to: number, holders: number[], records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): Array<number> | null
 
 /**
  * r" `planHolds` for nodes a read left records of in the built
@@ -258,7 +220,7 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
  * r" flanks a read of it as a file would stamp (`Flanks::word`) and
  * r" what its places leave open: 1 where the print wrote bytes of
  * r" a source in no one piece (`Placed::uncopied`), 2 more where it
- * r" copied some to two places (`ArenaChunks::output_copies_twice`)
+ * r" copied some to two places (`KeptOutput::copied_twice`)
  * r" and 4 more where a record it wrote through a frame of its own
  * r" has no place below (`Placed::unplaced`):
  * r" then three words for each record the print wrote through a
@@ -278,16 +240,6 @@ export declare function arenaPublish(engine: object, address: number, leading: b
  * r" wrote, since the file stands.
  */
 export declare function arenaPublishToFile(engine: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean): [wrote: boolean, words: number[], slots: string[]]
-
-/**
- * r" The bytes of the record at `at` from where its first value
- * r" starts to where its last one ends, in the text its own bytes
- * r" are of: on a side where a token of the record's own stands past
- * r" that value, the record's own edge. `text` and `start` are as
- * r" `arenaStanding` takes them. Refuses an engine already
- * r" disposed, and a record that names no bytes.
- */
-export declare function arenaReach(engine: object, at: number, text?: number | undefined | null, start?: number | undefined | null): Array<number>
 
 /**
  * r" Releases each entry `batch` names, as pairs of its address,

@@ -3,7 +3,7 @@
 //! parsed trees its cells link are held for the render.
 
 
-use super::standing::Stands;
+use super::standing::{standing_of, value_reach, Stands};
 use super::{admit, Address, ArenaError, ArenaRead, Cell, CellAt, CellWord, Holder, RecordGrammar};
 use crate::engine::{Engine, ReadSources};
 use crate::prepare::RenderContext;
@@ -28,15 +28,15 @@ impl<G: RecordGrammar> Engine<G> {
     ///
     /// # Errors
     ///
-    /// What `settled_standing` refuses.
-    pub fn standing_words(&mut self, at: Address, own: Option<super::TextPlace>, values: bool) -> Result<Vec<u32>, ArenaError> {
+    /// What `standing_of` refuses.
+    pub fn standing_words(&self, at: Address, own: Option<super::TextPlace>, values: bool) -> Result<Vec<u32>, ArenaError> {
         let surface = self.grammar().surface_kinds();
-        let built = self.built_mut();
-        built.readable()?;
-        let found = built.settled_standing(G::read_shape(), at, own, values)?;
+        let built = self.built().readable()?;
+        let held = (at, Holder::alone(own.into()));
+        let found = standing_of(built, G::read_shape(), held, values)?;
         let mut leaves_out = 0;
         if surface.exposes_in_place(built.header_kind(at)?) {
-            let (own, reach) = (super::side::record_bytes(built, Holder::alone(own.into()), at)?.span, built.settled_reach(G::read_shape(), at, own)?);
+            let (own, reach) = (super::side::record_bytes(built, held.1, at)?.span, value_reach(built, G::read_shape(), held)?);
             leaves_out = u32::from(reach.start == own.start) | u32::from(reach.end == own.end) << 1;
         }
         let mut words = Vec::with_capacity(3 + 5 * found.parts.len());
@@ -47,19 +47,6 @@ impl<G: RecordGrammar> Engine<G> {
         }
         words.extend((leaves_out != 0).then_some(leaves_out));
         Ok(words)
-    }
-
-    /// How far the values of the record at `at`, which its namer knew to be
-    /// `own`, reach in its text
-    /// (`ArenaChunks::settled_reach`): the first and the last byte.
-    ///
-    /// # Errors
-    ///
-    /// What `settled_reach` refuses.
-    pub fn reach_words(&mut self, at: Address, own: Option<super::TextPlace>) -> Result<Vec<u32>, ArenaError> {
-        let built = self.built_mut();
-        built.readable()?;
-        built.settled_reach(G::read_shape(), at, own).map(|reach| vec![reach.start, reach.end])
     }
 
     /// What `f` answers of the node the read `read` left a record of at

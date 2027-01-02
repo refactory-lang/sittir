@@ -696,15 +696,10 @@ function* partEntries(context: Context, parts: readonly { readonly part: ReadPar
 	const { tree } = parts[0]!.part;
 	const starts = parts.map(({ part }) => part.address);
 	const { start } = context;
-	let settled: number | undefined;
 	let shown = 0;
 	let resume: StartsResume | undefined;
 	for (let limit = from; ; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
 		refuseEnded(start);
-		if (start.arena !== undefined && settled !== start.arena.publications) {
-			start.arena.finishMovesUnder(start.link!, parts.flatMap(({ part }) => part.record ?? []));
-			settled = start.arena.publications;
-		}
 		const batch = tree.query!.descendantsOfEach!({ starts, places: placesOf(parts.map(({ part }) => part.place?.())), kinds: kinds.length > 0 ? kinds : undefined, plan, resume, limit });
 		const entries: Entry[] = [];
 		const showTo = (start: number): void => {

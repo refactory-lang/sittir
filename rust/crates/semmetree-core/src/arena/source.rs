@@ -129,9 +129,6 @@ impl ArenaChunks {
         if !self.facts.is_empty() {
             self.facts.remove(&at.0);
         }
-        if self.output.as_ref().is_some_and(|output| output.is_at(at)) {
-            self.output = None;
-        }
         let hash = self.pool_hash(at);
         if let Ok(entry) = self.pool.find_entry(hash, |&held| held == at) {
             entry.remove();

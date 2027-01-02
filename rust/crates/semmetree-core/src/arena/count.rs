@@ -890,11 +890,6 @@ impl ArenaChunks {
         } else {
             self.drop_count(held, walk)?;
         }
-        if self.moves_wait() && !walk.stack.is_empty() {
-            for to in self.forget_moves(held.at()) {
-                walk.give_back(to);
-            }
-        }
         self.release_dead(walk)
     }
 
@@ -911,9 +906,6 @@ impl ArenaChunks {
     fn dies(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
         if let Held::Record(at) = held {
             self.words_mut(at, 1)?[0] |= RELEASED;
-            if self.moves_wait() {
-                self.forget_subtree(at);
-            }
         }
         walk.stack.push(held);
         Ok(())
