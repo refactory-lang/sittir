@@ -119,7 +119,7 @@ import { KIND_NAMES } from '../types.js';
 export * from './build.js';
 export { viewNode as viewRead } from './views.js';
 
-export function view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+export function view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	switch (data.$type) {
 		case 11 /* TokenRepetitionPatternText */:
 		case 117 /* StringOpen */:

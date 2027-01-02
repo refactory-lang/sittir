@@ -77,7 +77,7 @@ export function buildProgram(...args: unknown[]): T.Program.Bound {
 	const children = restItems(args) as unknown as Admit<T.Definition[]>;
 	currentHandle()?.admit?.(TSKindId.Program, children);
 	const { _definitions } = D.buildProgram$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectProgram$view(
 		{
@@ -94,7 +94,7 @@ export function buildEscapeSequence(content: string, affix?: true): T.EscapeSequ
 export function buildEscapeSequence(text: `\\${string}`, affix: false): T.EscapeSequence.Bound;
 export function buildEscapeSequence(input: string, affix: boolean = true): T.EscapeSequence.Bound {
 	const { _content } = D.buildEscapeSequence$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectEscapeSequence$view(
 		{
@@ -123,7 +123,7 @@ export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateI
 export function buildCapture<V extends Admit<T.ImmediateIdentifier>>(value: V & RefuseUndeclared<V>): T.Capture.Bound;
 export function buildCapture(value: Admit<T.ImmediateIdentifier>): T.Capture.Bound {
 	const { _name } = D.buildCapture$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectCapture$view(
 		{
@@ -180,7 +180,7 @@ export function buildString(...args: unknown[]) {
 }
 function _buildString(value?: Admit<T.StringContent>): T.String.Bound {
 	const { _string_content } = D.buildString$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectString$view(
 		{
@@ -239,7 +239,7 @@ export function buildImmediateString(...args: unknown[]) {
 }
 function _buildImmediateString(value?: Admit<T.StringContent>): T.ImmediateString.Bound {
 	const { _string_content } = D.buildImmediateString$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectImmediateString$view(
 		{
@@ -269,7 +269,7 @@ export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>;
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
 	const { _content } = D.buildStringContent$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectStringContent$view(
 		{
@@ -299,7 +299,7 @@ export function buildParameters(...args: unknown[]): T.Parameters.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.Parameters, children);
 	const { _elements } = D.buildParameters$data(children);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectParameters$view(
 		{
@@ -316,7 +316,7 @@ export function buildComment(content: string, affix?: true): T.Comment.Bound;
 export function buildComment(text: `;${string}`, affix: false): T.Comment.Bound;
 export function buildComment(input: string, affix: boolean = true): T.Comment.Bound {
 	const { _content } = D.buildComment$data(input, affix);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectComment$view(
 		{
@@ -336,7 +336,7 @@ export function buildList<
 export function buildList(config: T.List.Config): T.List.Bound {
 	currentHandle()?.admit?.(TSKindId.List, [config]);
 	const { _definitions, _elements } = D.buildList$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectList$view(
 		{
@@ -359,7 +359,7 @@ export function buildGrouping<
 export function buildGrouping(config: T.Grouping.Config): T.Grouping.Bound {
 	currentHandle()?.admit?.(TSKindId.Grouping, [config]);
 	const { _grouping_group, _elements } = D.buildGrouping$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGrouping$view(
 		{
@@ -383,7 +383,7 @@ export function buildMissingNode<
 export function buildMissingNode(config: Partial<T.MissingNode.Config> = {}): T.MissingNode.Bound {
 	currentHandle()?.admit?.(TSKindId.MissingNode, [config]);
 	const { _name, _elements } = D.buildMissingNode$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectMissingNode$view(
 		{
@@ -404,7 +404,7 @@ export function buildAnonymousNode<
 export function buildAnonymousNode(config: T.AnonymousNode.Config): T.AnonymousNode.Bound {
 	currentHandle()?.admit?.(TSKindId.AnonymousNode, [config]);
 	const { _name, _elements } = D.buildAnonymousNode$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectAnonymousNode$view(
 		{
@@ -427,7 +427,7 @@ export function buildFieldDefinition<
 export function buildFieldDefinition(config: T.FieldDefinition.Config): T.FieldDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldDefinition, [config]);
 	const { _name, _definition } = D.buildFieldDefinition$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectFieldDefinition$view(
 		{
@@ -444,7 +444,7 @@ export function buildFieldDefinition(config: T.FieldDefinition.Config): T.FieldD
 export function buildNegatedField<V extends Admit<T.Identifier>>(value: V & RefuseUndeclared<V>): T.NegatedField.Bound;
 export function buildNegatedField(value: Admit<T.Identifier>): T.NegatedField.Bound {
 	const { _identifier } = D.buildNegatedField$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNegatedField$view(
 		{
@@ -464,7 +464,7 @@ export function buildPredicate<
 export function buildPredicate(config: T.Predicate.Config): T.Predicate.Bound {
 	currentHandle()?.admit?.(TSKindId.Predicate, [config]);
 	const { _prefix, _name, _type, _parameters } = D.buildPredicate$data(config, buildParameters);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectPredicate$view(
 		{
@@ -487,7 +487,7 @@ export function buildListElementQuantifier(
 	value: Admit<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>
 ): T.ListElementQuantifier.Bound {
 	const { _quantifier } = D.buildListElementQuantifier$data(value);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectListElementQuantifier$view(
 		{ $type: TSKindId.ListElementQuantifier as const, _quantifier, $_layout: undefined },
@@ -505,7 +505,7 @@ export function buildGroupExpressionArm<
 export function buildGroupExpressionArm(config: T.GroupExpressionArm.Config): T.GroupExpressionArm.Bound {
 	currentHandle()?.admit?.(TSKindId.GroupExpressionArm, [config]);
 	const { _left, _right } = D.buildGroupExpressionArm$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGroupExpressionArm$view(
 		{
@@ -528,7 +528,7 @@ export function buildNamedNodeExpressionArm<
 export function buildNamedNodeExpressionArm(config: T.NamedNodeExpressionArm.Config): T.NamedNodeExpressionArm.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedNodeExpressionArm, [config]);
 	const { _left, _right } = D.buildNamedNodeExpressionArm$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedNodeExpressionArm$view(
 		{
@@ -548,7 +548,7 @@ export function buildGroupingGroup<GroupExpressionSlot extends T.GroupingGroup.C
 export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.GroupingGroup, [config]);
 	const { _group_expression, _anchor } = D.buildGroupingGroup$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectGroupingGroup$view(
 		{
@@ -582,7 +582,7 @@ export function buildNamedNodePlain<
 export function buildNamedNodePlain(config: T.NamedNodePlain.Config): T.NamedNodePlain.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedNodePlain, [config]);
 	const { _name, _named_node_group, _elements } = D.buildNamedNodePlain$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedNodePlain$view(
 		{
@@ -618,7 +618,7 @@ export function buildNamedNodeSupertyped<
 export function buildNamedNodeSupertyped(config: T.NamedNodeSupertyped.Config): T.NamedNodeSupertyped.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedNodeSupertyped, [config]);
 	const { _supertype, _name, _named_node_group, _elements } = D.buildNamedNodeSupertyped$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedNodeSupertyped$view(
 		{
@@ -649,7 +649,7 @@ export function buildNamedNodeGroupChildren<
 export function buildNamedNodeGroupChildren(config: T.NamedNodeGroupChildren.Config): T.NamedNodeGroupChildren.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedNodeGroupChildren, [config]);
 	const { _anchor, _named_node_expressions } = D.buildNamedNodeGroupChildren$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedNodeGroupChildren$view(
 		{
@@ -684,7 +684,7 @@ export function buildNamedNodeGroupAnchoredLast(
 ): T.NamedNodeGroupAnchoredLast.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedNodeGroupAnchoredLast, [config]);
 	const { _anchor, _named_node_expressions, _last } = D.buildNamedNodeGroupAnchoredLast$data(config);
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	const start = startOf(handle);
 	return objectNamedNodeGroupAnchoredLast$view(
 		{

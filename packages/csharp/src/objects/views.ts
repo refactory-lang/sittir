@@ -214,11 +214,7 @@ function objectCompilationUnit$shebang(this: Held): unknown {
 function objectCompilationUnit$statements(this: Held): unknown {
 	return objectSlots(this, '_statements', viewNode);
 }
-export function objectCompilationUnit$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCompilationUnit$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CompilationUnit as const,
 		$link: route,
@@ -230,8 +226,8 @@ export function objectCompilationUnit$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		$save: handleSave,
@@ -254,11 +250,7 @@ export function objectCompilationUnit$view(
 function objectGlobalStatement$statement(this: Held): unknown {
 	return objectSlot(this, '_statement', viewNode);
 }
-export function objectGlobalStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectGlobalStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.GlobalStatement as const,
 		$link: route,
@@ -269,8 +261,8 @@ export function objectGlobalStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -287,7 +279,7 @@ function objectExternAliasDirective$module(this: Held): unknown {
 }
 export function objectExternAliasDirective$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -300,8 +292,8 @@ export function objectExternAliasDirective$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -325,11 +317,7 @@ function objectUsingDirective$unsafe(this: Held): unknown {
 function objectUsingDirective$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-export function objectUsingDirective$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectUsingDirective$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.UsingDirective as const,
 		$link: route,
@@ -343,8 +331,8 @@ export function objectUsingDirective$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -368,11 +356,7 @@ function objectAttribute$path(this: Held): unknown {
 function objectAttribute$attributeArgumentList(this: Held): unknown {
 	return objectSlot(this, '_attribute_argument_list', viewNode);
 }
-export function objectAttribute$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAttribute$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Attribute as const,
 		$link: route,
@@ -384,8 +368,8 @@ export function objectAttribute$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -402,7 +386,7 @@ function objectAttributeArgumentList$attributeArguments(this: Held): unknown {
 }
 export function objectAttributeArgumentList$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -415,8 +399,8 @@ export function objectAttributeArgumentList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -451,7 +435,7 @@ function objectNamespaceDeclaration$terminator(this: Held): unknown {
 }
 export function objectNamespaceDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -466,8 +450,8 @@ export function objectNamespaceDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -484,7 +468,7 @@ function objectFileScopedNamespaceDeclaration$name(this: Held): unknown {
 }
 export function objectFileScopedNamespaceDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -497,8 +481,8 @@ export function objectFileScopedNamespaceDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -546,11 +530,7 @@ function objectClassDeclaration$bounds(this: Held): unknown {
 function objectClassDeclaration$members(this: Held): unknown {
 	return objectSlot(this, '_members', viewNode);
 }
-export function objectClassDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectClassDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ClassDeclaration as const,
 		$link: route,
@@ -568,8 +548,8 @@ export function objectClassDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -630,11 +610,7 @@ function objectStructDeclaration$bounds(this: Held): unknown {
 function objectStructDeclaration$members(this: Held): unknown {
 	return objectSlot(this, '_members', viewNode);
 }
-export function objectStructDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectStructDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.StructDeclaration as const,
 		$link: route,
@@ -653,8 +629,8 @@ export function objectStructDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -688,7 +664,7 @@ function objectEnumMemberDeclarationList$elements(this: Held): unknown {
 }
 export function objectEnumMemberDeclarationList$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -733,8 +709,8 @@ export function objectEnumMemberDeclarationList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -766,7 +742,7 @@ function objectEnumMemberDeclaration$value(this: Held): unknown {
 }
 export function objectEnumMemberDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -781,8 +757,8 @@ export function objectEnumMemberDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -829,7 +805,7 @@ function objectInterfaceDeclaration$members(this: Held): unknown {
 }
 export function objectInterfaceDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -848,8 +824,8 @@ export function objectInterfaceDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -903,11 +879,7 @@ function objectDelegateDeclaration$parameters(this: Held): unknown {
 function objectDelegateDeclaration$bounds(this: Held): unknown {
 	return objectSlots(this, '_bounds', viewNode);
 }
-export function objectDelegateDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectDelegateDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.DelegateDeclaration as const,
 		$link: route,
@@ -924,8 +896,8 @@ export function objectDelegateDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -960,7 +932,7 @@ function objectPrimaryConstructorBaseType$argumentList(this: Held): unknown {
 }
 export function objectPrimaryConstructorBaseType$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -974,8 +946,8 @@ export function objectPrimaryConstructorBaseType$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -990,11 +962,7 @@ export function objectPrimaryConstructorBaseType$view(
 function objectTypeParameterList$typeParameters(this: Held): unknown {
 	return objectSlots(this, '_type_parameter', viewNode);
 }
-export function objectTypeParameterList$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTypeParameterList$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TypeParameterList as const,
 		$link: route,
@@ -1005,8 +973,8 @@ export function objectTypeParameterList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1030,11 +998,7 @@ function objectTypeParameter$covariant(this: Held): unknown {
 function objectTypeParameter$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-export function objectTypeParameter$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTypeParameter$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TypeParameter as const,
 		$link: route,
@@ -1048,8 +1012,8 @@ export function objectTypeParameter$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1070,11 +1034,7 @@ export function objectTypeParameter$view(
 function objectBaseList$types(this: Held): unknown {
 	return objectSlots(this, '_type', viewNode);
 }
-export function objectBaseList$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectBaseList$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.BaseList as const,
 		$link: route,
@@ -1085,8 +1045,8 @@ export function objectBaseList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1106,7 +1066,7 @@ function objectTypeParameterConstraintsClause$bounds(this: Held): unknown {
 }
 export function objectTypeParameterConstraintsClause$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -1120,8 +1080,8 @@ export function objectTypeParameterConstraintsClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1169,11 +1129,7 @@ function objectOperatorDeclaration$parameters(this: Held): unknown {
 function objectOperatorDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectOperatorDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectOperatorDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.OperatorDeclaration as const,
 		$link: route,
@@ -1191,8 +1147,8 @@ export function objectOperatorDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1252,7 +1208,7 @@ function objectConversionOperatorDeclaration$body(this: Held): unknown {
 }
 export function objectConversionOperatorDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -1272,8 +1228,8 @@ export function objectConversionOperatorDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1298,11 +1254,7 @@ export function objectConversionOperatorDeclaration$view(
 function objectDeclarationList$declarations(this: Held): unknown {
 	return objectSlots(this, '_declarations', viewNode);
 }
-export function objectDeclarationList$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectDeclarationList$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.DeclarationList as const,
 		$link: route,
@@ -1313,8 +1265,8 @@ export function objectDeclarationList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1341,11 +1293,7 @@ function objectFieldDeclaration$modifiers(this: Held): unknown {
 function objectFieldDeclaration$variableDeclaration(this: Held): unknown {
 	return objectSlot(this, '_variable_declaration', viewNode);
 }
-export function objectFieldDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectFieldDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.FieldDeclaration as const,
 		$link: route,
@@ -1358,8 +1306,8 @@ export function objectFieldDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1402,7 +1350,7 @@ function objectConstructorDeclaration$body(this: Held): unknown {
 }
 export function objectConstructorDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -1420,8 +1368,8 @@ export function objectConstructorDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1464,7 +1412,7 @@ function objectDestructorDeclaration$body(this: Held): unknown {
 }
 export function objectDestructorDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -1481,8 +1429,8 @@ export function objectDestructorDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1546,11 +1494,7 @@ function objectMethodDeclaration$bounds(this: Held): unknown {
 function objectMethodDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectMethodDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectMethodDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.MethodDeclaration as const,
 		$link: route,
@@ -1569,8 +1513,8 @@ export function objectMethodDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1623,11 +1567,7 @@ function objectEventDeclaration$accessors(this: Held): unknown {
 		true
 	);
 }
-export function objectEventDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectEventDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.EventDeclaration as const,
 		$link: route,
@@ -1643,8 +1583,8 @@ export function objectEventDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1675,7 +1615,7 @@ function objectEventFieldDeclaration$variableDeclaration(this: Held): unknown {
 }
 export function objectEventFieldDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -1690,8 +1630,8 @@ export function objectEventFieldDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1711,11 +1651,7 @@ export function objectEventFieldDeclaration$view(
 function objectAccessorList$accessorDeclarations(this: Held): unknown {
 	return objectSlots(this, '_accessor_declaration', viewNode);
 }
-export function objectAccessorList$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAccessorList$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AccessorList as const,
 		$link: route,
@@ -1726,8 +1662,8 @@ export function objectAccessorList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1757,11 +1693,7 @@ function objectAccessorDeclaration$name(this: Held): unknown {
 function objectAccessorDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectAccessorDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAccessorDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AccessorDeclaration as const,
 		$link: route,
@@ -1775,8 +1707,8 @@ export function objectAccessorDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1833,11 +1765,7 @@ function objectIndexerDeclaration$value(this: Held): unknown {
 		false
 	);
 }
-export function objectIndexerDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectIndexerDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.IndexerDeclaration as const,
 		$link: route,
@@ -1854,8 +1782,8 @@ export function objectIndexerDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1881,7 +1809,7 @@ function objectBracketedParameterList$elements(this: Held): unknown {
 }
 export function objectBracketedParameterList$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -1894,8 +1822,8 @@ export function objectBracketedParameterList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1937,11 +1865,7 @@ function objectPropertyDeclaration$name(this: Held): unknown {
 function objectPropertyDeclaration$content(this: Held): unknown {
 	return objectSlot(this, '_content', viewNode);
 }
-export function objectPropertyDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPropertyDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PropertyDeclaration as const,
 		$link: route,
@@ -1957,8 +1881,8 @@ export function objectPropertyDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -1983,7 +1907,7 @@ function objectExplicitInterfaceSpecifier$name(this: Held): unknown {
 }
 export function objectExplicitInterfaceSpecifier$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -1996,8 +1920,8 @@ export function objectExplicitInterfaceSpecifier$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2012,11 +1936,7 @@ export function objectExplicitInterfaceSpecifier$view(
 function objectParameterList$elements(this: Held): unknown {
 	return objectSlots(this, '_element', viewNode);
 }
-export function objectParameterList$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectParameterList$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ParameterList as const,
 		$link: route,
@@ -2027,8 +1947,8 @@ export function objectParameterList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2067,11 +1987,7 @@ function objectParameter$name(this: Held): unknown {
 function objectParameter$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectParameter$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectParameter$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Parameter as const,
 		$link: route,
@@ -2088,8 +2004,8 @@ export function objectParameter$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2119,11 +2035,7 @@ function objectParameterArray$type(this: Held): unknown {
 function objectParameterArray$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-export function objectParameterArray$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectParameterArray$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ParameterArray as const,
 		$link: route,
@@ -2136,8 +2048,8 @@ export function objectParameterArray$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2163,7 +2075,7 @@ function objectConstructorInitializer$argumentList(this: Held): unknown {
 }
 export function objectConstructorInitializer$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -2177,8 +2089,8 @@ export function objectConstructorInitializer$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2193,11 +2105,7 @@ export function objectConstructorInitializer$view(
 function objectArgumentList$arguments(this: Held): unknown {
 	return objectSlots(this, '_argument', viewNode);
 }
-export function objectArgumentList$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectArgumentList$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ArgumentList as const,
 		$link: route,
@@ -2208,8 +2116,8 @@ export function objectArgumentList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2230,11 +2138,7 @@ export function objectArgumentList$view(
 function objectTuplePattern$elements(this: Held): unknown {
 	return objectSlots(this, '_elements', viewNode);
 }
-export function objectTuplePattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTuplePattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TuplePattern as const,
 		$link: route,
@@ -2245,8 +2149,8 @@ export function objectTuplePattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2261,7 +2165,7 @@ export function objectTuplePattern$view(
 function objectBlock$statements(this: Held): unknown {
 	return objectSlots(this, '_statements', viewNode);
 }
-export function objectBlock$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+export function objectBlock$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Block as const,
 		$link: route,
@@ -2272,8 +2176,8 @@ export function objectBlock$view(data: NodeData, handle: EngineHandle | undefine
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2296,7 +2200,7 @@ function objectArrowExpressionClause$expression(this: Held): unknown {
 }
 export function objectArrowExpressionClause$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -2309,8 +2213,8 @@ export function objectArrowExpressionClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2328,11 +2232,7 @@ function objectVariableDeclaration$type(this: Held): unknown {
 function objectVariableDeclaration$declarators(this: Held): unknown {
 	return objectSlots(this, '_declarators', viewNode);
 }
-export function objectVariableDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectVariableDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.VariableDeclaration as const,
 		$link: route,
@@ -2344,8 +2244,8 @@ export function objectVariableDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2365,7 +2265,7 @@ function objectUsingVariableDeclaration$declarators(this: Held): unknown {
 }
 export function objectUsingVariableDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -2379,8 +2279,8 @@ export function objectUsingVariableDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2407,11 +2307,7 @@ function objectVariableDeclarator$bracketedArgumentList(this: Held): unknown {
 function objectVariableDeclarator$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectVariableDeclarator$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectVariableDeclarator$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.VariableDeclarator as const,
 		$link: route,
@@ -2424,8 +2320,8 @@ export function objectVariableDeclarator$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2450,7 +2346,7 @@ function objectUsingVariableDeclarator$expression(this: Held): unknown {
 }
 export function objectUsingVariableDeclarator$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -2464,8 +2360,8 @@ export function objectUsingVariableDeclarator$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2488,7 +2384,7 @@ function objectBracketedArgumentList$arguments(this: Held): unknown {
 }
 export function objectBracketedArgumentList$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -2533,8 +2429,8 @@ export function objectBracketedArgumentList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -2555,11 +2451,7 @@ function objectAliasQualifiedName$qualifier(this: Held): unknown {
 function objectAliasQualifiedName$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-export function objectAliasQualifiedName$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAliasQualifiedName$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AliasQualifiedName as const,
 		$link: route,
@@ -2571,8 +2463,8 @@ export function objectAliasQualifiedName$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2590,11 +2482,7 @@ function objectQualifiedName$qualifier(this: Held): unknown {
 function objectQualifiedName$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-export function objectQualifiedName$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectQualifiedName$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.QualifiedName as const,
 		$link: route,
@@ -2606,8 +2494,8 @@ export function objectQualifiedName$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2631,11 +2519,7 @@ function objectGenericName$typeArgumentList(this: Held): unknown {
 		true
 	);
 }
-export function objectGenericName$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectGenericName$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.GenericName as const,
 		$link: route,
@@ -2647,8 +2531,8 @@ export function objectGenericName$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2663,11 +2547,7 @@ export function objectGenericName$view(
 function objectTypeArgumentList$types(this: Held): unknown {
 	return objectSlots(this, '_types', viewNode);
 }
-export function objectTypeArgumentList$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTypeArgumentList$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TypeArgumentList as const,
 		$link: route,
@@ -2678,8 +2558,8 @@ export function objectTypeArgumentList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2712,11 +2592,7 @@ function objectArrayType$rank(this: Held): unknown {
 function objectArrayType$dimensions(this: Held): unknown {
 	return objectSlots(this, '_dimensions', viewNode);
 }
-export function objectArrayType$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectArrayType$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ArrayType as const,
 		$link: route,
@@ -2729,8 +2605,8 @@ export function objectArrayType$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2745,11 +2621,7 @@ export function objectArrayType$view(
 function objectArrayRankSpecifier$lengths(this: Held): unknown {
 	return objectSlots(this, '_lengths', viewNode);
 }
-export function objectArrayRankSpecifier$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectArrayRankSpecifier$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ArrayRankSpecifier as const,
 		$link: route,
@@ -2760,8 +2632,8 @@ export function objectArrayRankSpecifier$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2782,11 +2654,7 @@ export function objectArrayRankSpecifier$view(
 function objectNullableType$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectNullableType$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectNullableType$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.NullableType as const,
 		$link: route,
@@ -2797,8 +2665,8 @@ export function objectNullableType$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2813,11 +2681,7 @@ export function objectNullableType$view(
 function objectPointerType$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectPointerType$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPointerType$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PointerType as const,
 		$link: route,
@@ -2828,8 +2692,8 @@ export function objectPointerType$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2850,11 +2714,7 @@ function objectFunctionPointerType$parameters(this: Held): unknown {
 function objectFunctionPointerType$returnType(this: Held): unknown {
 	return objectSlot(this, '_return_type', viewNode);
 }
-export function objectFunctionPointerType$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectFunctionPointerType$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.FunctionPointerType as const,
 		$link: route,
@@ -2867,8 +2727,8 @@ export function objectFunctionPointerType$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2888,11 +2748,7 @@ export function objectFunctionPointerType$view(
 function objectCallingConvention$convention(this: Held): unknown {
 	return objectSlot(this, '_convention', viewNode);
 }
-export function objectCallingConvention$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCallingConvention$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CallingConvention as const,
 		$link: route,
@@ -2903,8 +2759,8 @@ export function objectCallingConvention$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2924,7 +2780,7 @@ function objectFunctionPointerParameter$type(this: Held): unknown {
 }
 export function objectFunctionPointerParameter$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -2938,8 +2794,8 @@ export function objectFunctionPointerParameter$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2957,7 +2813,7 @@ function objectRefType$readonly(this: Held): unknown {
 function objectRefType$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectRefType$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+export function objectRefType$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RefType as const,
 		$link: route,
@@ -2969,8 +2825,8 @@ export function objectRefType$view(data: NodeData, handle: EngineHandle | undefi
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -2985,11 +2841,7 @@ export function objectRefType$view(data: NodeData, handle: EngineHandle | undefi
 function objectScopedType$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectScopedType$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectScopedType$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ScopedType as const,
 		$link: route,
@@ -3000,8 +2852,8 @@ export function objectScopedType$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3016,11 +2868,7 @@ export function objectScopedType$view(
 function objectTupleType$elements(this: Held): unknown {
 	return objectSlots(this, '_elements', viewNode);
 }
-export function objectTupleType$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTupleType$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TupleType as const,
 		$link: route,
@@ -3031,8 +2879,8 @@ export function objectTupleType$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3050,11 +2898,7 @@ function objectTupleElement$type(this: Held): unknown {
 function objectTupleElement$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-export function objectTupleElement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTupleElement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TupleElement as const,
 		$link: route,
@@ -3066,8 +2910,8 @@ export function objectTupleElement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3091,11 +2935,7 @@ function objectCheckedStatement$block(this: Held): unknown {
 		true
 	);
 }
-export function objectCheckedStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCheckedStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CheckedStatement as const,
 		$link: route,
@@ -3107,8 +2947,8 @@ export function objectCheckedStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3126,11 +2966,7 @@ function objectDoStatement$body(this: Held): unknown {
 function objectDoStatement$condition(this: Held): unknown {
 	return objectSlot(this, '_condition', viewNode);
 }
-export function objectDoStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectDoStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.DoStatement as const,
 		$link: route,
@@ -3142,8 +2978,8 @@ export function objectDoStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3158,11 +2994,7 @@ export function objectDoStatement$view(
 function objectExpressionStatement$expressionStatementExpression(this: Held): unknown {
 	return objectSlot(this, '_expression_statement_expression', viewNode);
 }
-export function objectExpressionStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectExpressionStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ExpressionStatement as const,
 		$link: route,
@@ -3173,8 +3005,8 @@ export function objectExpressionStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3192,11 +3024,7 @@ function objectFixedStatement$declaration(this: Held): unknown {
 function objectFixedStatement$statement(this: Held): unknown {
 	return objectSlot(this, '_statement', viewNode);
 }
-export function objectFixedStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectFixedStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.FixedStatement as const,
 		$link: route,
@@ -3208,8 +3036,8 @@ export function objectFixedStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3233,11 +3061,7 @@ function objectForStatement$increments(this: Held): unknown {
 function objectForStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectForStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectForStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ForStatement as const,
 		$link: route,
@@ -3251,8 +3075,8 @@ export function objectForStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3273,11 +3097,7 @@ export function objectForStatement$view(
 function objectReturnStatement$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectReturnStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectReturnStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ReturnStatement as const,
 		$link: route,
@@ -3288,8 +3108,8 @@ export function objectReturnStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3313,11 +3133,7 @@ function objectLockStatement$value(this: Held): unknown {
 function objectLockStatement$statement(this: Held): unknown {
 	return objectSlot(this, '_statement', viewNode);
 }
-export function objectLockStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectLockStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.LockStatement as const,
 		$link: route,
@@ -3329,8 +3145,8 @@ export function objectLockStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3345,11 +3161,7 @@ export function objectLockStatement$view(
 function objectSwitchBody$cases(this: Held): unknown {
 	return objectSlots(this, '_cases', viewNode);
 }
-export function objectSwitchBody$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSwitchBody$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SwitchBody as const,
 		$link: route,
@@ -3360,8 +3172,8 @@ export function objectSwitchBody$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3382,11 +3194,7 @@ export function objectSwitchBody$view(
 function objectThrowStatement$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectThrowStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectThrowStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ThrowStatement as const,
 		$link: route,
@@ -3397,8 +3205,8 @@ export function objectThrowStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3431,11 +3239,7 @@ function objectTryStatement$handlers(this: Held): unknown {
 function objectTryStatement$finallyClause(this: Held): unknown {
 	return objectSlot(this, '_finally_clause', viewNode);
 }
-export function objectTryStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTryStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TryStatement as const,
 		$link: route,
@@ -3448,8 +3252,8 @@ export function objectTryStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3482,11 +3286,7 @@ function objectCatchClause$body(this: Held): unknown {
 		true
 	);
 }
-export function objectCatchClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCatchClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CatchClause as const,
 		$link: route,
@@ -3499,8 +3299,8 @@ export function objectCatchClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3518,11 +3318,7 @@ function objectCatchDeclaration$type(this: Held): unknown {
 function objectCatchDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-export function objectCatchDeclaration$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCatchDeclaration$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CatchDeclaration as const,
 		$link: route,
@@ -3534,8 +3330,8 @@ export function objectCatchDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3550,11 +3346,7 @@ export function objectCatchDeclaration$view(
 function objectCatchFilterClause$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectCatchFilterClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCatchFilterClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CatchFilterClause as const,
 		$link: route,
@@ -3565,8 +3357,8 @@ export function objectCatchFilterClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3587,11 +3379,7 @@ function objectFinallyClause$block(this: Held): unknown {
 		true
 	);
 }
-export function objectFinallyClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectFinallyClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.FinallyClause as const,
 		$link: route,
@@ -3602,8 +3390,8 @@ export function objectFinallyClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3624,11 +3412,7 @@ function objectUnsafeStatement$block(this: Held): unknown {
 		true
 	);
 }
-export function objectUnsafeStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectUnsafeStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.UnsafeStatement as const,
 		$link: route,
@@ -3639,8 +3423,8 @@ export function objectUnsafeStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3661,11 +3445,7 @@ function objectUsingStatement$resources(this: Held): unknown {
 function objectUsingStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectUsingStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectUsingStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.UsingStatement as const,
 		$link: route,
@@ -3678,8 +3458,8 @@ export function objectUsingStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3703,11 +3483,7 @@ function objectForeachStatement$iterable(this: Held): unknown {
 function objectForeachStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectForeachStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectForeachStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ForeachStatement as const,
 		$link: route,
@@ -3721,8 +3497,8 @@ export function objectForeachStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3746,11 +3522,7 @@ function objectLabeledStatement$label(this: Held): unknown {
 function objectLabeledStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectLabeledStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectLabeledStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.LabeledStatement as const,
 		$link: route,
@@ -3762,8 +3534,8 @@ export function objectLabeledStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3784,11 +3556,7 @@ function objectIfStatement$consequence(this: Held): unknown {
 function objectIfStatement$alternative(this: Held): unknown {
 	return objectSlot(this, '_alternative', viewNode);
 }
-export function objectIfStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectIfStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.IfStatement as const,
 		$link: route,
@@ -3801,8 +3569,8 @@ export function objectIfStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3825,11 +3593,7 @@ function objectWhileStatement$condition(this: Held): unknown {
 function objectWhileStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectWhileStatement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectWhileStatement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.WhileStatement as const,
 		$link: route,
@@ -3841,8 +3605,8 @@ export function objectWhileStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3868,7 +3632,7 @@ function objectLocalDeclarationStatement$variableDeclaration(this: Held): unknow
 }
 export function objectLocalDeclarationStatement$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -3884,8 +3648,8 @@ export function objectLocalDeclarationStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3941,7 +3705,7 @@ function objectLocalFunctionStatement$body(this: Held): unknown {
 }
 export function objectLocalFunctionStatement$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -3961,8 +3725,8 @@ export function objectLocalFunctionStatement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -3992,7 +3756,7 @@ function objectParenthesizedPatternWithDesignation$variableDesignation(this: Hel
 }
 export function objectParenthesizedPatternWithDesignation$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -4006,8 +3770,8 @@ export function objectParenthesizedPatternWithDesignation$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4022,11 +3786,7 @@ export function objectParenthesizedPatternWithDesignation$view(
 function objectConstantPattern$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectConstantPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectConstantPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ConstantPattern as const,
 		$link: route,
@@ -4037,8 +3797,8 @@ export function objectConstantPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4055,7 +3815,7 @@ function objectParenthesizedPattern$pattern(this: Held): unknown {
 }
 export function objectParenthesizedPattern$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -4068,8 +3828,8 @@ export function objectParenthesizedPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4084,11 +3844,7 @@ export function objectParenthesizedPattern$view(
 function objectVarPattern$variableDesignation(this: Held): unknown {
 	return objectSlot(this, '_variable_designation', viewNode);
 }
-export function objectVarPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectVarPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.VarPattern as const,
 		$link: route,
@@ -4099,8 +3855,8 @@ export function objectVarPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4115,11 +3871,7 @@ export function objectVarPattern$view(
 function objectTypePattern$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectTypePattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTypePattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TypePattern as const,
 		$link: route,
@@ -4130,8 +3882,8 @@ export function objectTypePattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4155,11 +3907,7 @@ function objectListPattern$name(this: Held): unknown {
 		false
 	);
 }
-export function objectListPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectListPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ListPattern as const,
 		$link: route,
@@ -4171,8 +3919,8 @@ export function objectListPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4202,11 +3950,7 @@ function objectRecursivePattern$propertyPatternClause(this: Held): unknown {
 function objectRecursivePattern$variableDesignation(this: Held): unknown {
 	return objectSlot(this, '_variable_designation', viewNode);
 }
-export function objectRecursivePattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRecursivePattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RecursivePattern as const,
 		$link: route,
@@ -4220,8 +3964,8 @@ export function objectRecursivePattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4244,7 +3988,7 @@ function objectPositionalPatternClause$subpatterns(this: Held): unknown {
 }
 export function objectPositionalPatternClause$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -4257,8 +4001,8 @@ export function objectPositionalPatternClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4292,7 +4036,7 @@ const objectPropertyPatternClause$wrapper: ListViewWrapper = {
 };
 export function objectPropertyPatternClause$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -4337,8 +4081,8 @@ export function objectPropertyPatternClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -4365,11 +4109,7 @@ function objectSubpattern$member(this: Held): unknown {
 function objectSubpattern$pattern(this: Held): unknown {
 	return objectSlot(this, '_pattern', viewNode);
 }
-export function objectSubpattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSubpattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Subpattern as const,
 		$link: route,
@@ -4381,8 +4121,8 @@ export function objectSubpattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4400,11 +4140,7 @@ function objectRelationalPattern$operator(this: Held): unknown {
 function objectRelationalPattern$right(this: Held): unknown {
 	return objectSlot(this, '_right', viewNode);
 }
-export function objectRelationalPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRelationalPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RelationalPattern as const,
 		$link: route,
@@ -4416,8 +4152,8 @@ export function objectRelationalPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4432,11 +4168,7 @@ export function objectRelationalPattern$view(
 function objectNegatedPattern$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-export function objectNegatedPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectNegatedPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.NegatedPattern as const,
 		$link: route,
@@ -4447,8 +4179,8 @@ export function objectNegatedPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4463,11 +4195,7 @@ export function objectNegatedPattern$view(
 function objectAndPattern$patterns(this: Held): unknown {
 	return objectSlots(this, '_patterns', viewNode);
 }
-export function objectAndPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAndPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AndPattern as const,
 		$link: route,
@@ -4478,8 +4206,8 @@ export function objectAndPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4494,11 +4222,7 @@ export function objectAndPattern$view(
 function objectOrPattern$patterns(this: Held): unknown {
 	return objectSlots(this, '_patterns', viewNode);
 }
-export function objectOrPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectOrPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.OrPattern as const,
 		$link: route,
@@ -4509,8 +4233,8 @@ export function objectOrPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4528,11 +4252,7 @@ function objectDeclarationPattern$type(this: Held): unknown {
 function objectDeclarationPattern$variableDesignation(this: Held): unknown {
 	return objectSlot(this, '_variable_designation', viewNode);
 }
-export function objectDeclarationPattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectDeclarationPattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.DeclarationPattern as const,
 		$link: route,
@@ -4544,8 +4264,8 @@ export function objectDeclarationPattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4560,11 +4280,7 @@ export function objectDeclarationPattern$view(
 function objectVariableDesignation$content(this: Held): unknown {
 	return objectSlot(this, '_content', viewNode);
 }
-export function objectVariableDesignation$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectVariableDesignation$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.VariableDesignation as const,
 		$link: route,
@@ -4575,8 +4291,8 @@ export function objectVariableDesignation$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4593,7 +4309,7 @@ function objectParenthesizedVariableDesignation$elements(this: Held): unknown {
 }
 export function objectParenthesizedVariableDesignation$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -4606,8 +4322,8 @@ export function objectParenthesizedVariableDesignation$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4636,7 +4352,7 @@ function objectAssignmentExpression$right(this: Held): unknown {
 }
 export function objectAssignmentExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -4651,8 +4367,8 @@ export function objectAssignmentExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4673,11 +4389,7 @@ function objectBinaryExpression$operator(this: Held): unknown {
 function objectBinaryExpression$right(this: Held): unknown {
 	return objectSlot(this, '_right', viewNode);
 }
-export function objectBinaryExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectBinaryExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.BinaryExpression as const,
 		$link: route,
@@ -4690,8 +4402,8 @@ export function objectBinaryExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4708,7 +4420,7 @@ function objectPointerIndirectionExpression$expression(this: Held): unknown {
 }
 export function objectPointerIndirectionExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -4721,8 +4433,8 @@ export function objectPointerIndirectionExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4743,11 +4455,7 @@ function objectQueryExpression$body(this: Held): unknown {
 function objectQueryExpression$continuations(this: Held): unknown {
 	return objectSlots(this, '_continuations', viewNode);
 }
-export function objectQueryExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectQueryExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.QueryExpression as const,
 		$link: route,
@@ -4760,8 +4468,8 @@ export function objectQueryExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4782,11 +4490,7 @@ function objectFromClause$target(this: Held): unknown {
 function objectFromClause$iterable(this: Held): unknown {
 	return objectSlot(this, '_iterable', viewNode);
 }
-export function objectFromClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectFromClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.FromClause as const,
 		$link: route,
@@ -4799,8 +4503,8 @@ export function objectFromClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4830,11 +4534,7 @@ function objectJoinClause$right(this: Held): unknown {
 function objectJoinClause$joinIntoClause(this: Held): unknown {
 	return objectSlot(this, '_join_into_clause', viewNode);
 }
-export function objectJoinClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectJoinClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.JoinClause as const,
 		$link: route,
@@ -4850,8 +4550,8 @@ export function objectJoinClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4874,11 +4574,7 @@ export function objectJoinClause$view(
 function objectJoinIntoClause$identifier(this: Held): unknown {
 	return objectSlot(this, '_identifier', viewNode);
 }
-export function objectJoinIntoClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectJoinIntoClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.JoinIntoClause as const,
 		$link: route,
@@ -4889,8 +4585,8 @@ export function objectJoinIntoClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4908,11 +4604,7 @@ function objectLetClause$name(this: Held): unknown {
 function objectLetClause$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-export function objectLetClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectLetClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.LetClause as const,
 		$link: route,
@@ -4924,8 +4616,8 @@ export function objectLetClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4940,11 +4632,7 @@ export function objectLetClause$view(
 function objectOrderByClause$orderings(this: Held): unknown {
 	return objectSlots(this, '_orderings', viewNode);
 }
-export function objectOrderByClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectOrderByClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.OrderByClause as const,
 		$link: route,
@@ -4955,8 +4643,8 @@ export function objectOrderByClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -4971,11 +4659,7 @@ export function objectOrderByClause$view(
 function objectWhereClause$condition(this: Held): unknown {
 	return objectSlot(this, '_condition', viewNode);
 }
-export function objectWhereClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectWhereClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.WhereClause as const,
 		$link: route,
@@ -4986,8 +4670,8 @@ export function objectWhereClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5005,11 +4689,7 @@ function objectGroupClause$body(this: Held): unknown {
 function objectGroupClause$key(this: Held): unknown {
 	return objectSlot(this, '_key', viewNode);
 }
-export function objectGroupClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectGroupClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.GroupClause as const,
 		$link: route,
@@ -5021,8 +4701,8 @@ export function objectGroupClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5037,11 +4717,7 @@ export function objectGroupClause$view(
 function objectSelectClause$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectSelectClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSelectClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SelectClause as const,
 		$link: route,
@@ -5052,8 +4728,8 @@ export function objectSelectClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5076,7 +4752,7 @@ function objectConditionalExpression$alternative(this: Held): unknown {
 }
 export function objectConditionalExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5091,8 +4767,8 @@ export function objectConditionalExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5115,11 +4791,7 @@ function objectAsExpression$expression(this: Held): unknown {
 function objectAsExpression$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectAsExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAsExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AsExpression as const,
 		$link: route,
@@ -5131,8 +4803,8 @@ export function objectAsExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5150,11 +4822,7 @@ function objectIsExpression$left(this: Held): unknown {
 function objectIsExpression$right(this: Held): unknown {
 	return objectSlot(this, '_right', viewNode);
 }
-export function objectIsExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectIsExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.IsExpression as const,
 		$link: route,
@@ -5166,8 +4834,8 @@ export function objectIsExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5185,11 +4853,7 @@ function objectCastExpression$type(this: Held): unknown {
 function objectCastExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectCastExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCastExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CastExpression as const,
 		$link: route,
@@ -5201,8 +4865,8 @@ export function objectCastExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5220,11 +4884,7 @@ function objectCheckedExpression$operator(this: Held): unknown {
 function objectCheckedExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectCheckedExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCheckedExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CheckedExpression as const,
 		$link: route,
@@ -5236,8 +4896,8 @@ export function objectCheckedExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5263,7 +4923,7 @@ function objectInvocationExpression$arguments(this: Held): unknown {
 }
 export function objectInvocationExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5277,8 +4937,8 @@ export function objectInvocationExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5302,11 +4962,7 @@ function objectSwitchExpression$switchExpressionArms(this: Held): unknown {
 		true
 	);
 }
-export function objectSwitchExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSwitchExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SwitchExpression as const,
 		$link: route,
@@ -5318,8 +4974,8 @@ export function objectSwitchExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5346,11 +5002,7 @@ function objectSwitchExpressionArm$whenClause(this: Held): unknown {
 function objectSwitchExpressionArm$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-export function objectSwitchExpressionArm$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSwitchExpressionArm$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SwitchExpressionArm as const,
 		$link: route,
@@ -5363,8 +5015,8 @@ export function objectSwitchExpressionArm$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5379,11 +5031,7 @@ export function objectSwitchExpressionArm$view(
 function objectWhenClause$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectWhenClause$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectWhenClause$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.WhenClause as const,
 		$link: route,
@@ -5394,8 +5042,8 @@ export function objectWhenClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5410,11 +5058,7 @@ export function objectWhenClause$view(
 function objectAwaitExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectAwaitExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAwaitExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AwaitExpression as const,
 		$link: route,
@@ -5425,8 +5069,8 @@ export function objectAwaitExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5441,11 +5085,7 @@ export function objectAwaitExpression$view(
 function objectThrowExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectThrowExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectThrowExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ThrowExpression as const,
 		$link: route,
@@ -5456,8 +5096,8 @@ export function objectThrowExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5483,7 +5123,7 @@ function objectElementAccessExpression$subscript(this: Held): unknown {
 }
 export function objectElementAccessExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5497,8 +5137,8 @@ export function objectElementAccessExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5531,11 +5171,7 @@ function objectInterpolation$formatSpec(this: Held): unknown {
 function objectInterpolation$interpolationCloseBrace(this: Held): unknown {
 	return objectSlot(this, '_interpolation_close_brace', viewNode);
 }
-export function objectInterpolation$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectInterpolation$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Interpolation as const,
 		$link: route,
@@ -5551,8 +5187,8 @@ export function objectInterpolation$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5576,7 +5212,7 @@ function objectInterpolationAlignmentClause$expression(this: Held): unknown {
 }
 export function objectInterpolationAlignmentClause$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5589,8 +5225,8 @@ export function objectInterpolationAlignmentClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5607,7 +5243,7 @@ function objectInterpolationFormatClause$elements(this: Held): unknown {
 }
 export function objectInterpolationFormatClause$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5620,8 +5256,8 @@ export function objectInterpolationFormatClause$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5644,7 +5280,7 @@ function objectMemberAccessExpression$property(this: Held): unknown {
 }
 export function objectMemberAccessExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5659,8 +5295,8 @@ export function objectMemberAccessExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5677,7 +5313,7 @@ function objectMemberBindingExpression$name(this: Held): unknown {
 }
 export function objectMemberBindingExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5690,8 +5326,8 @@ export function objectMemberBindingExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5714,7 +5350,7 @@ function objectObjectCreationExpression$initializer(this: Held): unknown {
 }
 export function objectObjectCreationExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5729,8 +5365,8 @@ export function objectObjectCreationExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5747,7 +5383,7 @@ function objectParenthesizedExpression$expression(this: Held): unknown {
 }
 export function objectParenthesizedExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5760,8 +5396,8 @@ export function objectParenthesizedExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5778,7 +5414,7 @@ function objectParenthesizedLvalueExpression$lvalueExpression(this: Held): unkno
 }
 export function objectParenthesizedLvalueExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5791,8 +5427,8 @@ export function objectParenthesizedLvalueExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5822,11 +5458,7 @@ function objectLambdaExpression$parameters(this: Held): unknown {
 function objectLambdaExpression$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectLambdaExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectLambdaExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.LambdaExpression as const,
 		$link: route,
@@ -5842,8 +5474,8 @@ export function objectLambdaExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5871,7 +5503,7 @@ function objectArrayCreationExpression$initializerExpression(this: Held): unknow
 }
 export function objectArrayCreationExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5885,8 +5517,8 @@ export function objectArrayCreationExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5918,7 +5550,7 @@ function objectAnonymousMethodExpression$block(this: Held): unknown {
 }
 export function objectAnonymousMethodExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -5934,8 +5566,8 @@ export function objectAnonymousMethodExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -5964,7 +5596,7 @@ function objectAnonymousObjectCreationExpression$anonymousObjectMemberDeclarator
 }
 export function objectAnonymousObjectCreationExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -6009,8 +5641,8 @@ export function objectAnonymousObjectCreationExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -6053,7 +5685,7 @@ function objectImplicitArrayCreationExpression$initializerExpression(this: Held)
 }
 export function objectImplicitArrayCreationExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -6067,8 +5699,8 @@ export function objectImplicitArrayCreationExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6094,7 +5726,7 @@ function objectImplicitObjectCreationExpression$initializerExpression(this: Held
 }
 export function objectImplicitObjectCreationExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -6108,8 +5740,8 @@ export function objectImplicitObjectCreationExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6138,7 +5770,7 @@ function objectImplicitStackallocExpression$initializerExpression(this: Held): u
 }
 export function objectImplicitStackallocExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -6151,8 +5783,8 @@ export function objectImplicitStackallocExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6180,7 +5812,7 @@ function objectCollectionExpression$listRead(this: { readonly collectionElements
 }
 export function objectCollectionExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -6225,8 +5857,8 @@ export function objectCollectionExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -6250,11 +5882,7 @@ export function objectCollectionExpression$view(
 function objectCollectionElement$content(this: Held): unknown {
 	return objectSlot(this, '_content', viewNode);
 }
-export function objectCollectionElement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCollectionElement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CollectionElement as const,
 		$link: route,
@@ -6265,8 +5893,8 @@ export function objectCollectionElement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6281,11 +5909,7 @@ export function objectCollectionElement$view(
 function objectExpressionElement$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectExpressionElement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectExpressionElement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ExpressionElement as const,
 		$link: route,
@@ -6296,8 +5920,8 @@ export function objectExpressionElement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6312,11 +5936,7 @@ export function objectExpressionElement$view(
 function objectSpreadElement$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectSpreadElement$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSpreadElement$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SpreadElement as const,
 		$link: route,
@@ -6327,8 +5947,8 @@ export function objectSpreadElement$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6351,7 +5971,7 @@ function objectInitializerExpression$expressions(this: Held): unknown {
 }
 export function objectInitializerExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -6396,8 +6016,8 @@ export function objectInitializerExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -6426,7 +6046,7 @@ function objectDeclarationExpression$name(this: Held): unknown {
 }
 export function objectDeclarationExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -6440,8 +6060,8 @@ export function objectDeclarationExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6456,11 +6076,7 @@ export function objectDeclarationExpression$view(
 function objectDefaultExpression$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectDefaultExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectDefaultExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.DefaultExpression as const,
 		$link: route,
@@ -6471,8 +6087,8 @@ export function objectDefaultExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6496,11 +6112,7 @@ function objectWithExpression$withInitializers(this: Held): unknown {
 		true
 	);
 }
-export function objectWithExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectWithExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.WithExpression as const,
 		$link: route,
@@ -6512,8 +6124,8 @@ export function objectWithExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6531,11 +6143,7 @@ function objectWithInitializer$name(this: Held): unknown {
 function objectWithInitializer$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-export function objectWithInitializer$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectWithInitializer$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.WithInitializer as const,
 		$link: route,
@@ -6547,8 +6155,8 @@ export function objectWithInitializer$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6563,11 +6171,7 @@ export function objectWithInitializer$view(
 function objectSizeofExpression$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-export function objectSizeofExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSizeofExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SizeofExpression as const,
 		$link: route,
@@ -6578,8 +6182,8 @@ export function objectSizeofExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6594,11 +6198,7 @@ export function objectSizeofExpression$view(
 function objectTypeofExpression$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectTypeofExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTypeofExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TypeofExpression as const,
 		$link: route,
@@ -6609,8 +6209,8 @@ export function objectTypeofExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6625,11 +6225,7 @@ export function objectTypeofExpression$view(
 function objectMakerefExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectMakerefExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectMakerefExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.MakerefExpression as const,
 		$link: route,
@@ -6640,8 +6236,8 @@ export function objectMakerefExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6656,11 +6252,7 @@ export function objectMakerefExpression$view(
 function objectRefExpression$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-export function objectRefExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRefExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RefExpression as const,
 		$link: route,
@@ -6671,8 +6263,8 @@ export function objectRefExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6687,11 +6279,7 @@ export function objectRefExpression$view(
 function objectReftypeExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectReftypeExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectReftypeExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ReftypeExpression as const,
 		$link: route,
@@ -6702,8 +6290,8 @@ export function objectReftypeExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6721,11 +6309,7 @@ function objectRefvalueExpression$value(this: Held): unknown {
 function objectRefvalueExpression$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-export function objectRefvalueExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRefvalueExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RefvalueExpression as const,
 		$link: route,
@@ -6737,8 +6321,8 @@ export function objectRefvalueExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6758,7 +6342,7 @@ function objectStackallocExpression$initializerExpression(this: Held): unknown {
 }
 export function objectStackallocExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -6772,8 +6356,8 @@ export function objectStackallocExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6791,11 +6375,7 @@ function objectRangeExpression$start(this: Held): unknown {
 function objectRangeExpression$end(this: Held): unknown {
 	return objectSlot(this, '_end', viewNode);
 }
-export function objectRangeExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRangeExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RangeExpression as const,
 		$link: route,
@@ -6807,8 +6387,8 @@ export function objectRangeExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6823,11 +6403,7 @@ export function objectRangeExpression$view(
 function objectTupleExpression$elements(this: Held): unknown {
 	return objectSlots(this, '_elements', viewNode);
 }
-export function objectTupleExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectTupleExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.TupleExpression as const,
 		$link: route,
@@ -6838,8 +6414,8 @@ export function objectTupleExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6857,11 +6433,7 @@ function objectStringLiteral$elements(this: Held): unknown {
 function objectStringLiteral$stringLiteralEncoding(this: Held): unknown {
 	return objectSlot(this, '_string_literal_encoding', viewNode);
 }
-export function objectStringLiteral$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectStringLiteral$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.StringLiteral as const,
 		$link: route,
@@ -6873,8 +6445,8 @@ export function objectStringLiteral$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6891,7 +6463,7 @@ function objectStringLiteralEncoding$suffix(this: Held): unknown {
 }
 export function objectStringLiteralEncoding$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -6905,8 +6477,8 @@ export function objectStringLiteralEncoding$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6930,11 +6502,7 @@ function objectRawStringLiteral$rawStringEnd(this: Held): unknown {
 function objectRawStringLiteral$rawStringLiteralText(this: Held): unknown {
 	return objectSlot(this, '_raw_string_literal_text', viewNode);
 }
-export function objectRawStringLiteral$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRawStringLiteral$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RawStringLiteral as const,
 		$link: route,
@@ -6949,8 +6517,8 @@ export function objectRawStringLiteral$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -6973,7 +6541,7 @@ function objectRawStringLiteralText$suffix(this: Held): unknown {
 }
 export function objectRawStringLiteralText$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -6987,8 +6555,8 @@ export function objectRawStringLiteralText$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7012,11 +6580,7 @@ function objectPreprocIf$declarations(this: Held): unknown {
 function objectPreprocIf$alternative(this: Held): unknown {
 	return objectSlot(this, '_alternative', viewNode);
 }
-export function objectPreprocIf$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocIf$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocIf as const,
 		$link: route,
@@ -7030,8 +6594,8 @@ export function objectPreprocIf$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7052,11 +6616,7 @@ export function objectPreprocIf$view(
 function objectPreprocElse$declarations(this: Held): unknown {
 	return objectSlots(this, '_declarations', viewNode);
 }
-export function objectPreprocElse$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocElse$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocElse as const,
 		$link: route,
@@ -7067,8 +6627,8 @@ export function objectPreprocElse$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7092,11 +6652,7 @@ function objectPreprocElif$declarations(this: Held): unknown {
 function objectPreprocElif$alternative(this: Held): unknown {
 	return objectSlot(this, '_alternative', viewNode);
 }
-export function objectPreprocElif$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocElif$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocElif as const,
 		$link: route,
@@ -7110,8 +6666,8 @@ export function objectPreprocElif$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7141,11 +6697,7 @@ function objectPreprocIfInTopLevel$elements(this: Held): unknown {
 function objectPreprocIfInTopLevel$alternative(this: Held): unknown {
 	return objectSlot(this, '_alternative', viewNode);
 }
-export function objectPreprocIfInTopLevel$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocIfInTopLevel$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocIfInTopLevel as const,
 		$link: route,
@@ -7159,8 +6711,8 @@ export function objectPreprocIfInTopLevel$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7183,7 +6735,7 @@ function objectPreprocElseInTopLevel$elements(this: Held): unknown {
 }
 export function objectPreprocElseInTopLevel$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7196,8 +6748,8 @@ export function objectPreprocElseInTopLevel$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7223,7 +6775,7 @@ function objectPreprocElifInTopLevel$alternative(this: Held): unknown {
 }
 export function objectPreprocElifInTopLevel$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7239,8 +6791,8 @@ export function objectPreprocElifInTopLevel$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7272,7 +6824,7 @@ function objectPreprocIfInExpression$alternative(this: Held): unknown {
 }
 export function objectPreprocIfInExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7288,8 +6840,8 @@ export function objectPreprocIfInExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7312,7 +6864,7 @@ function objectPreprocElseInExpression$expression(this: Held): unknown {
 }
 export function objectPreprocElseInExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7325,8 +6877,8 @@ export function objectPreprocElseInExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7352,7 +6904,7 @@ function objectPreprocElifInExpression$alternative(this: Held): unknown {
 }
 export function objectPreprocElifInExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7368,8 +6920,8 @@ export function objectPreprocElifInExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7401,7 +6953,7 @@ function objectPreprocIfInEnumMemberDeclaration$alternative(this: Held): unknown
 }
 export function objectPreprocIfInEnumMemberDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7417,8 +6969,8 @@ export function objectPreprocIfInEnumMemberDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7441,7 +6993,7 @@ function objectPreprocElseInEnumMemberDeclaration$enumMemberDeclaration(this: He
 }
 export function objectPreprocElseInEnumMemberDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7454,8 +7006,8 @@ export function objectPreprocElseInEnumMemberDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7481,7 +7033,7 @@ function objectPreprocElifInEnumMemberDeclaration$alternative(this: Held): unkno
 }
 export function objectPreprocElifInEnumMemberDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7497,8 +7049,8 @@ export function objectPreprocElifInEnumMemberDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7530,7 +7082,7 @@ function objectPreprocIfInAttributeList$alternative(this: Held): unknown {
 }
 export function objectPreprocIfInAttributeList$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7546,8 +7098,8 @@ export function objectPreprocIfInAttributeList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7570,7 +7122,7 @@ function objectPreprocElseInAttributeList$attributeList(this: Held): unknown {
 }
 export function objectPreprocElseInAttributeList$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7583,8 +7135,8 @@ export function objectPreprocElseInAttributeList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7610,7 +7162,7 @@ function objectPreprocElifInAttributeList$alternative(this: Held): unknown {
 }
 export function objectPreprocElifInAttributeList$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7626,8 +7178,8 @@ export function objectPreprocElifInAttributeList$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7650,7 +7202,7 @@ function objectPreprocParenthesizedExpression$preprocExpression(this: Held): unk
 }
 export function objectPreprocParenthesizedExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7663,8 +7215,8 @@ export function objectPreprocParenthesizedExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7679,11 +7231,7 @@ export function objectPreprocParenthesizedExpression$view(
 function objectUnaryExpression$argument(this: Held): unknown {
 	return objectSlot(this, '_argument', viewNode);
 }
-export function objectUnaryExpression$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectUnaryExpression$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.UnaryExpression as const,
 		$link: route,
@@ -7694,8 +7242,8 @@ export function objectUnaryExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7718,7 +7266,7 @@ function objectPreprocBinaryExpression$right(this: Held): unknown {
 }
 export function objectPreprocBinaryExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -7733,8 +7281,8 @@ export function objectPreprocBinaryExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7752,11 +7300,7 @@ function objectPreprocRegion$content(this: Held): unknown {
 function objectPreprocRegion$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocRegion$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocRegion$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocRegion as const,
 		$link: route,
@@ -7767,8 +7311,8 @@ export function objectPreprocRegion$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7786,11 +7330,7 @@ function objectPreprocEndregion$content(this: Held): unknown {
 function objectPreprocEndregion$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocEndregion$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocEndregion$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocEndregion as const,
 		$link: route,
@@ -7801,8 +7341,8 @@ export function objectPreprocEndregion$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7820,11 +7360,7 @@ function objectPreprocLine$content(this: Held): unknown {
 function objectPreprocLine$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocLine$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocLine$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocLine as const,
 		$link: route,
@@ -7835,8 +7371,8 @@ export function objectPreprocLine$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7854,11 +7390,7 @@ function objectPreprocPragma$content(this: Held): unknown {
 function objectPreprocPragma$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocPragma$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocPragma$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocPragma as const,
 		$link: route,
@@ -7869,8 +7401,8 @@ export function objectPreprocPragma$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7891,11 +7423,7 @@ function objectPreprocNullable$target(this: Held): unknown {
 function objectPreprocNullable$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocNullable$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocNullable$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocNullable as const,
 		$link: route,
@@ -7907,8 +7435,8 @@ export function objectPreprocNullable$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7926,11 +7454,7 @@ function objectPreprocError$preprocArg(this: Held): unknown {
 function objectPreprocError$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocError$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocError$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocError as const,
 		$link: route,
@@ -7941,8 +7465,8 @@ export function objectPreprocError$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7960,11 +7484,7 @@ function objectPreprocWarning$preprocArg(this: Held): unknown {
 function objectPreprocWarning$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocWarning$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocWarning$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocWarning as const,
 		$link: route,
@@ -7975,8 +7495,8 @@ export function objectPreprocWarning$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -7994,11 +7514,7 @@ function objectPreprocDefine$preprocArg(this: Held): unknown {
 function objectPreprocDefine$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocDefine$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocDefine$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocDefine as const,
 		$link: route,
@@ -8009,8 +7525,8 @@ export function objectPreprocDefine$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8028,11 +7544,7 @@ function objectPreprocUndef$preprocArg(this: Held): unknown {
 function objectPreprocUndef$preprocIfText2(this: Held): unknown {
 	return objectSlot(this, '_preproc_if_text2', viewNode);
 }
-export function objectPreprocUndef$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocUndef$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocUndef as const,
 		$link: route,
@@ -8043,8 +7555,8 @@ export function objectPreprocUndef$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8059,11 +7571,7 @@ export function objectPreprocUndef$view(
 function objectShebangDirective$content(this: Held): unknown {
 	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
-export function objectShebangDirective$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectShebangDirective$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ShebangDirective as const,
 		$link: route,
@@ -8075,8 +7583,8 @@ export function objectShebangDirective$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8091,11 +7599,7 @@ export function objectShebangDirective$view(
 function objectCommentArm1$content(this: Held): unknown {
 	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
-export function objectCommentArm1$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCommentArm1$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CommentArm1 as const,
 		$link: route,
@@ -8106,8 +7610,8 @@ export function objectCommentArm1$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8122,11 +7626,7 @@ export function objectCommentArm1$view(
 function objectCommentArm2$content(this: Held): unknown {
 	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
-export function objectCommentArm2$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectCommentArm2$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.CommentArm2 as const,
 		$link: route,
@@ -8137,8 +7637,8 @@ export function objectCommentArm2$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8158,7 +7658,7 @@ function objectEnumMemberDeclarationListElements$listRead(this: object): readonl
 }
 export function objectEnumMemberDeclarationListElements$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8202,8 +7702,8 @@ export function objectEnumMemberDeclarationListElements$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8227,7 +7727,7 @@ function objectArguments$listRead(this: object): readonly unknown[] {
 }
 export function objectArguments$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8271,8 +7771,8 @@ export function objectArguments$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8296,7 +7796,7 @@ function objectListPatternElements$listRead(this: object): readonly unknown[] {
 }
 export function objectListPatternElements$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8340,8 +7840,8 @@ export function objectListPatternElements$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8370,7 +7870,7 @@ function objectSubpatterns$listRead(this: object): readonly unknown[] {
 }
 export function objectSubpatterns$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown,
 	contents?: unknown
@@ -8415,8 +7915,8 @@ export function objectSubpatterns$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8440,7 +7940,7 @@ function objectSwitchExpressionArms$listRead(this: object): readonly unknown[] {
 }
 export function objectSwitchExpressionArms$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8484,8 +7984,8 @@ export function objectSwitchExpressionArms$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8509,7 +8009,7 @@ function objectAnonymousObjectMemberDeclarators$listRead(this: object): readonly
 }
 export function objectAnonymousObjectMemberDeclarators$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8553,8 +8053,8 @@ export function objectAnonymousObjectMemberDeclarators$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8584,7 +8084,7 @@ function objectCollectionElements$listRead(this: object): readonly unknown[] {
 }
 export function objectCollectionElements$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8628,8 +8128,8 @@ export function objectCollectionElements$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8653,7 +8153,7 @@ function objectExpressions$listRead(this: object): readonly unknown[] {
 }
 export function objectExpressions$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8697,8 +8197,8 @@ export function objectExpressions$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8722,7 +8222,7 @@ function objectWithInitializers$listRead(this: object): readonly unknown[] {
 }
 export function objectWithInitializers$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown
 ): object {
@@ -8766,8 +8266,8 @@ export function objectWithInitializers$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[Symbol.iterator]: listIterator,
@@ -8789,11 +8289,7 @@ function objectPreprocLineArm1$integerLiteral(this: Held): unknown {
 function objectPreprocLineArm1$stringLiteral(this: Held): unknown {
 	return objectSlot(this, '_string_literal', viewNode);
 }
-export function objectPreprocLineArm1$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocLineArm1$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocLineArm1 as const,
 		$link: route,
@@ -8804,8 +8300,8 @@ export function objectPreprocLineArm1$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8835,11 +8331,7 @@ function objectPreprocLineArm2$characterOffset(this: Held): unknown {
 function objectPreprocLineArm2$stringLiteral(this: Held): unknown {
 	return objectSlot(this, '_string_literal', viewNode);
 }
-export function objectPreprocLineArm2$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocLineArm2$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocLineArm2 as const,
 		$link: route,
@@ -8854,8 +8346,8 @@ export function objectPreprocLineArm2$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8881,11 +8373,7 @@ function objectPreprocPragmaArm1$operator(this: Held): unknown {
 function objectPreprocPragmaArm1$elements(this: Held): unknown {
 	return objectSlots(this, '_element', viewNode);
 }
-export function objectPreprocPragmaArm1$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocPragmaArm1$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocPragmaArm1 as const,
 		$link: route,
@@ -8896,8 +8384,8 @@ export function objectPreprocPragmaArm1$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8918,11 +8406,7 @@ function objectPreprocPragmaArm2$guid(this: Held): unknown {
 function objectPreprocPragmaArm2$checksum(this: Held): unknown {
 	return objectSlot(this, '_checksum', viewNode);
 }
-export function objectPreprocPragmaArm2$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectPreprocPragmaArm2$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.PreprocPragmaArm2 as const,
 		$link: route,
@@ -8934,8 +8418,8 @@ export function objectPreprocPragmaArm2$view(
 		toString: handleToString,
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8961,7 +8445,7 @@ function objectPropertyDeclarationArm$value(this: Held): unknown {
 }
 export function objectPropertyDeclarationArm$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -8975,8 +8459,8 @@ export function objectPropertyDeclarationArm$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -8993,7 +8477,7 @@ function objectCallingConventionArm$elements(this: Held): unknown {
 }
 export function objectCallingConventionArm$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9006,8 +8490,8 @@ export function objectCallingConventionArm$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9027,7 +8511,7 @@ function objectAnonymousObjectMemberDeclaratorArm$value(this: Held): unknown {
 }
 export function objectAnonymousObjectMemberDeclaratorArm$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9041,8 +8525,8 @@ export function objectAnonymousObjectMemberDeclaratorArm$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9057,11 +8541,7 @@ export function objectAnonymousObjectMemberDeclaratorArm$view(
 function objectSlicePattern$pattern(this: Held): unknown {
 	return objectSlot(this, '_pattern', viewNode);
 }
-export function objectSlicePattern$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSlicePattern$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SlicePattern as const,
 		$link: route,
@@ -9072,8 +8552,8 @@ export function objectSlicePattern$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9091,11 +8571,7 @@ function objectNamedArgument$parameter(this: Held): unknown {
 function objectNamedArgument$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-export function objectNamedArgument$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectNamedArgument$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.NamedArgument as const,
 		$link: route,
@@ -9107,8 +8583,8 @@ export function objectNamedArgument$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9126,11 +8602,7 @@ function objectReferenceArgument$mode(this: Held): unknown {
 function objectReferenceArgument$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-export function objectReferenceArgument$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectReferenceArgument$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ReferenceArgument as const,
 		$link: route,
@@ -9142,8 +8614,8 @@ export function objectReferenceArgument$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9163,7 +8635,7 @@ function objectNamedAttributeArgument$value(this: Held): unknown {
 }
 export function objectNamedAttributeArgument$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9177,8 +8649,8 @@ export function objectNamedAttributeArgument$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9198,7 +8670,7 @@ function objectPositionalAttributeArgument$value(this: Held): unknown {
 }
 export function objectPositionalAttributeArgument$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9212,8 +8684,8 @@ export function objectPositionalAttributeArgument$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9228,11 +8700,7 @@ export function objectPositionalAttributeArgument$view(
 function objectModifiers$elements(this: Held): unknown {
 	return this[INPUT]._elements;
 }
-export function objectModifiers$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectModifiers$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Modifiers as const,
 		$link: route,
@@ -9243,8 +8711,8 @@ export function objectModifiers$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9265,11 +8733,7 @@ function objectQueryContinuation$clauses(this: Held): unknown {
 function objectQueryContinuation$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-export function objectQueryContinuation$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectQueryContinuation$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.QueryContinuation as const,
 		$link: route,
@@ -9282,8 +8746,8 @@ export function objectQueryContinuation$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9303,7 +8767,7 @@ function objectForeachVariableDeclaration$name(this: Held): unknown {
 }
 export function objectForeachVariableDeclaration$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9317,8 +8781,8 @@ export function objectForeachVariableDeclaration$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9336,11 +8800,7 @@ function objectUsingDirectiveAlias$name(this: Held): unknown {
 function objectUsingDirectiveAlias$path(this: Held): unknown {
 	return objectSlot(this, '_path', viewNode);
 }
-export function objectUsingDirectiveAlias$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectUsingDirectiveAlias$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.UsingDirectiveAlias as const,
 		$link: route,
@@ -9352,8 +8812,8 @@ export function objectUsingDirectiveAlias$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9370,7 +8830,7 @@ function objectUsingDirectiveNamespace$path(this: Held): unknown {
 }
 export function objectUsingDirectiveNamespace$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9383,8 +8843,8 @@ export function objectUsingDirectiveNamespace$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9402,11 +8862,7 @@ function objectOrdering$expression(this: Held): unknown {
 function objectOrdering$direction(this: Held): unknown {
 	return this[INPUT]._direction;
 }
-export function objectOrdering$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectOrdering$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.Ordering as const,
 		$link: route,
@@ -9418,8 +8874,8 @@ export function objectOrdering$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9445,7 +8901,7 @@ function objectSwitchStatementParenthesized$body(this: Held): unknown {
 }
 export function objectSwitchStatementParenthesized$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9459,8 +8915,8 @@ export function objectSwitchStatementParenthesized$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9492,7 +8948,7 @@ function objectSwitchStatementTuple$body(this: Held): unknown {
 }
 export function objectSwitchStatementTuple$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9506,8 +8962,8 @@ export function objectSwitchStatementTuple$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9524,7 +8980,7 @@ function objectTypeParameterConstraintClass$nullable(this: Held): unknown {
 }
 export function objectTypeParameterConstraintClass$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9537,8 +8993,8 @@ export function objectTypeParameterConstraintClass$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9555,7 +9011,7 @@ function objectTypeParameterConstraintDefault$content(this: Held): unknown {
 }
 export function objectTypeParameterConstraintDefault$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9568,8 +9024,8 @@ export function objectTypeParameterConstraintDefault$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9589,7 +9045,7 @@ function objectIntegerLiteralDecimal$suffix(this: Held): unknown {
 }
 export function objectIntegerLiteralDecimal$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9604,8 +9060,8 @@ export function objectIntegerLiteralDecimal$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9626,11 +9082,7 @@ function objectIntegerLiteralHex$content(this: Held): unknown {
 function objectIntegerLiteralHex$suffix(this: Held): unknown {
 	return objectSlot(this, '_suffix', viewNode);
 }
-export function objectIntegerLiteralHex$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectIntegerLiteralHex$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.IntegerLiteralHex as const,
 		$link: route,
@@ -9644,8 +9096,8 @@ export function objectIntegerLiteralHex$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9668,7 +9120,7 @@ function objectIntegerLiteralBinary$suffix(this: Held): unknown {
 }
 export function objectIntegerLiteralBinary$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9684,8 +9136,8 @@ export function objectIntegerLiteralBinary$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9715,11 +9167,7 @@ function objectRealLiteralPoint$exponent(this: Held): unknown {
 function objectRealLiteralPoint$suffix(this: Held): unknown {
 	return objectSlot(this, '_suffix', viewNode);
 }
-export function objectRealLiteralPoint$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRealLiteralPoint$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RealLiteralPoint as const,
 		$link: route,
@@ -9737,8 +9185,8 @@ export function objectRealLiteralPoint$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9775,7 +9223,7 @@ function objectRealLiteralLeadingPoint$suffix(this: Held): unknown {
 }
 export function objectRealLiteralLeadingPoint$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9794,8 +9242,8 @@ export function objectRealLiteralLeadingPoint$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9831,7 +9279,7 @@ function objectRealLiteralScientific$suffix(this: Held): unknown {
 }
 export function objectRealLiteralScientific$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9849,8 +9297,8 @@ export function objectRealLiteralScientific$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9875,11 +9323,7 @@ function objectRealLiteralSuffixed$content(this: Held): unknown {
 function objectRealLiteralSuffixed$suffix(this: Held): unknown {
 	return readInterior(this, 'suffix', objectSlot(this, '_suffix', viewNode));
 }
-export function objectRealLiteralSuffixed$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRealLiteralSuffixed$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RealLiteralSuffixed as const,
 		$link: route,
@@ -9892,8 +9336,8 @@ export function objectRealLiteralSuffixed$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9910,7 +9354,7 @@ function objectInterpolatedStringExpressionRegular$elements(this: Held): unknown
 }
 export function objectInterpolatedStringExpressionRegular$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9923,8 +9367,8 @@ export function objectInterpolatedStringExpressionRegular$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9944,7 +9388,7 @@ function objectInterpolatedStringExpressionVerbatim$elements(this: Held): unknow
 }
 export function objectInterpolatedStringExpressionVerbatim$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -9958,8 +9402,8 @@ export function objectInterpolatedStringExpressionVerbatim$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -9989,7 +9433,7 @@ function objectInterpolatedStringExpressionRaw$interpolationEndQuote(this: Held)
 }
 export function objectInterpolatedStringExpressionRaw$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10006,8 +9450,8 @@ export function objectInterpolatedStringExpressionRaw$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10033,7 +9477,7 @@ function objectPostfixUnaryExpressionUpdate$operator(this: Held): unknown {
 }
 export function objectPostfixUnaryExpressionUpdate$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10047,8 +9491,8 @@ export function objectPostfixUnaryExpressionUpdate$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10065,7 +9509,7 @@ function objectPostfixUnaryExpressionNonNull$expression(this: Held): unknown {
 }
 export function objectPostfixUnaryExpressionNonNull$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10078,8 +9522,8 @@ export function objectPostfixUnaryExpressionNonNull$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10099,7 +9543,7 @@ function objectPrefixUnaryExpressionOperator$argument(this: Held): unknown {
 }
 export function objectPrefixUnaryExpressionOperator$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10113,8 +9557,8 @@ export function objectPrefixUnaryExpressionOperator$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10134,7 +9578,7 @@ function objectPrefixUnaryExpressionUpdate$argument(this: Held): unknown {
 }
 export function objectPrefixUnaryExpressionUpdate$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10148,8 +9592,8 @@ export function objectPrefixUnaryExpressionUpdate$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10166,7 +9610,7 @@ function objectPrefixUnaryExpressionReference$argument(this: Held): unknown {
 }
 export function objectPrefixUnaryExpressionReference$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10179,8 +9623,8 @@ export function objectPrefixUnaryExpressionReference$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10198,11 +9642,7 @@ function objectAttributeListPlain$attributes(this: Held): unknown {
 function objectAttributeListPlain$trailingComma(this: Held): unknown {
 	return blankArmRead(this[INPUT]._trailing_comma);
 }
-export function objectAttributeListPlain$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectAttributeListPlain$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.AttributeListPlain as const,
 		$link: route,
@@ -10214,8 +9654,8 @@ export function objectAttributeListPlain$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10232,7 +9672,7 @@ function objectYieldStatementReturn$expression(this: Held): unknown {
 }
 export function objectYieldStatementReturn$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10245,8 +9685,8 @@ export function objectYieldStatementReturn$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10263,7 +9703,7 @@ function objectCharacterLiteralPlain$content(this: Held): unknown {
 }
 export function objectCharacterLiteralPlain$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10277,8 +9717,8 @@ export function objectCharacterLiteralPlain$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10295,7 +9735,7 @@ function objectCharacterLiteralEscapedSimple$content(this: Held): unknown {
 }
 export function objectCharacterLiteralEscapedSimple$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10309,8 +9749,8 @@ export function objectCharacterLiteralEscapedSimple$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10327,7 +9767,7 @@ function objectCharacterLiteralEscapedHex$content(this: Held): unknown {
 }
 export function objectCharacterLiteralEscapedHex$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10341,8 +9781,8 @@ export function objectCharacterLiteralEscapedHex$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10359,7 +9799,7 @@ function objectCharacterLiteralEscapedUnicodeFixed$content(this: Held): unknown 
 }
 export function objectCharacterLiteralEscapedUnicodeFixed$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10373,8 +9813,8 @@ export function objectCharacterLiteralEscapedUnicodeFixed$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10391,7 +9831,7 @@ function objectCharacterLiteralEscapedUnicodeWide$content(this: Held): unknown {
 }
 export function objectCharacterLiteralEscapedUnicodeWide$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10405,8 +9845,8 @@ export function objectCharacterLiteralEscapedUnicodeWide$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10423,7 +9863,7 @@ function objectEscapeSequenceSimple$content(this: Held): unknown {
 }
 export function objectEscapeSequenceSimple$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10437,8 +9877,8 @@ export function objectEscapeSequenceSimple$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10453,11 +9893,7 @@ export function objectEscapeSequenceSimple$view(
 function objectEscapeSequenceHex$content(this: Held): unknown {
 	return readInterior(this, 'content', objectSlot(this, '_content', viewNode));
 }
-export function objectEscapeSequenceHex$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectEscapeSequenceHex$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.EscapeSequenceHex as const,
 		$link: route,
@@ -10469,8 +9905,8 @@ export function objectEscapeSequenceHex$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10487,7 +9923,7 @@ function objectEscapeSequenceUnicodeFixed$content(this: Held): unknown {
 }
 export function objectEscapeSequenceUnicodeFixed$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10501,8 +9937,8 @@ export function objectEscapeSequenceUnicodeFixed$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10519,7 +9955,7 @@ function objectEscapeSequenceUnicodeWide$content(this: Held): unknown {
 }
 export function objectEscapeSequenceUnicodeWide$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10533,8 +9969,8 @@ export function objectEscapeSequenceUnicodeWide$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10551,7 +9987,7 @@ function objectVerbatimStringLiteralText$content(this: Held): unknown {
 }
 export function objectVerbatimStringLiteralText$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10565,8 +10001,8 @@ export function objectVerbatimStringLiteralText$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10592,7 +10028,7 @@ function objectVerbatimStringLiteralBytes$encoding(this: Held): unknown {
 }
 export function objectVerbatimStringLiteralBytes$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10607,8 +10043,8 @@ export function objectVerbatimStringLiteralBytes$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10652,7 +10088,7 @@ function objectEnumDeclarationWithBody$terminator(this: Held): unknown {
 }
 export function objectEnumDeclarationWithBody$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10670,8 +10106,8 @@ export function objectEnumDeclarationWithBody$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10711,7 +10147,7 @@ function objectEnumDeclarationWithoutBody$baseList(this: Held): unknown {
 }
 export function objectEnumDeclarationWithoutBody$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10727,8 +10163,8 @@ export function objectEnumDeclarationWithoutBody$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10760,7 +10196,7 @@ function objectDeclarationListBodyWithBody$terminator(this: Held): unknown {
 }
 export function objectDeclarationListBodyWithBody$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10774,8 +10210,8 @@ export function objectDeclarationListBodyWithBody$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10828,7 +10264,7 @@ function objectRecordDeclarationClass$members(this: Held): unknown {
 }
 export function objectRecordDeclarationClass$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10849,8 +10285,8 @@ export function objectRecordDeclarationClass$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10911,7 +10347,7 @@ function objectRecordDeclarationStruct$members(this: Held): unknown {
 }
 export function objectRecordDeclarationStruct$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10931,8 +10367,8 @@ export function objectRecordDeclarationStruct$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -10968,7 +10404,7 @@ function objectConditionalAccessExpressionMember$memberBindingExpression(this: H
 }
 export function objectConditionalAccessExpressionMember$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -10982,8 +10418,8 @@ export function objectConditionalAccessExpressionMember$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11014,7 +10450,7 @@ function objectConditionalAccessExpressionSubscript$elementBindingExpression(thi
 }
 export function objectConditionalAccessExpressionSubscript$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11028,8 +10464,8 @@ export function objectConditionalAccessExpressionSubscript$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11056,11 +10492,7 @@ function objectSwitchSectionCase$whenClause(this: Held): unknown {
 function objectSwitchSectionCase$statements(this: Held): unknown {
 	return objectSlots(this, '_statements', viewNode);
 }
-export function objectSwitchSectionCase$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectSwitchSectionCase$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SwitchSectionCase as const,
 		$link: route,
@@ -11073,8 +10505,8 @@ export function objectSwitchSectionCase$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11091,7 +10523,7 @@ function objectSwitchSectionDefault$statements(this: Held): unknown {
 }
 export function objectSwitchSectionDefault$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11104,8 +10536,8 @@ export function objectSwitchSectionDefault$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11120,11 +10552,7 @@ export function objectSwitchSectionDefault$view(
 function objectGotoStatementLabel$label(this: Held): unknown {
 	return objectSlot(this, '_label', viewNode);
 }
-export function objectGotoStatementLabel$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectGotoStatementLabel$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.GotoStatementLabel as const,
 		$link: route,
@@ -11135,8 +10563,8 @@ export function objectGotoStatementLabel$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11151,11 +10579,7 @@ export function objectGotoStatementLabel$view(
 function objectGotoStatementCase$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-export function objectGotoStatementCase$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectGotoStatementCase$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.GotoStatementCase as const,
 		$link: route,
@@ -11166,8 +10590,8 @@ export function objectGotoStatementCase$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11184,7 +10608,7 @@ function objectInterpolationVerbatimStart$mark(this: Held): unknown {
 }
 export function objectInterpolationVerbatimStart$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11198,8 +10622,8 @@ export function objectInterpolationVerbatimStart$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11216,7 +10640,7 @@ function objectInterpolationRawStart$dollars(this: Held): unknown {
 }
 export function objectInterpolationRawStart$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11230,8 +10654,8 @@ export function objectInterpolationRawStart$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11248,7 +10672,7 @@ function objectInterpolationStartQuote$quotes(this: Held): unknown {
 }
 export function objectInterpolationStartQuote$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11262,8 +10686,8 @@ export function objectInterpolationStartQuote$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11280,7 +10704,7 @@ function objectInterpolationEndQuote$quotes(this: Held): unknown {
 }
 export function objectInterpolationEndQuote$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11294,8 +10718,8 @@ export function objectInterpolationEndQuote$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11312,7 +10736,7 @@ function objectInterpolationOpenBrace$braces(this: Held): unknown {
 }
 export function objectInterpolationOpenBrace$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11326,8 +10750,8 @@ export function objectInterpolationOpenBrace$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11347,7 +10771,7 @@ function objectInterpolationCloseBrace$braces(this: Held): unknown {
 }
 export function objectInterpolationCloseBrace$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11362,8 +10786,8 @@ export function objectInterpolationCloseBrace$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11378,11 +10802,7 @@ export function objectInterpolationCloseBrace$view(
 function objectRawStringStart$quotes(this: Held): unknown {
 	return readInterior(this, 'quotes', objectSlot(this, '_quotes', viewNode));
 }
-export function objectRawStringStart$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRawStringStart$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RawStringStart as const,
 		$link: route,
@@ -11394,8 +10814,8 @@ export function objectRawStringStart$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11410,11 +10830,7 @@ export function objectRawStringStart$view(
 function objectRawStringEnd$quotes(this: Held): unknown {
 	return readInterior(this, 'quotes', objectSlot(this, '_quotes', viewNode));
 }
-export function objectRawStringEnd$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectRawStringEnd$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.RawStringEnd as const,
 		$link: route,
@@ -11426,8 +10842,8 @@ export function objectRawStringEnd$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11448,11 +10864,7 @@ function objectListAttribute$attributes(this: Held): unknown {
 function objectListAttribute$trailingComma(this: Held): unknown {
 	return this[INPUT]._trailing_comma;
 }
-export function objectListAttribute$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectListAttribute$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.ListAttribute as const,
 		$link: route,
@@ -11465,8 +10877,8 @@ export function objectListAttribute$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11494,7 +10906,7 @@ function objectElementBindingExpression$arguments(this: Held): unknown {
 }
 export function objectElementBindingExpression$view(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null
 ): object {
 	const node = {
@@ -11507,8 +10919,8 @@ export function objectElementBindingExpression$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11523,11 +10935,7 @@ export function objectElementBindingExpression$view(
 function objectInterpolationQuote$content(this: Held): unknown {
 	return objectSlot(this, '_content', viewNode);
 }
-export function objectInterpolationQuote$view(
-	data: NodeData,
-	handle: EngineHandle | undefined,
-	route: ObjectLink | null
-): object {
+export function objectInterpolationQuote$view(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.InterpolationQuote as const,
 		$link: route,
@@ -11538,8 +10946,8 @@ export function objectInterpolationQuote$view(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
+		$engine: objectEngine,
+		$query: objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
 		[HANDLE]: handle,
@@ -11553,7 +10961,7 @@ export function objectInterpolationQuote$view(
 }
 export function viewNode(
 	data: NodeData,
-	handle: EngineHandle | undefined,
+	handle: EngineHandle,
 	route: ObjectLink | null,
 	given?: unknown,
 	contents?: unknown

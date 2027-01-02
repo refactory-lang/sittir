@@ -460,8 +460,8 @@ export async function upstreamLanguageOf(grammar: string): Promise<ParserLanguag
 export function readersOver(records: { viewNode(data: unknown, tree: TreeHandle): unknown }, objects: { readonly viewNode: ViewNode }): { readonly read: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown; readonly hydrate: Hydrate } {
 	const viewPlain = (data: NodeData): unknown => {
 		const handle = currentHandle();
-		if (handle?.arena !== undefined) throw new Error('viewPlain: an arena engine has no view of plain read data; read through engine.parse');
-		if (handle !== undefined) Object.assign(handle, { view: objects.viewNode });
+		if (handle === undefined || handle.arena !== undefined) throw new Error('viewPlain: only an object engine views plain read data; read an arena engine through engine.parse');
+		Object.assign(handle, { view: objects.viewNode });
 		return objects.viewNode(data, handle, null);
 	};
 	const view = (data: object, tree: TreeHandle): unknown => (isRecordPosition(data) ? records.viewNode(data, tree) : inTreeEngine(tree, () => viewPlain(data as NodeData)));

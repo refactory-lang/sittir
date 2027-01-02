@@ -291,7 +291,7 @@ export const INPUT: unique symbol = Symbol('input');
 export interface Held extends LinkedObject {
 	readonly $type: number;
 	$cache?: Record<string, unknown> | undefined;
-	readonly [HANDLE]: EngineHandle | undefined;
+	readonly [HANDLE]: EngineHandle;
 	readonly [INPUT]: NodeData;
 }
 

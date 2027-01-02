@@ -802,7 +802,7 @@ export function storedItems({ querySlots, view }: Pick<QueryHooks, 'querySlots' 
 			const itemOf = (value: unknown, item: number): unknown => {
 				if (typeof value !== 'object' || value === null) return value;
 				const link = route === null ? null : linked(route, key, item);
-				return { data: dataOf(isCoordinate(value) ? (readChild(value) as object) : value), route: link, handle, view: () => childView(value, handle, link, view) } satisfies StoredNode;
+				return { data: dataOf(isCoordinate(value) ? (readChild(value) as object) : value), route: link, handle, view: () => childView(value, handle!, link, view) } satisfies StoredNode;
 			};
 			if (Array.isArray(held)) return held.map(itemOf);
 			return held === undefined || held === null || held === BLANK_KIND_ID ? [] : [itemOf(held, -1)];
@@ -926,7 +926,7 @@ const NO_ROUTE = -2;
 
 function treeEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, start: ObjectLink | null, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
 	const linkTo = start && routeLinks(start, prefixes, (link, step) => linked(link, storageKeyOf(hooks.querySlots, prefixes[step + 1]!, prefixes[step + 2]!), prefixes[step + 3]!));
-	const handle = treeEngineHandle(tree);
+	const handle = treeEngineHandle(tree)!;
 	return items.map((item, index) => {
 		if (typeof item === 'number') return entryOfItem(item);
 		const coordinate = item as NodeCoordinate;

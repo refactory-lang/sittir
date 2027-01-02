@@ -158,7 +158,7 @@ export function showPosition(node: object): void {
 	read.$snapshot = handleSnapshot;
 }
 
-export function leafView(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): Held & { $trivia: object } {
+export function leafView(data: NodeData, handle: EngineHandle, route: ObjectLink | null): Held & { $trivia: object } {
 	const node = {
 		$type: data.$type,
 		$_layout: positionIn(data, route),
@@ -169,7 +169,7 @@ export function leafView(data: NodeData, handle: EngineHandle | undefined, route
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
+		$engine: objectEngine,
 		$update: handleUpdate,
 		[HANDLE]: handle,
 		[INPUT]: data,
@@ -179,16 +179,16 @@ export function leafView(data: NodeData, handle: EngineHandle | undefined, route
 	return node;
 }
 
-export function interiorLeafView(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+export function interiorLeafView(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const { $trivia: _trivia, ...node } = leafView(data, handle, route);
 	return Object.assign(node, { [SELF]: node });
 }
 
-export function errorView(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+export function errorView(data: NodeData, handle: EngineHandle, route: ObjectLink | null): object {
 	const node = leafView(data, handle, route);
 	if (coordinateOf(data) !== undefined) {
 		showPosition(node);
-		if (handle !== undefined) Object.assign(node, { $query: objectQuery });
+		Object.assign(node, { $query: objectQuery });
 	}
 	if (data.$errors !== undefined) Object.assign(node, { $errors: data.$errors });
 	return node;
@@ -257,7 +257,7 @@ export function setListOptions(source: object, kind: number, delimiter: number |
 const NO_CHANGES: readonly SlotChange[] = [];
 
 export function setSlots(source: object, kind: number, changes: readonly SlotChange[], listOptions?: readonly [delimiter: number | undefined, separator: number | undefined], shown?: SlotChange): object {
-	const handle = currentHandle();
+	const handle = currentHandle()!;
 	if (changes.length > 0) refusePartOfOpaque(source, (key) => changes.some((change) => change.key === key));
 	if (isObjectNode(source)) return handle?.arena === undefined ? objectsOf(handle).setSlots(source, kind, changes, listOptions, shown?.value) : source;
 	const arena = handleArena(handle);

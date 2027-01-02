@@ -226,7 +226,7 @@ A copy of data that was read, each part that holds its tree holding it through `
 
 ### `packages/common/src/stored-slot.ts::childView`
 
-What a slot's or a side's stored value reads as, at the place `route` names: data as its view, a coordinate as the view of what it names, and anything else (a kind id, a flag, text, a node that is a view already) as it is. `handle` is the holder's; a holder without one gives a parsed child the engine of its tree.
+What a slot's or a side's stored value reads as, at the place `route` names: data as its view, a coordinate as the view of what it names, and anything else (a kind id, a flag, text, a node that is a view already) as it is. `handle` is the holder's, which every view has.
 
 ### `packages/common/src/handle.ts::takeMembers`
 
@@ -4299,7 +4299,7 @@ A node is data (`NodeData`) and the views that show it. A view names its place b
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::constructor`
 
-For the engine behind `handle`, or with none for nodes no engine made (`objectsOf`).
+For the engine behind `handle`.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::call`
 
@@ -4433,7 +4433,7 @@ Makes `made`, the root an edit rebuilt, what its owner holds. The new content is
 
 ### `packages/common/src/object-storage.ts::objectsOf`
 
-The object storage behind a handle, or for none the one nodes without an engine share. That one opens no scope, so a raw builder's placements are final at once.
+The object storage of an object engine's handle. An object view is made in such an engine and holds its handle, and only an object engine's builders reach here, so there is always one.
 
 ### `packages/common/src/object-storage.ts::startOf`
 

@@ -198,7 +198,7 @@ export interface ObjectView {
 	readonly verbatim: boolean;
 }
 
-export const VIEW_PARAMETERS = ['data: NodeData', 'handle: EngineHandle | undefined', 'route: ObjectLink | null'];
+export const VIEW_PARAMETERS = ['data: NodeData', 'handle: EngineHandle', 'route: ObjectLink | null'];
 const VIEW_ARGUMENTS = ['data', 'handle', 'route'];
 
 const givenParameters = (given: readonly string[]): string[] => given.map((name) => `${name}?: unknown`);
@@ -226,8 +226,8 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 		'    toJSON: refuseJSON,',
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
-		'    $engine: handle && objectEngine,',
-		'    $query: handle && objectQuery,',
+		'    $engine: objectEngine,',
+		'    $query: objectQuery,',
 		UPDATE_MEMBER_LINE,
 		WITH_EDITS_MEMBER_LINE,
 		...(root ? [ROOT_SAVE_LINE, ROOT_ERRORS_LINE] : []),

@@ -201,7 +201,7 @@ interface StagedRows {
 }
 
 export class ObjectStorage {
-	readonly #handle: TreeEngineHandle | undefined;
+	readonly #handle: TreeEngineHandle;
 	readonly #commits: CommitMark[] = [];
 	readonly #made: ObjectRoot[] = [];
 	readonly #moved: (ObjectRoot | undefined)[] = [];
@@ -225,7 +225,7 @@ export class ObjectStorage {
 	#repeated = false;
 	time = 0;
 
-	constructor(handle?: TreeEngineHandle) {
+	constructor(handle: TreeEngineHandle) {
 		this.#handle = handle;
 	}
 
@@ -339,7 +339,7 @@ export class ObjectStorage {
 		refuseExpiredLink(link);
 		const made = link != null && link.link === null && link.root.born >= mark.openedAt;
 		if (made) this.#end(link.root, RETURNED);
-		return this.#handle!.view(made ? data : (this.copyOf(data) as NodeData), this.#handle, newStart(0)) as T;
+		return this.#handle.view(made ? data : (this.copyOf(data) as NodeData), this.#handle, newStart(0)) as T;
 	}
 
 	commit(): CommitScope {
@@ -357,7 +357,7 @@ export class ObjectStorage {
 
 	#close(mark: CommitMark): void {
 		if (mark.closed) return;
-		const releases = closes(this.#commits, mark, this.#scopes > 0, this.#handle!.current);
+		const releases = closes(this.#commits, mark, this.#scopes > 0, this.#handle.current);
 		this.#openedAt = this.#commits.at(-1)?.openedAt ?? 0;
 		if (releases) for (let n = this.#made.length - 1; n >= mark.made; n--) this.#end(this.#made[n]!, RELEASED);
 		this.#made.length = releases ? mark.made : 0;
@@ -366,7 +366,7 @@ export class ObjectStorage {
 	parsedRoot(data: NodeData): object {
 		const start = newStart(this.time, true);
 		if (this.#commits.length > 0) this.#register(start);
-		return this.#handle!.view(data, this.#handle, start);
+		return this.#handle.view(data, this.#handle, start);
 	}
 
 	#registerMade(built: unknown): void {
@@ -468,7 +468,7 @@ export class ObjectStorage {
 	}
 
 	unrouted(data: object): object {
-		return isBuilt(data) ? this.#handle!.view(data, this.#handle, null) : data;
+		return isBuilt(data) ? this.#handle.view(data, this.#handle, null) : data;
 	}
 
 	#isOfReleased(link: ObjectLink | null | undefined): boolean {
@@ -583,7 +583,7 @@ export class ObjectStorage {
 		const rewrites = !survives && link !== null && source === this.#rewritten && source[HANDLE] === this.#handle;
 		const moves = rewrites && link.link === null && isBuilt(from) && this.#movable(link.root);
 		const keeps = survives || moves;
-		const handle = this.#handle!;
+		const handle = this.#handle;
 		const start = startOf(handle);
 		const tokens = keeps ? undefined : new CopyTokens();
 		const made = { ...from };
@@ -628,7 +628,7 @@ export class ObjectStorage {
 	}
 
 	#slotKeysOf(kind: number): readonly string[] {
-		return (this.#slotKeys[kind] ??= this.#handle?.querySlots[kind]?.map((row) => row[3]) ?? []);
+		return (this.#slotKeys[kind] ??= this.#handle.querySlots[kind]?.map((row) => row[3]) ?? []);
 	}
 
 	#openTable(): ReplacementTable<object> {
@@ -875,7 +875,7 @@ export class ObjectStorage {
 	}
 
 	#refresh(view: Writable<Held>): void {
-		const fresh = this.#handle!.view(view[INPUT], this.#handle, view.$link ?? null) as Held;
+		const fresh = this.#handle.view(view[INPUT], this.#handle, view.$link ?? null) as Held;
 		takeMembers(view, fresh);
 		if (view.$cache !== fresh.$cache) view.$cache = fresh.$cache;
 	}
@@ -957,7 +957,7 @@ export class ObjectStorage {
 	}
 
 	#slotOf(kind: number, key: string): number {
-		return this.#handle!.querySlots[kind]?.find((row) => row[3] === key)?.[1] ?? SIDES_AFTER_SLOTS;
+		return this.#handle.querySlots[kind]?.find((row) => row[3] === key)?.[1] ?? SIDES_AFTER_SLOTS;
 	}
 
 	#exchange({ node, place, data }: Claim, topData: (start: ObjectRoot) => NodeData | undefined): boolean {
@@ -1056,17 +1056,15 @@ function holdsAt(top: NodeData, steps: readonly RouteStep[], own: object): boole
 	return isSameData(data, own);
 }
 
-const WITHOUT_ENGINE = new ObjectStorage();
-
-export function objectsOf(handle: EngineHandle | undefined): ObjectStorage {
-	return handle?.objects ?? WITHOUT_ENGINE;
+export function objectsOf(handle: EngineHandle): ObjectStorage {
+	return handle.objects!;
 }
 
-export function startOf(handle: EngineHandle | undefined): ObjectRoot {
-	return newStart(handle?.objects?.time ?? 0);
+export function startOf(handle: EngineHandle): ObjectRoot {
+	return newStart(objectsOf(handle).time);
 }
 
-export function placeSlot(handle: EngineHandle | undefined, kind: string | number, slot: string, holder: ObjectLink, key: string, value: unknown): unknown {
+export function placeSlot(handle: EngineHandle, kind: string | number, slot: string, holder: ObjectLink, key: string, value: unknown): unknown {
 	if (typeof value !== 'object' || value === null) return value;
 	if (!Array.isArray(value)) return placeOne(handle, kind, slot, holder, key, -1, value);
 	const items: unknown[] = [...value];
@@ -1074,14 +1072,14 @@ export function placeSlot(handle: EngineHandle | undefined, kind: string | numbe
 	return items;
 }
 
-function placeItem(handle: EngineHandle | undefined, kind: string | number, slot: string, holder: ObjectLink, key: string, item: number, given: unknown): unknown {
+function placeItem(handle: EngineHandle, kind: string | number, slot: string, holder: ObjectLink, key: string, item: number, given: unknown): unknown {
 	return typeof given === 'object' && given !== null ? placeOne(handle, kind, slot, holder, key, item, given) : given;
 }
 
-function placeOne(handle: EngineHandle | undefined, kind: string | number, slot: string, holder: ObjectLink | null, key: string, item: number, value: object): unknown {
+function placeOne(handle: EngineHandle, kind: string | number, slot: string, holder: ObjectLink | null, key: string, item: number, value: object): unknown {
 	const node = value as Partial<Held> & { readonly [LEAF_TEXT]?: string };
 	const own = node[HANDLE] === handle;
-	if (!own && handle !== undefined) admitChild(handle.current, undefined, kind, slot, value);
+	if (!own) admitChild(handle.current, undefined, kind, slot, value);
 	if (node[INPUT] === undefined) {
 		const text = node[LEAF_TEXT];
 		if (text !== undefined && own && holder !== null && !isPlaced(value as LeafLiteral)) objectsOf(handle).noteLeaf(value as LeafLiteral, holder, key, item);

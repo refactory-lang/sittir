@@ -2543,7 +2543,7 @@ interface ObjectTail {
 function objectTailLines({ type, view, fields, given, check, result }: ObjectTail): string[] {
 	const data = `{ ${[`$type: ${type}`, ...fields, '$_layout: undefined'].join(', ')} }`;
 	const made = `${view}(${[data, 'handle', 'start', ...given].join(', ')}) as unknown as ${result}`;
-	return ['  const handle = currentHandle();', '  const start = startOf(handle);', ...(check === undefined ? [`  return ${made};`] : [`  const node = ${made};`, `  ${check};`, '  return node;'])];
+	return ['  const handle = currentHandle()!;', '  const start = startOf(handle);', ...(check === undefined ? [`  return ${made};`] : [`  const node = ${made};`, `  ${check};`, '  return node;'])];
 }
 
 export function builderArityOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number | undefined {

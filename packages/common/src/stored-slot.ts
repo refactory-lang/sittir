@@ -6,7 +6,7 @@ import { undoIfFillFails } from './list-fills.ts';
 import type { NodeData } from './object-storage.ts';
 import { isCoordinate, readNode, type TreeHandle } from './read.ts';
 import { nativeSlotReader } from './record-view.ts';
-import { parsedTreeOf, treeOf } from './tree-token.ts';
+import { parsedTreeOf } from './tree-token.ts';
 
 type Members = Readonly<Record<string, unknown>>;
 
@@ -32,11 +32,11 @@ export function readChild(coordinate: NodeCoordinate): unknown {
 	return data;
 }
 
-export function childView(stored: unknown, handle: EngineHandle | undefined, route: ObjectLink | null, view: ViewNode, given?: unknown): unknown {
+export function childView(stored: unknown, handle: EngineHandle, route: ObjectLink | null, view: ViewNode, given?: unknown): unknown {
 	const read = isCoordinate(stored);
 	const data = read ? readChild(stored) : stored;
 	if (!isHeld(data) || isTypedNode(data)) return data;
-	return view(data as NodeData, handle ?? (read ? treeEngineHandle(treeOf(stored)!) : undefined), route, given);
+	return view(data as NodeData, handle, route, given);
 }
 
 const routeUnder = (link: ObjectLink | null, key: string, item: number): ObjectLink | null => (link === null ? null : linked(link, key, item));
@@ -86,7 +86,7 @@ function keptIn(cache: Record<string, unknown>, key: string, child: unknown): un
 	return (cache[key] = child);
 }
 
-export function viewsOf(entries: readonly unknown[], handle: EngineHandle | undefined, holder: ObjectLink | null, key: string, view: ViewNode): readonly unknown[] {
+export function viewsOf(entries: readonly unknown[], handle: EngineHandle, holder: ObjectLink | null, key: string, view: ViewNode): readonly unknown[] {
 	return entries.map((entry, item) => childView(entry, handle, routeUnder(holder, key, item), view));
 }
 
