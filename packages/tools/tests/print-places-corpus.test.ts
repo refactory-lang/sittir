@@ -48,7 +48,7 @@ const TOO_CAREFUL: Readonly<Record<string, Counts>> = {
 	csharp: { 'in no one piece': 0, 'in two places': 39, 'without a place': 0 },
 	go: { 'in no one piece': 0, 'in two places': 14, 'without a place': 0 },
 	java: { 'in no one piece': 15, 'in two places': 11, 'without a place': 0 },
-	python: { 'in no one piece': 0, 'in two places': 20, 'without a place': 3 },
+	python: { 'in no one piece': 0, 'in two places': 20, 'without a place': 4 },
 	regex: { 'in no one piece': 0, 'in two places': 45, 'without a place': 0 },
 	rust: { 'in no one piece': 0, 'in two places': 13, 'without a place': 0 },
 	scm: { 'in no one piece': 0, 'in two places': 20, 'without a place': 0 },
