@@ -153,7 +153,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			table,
 			lackedLists: lackedListsOf(input, table),
 			slots: emitSlotsOf(map, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)),
-			holders: holdersOf(map.exact, input.vocabulary),
+			...holdersOf(map.exact, input.vocabulary),
 			viewed: map.reads.viewed,
 			textPaths: map.reads.textPaths,
 			fixedTexts: Object.fromEntries(descendants(root).flatMap((node) => (map.reads.textPaths.includes(node.path) ? [[node.path, textsOf(node)] as const] : []))),
@@ -271,11 +271,14 @@ function unwrittenModifiers({ readEntries }: GrammarRoutes, table: PortableBuild
 	);
 }
 
-const holdersOf = (exact: ExactSlots, vocabulary: Vocabulary): Readonly<Record<string, string>> => {
+const holdersOf = (exact: ExactSlots, vocabulary: Vocabulary): Required<Pick<PortableEmitInput<PortableBuildTable>, 'pathHolders' | 'modifierHolders'>> => {
 	const sets = [...exact.values()].flatMap((slots) => [...slots.values()]);
-	const levels = sets.flatMap(({ apart }) => apart.map((path) => [path, vocabulary.kinds.get(path)!.holder!] as const));
-	const modifiers = sets.flatMap(({ withheld }) => Object.entries(withheld).flatMap(([path, flags]) => flags.map((flag) => [`${path}.${flag}`, vocabulary.slots(path).get(flag)!.holder!] as const)));
-	return Object.fromEntries([...levels, ...modifiers].sort(([a], [b]) => byCodepoint(a, b)));
+	const sorted = (names: Iterable<string>): readonly string[] => [...new Set(names)].sort(byCodepoint);
+	const withheldOf = Map.groupBy(sets.flatMap(({ withheld }) => Object.entries(withheld).flatMap(([path, flags]) => flags.map((flag) => [path, flag] as const))), ([path]) => path);
+	return {
+		pathHolders: Object.fromEntries(sorted(sets.flatMap(({ apart }) => apart)).map((path) => [path, vocabulary.kinds.get(path)!.holder!])),
+		modifierHolders: Object.fromEntries(sorted(withheldOf.keys()).map((path) => [path, Object.fromEntries(sorted(withheldOf.get(path)!.map(([, flag]) => flag)).map((flag) => [flag, vocabulary.slots(path).get(flag)!.holder!]))]))
+	};
 };
 
 function emitSlotsOf(

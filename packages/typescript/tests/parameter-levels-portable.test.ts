@@ -34,8 +34,15 @@ describe.each(['object', 'arena'] as const)('a parameter that declares a field, 
 		for (const modifier of ['readonly', 'override']) expect(() => built(holder(flagged(modifier))), modifier).toThrow(`declaration.parameter builds no modifier ${modifier}: only declaration.member.constructor takes it`);
 	});
 
+	it('names the constructor for a level written by its short path too', () => {
+		const [slot, functionOf] = ELSEWHERE[0]!;
+		expect(() => built(functionOf({ $path: 'private', name: 'a' }))).toThrow(`${slot} takes no private: only declaration.member.constructor takes it`);
+		expect(built(constructorOf({ $path: 'private', name: 'a' }))).toBe('constructor(private a) {}');
+	});
+
 	it('leaves a modifier that stands everywhere as it is, and says nothing of a place for one the path never takes', () => {
 		const [, functionOf] = ELSEWHERE[0]!;
+		for (const holder of [functionOf, constructorOf]) expect(() => built(holder(flagged('private')))).toThrow(/declaration\.parameter builds no modifier private$/);
 		expect(built(functionOf(flagged('optional')))).toBe('function f(a?) {}');
 		expect(() => built(functionOf(flagged('static')))).toThrow(/declaration\.parameter builds no modifier static$/);
 	});

@@ -507,7 +507,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const kinds = new Map<string, VocabularyKind>();
 	const pathOf = (qname: string | undefined): string | undefined => (qname === undefined ? undefined : pathByName.get(qname));
 	const ownerOf = new Map(source.facts.derived.map(({ path, owner }) => [path, owner]));
-	const holderOf = new Map(source.facts.derived.map(({ path, line }) => [path, line.holder]));
+	const holderOf = new Map(source.facts.derived.map(({ path, holder }) => [path, holder]));
 	for (const d of declared) {
 		const feature = featureOf.get(d.qname);
 		const owner = ownerOf.get(d.path);

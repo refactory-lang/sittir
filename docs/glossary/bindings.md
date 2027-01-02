@@ -340,7 +340,7 @@ What one kind says about a fact: that it takes values, all of them or the ones n
 
 ### `packages/codegen/src/bindings/path-facts.ts::DerivedKind`
 
-A path that a fact gives: a kind like a declared one, with the kind that takes the value (`owner`), the value, the line that takes it (`line`), and the feature that declares the value.
+A path that a fact gives: a kind like a declared one, with the kind that takes the value (`owner`), the value, the line that takes it (`line`), the feature that declares the value, and the `holder` in whose slots alone the path stands. A path that keeps two facts has the holder of either, and two facts that name two holders are refused, since no slot could take the path.
 
 ### `packages/codegen/src/bindings/path-facts.ts::PathFacts`
 
@@ -2659,7 +2659,7 @@ One portable emit diagnostic: its code, the path it is about, the slot when it i
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput`
 
-What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@semmetree/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits. `holders` gives, for each path and each modifier some slot refuses, the kind whose slots alone take it, for the message of the refusal.
+What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@semmetree/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits. `pathHolders` gives, for each path some slot leaves out, the kind whose slots alone take it, and `modifierHolders` the same for each modifier of a path. Both serve the message of a refusal only. They are two tables, since a level is no modifier: `$modifiers: ['private']` is refused as a modifier that doesn't exist, in a constructor too.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitSlot`
 

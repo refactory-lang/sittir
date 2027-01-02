@@ -13,6 +13,7 @@ import type {
 	TailInput,
 	Text,
 	Unmapped,
+	WithoutModifiers,
 	WrappedBuild
 } from '@semmetree/types/vocabulary';
 import type { TypeScriptMap, Pair$476 } from './map.js';
@@ -3129,16 +3130,25 @@ type _I10 =
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I11 =
 	| ArmInput<
-			PathInput<TypeScriptMap, 'declaration.parameter', never, 'optional_parameter' | 'required_parameter'>,
+			WithoutModifiers<
+				PathInput<TypeScriptMap, 'declaration.parameter', never, 'optional_parameter' | 'required_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$330$Slots
 	  >
 	| ArmInput<
-			PathInput<TypeScriptMap, 'declaration.parameter', never, 'optional_parameter' | 'required_parameter'>,
+			WithoutModifiers<
+				PathInput<TypeScriptMap, 'declaration.parameter', never, 'optional_parameter' | 'required_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$331$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.parameter'>;
 type _I12 =
-	| ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
+	| ArmInput<
+			WithoutModifiers<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, 'override' | 'readonly'>,
+			declaration_parameter_receiver$Slots
+	  >
 	| NodeInput<TypeScriptMap, 'declaration.parameter.receiver'>;
 type _I13 =
 	| 'any'
@@ -3520,7 +3530,10 @@ type _I20 =
 	| Unmapped<'typescript:private_property_identifier'>;
 type _I21 =
 	| ArmInput<
-			PathInput<TypeScriptMap, 'declaration.parameter', never, 'setter_parameter'>,
+			WithoutModifiers<
+				PathInput<TypeScriptMap, 'declaration.parameter', never, 'setter_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$464$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.parameter'>;
@@ -3625,11 +3638,17 @@ type _I22 =
 	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
 type _I23 =
 	| ArmInput<
-			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+			WithoutModifiers<
+				PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$331$Slots
 	  >
 	| ArmInput<
-			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+			WithoutModifiers<
+				PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$481$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.parameter'>;
@@ -4117,20 +4136,26 @@ type _I24 =
 	  };
 type _I25 =
 	| ArmInput<
-			PathInput<
-				TypeScriptMap,
-				'declaration.parameter',
-				never,
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
+			WithoutModifiers<
+				PathInput<
+					TypeScriptMap,
+					'declaration.parameter',
+					never,
+					'required_parameter$481' | 'optional_parameter' | 'required_parameter'
+				>,
+				'override' | 'readonly'
 			>,
 			declaration_parameter$330$Slots
 	  >
 	| ArmInput<
-			PathInput<
-				TypeScriptMap,
-				'declaration.parameter',
-				never,
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
+			WithoutModifiers<
+				PathInput<
+					TypeScriptMap,
+					'declaration.parameter',
+					never,
+					'required_parameter$481' | 'optional_parameter' | 'required_parameter'
+				>,
+				'override' | 'readonly'
 			>,
 			declaration_parameter$331$Slots
 	  >
@@ -7205,19 +7230,31 @@ type _I49 =
 type _I50 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<
-			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+			WithoutModifiers<
+				PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$331$Slots
 	  >
 	| ArmInput<
-			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+			WithoutModifiers<
+				PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$481$Slots
 	  >
 	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'required_parameter$481' | 'optional_parameter'>,
+			WithoutModifiers<
+				TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'required_parameter$481' | 'optional_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$331$Slots
 	  >
 	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'required_parameter$481' | 'optional_parameter'>,
+			WithoutModifiers<
+				TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'required_parameter$481' | 'optional_parameter'>,
+				'override' | 'readonly'
+			>,
 			declaration_parameter$481$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.parameter'>
@@ -161171,6 +161208,15 @@ const declaration_module_global$lacked = (slot: string) => {
 			return undefined;
 	}
 };
+const declaration_parameter$holderOf = (modifier: string) => {
+	switch (modifier) {
+		case 'override':
+		case 'readonly':
+			return 'declaration.member.constructor';
+		default:
+			return undefined;
+	}
+};
 const declaration_parameter$lacked = (slot: string) => {
 	switch (slot) {
 		case 'dimensions':
@@ -161207,6 +161253,15 @@ const declaration_parameter_public$lacked = (slot: string) => {
 			return 'typescript lacks the feature ArrayDimensions';
 		case 'names':
 			return 'typescript lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_parameter_receiver$holderOf = (modifier: string) => {
+	switch (modifier) {
+		case 'override':
+		case 'readonly':
+			return 'declaration.member.constructor';
 		default:
 			return undefined;
 	}
@@ -161553,13 +161608,12 @@ const expression_lambda$lacked = (slot: string) => {
 };
 const holderOf = (path: string) => {
 	switch (path) {
-		case 'declaration.parameter.override':
 		case 'declaration.parameter.private':
 		case 'declaration.parameter.protected':
 		case 'declaration.parameter.public':
-		case 'declaration.parameter.readonly':
-		case 'declaration.parameter.receiver.override':
-		case 'declaration.parameter.receiver.readonly':
+		case 'private':
+		case 'protected':
+		case 'public':
 			return 'declaration.member.constructor';
 		default:
 			return undefined;
@@ -167141,7 +167195,7 @@ const declaration_parameter$330 = (
 		modifiers ?? ['override', 'readonly'],
 		[],
 		declaration_parameter$lacked,
-		holderOf
+		declaration_parameter$holderOf
 	);
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$330_attributes),
@@ -167166,7 +167220,7 @@ const declaration_parameter$331 = (
 		modifiers ?? ['optional', 'override', 'readonly'],
 		[],
 		declaration_parameter$lacked,
-		holderOf
+		declaration_parameter$holderOf
 	);
 	return b.optionalParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$331_attributes),
@@ -167188,7 +167242,7 @@ const declaration_parameter$464 = (
 		modifiers ?? ['override', 'readonly'],
 		[],
 		declaration_parameter$lacked,
-		holderOf
+		declaration_parameter$holderOf
 	);
 	return b.setterParameter({
 		decorators: (input.attributes ?? []).map(declaration_parameter$464_attributes),
@@ -167213,7 +167267,7 @@ const declaration_parameter$481 = (
 		modifiers ?? ['override', 'readonly'],
 		[],
 		declaration_parameter$lacked,
-		holderOf
+		declaration_parameter$holderOf
 	);
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$481_attributes),
@@ -167397,7 +167451,7 @@ const declaration_parameter_receiver$517 = (
 		modifiers ?? ['override', 'readonly'],
 		[],
 		declaration_parameter_receiver$lacked,
-		holderOf
+		declaration_parameter_receiver$holderOf
 	);
 	return b.receiverParameterDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$517_attributes),

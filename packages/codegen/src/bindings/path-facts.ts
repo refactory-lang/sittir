@@ -25,6 +25,7 @@ export interface DerivedKind extends DeclaredKind {
 	readonly value: string;
 	readonly line: FactLine;
 	readonly feature: string;
+	readonly holder?: string;
 }
 
 export interface PathFacts {
@@ -102,7 +103,7 @@ function derivedKinds(order: readonly string[], values: readonly FactValue[], li
 	const beneath = (fact: string): readonly FactValue[] => values.filter((value) => value.fact === fact).sort((a, b) => a.segments.length - b.segments.length);
 	return kinds.flatMap((kind) => {
 		const line = lineageOf(kind.path, (at) => lineage.get(at));
-		let bases: readonly { readonly qname: string; readonly path: string }[] = [kind];
+		let bases: readonly { readonly qname: string; readonly path: string; readonly holder?: string }[] = [kind];
 		const derived: DerivedKind[] = [];
 		for (const fact of order) {
 			const added = bases.flatMap((base) =>
@@ -110,10 +111,13 @@ function derivedKinds(order: readonly string[], values: readonly FactValue[], li
 					const taken = admits(value, kind.path) ? lineTaking(line, value) : undefined;
 					if (taken === undefined) return [];
 					const above = value.segments.slice(0, -1);
+					const path = [base.path, ...value.segments.map(snake)].join('.');
+					const holder = taken.holder ?? base.holder;
+					if (base.holder !== undefined && base.holder !== holder) throw new Error(`vocabulary: ${path} stands in ${base.holder} and in ${holder}; the facts of a path name one holder`);
 					return [
 						{
 							qname: [base.qname, ...value.segments].join('.'),
-							path: [base.path, ...value.segments.map(snake)].join('.'),
+							path,
 							parent: [base.qname, ...above].join('.'),
 							heritage: [],
 							restated: [],
@@ -121,7 +125,8 @@ function derivedKinds(order: readonly string[], values: readonly FactValue[], li
 							owner: kind.path,
 							value: value.qname,
 							line: taken,
-							feature: value.feature
+							feature: value.feature,
+							...(holder === undefined ? {} : { holder })
 						}
 					];
 				})

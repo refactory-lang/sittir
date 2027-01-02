@@ -1,4 +1,5 @@
 import type * as V from '../../types/src/vocabulary/index.ts';
+import type { portableBuild } from '../src/portable/build.ts';
 import type { TypeScriptMap } from '../src/portable/map.ts';
 
 type Taking = { [P in keyof V.Paths<TypeScriptMap>]: 'parameters' extends keyof V.BuildInput<TypeScriptMap, P> ? P : never }[keyof V.Paths<TypeScriptMap>];
@@ -43,3 +44,15 @@ export const setter: InSetter = { $path: 'declaration.parameter', name: 'a' };
 export const levelInSetter: InSetter = { $path: 'declaration.parameter.private', name: 'a' };
 // @ts-expect-error a setter declares no field
 export const readonlyInSetter: InSetter = { $path: 'declaration.parameter', name: 'a', $modifiers: ['readonly'] };
+
+declare const build: typeof portableBuild;
+export const builtOptional = build.declaration.function({ name: 'f', statements: [], parameters: [{ name: 'a', $modifiers: ['optional'] }] });
+export const builtInConstructor = build.declaration.member.constructor({ statements: [], parameters: [{ $path: 'declaration.parameter.private', name: 'a', $modifiers: ['readonly'] }] });
+// @ts-expect-error a builder refuses readonly where its map does
+export const builtReadonly = build.declaration.function({ name: 'f', statements: [], parameters: [{ name: 'a', $modifiers: ['readonly'] }] });
+// @ts-expect-error and with the path written out
+export const builtOverride = build.declaration.function({ name: 'f', statements: [], parameters: [{ $path: 'declaration.parameter', name: 'a', $modifiers: ['override'] }] });
+// @ts-expect-error and a level
+export const builtLevel = build.declaration.function({ name: 'f', statements: [], parameters: [{ $path: 'declaration.parameter.private', name: 'a' }] });
+// @ts-expect-error a lambda's builder does too
+export const builtInLambda = build.expression.lambda({ body: 'a', parameters: [{ $path: 'declaration.parameter', name: 'a', $modifiers: ['override'] }] });

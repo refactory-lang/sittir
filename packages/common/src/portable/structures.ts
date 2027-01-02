@@ -96,7 +96,7 @@ export function refuseUnheld(
 	modifiers: readonly string[] = [],
 	facts: readonly string[] = [],
 	lacked?: (slot: string) => string | null | undefined,
-	holderOf?: (path: string) => string | undefined
+	holderOf?: (modifier: string) => string | undefined
 ): void {
 	if (typeof structure !== 'object' || structure === null) return;
 	for (const key in structure) {
@@ -105,7 +105,7 @@ export function refuseUnheld(
 		if (value === null) unbuilt(`${owner}.${key}`, value);
 		if (key === '$modifiers') {
 			const modifier = [value as string | readonly string[]].flat().find((name) => !modifiers.includes(name));
-			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}${onlyIn(holderOf?.(`${owner}.${modifier}`))}`);
+			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}${onlyIn(holderOf?.(modifier))}`);
 		} else if (key === '$at') {
 			for (const fact in value) if ((value as Readonly<Record<string, unknown>>)[fact] !== undefined && !facts.includes(fact)) unset(owner, fact);
 		} else if (!slots.includes(key)) {
