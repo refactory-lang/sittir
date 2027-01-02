@@ -160199,6 +160199,7 @@ type literal_character$149_content$Item = _I55;
 const literal_character$149_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -160214,6 +160215,7 @@ type literal_character$150_content$Item = _I55;
 const literal_character$150_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -160229,6 +160231,7 @@ type literal_character$151_content$Item = _I55;
 const literal_character$151_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -160244,6 +160247,7 @@ type literal_character$152_content$Item = _I55;
 const literal_character$152_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {

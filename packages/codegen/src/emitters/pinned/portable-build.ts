@@ -1377,7 +1377,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const part = partOf(slot);
 		const text = stringBranch(owner, arm, at.exact, slot, skip, part === undefined ? value : dot(value, '$value'), at.texted);
 		if (part === undefined) statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
-		else statements.push(when(typeIs(value, 'string'), untexted(`${owner}.${slot.name}`, value)), when(partIs(value, part), block(...(text ?? [untexted(`${owner}.${slot.name}`, dot(value, '$value'))]))));
+		else {
+			const uncommented = carriesComments ? [t.expressionStatement(call(id(uses('commentedBuild')), dot(value, '$value'), value, id(uses('commentNodes')), id('isStructure'), str(part)))] : [];
+			statements.push(when(typeIs(value, 'string'), untexted(`${owner}.${slot.name}`, value)), when(partIs(value, part), block(...uncommented, ...(text ?? [untexted(`${owner}.${slot.name}`, dot(value, '$value'))]))));
+		}
 		for (const held of at.parted) if (held !== part) statements.push(when(partIs(value, held), unbuilt(`${owner}.${slot.name}`, value)));
 		statements.push(...scalarBranches(owner, slot, skip, value, at.exact.scalars));
 		const refused = () => unbuilt(`${owner}.${slot.name}`, value);
@@ -1762,7 +1765,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				given
 			);
 			placeSlots(frame, path, arm, through, input);
-			return [...unheldGuards(inner, mounted, given()), ret(writeFrame(frameCode, frame))];
+			const written = writeFrame(frameCode, frame);
+			const commented = carriesComments && !path.startsWith('comment.') ? call(id(uses('commentedBuild')), written, given(), id(uses('commentNodes')), id('isStructure'), str(inner)) : written;
+			return [...unheldGuards(inner, mounted, given()), ret(commented)];
 		};
 		const alone = and(through.map((route) => absent(arm, route, input())));
 		const at = exactSlotOf(path, arm, whole);

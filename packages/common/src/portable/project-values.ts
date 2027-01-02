@@ -198,16 +198,19 @@ const holdsOwner = (node: object): boolean => {
 };
 
 let handedOn = new Set<object>();
+let takenFrom = new Map<object, readonly (() => void)[]>();
 let shownAs = new Map<object, Structured>();
 
 export const withRead = <T>(read: () => T): T => {
 	const outer = handedOn;
+	const outerTaken = takenFrom;
 	const outerShown = shownAs;
 	const outerLentTo = lentTo;
 	const outerLent = lent;
 	const outerWhole = whole;
 	const outerMarks = marks;
 	handedOn = new Set();
+	takenFrom = new Map();
 	shownAs = new Map();
 	lentTo = new Map();
 	lent = new Map();
@@ -217,6 +220,7 @@ export const withRead = <T>(read: () => T): T => {
 		return read();
 	} finally {
 		handedOn = outer;
+		takenFrom = outerTaken;
 		shownAs = outerShown;
 		lentTo = outerLentTo;
 		lent = outerLent;
@@ -271,6 +275,7 @@ const commentsOn = (node: object, isComment: (kind: number) => boolean): Comment
 	const trailing: unknown[] = [];
 	const after: unknown[] = [];
 	for (const { wrapper, mark, sides } of lenders) {
+		takeBack(wrapper);
 		const theirs = ownCommentsOn(wrapper, isComment);
 		if (theirs === undefined) continue;
 		const leads = sides.includes('leading') ? (theirs.leading ?? []) : [];
@@ -301,10 +306,21 @@ const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comm
 	return found;
 };
 
-const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): void => {
+const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): (() => void) => {
 	const trivia = (to.$trivia ??= {});
 	const held = trivia[side] ?? [];
 	trivia[side] = outside ? [...comments, ...held] : [...held, ...comments];
+	return () => {
+		const left = to.$trivia?.[side]?.filter((comment) => !comments.includes(comment)) ?? [];
+		if (left.length > 0) to.$trivia![side] = left;
+		else delete to.$trivia?.[side];
+		if (to.$trivia !== undefined && Object.keys(to.$trivia).length === 0) delete to.$trivia;
+	};
+};
+
+const takeBack = (node: object): void => {
+	for (const undo of takenFrom.get(node) ?? []) undo();
+	takenFrom.delete(node);
 };
 
 const edgeShown = (node: { readonly $type: number }, edge: 0 | -1): Structured | undefined => {
@@ -353,19 +369,22 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 		for (const [at, item] of items.entries()) {
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
 			const beside = items.length > 1 ? besideOf(items, at, around) : around;
+			takeBack(item);
 			const comments = unlent(item, ownCommentsOn(item, isComment));
 			if (comments !== undefined) {
+				const undone: (() => void)[] = [];
 				if (comments.leading !== undefined) {
 					const first = edgeShown(item, 0);
 					const [to, side, outside] = first !== undefined ? ([first, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
-					attach(to, side, comments.leading.map(read), outside);
+					undone.push(attach(to, side, comments.leading.map(read), outside));
 				}
-				if (comments.inner !== undefined) attach(holder, 'inner', comments.inner.map(read), false);
+				if (comments.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), false));
 				if (comments.trailing !== undefined) {
 					const last = edgeShown(item, -1);
 					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, atEnd ? 'trailing' : 'leading', false] as const);
-					attach(to, side, comments.trailing.map(read), outside);
+					undone.push(attach(to, side, comments.trailing.map(read), outside));
 				}
+				takenFrom.set(item, undone);
 			}
 			takeConsumed(item, holder, isComment, read, beside, atEnd);
 		}
@@ -386,6 +405,7 @@ export const commented = <T>(node: { readonly $type: number }, result: T, isComm
 		const { leading, ...rest } = result.$trivia;
 		result.$trivia = { ...rest, inner: [...leading, ...(rest.inner ?? [])] };
 	}
+	takeBack(node);
 	const own = commentsOn(node, isComment);
 	if (own !== undefined) {
 		const taken = lent.get(node);

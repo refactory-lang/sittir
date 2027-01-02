@@ -289,9 +289,9 @@ const isPlainObject = (node: unknown): boolean => typeof node === 'object' && no
 
 const attachGiven = <N>(node: N, input: object, given: unknown, comment: CommentNodes, isStructure: StructureKinds, path: string | undefined): N => {
 	const trivia = sidesGiven(given);
-	if (typeof node === 'number' || isPlainObject(node)) {
+	if (typeof node !== 'object' || isPlainObject(node)) {
 		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
-		const written = typeof node === 'number' ? 'written as a bare word' : 'built as part of the node that holds it';
+		const written = typeof node === 'number' ? 'written as a bare word' : typeof node === 'string' ? 'written as text inside the node that holds it' : 'built as part of the node that holds it';
 		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is ${written}, so put the comment on the statement that holds it`);
 	}
 	const ends: object[] = [];
@@ -326,7 +326,9 @@ const attachGiven = <N>(node: N, input: object, given: unknown, comment: Comment
 	const put = (target: Built, sides: Sides): void => (draft === undefined ? setSides(target, handle, sides) : draft.sided(target as unknown as DraftNode, sides));
 	if (holder !== undefined) put(holder, { inner });
 	if (opener !== undefined) setSides(opener, handle, { trailing: [...(sidesRead(opener)?.trailing ?? []), ...inner] });
-	put(built, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
+	if (leading.length === 0 && trailing.length === 0) return node;
+	const held = draft === undefined ? sidesRead(built) : draft.sidesOf(built as unknown as DraftNode);
+	put(built, { ...(leading.length > 0 && { leading: [...leading, ...(held?.leading ?? [])] }), ...(trailing.length > 0 && { trailing: [...(held?.trailing ?? []), ...trailing] }) });
 	return node;
 };
 
@@ -350,13 +352,7 @@ export const commentedAround = (value: unknown, seat: SeatAgain, comment: Commen
 	return commentedBuild(built, { $trivia: sidesAround(built, structure.$trivia) }, comment, isStructure, (value as { readonly $path?: string }).$path) as never;
 };
 
-const sidesAround = (built: unknown, given: Sides): Sides => {
-	const { leading, trailing, inner } = given;
-	if (inner === undefined || typeof built !== 'object' || built === null) return { leading, trailing };
-	if (isLeafLiteral(built)) return given;
-	const held = (built instanceof DraftNode ? draftInScope()!.sidesOf(built) : sidesRead(built))?.leading;
-	return { leading: held === undefined ? leading : [...(leading ?? []), ...held], trailing };
-};
+const sidesAround = (built: unknown, { leading, trailing, inner }: Sides): Sides => (typeof built === 'object' && built !== null && isLeafLiteral(built) ? { leading, trailing, inner } : { leading, trailing });
 
 export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {
 	const value = typeof structure === 'string' ? structure : structure.$value;

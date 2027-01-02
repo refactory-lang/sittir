@@ -70934,6 +70934,7 @@ type literal_character$135_content$Item = _I53;
 const literal_character$135_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -70949,6 +70950,7 @@ type literal_character$136_content$Item = _I53;
 const literal_character$136_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -70964,6 +70966,7 @@ type literal_character$137_content$Item = _I53;
 const literal_character$137_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
+		commentedBuild(value.$value, value, commentNodes, isStructure, 'literal.string.escape');
 		return value.$value;
 	}
 	if (typeof value === 'number') {
@@ -90791,24 +90794,34 @@ const expression_call_member$187$body = (
 	const callee$given = input.callee;
 	if (typeof callee$given === 'object' && !isNode(callee$given)) {
 		refuseUnheld('expression.member', callee$given, ['object', 'property']);
-		return b.methodInvocation.member({
-			arguments: listed(input.arguments)
-				? holdsNone('expression.call.member.arguments', arguments$first, listed(input.arguments) ? input.arguments : [])
-					? b.argumentList()
-					: b.argumentList(
-							expression_call_member$187_arguments$item(arguments$first),
-							...arguments$rest.map(expression_call_member$187_arguments$item)
+		return commentedBuild(
+			b.methodInvocation.member({
+				arguments: listed(input.arguments)
+					? holdsNone(
+							'expression.call.member.arguments',
+							arguments$first,
+							listed(input.arguments) ? input.arguments : []
 						)
-				: expression_call_member$187_arguments(input.arguments),
-			object: expression_member$328$187_object(callee$given.object),
-			property: expression_member$328$187_property(callee$given.property),
-			typeArguments: holdsNone('expression.call.member.typeArguments', typeArguments$first, input.typeArguments ?? [])
-				? undefined
-				: b.typeArguments(
-						expression_call_member$187_typeArguments$item(typeArguments$first),
-						...typeArguments$rest.map(expression_call_member$187_typeArguments$item)
-					)
-		});
+						? b.argumentList()
+						: b.argumentList(
+								expression_call_member$187_arguments$item(arguments$first),
+								...arguments$rest.map(expression_call_member$187_arguments$item)
+							)
+					: expression_call_member$187_arguments(input.arguments),
+				object: expression_member$328$187_object(callee$given.object),
+				property: expression_member$328$187_property(callee$given.property),
+				typeArguments: holdsNone('expression.call.member.typeArguments', typeArguments$first, input.typeArguments ?? [])
+					? undefined
+					: b.typeArguments(
+							expression_call_member$187_typeArguments$item(typeArguments$first),
+							...typeArguments$rest.map(expression_call_member$187_typeArguments$item)
+						)
+			}),
+			callee$given,
+			commentNodes,
+			isStructure,
+			'expression.member'
+		);
 	}
 	if (!((input.typeArguments ?? []).length === 0)) throw noFormBuildsError('java', 'expression.call.member', input, []);
 	return b.methodInvocation({
@@ -90840,25 +90853,39 @@ const expression_call_member$330$body = (
 	const callee$given = input.callee;
 	if (typeof callee$given === 'object' && !isNode(callee$given)) {
 		refuseUnheld('expression.member', callee$given, ['object', 'property']);
-		return b.explicitConstructorInvocationQualified({
-			arguments: listed(input.arguments)
-				? holdsNone('expression.call.member.arguments', arguments$first, listed(input.arguments) ? input.arguments : [])
-					? b.argumentList()
-					: b.argumentList(
-							expression_call_member$330_arguments$item(arguments$first),
-							...arguments$rest.map(expression_call_member$330_arguments$item)
+		return commentedBuild(
+			b.explicitConstructorInvocationQualified({
+				arguments: listed(input.arguments)
+					? holdsNone(
+							'expression.call.member.arguments',
+							arguments$first,
+							listed(input.arguments) ? input.arguments : []
 						)
-				: expression_call_member$330_arguments(input.arguments),
-			callee: b.qualifiedSuperConstructor({
-				object: expression_member$313_object(callee$given.object),
-				typeArguments: holdsNone('expression.call.member.typeArguments', typeArguments$first, input.typeArguments ?? [])
-					? undefined
-					: b.typeArguments(
-							expression_call_member$330_typeArguments$item(typeArguments$first),
-							...typeArguments$rest.map(expression_call_member$330_typeArguments$item)
-						)
-			})
-		});
+						? b.argumentList()
+						: b.argumentList(
+								expression_call_member$330_arguments$item(arguments$first),
+								...arguments$rest.map(expression_call_member$330_arguments$item)
+							)
+					: expression_call_member$330_arguments(input.arguments),
+				callee: b.qualifiedSuperConstructor({
+					object: expression_member$313_object(callee$given.object),
+					typeArguments: holdsNone(
+						'expression.call.member.typeArguments',
+						typeArguments$first,
+						input.typeArguments ?? []
+					)
+						? undefined
+						: b.typeArguments(
+								expression_call_member$330_typeArguments$item(typeArguments$first),
+								...typeArguments$rest.map(expression_call_member$330_typeArguments$item)
+							)
+				})
+			}),
+			callee$given,
+			commentNodes,
+			isStructure,
+			'expression.member'
+		);
 	}
 	if (!((input.typeArguments ?? []).length === 0)) throw noFormBuildsError('java', 'expression.call.member', input, []);
 	return b.explicitConstructorInvocationQualified({

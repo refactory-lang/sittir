@@ -36,6 +36,14 @@ describe.each(['arena', 'object'] as const)('a comment in a gap where the node t
 		['rust', 'fn f() {\n    foo::<u8> /* q */ ();\n}\n', '/* q */'],
 		['rust', 'fn f() {\n    foo:: // q\n    <u8>();\n}\n', '// q'],
 		['python', 'x = (a < b  # q\n < c)\n', '# q'],
+		['java', 'class A {\n  void f() {\n    a.b /* q */ ();\n  }\n}\n', '/* q */'],
+		['java', 'class C extends A.B {\n  C(A a) {\n    a.super /* q */ ();\n  }\n}\n', '/* q */'],
+		['java', 'class A {\n  void f() {\n    // before\n    a.b /* q */ (); // after\n  }\n}\n', '/* q */'],
+		['java', 'class A {\n  void f() {\n    // before\n    a.b /* q */ (); // after\n  }\n}\n', '// before'],
+		['java', 'class A {\n  void f() {\n    // before\n    a.b /* q */ (); // after\n  }\n}\n', '// after'],
+		['java', 'class A {\n  void f() {\n    Collections./* q */<S>emptyList();\n  }\n}\n', '/* q */'],
+		['java', 'class A {\n  void f() {\n    Collections.< S /* q */>emptyList();\n  }\n}\n', '/* q */'],
+		['python', 'match x:\n    case {-1  # q\n          : y}:\n        pass\n', '# q'],
 		['rust', 'fn main( /* q */ ) {\n    ;\n}\n', '/* q */'],
 		['csharp', 'var a = $"{ /* q */ b}";\n', '{ /* q */'],
 		['csharp', 'var a = $"{ /* q */ f(),3:x2}";\n', '{ /* q */'],
@@ -44,9 +52,22 @@ describe.each(['arena', 'object'] as const)('a comment in a gap where the node t
 		const engine = engines.get(grammar)!;
 		const built = (structure: unknown): string => String(engine.render(engine.build.file(structure)));
 		const read = engine.parse(source);
+		expect(JSON.stringify(read).split('"$value":" q')).toHaveLength(2);
 		const out = built(read);
-		expect(out).toContain(comment);
+		expect(out.split(comment)).toHaveLength(2);
 		expect(built(uncommented(engine.parse(out)))).toBe(built(uncommented(read)));
+	});
+
+	it.each([
+		['java', 'class A {\n  char c = \'\\n\';\n}\n'],
+		['csharp', 'var c = \'\\n\';\n'],
+		['rust', 'fn f() {\n    let c = \'\\n\';\n}\n']
+	])('refuses by name a comment given on the escape inside a %s character literal', (grammar, source) => {
+		const engine = engines.get(grammar)!;
+		const commented = JSON.parse(JSON.stringify(engine.parse(source)), (_, value: { $path?: string }) =>
+			value?.$path === 'literal.string.escape' ? { ...value, $trivia: { leading: [{ $path: 'comment.block', $value: ' q ' }] } } : value
+		) as unknown;
+		expect(() => engine.build.file(commented)).toThrow('literal.string.escape holds no comments: it is written as text inside the node that holds it');
 	});
 
 	it('reads a comment the parser finds inside a regex literal, and refuses by name to write it there', () => {

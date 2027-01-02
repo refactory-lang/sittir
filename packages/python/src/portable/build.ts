@@ -95635,11 +95635,19 @@ const pattern_element_pair$196$body = (
 		(key$given.$path === 'literal.number.negative' || key$given.$path === 'negative')
 	) {
 		refuseUnheld('literal.number.negative', key$given, ['value']);
-		return b.keyValuePattern.negative({
-			value:
-				input.value === undefined ? missing('pattern.element.pair.value') : pattern_element_pair$196_value(input.value),
-			key: literal_number_negative$297$196_value(key$given.value)
-		});
+		return commentedBuild(
+			b.keyValuePattern.negative({
+				value:
+					input.value === undefined
+						? missing('pattern.element.pair.value')
+						: pattern_element_pair$196_value(input.value),
+				key: literal_number_negative$297$196_value(key$given.value)
+			}),
+			key$given,
+			commentNodes,
+			isStructure,
+			'literal.number.negative'
+		);
 	}
 	return b.keyValuePattern({
 		key: pattern_element_pair$196_key(input.key),
@@ -95714,10 +95722,16 @@ const pattern_element_struct_field$197$body = (
 		(pattern$given.$path === 'literal.number.negative' || pattern$given.$path === 'negative')
 	) {
 		refuseUnheld('literal.number.negative', pattern$given, ['value']);
-		return b.keywordPattern.negative({
-			member: pattern_element_struct_field$197_member(input.member),
-			pattern: literal_number_negative$297$197_value(pattern$given.value)
-		});
+		return commentedBuild(
+			b.keywordPattern.negative({
+				member: pattern_element_struct_field$197_member(input.member),
+				pattern: literal_number_negative$297$197_value(pattern$given.value)
+			}),
+			pattern$given,
+			commentNodes,
+			isStructure,
+			'literal.number.negative'
+		);
 	}
 	return b.keywordPattern({
 		pattern:
