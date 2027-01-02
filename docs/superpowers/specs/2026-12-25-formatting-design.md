@@ -163,6 +163,8 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 | 2. Does the line end here anyway, or may it? | The comment stays, and its line ends. |
 | 3. Otherwise | The comment is **held**, and written where the line ends. |
 
+Question 1 is for a comment that follows something. One that stands alone between empty brackets is what the brackets hold, so it stays inside and its line ends there: `f(// c⏎)`, in every language. The line may end at that place, and a caller who reads the comment finds it where it was put.
+
 | a comment that is there | written | put there by hand in an edit |
 | --- | --- | --- |
 | `// c` before the value of typescript's `return y;` | `return y; // c` | refused |
