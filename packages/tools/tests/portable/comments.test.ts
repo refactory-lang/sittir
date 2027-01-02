@@ -720,7 +720,7 @@ describe.each(['arena', 'object'] as const)('a commented structure built in an e
 describe.each(['arena', 'object'] as const)('comments handed on by two nodes keep their order, and an edit takes what a build takes, in %s storage', (nodeStorage) => {
 	const engines = new Map<string, any>();
 	beforeAll(async () => {
-		for (const grammar of ['python', 'csharp', 'go', 'typescript']) engines.set(grammar, await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage }));
+		for (const grammar of ['python', 'csharp', 'go', 'typescript', 'rust', 'java']) engines.set(grammar, await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage }));
 	});
 	afterAll(() => engines.forEach((engine) => engine[Symbol.dispose]()));
 
@@ -746,6 +746,20 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 		['typescript', 'function f() {\n    ; // a\n    ; // b\n    g();\n}\n', '// a\nfunction f() {\n  ;;\n  // b\n  g();\n}\n'],
 		['go', '// a\npackage main // b\n', '// a\npackage main // b\n']
 	])('moves no comment past a later statement or a keyword, in %s: %j', (grammar, source, written) => {
+		const engine = engines.get(grammar);
+		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
+	});
+
+	it.each([
+		['python', 'class A:\n    x = 1\n\n    @property  # type: ignore[misc]\n    def f(self):\n        return 1\n', 'class A:\n    x = 1\n    # type: ignore[misc]\n    @property\n    def f(self):\n        return 1\n'],
+		['python', 'class A:\n    @staticmethod  # one\n    def f():\n        return 1\n', 'class A:\n    # one\n    @staticmethod\n    def f():\n        return 1\n'],
+		['python', 'class A:\n    @a  # one\n    # between\n    @b  # two\n    def f(self):\n        return 1\n', 'class A:\n    # one\n    # between\n    # two\n    @a\n    @b\n    def f(self):\n        return 1\n'],
+		['python', 'g()\n\n@a  # one\n# between\n@b  # two\ndef f():\n    return 1\n', 'g()\n# one\n# between\n# two\n@a\n@b\ndef f():\n    return 1\n'],
+		['typescript', 'class A {\n    @a // one\n    @b // two\n    f() {\n        return 1;\n    }\n}\n', 'class A {\n  // one\n  // two\n  @a\n  @b\n  f() {\n    return 1;\n  }\n}\n'],
+		['rust', '#[inline] // one\n#[cold] // two\nfn f() {}\n', '#[inline] // one\n#[cold] // two\nfn f() {}\n'],
+		['java', 'class A {\n    @Override // one\n    public void f() {}\n}\n', 'class A {\n    @Override // one\n    public void f() {}\n}\n'],
+		['csharp', 'class A\n{\n    [Obsolete] // one\n    void F() {}\n}\n', 'class A\n{\n    [Obsolete // one\n    ] void F()\n    {}\n}\n']
+	])('keeps the comment of a decorator or an attribute with the definition it is on, in %s: %j', (grammar, source, written) => {
 		const engine = engines.get(grammar);
 		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
 	});

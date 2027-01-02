@@ -395,19 +395,37 @@ const takeUnitComments = (node: object, unit: UnitSidesWire, beside: Beside, hol
 	}
 };
 
-const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, around: Beside = {}, starts = true, ends = true): void => {
+interface Standing {
+	readonly around: Beside;
+	readonly starts: boolean;
+	readonly ends: boolean;
+	readonly wrapped: boolean;
+}
+
+const THE_HOLDER: Standing = { around: {}, starts: true, ends: true, wrapped: false };
+
+const shownIn = (node: { readonly $type: number }): readonly Structured[] => {
+	const own = shownAs.get(node);
+	return own !== undefined ? [own] : rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind).flatMap(shownIn));
+};
+
+const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, { around, starts, ends, wrapped }: Standing = THE_HOLDER): void => {
 	if (!holdsOwner(node)) return;
 	const units = ownsSides(node) ? (unitSidesOf(node) ?? []) : [];
 	const parts = rowsOf(node).map((row) => ({ slot: row[3], items: itemsAt(node, row) }));
 	const lastPart = parts.findLastIndex(({ items }) => items.some(hasKind));
+	const within = wrapped ? parts.map(({ items }) => items.filter(hasKind).flatMap(shownIn)) : [];
+	const sole = within.flat().length === 1 ? within.flat()[0] : undefined;
+	const solePart = sole === undefined ? -1 : within.findIndex((shown) => shown.length > 0);
 	for (const [part, { slot, items }] of parts.entries()) {
 		for (const [at, item] of items.entries()) {
 			const atStart = starts && at === 0 && parts.slice(0, part).every((before) => before.items.length === 0);
 			const atEnd = ends && part >= lastPart && items.slice(at + 1).every(onlyFixedTokens);
 			const unit = units.find((held) => held.slot === slot && held.item === at);
-			if (unit !== undefined) takeUnitComments(node, unit, besideOf(items, at, {}), holder, atEnd, isComment, read);
+			const ahead = part < solePart && at === items.length - 1 ? { after: sole } : {};
+			if (unit !== undefined) takeUnitComments(node, unit, { ...besideOf(items, at, {}), ...ahead }, holder, atEnd, isComment, read);
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
-			const beside = items.length > 1 ? besideOf(items, at, around) : around;
+			const beside = { ...(items.length > 1 ? besideOf(items, at, around) : around), ...ahead };
 			takeBack(item);
 			const comments = unlent(item, ownCommentsOn(item, isComment));
 			const undone: (() => void)[] = [];
@@ -417,7 +435,7 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 				undone.push(attach(to, side, comments.leading.map(read), place));
 			}
 			if (comments?.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), 'end'));
-			takeConsumed(item, holder, isComment, read, beside, atStart, atEnd);
+			takeConsumed(item, holder, isComment, read, { around: beside, starts: atStart, ends: atEnd, wrapped: true });
 			if (comments?.trailing !== undefined) {
 				const last = edgeShown(item, -1);
 				const [to, side, place] = last !== undefined ? ([last, 'trailing', 'end'] as const) : beside.after !== undefined ? ([beside.after, 'leading', 'ahead'] as const) : ([holder, atEnd ? 'trailing' : 'leading', 'end'] as const);

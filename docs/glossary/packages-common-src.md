@@ -3560,6 +3560,7 @@ It also takes the comments of the nodes under it that neither read as a structur
 - What a node trails goes behind the structure its last item reads as (`edgeShown`), or in front of the item after it.
 - A fixed token the holder writes, as python's `pass`, reads as no structure, so the comments beside it (its unit sides) go the same way: behind the item before it, or in front of the item after it.
 - Where the neighbour on a comment's side reads as no structure either, or there is none, the comment goes to the holder: to `trailing` where nothing but fixed tokens follows (`onlyFixedTokens`), so it passes no later statement or branch, else to `leading`. A leading comment follows one already put on the holder's `trailing`, so the two keep their order.
+- A wrapper that reads as exactly one structure, as a decorated definition, gives that structure as the neighbour of its parts in front of it, which read as none: a decorator folded into the path, as python's `@property`, keeps its comment above itself. A node with two structures, as an `if` with an `else`, is no such wrapper, so no comment enters another clause this way.
 
 A node's `inner` goes to the holder's `inner`.
 
