@@ -87,6 +87,18 @@ describe('the paths a fact kept in the path gives', () => {
 		expect(await pathsOf({ methods: method('accessLevel?: Modifier<V.AccessLevel.Hidden<G>>') })).toEqual(['declaration.method.hidden']);
 	});
 
+	it('carry the holder their line names', async () => {
+		const { derived } = await factsOf({ methods: method("accessLevel?: Modifier<V.AccessLevel.Any<G>, 'declaration.variable'>") });
+		expect(derived.map(({ path, line }) => [path, line.holder]).sort()).toEqual([
+			['declaration.method.hidden', 'declaration.variable'],
+			['declaration.method.public', 'declaration.variable'],
+			['declaration.method.public.restricted', 'declaration.variable'],
+			['declaration.method.static.public', 'declaration.variable'],
+			['declaration.method.static.public.restricted', 'declaration.variable']
+		]);
+		expect((await factsOf({ methods: method(EVERY) })).derived.every(({ line }) => line.holder === undefined)).toBe(true);
+	});
+
 	it('stop where a kind beneath says never, for every line above it', async () => {
 		expect(await pathsOf({ methods: method(EVERY, 'accessLevel?: never') })).toEqual(['declaration.method.hidden', 'declaration.method.public', 'declaration.method.public.restricted']);
 	});

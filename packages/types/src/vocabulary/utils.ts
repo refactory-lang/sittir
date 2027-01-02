@@ -24,8 +24,21 @@ declare const modifier: unique symbol;
  * Marks a modifier. `readonly async?: Modifier` declares one a node's `$modifiers` lists. `readonly accessLevel?: Modifier<Values>` says a kind takes
  * a fact its path keeps: the kind, and every kind beneath it, has a path for each value of `Values` that its bound admits, and `never` in its place
  * says that a kind beneath takes none. No value satisfies the marker, and the member itself is no slot.
+ *
+ * `Holder` names the one kind in whose slots the modifier stands, where the language takes it nowhere else: a typescript parameter has an access level
+ * only in a constructor. The holder's own paths for a fact are the same holder, and a kind beneath it is not.
  */
-export type Modifier<Values = true> = { readonly [modifier]: Values };
+export type Modifier<Values = true, Holder extends string = string> = { readonly [modifier]: readonly [Values, Holder] };
+
+/**
+ * `T` where a place takes none of the modifiers `F`. The generated map writes it at a slot whose kind isn't a modifier's holder.
+ *
+ * @typeParam T - what the slot holds otherwise.
+ * @typeParam F - the modifiers the slot doesn't take.
+ */
+export type WithoutModifiers<T, F extends string> = T extends { readonly $modifiers?: readonly (infer N)[] }
+	? { readonly [K in keyof T]: K extends '$modifiers' ? readonly Exclude<N, F>[] : T[K] }
+	: T;
 
 /** The facts a path keeps, in the order it writes them. */
 export type PathFacts = readonly ['extern', 'accessLevel'];

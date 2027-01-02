@@ -14,6 +14,8 @@ export interface PortableEmitSlot {
 	readonly textPath?: string;
 	readonly structured?: true;
 	readonly arms?: Readonly<Record<string, readonly string[]>>;
+	readonly apart?: true;
+	readonly withheld?: Readonly<Record<string, readonly string[]>>;
 }
 
 export interface PortableOwnTextClaim {
@@ -38,6 +40,7 @@ export interface PortableEmitInput<Table> {
 	readonly textKinds: readonly string[];
 	readonly holes: readonly (readonly [holder: number, key: string])[];
 	readonly readsEmptyWhenAbsent?: Readonly<Record<string, readonly string[]>>;
+	readonly holders?: Readonly<Record<string, string>>;
 	readonly lackedLists?: Readonly<Record<string, Readonly<Record<string, string | null>>>>;
 	readonly textChoices?: Readonly<Record<string, readonly string[]>>;
 	readonly valueBuilds?: Readonly<Record<string, PortableValueBuild>>;

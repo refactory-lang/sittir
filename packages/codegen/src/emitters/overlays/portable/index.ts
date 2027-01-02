@@ -1,5 +1,5 @@
 import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
-import { byCodepoint, compositionOf, declaredModifiers, headOf, isDefaultForm, takesLists, textKind, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, declaredModifiers, headOf, isDefaultForm, takesLists, textKind, type Vocabulary, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -153,6 +153,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			table,
 			lackedLists: lackedListsOf(input, table),
 			slots: emitSlotsOf(map, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)),
+			holders: holdersOf(map.exact, input.vocabulary),
 			viewed: map.reads.viewed,
 			textPaths: map.reads.textPaths,
 			fixedTexts: Object.fromEntries(descendants(root).flatMap((node) => (map.reads.textPaths.includes(node.path) ? [[node.path, textsOf(node)] as const] : []))),
@@ -270,6 +271,13 @@ function unwrittenModifiers({ readEntries }: GrammarRoutes, table: PortableBuild
 	);
 }
 
+const holdersOf = (exact: ExactSlots, vocabulary: Vocabulary): Readonly<Record<string, string>> => {
+	const sets = [...exact.values()].flatMap((slots) => [...slots.values()]);
+	const levels = sets.flatMap(({ apart }) => apart.map((path) => [path, vocabulary.kinds.get(path)!.holder!] as const));
+	const modifiers = sets.flatMap(({ withheld }) => Object.entries(withheld).flatMap(([path, flags]) => flags.map((flag) => [`${path}.${flag}`, vocabulary.slots(path).get(flag)!.holder!] as const)));
+	return Object.fromEntries([...levels, ...modifiers].sort(([a], [b]) => byCodepoint(a, b)));
+};
+
 function emitSlotsOf(
 	{ slots: mapped, exact, slotArms, wrappers }: Pick<PortableMapOutput, 'slots' | 'exact' | 'slotArms' | 'wrappers'>,
 	table: PortableBuildTable,
@@ -301,7 +309,9 @@ function emitSlotsOf(
 					...(set.holes ? { holes: true as const } : {}),
 					...(set.textPath === undefined ? {} : { textPath: set.textPath }),
 					...(set.structured === undefined ? {} : { structured: set.structured }),
-					...(slotArms.get(path)?.has(slot) ? { arms: slotArms.get(path)!.get(slot)! } : {})
+					...(slotArms.get(path)?.has(slot) ? { arms: slotArms.get(path)!.get(slot)! } : {}),
+					...(set.apart.length === 0 ? {} : { apart: true as const }),
+					...(Object.keys(set.withheld).length === 0 ? {} : { withheld: set.withheld })
 				}
 			]))
 		])

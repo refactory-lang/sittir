@@ -10,11 +10,11 @@ export namespace Declaration {
 		}
 	}
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
-		readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
-		readonly readonly?: Modifier;
+		readonly accessLevel?: Modifier<V.AccessLevel.Any<G>, 'declaration.member.constructor'>;
+		readonly readonly?: Modifier<true, 'declaration.member.constructor'>;
 	}
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
-		readonly override?: Modifier;
+		readonly override?: Modifier<true, 'declaration.member.constructor'>;
 	}
 	export namespace Member {
 		export namespace Field {

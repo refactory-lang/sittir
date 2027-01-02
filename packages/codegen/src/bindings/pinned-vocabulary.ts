@@ -196,6 +196,9 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 		const name = identifier(member.name(), [K.Identifier], source);
 		const annotation = member.type();
 		const typed = annotation;
+		const marked = isNode(annotation) && annotation.$type === K.GenericType && text(annotation.type()) === MODIFIER ? annotation.typeArguments() : undefined;
+		const [values, holder] = marked ?? [];
+		const everyValue = values !== undefined && text(values) === 'true';
 		if (name === '$path') {
 			path = kindPath(declaration, annotation, source);
 			continue;
@@ -205,8 +208,9 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 			optional: member.optional(),
 			type: annotation === undefined ? 'any' : text(annotation),
 			...arityOf(annotation, source),
-			modifier: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === MODIFIER,
-			...(isNode(annotation) && annotation.$type === K.GenericType && text(annotation.type()) === MODIFIER ? { fact: true as const } : {}),
+			modifier: everyValue || (isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === MODIFIER),
+			...(marked !== undefined && !everyValue ? { fact: true as const } : {}),
+			...(holder === undefined ? {} : { holder: holderOf(name, holder, source) }),
 			references: typed === undefined ? [] : references(typed, source),
 			...(typed !== undefined && slotted(typed, source) ? { slotted: true as const } : {}),
 			...(typed !== undefined && slotAdmitsNull(typed, source) ? { admitsNull: true as const } : {}),
@@ -225,6 +229,12 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 		slots,
 		...(path === undefined ? boundPaths(declaration, source) : {})
 	});
+}
+
+function holderOf(name: string, holder: AliasType, source: Source): string {
+	const path = stringIndex(holder, source);
+	if (path === undefined) throw new Error(`vocabulary: ${name} names the holder of its ${MODIFIER} as a string literal`);
+	return path;
 }
 
 function kindPath(declaration: InterfaceDeclaration.Parsed, annotation: Annotation | undefined, source: Source): string | undefined {

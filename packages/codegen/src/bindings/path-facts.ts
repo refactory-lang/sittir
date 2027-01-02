@@ -17,6 +17,7 @@ export interface FactLine {
 	readonly takes: boolean;
 	readonly values: readonly string[];
 	readonly feature: string | undefined;
+	readonly holder?: string;
 }
 
 export interface DerivedKind extends DeclaredKind {
@@ -67,7 +68,7 @@ export function pathFacts(order: readonly string[], base: readonly Declared[], f
 				.map((slot): FactLine => {
 					const owner = kinds.get(d.qname)?.path;
 					if (owner === undefined) throw new Error(`vocabulary: ${d.qname} takes ${slot.name} and is no kind`);
-					return { path: owner, fact: slot.name, takes: slot.fact === true, values: slot.references.filter((name) => !name.endsWith(`.${ANY}`)), feature };
+					return { path: owner, fact: slot.name, takes: slot.fact === true, values: slot.references.filter((name) => !name.endsWith(`.${ANY}`)), feature, ...(slot.holder === undefined ? {} : { holder: slot.holder }) };
 				})
 		)
 	);

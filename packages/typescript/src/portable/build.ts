@@ -3129,83 +3129,14 @@ type _I10 =
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I11 =
 	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>,
+			PathInput<TypeScriptMap, 'declaration.parameter', never, 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter$330$Slots
 	  >
 	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>,
+			PathInput<TypeScriptMap, 'declaration.parameter', never, 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter$331$Slots
 	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter$330$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_private$330$Slots
-	  >
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_private$331$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_private$330$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_private$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_protected$330$Slots
-	  >
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_protected$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'protected',
-				'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_protected$330$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'protected',
-				'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_protected$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_public$330$Slots
-	  >
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_public$331$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter.public', 'public', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_public$330$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter.public', 'public', 'optional_parameter' | 'required_parameter'>,
-			declaration_parameter_public$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>;
 type _I12 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 	| NodeInput<TypeScriptMap, 'declaration.parameter.receiver'>;
@@ -3588,39 +3519,11 @@ type _I20 =
 	  }
 	| Unmapped<'typescript:private_property_identifier'>;
 type _I21 =
-	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>, declaration_parameter$464$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'setter_parameter'>,
+			PathInput<TypeScriptMap, 'declaration.parameter', never, 'setter_parameter'>,
 			declaration_parameter$464$Slots
 	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>,
-			declaration_parameter_private$464$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private', 'setter_parameter'>,
-			declaration_parameter_private$464$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>,
-			declaration_parameter_protected$464$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter.protected', 'protected', 'setter_parameter'>,
-			declaration_parameter_protected$464$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>,
-			declaration_parameter_public$464$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.parameter.public', 'public', 'setter_parameter'>,
-			declaration_parameter_public$464$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>;
 type _I22 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter', 'required_parameter$481' | 'optional_parameter'>,
@@ -3721,6 +3624,16 @@ type _I22 =
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
 type _I23 =
+	| ArmInput<
+			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+			declaration_parameter$331$Slots
+	  >
+	| ArmInput<
+			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
+			declaration_parameter$481$Slots
+	  >
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>;
+type _I24 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -4202,148 +4115,27 @@ type _I23 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I24 =
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter$330$Slots
-	  >
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter',
-				'parameter',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter$330$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter',
-				'parameter',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter'>
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter.private',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_private$330$Slots
-	  >
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter.private',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_private$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.private',
-				'private',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_private$330$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.private',
-				'private',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_private$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_protected$330$Slots
-	  >
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_protected$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'protected',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_protected$330$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'protected',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_protected$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter.public',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_public$330$Slots
-	  >
-	| ArmInput<
-			BuildInput<
-				TypeScriptMap,
-				'declaration.parameter.public',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_public$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.public',
-				'public',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_public$330$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.public',
-				'public',
-				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
-			>,
-			declaration_parameter_public$331$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
 type _I25 =
+	| ArmInput<
+			PathInput<
+				TypeScriptMap,
+				'declaration.parameter',
+				never,
+				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
+			>,
+			declaration_parameter$330$Slots
+	  >
+	| ArmInput<
+			PathInput<
+				TypeScriptMap,
+				'declaration.parameter',
+				never,
+				'required_parameter$481' | 'optional_parameter' | 'required_parameter'
+			>,
+			declaration_parameter$331$Slots
+	  >
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>;
+type _I26 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_identifier'>
@@ -4354,7 +4146,7 @@ type _I25 =
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| NodeInput<TypeScriptMap, 'literal.string'>;
-type _I26 =
+type _I27 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -4391,7 +4183,7 @@ type _I26 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I27 =
+type _I28 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -4425,8 +4217,8 @@ type _I27 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I28 = PathInput<TypeScriptMap, 'clause.extends'> | NodeInput<TypeScriptMap, 'clause.extends'>;
-type _I29 =
+type _I29 = PathInput<TypeScriptMap, 'clause.extends'> | NodeInput<TypeScriptMap, 'clause.extends'>;
+type _I30 =
 	| ';'
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 	| ArmInput<
@@ -5247,10 +5039,10 @@ type _I29 =
 			declaration_member_static_block$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.member.static_block'>;
-type _I30 =
+type _I31 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 	| NodeInput<TypeScriptMap, 'declaration.member.enum_member'>;
-type _I31 =
+type _I32 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
 			declaration_member_accessor_getter_signature$Slots
@@ -5502,7 +5294,7 @@ type _I31 =
 			declaration_member_signature_index$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.member.signature.index'>;
-type _I32 =
+type _I33 =
 	| ArmInput<
 			BuildInput<
 				TypeScriptMap,
@@ -5547,7 +5339,7 @@ type _I32 =
 			declaration_variable_pattern$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.variable.pattern'>;
-type _I33 =
+type _I34 =
 	| BuildInput<
 			TypeScriptMap,
 			'declaration.variable',
@@ -5569,7 +5361,7 @@ type _I33 =
 			declaration_variable_pattern$421$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.variable.pattern'>;
-type _I34 =
+type _I35 =
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
@@ -5585,7 +5377,7 @@ type _I34 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I35 =
+type _I36 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| Text<TypeScriptMap, 'literal.number.integer'>
 	| bigint
@@ -5601,7 +5393,7 @@ type _I35 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:private_property_identifier'>;
-type _I36 =
+type _I37 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -5636,7 +5428,7 @@ type _I36 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I37 =
+type _I38 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -5653,7 +5445,7 @@ type _I37 =
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
-type _I38 =
+type _I39 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -6136,7 +5928,7 @@ type _I38 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:private_property_identifier'>;
-type _I39 =
+type _I40 =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -6182,115 +5974,6 @@ type _I39 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 	| NodeInput<TypeScriptMap, 'expression.function'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| NodeInput<TypeScriptMap, 'expression.subscript'>
-	| BuildInput<TypeScriptMap, 'identifier.simple'>
-	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| NodeInput<TypeScriptMap, 'identifier.simple'>
-	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
-	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
-	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
-	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
-	| BuildInput<TypeScriptMap, 'literal.null'>
-	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| NodeInput<TypeScriptMap, 'literal.null'>
-	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
-	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
-	| BuildInput<TypeScriptMap, 'literal.number.float'>
-	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| NodeInput<TypeScriptMap, 'literal.number.float'>
-	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
-	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
-	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
-	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer'>
-	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
-	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
-	| BuildInput<TypeScriptMap, 'literal.regex'>
-	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| NodeInput<TypeScriptMap, 'literal.regex'>
-	| BuildInput<TypeScriptMap, 'literal.string'>
-	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| NodeInput<TypeScriptMap, 'literal.string'>
-	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
-	| {
-			readonly $path: 'literal.number';
-			readonly $value: number | bigint;
-	  };
-type _I40 =
-	| 'import'
-	| 'import.meta'
-	| 'new.target'
-	| 'super'
-	| 'this'
-	| Text<TypeScriptMap, 'expression.call.import'>
-	| Text<TypeScriptMap, 'expression.meta'>
-	| Text<TypeScriptMap, 'identifier.receiver'>
-	| Text<TypeScriptMap, 'identifier.simple'>
-	| Text<TypeScriptMap, 'identifier.super'>
-	| Text<TypeScriptMap, 'literal.number.integer'>
-	| bigint
-	| false
-	| number
-	| true
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| NodeInput<TypeScriptMap, 'expression.call'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| NodeInput<TypeScriptMap, 'expression.call.member'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| NodeInput<TypeScriptMap, 'expression.call.template'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| NodeInput<TypeScriptMap, 'expression.class'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| NodeInput<TypeScriptMap, 'expression.collection.list'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| NodeInput<TypeScriptMap, 'expression.collection.object'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| NodeInput<TypeScriptMap, 'expression.function'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
@@ -6359,10 +6042,12 @@ type _I40 =
 			readonly $value: number | bigint;
 	  };
 type _I41 =
+	| 'import'
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
 	| 'this'
+	| Text<TypeScriptMap, 'expression.call.import'>
 	| Text<TypeScriptMap, 'expression.meta'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -6375,12 +6060,6 @@ type _I41 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 	| NodeInput<TypeScriptMap, 'expression.call'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| NodeInput<TypeScriptMap, 'expression.call.construct'>
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| NodeInput<TypeScriptMap, 'expression.call.member'>
@@ -6472,12 +6151,125 @@ type _I41 =
 			readonly $value: number | bigint;
 	  };
 type _I42 =
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.simple'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| NodeInput<TypeScriptMap, 'expression.call'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
+	| NodeInput<TypeScriptMap, 'expression.class'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
+	| NodeInput<TypeScriptMap, 'expression.function'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| NodeInput<TypeScriptMap, 'expression.member'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
+	| BuildInput<TypeScriptMap, 'identifier.simple'>
+	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| NodeInput<TypeScriptMap, 'literal.null'>
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| NodeInput<TypeScriptMap, 'literal.regex'>
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| NodeInput<TypeScriptMap, 'literal.string'>
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+type _I43 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| NodeInput<TypeScriptMap, 'expression.member'>;
-type _I43 =
+type _I44 =
 	| ArmInput<PathInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>;
-type _I44 =
+type _I45 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -6599,7 +6391,7 @@ type _I44 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I45 =
+type _I46 =
 	| null
 	| 'import.meta'
 	| 'new.target'
@@ -7085,7 +6877,7 @@ type _I45 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I46 =
+type _I47 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 	| ArmInput<
@@ -7255,7 +7047,7 @@ type _I46 =
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
-type _I47 =
+type _I48 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -7369,7 +7161,7 @@ type _I47 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I48 =
+type _I49 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -7410,14 +7202,14 @@ type _I48 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I49 =
+type _I50 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter', 'required_parameter$481' | 'optional_parameter'>,
+			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter$331$Slots
 	  >
 	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter', 'required_parameter$481' | 'optional_parameter'>,
+			PathInput<TypeScriptMap, 'declaration.parameter', never, 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter$481$Slots
 	  >
 	| ArmInput<
@@ -7429,91 +7221,10 @@ type _I49 =
 			declaration_parameter$481$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.parameter'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$481' | 'optional_parameter'>,
-			declaration_parameter_private$331$Slots
-	  >
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$481' | 'optional_parameter'>,
-			declaration_parameter_private$481$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.private',
-				'private',
-				'required_parameter$481' | 'optional_parameter'
-			>,
-			declaration_parameter_private$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.private',
-				'private',
-				'required_parameter$481' | 'optional_parameter'
-			>,
-			declaration_parameter_private$481$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'required_parameter$481' | 'optional_parameter'>,
-			declaration_parameter_protected$331$Slots
-	  >
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'required_parameter$481' | 'optional_parameter'>,
-			declaration_parameter_protected$481$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'protected',
-				'required_parameter$481' | 'optional_parameter'
-			>,
-			declaration_parameter_protected$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.protected',
-				'protected',
-				'required_parameter$481' | 'optional_parameter'
-			>,
-			declaration_parameter_protected$481$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'required_parameter$481' | 'optional_parameter'>,
-			declaration_parameter_public$331$Slots
-	  >
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'required_parameter$481' | 'optional_parameter'>,
-			declaration_parameter_public$481$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.public',
-				'public',
-				'required_parameter$481' | 'optional_parameter'
-			>,
-			declaration_parameter_public$331$Slots
-	  >
-	| ArmInput<
-			TailInput<
-				TypeScriptMap,
-				'declaration.parameter.public',
-				'public',
-				'required_parameter$481' | 'optional_parameter'
-			>,
-			declaration_parameter_public$481$Slots
-	  >
-	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
-type _I50 =
+type _I51 =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -7628,13 +7339,13 @@ type _I50 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I51 =
+type _I52 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| Unmapped<'typescript:private_property_identifier'>;
-type _I52 =
+type _I53 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -7645,7 +7356,7 @@ type _I52 =
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I53 =
+type _I54 =
 	| bigint
 	| number
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
@@ -7685,15 +7396,15 @@ type _I53 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I54 =
+type _I55 =
 	| Text<TypeScriptMap, 'literal.regex.flags'>
 	| BuildInput<TypeScriptMap, 'literal.regex.flags'>
 	| NodeInput<TypeScriptMap, 'literal.regex.flags'>;
-type _I55 =
+type _I56 =
 	| Text<TypeScriptMap, 'literal.regex.pattern'>
 	| BuildInput<TypeScriptMap, 'literal.regex.pattern'>
 	| NodeInput<TypeScriptMap, 'literal.regex.pattern'>;
-type _I56 =
+type _I57 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| BuildInput<TypeScriptMap, 'literal.string.escape'>
 	| TailInput<TypeScriptMap, 'literal.string.escape', 'escape'>
@@ -7710,7 +7421,7 @@ type _I56 =
 			'unescaped_double_string_fragment' | 'unescaped_single_string_fragment'
 	  >
 	| NodeInput<TypeScriptMap, 'literal.string.text'>;
-type _I57 =
+type _I58 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
@@ -7721,7 +7432,7 @@ type _I57 =
 	| BuildInput<TypeScriptMap, 'literal.string.text', '_template_chars'>
 	| TailInput<TypeScriptMap, 'literal.string.text', 'text', '_template_chars'>
 	| NodeInput<TypeScriptMap, 'literal.string.text'>;
-type _I58 =
+type _I59 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -7765,7 +7476,7 @@ type _I58 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I59 =
+type _I60 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -7797,7 +7508,7 @@ type _I59 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I60 =
+type _I61 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -7832,7 +7543,7 @@ type _I60 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I61 =
+type _I62 =
 	| null
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
@@ -7877,7 +7588,7 @@ type _I61 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I62 =
+type _I63 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -7897,14 +7608,14 @@ type _I62 =
 			pattern_expression_assignment$246$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.assignment'>;
-type _I63 =
+type _I64 =
 	| BuildInput<TypeScriptMap, 'declaration.export.namespace'>
 	| TailInput<TypeScriptMap, 'declaration.export.namespace', 'namespace'>
 	| NodeInput<TypeScriptMap, 'declaration.export.namespace'>
 	| BuildInput<TypeScriptMap, 'declaration.export.specifier', 'export_specifier' | 'reexport_specifier'>
 	| TailInput<TypeScriptMap, 'declaration.export.specifier', 'specifier', 'export_specifier' | 'reexport_specifier'>
 	| NodeInput<TypeScriptMap, 'declaration.export.specifier'>;
-type _I64 =
+type _I65 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| NodeInput<TypeScriptMap, 'declaration.function'>
@@ -7970,7 +7681,7 @@ type _I64 =
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>;
-type _I65 =
+type _I66 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| NodeInput<TypeScriptMap, 'declaration.function'>
@@ -7986,10 +7697,10 @@ type _I65 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| NodeInput<TypeScriptMap, 'declaration.type.interface'>;
-type _I66 =
+type _I67 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| NodeInput<TypeScriptMap, 'expression.parenthesized'>;
-type _I67 =
+type _I68 =
 	| ArmInput<BuildInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$209$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'clause.import.attributes', 'attributes'>, clause_import_attributes$209$Slots>
 	| NodeInput<TypeScriptMap, 'clause.import.attributes'>
@@ -7999,10 +7710,10 @@ type _I67 =
 			clause_import_attributes_legacy$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'clause.import.attributes.legacy'>;
-type _I68 =
+type _I69 =
 	| PathInput<TypeScriptMap, 'declaration.import.clause'>
 	| NodeInput<TypeScriptMap, 'declaration.import.clause'>;
-type _I69 =
+type _I70 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8540,7 +8251,7 @@ type _I69 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I70 =
+type _I71 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -9027,7 +8738,7 @@ type _I70 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I71 =
+type _I72 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -9555,7 +9266,7 @@ type _I71 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I72 =
+type _I73 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable', 'for_declaration_disposable'>,
@@ -9631,7 +9342,7 @@ type _I72 =
 			pattern_expression_collection_object$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
-type _I73 =
+type _I74 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -10195,13 +9906,13 @@ type _I73 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I74 =
+type _I75 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| NodeInput<TypeScriptMap, 'clause.case.switch'>;
-type _I75 =
+type _I76 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
 	| NodeInput<TypeScriptMap, 'clause.catch'>;
-type _I76 =
+type _I77 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -10209,7 +9920,7 @@ type _I76 =
 	| ArmInput<PathInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
 	| NodeInput<TypeScriptMap, 'pattern.element.spread'>;
-type _I77 =
+type _I78 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10434,7 +10145,7 @@ type _I77 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I78 =
+type _I79 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10665,10 +10376,10 @@ type _I78 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I79 =
+type _I80 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$402$Slots>
 	| NodeInput<TypeScriptMap, 'clause.import.attributes'>;
-type _I80 =
+type _I81 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'qualified_identifier$478'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'qualified_identifier$478'>
@@ -10676,7 +10387,7 @@ type _I80 =
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
-type _I81 =
+type _I82 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10889,7 +10600,7 @@ type _I81 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I82 =
+type _I83 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -11153,13 +10864,13 @@ type _I82 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I83 =
+type _I84 =
 	| ArmInput<
 			PathInput<TypeScriptMap, 'type.declaration.type_parameter', never, 'mapped_type_type_parameter'>,
 			type_declaration_type_parameter$406$Slots
 	  >
 	| NodeInput<TypeScriptMap, 'type.declaration.type_parameter'>;
-type _I84 =
+type _I85 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
@@ -11167,7 +10878,7 @@ type _I84 =
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
-type _I85 =
+type _I86 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -11190,7 +10901,7 @@ type _I85 =
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
 	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I86 =
+type _I87 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -11219,7 +10930,7 @@ type _I86 =
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
 	| NodeInput<TypeScriptMap, 'identifier.simple'>;
-type _I87 =
+type _I88 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'element.template.substitution'>, element_template_substitution$Slots>
 	| ArmInput<
@@ -11934,12 +11645,6 @@ type declaration_parameter$481$Slots = {
 	readonly name: declaration_parameter$481_name$Item;
 	readonly type: declaration_parameter$481_type$Item;
 };
-type declaration_parameter_private$330$Slots = {
-	readonly attributes: declaration_parameter_private$330_attributes$Item;
-	readonly default: declaration_parameter_private$330_default$Item;
-	readonly name: declaration_parameter_private$330_name$Item;
-	readonly type: declaration_parameter_private$330_type$Item;
-};
 type declaration_parameter_private$331$Slots = {
 	readonly attributes: declaration_parameter_private$331_attributes$Item;
 	readonly default: declaration_parameter_private$331_default$Item;
@@ -11948,38 +11653,17 @@ type declaration_parameter_private$331$Slots = {
 };
 type declaration_parameter_private$331_330_481$Slots = {
 	readonly attributes:
-		| declaration_parameter_private$330_attributes$Item
 		| declaration_parameter_private$331_attributes$Item
 		| declaration_parameter_private$481_attributes$Item;
-	readonly default:
-		| declaration_parameter_private$330_default$Item
-		| declaration_parameter_private$331_default$Item
-		| declaration_parameter_private$481_default$Item;
-	readonly name:
-		| declaration_parameter_private$330_name$Item
-		| declaration_parameter_private$331_name$Item
-		| declaration_parameter_private$481_name$Item;
-	readonly type:
-		| declaration_parameter_private$330_type$Item
-		| declaration_parameter_private$331_type$Item
-		| declaration_parameter_private$481_type$Item;
-};
-type declaration_parameter_private$464$Slots = {
-	readonly attributes: declaration_parameter_private$464_attributes$Item;
-	readonly name: declaration_parameter_private$464_name$Item;
-	readonly type: declaration_parameter_private$464_type$Item;
+	readonly default: declaration_parameter_private$331_default$Item | declaration_parameter_private$481_default$Item;
+	readonly name: declaration_parameter_private$331_name$Item | declaration_parameter_private$481_name$Item;
+	readonly type: declaration_parameter_private$331_type$Item | declaration_parameter_private$481_type$Item;
 };
 type declaration_parameter_private$481$Slots = {
 	readonly attributes: declaration_parameter_private$481_attributes$Item;
 	readonly default: declaration_parameter_private$481_default$Item;
 	readonly name: declaration_parameter_private$481_name$Item;
 	readonly type: declaration_parameter_private$481_type$Item;
-};
-type declaration_parameter_protected$330$Slots = {
-	readonly attributes: declaration_parameter_protected$330_attributes$Item;
-	readonly default: declaration_parameter_protected$330_default$Item;
-	readonly name: declaration_parameter_protected$330_name$Item;
-	readonly type: declaration_parameter_protected$330_type$Item;
 };
 type declaration_parameter_protected$331$Slots = {
 	readonly attributes: declaration_parameter_protected$331_attributes$Item;
@@ -11989,38 +11673,17 @@ type declaration_parameter_protected$331$Slots = {
 };
 type declaration_parameter_protected$331_330_481$Slots = {
 	readonly attributes:
-		| declaration_parameter_protected$330_attributes$Item
 		| declaration_parameter_protected$331_attributes$Item
 		| declaration_parameter_protected$481_attributes$Item;
-	readonly default:
-		| declaration_parameter_protected$330_default$Item
-		| declaration_parameter_protected$331_default$Item
-		| declaration_parameter_protected$481_default$Item;
-	readonly name:
-		| declaration_parameter_protected$330_name$Item
-		| declaration_parameter_protected$331_name$Item
-		| declaration_parameter_protected$481_name$Item;
-	readonly type:
-		| declaration_parameter_protected$330_type$Item
-		| declaration_parameter_protected$331_type$Item
-		| declaration_parameter_protected$481_type$Item;
-};
-type declaration_parameter_protected$464$Slots = {
-	readonly attributes: declaration_parameter_protected$464_attributes$Item;
-	readonly name: declaration_parameter_protected$464_name$Item;
-	readonly type: declaration_parameter_protected$464_type$Item;
+	readonly default: declaration_parameter_protected$331_default$Item | declaration_parameter_protected$481_default$Item;
+	readonly name: declaration_parameter_protected$331_name$Item | declaration_parameter_protected$481_name$Item;
+	readonly type: declaration_parameter_protected$331_type$Item | declaration_parameter_protected$481_type$Item;
 };
 type declaration_parameter_protected$481$Slots = {
 	readonly attributes: declaration_parameter_protected$481_attributes$Item;
 	readonly default: declaration_parameter_protected$481_default$Item;
 	readonly name: declaration_parameter_protected$481_name$Item;
 	readonly type: declaration_parameter_protected$481_type$Item;
-};
-type declaration_parameter_public$330$Slots = {
-	readonly attributes: declaration_parameter_public$330_attributes$Item;
-	readonly default: declaration_parameter_public$330_default$Item;
-	readonly name: declaration_parameter_public$330_name$Item;
-	readonly type: declaration_parameter_public$330_type$Item;
 };
 type declaration_parameter_public$331$Slots = {
 	readonly attributes: declaration_parameter_public$331_attributes$Item;
@@ -12030,26 +11693,11 @@ type declaration_parameter_public$331$Slots = {
 };
 type declaration_parameter_public$331_330_481$Slots = {
 	readonly attributes:
-		| declaration_parameter_public$330_attributes$Item
 		| declaration_parameter_public$331_attributes$Item
 		| declaration_parameter_public$481_attributes$Item;
-	readonly default:
-		| declaration_parameter_public$330_default$Item
-		| declaration_parameter_public$331_default$Item
-		| declaration_parameter_public$481_default$Item;
-	readonly name:
-		| declaration_parameter_public$330_name$Item
-		| declaration_parameter_public$331_name$Item
-		| declaration_parameter_public$481_name$Item;
-	readonly type:
-		| declaration_parameter_public$330_type$Item
-		| declaration_parameter_public$331_type$Item
-		| declaration_parameter_public$481_type$Item;
-};
-type declaration_parameter_public$464$Slots = {
-	readonly attributes: declaration_parameter_public$464_attributes$Item;
-	readonly name: declaration_parameter_public$464_name$Item;
-	readonly type: declaration_parameter_public$464_type$Item;
+	readonly default: declaration_parameter_public$331_default$Item | declaration_parameter_public$481_default$Item;
+	readonly name: declaration_parameter_public$331_name$Item | declaration_parameter_public$481_name$Item;
+	readonly type: declaration_parameter_public$331_type$Item | declaration_parameter_public$481_type$Item;
 };
 type declaration_parameter_public$481$Slots = {
 	readonly attributes: declaration_parameter_public$481_attributes$Item;
@@ -16761,44 +16409,18 @@ const declaration_function$254_parameters = (value: declaration_function$Slots['
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.function.parameters', value);
+			return unbuilt('declaration.function.parameters', value, holderOf);
 	}
 };
 type declaration_function$254_parameters$1$Item = _I11;
@@ -16815,44 +16437,18 @@ const declaration_function$254_parameters$1 = (value: declaration_function$Slots
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.function.parameters', value);
+			return unbuilt('declaration.function.parameters', value, holderOf);
 	}
 };
 type declaration_function$254_receiver$Item = _I12;
@@ -16872,7 +16468,7 @@ const declaration_function$254_receiver = (value: declaration_function$Slots['re
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.function.receiver', value);
 	}
@@ -17838,44 +17434,18 @@ const declaration_function$256_parameters = (value: declaration_function$Slots['
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.function.parameters', value);
+			return unbuilt('declaration.function.parameters', value, holderOf);
 	}
 };
 type declaration_function$256_parameters$1$Item = _I11;
@@ -17892,44 +17462,18 @@ const declaration_function$256_parameters$1 = (value: declaration_function$Slots
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.function.parameters', value);
+			return unbuilt('declaration.function.parameters', value, holderOf);
 	}
 };
 type declaration_function$256_receiver$Item = _I12;
@@ -17949,7 +17493,7 @@ const declaration_function$256_receiver = (value: declaration_function$Slots['re
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.function.receiver', value);
 	}
@@ -18915,44 +18459,18 @@ const declaration_function_signature$307_parameters = (value: declaration_functi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.function.signature.parameters', value);
+			return unbuilt('declaration.function.signature.parameters', value, holderOf);
 	}
 };
 type declaration_function_signature$307_parameters$1$Item = _I11;
@@ -18969,44 +18487,18 @@ const declaration_function_signature$307_parameters$1 = (value: declaration_func
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.function.signature.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.function.signature.parameters', value);
+			return unbuilt('declaration.function.signature.parameters', value, holderOf);
 	}
 };
 type declaration_function_signature$307_receiver$Item = _I12;
@@ -19026,7 +18518,7 @@ const declaration_function_signature$307_receiver = (value: declaration_function
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.function.signature.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.function.signature.receiver', value);
 	}
@@ -27772,36 +27264,16 @@ const declaration_member_accessor_setter$489_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.setter.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter$489_statements$Item =
@@ -28605,36 +28077,16 @@ const declaration_member_accessor_setter_private$489_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.private.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.setter.private.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.private.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.private.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_private$489_statements$Item =
@@ -29366,36 +28818,17 @@ const declaration_member_accessor_setter_private_name$489_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.private_name.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.private_name.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.private_name.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.private_name.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_private_name$489_statements$Item =
@@ -30199,36 +29632,17 @@ const declaration_member_accessor_setter_protected$489_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.protected.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.protected.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.protected.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.protected.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_protected$489_statements$Item =
@@ -31032,36 +30446,16 @@ const declaration_member_accessor_setter_public$489_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.public.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.accessor.setter.public.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.public.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.public.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_public$489_statements$Item =
@@ -31835,36 +31229,17 @@ const declaration_member_accessor_setter_signature$492_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_abstract$498_name$Item = _I19;
@@ -31977,36 +31352,17 @@ const declaration_member_accessor_setter_signature_abstract$498_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.abstract.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.abstract.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.abstract.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_abstract_private$498_name$Item = _I19;
@@ -32119,36 +31475,17 @@ const declaration_member_accessor_setter_signature_abstract_private$498_paramete
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.abstract.private.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.abstract.private.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.private.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.abstract.private.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_abstract_protected$498_name$Item = _I19;
@@ -32261,36 +31598,17 @@ const declaration_member_accessor_setter_signature_abstract_protected$498_parame
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_abstract_public$498_name$Item = _I19;
@@ -32403,36 +31721,17 @@ const declaration_member_accessor_setter_signature_abstract_public$498_parameter
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.abstract.public.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.abstract.public.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.abstract.public.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.abstract.public.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_private$492_name$Item = _I20;
@@ -32547,36 +31846,17 @@ const declaration_member_accessor_setter_signature_private$492_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.private.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.private.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.private.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.private.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_private_name$492_name$Item = string;
@@ -32619,36 +31899,17 @@ const declaration_member_accessor_setter_signature_private_name$492_parameter = 
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.private_name.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.private_name.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.private_name.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.private_name.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_protected$492_name$Item = _I20;
@@ -32763,36 +32024,17 @@ const declaration_member_accessor_setter_signature_protected$492_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.protected.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.protected.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.protected.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.protected.parameter', value, holderOf);
 	}
 };
 type declaration_member_accessor_setter_signature_public$492_name$Item = _I20;
@@ -32907,36 +32149,17 @@ const declaration_member_accessor_setter_signature_public$492_parameter = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.signature.public.parameter', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.accessor.setter.signature.public.parameter', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
-			return declaration_parameter$464(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_private$464(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_protected$464(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			return declaration_parameter_public$464(value);
+			return declaration_parameter$464(value, []);
 		default:
-			return unbuilt('declaration.member.accessor.setter.signature.public.parameter', value);
+			return unbuilt('declaration.member.accessor.setter.signature.public.parameter', value, holderOf);
 	}
 };
 type declaration_member_constructor$411_attributes$Item = _I18;
@@ -35948,7 +35171,7 @@ const declaration_member_constructor_signature$412_attributes = (
 			return unbuilt('declaration.member.constructor.signature.attributes', value);
 	}
 };
-type declaration_member_constructor_signature$412_parameters$Item = _I22;
+type declaration_member_constructor_signature$412_parameters$Item = _I23;
 const declaration_member_constructor_signature$412_parameters = (
 	value: declaration_member_constructor_signature$Slots['parameters']
 ) => {
@@ -35968,44 +35191,18 @@ const declaration_member_constructor_signature$412_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.signature.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.signature.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$481(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$481(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$481(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$481(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$481(value, []);
 		default:
-			return unbuilt('declaration.member.constructor.signature.parameters', value);
+			return unbuilt('declaration.member.constructor.signature.parameters', value, holderOf);
 	}
 };
 type declaration_member_constructor_signature_private$412_attributes$Item = _I18;
@@ -36036,7 +35233,7 @@ const declaration_member_constructor_signature_private$412_attributes = (
 			return unbuilt('declaration.member.constructor.signature.private.attributes', value);
 	}
 };
-type declaration_member_constructor_signature_private$412_parameters$Item = _I22;
+type declaration_member_constructor_signature_private$412_parameters$Item = _I23;
 const declaration_member_constructor_signature_private$412_parameters = (
 	value: declaration_member_constructor_signature_private$Slots['parameters']
 ) => {
@@ -36056,44 +35253,19 @@ const declaration_member_constructor_signature_private$412_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.signature.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.constructor.signature.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$481(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$481(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$481(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$481(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$481(value, []);
 		default:
-			return unbuilt('declaration.member.constructor.signature.private.parameters', value);
+			return unbuilt('declaration.member.constructor.signature.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_constructor_signature_protected$412_attributes$Item = _I18;
@@ -36124,7 +35296,7 @@ const declaration_member_constructor_signature_protected$412_attributes = (
 			return unbuilt('declaration.member.constructor.signature.protected.attributes', value);
 	}
 };
-type declaration_member_constructor_signature_protected$412_parameters$Item = _I22;
+type declaration_member_constructor_signature_protected$412_parameters$Item = _I23;
 const declaration_member_constructor_signature_protected$412_parameters = (
 	value: declaration_member_constructor_signature_protected$Slots['parameters']
 ) => {
@@ -36144,44 +35316,19 @@ const declaration_member_constructor_signature_protected$412_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.signature.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.constructor.signature.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$481(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$481(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$481(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$481(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$481(value, []);
 		default:
-			return unbuilt('declaration.member.constructor.signature.protected.parameters', value);
+			return unbuilt('declaration.member.constructor.signature.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_constructor_signature_public$412_attributes$Item = _I18;
@@ -36212,7 +35359,7 @@ const declaration_member_constructor_signature_public$412_attributes = (
 			return unbuilt('declaration.member.constructor.signature.public.attributes', value);
 	}
 };
-type declaration_member_constructor_signature_public$412_parameters$Item = _I22;
+type declaration_member_constructor_signature_public$412_parameters$Item = _I23;
 const declaration_member_constructor_signature_public$412_parameters = (
 	value: declaration_member_constructor_signature_public$Slots['parameters']
 ) => {
@@ -36232,44 +35379,19 @@ const declaration_member_constructor_signature_public$412_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.signature.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.constructor.signature.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$481(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$481(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$481(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$481(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$481(value, []);
 		default:
-			return unbuilt('declaration.member.constructor.signature.public.parameters', value);
+			return unbuilt('declaration.member.constructor.signature.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_enum_member$326_name$Item = _I20;
@@ -36361,7 +35483,7 @@ const declaration_member_enum_member$326_name = (value: declaration_member_enum_
 			return unbuilt('declaration.member.enum_member.name', value);
 	}
 };
-type declaration_member_enum_member$326_value$Item = _I23;
+type declaration_member_enum_member$326_value$Item = _I24;
 const declaration_member_enum_member$326_value = (value: declaration_member_enum_member$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -37147,7 +36269,7 @@ const declaration_member_field$499_type = (value: declaration_member_field$Slots
 			return unbuilt('declaration.member.field.type', value);
 	}
 };
-type declaration_member_field$499_value$Item = _I23;
+type declaration_member_field$499_value$Item = _I24;
 const declaration_member_field$499_value = (value: declaration_member_field$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -37852,7 +36974,7 @@ const declaration_member_field_definite$499_type = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.definite.type', value);
 	}
 };
-type declaration_member_field_definite$499_value$Item = _I23;
+type declaration_member_field_definite$499_value$Item = _I24;
 const declaration_member_field_definite$499_value = (value: declaration_member_field_definite$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -38563,7 +37685,7 @@ const declaration_member_field_definite_private$499_type = (
 			return unbuilt('declaration.member.field.definite.private.type', value);
 	}
 };
-type declaration_member_field_definite_private$499_value$Item = _I23;
+type declaration_member_field_definite_private$499_value$Item = _I24;
 const declaration_member_field_definite_private$499_value = (
 	value: declaration_member_field_definite_private$Slots['value']
 ) => {
@@ -39205,7 +38327,7 @@ const declaration_member_field_definite_private_name$499_type = (
 			return unbuilt('declaration.member.field.definite.private_name.type', value);
 	}
 };
-type declaration_member_field_definite_private_name$499_value$Item = _I23;
+type declaration_member_field_definite_private_name$499_value$Item = _I24;
 const declaration_member_field_definite_private_name$499_value = (
 	value: declaration_member_field_definite_private_name$Slots['value']
 ) => {
@@ -39919,7 +39041,7 @@ const declaration_member_field_definite_protected$499_type = (
 			return unbuilt('declaration.member.field.definite.protected.type', value);
 	}
 };
-type declaration_member_field_definite_protected$499_value$Item = _I23;
+type declaration_member_field_definite_protected$499_value$Item = _I24;
 const declaration_member_field_definite_protected$499_value = (
 	value: declaration_member_field_definite_protected$Slots['value']
 ) => {
@@ -40633,7 +39755,7 @@ const declaration_member_field_definite_public$499_type = (
 			return unbuilt('declaration.member.field.definite.public.type', value);
 	}
 };
-type declaration_member_field_definite_public$499_value$Item = _I23;
+type declaration_member_field_definite_public$499_value$Item = _I24;
 const declaration_member_field_definite_public$499_value = (
 	value: declaration_member_field_definite_public$Slots['value']
 ) => {
@@ -41341,7 +40463,7 @@ const declaration_member_field_optional$499_type = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.optional.type', value);
 	}
 };
-type declaration_member_field_optional$499_value$Item = _I23;
+type declaration_member_field_optional$499_value$Item = _I24;
 const declaration_member_field_optional$499_value = (value: declaration_member_field_optional$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -42052,7 +41174,7 @@ const declaration_member_field_optional_private$499_type = (
 			return unbuilt('declaration.member.field.optional.private.type', value);
 	}
 };
-type declaration_member_field_optional_private$499_value$Item = _I23;
+type declaration_member_field_optional_private$499_value$Item = _I24;
 const declaration_member_field_optional_private$499_value = (
 	value: declaration_member_field_optional_private$Slots['value']
 ) => {
@@ -42694,7 +41816,7 @@ const declaration_member_field_optional_private_name$499_type = (
 			return unbuilt('declaration.member.field.optional.private_name.type', value);
 	}
 };
-type declaration_member_field_optional_private_name$499_value$Item = _I23;
+type declaration_member_field_optional_private_name$499_value$Item = _I24;
 const declaration_member_field_optional_private_name$499_value = (
 	value: declaration_member_field_optional_private_name$Slots['value']
 ) => {
@@ -43408,7 +42530,7 @@ const declaration_member_field_optional_protected$499_type = (
 			return unbuilt('declaration.member.field.optional.protected.type', value);
 	}
 };
-type declaration_member_field_optional_protected$499_value$Item = _I23;
+type declaration_member_field_optional_protected$499_value$Item = _I24;
 const declaration_member_field_optional_protected$499_value = (
 	value: declaration_member_field_optional_protected$Slots['value']
 ) => {
@@ -44122,7 +43244,7 @@ const declaration_member_field_optional_public$499_type = (
 			return unbuilt('declaration.member.field.optional.public.type', value);
 	}
 };
-type declaration_member_field_optional_public$499_value$Item = _I23;
+type declaration_member_field_optional_public$499_value$Item = _I24;
 const declaration_member_field_optional_public$499_value = (
 	value: declaration_member_field_optional_public$Slots['value']
 ) => {
@@ -44826,7 +43948,7 @@ const declaration_member_field_private$499_type = (value: declaration_member_fie
 			return unbuilt('declaration.member.field.private.type', value);
 	}
 };
-type declaration_member_field_private$499_value$Item = _I23;
+type declaration_member_field_private$499_value$Item = _I24;
 const declaration_member_field_private$499_value = (value: declaration_member_field_private$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -45456,7 +44578,7 @@ const declaration_member_field_private_name$499_type = (value: declaration_membe
 			return unbuilt('declaration.member.field.private_name.type', value);
 	}
 };
-type declaration_member_field_private_name$499_value$Item = _I23;
+type declaration_member_field_private_name$499_value$Item = _I24;
 const declaration_member_field_private_name$499_value = (
 	value: declaration_member_field_private_name$Slots['value']
 ) => {
@@ -46163,7 +45285,7 @@ const declaration_member_field_protected$499_type = (value: declaration_member_f
 			return unbuilt('declaration.member.field.protected.type', value);
 	}
 };
-type declaration_member_field_protected$499_value$Item = _I23;
+type declaration_member_field_protected$499_value$Item = _I24;
 const declaration_member_field_protected$499_value = (value: declaration_member_field_protected$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -46862,7 +45984,7 @@ const declaration_member_field_public$499_type = (value: declaration_member_fiel
 			return unbuilt('declaration.member.field.public.type', value);
 	}
 };
-type declaration_member_field_public$499_value$Item = _I23;
+type declaration_member_field_public$499_value$Item = _I24;
 const declaration_member_field_public$499_value = (value: declaration_member_field_public$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -48908,44 +48030,18 @@ const declaration_member_method$487_parameters = (value: declaration_member_meth
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.parameters', value);
+			return unbuilt('declaration.member.method.parameters', value, holderOf);
 	}
 };
 type declaration_member_method$487_parameters$1$Item = _I11;
@@ -48962,44 +48058,18 @@ const declaration_member_method$487_parameters$1 = (value: declaration_member_me
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.parameters', value);
+			return unbuilt('declaration.member.method.parameters', value, holderOf);
 	}
 };
 type declaration_member_method$487_receiver$Item = _I12;
@@ -49019,7 +48089,7 @@ const declaration_member_method$487_receiver = (value: declaration_member_method
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.receiver', value);
 	}
@@ -50085,44 +49155,18 @@ const declaration_member_method_private$487_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.private.parameters', value);
+			return unbuilt('declaration.member.method.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_private$487_parameters$1$Item = _I11;
@@ -50145,44 +49189,18 @@ const declaration_member_method_private$487_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.private.parameters', value);
+			return unbuilt('declaration.member.method.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_private$487_receiver$Item = _I12;
@@ -50202,7 +49220,7 @@ const declaration_member_method_private$487_receiver = (value: declaration_membe
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.private.receiver', value);
 	}
@@ -51205,44 +50223,18 @@ const declaration_member_method_private_name$487_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.private_name.parameters', value);
+			return unbuilt('declaration.member.method.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_private_name$487_parameters$1$Item = _I11;
@@ -51265,44 +50257,18 @@ const declaration_member_method_private_name$487_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.private_name.parameters', value);
+			return unbuilt('declaration.member.method.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_private_name$487_receiver$Item = _I12;
@@ -51328,7 +50294,7 @@ const declaration_member_method_private_name$487_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.private_name.receiver', value);
 	}
@@ -52404,44 +51370,18 @@ const declaration_member_method_protected$487_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.protected.parameters', value);
+			return unbuilt('declaration.member.method.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_protected$487_parameters$1$Item = _I11;
@@ -52464,44 +51404,18 @@ const declaration_member_method_protected$487_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.protected.parameters', value);
+			return unbuilt('declaration.member.method.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_protected$487_receiver$Item = _I12;
@@ -52527,7 +51441,7 @@ const declaration_member_method_protected$487_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.protected.receiver', value);
 	}
@@ -53595,44 +52509,18 @@ const declaration_member_method_public$487_parameters = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.public.parameters', value);
+			return unbuilt('declaration.member.method.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_public$487_parameters$1$Item = _I11;
@@ -53651,44 +52539,18 @@ const declaration_member_method_public$487_parameters$1 = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.public.parameters', value);
+			return unbuilt('declaration.member.method.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_public$487_receiver$Item = _I12;
@@ -53708,7 +52570,7 @@ const declaration_member_method_public$487_receiver = (value: declaration_member
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.public.receiver', value);
 	}
@@ -54752,44 +53614,18 @@ const declaration_member_method_signature$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.parameters', value);
+			return unbuilt('declaration.member.method.signature.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature$490_parameters$1$Item = _I11;
@@ -54812,44 +53648,18 @@ const declaration_member_method_signature$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.parameters', value);
+			return unbuilt('declaration.member.method.signature.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature$490_receiver$Item = _I12;
@@ -54875,7 +53685,7 @@ const declaration_member_method_signature$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.receiver', value);
 	}
@@ -55263,44 +54073,19 @@ const declaration_member_method_signature_abstract$496_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract$496_parameters$1$Item = _I11;
@@ -55323,44 +54108,19 @@ const declaration_member_method_signature_abstract$496_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract$496_receiver$Item = _I12;
@@ -55386,7 +54146,7 @@ const declaration_member_method_signature_abstract$496_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.receiver', value);
 	}
@@ -55774,44 +54534,19 @@ const declaration_member_method_signature_abstract_private$496_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract_private$496_parameters$1$Item = _I11;
@@ -55834,44 +54569,19 @@ const declaration_member_method_signature_abstract_private$496_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract_private$496_receiver$Item = _I12;
@@ -55897,7 +54607,7 @@ const declaration_member_method_signature_abstract_private$496_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.private.receiver', value);
 	}
@@ -56286,44 +54996,19 @@ const declaration_member_method_signature_abstract_protected$496_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract_protected$496_parameters$1$Item = _I11;
@@ -56346,44 +55031,19 @@ const declaration_member_method_signature_abstract_protected$496_parameters$1 = 
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract_protected$496_receiver$Item = _I12;
@@ -56410,7 +55070,7 @@ const declaration_member_method_signature_abstract_protected$496_receiver = (
 			if (Array.isArray(value))
 				return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
 	}
@@ -56799,44 +55459,19 @@ const declaration_member_method_signature_abstract_public$496_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract_public$496_parameters$1$Item = _I11;
@@ -56859,44 +55494,19 @@ const declaration_member_method_signature_abstract_public$496_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.abstract.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_abstract_public$496_receiver$Item = _I12;
@@ -56922,7 +55532,7 @@ const declaration_member_method_signature_abstract_public$496_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.abstract.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.public.receiver', value);
 	}
@@ -57313,44 +55923,19 @@ const declaration_member_method_signature_private$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.private.parameters', value);
+			return unbuilt('declaration.member.method.signature.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_private$490_parameters$1$Item = _I11;
@@ -57373,44 +55958,19 @@ const declaration_member_method_signature_private$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.private.parameters', value);
+			return unbuilt('declaration.member.method.signature.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_private$490_receiver$Item = _I12;
@@ -57436,7 +55996,7 @@ const declaration_member_method_signature_private$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.private.receiver', value);
 	}
@@ -57754,44 +56314,19 @@ const declaration_member_method_signature_private_name$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.private_name.parameters', value);
+			return unbuilt('declaration.member.method.signature.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_private_name$490_parameters$1$Item = _I11;
@@ -57814,44 +56349,19 @@ const declaration_member_method_signature_private_name$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.private_name.parameters', value);
+			return unbuilt('declaration.member.method.signature.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_private_name$490_receiver$Item = _I12;
@@ -57877,7 +56387,7 @@ const declaration_member_method_signature_private_name$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.private_name.receiver', value);
 	}
@@ -58268,44 +56778,19 @@ const declaration_member_method_signature_protected$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_protected$490_parameters$1$Item = _I11;
@@ -58328,44 +56813,19 @@ const declaration_member_method_signature_protected$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_protected$490_receiver$Item = _I12;
@@ -58391,7 +56851,7 @@ const declaration_member_method_signature_protected$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.protected.receiver', value);
 	}
@@ -58781,44 +57241,19 @@ const declaration_member_method_signature_public$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.public.parameters', value);
+			return unbuilt('declaration.member.method.signature.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_public$490_parameters$1$Item = _I11;
@@ -58841,44 +57276,19 @@ const declaration_member_method_signature_public$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.public.parameters', value);
+			return unbuilt('declaration.member.method.signature.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_public$490_receiver$Item = _I12;
@@ -58904,7 +57314,7 @@ const declaration_member_method_signature_public$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.public.receiver', value);
 	}
@@ -59292,44 +57702,19 @@ const declaration_member_method_signature_static$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static$490_parameters$1$Item = _I11;
@@ -59352,44 +57737,19 @@ const declaration_member_method_signature_static$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static$490_receiver$Item = _I12;
@@ -59415,7 +57775,7 @@ const declaration_member_method_signature_static$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.static.receiver', value);
 	}
@@ -59805,44 +58165,19 @@ const declaration_member_method_signature_static_private$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_private$490_parameters$1$Item = _I11;
@@ -59865,44 +58200,19 @@ const declaration_member_method_signature_static_private$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_private$490_receiver$Item = _I12;
@@ -59928,7 +58238,7 @@ const declaration_member_method_signature_static_private$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 	}
@@ -60247,44 +58557,19 @@ const declaration_member_method_signature_static_private_name$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.private_name.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_private_name$490_parameters$1$Item = _I11;
@@ -60307,44 +58592,19 @@ const declaration_member_method_signature_static_private_name$490_parameters$1 =
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.private_name.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_private_name$490_receiver$Item = _I12;
@@ -60371,7 +58631,7 @@ const declaration_member_method_signature_static_private_name$490_receiver = (
 			if (Array.isArray(value))
 				return unbuilt('declaration.member.method.signature.static.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.static.private_name.receiver', value);
 	}
@@ -60762,44 +59022,19 @@ const declaration_member_method_signature_static_protected$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_protected$490_parameters$1$Item = _I11;
@@ -60822,44 +59057,19 @@ const declaration_member_method_signature_static_protected$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_protected$490_receiver$Item = _I12;
@@ -60885,7 +59095,7 @@ const declaration_member_method_signature_static_protected$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
 	}
@@ -61276,44 +59486,19 @@ const declaration_member_method_signature_static_public$490_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_public$490_parameters$1$Item = _I11;
@@ -61336,44 +59521,19 @@ const declaration_member_method_signature_static_public$490_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_signature_static_public$490_receiver$Item = _I12;
@@ -61399,7 +59559,7 @@ const declaration_member_method_signature_static_public$490_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 	}
@@ -61805,44 +59965,18 @@ const declaration_member_method_static$487_parameters = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.parameters', value);
+			return unbuilt('declaration.member.method.static.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static$487_parameters$1$Item = _I11;
@@ -61861,44 +59995,18 @@ const declaration_member_method_static$487_parameters$1 = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.parameters', value);
+			return unbuilt('declaration.member.method.static.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static$487_receiver$Item = _I12;
@@ -61918,7 +60026,7 @@ const declaration_member_method_static$487_receiver = (value: declaration_member
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.static.receiver', value);
 	}
@@ -62995,44 +61103,18 @@ const declaration_member_method_static_private$487_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.private.parameters', value);
+			return unbuilt('declaration.member.method.static.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_private$487_parameters$1$Item = _I11;
@@ -63055,44 +61137,18 @@ const declaration_member_method_static_private$487_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.private.parameters', value);
+			return unbuilt('declaration.member.method.static.private.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_private$487_receiver$Item = _I12;
@@ -63118,7 +61174,7 @@ const declaration_member_method_static_private$487_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.static.private.receiver', value);
 	}
@@ -64125,44 +62181,19 @@ const declaration_member_method_static_private_name$487_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.static.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.private_name.parameters', value);
+			return unbuilt('declaration.member.method.static.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_private_name$487_parameters$1$Item = _I11;
@@ -64185,44 +62216,19 @@ const declaration_member_method_static_private_name$487_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private_name.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.static.private_name.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.private_name.parameters', value);
+			return unbuilt('declaration.member.method.static.private_name.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_private_name$487_receiver$Item = _I12;
@@ -64248,7 +62254,7 @@ const declaration_member_method_static_private_name$487_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private_name.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.static.private_name.receiver', value);
 	}
@@ -65327,44 +63333,19 @@ const declaration_member_method_static_protected$487_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.static.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.static.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_protected$487_parameters$1$Item = _I11;
@@ -65387,44 +63368,19 @@ const declaration_member_method_static_protected$487_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.protected.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.static.protected.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.static.protected.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_protected$487_receiver$Item = _I12;
@@ -65450,7 +63406,7 @@ const declaration_member_method_static_protected$487_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.static.protected.receiver', value);
 	}
@@ -66529,44 +64485,18 @@ const declaration_member_method_static_public$487_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.public.parameters', value);
+			return unbuilt('declaration.member.method.static.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_public$487_parameters$1$Item = _I11;
@@ -66589,44 +64519,18 @@ const declaration_member_method_static_public$487_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.method.static.public.parameters', value);
+			return unbuilt('declaration.member.method.static.public.parameters', value, holderOf);
 	}
 };
 type declaration_member_method_static_public$487_receiver$Item = _I12;
@@ -66652,7 +64556,7 @@ const declaration_member_method_static_public$487_receiver = (
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.method.static.public.receiver', value);
 	}
@@ -67935,7 +65839,7 @@ const declaration_member_property$500_type = (value: declaration_member_property
 			return unbuilt('declaration.member.property.type', value);
 	}
 };
-type declaration_member_property$500_value$Item = _I23;
+type declaration_member_property$500_value$Item = _I24;
 const declaration_member_property$500_value = (value: declaration_member_property$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -70350,7 +68254,7 @@ const declaration_member_property_private$500_type = (value: declaration_member_
 			return unbuilt('declaration.member.property.private.type', value);
 	}
 };
-type declaration_member_property_private$500_value$Item = _I23;
+type declaration_member_property_private$500_value$Item = _I24;
 const declaration_member_property_private$500_value = (value: declaration_member_property_private$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -70989,7 +68893,7 @@ const declaration_member_property_private_name$500_type = (
 			return unbuilt('declaration.member.property.private_name.type', value);
 	}
 };
-type declaration_member_property_private_name$500_value$Item = _I23;
+type declaration_member_property_private_name$500_value$Item = _I24;
 const declaration_member_property_private_name$500_value = (
 	value: declaration_member_property_private_name$Slots['value']
 ) => {
@@ -71697,7 +69601,7 @@ const declaration_member_property_protected$500_type = (value: declaration_membe
 			return unbuilt('declaration.member.property.protected.type', value);
 	}
 };
-type declaration_member_property_protected$500_value$Item = _I23;
+type declaration_member_property_protected$500_value$Item = _I24;
 const declaration_member_property_protected$500_value = (
 	value: declaration_member_property_protected$Slots['value']
 ) => {
@@ -72404,7 +70308,7 @@ const declaration_member_property_public$500_type = (value: declaration_member_p
 			return unbuilt('declaration.member.property.public.type', value);
 	}
 };
-type declaration_member_property_public$500_value$Item = _I23;
+type declaration_member_property_public$500_value$Item = _I24;
 const declaration_member_property_public$500_value = (value: declaration_member_property_public$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73115,7 +71019,7 @@ const declaration_member_property_signature_abstract$500_type = (
 			return unbuilt('declaration.member.property.signature.abstract.type', value);
 	}
 };
-type declaration_member_property_signature_abstract$500_value$Item = _I23;
+type declaration_member_property_signature_abstract$500_value$Item = _I24;
 const declaration_member_property_signature_abstract$500_value = (
 	value: declaration_member_property_signature_abstract$Slots['value']
 ) => {
@@ -73830,7 +71734,7 @@ const declaration_member_property_signature_abstract_private$500_type = (
 			return unbuilt('declaration.member.property.signature.abstract.private.type', value);
 	}
 };
-type declaration_member_property_signature_abstract_private$500_value$Item = _I23;
+type declaration_member_property_signature_abstract_private$500_value$Item = _I24;
 const declaration_member_property_signature_abstract_private$500_value = (
 	value: declaration_member_property_signature_abstract_private$Slots['value']
 ) => {
@@ -74545,7 +72449,7 @@ const declaration_member_property_signature_abstract_protected$500_type = (
 			return unbuilt('declaration.member.property.signature.abstract.protected.type', value);
 	}
 };
-type declaration_member_property_signature_abstract_protected$500_value$Item = _I23;
+type declaration_member_property_signature_abstract_protected$500_value$Item = _I24;
 const declaration_member_property_signature_abstract_protected$500_value = (
 	value: declaration_member_property_signature_abstract_protected$Slots['value']
 ) => {
@@ -75260,7 +73164,7 @@ const declaration_member_property_signature_abstract_public$500_type = (
 			return unbuilt('declaration.member.property.signature.abstract.public.type', value);
 	}
 };
-type declaration_member_property_signature_abstract_public$500_value$Item = _I23;
+type declaration_member_property_signature_abstract_public$500_value$Item = _I24;
 const declaration_member_property_signature_abstract_public$500_value = (
 	value: declaration_member_property_signature_abstract_public$Slots['value']
 ) => {
@@ -75616,7 +73520,7 @@ const declaration_member_property_signature_abstract_public$500_value = (
 			return unbuilt('declaration.member.property.signature.abstract.public.value', value);
 	}
 };
-type declaration_member_signature_call$363_parameters$Item = _I24;
+type declaration_member_signature_call$363_parameters$Item = _I25;
 const declaration_member_signature_call$363_parameters = (
 	value: declaration_member_signature_call$Slots['parameters']
 ) => {
@@ -75636,47 +73540,21 @@ const declaration_member_signature_call$363_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.signature.call.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.signature.call.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.signature.call.parameters', value);
+			return unbuilt('declaration.member.signature.call.parameters', value, holderOf);
 	}
 };
-type declaration_member_signature_call$363_parameters$1$Item = _I24;
+type declaration_member_signature_call$363_parameters$1$Item = _I25;
 const declaration_member_signature_call$363_parameters$1 = (
 	value: declaration_member_signature_call$Slots['parameters']
 ) => {
@@ -75696,44 +73574,18 @@ const declaration_member_signature_call$363_parameters$1 = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.signature.call.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.signature.call.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('declaration.member.signature.call.parameters', value);
+			return unbuilt('declaration.member.signature.call.parameters', value, holderOf);
 	}
 };
 type declaration_member_signature_call$363_receiver$Item = _I12;
@@ -75753,7 +73605,7 @@ const declaration_member_signature_call$363_receiver = (value: declaration_membe
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('declaration.member.signature.call.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('declaration.member.signature.call.receiver', value);
 	}
@@ -76031,7 +73883,7 @@ const declaration_member_signature_call$363_typeParameters$item = (
 			return unbuilt('declaration.member.signature.call.typeParameters', value);
 	}
 };
-type declaration_member_signature_construct$369_parameters$Item = _I22;
+type declaration_member_signature_construct$369_parameters$Item = _I23;
 const declaration_member_signature_construct$369_parameters = (
 	value: declaration_member_signature_construct$Slots['parameters']
 ) => {
@@ -76051,44 +73903,18 @@ const declaration_member_signature_construct$369_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.signature.construct.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.signature.construct.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$481(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$481(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$481(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$481(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$481(value, []);
 		default:
-			return unbuilt('declaration.member.signature.construct.parameters', value);
+			return unbuilt('declaration.member.signature.construct.parameters', value, holderOf);
 	}
 };
 type declaration_member_signature_construct$369_type$Item = _I3;
@@ -77510,7 +75336,7 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 			return unbuilt('declaration.member.static_block.statements', value);
 	}
 };
-type declaration_module$318_name$Item = _I25;
+type declaration_module$318_name$Item = _I26;
 const declaration_module$318_name = (value: declaration_module$318_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -78202,7 +76028,7 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 			return unbuilt('declaration.module.statements', value);
 	}
 };
-type declaration_module_external$317_name$Item = _I25;
+type declaration_module_external$317_name$Item = _I26;
 const declaration_module_external$317_name = (value: declaration_module_external$317_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -79576,7 +77402,7 @@ const declaration_parameter$330_attributes = (value: declaration_parameter$331_3
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$330_default$Item = _I23;
+type declaration_parameter$330_default$Item = _I24;
 const declaration_parameter$330_default = (value: declaration_parameter$331_330_481$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -79929,7 +77755,7 @@ const declaration_parameter$330_default = (value: declaration_parameter$331_330_
 			return unbuilt('declaration.parameter.default', value);
 	}
 };
-type declaration_parameter$330_name$Item = _I26;
+type declaration_parameter$330_name$Item = _I27;
 const declaration_parameter$330_name = (value: declaration_parameter$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -80243,7 +78069,7 @@ const declaration_parameter$331_attributes = (value: declaration_parameter$331_3
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$331_default$Item = _I23;
+type declaration_parameter$331_default$Item = _I24;
 const declaration_parameter$331_default = (value: declaration_parameter$331_330_481$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -80596,7 +78422,7 @@ const declaration_parameter$331_default = (value: declaration_parameter$331_330_
 			return unbuilt('declaration.parameter.default', value);
 	}
 };
-type declaration_parameter$331_name$Item = _I26;
+type declaration_parameter$331_name$Item = _I27;
 const declaration_parameter$331_name = (value: declaration_parameter$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -80910,7 +78736,7 @@ const declaration_parameter$464_attributes = (value: declaration_parameter$464$S
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$464_name$Item = _I27;
+type declaration_parameter$464_name$Item = _I28;
 const declaration_parameter$464_name = (value: declaration_parameter$464$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -81226,7 +79052,7 @@ const declaration_parameter$481_attributes = (value: declaration_parameter$331_3
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$481_default$Item = _I23;
+type declaration_parameter$481_default$Item = _I24;
 const declaration_parameter$481_default = (value: declaration_parameter$331_330_481$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -81579,7 +79405,7 @@ const declaration_parameter$481_default = (value: declaration_parameter$331_330_
 			return unbuilt('declaration.parameter.default', value);
 	}
 };
-type declaration_parameter$481_name$Item = _I26;
+type declaration_parameter$481_name$Item = _I27;
 const declaration_parameter$481_name = (value: declaration_parameter$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -81871,677 +79697,6 @@ const declaration_parameter$481_type = (value: declaration_parameter$331_330_481
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_parameter_private$330_attributes$Item = _I18;
-const declaration_parameter_private$330_attributes = (
-	value: declaration_parameter_private$331_330_481$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.parameter.private.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.private.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [290])) return value;
-		return unseated('declaration.parameter.private.attributes', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.attributes', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.parameter.private.attributes', value);
-		case 'attribute':
-			return attribute$290(value);
-		default:
-			return unbuilt('declaration.parameter.private.attributes', value);
-	}
-};
-type declaration_parameter_private$330_default$Item = _I23;
-const declaration_parameter_private$330_default = (
-	value: declaration_parameter_private$331_330_481$Slots['default']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'import.meta':
-				return 449;
-			case 'new.target':
-				return 448;
-			case 'super':
-				return 285;
-			case 'this':
-				return 284;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return literal_number$146({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number$140({ $path: 'literal.number', $value: value });
-		}
-		return literal_number$136({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
-					255, 257, 261, 262, 263, 264, 265, 267, 269, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286, 287,
-					288, 304, 308, 309, 310, 311, 424, 425, 426, 436, 437, 438, 439, 440, 441, 442, 448, 449
-				]
-			)
-		)
-			return value;
-		return unseated('declaration.parameter.private.default', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.default', value);
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$267(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'compound.and':
-		case 'expression.assignment.compound.and':
-			return expression_assignment_compound_and$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.coalesce':
-		case 'expression.assignment.compound.coalesce':
-			return expression_assignment_compound_coalesce$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.exponent':
-		case 'expression.assignment.compound.exponent':
-			return expression_assignment_compound_exponent$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'compound.or':
-		case 'expression.assignment.compound.or':
-			return expression_assignment_compound_or$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return expression_assignment_compound_shift_right_unsigned$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$263(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$426(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$426(value);
-		case 'arithmetic.exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$426(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$426(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$426(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$426(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$426(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$426(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$426(value);
-		case 'binary.coalesce':
-		case 'expression.binary.coalesce':
-			return expression_binary_coalesce$426(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$426(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$426(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$426(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$426(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$426(value);
-		case 'loose_equal':
-		case 'expression.binary.comparison.loose_equal':
-			return expression_binary_comparison_loose_equal$426(value);
-		case 'loose_not_equal':
-		case 'expression.binary.comparison.loose_not_equal':
-			return expression_binary_comparison_loose_not_equal$426(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$426(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$426(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$426(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return expression_binary_membership_in$425(value);
-		case 'instanceof':
-		case 'expression.binary.membership.instanceof':
-			return expression_binary_membership_instanceof$426(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$426(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$426(value);
-		case 'right_unsigned':
-		case 'expression.binary.shift.right_unsigned':
-			return expression_binary_shift_right_unsigned$426(value);
-		case 'call':
-		case 'expression.call':
-			if (
-				(value.$modifiers ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.callee !== undefined
-			)
-				return expression_call$438(value);
-			return expression_call$436(value);
-		case 'construct':
-		case 'expression.call.construct':
-			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$262(value);
-			return unbuilt('declaration.parameter.private.default', value);
-		case 'bare':
-		case 'expression.call.construct.bare':
-			return expression_call_construct_bare$262(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return expression_call_member$436(value);
-		case 'template':
-		case 'expression.call.template':
-			return expression_call_template$437(value);
-		case 'assertion':
-		case 'expression.cast.assertion':
-			return expression_cast_assertion$309(value);
-		case 'angle_bracket':
-		case 'expression.cast.assertion.angle_bracket':
-			return expression_cast_assertion_angle_bracket$308(value);
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return expression_cast_non_null$304(value);
-		case 'satisfies':
-		case 'expression.cast.satisfies':
-			return expression_cast_satisfies$310(value);
-		case 'class':
-		case 'expression.class':
-			return expression_class$250(value);
-		case 'list':
-		case 'expression.collection.list':
-			return expression_collection_list$247(value);
-		case 'object':
-		case 'expression.collection.object':
-			return expression_collection_object$243(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$273(value);
-		case 'function':
-		case 'expression.function':
-			if ((value.$modifiers ?? []).includes('generator')) return expression_function$255(value);
-			return expression_function$253(value);
-		case 'instantiation':
-		case 'expression.instantiation':
-			return expression_instantiation$311(value);
-		case 'lambda':
-		case 'expression.lambda':
-			return expression_lambda$257(value);
-		case 'expression.member':
-			return expression_member$264(value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$239(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$265(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$275(value);
-		case 'delete':
-		case 'expression.unary.delete':
-			return expression_unary_delete$275(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$275(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$275(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$275(value);
-		case 'typeof':
-		case 'expression.unary.typeof':
-			return expression_unary_typeof$275(value);
-		case 'void':
-		case 'expression.unary.void':
-			return expression_unary_void$275(value);
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_decrement$442(value);
-			return expression_update_decrement$441(value);
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_increment$442(value);
-			return expression_update_increment$441(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$242(value);
-		case 'delegate':
-		case 'expression.yield.delegate':
-			return expression_yield_delegate$242(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RequiredParameter.value'));
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$287(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$286(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$288(value);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return literal_null_undefined$117(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$136(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$137(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$138(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$140(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$146(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$144(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$143(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$145(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$141(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$135(value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$142(value);
-		case 'regex':
-		case 'literal.regex':
-			return literal_regex$281(value);
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$439(value);
-			return literal_string$440(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$279(value);
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return literal_number$146({ $path: 'literal.number', $value: value.$value });
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$140({ $path: 'literal.number', $value: value.$value });
-				}
-				return literal_number$136({ $path: 'literal.number', $value: value.$value });
-			}
-			return unbuilt('declaration.parameter.private.default', value);
-		default:
-			return unbuilt('declaration.parameter.private.default', value);
-	}
-};
-type declaration_parameter_private$330_name$Item = _I26;
-const declaration_parameter_private$330_name = (value: declaration_parameter_private$331_330_481$Slots['name']) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		) {
-			if (value === 'undefined') return b.lhsExpression(117);
-			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-		}
-		if (value === 'undefined') return b.lhsExpression(117);
-		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.private.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [295, 296])) return value;
-		if (seated(value, [1, 117, 244, 248, 264, 265, 304])) return b.lhsExpression(value);
-		return unseated('declaration.parameter.private.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.name', value);
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$304(value));
-		case 'member':
-		case 'expression.member':
-			return b.lhsExpression(expression_member$264(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$265(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.lhsExpression(
-				statesOnly(value, 'undefined')
-					? 117
-					: identifier_simple$1(admittedStructure(value, refusedWords0, 'LhsExpression.content'))
-			);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$117(value));
-		case 'spread':
-		case 'pattern.element.spread':
-			return pattern_element_spread$296(value);
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return b.lhsExpression(pattern_expression_collection_list$248(value));
-		case 'object':
-		case 'pattern.expression.collection.object':
-			return b.lhsExpression(pattern_expression_collection_object$244(value));
-		default:
-			return unbuilt('declaration.parameter.private.name', value);
-	}
-};
-type declaration_parameter_private$330_type$Item = _I3;
-const declaration_parameter_private$330_type = (value: declaration_parameter_private$331_330_481$Slots['type']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return b.typeAnnotation(58);
-			case 'bigint':
-				return b.typeAnnotation(72);
-			case 'boolean':
-				return b.typeAnnotation(60);
-			case 'const':
-				return b.typeAnnotation(12);
-			case 'never':
-				return b.typeAnnotation(129);
-			case 'number':
-				return b.typeAnnotation(59);
-			case 'object':
-				return b.typeAnnotation(63);
-			case 'string':
-				return b.typeAnnotation(61);
-			case 'symbol':
-				return b.typeAnnotation(62);
-			case 'this':
-				return b.typeAnnotation(555);
-			case 'unique symbol':
-				return b.typeAnnotation(127);
-			case 'unknown':
-				return b.typeAnnotation(128);
-			case 'void':
-				return b.typeAnnotation(39);
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value })));
-		}
-		return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }))
-			);
-		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }))
-			);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
-					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
-				]
-			)
-		)
-			return b.typeAnnotation(value);
-		if (
-			seated(
-				value,
-				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
-			)
-		)
-			return b.typeAnnotation(b.literalType(value));
-		if (seated(value, [249])) return b.typeAnnotation(value);
-		return unseated('declaration.parameter.private.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$321(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.typeAnnotation(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$287(value)));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$286(value)));
-		case 'null':
-		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$288(value)));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
-		case 'float':
-		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$136(value)));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$137(value)));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$138(value)));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$140(value)));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$146(value)));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$144(value)));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$143(value)));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$145(value)));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$141(value)));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$135(value)));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$142(value)));
-		case 'negative':
-		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$423$357(value));
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$439(value)));
-			return b.typeAnnotation(b.literalType(literal_string$440(value)));
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$346(value));
-		case 'and':
-		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$458(value));
-		case 'or':
-		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$456(value));
-		case 'import':
-		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$405(value));
-		case 'list':
-		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$371(value));
-		case 'object':
-		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$362(value));
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$372(value));
-		case 'map':
-		case 'type.expression.comprehension.map':
-			return b.typeAnnotation(type_expression_comprehension_map$410(value));
-		case 'mutable':
-		case 'type.expression.comprehension.map.mutable':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable$410(value));
-		case 'mutable.optional':
-		case 'type.expression.comprehension.map.mutable.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$410(value));
-		case 'mutable.required':
-		case 'type.expression.comprehension.map.mutable.required':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$410(value));
-		case 'map.optional':
-		case 'type.expression.comprehension.map.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_optional$410(value));
-		case 'map.readonly':
-		case 'type.expression.comprehension.map.readonly':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly$410(value));
-		case 'readonly.optional':
-		case 'type.expression.comprehension.map.readonly.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$410(value));
-		case 'readonly.required':
-		case 'type.expression.comprehension.map.readonly.required':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$410(value));
-		case 'map.required':
-		case 'type.expression.comprehension.map.required':
-			return b.typeAnnotation(type_expression_comprehension_map_required$410(value));
-		case 'conditional':
-		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$347(value));
-		case 'function':
-		case 'type.expression.function':
-			return b.typeAnnotation(type_expression_function$376(value));
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return b.typeAnnotation(type_expression_function_constructor$342(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$348(value));
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$359(value));
-		case 'subscript':
-		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$356(value));
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$355(value));
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$373(value));
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$354(value));
-		case 'template':
-		case 'type.template':
-			return b.typeAnnotation(type_template$345(value));
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value })));
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value })));
-				}
-				return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
-			}
-			return unbuilt('declaration.parameter.private.type', value);
-		default:
-			return unbuilt('declaration.parameter.private.type', value);
-	}
-};
 type declaration_parameter_private$331_attributes$Item = _I18;
 const declaration_parameter_private$331_attributes = (
 	value: declaration_parameter_private$331_330_481$Slots['attributes']
@@ -82566,7 +79721,7 @@ const declaration_parameter_private$331_attributes = (
 			return unbuilt('declaration.parameter.private.attributes', value);
 	}
 };
-type declaration_parameter_private$331_default$Item = _I23;
+type declaration_parameter_private$331_default$Item = _I24;
 const declaration_parameter_private$331_default = (
 	value: declaration_parameter_private$331_330_481$Slots['default']
 ) => {
@@ -82921,7 +80076,7 @@ const declaration_parameter_private$331_default = (
 			return unbuilt('declaration.parameter.private.default', value);
 	}
 };
-type declaration_parameter_private$331_name$Item = _I26;
+type declaration_parameter_private$331_name$Item = _I27;
 const declaration_parameter_private$331_name = (value: declaration_parameter_private$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -83213,322 +80368,6 @@ const declaration_parameter_private$331_type = (value: declaration_parameter_pri
 			return unbuilt('declaration.parameter.private.type', value);
 	}
 };
-type declaration_parameter_private$464_attributes$Item = _I18;
-const declaration_parameter_private$464_attributes = (value: declaration_parameter_private$464$Slots['attributes']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.parameter.private.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.private.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [290])) return value;
-		return unseated('declaration.parameter.private.attributes', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.attributes', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.parameter.private.attributes', value);
-		case 'attribute':
-			return attribute$290(value);
-		default:
-			return unbuilt('declaration.parameter.private.attributes', value);
-	}
-};
-type declaration_parameter_private$464_name$Item = _I27;
-const declaration_parameter_private$464_name = (value: declaration_parameter_private$464$Slots['name']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'this':
-				return 284;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				) {
-					if (value === 'undefined') return b.lhsExpression(117);
-					return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-				}
-				if (value === 'undefined') return b.lhsExpression(117);
-				return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.private.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [284])) return value;
-		if (seated(value, [1, 117, 244, 248, 264, 265, 304])) return b.lhsExpression(value);
-		return unseated('declaration.parameter.private.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.name', value);
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$304(value));
-		case 'member':
-		case 'expression.member':
-			return b.lhsExpression(expression_member$264(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$265(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.lhsExpression(
-				statesOnly(value, 'undefined')
-					? 117
-					: identifier_simple$1(admittedStructure(value, refusedWords0, 'LhsExpression.content'))
-			);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$117(value));
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return b.lhsExpression(pattern_expression_collection_list$248(value));
-		case 'object':
-		case 'pattern.expression.collection.object':
-			return b.lhsExpression(pattern_expression_collection_object$244(value));
-		default:
-			return unbuilt('declaration.parameter.private.name', value);
-	}
-};
-type declaration_parameter_private$464_type$Item = _I3;
-const declaration_parameter_private$464_type = (value: declaration_parameter_private$464$Slots['type']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return b.typeAnnotation(58);
-			case 'bigint':
-				return b.typeAnnotation(72);
-			case 'boolean':
-				return b.typeAnnotation(60);
-			case 'const':
-				return b.typeAnnotation(12);
-			case 'never':
-				return b.typeAnnotation(129);
-			case 'number':
-				return b.typeAnnotation(59);
-			case 'object':
-				return b.typeAnnotation(63);
-			case 'string':
-				return b.typeAnnotation(61);
-			case 'symbol':
-				return b.typeAnnotation(62);
-			case 'this':
-				return b.typeAnnotation(555);
-			case 'unique symbol':
-				return b.typeAnnotation(127);
-			case 'unknown':
-				return b.typeAnnotation(128);
-			case 'void':
-				return b.typeAnnotation(39);
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value })));
-		}
-		return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }))
-			);
-		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }))
-			);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
-					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
-				]
-			)
-		)
-			return b.typeAnnotation(value);
-		if (
-			seated(
-				value,
-				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
-			)
-		)
-			return b.typeAnnotation(b.literalType(value));
-		if (seated(value, [249])) return b.typeAnnotation(value);
-		return unseated('declaration.parameter.private.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$321(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.typeAnnotation(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$287(value)));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$286(value)));
-		case 'null':
-		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$288(value)));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
-		case 'float':
-		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$136(value)));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$137(value)));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$138(value)));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$140(value)));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$146(value)));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$144(value)));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$143(value)));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$145(value)));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$141(value)));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$135(value)));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$142(value)));
-		case 'negative':
-		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$423$357(value));
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$439(value)));
-			return b.typeAnnotation(b.literalType(literal_string$440(value)));
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$346(value));
-		case 'and':
-		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$458(value));
-		case 'or':
-		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$456(value));
-		case 'import':
-		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$405(value));
-		case 'list':
-		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$371(value));
-		case 'object':
-		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$362(value));
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$372(value));
-		case 'map':
-		case 'type.expression.comprehension.map':
-			return b.typeAnnotation(type_expression_comprehension_map$410(value));
-		case 'mutable':
-		case 'type.expression.comprehension.map.mutable':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable$410(value));
-		case 'mutable.optional':
-		case 'type.expression.comprehension.map.mutable.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$410(value));
-		case 'mutable.required':
-		case 'type.expression.comprehension.map.mutable.required':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$410(value));
-		case 'map.optional':
-		case 'type.expression.comprehension.map.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_optional$410(value));
-		case 'map.readonly':
-		case 'type.expression.comprehension.map.readonly':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly$410(value));
-		case 'readonly.optional':
-		case 'type.expression.comprehension.map.readonly.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$410(value));
-		case 'readonly.required':
-		case 'type.expression.comprehension.map.readonly.required':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$410(value));
-		case 'map.required':
-		case 'type.expression.comprehension.map.required':
-			return b.typeAnnotation(type_expression_comprehension_map_required$410(value));
-		case 'conditional':
-		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$347(value));
-		case 'function':
-		case 'type.expression.function':
-			return b.typeAnnotation(type_expression_function$376(value));
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return b.typeAnnotation(type_expression_function_constructor$342(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$348(value));
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$359(value));
-		case 'subscript':
-		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$356(value));
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$355(value));
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$373(value));
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$354(value));
-		case 'template':
-		case 'type.template':
-			return b.typeAnnotation(type_template$345(value));
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value })));
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value })));
-				}
-				return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
-			}
-			return unbuilt('declaration.parameter.private.type', value);
-		default:
-			return unbuilt('declaration.parameter.private.type', value);
-	}
-};
 type declaration_parameter_private$481_attributes$Item = _I18;
 const declaration_parameter_private$481_attributes = (
 	value: declaration_parameter_private$331_330_481$Slots['attributes']
@@ -83553,7 +80392,7 @@ const declaration_parameter_private$481_attributes = (
 			return unbuilt('declaration.parameter.private.attributes', value);
 	}
 };
-type declaration_parameter_private$481_default$Item = _I23;
+type declaration_parameter_private$481_default$Item = _I24;
 const declaration_parameter_private$481_default = (
 	value: declaration_parameter_private$331_330_481$Slots['default']
 ) => {
@@ -83908,7 +80747,7 @@ const declaration_parameter_private$481_default = (
 			return unbuilt('declaration.parameter.private.default', value);
 	}
 };
-type declaration_parameter_private$481_name$Item = _I26;
+type declaration_parameter_private$481_name$Item = _I27;
 const declaration_parameter_private$481_name = (value: declaration_parameter_private$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -84200,677 +81039,6 @@ const declaration_parameter_private$481_type = (value: declaration_parameter_pri
 			return unbuilt('declaration.parameter.private.type', value);
 	}
 };
-type declaration_parameter_protected$330_attributes$Item = _I18;
-const declaration_parameter_protected$330_attributes = (
-	value: declaration_parameter_protected$331_330_481$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.parameter.protected.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.protected.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [290])) return value;
-		return unseated('declaration.parameter.protected.attributes', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.attributes', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.parameter.protected.attributes', value);
-		case 'attribute':
-			return attribute$290(value);
-		default:
-			return unbuilt('declaration.parameter.protected.attributes', value);
-	}
-};
-type declaration_parameter_protected$330_default$Item = _I23;
-const declaration_parameter_protected$330_default = (
-	value: declaration_parameter_protected$331_330_481$Slots['default']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'import.meta':
-				return 449;
-			case 'new.target':
-				return 448;
-			case 'super':
-				return 285;
-			case 'this':
-				return 284;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return literal_number$146({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number$140({ $path: 'literal.number', $value: value });
-		}
-		return literal_number$136({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
-					255, 257, 261, 262, 263, 264, 265, 267, 269, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286, 287,
-					288, 304, 308, 309, 310, 311, 424, 425, 426, 436, 437, 438, 439, 440, 441, 442, 448, 449
-				]
-			)
-		)
-			return value;
-		return unseated('declaration.parameter.protected.default', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.default', value);
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$267(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'compound.and':
-		case 'expression.assignment.compound.and':
-			return expression_assignment_compound_and$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.coalesce':
-		case 'expression.assignment.compound.coalesce':
-			return expression_assignment_compound_coalesce$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.exponent':
-		case 'expression.assignment.compound.exponent':
-			return expression_assignment_compound_exponent$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'compound.or':
-		case 'expression.assignment.compound.or':
-			return expression_assignment_compound_or$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return expression_assignment_compound_shift_right_unsigned$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$263(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$426(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$426(value);
-		case 'arithmetic.exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$426(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$426(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$426(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$426(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$426(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$426(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$426(value);
-		case 'binary.coalesce':
-		case 'expression.binary.coalesce':
-			return expression_binary_coalesce$426(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$426(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$426(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$426(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$426(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$426(value);
-		case 'loose_equal':
-		case 'expression.binary.comparison.loose_equal':
-			return expression_binary_comparison_loose_equal$426(value);
-		case 'loose_not_equal':
-		case 'expression.binary.comparison.loose_not_equal':
-			return expression_binary_comparison_loose_not_equal$426(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$426(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$426(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$426(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return expression_binary_membership_in$425(value);
-		case 'instanceof':
-		case 'expression.binary.membership.instanceof':
-			return expression_binary_membership_instanceof$426(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$426(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$426(value);
-		case 'right_unsigned':
-		case 'expression.binary.shift.right_unsigned':
-			return expression_binary_shift_right_unsigned$426(value);
-		case 'call':
-		case 'expression.call':
-			if (
-				(value.$modifiers ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.callee !== undefined
-			)
-				return expression_call$438(value);
-			return expression_call$436(value);
-		case 'construct':
-		case 'expression.call.construct':
-			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$262(value);
-			return unbuilt('declaration.parameter.protected.default', value);
-		case 'bare':
-		case 'expression.call.construct.bare':
-			return expression_call_construct_bare$262(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return expression_call_member$436(value);
-		case 'template':
-		case 'expression.call.template':
-			return expression_call_template$437(value);
-		case 'assertion':
-		case 'expression.cast.assertion':
-			return expression_cast_assertion$309(value);
-		case 'angle_bracket':
-		case 'expression.cast.assertion.angle_bracket':
-			return expression_cast_assertion_angle_bracket$308(value);
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return expression_cast_non_null$304(value);
-		case 'satisfies':
-		case 'expression.cast.satisfies':
-			return expression_cast_satisfies$310(value);
-		case 'class':
-		case 'expression.class':
-			return expression_class$250(value);
-		case 'list':
-		case 'expression.collection.list':
-			return expression_collection_list$247(value);
-		case 'object':
-		case 'expression.collection.object':
-			return expression_collection_object$243(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$273(value);
-		case 'function':
-		case 'expression.function':
-			if ((value.$modifiers ?? []).includes('generator')) return expression_function$255(value);
-			return expression_function$253(value);
-		case 'instantiation':
-		case 'expression.instantiation':
-			return expression_instantiation$311(value);
-		case 'lambda':
-		case 'expression.lambda':
-			return expression_lambda$257(value);
-		case 'expression.member':
-			return expression_member$264(value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$239(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$265(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$275(value);
-		case 'delete':
-		case 'expression.unary.delete':
-			return expression_unary_delete$275(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$275(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$275(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$275(value);
-		case 'typeof':
-		case 'expression.unary.typeof':
-			return expression_unary_typeof$275(value);
-		case 'void':
-		case 'expression.unary.void':
-			return expression_unary_void$275(value);
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_decrement$442(value);
-			return expression_update_decrement$441(value);
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_increment$442(value);
-			return expression_update_increment$441(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$242(value);
-		case 'delegate':
-		case 'expression.yield.delegate':
-			return expression_yield_delegate$242(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RequiredParameter.value'));
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$287(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$286(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$288(value);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return literal_null_undefined$117(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$136(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$137(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$138(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$140(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$146(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$144(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$143(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$145(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$141(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$135(value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$142(value);
-		case 'regex':
-		case 'literal.regex':
-			return literal_regex$281(value);
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$439(value);
-			return literal_string$440(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$279(value);
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return literal_number$146({ $path: 'literal.number', $value: value.$value });
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$140({ $path: 'literal.number', $value: value.$value });
-				}
-				return literal_number$136({ $path: 'literal.number', $value: value.$value });
-			}
-			return unbuilt('declaration.parameter.protected.default', value);
-		default:
-			return unbuilt('declaration.parameter.protected.default', value);
-	}
-};
-type declaration_parameter_protected$330_name$Item = _I26;
-const declaration_parameter_protected$330_name = (value: declaration_parameter_protected$331_330_481$Slots['name']) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		) {
-			if (value === 'undefined') return b.lhsExpression(117);
-			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-		}
-		if (value === 'undefined') return b.lhsExpression(117);
-		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [295, 296])) return value;
-		if (seated(value, [1, 117, 244, 248, 264, 265, 304])) return b.lhsExpression(value);
-		return unseated('declaration.parameter.protected.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.name', value);
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$304(value));
-		case 'member':
-		case 'expression.member':
-			return b.lhsExpression(expression_member$264(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$265(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.lhsExpression(
-				statesOnly(value, 'undefined')
-					? 117
-					: identifier_simple$1(admittedStructure(value, refusedWords0, 'LhsExpression.content'))
-			);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$117(value));
-		case 'spread':
-		case 'pattern.element.spread':
-			return pattern_element_spread$296(value);
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return b.lhsExpression(pattern_expression_collection_list$248(value));
-		case 'object':
-		case 'pattern.expression.collection.object':
-			return b.lhsExpression(pattern_expression_collection_object$244(value));
-		default:
-			return unbuilt('declaration.parameter.protected.name', value);
-	}
-};
-type declaration_parameter_protected$330_type$Item = _I3;
-const declaration_parameter_protected$330_type = (value: declaration_parameter_protected$331_330_481$Slots['type']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return b.typeAnnotation(58);
-			case 'bigint':
-				return b.typeAnnotation(72);
-			case 'boolean':
-				return b.typeAnnotation(60);
-			case 'const':
-				return b.typeAnnotation(12);
-			case 'never':
-				return b.typeAnnotation(129);
-			case 'number':
-				return b.typeAnnotation(59);
-			case 'object':
-				return b.typeAnnotation(63);
-			case 'string':
-				return b.typeAnnotation(61);
-			case 'symbol':
-				return b.typeAnnotation(62);
-			case 'this':
-				return b.typeAnnotation(555);
-			case 'unique symbol':
-				return b.typeAnnotation(127);
-			case 'unknown':
-				return b.typeAnnotation(128);
-			case 'void':
-				return b.typeAnnotation(39);
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value })));
-		}
-		return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }))
-			);
-		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }))
-			);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
-					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
-				]
-			)
-		)
-			return b.typeAnnotation(value);
-		if (
-			seated(
-				value,
-				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
-			)
-		)
-			return b.typeAnnotation(b.literalType(value));
-		if (seated(value, [249])) return b.typeAnnotation(value);
-		return unseated('declaration.parameter.protected.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$321(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.typeAnnotation(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$287(value)));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$286(value)));
-		case 'null':
-		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$288(value)));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
-		case 'float':
-		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$136(value)));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$137(value)));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$138(value)));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$140(value)));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$146(value)));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$144(value)));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$143(value)));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$145(value)));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$141(value)));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$135(value)));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$142(value)));
-		case 'negative':
-		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$423$357(value));
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$439(value)));
-			return b.typeAnnotation(b.literalType(literal_string$440(value)));
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$346(value));
-		case 'and':
-		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$458(value));
-		case 'or':
-		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$456(value));
-		case 'import':
-		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$405(value));
-		case 'list':
-		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$371(value));
-		case 'object':
-		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$362(value));
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$372(value));
-		case 'map':
-		case 'type.expression.comprehension.map':
-			return b.typeAnnotation(type_expression_comprehension_map$410(value));
-		case 'mutable':
-		case 'type.expression.comprehension.map.mutable':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable$410(value));
-		case 'mutable.optional':
-		case 'type.expression.comprehension.map.mutable.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$410(value));
-		case 'mutable.required':
-		case 'type.expression.comprehension.map.mutable.required':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$410(value));
-		case 'map.optional':
-		case 'type.expression.comprehension.map.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_optional$410(value));
-		case 'map.readonly':
-		case 'type.expression.comprehension.map.readonly':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly$410(value));
-		case 'readonly.optional':
-		case 'type.expression.comprehension.map.readonly.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$410(value));
-		case 'readonly.required':
-		case 'type.expression.comprehension.map.readonly.required':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$410(value));
-		case 'map.required':
-		case 'type.expression.comprehension.map.required':
-			return b.typeAnnotation(type_expression_comprehension_map_required$410(value));
-		case 'conditional':
-		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$347(value));
-		case 'function':
-		case 'type.expression.function':
-			return b.typeAnnotation(type_expression_function$376(value));
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return b.typeAnnotation(type_expression_function_constructor$342(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$348(value));
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$359(value));
-		case 'subscript':
-		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$356(value));
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$355(value));
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$373(value));
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$354(value));
-		case 'template':
-		case 'type.template':
-			return b.typeAnnotation(type_template$345(value));
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value })));
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value })));
-				}
-				return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
-			}
-			return unbuilt('declaration.parameter.protected.type', value);
-		default:
-			return unbuilt('declaration.parameter.protected.type', value);
-	}
-};
 type declaration_parameter_protected$331_attributes$Item = _I18;
 const declaration_parameter_protected$331_attributes = (
 	value: declaration_parameter_protected$331_330_481$Slots['attributes']
@@ -84895,7 +81063,7 @@ const declaration_parameter_protected$331_attributes = (
 			return unbuilt('declaration.parameter.protected.attributes', value);
 	}
 };
-type declaration_parameter_protected$331_default$Item = _I23;
+type declaration_parameter_protected$331_default$Item = _I24;
 const declaration_parameter_protected$331_default = (
 	value: declaration_parameter_protected$331_330_481$Slots['default']
 ) => {
@@ -85250,7 +81418,7 @@ const declaration_parameter_protected$331_default = (
 			return unbuilt('declaration.parameter.protected.default', value);
 	}
 };
-type declaration_parameter_protected$331_name$Item = _I26;
+type declaration_parameter_protected$331_name$Item = _I27;
 const declaration_parameter_protected$331_name = (value: declaration_parameter_protected$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -85542,324 +81710,6 @@ const declaration_parameter_protected$331_type = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
 };
-type declaration_parameter_protected$464_attributes$Item = _I18;
-const declaration_parameter_protected$464_attributes = (
-	value: declaration_parameter_protected$464$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.parameter.protected.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.protected.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [290])) return value;
-		return unseated('declaration.parameter.protected.attributes', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.attributes', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.parameter.protected.attributes', value);
-		case 'attribute':
-			return attribute$290(value);
-		default:
-			return unbuilt('declaration.parameter.protected.attributes', value);
-	}
-};
-type declaration_parameter_protected$464_name$Item = _I27;
-const declaration_parameter_protected$464_name = (value: declaration_parameter_protected$464$Slots['name']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'this':
-				return 284;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				) {
-					if (value === 'undefined') return b.lhsExpression(117);
-					return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-				}
-				if (value === 'undefined') return b.lhsExpression(117);
-				return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [284])) return value;
-		if (seated(value, [1, 117, 244, 248, 264, 265, 304])) return b.lhsExpression(value);
-		return unseated('declaration.parameter.protected.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.name', value);
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$304(value));
-		case 'member':
-		case 'expression.member':
-			return b.lhsExpression(expression_member$264(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$265(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.lhsExpression(
-				statesOnly(value, 'undefined')
-					? 117
-					: identifier_simple$1(admittedStructure(value, refusedWords0, 'LhsExpression.content'))
-			);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$117(value));
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return b.lhsExpression(pattern_expression_collection_list$248(value));
-		case 'object':
-		case 'pattern.expression.collection.object':
-			return b.lhsExpression(pattern_expression_collection_object$244(value));
-		default:
-			return unbuilt('declaration.parameter.protected.name', value);
-	}
-};
-type declaration_parameter_protected$464_type$Item = _I3;
-const declaration_parameter_protected$464_type = (value: declaration_parameter_protected$464$Slots['type']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return b.typeAnnotation(58);
-			case 'bigint':
-				return b.typeAnnotation(72);
-			case 'boolean':
-				return b.typeAnnotation(60);
-			case 'const':
-				return b.typeAnnotation(12);
-			case 'never':
-				return b.typeAnnotation(129);
-			case 'number':
-				return b.typeAnnotation(59);
-			case 'object':
-				return b.typeAnnotation(63);
-			case 'string':
-				return b.typeAnnotation(61);
-			case 'symbol':
-				return b.typeAnnotation(62);
-			case 'this':
-				return b.typeAnnotation(555);
-			case 'unique symbol':
-				return b.typeAnnotation(127);
-			case 'unknown':
-				return b.typeAnnotation(128);
-			case 'void':
-				return b.typeAnnotation(39);
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value })));
-		}
-		return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }))
-			);
-		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }))
-			);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
-					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
-				]
-			)
-		)
-			return b.typeAnnotation(value);
-		if (
-			seated(
-				value,
-				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
-			)
-		)
-			return b.typeAnnotation(b.literalType(value));
-		if (seated(value, [249])) return b.typeAnnotation(value);
-		return unseated('declaration.parameter.protected.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$321(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.typeAnnotation(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$287(value)));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$286(value)));
-		case 'null':
-		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$288(value)));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
-		case 'float':
-		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$136(value)));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$137(value)));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$138(value)));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$140(value)));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$146(value)));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$144(value)));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$143(value)));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$145(value)));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$141(value)));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$135(value)));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$142(value)));
-		case 'negative':
-		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$423$357(value));
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$439(value)));
-			return b.typeAnnotation(b.literalType(literal_string$440(value)));
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$346(value));
-		case 'and':
-		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$458(value));
-		case 'or':
-		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$456(value));
-		case 'import':
-		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$405(value));
-		case 'list':
-		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$371(value));
-		case 'object':
-		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$362(value));
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$372(value));
-		case 'map':
-		case 'type.expression.comprehension.map':
-			return b.typeAnnotation(type_expression_comprehension_map$410(value));
-		case 'mutable':
-		case 'type.expression.comprehension.map.mutable':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable$410(value));
-		case 'mutable.optional':
-		case 'type.expression.comprehension.map.mutable.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$410(value));
-		case 'mutable.required':
-		case 'type.expression.comprehension.map.mutable.required':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$410(value));
-		case 'map.optional':
-		case 'type.expression.comprehension.map.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_optional$410(value));
-		case 'map.readonly':
-		case 'type.expression.comprehension.map.readonly':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly$410(value));
-		case 'readonly.optional':
-		case 'type.expression.comprehension.map.readonly.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$410(value));
-		case 'readonly.required':
-		case 'type.expression.comprehension.map.readonly.required':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$410(value));
-		case 'map.required':
-		case 'type.expression.comprehension.map.required':
-			return b.typeAnnotation(type_expression_comprehension_map_required$410(value));
-		case 'conditional':
-		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$347(value));
-		case 'function':
-		case 'type.expression.function':
-			return b.typeAnnotation(type_expression_function$376(value));
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return b.typeAnnotation(type_expression_function_constructor$342(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$348(value));
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$359(value));
-		case 'subscript':
-		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$356(value));
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$355(value));
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$373(value));
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$354(value));
-		case 'template':
-		case 'type.template':
-			return b.typeAnnotation(type_template$345(value));
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value })));
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value })));
-				}
-				return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
-			}
-			return unbuilt('declaration.parameter.protected.type', value);
-		default:
-			return unbuilt('declaration.parameter.protected.type', value);
-	}
-};
 type declaration_parameter_protected$481_attributes$Item = _I18;
 const declaration_parameter_protected$481_attributes = (
 	value: declaration_parameter_protected$331_330_481$Slots['attributes']
@@ -85884,7 +81734,7 @@ const declaration_parameter_protected$481_attributes = (
 			return unbuilt('declaration.parameter.protected.attributes', value);
 	}
 };
-type declaration_parameter_protected$481_default$Item = _I23;
+type declaration_parameter_protected$481_default$Item = _I24;
 const declaration_parameter_protected$481_default = (
 	value: declaration_parameter_protected$331_330_481$Slots['default']
 ) => {
@@ -86239,7 +82089,7 @@ const declaration_parameter_protected$481_default = (
 			return unbuilt('declaration.parameter.protected.default', value);
 	}
 };
-type declaration_parameter_protected$481_name$Item = _I26;
+type declaration_parameter_protected$481_name$Item = _I27;
 const declaration_parameter_protected$481_name = (value: declaration_parameter_protected$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -86531,675 +82381,6 @@ const declaration_parameter_protected$481_type = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
 };
-type declaration_parameter_public$330_attributes$Item = _I18;
-const declaration_parameter_public$330_attributes = (
-	value: declaration_parameter_public$331_330_481$Slots['attributes']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.parameter.public.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.public.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [290])) return value;
-		return unseated('declaration.parameter.public.attributes', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.attributes', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.parameter.public.attributes', value);
-		case 'attribute':
-			return attribute$290(value);
-		default:
-			return unbuilt('declaration.parameter.public.attributes', value);
-	}
-};
-type declaration_parameter_public$330_default$Item = _I23;
-const declaration_parameter_public$330_default = (value: declaration_parameter_public$331_330_481$Slots['default']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'import.meta':
-				return 449;
-			case 'new.target':
-				return 448;
-			case 'super':
-				return 285;
-			case 'this':
-				return 284;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'RequiredParameter.value'));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return literal_number$146({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number$140({ $path: 'literal.number', $value: value });
-		}
-		return literal_number$136({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
-					255, 257, 261, 262, 263, 264, 265, 267, 269, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286, 287,
-					288, 304, 308, 309, 310, 311, 424, 425, 426, 436, 437, 438, 439, 440, 441, 442, 448, 449
-				]
-			)
-		)
-			return value;
-		return unseated('declaration.parameter.public.default', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.default', value);
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$267(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'compound.and':
-		case 'expression.assignment.compound.and':
-			return expression_assignment_compound_and$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.coalesce':
-		case 'expression.assignment.compound.coalesce':
-			return expression_assignment_compound_coalesce$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.exponent':
-		case 'expression.assignment.compound.exponent':
-			return expression_assignment_compound_exponent$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'compound.or':
-		case 'expression.assignment.compound.or':
-			return expression_assignment_compound_or$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'shift_right_unsigned':
-		case 'expression.assignment.compound.shift_right_unsigned':
-			return expression_assignment_compound_shift_right_unsigned$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$263(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$426(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$426(value);
-		case 'arithmetic.exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return expression_binary_arithmetic_exponent$426(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$426(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$426(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$426(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$426(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$426(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$426(value);
-		case 'binary.coalesce':
-		case 'expression.binary.coalesce':
-			return expression_binary_coalesce$426(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$426(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$426(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$426(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$426(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$426(value);
-		case 'loose_equal':
-		case 'expression.binary.comparison.loose_equal':
-			return expression_binary_comparison_loose_equal$426(value);
-		case 'loose_not_equal':
-		case 'expression.binary.comparison.loose_not_equal':
-			return expression_binary_comparison_loose_not_equal$426(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$426(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$426(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$426(value);
-		case 'in':
-		case 'expression.binary.membership.in':
-			return expression_binary_membership_in$425(value);
-		case 'instanceof':
-		case 'expression.binary.membership.instanceof':
-			return expression_binary_membership_instanceof$426(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$426(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$426(value);
-		case 'right_unsigned':
-		case 'expression.binary.shift.right_unsigned':
-			return expression_binary_shift_right_unsigned$426(value);
-		case 'call':
-		case 'expression.call':
-			if (
-				(value.$modifiers ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.callee !== undefined
-			)
-				return expression_call$438(value);
-			return expression_call$436(value);
-		case 'construct':
-		case 'expression.call.construct':
-			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$262(value);
-			return unbuilt('declaration.parameter.public.default', value);
-		case 'bare':
-		case 'expression.call.construct.bare':
-			return expression_call_construct_bare$262(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return expression_call_member$436(value);
-		case 'template':
-		case 'expression.call.template':
-			return expression_call_template$437(value);
-		case 'assertion':
-		case 'expression.cast.assertion':
-			return expression_cast_assertion$309(value);
-		case 'angle_bracket':
-		case 'expression.cast.assertion.angle_bracket':
-			return expression_cast_assertion_angle_bracket$308(value);
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return expression_cast_non_null$304(value);
-		case 'satisfies':
-		case 'expression.cast.satisfies':
-			return expression_cast_satisfies$310(value);
-		case 'class':
-		case 'expression.class':
-			return expression_class$250(value);
-		case 'list':
-		case 'expression.collection.list':
-			return expression_collection_list$247(value);
-		case 'object':
-		case 'expression.collection.object':
-			return expression_collection_object$243(value);
-		case 'conditional':
-		case 'expression.conditional':
-			return expression_conditional$273(value);
-		case 'function':
-		case 'expression.function':
-			if ((value.$modifiers ?? []).includes('generator')) return expression_function$255(value);
-			return expression_function$253(value);
-		case 'instantiation':
-		case 'expression.instantiation':
-			return expression_instantiation$311(value);
-		case 'lambda':
-		case 'expression.lambda':
-			return expression_lambda$257(value);
-		case 'expression.member':
-			return expression_member$264(value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$239(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$265(value);
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return expression_unary_bitwise_not$275(value);
-		case 'delete':
-		case 'expression.unary.delete':
-			return expression_unary_delete$275(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$275(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$275(value);
-		case 'plus':
-		case 'expression.unary.plus':
-			return expression_unary_plus$275(value);
-		case 'typeof':
-		case 'expression.unary.typeof':
-			return expression_unary_typeof$275(value);
-		case 'void':
-		case 'expression.unary.void':
-			return expression_unary_void$275(value);
-		case 'decrement':
-		case 'expression.update.decrement':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_decrement$442(value);
-			return expression_update_decrement$441(value);
-		case 'increment':
-		case 'expression.update.increment':
-			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return expression_update_increment$442(value);
-			return expression_update_increment$441(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$242(value);
-		case 'delegate':
-		case 'expression.yield.delegate':
-			return expression_yield_delegate$242(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RequiredParameter.value'));
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$287(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$286(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$288(value);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return literal_null_undefined$117(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$136(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$137(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$138(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$140(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$146(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$144(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$143(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$145(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$141(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$135(value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$142(value);
-		case 'regex':
-		case 'literal.regex':
-			return literal_regex$281(value);
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$439(value);
-			return literal_string$440(value);
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return literal_string_interpolated$279(value);
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return literal_number$146({ $path: 'literal.number', $value: value.$value });
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$140({ $path: 'literal.number', $value: value.$value });
-				}
-				return literal_number$136({ $path: 'literal.number', $value: value.$value });
-			}
-			return unbuilt('declaration.parameter.public.default', value);
-		default:
-			return unbuilt('declaration.parameter.public.default', value);
-	}
-};
-type declaration_parameter_public$330_name$Item = _I26;
-const declaration_parameter_public$330_name = (value: declaration_parameter_public$331_330_481$Slots['name']) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		) {
-			if (value === 'undefined') return b.lhsExpression(117);
-			return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-		}
-		if (value === 'undefined') return b.lhsExpression(117);
-		return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.public.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [295, 296])) return value;
-		if (seated(value, [1, 117, 244, 248, 264, 265, 304])) return b.lhsExpression(value);
-		return unseated('declaration.parameter.public.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.name', value);
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$304(value));
-		case 'member':
-		case 'expression.member':
-			return b.lhsExpression(expression_member$264(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$265(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.lhsExpression(
-				statesOnly(value, 'undefined')
-					? 117
-					: identifier_simple$1(admittedStructure(value, refusedWords0, 'LhsExpression.content'))
-			);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$117(value));
-		case 'spread':
-		case 'pattern.element.spread':
-			return pattern_element_spread$296(value);
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return b.lhsExpression(pattern_expression_collection_list$248(value));
-		case 'object':
-		case 'pattern.expression.collection.object':
-			return b.lhsExpression(pattern_expression_collection_object$244(value));
-		default:
-			return unbuilt('declaration.parameter.public.name', value);
-	}
-};
-type declaration_parameter_public$330_type$Item = _I3;
-const declaration_parameter_public$330_type = (value: declaration_parameter_public$331_330_481$Slots['type']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return b.typeAnnotation(58);
-			case 'bigint':
-				return b.typeAnnotation(72);
-			case 'boolean':
-				return b.typeAnnotation(60);
-			case 'const':
-				return b.typeAnnotation(12);
-			case 'never':
-				return b.typeAnnotation(129);
-			case 'number':
-				return b.typeAnnotation(59);
-			case 'object':
-				return b.typeAnnotation(63);
-			case 'string':
-				return b.typeAnnotation(61);
-			case 'symbol':
-				return b.typeAnnotation(62);
-			case 'this':
-				return b.typeAnnotation(555);
-			case 'unique symbol':
-				return b.typeAnnotation(127);
-			case 'unknown':
-				return b.typeAnnotation(128);
-			case 'void':
-				return b.typeAnnotation(39);
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value })));
-		}
-		return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }))
-			);
-		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }))
-			);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
-					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
-				]
-			)
-		)
-			return b.typeAnnotation(value);
-		if (
-			seated(
-				value,
-				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
-			)
-		)
-			return b.typeAnnotation(b.literalType(value));
-		if (seated(value, [249])) return b.typeAnnotation(value);
-		return unseated('declaration.parameter.public.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$321(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.typeAnnotation(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$287(value)));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$286(value)));
-		case 'null':
-		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$288(value)));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
-		case 'float':
-		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$136(value)));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$137(value)));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$138(value)));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$140(value)));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$146(value)));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$144(value)));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$143(value)));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$145(value)));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$141(value)));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$135(value)));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$142(value)));
-		case 'negative':
-		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$423$357(value));
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$439(value)));
-			return b.typeAnnotation(b.literalType(literal_string$440(value)));
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$346(value));
-		case 'and':
-		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$458(value));
-		case 'or':
-		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$456(value));
-		case 'import':
-		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$405(value));
-		case 'list':
-		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$371(value));
-		case 'object':
-		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$362(value));
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$372(value));
-		case 'map':
-		case 'type.expression.comprehension.map':
-			return b.typeAnnotation(type_expression_comprehension_map$410(value));
-		case 'mutable':
-		case 'type.expression.comprehension.map.mutable':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable$410(value));
-		case 'mutable.optional':
-		case 'type.expression.comprehension.map.mutable.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$410(value));
-		case 'mutable.required':
-		case 'type.expression.comprehension.map.mutable.required':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$410(value));
-		case 'map.optional':
-		case 'type.expression.comprehension.map.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_optional$410(value));
-		case 'map.readonly':
-		case 'type.expression.comprehension.map.readonly':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly$410(value));
-		case 'readonly.optional':
-		case 'type.expression.comprehension.map.readonly.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$410(value));
-		case 'readonly.required':
-		case 'type.expression.comprehension.map.readonly.required':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$410(value));
-		case 'map.required':
-		case 'type.expression.comprehension.map.required':
-			return b.typeAnnotation(type_expression_comprehension_map_required$410(value));
-		case 'conditional':
-		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$347(value));
-		case 'function':
-		case 'type.expression.function':
-			return b.typeAnnotation(type_expression_function$376(value));
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return b.typeAnnotation(type_expression_function_constructor$342(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$348(value));
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$359(value));
-		case 'subscript':
-		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$356(value));
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$355(value));
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$373(value));
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$354(value));
-		case 'template':
-		case 'type.template':
-			return b.typeAnnotation(type_template$345(value));
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value })));
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value })));
-				}
-				return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
-			}
-			return unbuilt('declaration.parameter.public.type', value);
-		default:
-			return unbuilt('declaration.parameter.public.type', value);
-	}
-};
 type declaration_parameter_public$331_attributes$Item = _I18;
 const declaration_parameter_public$331_attributes = (
 	value: declaration_parameter_public$331_330_481$Slots['attributes']
@@ -87224,7 +82405,7 @@ const declaration_parameter_public$331_attributes = (
 			return unbuilt('declaration.parameter.public.attributes', value);
 	}
 };
-type declaration_parameter_public$331_default$Item = _I23;
+type declaration_parameter_public$331_default$Item = _I24;
 const declaration_parameter_public$331_default = (value: declaration_parameter_public$331_330_481$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -87577,7 +82758,7 @@ const declaration_parameter_public$331_default = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.public.default', value);
 	}
 };
-type declaration_parameter_public$331_name$Item = _I26;
+type declaration_parameter_public$331_name$Item = _I27;
 const declaration_parameter_public$331_name = (value: declaration_parameter_public$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -87869,322 +83050,6 @@ const declaration_parameter_public$331_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_public$464_attributes$Item = _I18;
-const declaration_parameter_public$464_attributes = (value: declaration_parameter_public$464$Slots['attributes']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.parameter.public.attributes', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.public.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [290])) return value;
-		return unseated('declaration.parameter.public.attributes', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.attributes', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.parameter.public.attributes', value);
-		case 'attribute':
-			return attribute$290(value);
-		default:
-			return unbuilt('declaration.parameter.public.attributes', value);
-	}
-};
-type declaration_parameter_public$464_name$Item = _I27;
-const declaration_parameter_public$464_name = (value: declaration_parameter_public$464$Slots['name']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'this':
-				return 284;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				) {
-					if (value === 'undefined') return b.lhsExpression(117);
-					return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-				}
-				if (value === 'undefined') return b.lhsExpression(117);
-				return b.lhsExpression(b.identifier(admittedWord(value, refusedWords0, 'LhsExpression.content')));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.public.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [284])) return value;
-		if (seated(value, [1, 117, 244, 248, 264, 265, 304])) return b.lhsExpression(value);
-		return unseated('declaration.parameter.public.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.name', value);
-	switch (value.$path) {
-		case 'non_null':
-		case 'expression.cast.non_null':
-			return b.lhsExpression(expression_cast_non_null$304(value));
-		case 'member':
-		case 'expression.member':
-			return b.lhsExpression(expression_member$264(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.lhsExpression(expression_subscript$265(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.lhsExpression(
-				statesOnly(value, 'undefined')
-					? 117
-					: identifier_simple$1(admittedStructure(value, refusedWords0, 'LhsExpression.content'))
-			);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.lhsExpression(literal_null_undefined$117(value));
-		case 'list':
-		case 'pattern.expression.collection.list':
-			return b.lhsExpression(pattern_expression_collection_list$248(value));
-		case 'object':
-		case 'pattern.expression.collection.object':
-			return b.lhsExpression(pattern_expression_collection_object$244(value));
-		default:
-			return unbuilt('declaration.parameter.public.name', value);
-	}
-};
-type declaration_parameter_public$464_type$Item = _I3;
-const declaration_parameter_public$464_type = (value: declaration_parameter_public$464$Slots['type']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return b.typeAnnotation(58);
-			case 'bigint':
-				return b.typeAnnotation(72);
-			case 'boolean':
-				return b.typeAnnotation(60);
-			case 'const':
-				return b.typeAnnotation(12);
-			case 'never':
-				return b.typeAnnotation(129);
-			case 'number':
-				return b.typeAnnotation(59);
-			case 'object':
-				return b.typeAnnotation(63);
-			case 'string':
-				return b.typeAnnotation(61);
-			case 'symbol':
-				return b.typeAnnotation(62);
-			case 'this':
-				return b.typeAnnotation(555);
-			case 'unique symbol':
-				return b.typeAnnotation(127);
-			case 'unknown':
-				return b.typeAnnotation(128);
-			case 'void':
-				return b.typeAnnotation(39);
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value })));
-		}
-		return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }))
-			);
-		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }))
-			);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
-					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
-				]
-			)
-		)
-			return b.typeAnnotation(value);
-		if (
-			seated(
-				value,
-				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
-			)
-		)
-			return b.typeAnnotation(b.literalType(value));
-		if (seated(value, [249])) return b.typeAnnotation(value);
-		return unseated('declaration.parameter.public.type', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$321(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.typeAnnotation(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$287(value)));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$286(value)));
-		case 'null':
-		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$288(value)));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
-		case 'float':
-		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$136(value)));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$137(value)));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$138(value)));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$140(value)));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$146(value)));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$144(value)));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$143(value)));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$145(value)));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$141(value)));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$135(value)));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$142(value)));
-		case 'negative':
-		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$423$357(value));
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$439(value)));
-			return b.typeAnnotation(b.literalType(literal_string$440(value)));
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$346(value));
-		case 'and':
-		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$458(value));
-		case 'or':
-		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$456(value));
-		case 'import':
-		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$405(value));
-		case 'list':
-		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$371(value));
-		case 'object':
-		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$362(value));
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$372(value));
-		case 'map':
-		case 'type.expression.comprehension.map':
-			return b.typeAnnotation(type_expression_comprehension_map$410(value));
-		case 'mutable':
-		case 'type.expression.comprehension.map.mutable':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable$410(value));
-		case 'mutable.optional':
-		case 'type.expression.comprehension.map.mutable.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$410(value));
-		case 'mutable.required':
-		case 'type.expression.comprehension.map.mutable.required':
-			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$410(value));
-		case 'map.optional':
-		case 'type.expression.comprehension.map.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_optional$410(value));
-		case 'map.readonly':
-		case 'type.expression.comprehension.map.readonly':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly$410(value));
-		case 'readonly.optional':
-		case 'type.expression.comprehension.map.readonly.optional':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$410(value));
-		case 'readonly.required':
-		case 'type.expression.comprehension.map.readonly.required':
-			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$410(value));
-		case 'map.required':
-		case 'type.expression.comprehension.map.required':
-			return b.typeAnnotation(type_expression_comprehension_map_required$410(value));
-		case 'conditional':
-		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$347(value));
-		case 'function':
-		case 'type.expression.function':
-			return b.typeAnnotation(type_expression_function$376(value));
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return b.typeAnnotation(type_expression_function_constructor$342(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$348(value));
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$359(value));
-		case 'subscript':
-		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$356(value));
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$355(value));
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$373(value));
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$354(value));
-		case 'template':
-		case 'type.template':
-			return b.typeAnnotation(type_template$345(value));
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value })));
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value })));
-				}
-				return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
-			}
-			return unbuilt('declaration.parameter.public.type', value);
-		default:
-			return unbuilt('declaration.parameter.public.type', value);
-	}
-};
 type declaration_parameter_public$481_attributes$Item = _I18;
 const declaration_parameter_public$481_attributes = (
 	value: declaration_parameter_public$331_330_481$Slots['attributes']
@@ -88209,7 +83074,7 @@ const declaration_parameter_public$481_attributes = (
 			return unbuilt('declaration.parameter.public.attributes', value);
 	}
 };
-type declaration_parameter_public$481_default$Item = _I23;
+type declaration_parameter_public$481_default$Item = _I24;
 const declaration_parameter_public$481_default = (value: declaration_parameter_public$331_330_481$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -88562,7 +83427,7 @@ const declaration_parameter_public$481_default = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.public.default', value);
 	}
 };
-type declaration_parameter_public$481_name$Item = _I26;
+type declaration_parameter_public$481_name$Item = _I27;
 const declaration_parameter_public$481_name = (value: declaration_parameter_public$331_330_481$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -88876,7 +83741,7 @@ const declaration_parameter_receiver$517_attributes = (value: declaration_parame
 			return unbuilt('declaration.parameter.receiver.attributes', value);
 	}
 };
-type declaration_parameter_receiver$517_default$Item = _I23;
+type declaration_parameter_receiver$517_default$Item = _I24;
 const declaration_parameter_receiver$517_default = (value: declaration_parameter_receiver$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -89486,7 +84351,7 @@ const declaration_type_class$251_attributes = (value: declaration_type_class$Slo
 			return unbuilt('declaration.type.class.attributes', value);
 	}
 };
-type declaration_type_class$251_extends$Item = _I28;
+type declaration_type_class$251_extends$Item = _I29;
 const declaration_type_class$251_extends = (value: declaration_type_class$251_extends$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.extends', value);
@@ -89971,7 +84836,7 @@ const declaration_type_class$251_implements$1 = (value: declaration_type_class$S
 	}
 };
 type declaration_type_class$251_members$item$Item =
-	| _I29
+	| _I30
 	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$251_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
@@ -90402,7 +85267,7 @@ const declaration_type_class$316_attributes = (value: declaration_type_class$Slo
 			return unbuilt('declaration.type.class.attributes', value);
 	}
 };
-type declaration_type_class$316_extends$Item = _I28;
+type declaration_type_class$316_extends$Item = _I29;
 const declaration_type_class$316_extends = (value: declaration_type_class$316_extends$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.extends', value);
@@ -90887,7 +85752,7 @@ const declaration_type_class$316_implements$1 = (value: declaration_type_class$S
 	}
 };
 type declaration_type_class$316_members$item$Item =
-	| _I29
+	| _I30
 	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$316_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
@@ -91296,7 +86161,7 @@ const declaration_type_class$316_typeParameters$item = (value: declaration_type_
 			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
-type declaration_type_enum$324_members$item$Item = _I30;
+type declaration_type_enum$324_members$item$Item = _I31;
 const declaration_type_enum$324_members$item = (value: declaration_type_enum$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.members', value);
@@ -91381,7 +86246,7 @@ const declaration_type_interface$322_extends = (value: declaration_type_interfac
 			return unbuilt('declaration.type.interface.extends', value);
 	}
 };
-type declaration_type_interface$322_members$Item = _I31;
+type declaration_type_interface$322_members$Item = _I32;
 const declaration_type_interface$322_members = (value: declaration_type_interface$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.interface.members', value);
@@ -92313,7 +87178,7 @@ const declaration_type_type_alias$327_value = (value: declaration_type_type_alia
 			return unbuilt('declaration.type.type_alias.value', value);
 	}
 };
-type declaration_variable$214_declarators$Item = _I32;
+type declaration_variable$214_declarators$Item = _I33;
 const declaration_variable$214_declarators = (value: declaration_variable$214$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -92345,7 +87210,7 @@ const declaration_variable$214_declarators = (value: declaration_variable$214$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$214_declarators$kind$Item = _I32;
+type declaration_variable$214_declarators$kind$Item = _I33;
 const declaration_variable$214_declarators$kind = (
 	value: declaration_variable$214$Slots['declarators']
 ): number | undefined => {
@@ -92662,7 +87527,7 @@ const declaration_variable$446_type = (value: declaration_variable$447_446$Slots
 			return unbuilt('declaration.variable.type', value);
 	}
 };
-type declaration_variable$446_value$Item = _I23;
+type declaration_variable$446_value$Item = _I24;
 const declaration_variable$446_value = (value: declaration_variable$447_446$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -93277,7 +88142,7 @@ const declaration_variable$447_type = (value: declaration_variable$447_446$Slots
 			return unbuilt('declaration.variable.type', value);
 	}
 };
-type declaration_variable$452_declarators$Item = _I33;
+type declaration_variable$452_declarators$Item = _I34;
 const declaration_variable$452_declarators = (value: declaration_variable$452$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -93301,7 +88166,7 @@ const declaration_variable$452_declarators = (value: declaration_variable$452$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$452_declarators$kind$Item = _I33;
+type declaration_variable$452_declarators$kind$Item = _I34;
 const declaration_variable$452_declarators$kind = (
 	value: declaration_variable$452$Slots['declarators']
 ): number | undefined => {
@@ -93332,7 +88197,7 @@ const declaration_variable$452_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable$452_declarators(item);
 };
-type declaration_variable$455_declarators$Item = _I32;
+type declaration_variable$455_declarators$Item = _I33;
 const declaration_variable$455_declarators = (value: declaration_variable$455$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -93364,7 +88229,7 @@ const declaration_variable$455_declarators = (value: declaration_variable$455$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$455_declarators$kind$Item = _I32;
+type declaration_variable$455_declarators$kind$Item = _I33;
 const declaration_variable$455_declarators$kind = (
 	value: declaration_variable$455$Slots['declarators']
 ): number | undefined => {
@@ -93392,7 +88257,7 @@ const declaration_variable$455_declarators$kind = (
 			return undefined;
 	}
 };
-type declaration_variable_constant$213_declarators$Item = _I32;
+type declaration_variable_constant$213_declarators$Item = _I33;
 const declaration_variable_constant$213_declarators = (value: declaration_variable_constant$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.constant.declarators', value);
@@ -93424,7 +88289,7 @@ const declaration_variable_constant$213_declarators = (value: declaration_variab
 			return unbuilt('declaration.variable.constant.declarators', value);
 	}
 };
-type declaration_variable_constant$451_declarators$Item = _I33;
+type declaration_variable_constant$451_declarators$Item = _I34;
 const declaration_variable_constant$451_declarators = (
 	value: declaration_variable_constant$451$Slots['declarators']
 ) => {
@@ -93461,7 +88326,7 @@ const declaration_variable_constant$451_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable_constant$451_declarators(item);
 };
-type declaration_variable_constant$453_declarators$Item = _I32;
+type declaration_variable_constant$453_declarators$Item = _I33;
 const declaration_variable_constant$453_declarators = (
 	value: declaration_variable_constant$453$Slots['declarators']
 ) => {
@@ -93495,7 +88360,7 @@ const declaration_variable_constant$453_declarators = (
 			return unbuilt('declaration.variable.constant.declarators', value);
 	}
 };
-type declaration_variable_pattern$421_name$Item = _I34;
+type declaration_variable_pattern$421_name$Item = _I35;
 const declaration_variable_pattern$421_name = (value: declaration_variable_pattern$421$Slots['name']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.pattern.name', value);
@@ -93519,7 +88384,7 @@ const declaration_variable_pattern$421_name = (value: declaration_variable_patte
 			return unbuilt('declaration.variable.pattern.name', value);
 	}
 };
-type declaration_variable_pattern$446_name$Item = _I34;
+type declaration_variable_pattern$446_name$Item = _I35;
 const declaration_variable_pattern$446_name = (value: declaration_variable_pattern$Slots['name']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.pattern.name', value);
@@ -93778,7 +88643,7 @@ const declaration_variable_pattern$446_type = (value: declaration_variable_patte
 			return unbuilt('declaration.variable.pattern.type', value);
 	}
 };
-type declaration_variable_pattern$446_value$Item = _I23;
+type declaration_variable_pattern$446_value$Item = _I24;
 const declaration_variable_pattern$446_value = (value: declaration_variable_pattern$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -94131,7 +88996,7 @@ const declaration_variable_pattern$446_value = (value: declaration_variable_patt
 			return unbuilt('declaration.variable.pattern.value', value);
 	}
 };
-type declaration_variable_reassignable$213_declarators$Item = _I32;
+type declaration_variable_reassignable$213_declarators$Item = _I33;
 const declaration_variable_reassignable$213_declarators = (
 	value: declaration_variable_reassignable$Slots['declarators']
 ) => {
@@ -94169,7 +89034,7 @@ const declaration_variable_reassignable$213_declarators = (
 			return unbuilt('declaration.variable.reassignable.declarators', value);
 	}
 };
-type declaration_variable_reassignable$451_declarators$Item = _I33;
+type declaration_variable_reassignable$451_declarators$Item = _I34;
 const declaration_variable_reassignable$451_declarators = (
 	value: declaration_variable_reassignable$451$Slots['declarators']
 ) => {
@@ -94210,7 +89075,7 @@ const declaration_variable_reassignable$451_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable_reassignable$451_declarators(item);
 };
-type declaration_variable_reassignable$453_declarators$Item = _I32;
+type declaration_variable_reassignable$453_declarators$Item = _I33;
 const declaration_variable_reassignable$453_declarators = (
 	value: declaration_variable_reassignable$453$Slots['declarators']
 ) => {
@@ -94248,7 +89113,7 @@ const declaration_variable_reassignable$453_declarators = (
 			return unbuilt('declaration.variable.reassignable.declarators', value);
 	}
 };
-type declaration_variable_reassignable_function_scoped$212_declarators$Item = _I32;
+type declaration_variable_reassignable_function_scoped$212_declarators$Item = _I33;
 const declaration_variable_reassignable_function_scoped$212_declarators = (
 	value: declaration_variable_reassignable_function_scoped$Slots['declarators']
 ) => {
@@ -94286,7 +89151,7 @@ const declaration_variable_reassignable_function_scoped$212_declarators = (
 			return unbuilt('declaration.variable.reassignable.function_scoped.declarators', value);
 	}
 };
-type declaration_variable_reassignable_function_scoped$450_declarators$Item = _I33;
+type declaration_variable_reassignable_function_scoped$450_declarators$Item = _I34;
 const declaration_variable_reassignable_function_scoped$450_declarators = (
 	value: declaration_variable_reassignable_function_scoped$450$Slots['declarators']
 ) => {
@@ -94327,7 +89192,7 @@ const declaration_variable_reassignable_function_scoped$450_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable_reassignable_function_scoped$450_declarators(item);
 };
-type declaration_variable_reassignable_function_scoped$454_declarators$Item = _I32;
+type declaration_variable_reassignable_function_scoped$454_declarators$Item = _I33;
 const declaration_variable_reassignable_function_scoped$454_declarators = (
 	value: declaration_variable_reassignable_function_scoped$454$Slots['declarators']
 ) => {
@@ -94454,7 +89319,7 @@ const element_pair$298_key = (value: element_pair$Slots['key']) => {
 			return unbuilt('element.pair.key', value);
 	}
 };
-type element_pair$298_value$Item = _I23;
+type element_pair$298_value$Item = _I24;
 const element_pair$298_value = (value: element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -94807,7 +89672,7 @@ const element_pair$298_value = (value: element_pair$Slots['value']) => {
 			return unbuilt('element.pair.value', value);
 	}
 };
-type element_pair$476_key$Item = _I35;
+type element_pair$476_key$Item = _I36;
 const element_pair$476_key = (value: element_pair$476$Slots['key']) => {
 	if (typeof value === 'string') {
 		if (
@@ -94843,7 +89708,7 @@ const element_pair$476_key = (value: element_pair$476$Slots['key']) => {
 			return unbuilt('element.pair.key', value);
 	}
 };
-type element_pair$476_value$Item = _I23;
+type element_pair$476_value$Item = _I24;
 const element_pair$476_value = (value: element_pair$476$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -95196,7 +90061,7 @@ const element_pair$476_value = (value: element_pair$476$Slots['value']) => {
 			return unbuilt('element.pair.value', value);
 	}
 };
-type element_spread$272_expression$Item = _I23;
+type element_spread$272_expression$Item = _I24;
 const element_spread$272_expression = (value: element_spread$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -95780,7 +90645,7 @@ const element_template_substitution$344_type = (value: element_template_substitu
 			return unbuilt('element.template.substitution.type', value);
 	}
 };
-type expression_assignment$267_left$Item = _I36;
+type expression_assignment$267_left$Item = _I37;
 const expression_assignment$267_left = (value: expression_assignment$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -95837,7 +90702,7 @@ const expression_assignment$267_left = (value: expression_assignment$Slots['left
 			return unbuilt('expression.assignment.left', value);
 	}
 };
-type expression_assignment$267_right$Item = _I23;
+type expression_assignment$267_right$Item = _I24;
 const expression_assignment$267_right = (value: expression_assignment$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -96190,7 +91055,7 @@ const expression_assignment$267_right = (value: expression_assignment$Slots['rig
 			return unbuilt('expression.assignment.right', value);
 	}
 };
-type expression_assignment_compound_add$269_left$Item = _I37;
+type expression_assignment_compound_add$269_left$Item = _I38;
 const expression_assignment_compound_add$269_left = (value: expression_assignment_compound_add$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -96230,7 +91095,7 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 			return unbuilt('expression.assignment.compound.add.left', value);
 	}
 };
-type expression_assignment_compound_add$269_right$Item = _I23;
+type expression_assignment_compound_add$269_right$Item = _I24;
 const expression_assignment_compound_add$269_right = (value: expression_assignment_compound_add$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -96583,7 +91448,7 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.add.right', value);
 	}
 };
-type expression_assignment_compound_and$269_left$Item = _I37;
+type expression_assignment_compound_and$269_left$Item = _I38;
 const expression_assignment_compound_and$269_left = (value: expression_assignment_compound_and$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -96623,7 +91488,7 @@ const expression_assignment_compound_and$269_left = (value: expression_assignmen
 			return unbuilt('expression.assignment.compound.and.left', value);
 	}
 };
-type expression_assignment_compound_and$269_right$Item = _I23;
+type expression_assignment_compound_and$269_right$Item = _I24;
 const expression_assignment_compound_and$269_right = (value: expression_assignment_compound_and$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -96976,7 +91841,7 @@ const expression_assignment_compound_and$269_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.and.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_and$269_left$Item = _I37;
+type expression_assignment_compound_bitwise_and$269_left$Item = _I38;
 const expression_assignment_compound_bitwise_and$269_left = (
 	value: expression_assignment_compound_bitwise_and$Slots['left']
 ) => {
@@ -97022,7 +91887,7 @@ const expression_assignment_compound_bitwise_and$269_left = (
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	}
 };
-type expression_assignment_compound_bitwise_and$269_right$Item = _I23;
+type expression_assignment_compound_bitwise_and$269_right$Item = _I24;
 const expression_assignment_compound_bitwise_and$269_right = (
 	value: expression_assignment_compound_bitwise_and$Slots['right']
 ) => {
@@ -97378,7 +92243,7 @@ const expression_assignment_compound_bitwise_and$269_right = (
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_or$269_left$Item = _I37;
+type expression_assignment_compound_bitwise_or$269_left$Item = _I38;
 const expression_assignment_compound_bitwise_or$269_left = (
 	value: expression_assignment_compound_bitwise_or$Slots['left']
 ) => {
@@ -97424,7 +92289,7 @@ const expression_assignment_compound_bitwise_or$269_left = (
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	}
 };
-type expression_assignment_compound_bitwise_or$269_right$Item = _I23;
+type expression_assignment_compound_bitwise_or$269_right$Item = _I24;
 const expression_assignment_compound_bitwise_or$269_right = (
 	value: expression_assignment_compound_bitwise_or$Slots['right']
 ) => {
@@ -97780,7 +92645,7 @@ const expression_assignment_compound_bitwise_or$269_right = (
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_xor$269_left$Item = _I37;
+type expression_assignment_compound_bitwise_xor$269_left$Item = _I38;
 const expression_assignment_compound_bitwise_xor$269_left = (
 	value: expression_assignment_compound_bitwise_xor$Slots['left']
 ) => {
@@ -97826,7 +92691,7 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	}
 };
-type expression_assignment_compound_bitwise_xor$269_right$Item = _I23;
+type expression_assignment_compound_bitwise_xor$269_right$Item = _I24;
 const expression_assignment_compound_bitwise_xor$269_right = (
 	value: expression_assignment_compound_bitwise_xor$Slots['right']
 ) => {
@@ -98182,7 +93047,7 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 	}
 };
-type expression_assignment_compound_coalesce$269_left$Item = _I37;
+type expression_assignment_compound_coalesce$269_left$Item = _I38;
 const expression_assignment_compound_coalesce$269_left = (
 	value: expression_assignment_compound_coalesce$Slots['left']
 ) => {
@@ -98228,7 +93093,7 @@ const expression_assignment_compound_coalesce$269_left = (
 			return unbuilt('expression.assignment.compound.coalesce.left', value);
 	}
 };
-type expression_assignment_compound_coalesce$269_right$Item = _I23;
+type expression_assignment_compound_coalesce$269_right$Item = _I24;
 const expression_assignment_compound_coalesce$269_right = (
 	value: expression_assignment_compound_coalesce$Slots['right']
 ) => {
@@ -98584,7 +93449,7 @@ const expression_assignment_compound_coalesce$269_right = (
 			return unbuilt('expression.assignment.compound.coalesce.right', value);
 	}
 };
-type expression_assignment_compound_divide$269_left$Item = _I37;
+type expression_assignment_compound_divide$269_left$Item = _I38;
 const expression_assignment_compound_divide$269_left = (value: expression_assignment_compound_divide$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -98624,7 +93489,7 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 			return unbuilt('expression.assignment.compound.divide.left', value);
 	}
 };
-type expression_assignment_compound_divide$269_right$Item = _I23;
+type expression_assignment_compound_divide$269_right$Item = _I24;
 const expression_assignment_compound_divide$269_right = (
 	value: expression_assignment_compound_divide$Slots['right']
 ) => {
@@ -98979,7 +93844,7 @@ const expression_assignment_compound_divide$269_right = (
 			return unbuilt('expression.assignment.compound.divide.right', value);
 	}
 };
-type expression_assignment_compound_exponent$269_left$Item = _I37;
+type expression_assignment_compound_exponent$269_left$Item = _I38;
 const expression_assignment_compound_exponent$269_left = (
 	value: expression_assignment_compound_exponent$Slots['left']
 ) => {
@@ -99025,7 +93890,7 @@ const expression_assignment_compound_exponent$269_left = (
 			return unbuilt('expression.assignment.compound.exponent.left', value);
 	}
 };
-type expression_assignment_compound_exponent$269_right$Item = _I23;
+type expression_assignment_compound_exponent$269_right$Item = _I24;
 const expression_assignment_compound_exponent$269_right = (
 	value: expression_assignment_compound_exponent$Slots['right']
 ) => {
@@ -99381,7 +94246,7 @@ const expression_assignment_compound_exponent$269_right = (
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 	}
 };
-type expression_assignment_compound_modulo$269_left$Item = _I37;
+type expression_assignment_compound_modulo$269_left$Item = _I38;
 const expression_assignment_compound_modulo$269_left = (value: expression_assignment_compound_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -99421,7 +94286,7 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 			return unbuilt('expression.assignment.compound.modulo.left', value);
 	}
 };
-type expression_assignment_compound_modulo$269_right$Item = _I23;
+type expression_assignment_compound_modulo$269_right$Item = _I24;
 const expression_assignment_compound_modulo$269_right = (
 	value: expression_assignment_compound_modulo$Slots['right']
 ) => {
@@ -99776,7 +94641,7 @@ const expression_assignment_compound_modulo$269_right = (
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 	}
 };
-type expression_assignment_compound_multiply$269_left$Item = _I37;
+type expression_assignment_compound_multiply$269_left$Item = _I38;
 const expression_assignment_compound_multiply$269_left = (
 	value: expression_assignment_compound_multiply$Slots['left']
 ) => {
@@ -99822,7 +94687,7 @@ const expression_assignment_compound_multiply$269_left = (
 			return unbuilt('expression.assignment.compound.multiply.left', value);
 	}
 };
-type expression_assignment_compound_multiply$269_right$Item = _I23;
+type expression_assignment_compound_multiply$269_right$Item = _I24;
 const expression_assignment_compound_multiply$269_right = (
 	value: expression_assignment_compound_multiply$Slots['right']
 ) => {
@@ -100178,7 +95043,7 @@ const expression_assignment_compound_multiply$269_right = (
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 	}
 };
-type expression_assignment_compound_or$269_left$Item = _I37;
+type expression_assignment_compound_or$269_left$Item = _I38;
 const expression_assignment_compound_or$269_left = (value: expression_assignment_compound_or$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -100218,7 +95083,7 @@ const expression_assignment_compound_or$269_left = (value: expression_assignment
 			return unbuilt('expression.assignment.compound.or.left', value);
 	}
 };
-type expression_assignment_compound_or$269_right$Item = _I23;
+type expression_assignment_compound_or$269_right$Item = _I24;
 const expression_assignment_compound_or$269_right = (value: expression_assignment_compound_or$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -100571,7 +95436,7 @@ const expression_assignment_compound_or$269_right = (value: expression_assignmen
 			return unbuilt('expression.assignment.compound.or.right', value);
 	}
 };
-type expression_assignment_compound_shift_left$269_left$Item = _I37;
+type expression_assignment_compound_shift_left$269_left$Item = _I38;
 const expression_assignment_compound_shift_left$269_left = (
 	value: expression_assignment_compound_shift_left$Slots['left']
 ) => {
@@ -100617,7 +95482,7 @@ const expression_assignment_compound_shift_left$269_left = (
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
 	}
 };
-type expression_assignment_compound_shift_left$269_right$Item = _I23;
+type expression_assignment_compound_shift_left$269_right$Item = _I24;
 const expression_assignment_compound_shift_left$269_right = (
 	value: expression_assignment_compound_shift_left$Slots['right']
 ) => {
@@ -100973,7 +95838,7 @@ const expression_assignment_compound_shift_left$269_right = (
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 	}
 };
-type expression_assignment_compound_shift_right$269_left$Item = _I37;
+type expression_assignment_compound_shift_right$269_left$Item = _I38;
 const expression_assignment_compound_shift_right$269_left = (
 	value: expression_assignment_compound_shift_right$Slots['left']
 ) => {
@@ -101019,7 +95884,7 @@ const expression_assignment_compound_shift_right$269_left = (
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
 	}
 };
-type expression_assignment_compound_shift_right$269_right$Item = _I23;
+type expression_assignment_compound_shift_right$269_right$Item = _I24;
 const expression_assignment_compound_shift_right$269_right = (
 	value: expression_assignment_compound_shift_right$Slots['right']
 ) => {
@@ -101375,7 +96240,7 @@ const expression_assignment_compound_shift_right$269_right = (
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 	}
 };
-type expression_assignment_compound_shift_right_unsigned$269_left$Item = _I37;
+type expression_assignment_compound_shift_right_unsigned$269_left$Item = _I38;
 const expression_assignment_compound_shift_right_unsigned$269_left = (
 	value: expression_assignment_compound_shift_right_unsigned$Slots['left']
 ) => {
@@ -101421,7 +96286,7 @@ const expression_assignment_compound_shift_right_unsigned$269_left = (
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
 	}
 };
-type expression_assignment_compound_shift_right_unsigned$269_right$Item = _I23;
+type expression_assignment_compound_shift_right_unsigned$269_right$Item = _I24;
 const expression_assignment_compound_shift_right_unsigned$269_right = (
 	value: expression_assignment_compound_shift_right_unsigned$Slots['right']
 ) => {
@@ -101777,7 +96642,7 @@ const expression_assignment_compound_shift_right_unsigned$269_right = (
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 	}
 };
-type expression_assignment_compound_subtract$269_left$Item = _I37;
+type expression_assignment_compound_subtract$269_left$Item = _I38;
 const expression_assignment_compound_subtract$269_left = (
 	value: expression_assignment_compound_subtract$Slots['left']
 ) => {
@@ -101823,7 +96688,7 @@ const expression_assignment_compound_subtract$269_left = (
 			return unbuilt('expression.assignment.compound.subtract.left', value);
 	}
 };
-type expression_assignment_compound_subtract$269_right$Item = _I23;
+type expression_assignment_compound_subtract$269_right$Item = _I24;
 const expression_assignment_compound_subtract$269_right = (
 	value: expression_assignment_compound_subtract$Slots['right']
 ) => {
@@ -102179,7 +97044,7 @@ const expression_assignment_compound_subtract$269_right = (
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 	}
 };
-type expression_await$263_expression$Item = _I23;
+type expression_await$263_expression$Item = _I24;
 const expression_await$263_expression = (value: expression_await$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -102532,7 +97397,7 @@ const expression_await$263_expression = (value: expression_await$Slots['expressi
 			return unbuilt('expression.await.expression', value);
 	}
 };
-type expression_binary_arithmetic_add$426_left$Item = _I23;
+type expression_binary_arithmetic_add$426_left$Item = _I24;
 const expression_binary_arithmetic_add$426_left = (value: expression_binary_arithmetic_add$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -102885,7 +97750,7 @@ const expression_binary_arithmetic_add$426_left = (value: expression_binary_arit
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 	}
 };
-type expression_binary_arithmetic_add$426_right$Item = _I23;
+type expression_binary_arithmetic_add$426_right$Item = _I24;
 const expression_binary_arithmetic_add$426_right = (value: expression_binary_arithmetic_add$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -103238,7 +98103,7 @@ const expression_binary_arithmetic_add$426_right = (value: expression_binary_ari
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 	}
 };
-type expression_binary_arithmetic_divide$426_left$Item = _I23;
+type expression_binary_arithmetic_divide$426_left$Item = _I24;
 const expression_binary_arithmetic_divide$426_left = (value: expression_binary_arithmetic_divide$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -103591,7 +98456,7 @@ const expression_binary_arithmetic_divide$426_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 	}
 };
-type expression_binary_arithmetic_divide$426_right$Item = _I23;
+type expression_binary_arithmetic_divide$426_right$Item = _I24;
 const expression_binary_arithmetic_divide$426_right = (value: expression_binary_arithmetic_divide$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -103944,7 +98809,7 @@ const expression_binary_arithmetic_divide$426_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 	}
 };
-type expression_binary_arithmetic_exponent$426_left$Item = _I23;
+type expression_binary_arithmetic_exponent$426_left$Item = _I24;
 const expression_binary_arithmetic_exponent$426_left = (value: expression_binary_arithmetic_exponent$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -104297,7 +99162,7 @@ const expression_binary_arithmetic_exponent$426_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
 	}
 };
-type expression_binary_arithmetic_exponent$426_right$Item = _I23;
+type expression_binary_arithmetic_exponent$426_right$Item = _I24;
 const expression_binary_arithmetic_exponent$426_right = (
 	value: expression_binary_arithmetic_exponent$Slots['right']
 ) => {
@@ -104652,7 +99517,7 @@ const expression_binary_arithmetic_exponent$426_right = (
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
 	}
 };
-type expression_binary_arithmetic_modulo$426_left$Item = _I23;
+type expression_binary_arithmetic_modulo$426_left$Item = _I24;
 const expression_binary_arithmetic_modulo$426_left = (value: expression_binary_arithmetic_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -105005,7 +99870,7 @@ const expression_binary_arithmetic_modulo$426_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 	}
 };
-type expression_binary_arithmetic_modulo$426_right$Item = _I23;
+type expression_binary_arithmetic_modulo$426_right$Item = _I24;
 const expression_binary_arithmetic_modulo$426_right = (value: expression_binary_arithmetic_modulo$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -105358,7 +100223,7 @@ const expression_binary_arithmetic_modulo$426_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 	}
 };
-type expression_binary_arithmetic_multiply$426_left$Item = _I23;
+type expression_binary_arithmetic_multiply$426_left$Item = _I24;
 const expression_binary_arithmetic_multiply$426_left = (value: expression_binary_arithmetic_multiply$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -105711,7 +100576,7 @@ const expression_binary_arithmetic_multiply$426_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 	}
 };
-type expression_binary_arithmetic_multiply$426_right$Item = _I23;
+type expression_binary_arithmetic_multiply$426_right$Item = _I24;
 const expression_binary_arithmetic_multiply$426_right = (
 	value: expression_binary_arithmetic_multiply$Slots['right']
 ) => {
@@ -106066,7 +100931,7 @@ const expression_binary_arithmetic_multiply$426_right = (
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 	}
 };
-type expression_binary_arithmetic_subtract$426_left$Item = _I23;
+type expression_binary_arithmetic_subtract$426_left$Item = _I24;
 const expression_binary_arithmetic_subtract$426_left = (value: expression_binary_arithmetic_subtract$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -106419,7 +101284,7 @@ const expression_binary_arithmetic_subtract$426_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 	}
 };
-type expression_binary_arithmetic_subtract$426_right$Item = _I23;
+type expression_binary_arithmetic_subtract$426_right$Item = _I24;
 const expression_binary_arithmetic_subtract$426_right = (
 	value: expression_binary_arithmetic_subtract$Slots['right']
 ) => {
@@ -106774,7 +101639,7 @@ const expression_binary_arithmetic_subtract$426_right = (
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 	}
 };
-type expression_binary_bitwise_and$426_left$Item = _I23;
+type expression_binary_bitwise_and$426_left$Item = _I24;
 const expression_binary_bitwise_and$426_left = (value: expression_binary_bitwise_and$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -107127,7 +101992,7 @@ const expression_binary_bitwise_and$426_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.and.left', value);
 	}
 };
-type expression_binary_bitwise_and$426_right$Item = _I23;
+type expression_binary_bitwise_and$426_right$Item = _I24;
 const expression_binary_bitwise_and$426_right = (value: expression_binary_bitwise_and$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -107480,7 +102345,7 @@ const expression_binary_bitwise_and$426_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.and.right', value);
 	}
 };
-type expression_binary_bitwise_or$426_left$Item = _I23;
+type expression_binary_bitwise_or$426_left$Item = _I24;
 const expression_binary_bitwise_or$426_left = (value: expression_binary_bitwise_or$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -107833,7 +102698,7 @@ const expression_binary_bitwise_or$426_left = (value: expression_binary_bitwise_
 			return unbuilt('expression.binary.bitwise.or.left', value);
 	}
 };
-type expression_binary_bitwise_or$426_right$Item = _I23;
+type expression_binary_bitwise_or$426_right$Item = _I24;
 const expression_binary_bitwise_or$426_right = (value: expression_binary_bitwise_or$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -108186,7 +103051,7 @@ const expression_binary_bitwise_or$426_right = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.or.right', value);
 	}
 };
-type expression_binary_bitwise_xor$426_left$Item = _I23;
+type expression_binary_bitwise_xor$426_left$Item = _I24;
 const expression_binary_bitwise_xor$426_left = (value: expression_binary_bitwise_xor$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -108539,7 +103404,7 @@ const expression_binary_bitwise_xor$426_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 	}
 };
-type expression_binary_bitwise_xor$426_right$Item = _I23;
+type expression_binary_bitwise_xor$426_right$Item = _I24;
 const expression_binary_bitwise_xor$426_right = (value: expression_binary_bitwise_xor$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -108892,7 +103757,7 @@ const expression_binary_bitwise_xor$426_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 	}
 };
-type expression_binary_coalesce$426_left$Item = _I23;
+type expression_binary_coalesce$426_left$Item = _I24;
 const expression_binary_coalesce$426_left = (value: expression_binary_coalesce$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -109245,7 +104110,7 @@ const expression_binary_coalesce$426_left = (value: expression_binary_coalesce$S
 			return unbuilt('expression.binary.coalesce.left', value);
 	}
 };
-type expression_binary_coalesce$426_right$Item = _I23;
+type expression_binary_coalesce$426_right$Item = _I24;
 const expression_binary_coalesce$426_right = (value: expression_binary_coalesce$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -109598,7 +104463,7 @@ const expression_binary_coalesce$426_right = (value: expression_binary_coalesce$
 			return unbuilt('expression.binary.coalesce.right', value);
 	}
 };
-type expression_binary_comparison_equal$426_left$Item = _I23;
+type expression_binary_comparison_equal$426_left$Item = _I24;
 const expression_binary_comparison_equal$426_left = (value: expression_binary_comparison_equal$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -109951,7 +104816,7 @@ const expression_binary_comparison_equal$426_left = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.equal.left', value);
 	}
 };
-type expression_binary_comparison_equal$426_right$Item = _I23;
+type expression_binary_comparison_equal$426_right$Item = _I24;
 const expression_binary_comparison_equal$426_right = (value: expression_binary_comparison_equal$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -110304,7 +105169,7 @@ const expression_binary_comparison_equal$426_right = (value: expression_binary_c
 			return unbuilt('expression.binary.comparison.equal.right', value);
 	}
 };
-type expression_binary_comparison_greater$426_left$Item = _I23;
+type expression_binary_comparison_greater$426_left$Item = _I24;
 const expression_binary_comparison_greater$426_left = (value: expression_binary_comparison_greater$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -110657,7 +105522,7 @@ const expression_binary_comparison_greater$426_left = (value: expression_binary_
 			return unbuilt('expression.binary.comparison.greater.left', value);
 	}
 };
-type expression_binary_comparison_greater$426_right$Item = _I23;
+type expression_binary_comparison_greater$426_right$Item = _I24;
 const expression_binary_comparison_greater$426_right = (value: expression_binary_comparison_greater$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -111010,7 +105875,7 @@ const expression_binary_comparison_greater$426_right = (value: expression_binary
 			return unbuilt('expression.binary.comparison.greater.right', value);
 	}
 };
-type expression_binary_comparison_greater_equal$426_left$Item = _I23;
+type expression_binary_comparison_greater_equal$426_left$Item = _I24;
 const expression_binary_comparison_greater_equal$426_left = (
 	value: expression_binary_comparison_greater_equal$Slots['left']
 ) => {
@@ -111366,7 +106231,7 @@ const expression_binary_comparison_greater_equal$426_left = (
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 	}
 };
-type expression_binary_comparison_greater_equal$426_right$Item = _I23;
+type expression_binary_comparison_greater_equal$426_right$Item = _I24;
 const expression_binary_comparison_greater_equal$426_right = (
 	value: expression_binary_comparison_greater_equal$Slots['right']
 ) => {
@@ -111722,7 +106587,7 @@ const expression_binary_comparison_greater_equal$426_right = (
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 	}
 };
-type expression_binary_comparison_less$426_left$Item = _I23;
+type expression_binary_comparison_less$426_left$Item = _I24;
 const expression_binary_comparison_less$426_left = (value: expression_binary_comparison_less$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -112075,7 +106940,7 @@ const expression_binary_comparison_less$426_left = (value: expression_binary_com
 			return unbuilt('expression.binary.comparison.less.left', value);
 	}
 };
-type expression_binary_comparison_less$426_right$Item = _I23;
+type expression_binary_comparison_less$426_right$Item = _I24;
 const expression_binary_comparison_less$426_right = (value: expression_binary_comparison_less$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -112428,7 +107293,7 @@ const expression_binary_comparison_less$426_right = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.less.right', value);
 	}
 };
-type expression_binary_comparison_less_equal$426_left$Item = _I23;
+type expression_binary_comparison_less_equal$426_left$Item = _I24;
 const expression_binary_comparison_less_equal$426_left = (
 	value: expression_binary_comparison_less_equal$Slots['left']
 ) => {
@@ -112784,7 +107649,7 @@ const expression_binary_comparison_less_equal$426_left = (
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 	}
 };
-type expression_binary_comparison_less_equal$426_right$Item = _I23;
+type expression_binary_comparison_less_equal$426_right$Item = _I24;
 const expression_binary_comparison_less_equal$426_right = (
 	value: expression_binary_comparison_less_equal$Slots['right']
 ) => {
@@ -113140,7 +108005,7 @@ const expression_binary_comparison_less_equal$426_right = (
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 	}
 };
-type expression_binary_comparison_loose_equal$426_left$Item = _I23;
+type expression_binary_comparison_loose_equal$426_left$Item = _I24;
 const expression_binary_comparison_loose_equal$426_left = (
 	value: expression_binary_comparison_loose_equal$Slots['left']
 ) => {
@@ -113496,7 +108361,7 @@ const expression_binary_comparison_loose_equal$426_left = (
 			return unbuilt('expression.binary.comparison.loose_equal.left', value);
 	}
 };
-type expression_binary_comparison_loose_equal$426_right$Item = _I23;
+type expression_binary_comparison_loose_equal$426_right$Item = _I24;
 const expression_binary_comparison_loose_equal$426_right = (
 	value: expression_binary_comparison_loose_equal$Slots['right']
 ) => {
@@ -113852,7 +108717,7 @@ const expression_binary_comparison_loose_equal$426_right = (
 			return unbuilt('expression.binary.comparison.loose_equal.right', value);
 	}
 };
-type expression_binary_comparison_loose_not_equal$426_left$Item = _I23;
+type expression_binary_comparison_loose_not_equal$426_left$Item = _I24;
 const expression_binary_comparison_loose_not_equal$426_left = (
 	value: expression_binary_comparison_loose_not_equal$Slots['left']
 ) => {
@@ -114208,7 +109073,7 @@ const expression_binary_comparison_loose_not_equal$426_left = (
 			return unbuilt('expression.binary.comparison.loose_not_equal.left', value);
 	}
 };
-type expression_binary_comparison_loose_not_equal$426_right$Item = _I23;
+type expression_binary_comparison_loose_not_equal$426_right$Item = _I24;
 const expression_binary_comparison_loose_not_equal$426_right = (
 	value: expression_binary_comparison_loose_not_equal$Slots['right']
 ) => {
@@ -114564,7 +109429,7 @@ const expression_binary_comparison_loose_not_equal$426_right = (
 			return unbuilt('expression.binary.comparison.loose_not_equal.right', value);
 	}
 };
-type expression_binary_comparison_not_equal$426_left$Item = _I23;
+type expression_binary_comparison_not_equal$426_left$Item = _I24;
 const expression_binary_comparison_not_equal$426_left = (
 	value: expression_binary_comparison_not_equal$Slots['left']
 ) => {
@@ -114919,7 +109784,7 @@ const expression_binary_comparison_not_equal$426_left = (
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 	}
 };
-type expression_binary_comparison_not_equal$426_right$Item = _I23;
+type expression_binary_comparison_not_equal$426_right$Item = _I24;
 const expression_binary_comparison_not_equal$426_right = (
 	value: expression_binary_comparison_not_equal$Slots['right']
 ) => {
@@ -115275,7 +110140,7 @@ const expression_binary_comparison_not_equal$426_right = (
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 	}
 };
-type expression_binary_logical_and$426_left$Item = _I23;
+type expression_binary_logical_and$426_left$Item = _I24;
 const expression_binary_logical_and$426_left = (value: expression_binary_logical_and$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -115628,7 +110493,7 @@ const expression_binary_logical_and$426_left = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.and.left', value);
 	}
 };
-type expression_binary_logical_and$426_right$Item = _I23;
+type expression_binary_logical_and$426_right$Item = _I24;
 const expression_binary_logical_and$426_right = (value: expression_binary_logical_and$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -115981,7 +110846,7 @@ const expression_binary_logical_and$426_right = (value: expression_binary_logica
 			return unbuilt('expression.binary.logical.and.right', value);
 	}
 };
-type expression_binary_logical_or$426_left$Item = _I23;
+type expression_binary_logical_or$426_left$Item = _I24;
 const expression_binary_logical_or$426_left = (value: expression_binary_logical_or$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -116334,7 +111199,7 @@ const expression_binary_logical_or$426_left = (value: expression_binary_logical_
 			return unbuilt('expression.binary.logical.or.left', value);
 	}
 };
-type expression_binary_logical_or$426_right$Item = _I23;
+type expression_binary_logical_or$426_right$Item = _I24;
 const expression_binary_logical_or$426_right = (value: expression_binary_logical_or$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -116687,7 +111552,7 @@ const expression_binary_logical_or$426_right = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.or.right', value);
 	}
 };
-type expression_binary_membership_in$425_left$Item = _I38;
+type expression_binary_membership_in$425_left$Item = _I39;
 const expression_binary_membership_in$425_left = (value: expression_binary_membership_in$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -117040,7 +111905,7 @@ const expression_binary_membership_in$425_left = (value: expression_binary_membe
 			return unbuilt('expression.binary.membership.in.left', value);
 	}
 };
-type expression_binary_membership_in$425_right$Item = _I23;
+type expression_binary_membership_in$425_right$Item = _I24;
 const expression_binary_membership_in$425_right = (value: expression_binary_membership_in$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -117393,7 +112258,7 @@ const expression_binary_membership_in$425_right = (value: expression_binary_memb
 			return unbuilt('expression.binary.membership.in.right', value);
 	}
 };
-type expression_binary_membership_instanceof$426_left$Item = _I23;
+type expression_binary_membership_instanceof$426_left$Item = _I24;
 const expression_binary_membership_instanceof$426_left = (
 	value: expression_binary_membership_instanceof$Slots['left']
 ) => {
@@ -117749,7 +112614,7 @@ const expression_binary_membership_instanceof$426_left = (
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 	}
 };
-type expression_binary_membership_instanceof$426_right$Item = _I23;
+type expression_binary_membership_instanceof$426_right$Item = _I24;
 const expression_binary_membership_instanceof$426_right = (
 	value: expression_binary_membership_instanceof$Slots['right']
 ) => {
@@ -118105,7 +112970,7 @@ const expression_binary_membership_instanceof$426_right = (
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 	}
 };
-type expression_binary_shift_left$426_count$Item = _I23;
+type expression_binary_shift_left$426_count$Item = _I24;
 const expression_binary_shift_left$426_count = (value: expression_binary_shift_left$Slots['count']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -118458,7 +113323,7 @@ const expression_binary_shift_left$426_count = (value: expression_binary_shift_l
 			return unbuilt('expression.binary.shift.left.count', value);
 	}
 };
-type expression_binary_shift_left$426_operand$Item = _I23;
+type expression_binary_shift_left$426_operand$Item = _I24;
 const expression_binary_shift_left$426_operand = (value: expression_binary_shift_left$Slots['operand']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -118811,7 +113676,7 @@ const expression_binary_shift_left$426_operand = (value: expression_binary_shift
 			return unbuilt('expression.binary.shift.left.operand', value);
 	}
 };
-type expression_binary_shift_right$426_count$Item = _I23;
+type expression_binary_shift_right$426_count$Item = _I24;
 const expression_binary_shift_right$426_count = (value: expression_binary_shift_right$Slots['count']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -119164,7 +114029,7 @@ const expression_binary_shift_right$426_count = (value: expression_binary_shift_
 			return unbuilt('expression.binary.shift.right.count', value);
 	}
 };
-type expression_binary_shift_right$426_operand$Item = _I23;
+type expression_binary_shift_right$426_operand$Item = _I24;
 const expression_binary_shift_right$426_operand = (value: expression_binary_shift_right$Slots['operand']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -119517,7 +114382,7 @@ const expression_binary_shift_right$426_operand = (value: expression_binary_shif
 			return unbuilt('expression.binary.shift.right.operand', value);
 	}
 };
-type expression_binary_shift_right_unsigned$426_count$Item = _I23;
+type expression_binary_shift_right_unsigned$426_count$Item = _I24;
 const expression_binary_shift_right_unsigned$426_count = (
 	value: expression_binary_shift_right_unsigned$Slots['count']
 ) => {
@@ -119873,7 +114738,7 @@ const expression_binary_shift_right_unsigned$426_count = (
 			return unbuilt('expression.binary.shift.right_unsigned.count', value);
 	}
 };
-type expression_binary_shift_right_unsigned$426_operand$Item = _I23;
+type expression_binary_shift_right_unsigned$426_operand$Item = _I24;
 const expression_binary_shift_right_unsigned$426_operand = (
 	value: expression_binary_shift_right_unsigned$Slots['operand']
 ) => {
@@ -120944,7 +115809,7 @@ const expression_call$436_arguments$item = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$436_callee$Item = _I39;
+type expression_call$436_callee$Item = _I40;
 const expression_call$436_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122066,7 +116931,7 @@ const expression_call$438_arguments$item = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$438_callee$Item = _I40;
+type expression_call$438_callee$Item = _I41;
 const expression_call$438_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122818,7 +117683,7 @@ const expression_call_construct$262_arguments$item = (value: expression_call_con
 			return unbuilt('expression.call.construct.arguments', value);
 	}
 };
-type expression_call_construct$262_callee$Item = _I41;
+type expression_call_construct$262_callee$Item = _I42;
 const expression_call_construct$262_callee = (value: expression_call_construct$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -123220,7 +118085,7 @@ const expression_call_construct$262_typeArguments$item = (value: expression_call
 			return unbuilt('expression.call.construct.typeArguments', value);
 	}
 };
-type expression_call_construct_bare$262_callee$Item = _I41;
+type expression_call_construct_bare$262_callee$Item = _I42;
 const expression_call_construct_bare$262_callee = (value: expression_call_construct_bare$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124340,7 +119205,7 @@ const expression_call_member$436_arguments$item = (value: expression_call_member
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
-type expression_call_member$436_callee$Item = _I42;
+type expression_call_member$436_callee$Item = _I43;
 const expression_call_member$436_callee = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
@@ -124593,7 +119458,7 @@ const expression_call_member$436_typeArguments$item = (value: expression_call_me
 			return unbuilt('expression.call.member.typeArguments', value);
 	}
 };
-type expression_call_template$437_arguments$Item = _I43;
+type expression_call_template$437_arguments$Item = _I44;
 const expression_call_template$437_arguments = (value: expression_call_template$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.template.arguments', value);
@@ -124615,7 +119480,7 @@ const expression_call_template$437_arguments = (value: expression_call_template$
 			return unbuilt('expression.call.template.arguments', value);
 	}
 };
-type expression_call_template$437_callee$Item = _I41;
+type expression_call_template$437_callee$Item = _I42;
 const expression_call_template$437_callee = (value: expression_call_template$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124786,7 +119651,7 @@ const expression_call_template$437_callee = (value: expression_call_template$Slo
 			return unbuilt('expression.call.template.callee', value);
 	}
 };
-type expression_cast_assertion$309_expression$Item = _I23;
+type expression_cast_assertion$309_expression$Item = _I24;
 const expression_cast_assertion$309_expression = (value: expression_cast_assertion$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125375,7 +120240,7 @@ const expression_cast_assertion$309_type = (value: expression_cast_assertion$Slo
 			return unbuilt('expression.cast.assertion.type', value);
 	}
 };
-type expression_cast_assertion_angle_bracket$308_expression$Item = _I23;
+type expression_cast_assertion_angle_bracket$308_expression$Item = _I24;
 const expression_cast_assertion_angle_bracket$308_expression = (
 	value: expression_cast_assertion_angle_bracket$Slots['expression']
 ) => {
@@ -125965,7 +120830,7 @@ const expression_cast_assertion_angle_bracket$308_type = (
 			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 	}
 };
-type expression_cast_non_null$304_expression$Item = _I44;
+type expression_cast_non_null$304_expression$Item = _I45;
 const expression_cast_non_null$304_expression = (value: expression_cast_non_null$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126140,7 +121005,7 @@ const expression_cast_non_null$304_expression = (value: expression_cast_non_null
 			return unbuilt('expression.cast.non_null.expression', value);
 	}
 };
-type expression_cast_satisfies$310_expression$Item = _I23;
+type expression_cast_satisfies$310_expression$Item = _I24;
 const expression_cast_satisfies$310_expression = (value: expression_cast_satisfies$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126746,7 +121611,7 @@ const expression_class$250_attributes = (value: expression_class$Slots['attribut
 			return unbuilt('expression.class.attributes', value);
 	}
 };
-type expression_class$250_extends$Item = _I28;
+type expression_class$250_extends$Item = _I29;
 const expression_class$250_extends = (value: expression_class$250_extends$Item) => {
 	if (typeof value === 'string') {
 		return untexted('expression.class.extends', value);
@@ -127230,7 +122095,7 @@ const expression_class$250_implements$1 = (value: expression_class$Slots['implem
 			return unbuilt('expression.class.implements', value);
 	}
 };
-type expression_class$250_members$item$Item = _I29 | TypeScriptMap['wrappers']['expression.class']['members'];
+type expression_class$250_members$item$Item = _I30 | TypeScriptMap['wrappers']['expression.class']['members'];
 const expression_class$250_members$item = (value: expression_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -127638,7 +122503,7 @@ const expression_class$250_typeParameters$item = (value: expression_class$Slots[
 			return unbuilt('expression.class.typeParameters', value);
 	}
 };
-type expression_collection_list$247_elements$Item = _I45;
+type expression_collection_list$247_elements$Item = _I46;
 const expression_collection_list$247_elements = (value: expression_collection_list$Slots['elements']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -127995,7 +122860,7 @@ const expression_collection_list$247_elements = (value: expression_collection_li
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_object$243_properties$Item = _I46;
+type expression_collection_object$243_properties$Item = _I47;
 const expression_collection_object$243_properties = (value: expression_collection_object$Slots['properties']) => {
 	if (typeof value === 'string') {
 		if (
@@ -128149,7 +123014,7 @@ const expression_collection_object$243_properties = (value: expression_collectio
 			return unbuilt('expression.collection.object.properties', value);
 	}
 };
-type expression_conditional$273_alternative$Item = _I23;
+type expression_conditional$273_alternative$Item = _I24;
 const expression_conditional$273_alternative = (value: expression_conditional$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -128502,7 +123367,7 @@ const expression_conditional$273_alternative = (value: expression_conditional$Sl
 			return unbuilt('expression.conditional.alternative', value);
 	}
 };
-type expression_conditional$273_condition$Item = _I23;
+type expression_conditional$273_condition$Item = _I24;
 const expression_conditional$273_condition = (value: expression_conditional$Slots['condition']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -128855,7 +123720,7 @@ const expression_conditional$273_condition = (value: expression_conditional$Slot
 			return unbuilt('expression.conditional.condition', value);
 	}
 };
-type expression_conditional$273_consequence$Item = _I23;
+type expression_conditional$273_consequence$Item = _I24;
 const expression_conditional$273_consequence = (value: expression_conditional$Slots['consequence']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -129249,44 +124114,18 @@ const expression_function$253_parameters = (value: expression_function$Slots['pa
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('expression.function.parameters', value);
+			return unbuilt('expression.function.parameters', value, holderOf);
 	}
 };
 type expression_function$253_parameters$1$Item = _I11;
@@ -129303,44 +124142,18 @@ const expression_function$253_parameters$1 = (value: expression_function$Slots['
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('expression.function.parameters', value);
+			return unbuilt('expression.function.parameters', value, holderOf);
 	}
 };
 type expression_function$253_receiver$Item = _I12;
@@ -129360,7 +124173,7 @@ const expression_function$253_receiver = (value: expression_function$Slots['rece
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('expression.function.receiver', value);
 	}
@@ -130326,44 +125139,18 @@ const expression_function$255_parameters = (value: expression_function$Slots['pa
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('expression.function.parameters', value);
+			return unbuilt('expression.function.parameters', value, holderOf);
 	}
 };
 type expression_function$255_parameters$1$Item = _I11;
@@ -130380,44 +125167,18 @@ const expression_function$255_parameters$1 = (value: expression_function$Slots['
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('expression.function.parameters', value);
+			return unbuilt('expression.function.parameters', value, holderOf);
 	}
 };
 type expression_function$255_receiver$Item = _I12;
@@ -130437,7 +125198,7 @@ const expression_function$255_receiver = (value: expression_function$Slots['rece
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('expression.function.receiver', value);
 	}
@@ -131362,7 +126123,7 @@ const expression_function$255_typeParameters$item = (value: expression_function$
 			return unbuilt('expression.function.typeParameters', value);
 	}
 };
-type expression_instantiation$311_function$Item = _I47;
+type expression_instantiation$311_function$Item = _I48;
 const expression_instantiation$311_function = (value: expression_instantiation$Slots['function']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -131764,7 +126525,7 @@ const expression_instantiation$311_typeArguments$item = (value: expression_insta
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
 };
-type expression_instantiation$353_function$Item = _I48;
+type expression_instantiation$353_function$Item = _I49;
 const expression_instantiation$353_function = (value: expression_instantiation$353$Slots['function']) => {
 	if (typeof value === 'string') {
 		if (
@@ -132392,7 +127153,7 @@ const expression_interpolation$280_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 	}
 };
-type expression_lambda$257_body$Item = _I23;
+type expression_lambda$257_body$Item = _I24;
 const expression_lambda$257_body = (value: expression_lambda$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -132745,7 +127506,7 @@ const expression_lambda$257_body = (value: expression_lambda$Slots['body']) => {
 			return unbuilt('expression.lambda.body', value);
 	}
 };
-type expression_lambda$257_parameters$Item = _I49;
+type expression_lambda$257_parameters$Item = _I50;
 const expression_lambda$257_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (
@@ -132765,27 +127526,20 @@ const expression_lambda$257_parameters = (value: expression_lambda$Slots['parame
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value, holderOf);
 		case 'parameter':
 		case 'declaration.parameter':
-			return unbuilt('expression.lambda.parameters', value);
-		case 'private':
-		case 'declaration.parameter.private':
-			return unbuilt('expression.lambda.parameters', value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			return unbuilt('expression.lambda.parameters', value);
-		case 'public':
-		case 'declaration.parameter.public':
 			return unbuilt('expression.lambda.parameters', value);
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrowFunctionParameter.parameter'));
 		default:
-			return unbuilt('expression.lambda.parameters', value);
+			return unbuilt('expression.lambda.parameters', value, holderOf);
 	}
 };
-type expression_lambda$257_parameters$1$Item = _I49;
+type expression_lambda$257_parameters$1$Item = _I50;
 const expression_lambda$257_parameters$1 = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.lambda.parameters', value);
@@ -132799,6 +127553,8 @@ const expression_lambda$257_parameters$1 = (value: expression_lambda$Slots['para
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.parameters', value);
 	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('expression.lambda.parameters', value, holderOf);
 		case 'parameter':
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
@@ -132806,41 +127562,14 @@ const expression_lambda$257_parameters$1 = (value: expression_lambda$Slots['para
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$481(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$481(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$481(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$481(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$481(value, []);
 		case 'simple':
 		case 'identifier':
 		case 'identifier.simple':
 			return unbuilt('expression.lambda.parameters', value);
 		default:
-			return unbuilt('expression.lambda.parameters', value);
+			return unbuilt('expression.lambda.parameters', value, holderOf);
 	}
 };
 type expression_lambda$257_returnType$Item = _I13;
@@ -133763,7 +128492,7 @@ const expression_lambda$257_typeParameters$item = (value: expression_lambda$Slot
 			return unbuilt('expression.lambda.typeParameters', value);
 	}
 };
-type expression_member$264_object$Item = _I50;
+type expression_member$264_object$Item = _I51;
 const expression_member$264_object = (value: expression_member$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -134325,7 +129054,7 @@ const expression_parenthesized$239_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 	}
 };
-type expression_sequence$277_expressions$Item = _I23;
+type expression_sequence$277_expressions$Item = _I24;
 const expression_sequence$277_expressions = (value: expression_sequence$Slots['expressions']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135034,7 +129763,7 @@ const expression_subscript$265_index = (value: expression_subscript$Slots['index
 			return unbuilt('expression.subscript.index', value);
 	}
 };
-type expression_subscript$265_object$Item = _I41;
+type expression_subscript$265_object$Item = _I42;
 const expression_subscript$265_object = (value: expression_subscript$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135205,7 +129934,7 @@ const expression_subscript$265_object = (value: expression_subscript$Slots['obje
 			return unbuilt('expression.subscript.object', value);
 	}
 };
-type expression_unary_bitwise_not$275_argument$Item = _I23;
+type expression_unary_bitwise_not$275_argument$Item = _I24;
 const expression_unary_bitwise_not$275_argument = (value: expression_unary_bitwise_not$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135558,7 +130287,7 @@ const expression_unary_bitwise_not$275_argument = (value: expression_unary_bitwi
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 	}
 };
-type expression_unary_delete$275_argument$Item = _I23;
+type expression_unary_delete$275_argument$Item = _I24;
 const expression_unary_delete$275_argument = (value: expression_unary_delete$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135911,7 +130640,7 @@ const expression_unary_delete$275_argument = (value: expression_unary_delete$Slo
 			return unbuilt('expression.unary.delete.argument', value);
 	}
 };
-type expression_unary_negation$275_argument$Item = _I23;
+type expression_unary_negation$275_argument$Item = _I24;
 const expression_unary_negation$275_argument = (value: expression_unary_negation$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -136264,7 +130993,7 @@ const expression_unary_negation$275_argument = (value: expression_unary_negation
 			return unbuilt('expression.unary.negation.argument', value);
 	}
 };
-type expression_unary_not$275_argument$Item = _I23;
+type expression_unary_not$275_argument$Item = _I24;
 const expression_unary_not$275_argument = (value: expression_unary_not$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -136617,7 +131346,7 @@ const expression_unary_not$275_argument = (value: expression_unary_not$Slots['ar
 			return unbuilt('expression.unary.not.argument', value);
 	}
 };
-type expression_unary_plus$275_argument$Item = _I23;
+type expression_unary_plus$275_argument$Item = _I24;
 const expression_unary_plus$275_argument = (value: expression_unary_plus$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -136970,7 +131699,7 @@ const expression_unary_plus$275_argument = (value: expression_unary_plus$Slots['
 			return unbuilt('expression.unary.plus.argument', value);
 	}
 };
-type expression_unary_typeof$275_argument$Item = _I23;
+type expression_unary_typeof$275_argument$Item = _I24;
 const expression_unary_typeof$275_argument = (value: expression_unary_typeof$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -137323,7 +132052,7 @@ const expression_unary_typeof$275_argument = (value: expression_unary_typeof$Slo
 			return unbuilt('expression.unary.typeof.argument', value);
 	}
 };
-type expression_unary_void$275_argument$Item = _I23;
+type expression_unary_void$275_argument$Item = _I24;
 const expression_unary_void$275_argument = (value: expression_unary_void$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -137676,7 +132405,7 @@ const expression_unary_void$275_argument = (value: expression_unary_void$Slots['
 			return unbuilt('expression.unary.void.argument', value);
 	}
 };
-type expression_update_decrement$441_argument$Item = _I23;
+type expression_update_decrement$441_argument$Item = _I24;
 const expression_update_decrement$441_argument = (value: expression_update_decrement$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138029,7 +132758,7 @@ const expression_update_decrement$441_argument = (value: expression_update_decre
 			return unbuilt('expression.update.decrement.argument', value);
 	}
 };
-type expression_update_decrement$442_argument$Item = _I23;
+type expression_update_decrement$442_argument$Item = _I24;
 const expression_update_decrement$442_argument = (value: expression_update_decrement$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138382,7 +133111,7 @@ const expression_update_decrement$442_argument = (value: expression_update_decre
 			return unbuilt('expression.update.decrement.argument', value);
 	}
 };
-type expression_update_increment$441_argument$Item = _I23;
+type expression_update_increment$441_argument$Item = _I24;
 const expression_update_increment$441_argument = (value: expression_update_increment$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138735,7 +133464,7 @@ const expression_update_increment$441_argument = (value: expression_update_incre
 			return unbuilt('expression.update.increment.argument', value);
 	}
 };
-type expression_update_increment$442_argument$Item = _I23;
+type expression_update_increment$442_argument$Item = _I24;
 const expression_update_increment$442_argument = (value: expression_update_increment$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -139088,7 +133817,7 @@ const expression_update_increment$442_argument = (value: expression_update_incre
 			return unbuilt('expression.update.increment.argument', value);
 	}
 };
-type expression_yield$242_expression$Item = _I23;
+type expression_yield$242_expression$Item = _I24;
 const expression_yield$242_expression = (value: expression_yield$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -139441,7 +134170,7 @@ const expression_yield$242_expression = (value: expression_yield$Slots['expressi
 			return unbuilt('expression.yield.expression', value);
 	}
 };
-type expression_yield_delegate$242_expression$Item = _I23;
+type expression_yield_delegate$242_expression$Item = _I24;
 const expression_yield_delegate$242_expression = (value: expression_yield_delegate$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -140464,7 +135193,7 @@ const file$195_statements = (value: file$Slots['statements']) => {
 			return unbuilt('file.statements', value);
 	}
 };
-type identifier_computed$301_expression$Item = _I23;
+type identifier_computed$301_expression$Item = _I24;
 const identifier_computed$301_expression = (value: identifier_computed$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -140817,7 +135546,7 @@ const identifier_computed$301_expression = (value: identifier_computed$Slots['ex
 			return unbuilt('identifier.computed.expression', value);
 	}
 };
-type identifier_qualified$249_name$Item = _I51;
+type identifier_qualified$249_name$Item = _I52;
 const identifier_qualified$249_name = (value: identifier_qualified$249_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -140844,7 +135573,7 @@ const identifier_qualified$249_name = (value: identifier_qualified$249_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$249_qualifier$Item = _I52;
+type identifier_qualified$249_qualifier$Item = _I53;
 const identifier_qualified$249_qualifier = (value: identifier_qualified$249_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -140877,7 +135606,7 @@ const identifier_qualified$249_qualifier = (value: identifier_qualified$249_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$321_name$Item = _I51;
+type identifier_qualified$321_name$Item = _I52;
 const identifier_qualified$321_name = (value: identifier_qualified$321_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -140904,7 +135633,7 @@ const identifier_qualified$321_name = (value: identifier_qualified$321_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$321_qualifier$Item = _I52;
+type identifier_qualified$321_qualifier$Item = _I53;
 const identifier_qualified$321_qualifier = (value: identifier_qualified$321_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -140938,7 +135667,7 @@ const identifier_qualified$321_qualifier = (value: identifier_qualified$321_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$351_name$Item = _I51;
+type identifier_qualified$351_name$Item = _I52;
 const identifier_qualified$351_name = (value: identifier_qualified$351_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -140965,7 +135694,7 @@ const identifier_qualified$351_name = (value: identifier_qualified$351_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$351_qualifier$Item = _I52;
+type identifier_qualified$351_qualifier$Item = _I53;
 const identifier_qualified$351_qualifier = (value: identifier_qualified$351_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -141010,7 +135739,7 @@ const identifier_qualified$351_qualifier = (value: identifier_qualified$351_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$478_name$Item = _I51;
+type identifier_qualified$478_name$Item = _I52;
 const identifier_qualified$478_name = (value: identifier_qualified$478_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -141037,7 +135766,7 @@ const identifier_qualified$478_name = (value: identifier_qualified$478_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$478_qualifier$Item = _I52;
+type identifier_qualified$478_qualifier$Item = _I53;
 const identifier_qualified$478_qualifier = (value: identifier_qualified$478_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -141071,7 +135800,7 @@ const identifier_qualified$478_qualifier = (value: identifier_qualified$478_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$485_name$Item = _I51;
+type identifier_qualified$485_name$Item = _I52;
 const identifier_qualified$485_name = (value: identifier_qualified$485_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -141098,7 +135827,7 @@ const identifier_qualified$485_name = (value: identifier_qualified$485_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$485_qualifier$Item = _I52;
+type identifier_qualified$485_qualifier$Item = _I53;
 const identifier_qualified$485_qualifier = (value: identifier_qualified$485_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -141132,7 +135861,7 @@ const identifier_qualified$485_qualifier = (value: identifier_qualified$485_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$486_name$Item = _I51;
+type identifier_qualified$486_name$Item = _I52;
 const identifier_qualified$486_name = (value: identifier_qualified$486_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -141159,7 +135888,7 @@ const identifier_qualified$486_name = (value: identifier_qualified$486_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$486_qualifier$Item = _I52;
+type identifier_qualified$486_qualifier$Item = _I53;
 const identifier_qualified$486_qualifier = (value: identifier_qualified$486_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -141193,7 +135922,7 @@ const identifier_qualified$486_qualifier = (value: identifier_qualified$486_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_number_negative$423$357_value$Item = _I53;
+type literal_number_negative$423$357_value$Item = _I54;
 const literal_number_negative$423$357_value = (value: literal_number_negative$423$357_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -141261,7 +135990,7 @@ const literal_number_negative$423$357_value = (value: literal_number_negative$42
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_regex$281_flags$Item = _I54;
+type literal_regex$281_flags$Item = _I55;
 const literal_regex$281_flags = (value: literal_regex$281_flags$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[a-z]+))$/u.test(value)) return b.regexFlags(value);
@@ -141282,7 +136011,7 @@ const literal_regex$281_flags = (value: literal_regex$281_flags$Item) => {
 			return unbuilt('literal.regex.flags', value);
 	}
 };
-type literal_regex$281_pattern$Item = _I55;
+type literal_regex$281_pattern$Item = _I56;
 const literal_regex$281_pattern = (value: literal_regex$281_pattern$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:\[(?:(?:\\(?:[^\x0A])|(?:[^\]\n\\])))*\]|\\(?:[^\x0A])|(?:[^/\\[\n])))+)$/u.test(value))
@@ -141304,7 +136033,7 @@ const literal_regex$281_pattern = (value: literal_regex$281_pattern$Item) => {
 			return unbuilt('literal.regex.pattern', value);
 	}
 };
-type literal_string$439_elements$Item = _I56;
+type literal_string$439_elements$Item = _I57;
 const literal_string$439_elements = (value: literal_string$439_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\\r\n]+))$/u.test(value)) return b.unescapedDoubleStringFragment(value);
@@ -141329,7 +136058,7 @@ const literal_string$439_elements = (value: literal_string$439_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string$440_elements$Item = _I56;
+type literal_string$440_elements$Item = _I57;
 const literal_string$440_elements = (value: literal_string$440_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^'\\\r\n]+))$/u.test(value)) return b.unescapedSingleStringFragment(value);
@@ -141354,7 +136083,7 @@ const literal_string$440_elements = (value: literal_string$440_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_interpolated$279_elements$Item = _I57;
+type literal_string_interpolated$279_elements$Item = _I58;
 const literal_string_interpolated$279_elements = (value: literal_string_interpolated$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);
@@ -141473,7 +136202,7 @@ const pattern_element_pair$299_key = (value: pattern_element_pair$Slots['key']) 
 			return unbuilt('pattern.element.pair.key', value);
 	}
 };
-type pattern_element_pair$299_value$Item = _I58;
+type pattern_element_pair$299_value$Item = _I59;
 const pattern_element_pair$299_value = (value: pattern_element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		if (
@@ -141533,7 +136262,7 @@ const pattern_element_pair$299_value = (value: pattern_element_pair$Slots['value
 			return unbuilt('pattern.element.pair.value', value);
 	}
 };
-type pattern_element_spread$296_pattern$Item = _I59;
+type pattern_element_spread$296_pattern$Item = _I60;
 const pattern_element_spread$296_pattern = (value: pattern_element_spread$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (
@@ -141584,7 +136313,7 @@ const pattern_element_spread$296_pattern = (value: pattern_element_spread$Slots[
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
 };
-type pattern_expression_assignment$245_default$Item = _I23;
+type pattern_expression_assignment$245_default$Item = _I24;
 const pattern_expression_assignment$245_default = (value: pattern_expression_assignment$245$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -141937,7 +136666,7 @@ const pattern_expression_assignment$245_default = (value: pattern_expression_ass
 			return unbuilt('pattern.expression.assignment.default', value);
 	}
 };
-type pattern_expression_assignment$245_name$Item = _I60;
+type pattern_expression_assignment$245_name$Item = _I61;
 const pattern_expression_assignment$245_name = (value: pattern_expression_assignment$245$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -141994,7 +136723,7 @@ const pattern_expression_assignment$245_name = (value: pattern_expression_assign
 			return unbuilt('pattern.expression.assignment.name', value);
 	}
 };
-type pattern_expression_assignment$246_default$Item = _I23;
+type pattern_expression_assignment$246_default$Item = _I24;
 const pattern_expression_assignment$246_default = (value: pattern_expression_assignment$246$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -142381,7 +137110,7 @@ const pattern_expression_assignment$246_name = (value: pattern_expression_assign
 			return unbuilt('pattern.expression.assignment.name', value);
 	}
 };
-type pattern_expression_collection_list$248_elements$Item = _I61;
+type pattern_expression_collection_list$248_elements$Item = _I62;
 const pattern_expression_collection_list$248_elements = (
 	value: pattern_expression_collection_list$Slots['elements']
 ) => {
@@ -142444,7 +137173,7 @@ const pattern_expression_collection_list$248_elements = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
-type pattern_expression_collection_object$244_properties$Item = _I62;
+type pattern_expression_collection_object$244_properties$Item = _I63;
 const pattern_expression_collection_object$244_properties = (
 	value: pattern_expression_collection_object$Slots['properties']
 ) => {
@@ -143251,7 +137980,7 @@ const statement_export$435_name = (value: statement_export$435_name$Item) => {
 			return unbuilt('statement.export.name', value);
 	}
 };
-type statement_export$504_names$Item = _I63;
+type statement_export$504_names$Item = _I64;
 const statement_export$504_names = (value: statement_export$504_names$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.names', value);
@@ -143299,7 +138028,7 @@ const statement_export$505_module = (value: statement_export$505_module$Item) =>
 			return unbuilt('statement.export.module', value);
 	}
 };
-type statement_export$505_names$Item = _I63;
+type statement_export$505_names$Item = _I64;
 const statement_export$505_names = (value: statement_export$505_names$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.names', value);
@@ -143323,7 +138052,7 @@ const statement_export$505_names = (value: statement_export$505_names$Item) => {
 			return unbuilt('statement.export.names', value);
 	}
 };
-type statement_export$505_names$kind$Item = _I63;
+type statement_export$505_names$kind$Item = _I64;
 const statement_export$505_names$kind = (value: statement_export$505_names$kind$Item): number | undefined => {
 	if (typeof value === 'number') {
 		return undefined;
@@ -143362,7 +138091,7 @@ const statement_export$506_module = (value: statement_export$506_module$Item) =>
 			return unbuilt('statement.export.module', value);
 	}
 };
-type statement_export$506_names$Item = _I63;
+type statement_export$506_names$Item = _I64;
 const statement_export$506_names = (value: statement_export$506_names$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.names', value);
@@ -143386,7 +138115,7 @@ const statement_export$506_names = (value: statement_export$506_names$Item) => {
 			return unbuilt('statement.export.names', value);
 	}
 };
-type statement_export$506_names$kind$Item = _I63;
+type statement_export$506_names$kind$Item = _I64;
 const statement_export$506_names$kind = (value: statement_export$506_names$kind$Item): number | undefined => {
 	if (typeof value === 'number') {
 		return undefined;
@@ -143455,7 +138184,7 @@ const statement_export$510_attributes = (value: statement_export$Slots['attribut
 			return unbuilt('statement.export.attributes', value);
 	}
 };
-type statement_export$510_declaration$Item = _I64 | TypeScriptMap['wrappers']['statement.export']['declaration'];
+type statement_export$510_declaration$Item = _I65 | TypeScriptMap['wrappers']['statement.export']['declaration'];
 const statement_export$510_declaration = (value: statement_export$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.declaration', value);
@@ -143612,7 +138341,7 @@ const statement_export_assignment$508_attributes = (value: statement_export_assi
 			return unbuilt('statement.export.assignment.attributes', value);
 	}
 };
-type statement_export_assignment$508_value$Item = _I23;
+type statement_export_assignment$508_value$Item = _I24;
 const statement_export_assignment$508_value = (value: statement_export_assignment$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -143965,7 +138694,7 @@ const statement_export_assignment$508_value = (value: statement_export_assignmen
 			return unbuilt('statement.export.assignment.value', value);
 	}
 };
-type statement_export_assignment$509_value$Item = _I23;
+type statement_export_assignment$509_value$Item = _I24;
 const statement_export_assignment$509_value = (value: statement_export_assignment$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -144340,7 +139069,7 @@ const statement_export_default$511_attributes = (value: statement_export_default
 			return unbuilt('statement.export.default.attributes', value);
 	}
 };
-type statement_export_default$511_declaration$Item = _I65;
+type statement_export_default$511_declaration$Item = _I66;
 const statement_export_default$511_declaration = (value: statement_export_default$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.default.declaration', value);
@@ -145048,7 +139777,7 @@ const statement_if$218_alternative$1$only = (
 			return undefined;
 	}
 };
-type statement_if$218_condition$Item = _I66;
+type statement_if$218_condition$Item = _I67;
 const statement_if$218_condition = (value: statement_if$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.if.condition', value);
@@ -145726,7 +140455,7 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$203_attributes$Item = _I67;
+type statement_import$203_attributes$Item = _I68;
 const statement_import$203_attributes = (value: statement_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.attributes', value);
@@ -145750,7 +140479,7 @@ const statement_import$203_attributes = (value: statement_import$Slots['attribut
 			return unbuilt('statement.import.attributes', value);
 	}
 };
-type statement_import$203_importClause$Item = _I68;
+type statement_import$203_importClause$Item = _I69;
 const statement_import$203_importClause = (value: statement_import$203_importClause$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.importClause', value);
@@ -145820,7 +140549,7 @@ const statement_import$203_module$1 = (value: statement_import$203_module$1$Item
 			return unbuilt('statement.import.module', value);
 	}
 };
-type statement_labeled$233_body$Item = _I69;
+type statement_labeled$233_body$Item = _I70;
 const statement_labeled$233_body = (value: statement_labeled$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -146308,7 +141037,7 @@ const statement_labeled$233_label = (value: statement_labeled$233_label$Item) =>
 			return unbuilt('statement.labeled.label', value);
 	}
 };
-type statement_loop_counted$220_condition$Item = _I70;
+type statement_loop_counted$220_condition$Item = _I71;
 const statement_loop_counted$220_condition = (value: statement_loop_counted$Slots['condition']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -147022,7 +141751,7 @@ const statement_loop_counted$220_increment = (value: statement_loop_counted$Slot
 			return unbuilt('statement.loop.counted.increment', value);
 	}
 };
-type statement_loop_counted$220_initializer$Item = _I71;
+type statement_loop_counted$220_initializer$Item = _I72;
 const statement_loop_counted$220_initializer = (value: statement_loop_counted$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -148090,7 +142819,7 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 			return unbuilt('statement.loop.counted.statements', value);
 	}
 };
-type statement_loop_do_while$224_condition$Item = _I66;
+type statement_loop_do_while$224_condition$Item = _I67;
 const statement_loop_do_while$224_condition = (value: statement_loop_do_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.do_while.condition', value);
@@ -149838,7 +144567,7 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
-type statement_loop_for_each$221_target$Item = _I72;
+type statement_loop_for_each$221_target$Item = _I73;
 const statement_loop_for_each$221_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -150963,7 +145692,7 @@ const statement_loop_for_each_enumerate$221_statements = (
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 	}
 };
-type statement_loop_for_each_enumerate$221_target$Item = _I72;
+type statement_loop_for_each_enumerate$221_target$Item = _I73;
 const statement_loop_for_each_enumerate$221_target = (value: statement_loop_for_each_enumerate$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -151044,7 +145773,7 @@ const statement_loop_for_each_enumerate$221_target = (value: statement_loop_for_
 			return unbuilt('statement.loop.for_each.enumerate.target', value);
 	}
 };
-type statement_loop_while$223_condition$Item = _I66;
+type statement_loop_while$223_condition$Item = _I67;
 const statement_loop_while$223_condition = (value: statement_loop_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.while.condition', value);
@@ -152105,7 +146834,7 @@ const statement_return$230_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type statement_scope$226_body$Item = _I73;
+type statement_scope$226_body$Item = _I74;
 const statement_scope$226_body = (value: statement_scope$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -152591,7 +147320,7 @@ const statement_scope$226_body = (value: statement_scope$Slots['body']) => {
 			return unbuilt('statement.scope.body', value);
 	}
 };
-type statement_scope$226_object$Item = _I66;
+type statement_scope$226_object$Item = _I67;
 const statement_scope$226_object = (value: statement_scope$Slots['object']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.scope.object', value);
@@ -152613,7 +147342,7 @@ const statement_scope$226_object = (value: statement_scope$Slots['object']) => {
 			return unbuilt('statement.scope.object', value);
 	}
 };
-type statement_switch$219_cases$item$Item = _I74;
+type statement_switch$219_cases$item$Item = _I75;
 const statement_switch$219_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -152636,7 +147365,7 @@ const statement_switch$219_cases$item = (value: statement_switch$Slots['cases'])
 			return unbuilt('statement.switch.cases', value);
 	}
 };
-type statement_switch$219_value$Item = _I66;
+type statement_switch$219_value$Item = _I67;
 const statement_switch$219_value = (value: statement_switch$Slots['value']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.value', value);
@@ -153670,7 +148399,7 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$225_handlers$Item = _I75;
+type statement_try$225_handlers$Item = _I76;
 const statement_try$225_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -155103,7 +149832,7 @@ const type_element_spread$340_type = (value: type_element_spread$Slots['type']) 
 			return unbuilt('type.element.spread.type', value);
 	}
 };
-type type_element_tuple_member$337_name$Item = _I76;
+type type_element_tuple_member$337_name$Item = _I77;
 const type_element_tuple_member$337_name = (value: type_element_tuple_member$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -155864,7 +150593,7 @@ const type_element_tuple_member_optional$339_type = (value: type_element_tuple_m
 			return unbuilt('type.element.tuple.member.optional.type', value);
 	}
 };
-type type_expression_binary_logical_and$458_types$Item = _I77;
+type type_expression_binary_logical_and$458_types$Item = _I78;
 const type_expression_binary_logical_and$458_types = (value: type_expression_binary_logical_and$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156080,7 +150809,7 @@ const type_expression_binary_logical_and$458_types = (value: type_expression_bin
 			return unbuilt('type.expression.binary.logical.and.types', value);
 	}
 };
-type type_expression_binary_logical_or$456_types$Item = _I78;
+type type_expression_binary_logical_or$456_types$Item = _I79;
 const type_expression_binary_logical_or$456_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156299,7 +151028,7 @@ const type_expression_binary_logical_or$456_types = (value: type_expression_bina
 			return unbuilt('type.expression.binary.logical.or.types', value);
 	}
 };
-type type_expression_call_import$405_attributes$Item = _I79;
+type type_expression_call_import$405_attributes$Item = _I80;
 const type_expression_call_import$405_attributes = (value: type_expression_call_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.call.import.attributes', value);
@@ -156345,7 +151074,7 @@ const type_expression_call_import$405_module = (value: type_expression_call_impo
 			return unbuilt('type.expression.call.import.module', value);
 	}
 };
-type type_expression_call_import$405_qualifier$Item = _I80;
+type type_expression_call_import$405_qualifier$Item = _I81;
 const type_expression_call_import$405_qualifier = (value: type_expression_call_import$405_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -156612,7 +151341,7 @@ const type_expression_call_import$405_typeArguments$item = (
 			return unbuilt('type.expression.call.import.typeArguments', value);
 	}
 };
-type type_expression_collection_list$371_element$Item = _I81;
+type type_expression_collection_list$371_element$Item = _I82;
 const type_expression_collection_list$371_element = (value: type_expression_collection_list$Slots['element']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156822,7 +151551,7 @@ const type_expression_collection_list$371_element = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_expression_collection_object$362_members$item$Item = _I31;
+type type_expression_collection_object$362_members$item$Item = _I32;
 const type_expression_collection_object$362_members$item = (
 	value: type_expression_collection_object$Slots['members']
 ) => {
@@ -156926,7 +151655,7 @@ const type_expression_collection_object$362_members$item = (
 			return unbuilt('type.expression.collection.object.members', value);
 	}
 };
-type type_expression_collection_tuple$372_elements$Item = _I82;
+type type_expression_collection_tuple$372_elements$Item = _I83;
 const type_expression_collection_tuple$372_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -157629,7 +152358,7 @@ const type_expression_comprehension_map$410_type = (value: type_expression_compr
 			return unbuilt('type.expression.comprehension.map.type', value);
 	}
 };
-type type_expression_comprehension_map$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map$410_typeParameter = (
 	value: type_expression_comprehension_map$Slots['typeParameter']
 ) => {
@@ -158125,7 +152854,7 @@ const type_expression_comprehension_map_mutable$410_type = (
 			return unbuilt('type.expression.comprehension.map.mutable.type', value);
 	}
 };
-type type_expression_comprehension_map_mutable$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_mutable$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_mutable$410_typeParameter = (
 	value: type_expression_comprehension_map_mutable$Slots['typeParameter']
 ) => {
@@ -158621,7 +153350,7 @@ const type_expression_comprehension_map_mutable_optional$410_type = (
 			return unbuilt('type.expression.comprehension.map.mutable.optional.type', value);
 	}
 };
-type type_expression_comprehension_map_mutable_optional$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_mutable_optional$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_mutable_optional$410_typeParameter = (
 	value: type_expression_comprehension_map_mutable_optional$Slots['typeParameter']
 ) => {
@@ -159118,7 +153847,7 @@ const type_expression_comprehension_map_mutable_required$410_type = (
 			return unbuilt('type.expression.comprehension.map.mutable.required.type', value);
 	}
 };
-type type_expression_comprehension_map_mutable_required$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_mutable_required$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_mutable_required$410_typeParameter = (
 	value: type_expression_comprehension_map_mutable_required$Slots['typeParameter']
 ) => {
@@ -159615,7 +154344,7 @@ const type_expression_comprehension_map_optional$410_type = (
 			return unbuilt('type.expression.comprehension.map.optional.type', value);
 	}
 };
-type type_expression_comprehension_map_optional$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_optional$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_optional$410_typeParameter = (
 	value: type_expression_comprehension_map_optional$Slots['typeParameter']
 ) => {
@@ -160111,7 +154840,7 @@ const type_expression_comprehension_map_readonly$410_type = (
 			return unbuilt('type.expression.comprehension.map.readonly.type', value);
 	}
 };
-type type_expression_comprehension_map_readonly$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_readonly$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_readonly$410_typeParameter = (
 	value: type_expression_comprehension_map_readonly$Slots['typeParameter']
 ) => {
@@ -160607,7 +155336,7 @@ const type_expression_comprehension_map_readonly_optional$410_type = (
 			return unbuilt('type.expression.comprehension.map.readonly.optional.type', value);
 	}
 };
-type type_expression_comprehension_map_readonly_optional$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_readonly_optional$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_readonly_optional$410_typeParameter = (
 	value: type_expression_comprehension_map_readonly_optional$Slots['typeParameter']
 ) => {
@@ -161104,7 +155833,7 @@ const type_expression_comprehension_map_readonly_required$410_type = (
 			return unbuilt('type.expression.comprehension.map.readonly.required.type', value);
 	}
 };
-type type_expression_comprehension_map_readonly_required$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_readonly_required$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_readonly_required$410_typeParameter = (
 	value: type_expression_comprehension_map_readonly_required$Slots['typeParameter']
 ) => {
@@ -161601,7 +156330,7 @@ const type_expression_comprehension_map_required$410_type = (
 			return unbuilt('type.expression.comprehension.map.required.type', value);
 	}
 };
-type type_expression_comprehension_map_required$410_typeParameter$Item = _I83;
+type type_expression_comprehension_map_required$410_typeParameter$Item = _I84;
 const type_expression_comprehension_map_required$410_typeParameter = (
 	value: type_expression_comprehension_map_required$Slots['typeParameter']
 ) => {
@@ -162567,44 +157296,18 @@ const type_expression_function$376_parameters = (value: type_expression_function
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('type.expression.function.parameters', value);
+			return unbuilt('type.expression.function.parameters', value, holderOf);
 	}
 };
 type type_expression_function$376_parameters$1$Item = _I11;
@@ -162621,44 +157324,18 @@ const type_expression_function$376_parameters$1 = (value: type_expression_functi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$330(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$330(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$330(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$330(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$330(value, []);
 		default:
-			return unbuilt('type.expression.function.parameters', value);
+			return unbuilt('type.expression.function.parameters', value, holderOf);
 	}
 };
 type type_expression_function$376_receiver$Item = _I12;
@@ -162678,7 +157355,7 @@ const type_expression_function$376_receiver = (value: type_expression_function$S
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('type.expression.function.receiver', value);
 		case 'declaration.parameter.receiver':
-			return declaration_parameter_receiver$517(value);
+			return declaration_parameter_receiver$517(value, []);
 		default:
 			return unbuilt('type.expression.function.receiver', value);
 	}
@@ -162941,7 +157618,7 @@ const type_expression_function$376_typeParameters$item = (value: type_expression
 			return unbuilt('type.expression.function.typeParameters', value);
 	}
 };
-type type_expression_function_constructor$342_parameters$Item = _I22;
+type type_expression_function_constructor$342_parameters$Item = _I23;
 const type_expression_function_constructor$342_parameters = (
 	value: type_expression_function_constructor$Slots['parameters']
 ) => {
@@ -162961,44 +157638,18 @@ const type_expression_function_constructor$342_parameters = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('type.expression.function.constructor.parameters', value);
 	switch (value.$path) {
-		case 'parameter':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.function.constructor.parameters', value, holderOf);
 		case 'declaration.parameter':
 			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
 			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter$331(value);
-			return declaration_parameter$481(value);
-		case 'private':
-		case 'declaration.parameter.private':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_private$331(value);
-			return declaration_parameter_private$481(value);
-		case 'protected':
-		case 'declaration.parameter.protected':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_protected$331(value);
-			return declaration_parameter_protected$481(value);
-		case 'public':
-		case 'declaration.parameter.public':
-			if (spelledValueIs(value.name, 'this', false))
-				throw new Error(
-					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
-				);
-			if ((value.$modifiers ?? []).includes('optional') && value.name !== undefined)
-				return declaration_parameter_public$331(value);
-			return declaration_parameter_public$481(value);
+				return declaration_parameter$331(value, ['optional']);
+			return declaration_parameter$481(value, []);
 		default:
-			return unbuilt('type.expression.function.constructor.parameters', value);
+			return unbuilt('type.expression.function.constructor.parameters', value, holderOf);
 	}
 };
 type type_expression_function_constructor$342_type$Item = _I3;
@@ -163260,7 +157911,7 @@ const type_expression_function_constructor$342_typeParameters$item = (
 			return unbuilt('type.expression.function.constructor.typeParameters', value);
 	}
 };
-type type_expression_instantiation$348_type$Item = _I84;
+type type_expression_instantiation$348_type$Item = _I85;
 const type_expression_instantiation$348_type = (value: type_expression_instantiation$348_type$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -163989,7 +158640,7 @@ const type_expression_subscript$356_indexType = (value: type_expression_subscrip
 			return unbuilt('type.expression.subscript.indexType', value);
 	}
 };
-type type_expression_subscript$356_objectType$Item = _I81;
+type type_expression_subscript$356_objectType$Item = _I82;
 const type_expression_subscript$356_objectType = (value: type_expression_subscript$Slots['objectType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -164199,7 +158850,7 @@ const type_expression_subscript$356_objectType = (value: type_expression_subscri
 			return unbuilt('type.expression.subscript.objectType', value);
 	}
 };
-type type_expression_unary_keyof$355_type$Item = _I77;
+type type_expression_unary_keyof$355_type$Item = _I78;
 const type_expression_unary_keyof$355_type = (value: type_expression_unary_keyof$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -164415,7 +159066,7 @@ const type_expression_unary_keyof$355_type = (value: type_expression_unary_keyof
 			return unbuilt('type.expression.unary.keyof.type', value);
 	}
 };
-type type_expression_unary_readonly$373_type$Item = _I77;
+type type_expression_unary_readonly$373_type$Item = _I78;
 const type_expression_unary_readonly$373_type = (value: type_expression_unary_readonly$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -164631,7 +159282,7 @@ const type_expression_unary_readonly$373_type = (value: type_expression_unary_re
 			return unbuilt('type.expression.unary.readonly.type', value);
 	}
 };
-type type_expression_unary_typeof$354_expression$Item = _I85;
+type type_expression_unary_typeof$354_expression$Item = _I86;
 const type_expression_unary_typeof$354_expression = (value: type_expression_unary_typeof$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -164680,7 +159331,7 @@ const type_expression_unary_typeof$354_expression = (value: type_expression_unar
 			return unbuilt('type.expression.unary.typeof.expression', value);
 	}
 };
-type type_predicate$334_parameter$Item = _I86;
+type type_predicate$334_parameter$Item = _I87;
 const type_predicate$334_parameter = (value: type_predicate$334_parameter$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -164718,7 +159369,7 @@ const type_predicate$334_parameter = (value: type_predicate$334_parameter$Item) 
 			return unbuilt('type.predicate.parameter', value);
 	}
 };
-type type_predicate$334_parameter$1$Item = _I86;
+type type_predicate$334_parameter$1$Item = _I87;
 const type_predicate$334_parameter$1 = (value: type_predicate$334_parameter$1$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -165049,7 +159700,7 @@ const type_predicate$334_type = (value: type_predicate$Slots['type']) => {
 			return unbuilt('type.predicate.type', value);
 	}
 };
-type type_predicate$349_parameter$Item = _I86;
+type type_predicate$349_parameter$Item = _I87;
 const type_predicate$349_parameter = (value: type_predicate$349_parameter$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -165380,7 +160031,7 @@ const type_predicate$349_type = (value: type_predicate$Slots['type']) => {
 			return unbuilt('type.predicate.type', value);
 	}
 };
-type type_template$345_elements$Item = _I87;
+type type_template$345_elements$Item = _I88;
 const type_template$345_elements = (value: type_template$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);
@@ -166896,6 +161547,20 @@ const expression_lambda$lacked = (slot: string) => {
 	switch (slot) {
 		case 'attributes':
 			return 'typescript lacks the feature CsharpExpressions';
+		default:
+			return undefined;
+	}
+};
+const holderOf = (path: string) => {
+	switch (path) {
+		case 'declaration.parameter.override':
+		case 'declaration.parameter.private':
+		case 'declaration.parameter.protected':
+		case 'declaration.parameter.public':
+		case 'declaration.parameter.readonly':
+		case 'declaration.parameter.receiver.override':
+		case 'declaration.parameter.receiver.readonly':
+			return 'declaration.member.constructor';
 		default:
 			return undefined;
 	}
@@ -172466,15 +167131,17 @@ const declaration_parameter$330 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>,
 		declaration_parameter$331_330_481$Slots
-	>
+	>,
+	modifiers?: readonly string[]
 ): Built$RequiredParameter.Bound => {
 	refuseUnheld(
 		'declaration.parameter',
 		input,
 		['attributes', 'default', 'name', 'type'],
-		['override', 'readonly'],
+		modifiers ?? ['override', 'readonly'],
 		[],
-		declaration_parameter$lacked
+		declaration_parameter$lacked,
+		holderOf
 	);
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$330_attributes),
@@ -172489,15 +167156,17 @@ const declaration_parameter$331 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>,
 		declaration_parameter$331_330_481$Slots
-	>
+	>,
+	modifiers?: readonly string[]
 ): ReturnType<typeof b.optionalParameter> => {
 	refuseUnheld(
 		'declaration.parameter',
 		input,
 		['attributes', 'default', 'name', 'type'],
-		['optional', 'override', 'readonly'],
+		modifiers ?? ['optional', 'override', 'readonly'],
 		[],
-		declaration_parameter$lacked
+		declaration_parameter$lacked,
+		holderOf
 	);
 	return b.optionalParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$331_attributes),
@@ -172509,15 +167178,17 @@ const declaration_parameter$331 = (
 	});
 };
 const declaration_parameter$464 = (
-	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$464$Slots>
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$464$Slots>,
+	modifiers?: readonly string[]
 ): ReturnType<typeof b.setterParameter> => {
 	refuseUnheld(
 		'declaration.parameter',
 		input,
 		['attributes', 'name', 'type'],
-		['override', 'readonly'],
+		modifiers ?? ['override', 'readonly'],
 		[],
-		declaration_parameter$lacked
+		declaration_parameter$lacked,
+		holderOf
 	);
 	return b.setterParameter({
 		decorators: (input.attributes ?? []).map(declaration_parameter$464_attributes),
@@ -172532,48 +167203,23 @@ const declaration_parameter$481 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>,
 		declaration_parameter$331_330_481$Slots
-	>
+	>,
+	modifiers?: readonly string[]
 ): Built$RequiredParameter.Bound => {
 	refuseUnheld(
 		'declaration.parameter',
 		input,
 		['attributes', 'default', 'name', 'type'],
-		['override', 'readonly'],
+		modifiers ?? ['override', 'readonly'],
 		[],
-		declaration_parameter$lacked
+		declaration_parameter$lacked,
+		holderOf
 	);
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$481_attributes),
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$481_name(input.name),
 		type: input.type === undefined ? undefined : declaration_parameter$481_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter$481_default(input.default),
-		override: (input.$modifiers ?? []).includes('override'),
-		readonly: (input.$modifiers ?? []).includes('readonly')
-	});
-};
-const declaration_parameter_private$330 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.parameter.private', 'private'>,
-		declaration_parameter_private$331_330_481$Slots
-	>
-): Built$RequiredParameter.Bound => {
-	refuseUnheld(
-		'declaration.parameter.private',
-		input,
-		['attributes', 'default', 'name', 'type'],
-		['override', 'readonly'],
-		[],
-		declaration_parameter_private$lacked
-	);
-	return b.requiredParameter({
-		attributes: (input.attributes ?? []).map(declaration_parameter_private$330_attributes),
-		name:
-			input.name === undefined
-				? missing('declaration.parameter.private.name')
-				: declaration_parameter_private$330_name(input.name),
-		type: input.type === undefined ? undefined : declaration_parameter_private$330_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_private$330_default(input.default),
-		accessibilityModifier: 53,
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
@@ -172600,32 +167246,6 @@ const declaration_parameter_private$331 = (
 				: declaration_parameter_private$331_name(input.name),
 		type: input.type === undefined ? undefined : declaration_parameter_private$331_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_private$331_default(input.default),
-		accessibilityModifier: 53,
-		override: (input.$modifiers ?? []).includes('override'),
-		readonly: (input.$modifiers ?? []).includes('readonly')
-	});
-};
-const declaration_parameter_private$464 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.parameter.private', 'private'>,
-		declaration_parameter_private$464$Slots
-	>
-): ReturnType<typeof b.setterParameter> => {
-	refuseUnheld(
-		'declaration.parameter.private',
-		input,
-		['attributes', 'name', 'type'],
-		['override', 'readonly'],
-		[],
-		declaration_parameter_private$lacked
-	);
-	return b.setterParameter({
-		decorators: (input.attributes ?? []).map(declaration_parameter_private$464_attributes),
-		pattern:
-			input.name === undefined
-				? missing('declaration.parameter.private.name')
-				: declaration_parameter_private$464_name(input.name),
-		type: input.type === undefined ? undefined : declaration_parameter_private$464_type(input.type),
 		accessibilityModifier: 53,
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
@@ -172658,33 +167278,6 @@ const declaration_parameter_private$481 = (
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_parameter_protected$330 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.parameter.protected', 'protected'>,
-		declaration_parameter_protected$331_330_481$Slots
-	>
-): Built$RequiredParameter.Bound => {
-	refuseUnheld(
-		'declaration.parameter.protected',
-		input,
-		['attributes', 'default', 'name', 'type'],
-		['override', 'readonly'],
-		[],
-		declaration_parameter_protected$lacked
-	);
-	return b.requiredParameter({
-		attributes: (input.attributes ?? []).map(declaration_parameter_protected$330_attributes),
-		name:
-			input.name === undefined
-				? missing('declaration.parameter.protected.name')
-				: declaration_parameter_protected$330_name(input.name),
-		type: input.type === undefined ? undefined : declaration_parameter_protected$330_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_protected$330_default(input.default),
-		accessibilityModifier: 54,
-		override: (input.$modifiers ?? []).includes('override'),
-		readonly: (input.$modifiers ?? []).includes('readonly')
-	});
-};
 const declaration_parameter_protected$331 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.parameter.protected', 'protected'>,
@@ -172707,32 +167300,6 @@ const declaration_parameter_protected$331 = (
 				: declaration_parameter_protected$331_name(input.name),
 		type: input.type === undefined ? undefined : declaration_parameter_protected$331_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_protected$331_default(input.default),
-		accessibilityModifier: 54,
-		override: (input.$modifiers ?? []).includes('override'),
-		readonly: (input.$modifiers ?? []).includes('readonly')
-	});
-};
-const declaration_parameter_protected$464 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.parameter.protected', 'protected'>,
-		declaration_parameter_protected$464$Slots
-	>
-): ReturnType<typeof b.setterParameter> => {
-	refuseUnheld(
-		'declaration.parameter.protected',
-		input,
-		['attributes', 'name', 'type'],
-		['override', 'readonly'],
-		[],
-		declaration_parameter_protected$lacked
-	);
-	return b.setterParameter({
-		decorators: (input.attributes ?? []).map(declaration_parameter_protected$464_attributes),
-		pattern:
-			input.name === undefined
-				? missing('declaration.parameter.protected.name')
-				: declaration_parameter_protected$464_name(input.name),
-		type: input.type === undefined ? undefined : declaration_parameter_protected$464_type(input.type),
 		accessibilityModifier: 54,
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
@@ -172765,33 +167332,6 @@ const declaration_parameter_protected$481 = (
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_parameter_public$330 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.parameter.public', 'public'>,
-		declaration_parameter_public$331_330_481$Slots
-	>
-): Built$RequiredParameter.Bound => {
-	refuseUnheld(
-		'declaration.parameter.public',
-		input,
-		['attributes', 'default', 'name', 'type'],
-		['override', 'readonly'],
-		[],
-		declaration_parameter_public$lacked
-	);
-	return b.requiredParameter({
-		attributes: (input.attributes ?? []).map(declaration_parameter_public$330_attributes),
-		name:
-			input.name === undefined
-				? missing('declaration.parameter.public.name')
-				: declaration_parameter_public$330_name(input.name),
-		type: input.type === undefined ? undefined : declaration_parameter_public$330_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_public$330_default(input.default),
-		accessibilityModifier: 52,
-		override: (input.$modifiers ?? []).includes('override'),
-		readonly: (input.$modifiers ?? []).includes('readonly')
-	});
-};
 const declaration_parameter_public$331 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.parameter.public', 'public'>,
@@ -172814,32 +167354,6 @@ const declaration_parameter_public$331 = (
 				: declaration_parameter_public$331_name(input.name),
 		type: input.type === undefined ? undefined : declaration_parameter_public$331_type(input.type),
 		value: input.default === undefined ? undefined : declaration_parameter_public$331_default(input.default),
-		accessibilityModifier: 52,
-		override: (input.$modifiers ?? []).includes('override'),
-		readonly: (input.$modifiers ?? []).includes('readonly')
-	});
-};
-const declaration_parameter_public$464 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.parameter.public', 'public'>,
-		declaration_parameter_public$464$Slots
-	>
-): ReturnType<typeof b.setterParameter> => {
-	refuseUnheld(
-		'declaration.parameter.public',
-		input,
-		['attributes', 'name', 'type'],
-		['override', 'readonly'],
-		[],
-		declaration_parameter_public$lacked
-	);
-	return b.setterParameter({
-		decorators: (input.attributes ?? []).map(declaration_parameter_public$464_attributes),
-		pattern:
-			input.name === undefined
-				? missing('declaration.parameter.public.name')
-				: declaration_parameter_public$464_name(input.name),
-		type: input.type === undefined ? undefined : declaration_parameter_public$464_type(input.type),
 		accessibilityModifier: 52,
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
@@ -172873,15 +167387,17 @@ const declaration_parameter_public$481 = (
 	});
 };
 const declaration_parameter_receiver$517 = (
-	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>,
+	modifiers?: readonly string[]
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	refuseUnheld(
 		'declaration.parameter.receiver',
 		input,
 		['attributes', 'default', 'type'],
-		['override', 'readonly'],
+		modifiers ?? ['override', 'readonly'],
 		[],
-		declaration_parameter_receiver$lacked
+		declaration_parameter_receiver$lacked,
+		holderOf
 	);
 	return b.receiverParameterDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$517_attributes),

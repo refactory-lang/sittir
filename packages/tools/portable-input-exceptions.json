@@ -748,11 +748,6 @@
 						"portable build: declaration.module.global needs ambient in its $modifiers"
 					]
 				},
-				"the type names a path whose kind the slot's build has no route for": {
-					"expression.lambda.parameters, declaration.parameter.private": [
-						"expression.lambda.parameters takes no declaration.parameter.private"
-					]
-				},
 				"what one slot holds decides what another takes": {
 					"expression.call.callee, expression.member": [
 						"expression.call.callee takes no expression.member"

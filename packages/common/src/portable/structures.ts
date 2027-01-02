@@ -72,9 +72,11 @@ export const unrouted = (owner: string, slot: string, why?: string): never => {
 	throw new Error(`${owner} has no slot ${slot}${why === undefined ? '' : `: ${why}`}`);
 };
 
-export const unbuilt = (owner: string, value: { readonly $path?: string } | null | undefined): never => {
+const onlyIn = (holder: string | undefined): string => (holder === undefined ? '' : `: only ${holder} takes it`);
+
+export const unbuilt = (owner: string, value: { readonly $path?: string } | null | undefined, holderOf?: (path: string) => string | undefined): never => {
 	if (value === null) throw new Error(`${owner} takes no null. A null is a hole, which only a list that has holes takes; the null literal is { $path: 'literal.null' }`);
-	throw new Error(`${owner} takes no ${value?.$path ?? (Array.isArray(value) ? 'list' : typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
+	throw new Error(`${owner} takes no ${value?.$path ?? (Array.isArray(value) ? 'list' : typeof value === 'object' ? 'structure with no $path' : typeof value)}${onlyIn(value?.$path === undefined ? undefined : holderOf?.(value.$path))}`);
 };
 
 export const holdsNone = (owner: string, end: unknown, items: readonly unknown[]): end is undefined => {
@@ -93,7 +95,8 @@ export function refuseUnheld(
 	slots: readonly string[] = [],
 	modifiers: readonly string[] = [],
 	facts: readonly string[] = [],
-	lacked?: (slot: string) => string | null | undefined
+	lacked?: (slot: string) => string | null | undefined,
+	holderOf?: (path: string) => string | undefined
 ): void {
 	if (typeof structure !== 'object' || structure === null) return;
 	for (const key in structure) {
@@ -102,7 +105,7 @@ export function refuseUnheld(
 		if (value === null) unbuilt(`${owner}.${key}`, value);
 		if (key === '$modifiers') {
 			const modifier = [value as string | readonly string[]].flat().find((name) => !modifiers.includes(name));
-			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}`);
+			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}${onlyIn(holderOf?.(`${owner}.${modifier}`))}`);
 		} else if (key === '$at') {
 			for (const fact in value) if ((value as Readonly<Record<string, unknown>>)[fact] !== undefined && !facts.includes(fact)) unset(owner, fact);
 		} else if (!slots.includes(key)) {
