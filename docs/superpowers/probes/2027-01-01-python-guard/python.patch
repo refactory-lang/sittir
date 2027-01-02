@@ -1,0 +1,43 @@
+diff --git a/packages/python/bindings.scm b/packages/python/bindings.scm
+index 1c45887bcc..1cef5efca1 100644
+--- a/packages/python/bindings.scm
++++ b/packages/python/bindings.scm
+@@ -153,7 +153,7 @@
+ (except_clause body: (suite_inline elements: (_) @statements))
+ (except_clause body: (_) @dropped)
+ (case_clause) @clause.case.match
+-(case_clause guard: (if_clause condition: _ @guard))
++(case_clause guard: (guard condition: _ @guard))
+ (case_clause body: (suite_block (block statements: (_) @statements)))
+ (case_clause body: (suite_inline elements: (_) @statements))
+ (case_clause body: (_) @dropped)
+diff --git a/packages/python/grammar.smtree.ts b/packages/python/grammar.smtree.ts
+index 9ec47e29b9..50fbe1c038 100644
+--- a/packages/python/grammar.smtree.ts
++++ b/packages/python/grammar.smtree.ts
+@@ -671,7 +671,7 @@ export default grammar(enrich(base), wire({
+ 			{ 1: ($) => field('condition', expressionOrNamed($)), 3: ($) => seq(field('consequence', $._suite), optional(field('alternative', choice($.elif_clause, $.else_clause)))) },
+ 			{ '3/1/0/0/1': arm.default }
+ 		],
+-		if_clause: { 1: ($) => field('condition', expressionOrNamed($)) },
++		if_clause: { 1: ($) => field('condition', $._disjunction) },
+ 		while_statement: { 1: ($) => field('condition', expressionOrNamed($)) },
+ 		argument_list_elements: { 'item:': ($, item) => choice(item, $.named_expression) },
+ 		_collection_elements: { 'item:': ($, item) => choice(item, $.named_expression) },
+@@ -764,6 +764,7 @@ export default grammar(enrich(base), wire({
+ 		_decorator_keyword: vocabulary(($) => decoratorName('_decorator_keyword', field('name', $.keyword_identifier))),
+ 		import_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.import, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
+ 		import_from_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.from, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
++		guard: vocabulary(($) => seq('if', field('condition', expressionOrNamed($)))),
+ 		_disjunction: vocabulary(() =>
+ 			edit(
+ 				copy('expression', { name: '_disjunction' }),
+@@ -864,7 +865,7 @@ export default grammar(enrich(base), wire({
+ 				seq(
+ 					'case',
+ 					field('pattern', choice($.case_pattern, $.case_pattern_list)),
+-					optional(field('guard', $.if_clause)),
++					optional(field('guard', $.guard)),
+ 					':',
+ 					field('body', $._suite)
+ 				)

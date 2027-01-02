@@ -162,8 +162,8 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 		held.set(read, { path, kinds });
 		return read;
 	};
-	const pathArms = (path: string, readers: readonly string[] = [], structured = false, lineList = false): readonly string[] => [
-		...(viewed.has(path) ? [readOf(path, readers, structured)] : lineList && texts.has(path) ? [`{ readonly $path: ${q(path)}; readonly $trivia?: V.StructureTrivia }`] : []),
+	const pathArms = (path: string, readers: readonly string[] = [], structured = false): readonly string[] => [
+		...(viewed.has(path) ? [readOf(path, readers, structured)] : []),
 		...(texts.has(path) && !(structured && built.has(path)) ? [`V.Text<${map}, ${q(path)}>`] : [])
 	];
 	const { typeOf, rawOf } = mapFoldNarrowingsOf(mapInput);
@@ -176,7 +176,7 @@ export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: st
 	};
 	const armsOf = (set: ExactSet): readonly string[] => [
 		...new Set([
-			...set.kinds.flatMap((path) => pathArms(path, set.readers[path], set.structured, set.lineList)),
+			...set.kinds.flatMap((path) => pathArms(path, set.readers[path], set.structured)),
 			...set.texts.map(q),
 			...set.scalars,
 			...(set.holes ? ['null'] : []),
@@ -264,8 +264,7 @@ export function mapFormsOf(
 			narrowings: set.narrowings,
 			holes: set.holes,
 			readers,
-			...(set.structured === undefined ? {} : { structured: set.structured }),
-			...(set.lineList === undefined ? {} : { lineList: set.lineList })
+			...(set.structured === undefined ? {} : { structured: set.structured })
 		};
 		return [{ fact: 'typed', slot, type: unionAt(path, slot, tested) }];
 	};
@@ -589,7 +588,7 @@ export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactS
 		const tailed = [...sets].sort(([a], [b]) => byCodepoint(a, b)).flatMap(([slot, set]) => {
 			const heads = headsOf(set);
 			if (slots.get(path)?.has(slot) !== true) return heads.length === 0 ? [] : [[slot, heads] as const];
-			const tails = tailsOf(set.kinds, set.lineList === true ? new Set([...viewed, ...set.kinds]) : viewed, heads.map(([, head]) => head));
+			const tails = tailsOf(set.kinds, viewed, heads.map(([, head]) => head));
 			for (const [admitted, tail] of tails)
 				if (grammarPaths.has(tail))
 					throw emitShapeFailure({

@@ -299,12 +299,6 @@ export interface PortableBuildTable {
 
 export type TextPick = Extract<PortablePickTest, { readonly texts: readonly string[] }>;
 
-export const lineListSeats = (seats: readonly Pick<PortableSeat, 'many' | 'within'>[]): ((seat: Pick<PortableSeat, 'many' | 'within'>) => boolean) => {
-	const lines = new Set(seats.flatMap((seat) => (seat.many === true && seat.within?.some((container) => container.terminated === true) === true ? [seat.within.at(-1)!.builder] : [])));
-	lines.delete(undefined);
-	return (seat) => seat.many === true && lines.has(seat.within?.at(-1)?.builder);
-};
-
 export const textPickOf = (arm: PortableBuildArm): TextPick | undefined => arm.when.find((test): test is TextPick => 'texts' in test);
 
 export const textBuilt = (table: Pick<PortableBuildTable, 'builders'>, arm: Pick<PortableBuildArm, 'slots' | 'builder'>): boolean =>

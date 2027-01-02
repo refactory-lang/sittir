@@ -624,12 +624,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -850,12 +847,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -1597,12 +1591,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -1783,12 +1774,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -2150,12 +2138,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -2418,12 +2403,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -2687,12 +2669,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -2956,12 +2935,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -3225,12 +3201,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -3494,12 +3467,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -3762,12 +3732,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -4031,12 +3998,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -4300,12 +4264,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -4758,12 +4719,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -15898,12 +15856,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -17771,12 +17726,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -18212,12 +18164,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -18435,12 +18384,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -18596,12 +18542,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -18820,12 +18763,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -18967,12 +18907,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -19190,12 +19127,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -19605,12 +19539,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -20013,12 +19944,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -20148,12 +20076,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -20284,12 +20209,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'statement.assert'>
-				| { readonly $path: 'statement.break'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.break'>
-				| { readonly $path: 'statement.continue'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.continue'>
 				| V.Read<PythonMap, 'statement.delete'>
-				| { readonly $path: 'statement.empty'; readonly $trivia?: V.StructureTrivia }
 				| V.Text<PythonMap, 'statement.empty'>
 				| V.Read<PythonMap, 'statement.exec'>
 				| V.Read<PythonMap, 'statement.global'>
@@ -22665,10 +22587,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -22876,10 +22795,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -23560,10 +23476,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -23714,10 +23627,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -24049,10 +23959,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -24295,10 +24202,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -24542,10 +24446,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -24789,10 +24690,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -25036,10 +24934,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -25283,10 +25178,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -25530,10 +25422,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -25777,10 +25666,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -26024,10 +25910,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -26452,10 +26335,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -36434,10 +36314,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -37456,10 +37333,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -37861,10 +37735,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -38070,10 +37941,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -38216,10 +38084,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -38426,10 +38291,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -38563,10 +38425,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -38772,10 +38631,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -39157,10 +39013,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -39542,10 +39395,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -39667,10 +39517,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';
@@ -39792,10 +39639,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'statement.assert': 'assert';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
 				readonly 'statement.delete': 'delete';
-				readonly 'statement.empty': 'empty';
 				readonly 'statement.exec': 'exec';
 				readonly 'statement.global': 'global';
 				readonly 'statement.if': 'if';

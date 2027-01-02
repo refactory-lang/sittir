@@ -1,0 +1,176 @@
+diff --git a/packages/rust/bindings.scm b/packages/rust/bindings.scm
+index ffd8de74c..4b0839a68 100644
+--- a/packages/rust/bindings.scm
++++ b/packages/rust/bindings.scm
+@@ -428,7 +428,6 @@
+ 
+ ; ── element (pieces of a composite expression that are not expressions) ────────
+ ((attributed_element (attribute_item) (_) @value) @element.attributed)
+-(attributed_element (attribute_item)* @attributes)
+ (field_initializer) @element.struct.field
+ (field_initializer (attribute_item)* @attributes)
+ (field_initializer field: (_) @name)
+diff --git a/packages/rust/grammar.smtree.ts b/packages/rust/grammar.smtree.ts
+index f9842f631..3636b5278 100644
+--- a/packages/rust/grammar.smtree.ts
++++ b/packages/rust/grammar.smtree.ts
+@@ -550,8 +550,22 @@ const ATTRIBUTED_VARIANTS = [
+ ] as const;
+ const ATTRIBUTED_PARTS = [
+ 	attributedGap('field_declaration', 'struct S { #[a] x: u8 }\n', { symbol: '_field_identifier' }, ':', { symbol: '_type' }),
+-	attributedGap('enum_variant', 'enum E { #[a] A }\n', { symbol: 'identifier' })
++	attributedGap('enum_variant', 'enum E { #[a] A }\n', { symbol: 'identifier' }),
++	attributedGap('const_item', '#[a] const X: u8 = 1;\n', 'const', { symbol: 'identifier' }, ':', { symbol: '_type' }, '=', { symbol: '_expression' }, ';'),
++	attributedGap('macro_definition', '#[a] macro_rules! m {}\n', 'macro_rules!', { symbol: 'identifier' }, '{', '}'),
++	attributedGap('mod_item', '#[a] mod m;\n', 'mod', { symbol: 'identifier' }, ';'),
++	attributedGap('union_item', '#[a] union U { x: u8 }\n', 'union', { symbol: '_type_identifier' }, { symbol: 'field_declaration_list' }),
++	attributedGap('enum_item', '#[a] enum E {}\n', 'enum', { symbol: '_type_identifier' }, { symbol: 'enum_variant_list' }),
++	attributedGap('type_item', '#[a] type T = u8;\n', 'type', { symbol: '_type_identifier' }, '=', { symbol: '_type' }, ';'),
++	attributedGap('trait_item', '#[a] trait T {}\n', 'trait', { symbol: '_type_identifier' }, { symbol: 'declaration_list' }),
++	attributedGap('associated_type', 'trait T { #[a] type A; }\n', 'type', { symbol: '_type_identifier' }, ';'),
++	attributedGap('let_declaration', 'fn f() { #[a] let x; }\n', 'let', { symbol: '_pattern' }, ';'),
++	attributedGap('use_declaration', '#[a] use a;\n', 'use', { symbol: '_use_clause' }, ';'),
++	attributedGap('macro_invocation', '#[a] m! {}\n', { symbol: 'identifier' }, '!', { symbol: 'delim_token_tree' })
+ ];
++const ATTRIBUTED_STATEMENT = [{ text: 'fn f() { #[a] x; }\n', form: [{ symbol: '_expression' }, ';'], kind: 'expression_statement', meaning: ATTRIBUTES_MEANING }] as const;
++const ATTRIBUTE_STATEMENT = [{ text: '#[a] fn f() {}\n', form: [{ symbol: 'attribute_item' }], kind: '_declaration_statement', meaning: ATTRIBUTES_MEANING }] as const;
++
+ const listedStatement = ($: Record<string, SymbolRule>) =>
+ 	choice(
+ 		$._statement,
+@@ -707,11 +721,9 @@ export default grammar(enrich(base), wire({
+ 			'statements:/(struct_item_named)/after': preference('blankline'),
+ 			'statements:/(enum_item)/after': preference('blankline'),
+ 			'statements:/(_)/run/after': preference('blank'),
+-			'statements:/(attribute_item)/run/after': preference('blank'),
+ 			'statements:/(impl_item)/after': preference('blankline'),
+ 			'statements:/(trait_item)/after': preference('blankline'),
+-			'statements:/(mod_item_inline)/after': preference('blankline'),
+-			'statements:/(attribute_item)/after': preference('newline')
++			'statements:/(mod_item_inline)/after': preference('blankline')
+ 		},
+ 		declaration_list: { before: preference('space'), 'declarations:/end': preference('newline') },
+ 		try_expression: { '"?"/before': preference('tight') },
+@@ -768,7 +780,7 @@ export default grammar(enrich(base), wire({
+ 			'macro_rules/item:/start': 'body/before',
+ 			'macro_rules/item:/end': 'body/after',
+ 			'argument/attribute_item:/separator': 'gap/separator',
+-			'attributed_element/attribute_item:/separator': 'gap/separator',
++			'attributed_element/attributes:/separator': 'gap/separator',
+ 			'enum_variant/attributes:/separator': 'gap/separator',
+ 			'field_declaration/attributes:/separator': 'gap/separator',
+ 			'attributed_ordered_field/attribute_item:/separator': 'gap/separator',
+@@ -1232,7 +1244,7 @@ export default grammar(enrich(base), wire({
+ 				)
+ 		),
+ 
+-		extern_crate_declaration: reauthored('misreads-valid-syntax', EXTERN_CRATE_SELF_MISREAD, ($, original) => edit(original, { 'name:': choice($.identifier, $.self) })),
++		extern_crate_declaration: reauthored('misreads-valid-syntax', EXTERN_CRATE_SELF_MISREAD, ($, original) => edit(attributed($, original), { 'name:': choice($.identifier, $.self) })),
+ 
+ 		// The wildcard `_` is a bare literal alternative of the `_pattern`
+ 		// supertype choice, so it is one of PatternWithoutRange's arms. At multi-valued list positions (`sepBy(',',
+@@ -1468,7 +1480,7 @@ export default grammar(enrich(base), wire({
+ 				['accepts-invalid-syntax', BLOCK_LABEL_WITNESSES],
+ 				['misreads-valid-syntax', STATEMENT_END_MISREAD]
+ 			],
+-			($) => seq('{', field('statements', repeat(listedStatement($))), field('trailing_expression', optional($._expression)), '}')
++			($) => seq('{', field('statements', repeat(listedStatement($))), field('trailing_expression', optional(choice($.attributed_element, $._expression))), '}')
+ 		),
+ 		labeled_block: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
+ 
+@@ -1510,7 +1522,7 @@ export default grammar(enrich(base), wire({
+ 			);
+ 		}),
+ 
+-		attributed_element: vocabulary(($) => seq(repeat1($.attribute_item), field('expression', $._expression))),
++		attributed_element: vocabulary(($) => seq(field('attributes', $._attributes), field('expression', $._expression))),
+ 
+ 		_array_expression_list_elements: vocabulary(($) => {
+ 			const item = field('item', choice($.attributed_element, $._expression));
+@@ -1561,18 +1573,18 @@ export default grammar(enrich(base), wire({
+ 			edit(copy.base('function_signature_item', { name: '_fn_signature' }), { 0: blank(), 1: blank(), '-1': blank(), 'name:': narrow.except(match('metavariable')) })
+ 		),
+ 		function_item: reauthored('accepts-invalid-syntax', [...FUNCTION_QUALIFIER_WITNESSES, ...FUNCTION_NAME_METAVARIABLE_WITNESSES], ($, original) =>
+-			seq(original.members[0], ...functionQualifiers($), $._fn_signature, original.members.at(-1)!)
++			attributed($, seq(original.members[0], ...functionQualifiers($), $._fn_signature, original.members.at(-1)!))
+ 		),
+ 		function_signature_item: reauthored(
+ 			[
+ 				['accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES]],
+ 				['rejects-valid-syntax', SAFE_FUNCTION_WITNESSES]
+ 			],
+-			($, original) => seq(original.members[0], ...functionQualifiers($, itemSafety()), $._fn_signature, ';')
++			($, original) => attributed($, seq(original.members[0], ...functionQualifiers($, itemSafety()), $._fn_signature, ';'))
+ 		),
+-		static_item: reauthored('rejects-valid-syntax', STATIC_SAFETY_WITNESSES, ($, original) => seq(original.members[0], itemSafety(), ...original.members.slice(1))),
++		static_item: reauthored('rejects-valid-syntax', STATIC_SAFETY_WITNESSES, ($, original) => attributed($, seq(original.members[0], itemSafety(), ...original.members.slice(1)))),
+ 		struct_item: reauthored('rejects-valid-syntax', UNIT_STRUCT_WHERE_WITNESSES, ($, original) =>
+-			edit(original, { '4/2': ($$) => seq(optional($$.where_clause), ';') }, { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') })
++			edit(attributed($, original), { '4/2': ($$) => seq(optional($$.where_clause), ';') }, { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') })
+ 		),
+ 		type_arguments: reauthored('rejects-valid-syntax', EMPTY_TYPE_ARGUMENTS_WITNESSES, ($, original) => edit(original, { 1: optional(original.members[1]) })),
+ 		attributed_parameter: vocabulary(($) => seq(repeat($.attribute_item), field('content', choice($.parameter, $.self_parameter, $.variadic_parameter, '_', $._type)))),
+@@ -1583,14 +1595,22 @@ export default grammar(enrich(base), wire({
+ 
+ 		_attributes: vocabulary(($) => repeat1($.attribute_item)),
+ 		...Object.fromEntries(ATTRIBUTED_PARTS.map(([kind, gap]) => [kind, reauthored('semantic-gap', gap, ($: any, original: any) => attributed($, original))])),
++		// An expression with attributes is one node wherever it stands, as an array's element is.
++		expression_statement: reauthored('semantic-gap', ATTRIBUTED_STATEMENT, ($) =>
++			choice(
++				seq(field('expression', choice($.attributed_element, $._expression)), ';'),
++				prec(1, choice($._expression_ending_with_block, edit(copy('attributed_element', { name: '_attributed_block' }), { 'expression:': $._expression_ending_with_block })))
++			)
++		),
++		_declaration_statement: reauthored('semantic-gap', ATTRIBUTE_STATEMENT, (_$, original) => edit(original, { '.': narrow.except(match('attribute_item')) })),
+ 		field_declaration_list: reauthored('semantic-gap', ATTRIBUTED_FIELDS, ($, original) => edit(original, { 'elements:/item:': $.field_declaration })),
+ 		enum_variant_list: reauthored('semantic-gap', ATTRIBUTED_VARIANTS, ($, original) => edit(original, { 'elements:/item:': $.enum_variant })),
+ 
+ 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
+-		foreign_mod_item: reauthored('accepts-invalid-syntax', FOREIGN_MOD_BODY_WITNESSES, ($, original) => edit(original, { 2: field('body', $.declaration_list) })),
++		foreign_mod_item: reauthored('accepts-invalid-syntax', FOREIGN_MOD_BODY_WITNESSES, ($, original) => edit(attributed($, original), { 2: field('body', $.declaration_list) })),
+ 		impl_item: reauthored([['alias-shape'], ['accepts-invalid-syntax', IMPL_BODY_WITNESSES]], ($) =>
+ 			seq(
+-				optional(field('unsafe', $._impl_item_unsafe_marker)),
++				seq(optional(field('attributes', $._attributes)), optional(field('unsafe', $._impl_item_unsafe_marker))),
+ 				'impl',
+ 				optional(field('type_parameters', $.type_parameters)),
+ 				optional(
+diff --git a/packages/types/src/vocabulary/compositions.ts b/packages/types/src/vocabulary/compositions.ts
+index f71973844..2a58678fe 100644
+--- a/packages/types/src/vocabulary/compositions.ts
++++ b/packages/types/src/vocabulary/compositions.ts
+@@ -564,8 +564,10 @@ export interface RustFeatures
+ 		ByteStrings,
+ 		CStrings,
+ 		Characters,
++		ClassAttributes,
+ 		CompileTimeEvaluation,
+ 		ConstGenerics,
++		ConstantAttributes,
+ 		ConstructorPatterns,
+ 		ConversionExpressions,
+ 		EnumMemberAttributes,
+@@ -578,6 +580,7 @@ export interface RustFeatures
+ 		ForeignFunctionInterface,
+ 		ForeignFunctions,
+ 		ForeignModules,
++		FunctionAttributes,
+ 		FunctionReceivers,
+ 		FunctionReturnTypes,
+ 		FunctionTypes,
+@@ -626,6 +629,7 @@ export interface RustFeatures
+ 		StaticLambdas,
+ 		StaticMethods,
+ 		StaticStorage,
++		StructAttributes,
+ 		StructFieldInitializers,
+ 		StructLiterals,
+ 		StructPatterns,
+@@ -636,6 +640,7 @@ export interface RustFeatures
+ 		Traits,
+ 		TupleStructs,
+ 		TupleTypes,
++		TypeAttributes,
+ 		Typeclasses,
+ 		UnitValues,
+ 		UnsafeCode,

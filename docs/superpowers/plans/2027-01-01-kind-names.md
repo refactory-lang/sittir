@@ -165,6 +165,22 @@ expect(rebuilt(python, 'class A: pass')).toBe('class A: pass');
 - [ ] **Step 7: Java's `yield` is a path of its own,** `statement.break.yield{expression}`, declared by a feature that only java composes (the user, 2027-01-01: "statement.break.yield (Recommended)"). `yield 1;` reads `statement.break.yield`, `is.statement.break` still holds for it, and rust and c# lack the path. Its kind keeps the name `yield_statement`: the vocabulary states this one shortening, `export type StatementShortened = 'break.yield'`.
 - [ ] **Step 8: Three-way verification,** the portable rows in each pull request's text, and the commit.
 
+- [ ] **Step 9: Python's `case` guard is a kind of its own.** A pull request of its own, after the one that makes `x = a` an assignment, since both change python's grammar, and before Task 3: `if_clause` becomes `if_comprehension_clause` there, which would be wrong for a guard. It answers [issue 1969](https://github.com/refactory-lang/sittir/issues/1969).
+
+	```ts
+	if_clause: { 1: ($) => field('condition', $._disjunction) },                              // only in a comprehension
+	guard: vocabulary(($) => seq('if', field('condition', expressionOrNamed($)))),
+	// in case_clause: optional(field('guard', $.guard))
+	```
+
+	```scheme
+	(case_clause guard: (guard condition: _ @guard))
+	```
+
+	Witnesses, under `accepts-invalid-syntax` with CPython's `for_if_clause`: `[i for i in a if x := i]` and `[i for i in a if lambda: 0]` are refused; `[i for i in a if (x := i)]`, `[i for i in a if (lambda: 0)]` and `case b if x := i:` are taken. The portable read doesn't change: a guard is the expression itself, and the comprehension's `clause.comprehension.if` keeps its path. API rows: the kind `guard` with its builder, and `caseClause`'s `guard` takes it in place of an `ifClause`.
+
+	Tried in a throwaway clone on python: no type is added, the package compiles without an error, and 184 conditions compared with CPython 3.15 agree but for 20, which have other causes. `(yield x)` in a comprehension is an early error, and `not lambda: 0` and `x or lambda: 0` are taken at every place, a `case` included. The 2,062 files of CPython's library parse as before. The [prototype](../probes/2027-01-01-python-guard/README.md) is a patch on the branch that makes `x = a` an assignment. `serves: 'case_clause'` is refused there and isn't needed. Not tried: the witnesses, the validators.
+
 ### Task 2: The derivation gives every kind its name
 
 **Files:**

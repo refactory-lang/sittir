@@ -1111,7 +1111,7 @@ Refuses a kind that is no extra of the grammar, an `ERROR` excepted. A draft ask
 
 ### `packages/common/src/trivia-entry.ts::textEntryOf`
 
-A string as an entry. Whitespace names the whitespace kind spelled exactly so. Any other text is a comment's: where the grammar has several comment kinds told apart by how they open, text spelled in full is the kind it opens as, and other text is the content of the default kind. A grammar whose facts bind no comment builder takes no comment text: the refusal says to pass a comment node, which its comment builders and a parse give.
+A string as an entry. Whitespace names the whitespace kind spelled exactly so. Any other text is a comment's: where the grammar has several comment kinds told apart by how they open, text spelled in full is the kind it opens as, and other text is the content of the default kind.
 
 ### `packages/common/src/utils.ts::isEmptyNode`
 
@@ -2523,7 +2523,7 @@ Writes the comments a structure carries in `$trivia` onto the node a build arm m
 
 An `inner` comment on a node that takes none goes to the first node under it that takes one and holds nothing, asked of the same test the write applies (`isEmptyNode`), and otherwise goes `leading`.
 
-A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. An `inner` comment with no holder under such a node goes after the node's first part, its opening token. A `leading` one is refused, as the direct API refuses it.
+A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. An `inner` comment with no holder under such a node goes after the node's first part, its opening token, in an edit as in a build: a draft runs under a handle of its own that knows no refusals, so the draft's kind functions are asked. A `leading` one is refused, as the direct API refuses it.
 
 Where the language moves carried comments, each comment written beside the node that ends a line leaves that move (`placingAbove`) for the build to make once it stands (`placeOnceBuilt`). Whether it ends a line is read from what was written, not from the input's path, since a builder may give a comment another form: a line comment kind, or a comment holding any line terminator ECMAScript counts (line feed, carriage return, U+2028, U+2029). A comment a placement moved does not join a run (`startsApart`).
 
@@ -3554,7 +3554,17 @@ Gives the structure a node read as the comments the direct API holds for it, in 
 
 Each comment is read once. A node under this one that is read later than the walk took its comments, as the type arguments a Java call reads through its callee are, takes them back (`takeBack`) before it reads them as its own.
 
-It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the structure its first item reads as, and what it trails to its last item's (`edgeShown`), a word or name of a line of statements through the long form `lined` gave it. Where that item is bare text, the comment goes to the neighbouring item on the comment's side and never past the bare one, and to the holder's own `leading` or `trailing` where no neighbour reads as a structure. Trailing comments with no structure or neighbour to take them go to the holder's `trailing` only where they stand in the holder's last part, as in the body of an `if` with no `else`; in an earlier part, as a body an `else` follows, they go to `leading`, so they pass no later part; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
+It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. Each comment goes by where its item stands among the code, not by which slot holds it.
+
+- What a node leads goes in front of the structure it opens with, else behind the item before, else to the holder's `leading`. A node holding fixed tokens only is sent behind the item before only where a comma lists the two together (`listedAfter`). Where the node is the first thing in its holder and a keyword or a bracket of its own stands before that structure (`startsAtItsStructure`), as go's `package`, it goes to the holder's `leading`, which passes nothing. A clause further in, as `else` or `where`, keeps the comment at its structure, just behind the keyword: above the holder it would pass whole statements.
+- What a node trails goes behind the structure its last item reads as (`edgeShown`), or in front of the item after it.
+- A fixed token the holder writes, as python's `pass`, reads as no structure, so the comments beside it (its unit sides) move: what it trails goes in front of the item after it, and what stands in front of it goes to the holder. It goes behind the item before only where a comma lists the two together (`listedAfter`), as in a pattern or an argument list: behind a statement before, a comment of its own would end that statement's line.
+- Where the neighbour on a comment's side reads as no structure either, or there is none, the comment goes to the holder: to `trailing` where nothing but fixed tokens follows (`onlyFixedTokens`), so it passes no later statement or branch, else to `leading`. A leading comment follows one already put on the holder's `trailing`, so the two keep their order.
+- A wrapper that reads as exactly one structure, as a decorated definition, gives that structure as the neighbour of its parts in front of it, which read as none: a decorator folded into the path, as python's `@property`, keeps its comment above itself. A node with two structures, as an `if` with an `else`, is no such wrapper, so no comment enters another clause this way.
+
+A node's `inner` goes to the holder's `inner`.
+
+Comments keep the order they stand in the source. A node's leading comments are handed on before the walk goes into it and its trailing ones after, so appending puts an inner node's between an outer node's. Comments put in front of a structure's own leading ones go after those put there before them.
 
 A kind the build writes as a plain object, part of the node that holds it, is not read with `commented`: its comments are taken by the structure holding it, as a node read as bare text is. A comment node whose own text the parser read verbatim is kept as the node, not refused.
 
@@ -3581,24 +3591,6 @@ The values a node holds at one slot row, read the way that row's slot is read: t
 ### `packages/common/src/portable/project-values.ts::betweenMarks`
 
 A comment's text as it stands between its marks: without the doc mark its kind's content begins with, and, for a kind that ends at a line break, without that break.
-
-### `packages/common/src/portable/project-values.ts::lined`
-
-Gives each bare word and bare name of a line of statements a long form that the line's comments can attach to: `{ $path }` for a word, `{ $path: 'identifier.simple', $value }` for a name. A generated seat calls it where a slot puts a list on a line (`lineListSeats`), with what the seat returns and the path of each kind that can stand there bare. A bare word shows no structure, so without this a comment on python's `pass` would move to the statement beside it.
-
-The comment of such a line stands on the line, on its list of items or on the block around it, never on the word, so the long form is recorded for the node that holds the items (`holderOf`), by position, and `edgeShown` finds it there. A long form has no comments of its own and receives them from the nodes around it, the outermost first, so `takeConsumed` fills its sides from the outside in: what an inner node leads goes after an outer one's, and what it trails before. `withRead` puts the bare text back wherever no comment arrived. Source with no comments makes none.
-
-### `packages/common/src/portable/project-values.ts::holderOf`
-
-The node that holds a line's items, and those items: it goes down from the line while a node holds exactly one node that itself holds something.
-
-### `packages/common/src/portable/project-values.ts::kindOfWord`
-
-The kind a line's item is read as when it reads bare: the kind id itself for a word, else the leaf reached through nodes that hold one thing each.
-
-### `packages/common/src/portable/project-values.ts::itemsOf`
-
-What a node's slots hold, in slot order: nodes and bare kind ids, without the empty places.
 
 ### `packages/common/src/portable/slot-values.ts::ReadNode`
 
@@ -4711,7 +4703,7 @@ The value an edit put into a slot: its kind, whether it is a leaf, and the range
 
 ### `packages/common/src/base-slice.ts::NotedRange`
 
-The range from the first value an edit touched to the last, with their comments. Only a root that lost the blank space at an end of its file needs it (`withoutEnds`), so nothing collects it otherwise.
+The range from the first value an edit touched to the last, with their comments; a list that changed counts from its first item to its last. Only a root that lost the blank space at an end of its file needs it (`withoutEnds`), so nothing collects it otherwise.
 
 ### `packages/common/src/base-slice.ts::ReplacedRow`
 
@@ -4749,7 +4741,7 @@ A value of the same kind over the same range needs no range, changed or not: it 
 
 ### `packages/common/src/base-slice.ts::BaseRows::noteItems`
 
-Notes that the list at a word went from `before` items to `after`, of which `runs` stand where one of the list before stood (`standingRuns`). What an item among them became is noted by itself (`noteValue`), under the item it was. Only the places of the list's two ends and of the items beside a changed place are asked for, so a long list costs what changed of it. The answer is false for a list that keeps no item, was empty, or has an end whose place isn't known or starts with comments that a token of the node divides. A list that is again as it stood has no range.
+Notes that the list at a word went from `before` items to `after`, of which `runs` stand where one of the list before stood (`standingRuns`). What an item among them became is noted by itself (`noteValue`), under the item it was. Only the places of the list's two ends and of the items beside a changed place are asked for, so a long list costs what changed of it. The answer is false for a list that keeps no item, was empty, or has an end whose place isn't known or starts with comments that a token of the node divides. A list that is again as it stood has no range. For a root that lost the blank space at an end of its file, the list's whole range is noted, also where every item keeps its place: one that an earlier edit added there has no place of its own in the slice, and one that is put in place of its equal is no change, so neither tells where the slice ends (`withoutEnds`).
 
 ### `packages/common/src/base-slice.ts::BaseRows::stand`
 

@@ -1323,7 +1323,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [t.switchStatement({ value: paren(dot(value, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [otherwise()] })) })];
 	};
 
-	const recordItemType = (name: string, { owner, name: slotName, exact, parted, drops, holds, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean, words: readonly string[] = []): void => {
+	const recordItemType = (name: string, { owner, name: slotName, exact, parted, drops, holds, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean): void => {
 		const placed = exact.paths.filter((path) => viewed.has(path) && !drops.includes(path));
 		const takesNoText = (path: string): boolean => exact.structured === true && path !== exact.textPath && textInputs.has(path);
 		const mapSlotType = (member: 'narrowings' | 'wrappers'): TypeNode =>
@@ -1335,7 +1335,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			...(exact.string || (texts && !free && exact.texts.length === 0) ? ([stringType] satisfies TypeNode[]) : []),
 			...(exact.holes === true ? [t.literalType(t.null)] : []),
 			...parted.map((held) => objectTypeOf([['$path', t.literalType(str(held))], ['$value', stringType]])),
-			...words.map((path) => objectTypeOf([['$path', t.literalType(str(path))], ['$trivia', uses('StructureTrivia'), true]])),
 			...exact.texts.map((literal) => t.literalType(str(literal))),
 			...exact.paths.filter((path) => textTyped(path) && !takesNoText(path)).map((path) => typeRef(uses('Text'), input.map, t.literalType(str(path)))),
 			...exact.scalars.map(scalarType),
@@ -1362,25 +1361,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		];
 		itemTypes.set(name, { shared, own: [...placed.filter((path) => exact.narrowed.includes(path)).map(ownNodes), ...(exact.wrapped === true ? [mapSlotType('wrappers')] : [])] });
 	};
-
-	const fixedWordPaths = new Map(
-		Object.entries(table.paths).flatMap(([path, row]) => row.arms.flatMap((arm) => (arm.builder === undefined && arm.seated === undefined && arm.valueless === true ? [[arm.kind, path] as const] : [])))
-	);
-	const wordPathsOf = (slot: PortableSlotRoute, skip: number) => {
-		const seats = textSeatsOf(slot, skip);
-		return tokensOf(seats).flatMap(([text, kind]) => {
-			const path = fixedWordPaths.get(kind);
-			const seat = seats.find((candidate) => candidate.tokens?.[text] !== undefined);
-			return path === undefined || seat === undefined || seat.many !== true || seat.within?.[skip]?.terminated !== true ? [] : [{ path, kind, seat }];
-		});
-	};
-	const wordForms = (owner: string, slot: PortableSlotRoute, skip: number, value: Primary): Statement[] =>
-		wordPathsOf(slot, skip).map(({ path, kind, seat }) => {
-			const written = wrapOne((seat.within ?? []).slice(skip), num(kind));
-			const built = carriesComments && !owner.startsWith('comment.') ? call(id(uses('commentedBuild')), written, value, id(uses('commentNodes')), id('isStructure'), str(path)) : written;
-			const spelled = [path, ...(input.tails?.[owner]?.[slot.name]?.[path] ?? [])].map((spelling) => binary(dot(value, '$path'), '===', str(spelling)));
-			return when(or(spelled)!, block(t.expressionStatement(call(id(uses('refuseUnheld')), str(path), value)), ret(built)));
-		});
 
 	const slotFunctionOf = (name: string, owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, every: readonly PortableSeat[]): string => {
 		for (const seat of slot.seats) checkSeat(seat);
@@ -1410,7 +1390,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (reseats) {
 			statements.push(when(call(id(uses('standsBeside')), value), ret(call(id(uses('commentedAround')), value, id(again), id(uses('commentNodes')), id('isStructure')))));
 		}
-		statements.push(...wordForms(owner, slot, skip, value));
 		statements.push(
 			...structureCases(
 				name,
@@ -1422,7 +1401,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				() => t.throwStatement(t.newExpression({ callee: 'Error', arguments: t.arguments(str(`${owner}.${slot.name} takes no structure`)) }))
 			)
 		);
-		recordItemType(name, at, text !== undefined, wordPathsOf(slot, skip).flatMap(({ path }) => [path, ...(at.tails[path] ?? [])]));
+		recordItemType(name, at, text !== undefined);
 		const forwarded = reseats
 			? [t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: again, type: t.typeAnnotation(uses('SeatAgain')), value: untyped(['value'], call(id(name), id('value'))) })] })]
 			: [];
@@ -2689,7 +2668,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				? [exported.$trivia.leading(header)]
 				: [
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ export: 'ir', name: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
-						typeImport(['ArmInput', 'BuildInput', 'NodeInput', 'PathInput', 'PathWords', 'StatedBuild', 'StatedInput', 'StatedLeaf', 'StructureInput', 'StructureTrivia', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
+						typeImport(['ArmInput', 'BuildInput', 'NodeInput', 'PathInput', 'PathWords', 'StatedBuild', 'StatedInput', 'StatedLeaf', 'StructureInput', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map, ...copyNames], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
