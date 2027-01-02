@@ -166,12 +166,6 @@
 					],
 					"pattern.expression.call.construct.arguments, pattern.expression.collection.tuple": [
 						"pattern.expression.collection.tuple.elements has no route that seats the text \"a\""
-					],
-					"pattern.expression.collection.tuple.bare.elements, pattern.expression.collection.list": [
-						"pattern.expression.collection.list.elements takes no literal.string"
-					],
-					"pattern.expression.parenthesized.pattern, pattern.expression.collection.list": [
-						"pattern.expression.collection.list.elements takes no literal.string"
 					]
 				}
 			},
@@ -1549,13 +1543,13 @@
 		"everyRead": {
 			"onlyType": {
 				"go's name decides the access level, and the type of a name is a string": {
-					"declaration.member.method.public.name, identifier": [
+					"declaration.member.method.public.name, identifier.simple": [
 						"portable build: declaration.member.method.public with the stated name does not read as declaration.member.method.public"
 					],
-					"declaration.type.interface.public.name, identifier": [
+					"declaration.type.interface.public.name, identifier.simple": [
 						"portable build: declaration.type.interface.public with the stated name does not read as declaration.type.interface.public"
 					],
-					"declaration.type.type_alias.public.name, identifier": [
+					"declaration.type.type_alias.public.name, identifier.simple": [
 						"portable build: declaration.type.type_alias.public with the stated name does not read as declaration.type.type_alias.public"
 					]
 				},
