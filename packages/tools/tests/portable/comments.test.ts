@@ -720,7 +720,7 @@ describe.each(['arena', 'object'] as const)('a commented structure built in an e
 describe.each(['arena', 'object'] as const)('comments handed on by two nodes keep their order, and an edit takes what a build takes, in %s storage', (nodeStorage) => {
 	const engines = new Map<string, any>();
 	beforeAll(async () => {
-		for (const grammar of ['python', 'csharp']) engines.set(grammar, await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage }));
+		for (const grammar of ['python', 'csharp', 'go', 'typescript']) engines.set(grammar, await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage }));
 	});
 	afterAll(() => engines.forEach((engine) => engine[Symbol.dispose]()));
 
@@ -737,6 +737,17 @@ describe.each(['arena', 'object'] as const)('comments handed on by two nodes kee
 		['if x:\n    g()  # noqa\n    # last\ny\n', 'if x:\n    g() # noqa\n    # last\ny\n']
 	])('writes the comments of %j in their order', (source, written) => {
 		expect(rebuild(source)).toBe(written);
+	});
+
+	it.each([
+		['python', 'def f():\n    pass  # type: ignore[name-defined]\n    pass  # SECOND\n    missing()\n', '# type: ignore[name-defined]\ndef f():\n    pass\n    pass\n    # SECOND\n    missing()\n'],
+		['python', 'True\nFalse  # a\n# b\nNone\n', 'True\nFalse\nNone # a\n# b\n'],
+		['csharp', 'class C { void F() { break; // a\n // b\n continue; // c\n g(); } }\n', 'class C\n{\n    // a\n    // b\n    void F()\n    {\n        break;\n        continue;\n        // c\n        g();\n    }\n}\n'],
+		['typescript', 'function f() {\n    ; // a\n    ; // b\n    g();\n}\n', '// a\nfunction f() {\n  ;;\n  // b\n  g();\n}\n'],
+		['go', '// a\npackage main // b\n', '// a\npackage main // b\n']
+	])('moves no comment past a later statement or a keyword, in %s: %j', (grammar, source, written) => {
+		const engine = engines.get(grammar);
+		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(written);
 	});
 
 	it('edits in a parsed statement whose comment a node takes only after its opening part', () => {

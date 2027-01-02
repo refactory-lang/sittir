@@ -3554,7 +3554,14 @@ Gives the structure a node read as the comments the direct API holds for it, in 
 
 Each comment is read once. A node under this one that is read later than the walk took its comments, as the type arguments a Java call reads through its callee are, takes them back (`takeBack`) before it reads them as its own.
 
-It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the structure its first item reads as, and what it trails to its last item's (`edgeShown`). Where that item is bare text, the comment goes to the neighbouring item on the comment's side and never past the bare one, and to the holder's own `leading` or `trailing` where no neighbour reads as a structure. Trailing comments with no structure or neighbour to take them go to the holder's `trailing` only where they stand in the holder's last part, as in the body of an `if` with no `else`; in an earlier part, as a body an `else` follows, they go to `leading`, so they pass no later part; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
+It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. Each comment goes by where its item stands among the code, not by which slot holds it.
+
+- What a node leads goes in front of the structure it opens with, else behind the item before, else to the holder's `leading`. Where the node is the first thing in its holder and a keyword or a bracket of its own stands before that structure (`startsAtItsStructure`), as go's `package`, it goes to the holder's `leading`, which passes nothing. A clause further in, as `else` or `where`, keeps the comment at its structure, just behind the keyword: above the holder it would pass whole statements.
+- What a node trails goes behind the structure its last item reads as (`edgeShown`), or in front of the item after it.
+- A fixed token the holder writes, as python's `pass`, reads as no structure, so the comments beside it (its unit sides) go the same way: behind the item before it, or in front of the item after it.
+- Where the neighbour on a comment's side reads as no structure either, or there is none, the comment goes to the holder: to `trailing` where nothing but fixed tokens follows (`onlyFixedTokens`), so it passes no later statement or branch, else to `leading`. A leading comment follows one already put on the holder's `trailing`, so the two keep their order.
+
+A node's `inner` goes to the holder's `inner`.
 
 Comments keep the order they stand in the source. A node's leading comments are handed on before the walk goes into it and its trailing ones after, so appending puts an inner node's between an outer node's. Comments put in front of a structure's own leading ones go after those put there before them.
 
