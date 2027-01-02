@@ -34,9 +34,9 @@ export function typeCheckOutput(command: string, args: readonly string[], cwd: s
 	try {
 		return execFileSync(command, [...args, '--pretty', 'false'], { cwd, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 	} catch (e) {
-		const failure = e as { stdout?: string };
+		const failure = e as { stdout?: string; stderr?: string };
 		const out = String(failure.stdout ?? '');
-		if (!out.includes('error TS')) throw e;
+		if (!out.includes('error TS')) throw new Error(`${command} ${args.join(' ')} failed:\n${out}${failure.stderr ?? ''}`, { cause: e });
 		return out;
 	}
 }

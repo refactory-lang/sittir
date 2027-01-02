@@ -1,18 +1,13 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { allGrammars, REPO_ROOT } from '@semmetree/codegen/grammars';
 import { parseTypeCheckDiagnostics, tsrsOutput } from '../../codegen/src/typecheck.ts';
 import { loadNodeModel } from '../src/validate/common.ts';
+import { readerProject } from './helpers/reader-project.ts';
 
-const project = mkdtempSync(join(tmpdir(), 'declaration-names-'));
+const project = readerProject('declaration-names', ['common', 'types', ...allGrammars()]);
 afterAll(() => rmSync(project, { recursive: true, force: true }));
-mkdirSync(join(project, 'node_modules/@semmetree'), { recursive: true });
-const packages = ['common', 'types', ...allGrammars()];
-for (const name of packages) symlinkSync(join(REPO_ROOT, 'packages', name), join(project, 'node_modules/@semmetree', name));
-const dependencies = Object.fromEntries(packages.map((name) => [`@semmetree/${name}`, '*']));
-writeFileSync(join(project, 'package.json'), JSON.stringify({ type: 'module', dependencies }));
 
 /** One exported function per slot of every kind, built and parsed, each returning what the slot reads as. */
 async function readsOf(grammar: string): Promise<readonly string[]> {
