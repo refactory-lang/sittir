@@ -9,7 +9,7 @@ import { startsApart } from './placement.ts';
 import { handleOf, isEmptyNode, storesNothingIn } from '../utils.ts';
 import type { AnyUntypedNode, TriviaFacts } from '@semmetree/types';
 import { literalValueIs, statedTextOf } from './facts.ts';
-import { itemsBySlot } from './project-values.ts';
+import { nodesIn } from './project-values.ts';
 import { hasKind } from './slot-values.ts';
 
 interface SlotTemplate {
@@ -134,7 +134,6 @@ type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly join
 
 type StructureKinds = (kind: number) => boolean;
 
-const childrenOf = (node: Built): readonly Built[] => itemsBySlot(node).flatMap((items) => items.filter(hasKind));
 
 const holdsNothing = (node: Built, draft: DraftSession | undefined, facts: TriviaFacts): boolean => {
 	if (draft === undefined) return isEmptyNode(node as unknown as AnyUntypedNode);
@@ -149,7 +148,7 @@ const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure:
 		const below: Built[] = [];
 		let holder: Built | undefined;
 		for (const each of level) {
-			const children = draft === undefined ? childrenOf(each) : (draft.childrenOf(each as unknown as DraftNode) as unknown as readonly Built[]);
+			const children = draft === undefined ? nodesIn(each) : (draft.childrenOf(each as unknown as DraftNode) as unknown as readonly Built[]);
 			if (takes(each.$type)) {
 				if (children.length === 0 && holdsNothing(each, draft, facts) && (draft === undefined ? sidesOf(each) : draft.sidesOf(each))?.inner === undefined) holder = each;
 			} else if (each === node || !isStructure(each.$type)) below.push(...(draft === undefined ? children : children.filter((child) => (child as object) instanceof DraftNode)));
@@ -319,22 +318,28 @@ const attachGiven = <N>(node: N, input: object, given: unknown, comment: Comment
 	const { innerKinds, kindName } = handle.current.trivia;
 	const holder = (trivia.inner?.length ?? 0) === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure, draft, handle.current.trivia);
 	const inner = nodesOf('inner', holder === undefined);
-	const opener = holder === undefined && draft === undefined && refusesBefore(built, inner, handle) ? childrenOf(built)[0] : undefined;
+	const opener =
+		holder === undefined && refusesBefore(built, inner, draft?.kinds ?? handle) ? (draft === undefined ? nodesIn(built)[0] : (draft.childrenOf(built as unknown as DraftNode)[0] as Built | undefined)) : undefined;
 	const leading = [...nodesOf('leading', true), ...(holder === undefined && opener === undefined ? inner : [])];
 	const trailing = nodesOf('trailing', true);
 	recorded();
 	const put = (target: Built, sides: Sides): void => (draft === undefined ? setSides(target, handle, sides) : draft.sided(target as unknown as DraftNode, sides));
 	if (holder !== undefined) put(holder, { inner });
-	if (opener !== undefined) setSides(opener, handle, { trailing: [...(sidesRead(opener)?.trailing ?? []), ...inner] });
+	if (opener !== undefined) {
+		const staged = draft !== undefined && (opener as object) instanceof DraftNode;
+		const sides = { trailing: [...((staged ? draft.sidesOf(opener) : sidesRead(opener))?.trailing ?? []), ...inner] };
+		if (staged) draft.sided(opener as unknown as DraftNode, sides);
+		else setSides(opener, handle, sides);
+	}
 	if (leading.length === 0 && trailing.length === 0) return node;
 	const held = draft === undefined ? sidesRead(built) : draft.sidesOf(built as unknown as DraftNode);
 	put(built, { ...(leading.length > 0 && { leading: [...leading, ...(held?.leading ?? [])] }), ...(trailing.length > 0 && { trailing: [...(held?.trailing ?? []), ...trailing] }) });
 	return node;
 };
 
-const refusesBefore = (node: Built, entries: readonly unknown[], handle: EngineHandle): boolean => {
+const refusesBefore = (node: Built, entries: readonly unknown[], refuser: Pick<EngineHandle, 'refusedComments'>): boolean => {
 	if (entries.length === 0) return false;
-	const refused = handle.refusedComments?.(node.$type, 'leading') ?? [];
+	const refused = refuser.refusedComments?.(node.$type, 'leading') ?? [];
 	return entries.some((entry) => hasKind(entry) && refused.includes(entry.$type));
 };
 

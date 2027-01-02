@@ -1,0 +1,82 @@
+diff --git a/packages/java/grammar.smtree.ts b/packages/java/grammar.smtree.ts
+index 34291961d..ec4f34fa0 100644
+--- a/packages/java/grammar.smtree.ts
++++ b/packages/java/grammar.smtree.ts
+@@ -74,6 +74,12 @@ const WILDCARD_IMPORT_WITNESSES = [
+ 	}
+ ] as const;
+ 
++const ASSIGNABLE = 'JLS 15.14.2, 15.15.1, 15.26: the operand of `++` and `--` and the left side of an assignment denote a variable (javac: unexpected type, required: variable)';
++const UPDATE_TARGET_WITNESSES = [
++	{ text: 'class C { void f() { f()++; } }\n', form: [{ symbol: 'primary_expression' }, '++'], kind: 'update_expression', production: ASSIGNABLE },
++	{ text: 'class C { void f() { ++1; } }\n', form: ['++', { symbol: 'expression' }], kind: 'update_expression', production: ASSIGNABLE }
++] as const;
++
+ const MODULE_IMPORT_WITNESSES = [
+ 	{ text: 'import module java.base;\n', form: ['import', 'module', { symbol: '_name' }, ';'], kind: 'program' }
+ ] as const;
+@@ -584,7 +590,7 @@ const optionalTypeArguments = ($: Symbols) => optional(alias($._non_empty_type_a
+ 
+ export default grammar(enrich(base), wire({
+ 	resolutions,
+-	supertypes: ($, previous) => [...(previous ?? []), $._statement_expression, $.switch_label, $.catch_type],
++	supertypes: ($, previous) => [...(previous ?? []), $._statement_expression, $.switch_label, $.catch_type, $._target_expression],
+ 	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_WORD_WITNESSES, () => [...RESERVED_WORDS]) },
+ 	options: {
+ 		indent: preference('    '),
+@@ -759,8 +765,9 @@ export default grammar(enrich(base), wire({
+ 			($, original) => edit(original, { '.': narrow.except(match('package_declaration')) }, { '.': (_$, declarations) => choice(...(declarations as ChoiceRule).members, $.module_import_declaration) })
+ 		),
+ 		assignment_expression: reauthored('rejects-valid-syntax', PARENTHESIZED_TARGET_WITNESSES, ($, original) =>
+-			edit(original, { 'left:': (_$, targets) => choice(...(targets as ChoiceRule).members, $.parenthesized_expression) })
++			edit(original, { 'left:': $._target_expression })
+ 		),
++		_target_expression: vocabulary(($) => choice($.identifier, $._reserved_identifier, $.field_access, $.array_access, $.parenthesized_expression)),
+ 		requires_module_directive: reauthored('rejects-valid-syntax', TRANSITIVE_MODULE_WITNESSES, ($, original) => edit(original, { 'module:': choice($._name, alias('transitive', $.identifier)) })),
+ 		module_import_declaration: vocabulary(($) => seq('import', 'module', field('argument', $._name), ';')),
+ 		wildcard: reauthored('semantic-gap', WILDCARD_BOUND_GAP, ($, original) => {
+@@ -850,12 +857,12 @@ export default grammar(enrich(base), wire({
+ 		update_expression: reauthored(
+ 			[
+ 				['misreads-valid-syntax', POSTFIX_MISREAD],
+-				['accepts-invalid-syntax', POSTFIX_OPERAND]
++				['accepts-invalid-syntax', [...POSTFIX_OPERAND, ...UPDATE_TARGET_WITNESSES]]
+ 			],
+ 			($, original) =>
+ 				choice(
+ 					...original.content.members.map((arm: GrammarRule, index: number) =>
+-						index < 2 ? prec.left(original.value + 1, edit(arm, { 'expression:': choice($.primary_expression, $.update_expression_postfix) })) : prec.left(original.value, arm)
++						prec.left(index < 2 ? original.value + 1 : original.value, edit(arm, { 'expression:': $._target_expression }))
+ 					)
+ 				)
+ 		),
+diff --git a/packages/java/tests/operand-kinds.test-d.ts b/packages/java/tests/operand-kinds.test-d.ts
+index 993fec376..5ca20fb1d 100644
+--- a/packages/java/tests/operand-kinds.test-d.ts
++++ b/packages/java/tests/operand-kinds.test-d.ts
+@@ -1,6 +1,6 @@
+ /**
+  * Type-level pins: a cast's value is a unary expression, a switch expression or a
+- * lambda, and the operand of a postfix `++` or `--` a primary or another postfix expression. A looser
++ * lambda, and the operand of a postfix `++` or `--` something that can be assigned to. A looser
+  * expression stands there only in parentheses.
+  *
+  * Compile-time only: `pnpm --filter @semmetree/java type-check`.
+@@ -23,7 +23,7 @@ declare const postfix: T.UpdateExpressionPostfix.Parsed;
+ declare const prefix: T.UpdateExpressionPrefix.Parsed;
+ 
+ export const castValues: CastValue[] = [negation, cast, lambda, parenthesized];
+-export const postfixOperands: PostfixOperand[] = [parenthesized, postfix];
++export const postfixOperands: PostfixOperand[] = [parenthesized];
+ 
+ // @ts-expect-error a cast takes a sum only in parentheses
+ export const castOfSum: CastValue = sum;
+@@ -35,6 +35,8 @@ export const castOfAssignment: CastValue = assignment;
+ export const castOfTest: CastValue = test;
+ // @ts-expect-error a postfix operator takes a sum only in parentheses
+ export const postfixOfSum: PostfixOperand = sum;
++// @ts-expect-error `a++` is a value, so `a++++` has nothing to assign to
++export const postfixOfPostfix: PostfixOperand = postfix;
+ // @ts-expect-error a postfix operator takes a negation only in parentheses
+ export const postfixOfNegation: PostfixOperand = negation;
+ // @ts-expect-error a postfix operator takes a prefix one only in parentheses

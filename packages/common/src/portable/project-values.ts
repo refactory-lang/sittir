@@ -1,10 +1,11 @@
 import type { SideOwners } from '../built-arena.ts';
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@semmetree/types';
-import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
+import { coordinateOf, nodeText, parseErrorsOf, sidesOf, sourceTextOf, unitSidesOf } from '../node-data.ts';
 import { sideHeld, unitSideRead } from '../sides.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
+import { sliceSpan, type ByteSpan } from '../span.ts';
 import { owners } from '../side-owners.ts';
 import { handleOf, isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
@@ -236,16 +237,23 @@ export const handed = <T extends { readonly $type: number }>(node: T): T => {
 
 type ReadThrough = (kind: number, accessor: string) => boolean;
 
-const visitItems = (node: { readonly $type: number }, visit: (items: readonly unknown[], accessor: string) => boolean): boolean => {
+const visitItems = (node: { readonly $type: number }, visit: (items: readonly unknown[], accessor: string, slot: string) => boolean): boolean => {
 	const slots = slotTablesOf(node)?.slots;
-	return slots === undefined || slots.visitSlots(node.$type, (accessor, key, slot, blank) => visit(blank || slots.slotKeyword(node.$type, slot) !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, key), accessor));
+	return slots === undefined || slots.visitSlots(node.$type, (accessor, key, slot, blank) => visit(blank || slots.slotKeyword(node.$type, slot) !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, key), accessor, key));
 };
 
-export const itemsBySlot = (node: { readonly $type: number }): readonly (readonly unknown[])[] => {
-	const held: (readonly unknown[])[] = [];
-	visitItems(node, (items) => held.push(items) > 0);
+interface SlotItems {
+	readonly slot: string;
+	readonly items: readonly unknown[];
+}
+
+const itemsBySlot = (node: { readonly $type: number }): readonly SlotItems[] => {
+	const held: SlotItems[] = [];
+	visitItems(node, (items, _accessor, slot) => held.push({ slot, items }) > 0);
 	return held;
 };
+
+export const nodesIn = (node: { readonly $type: number }): readonly { readonly $type: number }[] => itemsBySlot(node).flatMap(({ items }) => items.filter(hasKind));
 
 const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough | undefined): boolean =>
 	!visitItems(node, (items, accessor) => {
@@ -308,11 +316,18 @@ const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comm
 	return found;
 };
 
-const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): (() => void) => {
+type Place = 'start' | 'end' | 'ahead';
+
+const leadingAhead = new WeakMap<Structured, number>();
+
+const attach = (to: Structured, side: Side, comments: readonly unknown[], place: Place): (() => void) => {
 	const trivia = (to.$trivia ??= {});
 	const held = trivia[side] ?? [];
-	trivia[side] = outside ? [...comments, ...held] : [...held, ...comments];
+	const ahead = leadingAhead.get(to) ?? 0;
+	if (place === 'ahead') leadingAhead.set(to, ahead + comments.length);
+	trivia[side] = held.toSpliced(place === 'start' ? 0 : place === 'end' ? held.length : ahead, 0, ...comments);
 	return () => {
+		if (place === 'ahead') leadingAhead.set(to, (leadingAhead.get(to) ?? 0) - comments.length);
 		const left = to.$trivia?.[side]?.filter((comment) => !comments.includes(comment)) ?? [];
 		if (left.length > 0) to.$trivia![side] = left;
 		else delete to.$trivia?.[side];
@@ -328,23 +343,35 @@ const takeBack = (node: object): void => {
 const edgeShown = (node: { readonly $type: number }, edge: 0 | -1): Structured | undefined => {
 	const own = shownAs.get(node);
 	if (own !== undefined) return own;
-	const item = itemsBySlot(node)
-		.flatMap((items) => items.filter(hasKind))
-		.at(edge);
+	const item = nodesIn(node).at(edge);
 	return item === undefined ? undefined : edgeShown(item, edge);
 };
 
-const UNIT_SIDES = ['leading', 'trailing'] as const;
+const sourcePart = (node: object, span: ByteSpan): string | undefined => {
+	const text = sourceTextOf(node);
+	return text === undefined ? undefined : sliceSpan(text, span);
+};
 
-const takeUnitComments = (node: object, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment): void => {
-	if (!ownsSides(node)) return;
-	for (const unit of unitSidesOf(node) ?? []) {
-		for (const side of UNIT_SIDES) {
-			if (unit[side] === undefined) continue;
-			const comments = commentViews(unitSideRead(node, handleOf(node)!, unit.slot, unit.item, side), isComment);
-			if (comments.length > 0) attach(holder, side, comments.map(read), false);
-		}
+const startsAtItsStructure = (node: { readonly $type: number }, isComment: (kind: number) => boolean): boolean => {
+	const opening: { readonly $type: number }[] = [node];
+	while (!shownAs.has(opening.at(-1)!)) {
+		const [item] = nodesIn(opening.at(-1)!);
+		if (item === undefined) return false;
+		opening.push(item);
 	}
+	const from = coordinateOf(node)?.$span?.start;
+	const to = coordinateOf(opening.at(-1)!)?.$span?.start;
+	if (from === undefined || to === undefined || from === to) return true;
+	let passed = sourcePart(node, { start: 0, end: to - from });
+	for (const comment of opening.flatMap((item) => ownCommentsOn(item, isComment)?.leading ?? [])) passed = passed?.replace(sourceTextOf(comment as object) ?? '', '');
+	return passed?.trim() === '';
+};
+
+const onlyFixedTokens = (item: unknown): boolean => {
+	if (!hasKind(item)) return true;
+	if (shownAs.has(item) || whole.has(item)) return false;
+	const items = itemsBySlot(item).flatMap((held) => held.items);
+	return items.length > 0 && items.every(onlyFixedTokens);
 };
 
 interface Beside {
@@ -361,34 +388,77 @@ const besideOf = (items: readonly unknown[], at: number, around: Beside): Beside
 	};
 };
 
-const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, around: Beside = {}, ends?: boolean): void => {
+const holderSide = (holder: Structured, onlyFixed: boolean): Side => (onlyFixed && holder.$trivia?.trailing !== undefined ? 'trailing' : 'leading');
+
+const listedAfter = (node: object, previous: unknown, comment: unknown): boolean => {
+	const from = coordinateOf(node)?.$span?.start;
+	const end = hasKind(previous) ? coordinateOf(previous)?.$span?.end : undefined;
+	const at = coordinateOf(comment as object)?.$span?.start;
+	if (from === undefined || end === undefined || at === undefined) return false;
+	return sourcePart(node, { start: end - from, end: at - from })?.includes(',') === true;
+};
+
+const takeUnitComments = (node: object, unit: UnitSidesWire, previous: unknown, beside: Beside, holder: Structured, atEnd: boolean, isComment: (kind: number) => boolean, read: ReadComment): void => {
+	const commentsAt = (side: 'leading' | 'trailing'): unknown[] => (unit[side] === undefined ? [] : commentViews(unitSideRead(node, handleOf(node)!, unit.slot, unit.item, side), isComment));
+	const leading = commentsAt('leading');
+	if (leading.length > 0) {
+		if (beside.before !== undefined && listedAfter(node, previous, leading[0])) attach(beside.before, 'trailing', leading.map(read), 'end');
+		else attach(holder, holderSide(holder, atEnd), leading.map(read), 'end');
+	}
+	const trailing = commentsAt('trailing').map(read);
+	if (trailing.length > 0) {
+		if (beside.after !== undefined) attach(beside.after, 'leading', trailing, 'ahead');
+		else attach(holder, atEnd ? 'trailing' : 'leading', trailing, 'end');
+	}
+};
+
+interface Standing {
+	readonly around: Beside;
+	readonly starts: boolean;
+	readonly ends: boolean;
+	readonly wrapped: boolean;
+}
+
+const THE_HOLDER: Standing = { around: {}, starts: true, ends: true, wrapped: false };
+
+const shownIn = (node: { readonly $type: number }): readonly Structured[] => {
+	const own = shownAs.get(node);
+	return own !== undefined ? [own] : nodesIn(node).flatMap(shownIn);
+};
+
+const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, { around, starts, ends, wrapped }: Standing = THE_HOLDER): void => {
 	if (!holdsOwner(node)) return;
-	takeUnitComments(node, holder, isComment, read);
-	const rows = itemsBySlot(node);
-	const lastPart = rows.findLastIndex((items) => items.some(hasKind));
-	for (const [part, items] of rows.entries()) {
-		const atEnd = ends ?? part === lastPart;
+	const units = ownsSides(node) ? (unitSidesOf(node) ?? []) : [];
+	const parts = itemsBySlot(node);
+	const lastPart = parts.findLastIndex(({ items }) => items.some(hasKind));
+	const within = wrapped ? parts.map(({ items }) => items.filter(hasKind).flatMap(shownIn)) : [];
+	const sole = within.flat().length === 1 ? within.flat()[0] : undefined;
+	const solePart = sole === undefined ? -1 : within.findIndex((shown) => shown.length > 0);
+	for (const [part, { slot, items }] of parts.entries()) {
 		for (const [at, item] of items.entries()) {
+			const atStart = starts && at === 0 && parts.slice(0, part).every((before) => before.items.length === 0);
+			const atEnd = ends && part >= lastPart && items.slice(at + 1).every(onlyFixedTokens);
+			const unit = units.find((held) => held.slot === slot && held.item === at);
+			const ahead = part < solePart && at === items.length - 1 ? { after: sole } : {};
+			if (unit !== undefined) takeUnitComments(node, unit, items[at - 1], { ...besideOf(items, at, {}), ...ahead }, holder, atEnd, isComment, read);
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
-			const beside = items.length > 1 ? besideOf(items, at, around) : around;
+			const beside = { ...(items.length > 1 ? besideOf(items, at, around) : around), ...ahead };
 			takeBack(item);
 			const comments = unlent(item, ownCommentsOn(item, isComment));
-			if (comments !== undefined) {
-				const undone: (() => void)[] = [];
-				if (comments.leading !== undefined) {
-					const first = edgeShown(item, 0);
-					const [to, side, outside] = first !== undefined ? ([first, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
-					undone.push(attach(to, side, comments.leading.map(read), outside));
-				}
-				if (comments.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), false));
-				if (comments.trailing !== undefined) {
-					const last = edgeShown(item, -1);
-					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, atEnd ? 'trailing' : 'leading', false] as const);
-					undone.push(attach(to, side, comments.trailing.map(read), outside));
-				}
-				takenFrom.set(item, undone);
+			const undone: (() => void)[] = [];
+			if (comments?.leading !== undefined) {
+				const first = atStart && !startsAtItsStructure(item, isComment) ? undefined : edgeShown(item, 0);
+				const [to, side, place] = first !== undefined ? ([first, 'leading', 'ahead'] as const) : beside.before !== undefined && (!onlyFixedTokens(item) || listedAfter(node, items[at - 1], comments.leading[0])) ? ([beside.before, 'trailing', 'end'] as const) : ([holder, holderSide(holder, atEnd && onlyFixedTokens(item)), 'end'] as const);
+				undone.push(attach(to, side, comments.leading.map(read), place));
 			}
-			takeConsumed(item, holder, isComment, read, beside, atEnd);
+			if (comments?.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), 'end'));
+			takeConsumed(item, holder, isComment, read, { around: beside, starts: atStart, ends: atEnd, wrapped: true });
+			if (comments?.trailing !== undefined) {
+				const last = edgeShown(item, -1);
+				const [to, side, place] = last !== undefined ? ([last, 'trailing', 'end'] as const) : beside.after !== undefined ? ([beside.after, 'leading', 'ahead'] as const) : ([holder, atEnd ? 'trailing' : 'leading', 'end'] as const);
+				undone.push(attach(to, side, comments.trailing.map(read), place));
+			}
+			if (comments !== undefined) takenFrom.set(item, undone);
 		}
 	}
 };
@@ -411,7 +481,7 @@ export const commented = <T>(node: { readonly $type: number }, result: T, isComm
 	const own = commentsOn(node, isComment);
 	if (own !== undefined) {
 		const taken = lent.get(node);
-		for (const side of TRIVIA_SIDES) if (own[side] !== undefined && taken?.has(side) !== true) attach(result, side, own[side].map(readComment), side === 'leading');
+		for (const side of TRIVIA_SIDES) if (own[side] !== undefined && taken?.has(side) !== true) attach(result, side, own[side].map(readComment), side === 'leading' ? 'start' : 'end');
 		for (const { wrapper, sides } of lentTo.get(node) ?? []) lent.set(wrapper, new Set([...(lent.get(wrapper) ?? []), ...sides]));
 	}
 	shownAs.set(node, result);

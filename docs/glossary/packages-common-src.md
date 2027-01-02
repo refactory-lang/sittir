@@ -2519,7 +2519,7 @@ Writes the comments a structure carries in `$trivia` onto the node a build arm m
 
 An `inner` comment on a node that takes none goes to the first node under it that takes one and holds nothing, asked of the same test the write applies (`isEmptyNode`), and otherwise goes `leading`.
 
-A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. An `inner` comment with no holder under such a node goes after the node's first part, its opening token. A `leading` one is refused, as the direct API refuses it.
+A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. An `inner` comment with no holder under such a node goes after the node's first part, its opening token, in an edit as in a build: a draft runs under a handle of its own that knows no refusals, so the draft's kind functions are asked. A `leading` one is refused, as the direct API refuses it.
 
 Where the language moves carried comments, each comment written beside the node that ends a line leaves that move (`placingAbove`) for the build to make once it stands (`placeOnceBuilt`). Whether it ends a line is read from what was written, not from the input's path, since a builder may give a comment another form: a line comment kind, or a comment holding any line terminator ECMAScript counts (line feed, carriage return, U+2028, U+2029). A comment a placement moved does not join a run (`startsApart`).
 
@@ -3558,7 +3558,17 @@ Gives the structure a node read as the comments the direct API holds for it, in 
 
 Each comment is read once. A node under this one that is read later than the walk took its comments, as the type arguments a Java call reads through its callee are, takes them back (`takeBack`) before it reads them as its own.
 
-It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the structure its first item reads as, and what it trails to its last item's (`edgeShown`). Where that item is bare text, the comment goes to the neighbouring item on the comment's side and never past the bare one, and to the holder's own `leading` or `trailing` where no neighbour reads as a structure. Trailing comments with no structure or neighbour to take them go to the holder's `trailing` only where they stand in the holder's last part, as in the body of an `if` with no `else`; in an earlier part, as a body an `else` follows, they go to `leading`, so they pass no later part; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
+It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. Each comment goes by where its item stands among the code, not by which slot holds it.
+
+- What a node leads goes in front of the structure it opens with, else behind the item before, else to the holder's `leading`. A node holding fixed tokens only is sent behind the item before only where a comma lists the two together (`listedAfter`). Where the node is the first thing in its holder and a keyword or a bracket of its own stands before that structure (`startsAtItsStructure`), as go's `package`, it goes to the holder's `leading`, which passes nothing. A clause further in, as `else` or `where`, keeps the comment at its structure, just behind the keyword: above the holder it would pass whole statements.
+- What a node trails goes behind the structure its last item reads as (`edgeShown`), or in front of the item after it.
+- A fixed token the holder writes, as python's `pass`, reads as no structure, so the comments beside it (its unit sides) move: what it trails goes in front of the item after it, and what stands in front of it goes to the holder. It goes behind the item before only where a comma lists the two together (`listedAfter`), as in a pattern or an argument list: behind a statement before, a comment of its own would end that statement's line.
+- Where the neighbour on a comment's side reads as no structure either, or there is none, the comment goes to the holder: to `trailing` where nothing but fixed tokens follows (`onlyFixedTokens`), so it passes no later statement or branch, else to `leading`. A leading comment follows one already put on the holder's `trailing`, so the two keep their order.
+- A wrapper that reads as exactly one structure, as a decorated definition, gives that structure as the neighbour of its parts in front of it, which read as none: a decorator folded into the path, as python's `@property`, keeps its comment above itself. A node with two structures, as an `if` with an `else`, is no such wrapper, so no comment enters another clause this way.
+
+A node's `inner` goes to the holder's `inner`.
+
+Comments keep the order they stand in the source. A node's leading comments are handed on before the walk goes into it and its trailing ones after, so appending puts an inner node's between an outer node's. Comments put in front of a structure's own leading ones go after those put there before them.
 
 A kind the build writes as a plain object, part of the node that holds it, is not read with `commented`: its comments are taken by the structure holding it, as a node read as bare text is. A comment node whose own text the parser read verbatim is kept as the node, not refused.
 
@@ -3576,7 +3586,11 @@ Runs a projection told which nodes own comments (`sideOwnersOf`). With a list, a
 
 ### `packages/common/src/portable/project-values.ts::itemsBySlot`
 
-What a node holds, one list per slot, in the slots' order. A slot that an accessor spells otherwise than it is stored (a keyword's presence, a blank arm) is read through its accessor, and every other one from storage. The reader walks it for the comments of nodes a structure leaves out, and the builder for the children of what it built.
+What a node holds, one list per slot with the slot's storage name, in the slots' order. A slot that an accessor spells otherwise than it is stored (a keyword's presence, a blank arm) is read through its accessor, and every other one from storage. The reader walks it for the comments of nodes a structure leaves out; the name tells it which slot a unit's comments belong to.
+
+### `packages/common/src/portable/project-values.ts::nodesIn`
+
+The nodes a node holds, over all its slots in order (`itemsBySlot`). The reader looks through it for the structure at an edge of a node it took apart, and the builder for the children of what it built.
 
 ### `packages/common/src/portable/project-values.ts::betweenMarks`
 

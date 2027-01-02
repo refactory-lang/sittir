@@ -78,10 +78,8 @@ jobs:
           BUILD_STORE: 'true'
           BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/addons" "$RUNNER_TEMP/trees" master
-      - name: Upload what the build packed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox" master
+      # Before the upload: a release holds 1000 files, and a full one takes no
+      # more. The newest ten are counted without what this run adds.
       - name: Drop bundles older than 14 days that this commit doesn't use
         if: github.event_name == 'push'
         env:
@@ -92,6 +90,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/paired-refs/build-store.mts cap 10 "$RUNNER_TEMP/addons/store/master"
+      - name: Upload what the build packed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox" master
 
   test:
     name: Restore or build and pack, storing nothing (ubuntu-24.04-arm)
