@@ -1969,22 +1969,29 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if s.is_empty() {
             return;
         }
+        // A copied gap that breaks the line and is yet to be written ends the
+        // line the held comments wait for: they go before it.
+        if !self.held.is_empty() && self.deferring.is_none() && self.tail.as_ref().is_some_and(|gap| gap.contains(&b'\n')) {
+            let gap = self.tail.take();
+            self.release_held();
+            self.tail = gap;
+        }
         if !self.held.is_empty() && self.deferring.is_none() {
             if self.lines_end_in_brackets_only() {
                 if self.write_to_line_end(s, how) {
                     return;
                 }
             } else {
-            let past = if self.held_breaks() { 0 } else { past_closers(s, self.closing()) };
-            let past = if past > 0 && self.holds_doc_comment() { 0 } else { past };
-            if past > 0 {
-                for run in &mut self.held {
-                    run.spaced = true;
+                let past = if self.held_breaks() { 0 } else { past_closers(s, self.closing()) };
+                let past = if past > 0 && self.holds_doc_comment() { 0 } else { past };
+                if past > 0 {
+                    for run in &mut self.held {
+                        run.spaced = true;
+                    }
                 }
-            }
-            if !s[past..].iter().all(|&byte| byte == b' ' || byte == b'\t') {
-                return self.write_past_held(s, past, how);
-            }
+                if !s[past..].iter().all(|&byte| byte == b' ' || byte == b'\t') {
+                    return self.write_past_held(s, past, how);
+                }
             }
         }
         let join = std::mem::take(&mut self.join_pending);

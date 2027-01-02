@@ -48,4 +48,12 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 		const call = called('send', build.identifier('alpha'), noted('b', '// a comment far longer than the width'));
 		expect(rs.render(call as never, { layout: { width: 24 } }).toString()).toBe('send(alpha, b()) // a comment far longer than the width\n');
 	});
+
+	it('stays on its line where the statement behind it is replaced', () => {
+		const root = rs.parse('fn f() {\n    x = a;\n    y = b;\n}\n') as any;
+		const named = [...root.$query().$descendants.ofType(rs.kinds.Identifier)].find((node: any) => node.$text() === 'a') as any;
+		named.$update((draft: any) => void draft.$trivia.trailing.push('// c'));
+		root.statements()[0].body().$update((draft: any) => void (draft.statements[1] = build.expressionStatement(build.identifier('n'))));
+		expect(String(root.$render())).toBe('fn f() {\n    x = a; // c\n    n;\n}\n');
+	});
 });

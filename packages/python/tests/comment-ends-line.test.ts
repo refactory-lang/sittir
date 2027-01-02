@@ -67,4 +67,12 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 	it('goes past a line that ends in `\\`', () => {
 		expect(commented('x = y + \\\n    1\n', 'y', 'leading', '# c')).toBe('x = y + \\\n    1 # c\n');
 	});
+
+	it('stays on its line where the statement behind it is replaced', () => {
+		const root = py.parse('def f():\n    x = a\n    y = b\n    z = c\n') as any;
+		const named = [...root.$query().$descendants.ofType(py.kinds.Identifier)].find((node: any) => node.$text() === 'a') as any;
+		named.$update((draft: any) => void draft.$trivia.trailing.push('# c'));
+		root.statements()[0].body().$update((draft: any) => void (draft.block[1] = py.build.identifier('n')));
+		expect(String(root.$render())).toBe('def f():\n    x = a # c\n    n\n    z = c\n');
+	});
 });
