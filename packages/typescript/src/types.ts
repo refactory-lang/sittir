@@ -3218,6 +3218,7 @@ export interface ImportStatement {
 			readonly __slotHints__?: Pair['__slotHints__'];
 			readonly __draftSlots__?: Pair['__draftSlots__'];
 			readonly key: () => Identifier | String;
+			readonly value: () => String;
 		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
@@ -3389,6 +3390,7 @@ export interface ImportAttribute {
 					readonly __slotHints__?: Pair['__slotHints__'];
 					readonly __draftSlots__?: Pair['__draftSlots__'];
 					readonly key: () => Identifier | String;
+					readonly value: () => String;
 			  }[]
 			| undefined;
 	};
@@ -3403,6 +3405,7 @@ export interface ImportAttribute {
 					readonly __slotHints__?: Pair['__slotHints__'];
 					readonly __draftSlots__?: Pair['__draftSlots__'];
 					readonly key: () => Identifier | String;
+					readonly value: () => String;
 			  }>
 			| ImportAttributeElements;
 	};
@@ -3413,7 +3416,7 @@ export interface ImportAttribute {
 			readonly elements: PlacedHint<T.ImportAttribute.LooseConfig['elements'], never, never>;
 		};
 		readonly $listView: ListViewHint<
-			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String; readonly value: () => T.String },
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -3429,6 +3432,7 @@ export interface ImportAttribute {
 		readonly __slotHints__?: Pair['__slotHints__'];
 		readonly __draftSlots__?: Pair['__draftSlots__'];
 		readonly key: () => Identifier | String;
+		readonly value: () => String;
 	}[];
 }
 
@@ -11282,6 +11286,7 @@ export interface ImportAttributeElements {
 		readonly __slotHints__?: Pair['__slotHints__'];
 		readonly __draftSlots__?: Pair['__draftSlots__'];
 		readonly key: () => Identifier | String;
+		readonly value: () => String;
 	}>;
 	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
@@ -11289,13 +11294,17 @@ export interface ImportAttributeElements {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
-			NonEmptyArray<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>,
+			NonEmptyArray<{
+				readonly $type: TSKindId.Pair;
+				readonly key: () => T.Identifier | T.String;
+				readonly value: () => T.String;
+			}>,
 			false,
 			true
 		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
-			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String; readonly value: () => T.String },
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -11307,6 +11316,7 @@ export interface ImportAttributeElements {
 		readonly __slotHints__?: Pair['__slotHints__'];
 		readonly __draftSlots__?: Pair['__draftSlots__'];
 		readonly key: () => Identifier | String;
+		readonly value: () => String;
 	}>;
 }
 
@@ -11448,6 +11458,7 @@ export interface ImportTypeAttributes {
 					readonly __slotHints__?: Pair['__slotHints__'];
 					readonly __draftSlots__?: Pair['__draftSlots__'];
 					readonly key: () => Identifier | String;
+					readonly value: () => String;
 			  }[]
 			| undefined;
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
@@ -11462,6 +11473,7 @@ export interface ImportTypeAttributes {
 					readonly __slotHints__?: Pair['__slotHints__'];
 					readonly __draftSlots__?: Pair['__draftSlots__'];
 					readonly key: () => Identifier | String;
+					readonly value: () => String;
 			  }>
 			| ImportAttributeElements;
 		readonly trailing_comma?: TSKindId.Comma | 0 | null;
@@ -11473,7 +11485,7 @@ export interface ImportTypeAttributes {
 			readonly elements: PlacedHint<T.ImportTypeAttributes.LooseConfig['elements'], never, never>;
 		};
 		readonly $listView: ListViewHint<
-			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String; readonly value: () => T.String },
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -11488,6 +11500,7 @@ export interface ImportTypeAttributes {
 		readonly __slotHints__?: Pair['__slotHints__'];
 		readonly __draftSlots__?: Pair['__draftSlots__'];
 		readonly key: () => Identifier | String;
+		readonly value: () => String;
 	}[];
 	readonly trailingComma: () => NonNullable<T.ImportTypeAttributes.Options>['trailingComma'] | undefined;
 }
@@ -11517,6 +11530,7 @@ export interface ImportType {
 			readonly __slotHints__?: Pair['__slotHints__'];
 			readonly __draftSlots__?: Pair['__draftSlots__'];
 			readonly key: () => Identifier | String;
+			readonly value: () => String;
 		}>;
 		readonly type_arguments?:
 			| NonEmptyArray<
@@ -15104,6 +15118,7 @@ export interface ExportDeclarationFrom {
 			readonly __slotHints__?: Pair['__slotHints__'];
 			readonly __draftSlots__?: Pair['__draftSlots__'];
 			readonly key: () => Identifier | String;
+			readonly value: () => String;
 		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
@@ -15165,6 +15180,7 @@ export interface ExportDeclarationNamespace {
 			readonly __slotHints__?: Pair['__slotHints__'];
 			readonly __draftSlots__?: Pair['__draftSlots__'];
 			readonly key: () => Identifier | String;
+			readonly value: () => String;
 		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
@@ -15222,6 +15238,7 @@ export interface ExportDeclarationAll {
 			readonly __slotHints__?: Pair['__slotHints__'];
 			readonly __draftSlots__?: Pair['__draftSlots__'];
 			readonly key: () => Identifier | String;
+			readonly value: () => String;
 		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
@@ -28726,12 +28743,24 @@ export namespace ImportAttribute {
 		| [value?: Admit<T.ImportAttributeElements>, options?: T.ImportAttribute.Options]
 		| [
 				elements: ListItems<
-					NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+					NonEmptyArgs<
+						Admit<{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						}>
+					>
 				>,
 				options?: T.ImportAttribute.Options
 		  ]
 		| [
-				elements: ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>,
+				elements: ListItems<
+					Admit<{
+						readonly $type: TSKindId.Pair;
+						readonly key: () => T.Identifier | T.String;
+						readonly value: () => T.String;
+					}>[]
+				>,
 				options?: T.ImportAttribute.Options
 		  ];
 	export type LooseArgs = [value?: T.ImportAttribute.Loose, options?: T.ImportAttribute.Options];
@@ -32737,27 +32766,57 @@ export namespace ImportAttributeElements {
 	export type Loose = LooseFor<TSKindId.ImportAttributeElements>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportAttributeElements>;
 	export type BuildArgs =
-		| [...elements: NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>]
+		| [
+				...elements: NonEmptyArgs<
+					Admit<{
+						readonly $type: TSKindId.Pair;
+						readonly key: () => T.Identifier | T.String;
+						readonly value: () => T.String;
+					}>
+				>
+		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-				...elements: NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+				...elements: NonEmptyArgs<
+					Admit<{
+						readonly $type: TSKindId.Pair;
+						readonly key: () => T.Identifier | T.String;
+						readonly value: () => T.String;
+					}>
+				>
 		  ]
 		| [
 				elements: ListItems<
-					NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+					NonEmptyArgs<
+						Admit<{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						}>
+					>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<
-					NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+					NonEmptyArgs<
+						Admit<{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						}>
+					>
 				>
 		  ];
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
 					LooseValue<
-						{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+						{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						},
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap
@@ -32768,7 +32827,11 @@ export namespace ImportAttributeElements {
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
 					LooseValue<
-						{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+						{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						},
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap
@@ -32779,7 +32842,11 @@ export namespace ImportAttributeElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+							{
+								readonly $type: TSKindId.Pair;
+								readonly key: () => T.Identifier | T.String;
+								readonly value: () => T.String;
+							},
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -32792,7 +32859,11 @@ export namespace ImportAttributeElements {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+							{
+								readonly $type: TSKindId.Pair;
+								readonly key: () => T.Identifier | T.String;
+								readonly value: () => T.String;
+							},
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -32976,12 +33047,24 @@ export namespace ImportTypeAttributes {
 		| [value?: Admit<T.ImportAttributeElements>, options?: T.ImportTypeAttributes.Options]
 		| [
 				elements: ListItems<
-					NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+					NonEmptyArgs<
+						Admit<{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						}>
+					>
 				>,
 				options?: T.ImportTypeAttributes.Options
 		  ]
 		| [
-				elements: ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>,
+				elements: ListItems<
+					Admit<{
+						readonly $type: TSKindId.Pair;
+						readonly key: () => T.Identifier | T.String;
+						readonly value: () => T.String;
+					}>[]
+				>,
 				options?: T.ImportTypeAttributes.Options
 		  ];
 	export type LooseArgs = [value?: T.ImportTypeAttributes.Loose, options?: T.ImportTypeAttributes.Options];

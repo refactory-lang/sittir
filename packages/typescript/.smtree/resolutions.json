@@ -1,5 +1,5 @@
 {
-	"grammarHash": "65656b89dd77297a2337e4dcfa08fbc44ab3453fa0ebaf0f1b76d9f79a0d8e0c",
+	"grammarHash": "bb9bfd841dfca0c35bdf2299dade3d84684bfef09abf038bf557be77037b5824",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_for_header","primary_expression"]},"step":"upstream-declared","sourceChains":[["_for_header"],["primary_expression"]],"conflict":{"symbolSequence":["'for'","'('","parenthesized_expression"],"lookahead":"'in'","interpretations":["primary_expression","_for_header"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_formal_parameter","_formal_parameter_without_receiver"]},"step":"default","sourceChains":[["_formal_parameter"],["_formal_parameter_without_receiver"]],"conflict":{"symbolSequence":["'<'","'('","'('","'('","optional_parameter"],"lookahead":"','","interpretations":["_formal_parameter","_formal_parameter_without_receiver"]}},
@@ -76,7 +76,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["using_declaration","primary_expression"]},"step":"default","sourceChains":[["using_declaration"],["primary_expression"]],"conflict":{"symbolSequence":["'using'"],"lookahead":"'['","interpretations":["using_declaration","using_declaration","primary_expression"]}}
 	],
 	"bound": {
-		"grammarHash": "d8faff1e0417fd8ac8983db518264e0d1e813431b50e7d82e2b978ef04e36357",
+		"grammarHash": "26806bec0110faed815eede4c598385c042654dae2ba99b9a28ad566a4432c70",
 		"resolutions": [
 			{"resolution":{"kind":"AddConflict","symbols":["class","_formal_parameter_without_receiver","_parameter_name_without_receiver"]},"step":"default","sourceChains":[["class"],["_formal_parameter_without_receiver"],["_parameter_name_without_receiver","_parameter_name"]],"conflict":{"symbolSequence":["'('","decorator"],"lookahead":"'public'","interpretations":["class_repeat1","_formal_parameter_repeat1"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["class","_parameter_name_set_accessor_signature"]},"step":"default","sourceChains":[["class"],["_parameter_name_set_accessor_signature","_parameter_name"]],"conflict":{"symbolSequence":["'{'","'set'","_property_name","'('","decorator"],"lookahead":"'class'","interpretations":["class_repeat1","_formal_parameter_repeat1"]}},

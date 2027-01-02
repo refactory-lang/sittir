@@ -1976,12 +1976,22 @@ export function buildImportAttributeElements(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
 	>;
 	return _buildImportAttributeElements(elements, options);
 }
 function _buildImportAttributeElements(
-	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
+	elements: NonEmptyArray<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
+	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportAttributeElements.Bound {
 	const { _item, _delimiter } = D.buildImportAttributeElements$data(elements, options);

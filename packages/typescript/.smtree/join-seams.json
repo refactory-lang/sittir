@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "3396a412e3387921b20d482ff1f1455f3b51622c3028cb289fd55c7365cadbd0",
-		"wasm": "53d9b35af28e06a25b8428e883238b6c867b995d7c5627528dd70457025ee9fa"
+		"source": "09dec7f2189fcd58afab5bb3ece6231374659d7edc1d49270198f02d2a12c58d",
+		"wasm": "4210f993d3081c1ac1bc9047bd881a6a7f902550a568b6759385f2592121470f"
 	},
 	"inputs": "c267cfd3225edab43e18635ffb59069d1c138d31ba70fa6e4b27f9afbd2c628e",
 	"seams": [
@@ -12,7 +12,6 @@
 		{"seam":"_extends_clause_single:members.1/members.0","next":"proven","ends":"<"},
 		{"seam":"_for_header:members.3","next":"proven","ends":"+-"},
 		{"seam":"_initializer:members.1","next":"proven","ends":"+-"},
-		{"seam":"_pair_import_attribute_elements:members.2","next":"proven","ends":"+-"},
 		{"seam":"_parameter_name:members.4","next":"proven","ends":"/"},
 		{"seam":"_parameter_name_without_receiver:members.4","next":"proven","ends":"/"},
 		{"seam":"_required_parameter_without_receiver:members.2","previous":"proven"},
@@ -223,7 +222,6 @@
 		"formal_parameters_elements",
 		"formal_parameters_elements_receiver",
 		"formal_parameters_elements_receiver_group",
-		"import_attribute_elements",
 		"lt",
 		"mapped_type_question_token",
 		"new_expression",

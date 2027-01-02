@@ -7559,7 +7559,11 @@ function viewModuleBlock(data: RecordPosition, tree: TreeHandle): T.ModuleBlock.
 }
 
 function viewImportAttributeElements$items(this: RecordHandle) {
-	return viewSlots<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>(this, 2, true);
+	return viewSlots<{
+		readonly $type: TSKindId.Pair;
+		readonly key: () => T.Identifier | T.String;
+		readonly value: () => T.String;
+	}>(this, 2, true);
 }
 function viewImportAttributeElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);

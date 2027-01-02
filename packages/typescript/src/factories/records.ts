@@ -380,11 +380,23 @@ export function buildImportAttribute<V extends Admit<T.ImportAttributeElements>>
 ): ReturnType<typeof _buildImportAttribute>;
 export function buildImportAttribute<
 	V extends ListItems<
-		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+		NonEmptyArgs<
+			Admit<{
+				readonly $type: TSKindId.Pair;
+				readonly key: () => T.Identifier | T.String;
+				readonly value: () => T.String;
+			}>
+		>
 	>
 >(elements: V & RefuseUndeclared<V>, options?: T.ImportAttribute.Options): ReturnType<typeof _buildImportAttribute>;
 export function buildImportAttribute<
-	V extends ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>
+	V extends ListItems<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>[]
+	>
 >(elements: V & RefuseUndeclared<V>, options?: T.ImportAttribute.Options): ReturnType<typeof _buildImportAttribute>;
 export function buildImportAttribute(...args: unknown[]) {
 	if (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)) {
@@ -5175,22 +5187,46 @@ export function buildModuleBlock(...args: unknown[]): T.ModuleBlock.Bound {
 }
 
 export function buildImportAttributeElements<
-	A extends NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+	A extends NonEmptyArgs<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
+	>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildImportAttributeElements>;
 export function buildImportAttributeElements<
 	V extends ListItems<
-		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+		NonEmptyArgs<
+			Admit<{
+				readonly $type: TSKindId.Pair;
+				readonly key: () => T.Identifier | T.String;
+				readonly value: () => T.String;
+			}>
+		>
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportAttributeElements>;
 export function buildImportAttributeElements<
-	A extends NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+	A extends NonEmptyArgs<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportAttributeElements>;
 export function buildImportAttributeElements<
 	V extends ListItems<
-		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+		NonEmptyArgs<
+			Admit<{
+				readonly $type: TSKindId.Pair;
+				readonly key: () => T.Identifier | T.String;
+				readonly value: () => T.String;
+			}>
+		>
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
@@ -5208,12 +5244,22 @@ export function buildImportAttributeElements(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
-		Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
 	>;
 	return _buildImportAttributeElements(elements, options);
 }
 function _buildImportAttributeElements(
-	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
+	elements: NonEmptyArray<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
+	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportAttributeElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttributeElements, elements);
@@ -5385,14 +5431,26 @@ export function buildImportTypeAttributes<V extends Admit<T.ImportAttributeEleme
 ): ReturnType<typeof _buildImportTypeAttributes>;
 export function buildImportTypeAttributes<
 	V extends ListItems<
-		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+		NonEmptyArgs<
+			Admit<{
+				readonly $type: TSKindId.Pair;
+				readonly key: () => T.Identifier | T.String;
+				readonly value: () => T.String;
+			}>
+		>
 	>
 >(
 	elements: V & RefuseUndeclared<V>,
 	options?: T.ImportTypeAttributes.Options
 ): ReturnType<typeof _buildImportTypeAttributes>;
 export function buildImportTypeAttributes<
-	V extends ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>
+	V extends ListItems<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>[]
+	>
 >(
 	elements: V & RefuseUndeclared<V>,
 	options?: T.ImportTypeAttributes.Options

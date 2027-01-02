@@ -17604,45 +17604,6 @@
 				}
 			}
 		},
-		"476": {
-			"value": {
-				"async": {
-					"types": [],
-					"kinds": [
-						253,
-						255,
-						257
-					]
-				},
-				"generator": {
-					"types": [
-						255
-					],
-					"kinds": []
-				},
-				"optionalChain": {
-					"types": [
-						438
-					],
-					"kinds": [
-						264,
-						265
-					]
-				},
-				"prefix": {
-					"types": [
-						442
-					],
-					"kinds": []
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						264
-					]
-				}
-			}
-		},
 		"480": {
 			"items": {
 				"optional": {

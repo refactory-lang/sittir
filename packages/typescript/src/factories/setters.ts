@@ -14023,7 +14023,13 @@ function withModuleBlock(node: object, setter: string, args: readonly unknown[])
 
 function _buildImportAttributeElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
+	elements: NonEmptyArray<
+		Admit<{
+			readonly $type: TSKindId.Pair;
+			readonly key: () => T.Identifier | T.String;
+			readonly value: () => T.String;
+		}>
+	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportAttributeElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttributeElements, elements);
@@ -14042,7 +14048,16 @@ function _buildImportAttributeElements$patch(
 function _buildImportAttributeElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>]
+		| [
+				'items',
+				NonEmptyArray<
+					Admit<{
+						readonly $type: TSKindId.Pair;
+						readonly key: () => T.Identifier | T.String;
+						readonly value: () => T.String;
+					}>
+				>
+		  ]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.ImportAttributeElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -14058,7 +14073,11 @@ function _buildImportAttributeElements$set(
 				return _buildImportAttributeElements$patch(
 					source,
 					inputs.elements as NonEmptyArray<
-						Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>
+						Admit<{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						}>
 					>,
 					{
 						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
@@ -14113,7 +14132,15 @@ function withImportAttributeElements(node: object, setter: string, args: readonl
 		case 'items':
 			return applySetter(
 				args,
-				(...vs: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>) =>
+				(
+					...vs: NonEmptyArray<
+						Admit<{
+							readonly $type: TSKindId.Pair;
+							readonly key: () => T.Identifier | T.String;
+							readonly value: () => T.String;
+						}>
+					>
+				) =>
 					rebuilt(node, handle, () =>
 						typeof vs[0] === 'object' &&
 						vs[0] !== null &&

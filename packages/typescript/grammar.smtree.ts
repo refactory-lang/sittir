@@ -341,13 +341,15 @@ const FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES = [
 const DECLARED_NAME = 'A specifier declares its `name`, in the file or among the exports (tsc ImportSpecifier.name, ExportSpecifier.name); what stands before `as` names the other side, where upstream calls it the name and the declared one an alias.';
 const RENAMED_EXPORT_WITNESSES = [{ text: 'export { a as b };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier', meaning: DECLARED_NAME }] as const;
 const RENAMED_IMPORT_WITNESSES = [{ text: 'import { a as b } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier', meaning: DECLARED_NAME }] as const;
-const IMPORT_ATTRIBUTE = 'TypeScript ImportAttributes (parseImportAttribute): each element is an ImportAttribute, a name, `:` and an expression; tsc refuses a shorthand, a spread, a method and a computed or numeric name ("\':\' expected", TS1005; "Identifier or string literal expected", TS1478)';
+const IMPORT_ATTRIBUTE = 'TypeScript ImportAttributes (parseImportAttribute): each element is an ImportAttribute, a name, `:` and a string; tsc refuses a shorthand, a spread, a method, a computed or numeric name and another value ("\':\' expected", TS1005; "Identifier or string literal expected", TS1478; "Import attribute values must be string literal expressions", TS2858), as ECMAScript does';
 const IMPORT_ATTRIBUTE_WITNESSES = [
 	{ text: 'import j from "a" with { type };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
 	{ text: 'import j from "a" with { ...x };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
 	{ text: 'import j from "a" with { m() {} };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
 	{ text: 'import j from "a" with { [k]: "json" };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
-	{ text: 'import j from "a" with { 1: "json" };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE }
+	{ text: 'import j from "a" with { 1: "json" };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
+	{ text: 'import j from "a" with { type: 1 };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
+	{ text: 'import j from "a" with { type: `json` };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE }
 ] as const;
 const FLOW_EXISTENTIAL_TYPE = "TypeScript Type: no type is `*`; Flow's existential type `*` reads in tsc as a JSDoc type, which only documentation comments take (tsc TS8020)";
 const FLOW_MAYBE_TYPE = "TypeScript Type: no type begins with `?`; Flow's maybe type `?T` is refused (tsc TS17020)";
@@ -1330,8 +1332,8 @@ export default grammar(enrich(base), wire({
 				)
 			)
 		),
-		_import_attribute_elements: vocabulary(() => {
-			const pair = () => field('item', edit(copy('pair'), { 'key:': edit(copy('_property_name'), { '.': narrow.except(match('private_property_identifier'), match('number'), match('computed_property_name')) }) }));
+		_import_attribute_elements: vocabulary(($) => {
+			const pair = () => field('item', edit(copy('pair'), { 'key:': edit(copy('_property_name'), { '.': narrow.except(match('private_property_identifier'), match('number'), match('computed_property_name')) }), 'value:': $.string }));
 			return seq(pair(), repeat(seq(',', pair())), optional(','));
 		}),
 		import_attribute: reauthored('accepts-invalid-syntax', IMPORT_ATTRIBUTE_WITNESSES, ($, original) =>

@@ -608,7 +608,7 @@
 		},
 		"everyRead": {
 			"onlyType": {
-				"an export keeps a class's decorators beside it, and no wrapper names the path of the declaration it holds (issue 1757)": {
+				"an export holds decorators and import attributes in one slot, so the type takes a decorator on a re-export and an import attribute on a declaration (issue 1980)": {
 					"statement.export.attributes, attribute": [
 						"statement.export.attributes takes no attribute"
 					]
