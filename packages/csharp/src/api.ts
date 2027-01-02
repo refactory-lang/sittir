@@ -11,15 +11,8 @@ import type { CsharpMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, CsharpNode, CsharpTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import {
-	querySlots,
-	querySlotPaths,
-	querySlotKinds,
-	visitStored,
-	visitPlaces,
-	structure,
-	triviaFacts
-} from './utils.js';
+import * as slots from './slots.js';
+import { querySlotPaths, querySlotKinds, visitStored, visitPlaces, structure, triviaFacts } from './utils.js';
 import { buildCommentArm1, buildCommentArm2 } from './factories/raw.js';
 import { coerceToCommentArm1 } from './factories/comments.js';
 import { RENDER_MODULE_HASH } from './hash.js';
@@ -79,7 +72,7 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 		])
 	}),
 	rootKinds: Object.freeze([256]),
-	querySlots,
+	slots,
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,

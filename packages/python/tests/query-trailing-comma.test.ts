@@ -6,7 +6,7 @@ import type { QueryPlan } from '@semmetree/types';
 import python from '../src/index.ts';
 import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
-import { querySlots } from '../src/utils.ts';
+import { slotNamed } from '../src/slots.ts';
 
 const py = await createEngine(python);
 
@@ -72,7 +72,7 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 describe('the separator and trailing-comma plans, natively, on 1, 1 + trailing, 2 and 2 + trailing items', () => {
 	const SOURCE = 'f(a)\nf(a,)\nf(a, b)\nf(a, b,)\n';
 	const id = TSKindId.ArgumentListElements;
-	const items = { slots: { [id]: querySlots[id]![0]![1] } };
+	const items = { slots: { [id]: slotNamed(id, 'items')! } };
 	const separated: QueryPlan = { op: 'or', of: [{ op: 'count', min: 2, ...items }, { op: 'delimiter', delimiter: 2 }] };
 	const trailingComma: QueryPlan = { op: 'and', of: [{ op: 'delimiter', delimiter: 2 }, { op: 'count', min: 2, ...items }] };
 	const lists = [...py.parse(SOURCE).$query().$descendants.ofType(py.kinds.ArgumentListElements)];

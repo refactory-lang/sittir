@@ -21,13 +21,14 @@ import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { UtilsEmitInput } from './inputs/utils.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { addressTablesFor, optionsEmitInput } from './options.ts';
-import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
+import { collectSitePreferences, type SitePreference } from '../compiler/model/site-preferences.ts';
 import { isEmitInput } from './is.ts';
 import type { IsEmitInput } from './inputs/guards.ts';
 import { nodeTestsEmitInput } from './test.ts';
 import type { NodeTestsEmitInput } from './inputs/tests.ts';
 import { TemplateEmitter, stampStaticSpacing } from './templates.ts';
 import { utilsEmitInput } from './client-utils.ts';
+import { slotsModule } from './slots-module.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { grammarRenderInputs, RenderModuleEmitter } from './render-module.ts';
 import { collectingEmitDiagnostics, emitShapeFailures, type EmitCollector } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -83,9 +84,11 @@ export interface EmitAllResult {
 	tests: NodeTestsEmitInput;
 	templates: EmittedTemplates;
 	utils: UtilsEmitInput;
+	slots: string;
 	renderModule?: RenderModuleDraft;
 	rootTreeTypeName?: string;
 	kindEntries: readonly KindEnumEntry[];
+	sitePreferences: readonly SitePreference[];
 }
 
 type RenderModuleEmission = { tag: 'emit'; validGrammar: GrammarName } | { tag: 'skip' };
@@ -238,6 +241,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const is = collector.guard(() => isEmitInput({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => nodeTestsEmitInput({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
 	const utils = collector.guard(() => utilsEmitInput({ grammar, nodeMap, kindEntries, tight, triviaKinds, structure: factoryEmitter.structure }));
+	const slots = utils === undefined ? undefined : collector.guard(() => slotsModule(utils.querySlots, kindEntries));
 
 	collector.assertClear();
 	if (
@@ -261,7 +265,8 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		options === undefined ||
 		is === undefined ||
 		tests === undefined ||
-		utils === undefined
+		utils === undefined ||
+		slots === undefined
 	) {
 		throw new Error('an emission stage produced nothing though no diagnostic was collected');
 	}
@@ -291,9 +296,11 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		tests,
 		templates,
 		utils,
+		slots,
 		renderModule,
 		rootTreeTypeName: wrapEmitter.rootTreeTypeName,
-		kindEntries
+		kindEntries,
+		sitePreferences
 	};
 }
 

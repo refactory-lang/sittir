@@ -1,9 +1,9 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
-import { compositionOf, type KindModifiers, kindModifiersOf, readVocabulary, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
+import { compositionOf, kindModifiersOf, readVocabulary, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
 import { loadCorpusEntries } from '@semmetree/codegen/corpus';
 import { type GrammarName, PORTABLE_TABLE_FILE } from '@semmetree/model/grammars';
-import { needsSteps } from '@semmetree/model/kind-modifiers';
+import { type KindModifiers, needsSteps } from '@semmetree/model/kind-modifiers';
 import { modifiersByPath, type PortableBuildTable } from '@semmetree/model/portable-table';
 import type { Language, PortableLanguageAPI } from '@semmetree/types';
 import { languageByName } from '../../src/languages.ts';

@@ -17,8 +17,7 @@ import type {
 	VisitPlaces,
 	VisitStored,
 	QuerySlotPaths,
-	QuerySlotEntry,
-	QuerySlots,
+	LanguageSlots,
 	Recorder,
 	SlotRef,
 	SlotSubject,
@@ -108,7 +107,7 @@ export interface TreeQuery {
 }
 
 export interface QueryHooks {
-	readonly querySlots: QuerySlots;
+	readonly slots: LanguageSlots;
 	readonly querySlotPaths: QuerySlotPaths;
 	readonly querySlotKinds: QuerySlotKinds;
 	readonly visitStored: VisitStored;
@@ -228,8 +227,7 @@ interface QuerySlot {
 	readonly keywordKind: number | undefined;
 }
 
-const slotTables = new WeakMap<QuerySlots, Map<number, ReadonlyMap<string, QuerySlot>>>();
-const NO_SLOTS: ReadonlyMap<string, QuerySlot> = new Map();
+const slotTables = new WeakMap<LanguageSlots, Map<number, ReadonlyMap<string, QuerySlot>>>();
 const NO_SLOT: SlotPath = Object.freeze({ subjects: [{ slots: {} }], items: 0 });
 
 function pathOf(kind: number, slot: number, through: QuerySlotPath | undefined): SlotPath {
@@ -241,28 +239,18 @@ function heldAt({ subjects, items }: SlotPath, at: number | undefined, test: (su
 	return placed.slice(0, -1).reduceRight((of, subject) => ({ op: 'child', ...subject, of }), test(placed.at(-1)!));
 }
 
-function slotsOf({ querySlots: table, querySlotPaths }: QueryHooks, kind: number): ReadonlyMap<string, QuerySlot> {
-	let byKind = slotTables.get(table);
-	if (byKind === undefined) slotTables.set(table, (byKind = new Map()));
-	let slots = byKind.get(kind);
-	if (slots === undefined)
-		byKind.set(
-			kind,
-			(slots =
-				table[kind] === undefined
-					? NO_SLOTS
-					: new Map(
-							table[kind].map(([accessor, slot, keyword, , keywordKind]) => [
-								accessor,
-								{ path: pathOf(kind, slot, querySlotPaths(kind, accessor)), keyword, keywordKind }
-							])
-						))
-		);
+function slotsOf({ slots: language, querySlotPaths }: QueryHooks, kind: number): ReadonlyMap<string, QuerySlot> {
+	let byKind = slotTables.get(language);
+	if (byKind === undefined) slotTables.set(language, (byKind = new Map()));
+	const known = byKind.get(kind);
+	if (known !== undefined) return known;
+	const slots = new Map<string, QuerySlot>();
+	language.visitSlots(kind, (accessor, _key, slot) => {
+		slots.set(accessor, { path: pathOf(kind, slot, querySlotPaths(kind, accessor)), keyword: language.slotKeyword(kind, slot), keywordKind: language.slotKeywordKind(kind, slot) });
+		return true;
+	});
+	byKind.set(kind, slots);
 	return slots;
-}
-
-function everyAccessor(table: QuerySlots): ReadonlySet<string> {
-	return new Set(Object.values(table).flatMap((row) => row.map(([accessor]) => accessor)));
 }
 
 function refuse(message: string): never {
@@ -753,12 +741,12 @@ function printedBare(handle: EngineHandle | undefined, node: AnyUntypedNode): st
 interface HeldValues<N> {
 	readonly isNode: (item: object) => item is N & object;
 	readonly kindOf: (node: N) => number;
-	readonly valuesOf: (node: N, slot: QuerySlotEntry) => readonly unknown[] | number | undefined;
+	readonly valuesOf: (node: N, slot: number) => readonly unknown[] | number | undefined;
 	readonly textOf: (node: N) => string | undefined;
 	readonly delimiterOf: (node: N) => unknown;
 }
 
-function itemsOver<N extends { readonly view: () => unknown }>(querySlots: QuerySlots, handle: EngineHandle | undefined, held: HeldValues<N>): PlanItems<N> {
+function itemsOver<N extends { readonly view: () => unknown }>(language: LanguageSlots, handle: EngineHandle | undefined, held: HeldValues<N>): PlanItems<N> {
 	const words = new Map<number, string>();
 	const wordText = (kind: number): string => {
 		const known = words.get(kind);
@@ -773,9 +761,11 @@ function itemsOver<N extends { readonly view: () => unknown }>(querySlots: Query
 		isChild: (item) => typeof item !== 'string',
 		itemsIn(node, { slots }) {
 			const kind = held.kindOf(node);
-			const row = querySlots[kind]?.find(([, number]) => number === slots[kind]);
-			const values = row === undefined ? undefined : held.valuesOf(node, row);
-			return typeof values === 'number' ? Array.from({ length: values }, () => new StoredKeyword(row![2]!, row![4])) : values;
+			const slot = slots[kind];
+			const values = slot === undefined ? undefined : held.valuesOf(node, slot);
+			if (typeof values !== 'number') return values;
+			const [keyword, keywordKind] = [language.slotKeyword(kind, slot!)!, language.slotKeywordKind(kind, slot!)];
+			return Array.from({ length: values }, () => new StoredKeyword(keyword, keywordKind));
 		},
 		textOf(item) {
 			if (typeof item === 'string') return item;
@@ -791,14 +781,17 @@ function itemsOver<N extends { readonly view: () => unknown }>(querySlots: Query
 	};
 }
 
-export function storedItems({ querySlots, view }: Pick<QueryHooks, 'querySlots' | 'view'>, handle: EngineHandle | undefined): PlanItems<StoredNode> {
-	return itemsOver<StoredNode>(querySlots, handle, {
+export function storedItems({ slots, view }: Pick<QueryHooks, 'slots' | 'view'>, handle: EngineHandle | undefined): PlanItems<StoredNode> {
+	return itemsOver<StoredNode>(slots, handle, {
 		isNode: (item): item is StoredNode => 'data' in item,
 		kindOf: ({ data }) => kindOf(data) ?? -1,
-		valuesOf({ data, route }, [, , keyword, key]) {
+		valuesOf({ data, route }, slot) {
 			if (opaqueText(data) !== undefined) return undefined;
+			const kind = kindOf(data) ?? -1;
+			const key = slots.slotKey(kind, slot);
+			if (key === undefined) return undefined;
 			const held = (data as Readonly<Record<string, unknown>>)[key];
-			if (keyword !== undefined) return Number(held ?? 0);
+			if (slots.slotKeyword(kind, slot) !== undefined) return Number(held ?? 0);
 			const itemOf = (value: unknown, item: number): unknown => {
 				if (typeof value !== 'object' || value === null) return value;
 				const link = route === null ? null : linked(route, key, item);
@@ -812,11 +805,11 @@ export function storedItems({ querySlots, view }: Pick<QueryHooks, 'querySlots' 
 	});
 }
 
-export function recordItems({ querySlots, visitPlaces }: Pick<QueryHooks, 'querySlots' | 'visitPlaces'>, arena: Arena): PlanItems<StoredRecord> {
-	return itemsOver<StoredRecord>(querySlots, treeEngineHandle(arena.tree), {
+export function recordItems({ slots, visitPlaces }: Pick<QueryHooks, 'slots' | 'visitPlaces'>, arena: Arena): PlanItems<StoredRecord> {
+	return itemsOver<StoredRecord>(slots, treeEngineHandle(arena.tree), {
 		isNode: (item): item is StoredRecord => 'arena' in item,
 		kindOf: ({ kind }) => kind,
-		valuesOf: (record, [, number]) => valuesIn(record, number, visitPlaces),
+		valuesOf: (record, slot) => valuesIn(record, slot, visitPlaces),
 		textOf: ({ text }) => text(),
 		delimiterOf: delimiterIn
 	});
@@ -925,7 +918,7 @@ const NO_ROUTES = 'a query answered nodes with no route to them';
 const NO_ROUTE = -2;
 
 function treeEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, start: ObjectLink | null, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
-	const linkTo = start && routeLinks(start, prefixes, (link, step) => linked(link, storageKeyOf(hooks.querySlots, prefixes[step + 1]!, prefixes[step + 2]!), prefixes[step + 3]!));
+	const linkTo = start && routeLinks(start, prefixes, (link, step) => linked(link, storageKeyOf(hooks.slots, prefixes[step + 1]!, prefixes[step + 2]!), prefixes[step + 3]!));
 	const handle = treeEngineHandle(tree);
 	return items.map((item, index) => {
 		if (typeof item === 'number') return entryOfItem(item);
@@ -942,10 +935,10 @@ function treeEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' 
 	});
 }
 
-function storageKeyOf(slots: QuerySlots, kind: number, slot: number): string {
-	const row = slots[kind]?.find(([, number]) => number === slot);
-	if (row === undefined) throw new Error(NO_ROUTES);
-	return row[3];
+function storageKeyOf(slots: LanguageSlots, kind: number, slot: number): string {
+	const key = slots.slotKey(kind, slot);
+	if (key === undefined) throw new Error(NO_ROUTES);
+	return key;
 }
 
 function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
@@ -1342,11 +1335,12 @@ function shapeRef(slot: string, is: (flag: string) => Cond, some: (condition?: I
 }
 
 function recorder(context: Context, kind: number | undefined, among: readonly number[] = kind === undefined ? [] : [kind], holder?: string): Recorder<unknown> {
-	const table = context.hooks.querySlots;
+	const { slots } = context.hooks;
 	const owner = kind === undefined ? 'this grammar' : kindLabel(context, kind);
 	const named = holder === undefined ? owner : `any kind ${holder} holds`;
 	const known = kind === undefined ? undefined : slotsOf(context.hooks, kind);
-	const names: ReadonlySet<string> = known === undefined ? everyAccessor(table) : new Set(among.flatMap((held) => [...slotsOf(context.hooks, held).keys()]));
+	const isName = known === undefined ? slots.isSlotName : (name: string): boolean => among.some((held) => slotsOf(context.hooks, held).has(name));
+	const names = (): readonly string[] => (known === undefined ? slots.slotNames() : [...new Set(among.flatMap((held) => [...slotsOf(context.hooks, held).keys()]))]);
 	const refFor = (key: string): SlotRef<string, unknown> | PresenceRef => {
 		if (known === undefined || kind === undefined) return shapeRef(key, shapeFlagRef(context, key), shapeSome(context, key));
 		const slot = known.get(key);
@@ -1357,14 +1351,14 @@ function recorder(context: Context, kind: number | undefined, among: readonly nu
 	return new Proxy(Object.create(null) as Recorder<unknown>, {
 		get(_, key) {
 			if (key === 'is') return flagRef(context, kind, among, named);
-			if (typeof key === 'string' && names.has(key)) return refFor(key);
+			if (typeof key === 'string' && isName(key)) return refFor(key);
 			return refuseRecorder(`${String(key)} is not a slot of ${named}`);
 		},
 		set: () => refuseRecorder('a condition cannot assign'),
-		has: (_, key) => typeof key === 'string' && names.has(key),
-		ownKeys: () => [...names],
+		has: (_, key) => typeof key === 'string' && isName(key),
+		ownKeys: names,
 		getOwnPropertyDescriptor: (_, key) =>
-			typeof key === 'string' && names.has(key)
+			typeof key === 'string' && isName(key)
 				? { configurable: true, enumerable: true, value: refFor(key) }
 				: undefined
 	});

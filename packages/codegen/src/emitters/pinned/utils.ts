@@ -28,12 +28,6 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	const numbers = (values: readonly number[]) => t.array(...values.map(num));
 	const setOf = (item: PinnedKinds['StringKeyword'] | PinnedKinds['NumberKeyword'], values: Expression) => t.newExpression({ callee: 'Set', typeArguments: t.typeArguments(item), arguments: t.arguments(values) });
 	const tableOf = (rows: readonly (readonly [number, Expression])[]) => freeze(objectOf(rows.map(([kindId, value]) => t.pair({ key: num(kindId), value }))));
-	const slotEntry = (slot: QuerySlotInput): Expression => {
-		const base = [slot.accessor, slot.slot, slot.keyword, slot.storageKey];
-		if (slot.spellings !== undefined) return jsonOf([...base, slot.keywordKind, slot.blank === true ? true : undefined, slot.spellings]);
-		if (slot.blank === true) return jsonOf([...base, slot.keywordKind, true]);
-		return jsonOf(slot.keywordKind === undefined ? base : [...base, slot.keywordKind]);
-	};
 	const declared = (name: string, value: Expression, type?: Parameters<B['typeAnnotation']>[0]) =>
 		t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] });
 	const exported = (...declaration: Parameters<typeof declared>) => t.exportStatementDefaultDeclaration({ content: declared(...declaration) });
@@ -133,13 +127,12 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	]);
 	const root = t.program({
 		statements: [
-			typeImported('@semmetree/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'QuerySlots', 'StructureTable', 'TriviaFacts', 'VisitPlaces', 'VisitStored'].map(specifier)).$trivia.leading(header()),
+			typeImported('@semmetree/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'StructureTable', 'TriviaFacts', 'VisitPlaces', 'VisitStored'].map(specifier)).$trivia.leading(header()),
 			imported('@semmetree/common/utils', specifier('bindRuntime')),
 			imported('./types.js', specifier('KIND_NAMES'), typeSpecifier(input.typeMap)),
 			imported('./consts.js', specifier('INNER_SITES')),
 			typeImported('./kinds.js', specifier('TSKindId')),
 			exported('triviaFacts', freeze(t.satisfiesExpression({ expression: facts, type: typeRef('TriviaFacts', 'TSKindId') }))),
-			exported('querySlots', tableOf(input.querySlots.map(([kindId, slots]) => [kindId, t.array(...slots.map(slotEntry))] as const)), 'QuerySlots'),
 			...paths.named.map(({ name, fact }) => declared(name, jsonOf(fact), 'QuerySlotPath')),
 			exported('querySlotPaths', paths.answer, 'QuerySlotPaths'),
 			...held.named.map(({ name, fact }) => declared(name, numbers(fact), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)),

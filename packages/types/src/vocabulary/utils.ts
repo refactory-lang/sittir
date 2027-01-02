@@ -1,4 +1,4 @@
-import type { GrammarMap } from './map.ts';
+import type { GrammarMap, Paths } from './map.ts';
 
 export type Under<P extends string> = P | `${P}.${string}`;
 
@@ -69,12 +69,33 @@ type Dropped<T, N> = { readonly [M in keyof T as M extends N ? never : M]: T[M] 
 
 type FactsAt<G extends GrammarMap, P> = P extends keyof G['facts'] ? G['facts'][P] : {};
 
+/** A comment in a portable structure: its path under `comment` and its text, without the language's marks. */
+export interface CommentStructure {
+	readonly $path: Extract<keyof Paths<GrammarMap>, `comment.${string}`>;
+	readonly $value?: string;
+	readonly $trivia?: never;
+}
+
+/**
+ * The comments of a portable structure: before it (`leading`), after it (`trailing`), and inside it where no
+ * structure of its own holds them (`inner`). A structure without comments has no `$trivia`.
+ */
+export interface StructureTrivia {
+	readonly leading?: readonly CommentStructure[];
+	readonly trailing?: readonly CommentStructure[];
+	readonly inner?: readonly CommentStructure[];
+}
+
+type Commented<T> = T & { readonly $trivia?: StructureTrivia };
+
 type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends [never]
 	? T
 	: Dropped<T & { readonly $modifiers?: readonly N[]; readonly $at?: { readonly [M in keyof F]?: { readonly index: number; readonly spelling?: F[M] } } }, D | N>;
 
 export type NamedModifiers<G extends GrammarMap, T> = T extends readonly unknown[]
 	? { readonly [I in keyof T]: NamedModifiers<G, T[I]> }
-	: T extends { readonly $path: infer P }
-		? Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>
-		: T;
+	: T extends CommentStructure
+		? T & { readonly $trivia?: never }
+		: T extends { readonly $path: infer P }
+			? Commented<Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>>
+			: T;

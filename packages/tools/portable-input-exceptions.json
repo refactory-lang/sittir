@@ -51,6 +51,14 @@
 				"a structure's declaration.member.method.class.private_name.name, a word": [
 					"portable build: declaration.member.method.class.private_name spells name \"___\", which ^__(?<name>.*[^_]_?)$ does not match"
 				]
+			},
+			"a comment on a lone leaf: the leaf holds none until it is placed in a node": {
+				"identifier.simple, a read": [
+					"identifier holds no comments until it is placed: put it in a node first"
+				],
+				"literal.number.integer, a read": [
+					"integer_decimal_plain holds no comments until it is placed: put it in a node first"
+				]
 			}
 		},
 		"onlyBuild": {
@@ -175,7 +183,6 @@
 		},
 		"unread": [
 			"clause.import.wildcard",
-			"comment.line",
 			"declaration.constant",
 			"declaration.import.specifier",
 			"declaration.member.accessor.getter",
@@ -287,6 +294,26 @@
 				"expression.call.callee, a number": [
 					"expression.call.callee builds no integer number"
 				]
+			},
+			"an inner comment on a node with content: refused as the direct API refuses it": {
+				"file.statements, a string": [
+					"trivia: source_file is not empty; attach to a child with leading/trailing"
+				],
+				"file.statements, a number": [
+					"trivia: source_file is not empty; attach to a child with leading/trailing"
+				],
+				"file.statements, a boolean": [
+					"trivia: source_file is not empty; attach to a child with leading/trailing"
+				],
+				"macro.group.brace.tokens, a string": [
+					"trivia: delim_token_tree_brace is not empty; attach to a child with leading/trailing"
+				],
+				"macro.group.brace.tokens, a number": [
+					"trivia: delim_token_tree_brace is not empty; attach to a child with leading/trailing"
+				],
+				"macro.group.brace.tokens, a boolean": [
+					"trivia: delim_token_tree_brace is not empty; attach to a child with leading/trailing"
+				]
 			}
 		},
 		"onlyBuild": {
@@ -391,12 +418,6 @@
 			"onlyBuild": {}
 		},
 		"unread": [
-			"comment.block",
-			"comment.block.doc",
-			"comment.block.doc.inner",
-			"comment.line",
-			"comment.line.doc",
-			"comment.line.doc.inner",
 			"declaration.constant.private",
 			"declaration.constant.public",
 			"declaration.constant.public.restricted",
@@ -536,9 +557,6 @@
 	"typescript": {
 		"onlyType": {
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.doc.$value, only a string": [
-					"portable build: the comment_block built for comment.block.doc does not read as comment.block.doc"
-				],
 				"comment.html, a bare string": [
 					"html_comment: text does not match pattern: a"
 				],
@@ -904,7 +922,6 @@
 			"comment.block",
 			"comment.block.doc",
 			"comment.html",
-			"comment.line",
 			"declaration.import.namespace",
 			"declaration.member.accessor.getter.private",
 			"declaration.member.accessor.getter.protected",
@@ -1044,9 +1061,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.doc.$value, only a string": [
-					"portable build: the block_comment built for comment.block.doc does not read as comment.block.doc"
-				],
 				"literal.number.integer.$value, only a number": [
 					"decimal_integer_literal.content: text does not match pattern: 1.5"
 				],
@@ -1086,6 +1100,11 @@
 				],
 				"statement.loop.counted.initializers, a list of two": [
 					"statement.loop.counted.initializers holds one value, not 2"
+				]
+			},
+			"a comment on a lone leaf: the leaf holds none until it is placed in a node": {
+				"identifier.simple, a read": [
+					"identifier holds no comments until it is placed: put it in a node first"
 				]
 			}
 		},
@@ -1286,9 +1305,7 @@
 		},
 		"unread": [
 			"clause.case.label.default",
-			"comment.block",
 			"comment.block.doc",
-			"comment.line",
 			"declaration.constant",
 			"declaration.constant.private",
 			"declaration.constant.public",
@@ -1777,8 +1794,6 @@
 		},
 		"unread": [
 			"clause.case.label.default",
-			"comment.block",
-			"comment.line",
 			"declaration.constant.public",
 			"declaration.function",
 			"declaration.function.public",
@@ -1854,12 +1869,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.doc.$value, only a string": [
-					"portable build: the comment_arm2 built for comment.block.doc does not read as comment.block.doc"
-				],
-				"comment.line.doc.$value, only a string": [
-					"portable build: the comment_arm1 built for comment.line.doc does not read as comment.line.doc"
-				],
 				"literal.number.integer.$value, only a number": [
 					"integer_literal_decimal.content: text does not match pattern: 1.5"
 				],
@@ -2566,9 +2575,7 @@
 			"clause.bounds.unmanaged",
 			"clause.bounds.value_type",
 			"clause.case.label.default",
-			"comment.block",
 			"comment.block.doc",
-			"comment.line",
 			"comment.line.doc",
 			"declaration.constant.private.protected",
 			"declaration.constant.protected",

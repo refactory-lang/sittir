@@ -5,7 +5,6 @@ export * from './path-facts.ts';
 export * from './routes.ts';
 export * from './input.ts';
 export * from './kind-modifiers.ts';
-export type { KindModifiers } from '@semmetree/model/kind-modifiers';
 export * from './hash.ts';
 export * from './grammar-bindings.ts';
 export * from './leads.ts';

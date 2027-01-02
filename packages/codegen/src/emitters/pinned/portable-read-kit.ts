@@ -95,7 +95,7 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		return { kept: statements.filter((statement) => kept.has(statement)), live };
 	};
 	const t = tracked(pinnedGapsOf(builders, pin), '') as B;
-	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, union, objectOf } = codeKit(t, kinds);
+	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, kindSwitch, union, objectOf } = codeKit(t, kinds);
 	const isConstant = (operand: unknown): operand is typeof t.true | typeof t.false => operand === t.true || operand === t.false;
 	const constantOf = (operand: unknown): boolean | undefined => (isConstant(operand) ? operand === t.true : undefined);
 	const paren = (value: Expression) => (isConstant(value) ? value : parenthesized(value));
@@ -178,20 +178,7 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		if (name === undefined) {
 			name = `kinds${kindSets.size}`;
 			kindSets.set(key, name);
-			kindSetFunctions.push(
-				constant(
-					name,
-					lambda(
-						block(
-							t.switchStatement({
-								value: paren(id('kind')),
-								body: t.switchBody(...sorted.map((k, i) => t.switchCase({ labels: num(k), statements: i === sorted.length - 1 ? [ret(t.true)] : [] })), t.switchDefault({ statements: [ret(t.false)] }))
-							})
-						),
-						'kind'
-					)
-				)
-			);
+			kindSetFunctions.push(constant(name, lambda(block(kindSwitch(id('kind'), sorted)), 'kind')));
 		}
 		return id(name);
 	};

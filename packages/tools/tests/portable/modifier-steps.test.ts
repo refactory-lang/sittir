@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { compositionOf, type KindModifiers, kindModifiersOf, readVocabulary, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
+import { compositionOf, kindModifiersOf, readVocabulary, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
 import { type GrammarName, PORTABLE_TABLE_FILE } from '@semmetree/model/grammars';
+import type { KindModifiers } from '@semmetree/model/kind-modifiers';
 import { modifiersByPath, type PortableBuildTable } from '@semmetree/model/portable-table';
 import { generatedTable } from '../../src/vocabulary/builds.ts';
 

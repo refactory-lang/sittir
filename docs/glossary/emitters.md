@@ -7187,7 +7187,7 @@ How the parser delivers a slot's children, read from its values: a value with a 
 
 ### `packages/codegen/src/emitters/client-utils.ts::querySlotRows`
 
-Each kind's slots, by stamped kind id: the accessor a node reads the slot through (`propertyName`), the slot's number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), the keyword when the slot holds that keyword's presence (`keywordPresenceValue`), and the key the node stores the slot under (`storageKeyOf`). The emitter writes each slot with all four places, so no reader's index moves when a keyword is absent. The storage key pairs an accessor with what the node data and its records are keyed by: node JSON writes a unit child's comments, which its parent's unit sides hold by storage key, under the accessor that reads the unit. The keyword is the one fact that tells a boolean slot from a text slot: the recorder gives such a slot a member with only `eq(boolean)`, and a portable read reads its `true` as the keyword's text, the source text the native walk reads. A query condition compiles on the client to these numbers, so the native evaluator knows no slot names and routes the slot by the read's own router. A slot that counts a repeated keyword needs the keyword's kind id, which its view yields once per keyword, so the emitter refuses one whose keyword has none (`counted-keyword-without-kind`). A slot with no field in its kind's native node cannot be numbered, and the emitter throws, as it does for a slot read as `is` (`RECORDER_FLAG_KEY`), the recorder's flag test. A kind with no slots has no row. Two nodes stamped with one kind id must agree on the row, and the emitter throws when they do not.
+Each kind's slots, by stamped kind id: the accessor a node reads the slot through (`propertyName`), the slot's number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), the keyword when the slot holds that keyword's presence (`keywordPresenceValue`), and the key the node stores the slot under (`storageKeyOf`). The storage key pairs an accessor with what the node data and its records are keyed by: node JSON writes a unit child's comments, which its parent's unit sides hold by storage key, under the accessor that reads the unit. The keyword is the one fact that tells a boolean slot from a text slot: the recorder gives such a slot a member with only `eq(boolean)`, and a portable read reads its `true` as the keyword's text, the source text the native walk reads. A query condition compiles on the client to these numbers, so the native evaluator knows no slot names and routes the slot by the read's own router. A slot that counts a repeated keyword needs the keyword's kind id, which its view yields once per keyword, so the emitter refuses one whose keyword has none (`counted-keyword-without-kind`). A slot with no field in its kind's native node cannot be numbered, and the emitter throws, as it does for a slot read as `is` (`RECORDER_FLAG_KEY`), the recorder's flag test. A kind with no slots has no row. Two nodes stamped with one kind id must agree on the row, and the emitter throws when they do not.
 
 ### `packages/codegen/src/emitters/client-utils.ts::throughOf`
 
@@ -7211,11 +7211,11 @@ The member a `where` recorder tests a flag by (`common/src/query.ts::flagRef`), 
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::QuerySlotInput`
 
-One slot of a kind's row of `querySlots`: the accessor a node reads it through, its number, the keyword when the slot holds that keyword's presence, the key the node stores it under, the keyword's kind id, `blank` when the slot's blank arm reads as `null`, the spellings of a slot whose grammar spells a member more than one way, and `through`, what its accessor reads through, which the emitter writes into the `querySlotPaths` function and not into the row, and `held`, the ids of the kinds its accessor gives, which it writes into `querySlotKinds`. The emitter writes the slot as the tuple the query reads, every place up to the last one the slot fills with an absent one as `undefined` (JSON would turn it into `null`). The language hooks carry the table to the engine, where a node's query facet takes its slot names from the row of the node's kind and a `where` condition compiles each slot it reads to that slot's number.
+One slot of a kind, as the generated functions about slots are written from it (`slotsModule`, `emitUtils`): the accessor a node reads it through, its number, the keyword when the slot holds that keyword's presence, the key the node stores it under, the keyword's kind id, `blank` when the slot's blank arm reads as `null`, the spellings of a slot whose grammar spells a member more than one way, `through`, what its accessor reads through, which `querySlotPaths` answers, and `held`, the ids of the kinds its accessor gives, which `querySlotKinds` answers.
 
 ### `packages/codegen/src/emitters/pinned/utils.ts::emitUtils`
 
-Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, `querySlotPaths` and `querySlotKinds` as a `switch` on the kind and the slot over one constant per distinct answer, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
+Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `structure` as a frozen object keyed by kind id, `querySlotPaths` and `querySlotKinds` as a `switch` on the kind and the slot over one constant per distinct answer, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::QueryPlaceInput`
 
@@ -11694,6 +11694,42 @@ Whether a slot of a node reads as a list through its wrappers (`chainReadsAsList
 
 What a draft needs to edit a node of a kind, beside its builder: which slots repeat, can store a node as its kind id, hold text or must count at least one, which arms a slot clears, the slots of an optional branch, list settings, the wrapper of a slot's content, the keys of a seated group, the slots that hold one list kind, the slots that read as a list through a wrapper, the kind's own items, and the check a delimited kind runs on its finished node.
 
+### `packages/codegen/src/emitters/kind-functions.ts::KindSource`
+
+One kind as an answer is written for it: its kind id as source text, the text after `case`.
+
+### `packages/codegen/src/emitters/kind-functions.ts::KindFunction`
+
+One generated function that answers a question about a kind. `answer` gives the statements of a kind's case, or `undefined` for a kind that takes the answer every other kind gets, `otherwise`. A function without `otherwise` returns nothing.
+
+### `packages/codegen/src/emitters/kind-functions.ts::KIND`
+
+The first parameter of every kind function, the one its `switch` reads.
+
+### `packages/codegen/src/emitters/kind-functions.ts::kindIdLiteral`
+
+A kind id as generated source: the number with the member's name beside it, or the number alone for a kind without a name (`KindEnumEntry`'s `nameless`), such as a copy that folds into its source. `slots.ts` keeps such a copy's cases, since the generator reads a copy's slots back from there.
+
+### `packages/codegen/src/emitters/kind-functions.ts::answering`
+
+The statement that returns a value, or `undefined` where there is no value to return.
+
+### `packages/codegen/src/emitters/kind-functions.ts::isOneOf`
+
+The condition that a parameter is one of some names.
+
+### `packages/codegen/src/emitters/kind-functions.ts::answerByName`
+
+The statement that returns a value by a parameter's name: names with the same value share a condition.
+
+### `packages/codegen/src/emitters/kind-functions.ts::kindFunctionLines`
+
+Writes a `KindFunction` over its kinds: a `switch` on the kind id in which kinds with the same answer share a case. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
+
+### `packages/codegen/src/emitters/slots-module.ts::slotsModule`
+
+The grammar's `slots.ts`: the functions that answer for the slots of a kind (`LanguageSlots`), from the rows `querySlotRows` finds. Each is a `switch` on the kind id (`kindFunctionLines`), so the engine looks nothing up in a table. A slot is named by its number, as conditions name it; the functions that say what a slot is take that number.
+
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindSource`
 
 One kind's draft facts: its kind discriminant and the call of its builder as source text, and what `draftFactsOf` found.
@@ -11732,7 +11768,7 @@ Adds a leaf kind with the call that checks its text (`DataConstructors.text`). `
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::lines`
 
-The source of the functions `draft/build.ts` answers a draft with (`DraftFunctions`), `triviaInterior` apart. A kind is written as its id with the member's name beside it. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
+The source of the functions `draft/build.ts` answers a draft with (`DraftFunctions`), `triviaInterior` apart. `kindFunctionLines` writes each of them.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::triviaInteriorLines`
 

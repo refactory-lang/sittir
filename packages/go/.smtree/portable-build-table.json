@@ -41141,5 +41141,106 @@
 			"var": "is a reserved word",
 			"_": 7
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.line": {
+			"102": {
+				"lineEnd": true
+			}
+		}
+	},
+	"slotLayouts": {
+		"lines": [
+			"alternative",
+			"declarators",
+			"extends",
+			"members",
+			"statements"
+		],
+		"bracket": [
+			"cases",
+			"elements",
+			"parameters",
+			"receiver"
+		],
+		"ownBrackets": [],
+		"byPath": {
+			"arguments": {
+				"lines": [],
+				"bracket": [
+					"call.member",
+					"expression.call.member",
+					"member"
+				],
+				"ownBrackets": []
+			},
+			"fields": {
+				"lines": [
+					"declaration.type.struct",
+					"declaration.type.struct.private",
+					"declaration.type.struct.public",
+					"private",
+					"public",
+					"struct.private",
+					"struct.public",
+					"type.struct",
+					"type.struct.private",
+					"type.struct.public"
+				],
+				"bracket": [
+					"collection.struct",
+					"expression.collection.struct"
+				],
+				"ownBrackets": []
+			},
+			"names": {
+				"lines": [
+					"import",
+					"statement.import"
+				],
+				"bracket": [],
+				"ownBrackets": []
+			}
+		},
+		"lineKinds": [
+			149,
+			154,
+			156,
+			159,
+			160,
+			166,
+			167,
+			168,
+			183,
+			188,
+			191,
+			194,
+			199,
+			200,
+			201,
+			202,
+			203,
+			204,
+			205,
+			206,
+			207,
+			208,
+			209,
+			213,
+			216,
+			219,
+			279,
+			280,
+			282,
+			283,
+			284,
+			285,
+			286,
+			287,
+			295,
+			296
+		],
+		"frontOnly": true,
+		"bracketsJoinLines": false
+	}
 }

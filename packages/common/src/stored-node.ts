@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, NodeMarker, QuerySlotEntry } from '@semmetree/types';
+import type { AnyUntypedNode, LanguageSlots, NodeMarker } from '@semmetree/types';
 import { isCellPlace, isFlagPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
 import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';
@@ -14,9 +14,15 @@ type Accessors = Readonly<Record<string, (() => unknown) | undefined>>;
 export abstract class StoredNode {
 	abstract readonly kind: number;
 	abstract readonly node: AnyUntypedNode;
-	abstract slot(row: QuerySlotEntry): unknown;
-	abstract length(row: QuerySlotEntry): number;
-	abstract item(row: QuerySlotEntry, at: number): unknown;
+	protected readonly slots: LanguageSlots;
+
+	constructor(slots: LanguageSlots) {
+		this.slots = slots;
+	}
+
+	abstract slot(accessor: string): unknown;
+	abstract length(accessor: string): number;
+	abstract item(accessor: string, at: number): unknown;
 
 	get opaqueText(): string | undefined {
 		return opaqueText(this.node);
@@ -26,8 +32,8 @@ export abstract class StoredNode {
 		return this.node;
 	}
 
-	keptItem(row: QuerySlotEntry, at: number, copies: CopyTokens | undefined): unknown {
-		const held = this.item(row, at);
+	keptItem(accessor: string, at: number, copies: CopyTokens | undefined): unknown {
+		const held = this.item(accessor, at);
 		return held instanceof StoredNode ? held.kept(copies) : held;
 	}
 }
@@ -41,8 +47,8 @@ export class ObjectNode extends StoredNode {
 	readonly #link: ObjectLink | null;
 	#node: AnyUntypedNode | undefined;
 
-	constructor(data: object, handle: TreeEngineHandle | undefined, link: ObjectLink | null, node?: object, stored: object = data) {
-		super();
+	constructor(data: object, slots: LanguageSlots, handle: TreeEngineHandle | undefined, link: ObjectLink | null, node?: object, stored: object = data) {
+		super(slots);
 		this.data = data as Members & { readonly $type: number };
 		this.#stored = stored;
 		this.#handle = handle;
@@ -68,25 +74,31 @@ export class ObjectNode extends StoredNode {
 		return objects.unrouted(copies === undefined ? this.#stored : objects.copyOf(this.#stored, copies));
 	}
 
-	slot([, , , key]: QuerySlotEntry): unknown {
+	slot(accessor: string): unknown {
+		const key = this.#keyOf(accessor);
 		return this.#read(this.data[key], key, -1);
 	}
 
-	length([, , , key]: QuerySlotEntry): number {
-		const stored = this.data[key];
+	length(accessor: string): number {
+		const stored = this.data[this.#keyOf(accessor)];
 		return Array.isArray(stored) ? stored.length : stored === undefined || stored === null ? 0 : 1;
 	}
 
-	item([, , , key]: QuerySlotEntry, at: number): unknown {
+	item(accessor: string, at: number): unknown {
+		const key = this.#keyOf(accessor);
 		return this.#read(this.#itemAt(key, at), key, Array.isArray(this.data[key]) ? at : -1);
 	}
 
-	override keptItem(row: QuerySlotEntry, at: number, copies: CopyTokens | undefined): unknown {
+	override keptItem(accessor: string, at: number, copies: CopyTokens | undefined): unknown {
 		const objects = this.#handle?.objects;
-		if (objects === undefined) return super.keptItem(row, at, copies);
-		const stored = this.#itemAt(row[3], at);
+		if (objects === undefined) return super.keptItem(accessor, at, copies);
+		const stored = this.#itemAt(this.#keyOf(accessor), at);
 		if (typeof stored !== 'object' || stored === null) return stored;
 		return objects.unrouted(copies === undefined ? stored : objects.copyOf(stored, copies));
+	}
+
+	#keyOf(accessor: string): string {
+		return this.slots.slotKey(this.kind, this.slots.slotNamed(this.kind, accessor)!)!;
 	}
 
 	#itemAt(key: string, at: number): unknown {
@@ -97,8 +109,8 @@ export class ObjectNode extends StoredNode {
 	#read(stored: unknown, key: string, at: number): unknown {
 		const value = isCoordinate(stored) ? readChild(stored) : stored;
 		if (typeof value !== 'object' || value === null || typeof (value as Members).$type !== 'number') return value;
-		if (isTypedNode(value)) return storedNodeOf(value);
-		return new ObjectNode(value, this.#handle, this.#link === null ? null : linked(this.#link, key, at), undefined, stored as object);
+		if (isTypedNode(value)) return storedNodeOf(value, this.slots);
+		return new ObjectNode(value, this.slots, this.#handle, this.#link === null ? null : linked(this.#link, key, at), undefined, stored as object);
 	}
 }
 
@@ -108,8 +120,8 @@ export class RecordNode extends StoredNode {
 	readonly #places: readonly BuiltPlaceRow[];
 	#node: AnyUntypedNode | undefined;
 
-	constructor(position: RecordPosition, arena: Arena, places: readonly BuiltPlaceRow[], node?: AnyUntypedNode) {
-		super();
+	constructor(position: RecordPosition, slots: LanguageSlots, arena: Arena, places: readonly BuiltPlaceRow[], node?: AnyUntypedNode) {
+		super(slots);
 		this.#position = position;
 		this.#arena = arena;
 		this.#places = places;
@@ -133,29 +145,33 @@ export class RecordNode extends StoredNode {
 		return copies === undefined ? bare(this.#position) : this.node;
 	}
 
-	slot([, slot]: QuerySlotEntry): unknown {
-		const place = this.#places[slot];
+	slot(accessor: string): unknown {
+		const place = this.#placeOf(accessor);
 		if (place === undefined || place[0] === 'side') return undefined;
 		if (place.length === 1) return recordCount(this.#position, place[0]);
 		if (isFlagPlace(place)) return recordFlag(this.#position, place[0], place[1]);
 		const child = childPosition(this.#position, place[0]);
-		return child === undefined ? hydrateWith(recordSlot(this.#position, place[0]), this.#position.$tree, viewOn) : recordNodeOf(child, this.#arena);
+		return child === undefined ? hydrateWith(recordSlot(this.#position, place[0]), this.#position.$tree, viewOn) : recordNodeOf(child, this.slots, this.#arena);
 	}
 
-	length(row: QuerySlotEntry): number {
-		const place = this.#cellPlace(row);
+	length(accessor: string): number {
+		const place = this.#cellPlace(accessor);
 		return place === undefined ? 0 : recordLength(this.#position, ...place);
 	}
 
-	item(row: QuerySlotEntry, at: number): unknown {
-		const [word, run] = this.#cellPlace(row)!;
-		if (!run) return this.slot(row);
+	item(accessor: string, at: number): unknown {
+		const [word, run] = this.#cellPlace(accessor)!;
+		if (!run) return this.slot(accessor);
 		const child = childPosition(this.#position, word, at);
-		return child === undefined ? hydrateWith(recordItem(this.#position, word, at), this.#position.$tree, viewOn) : recordNodeOf(child, this.#arena);
+		return child === undefined ? hydrateWith(recordItem(this.#position, word, at), this.#position.$tree, viewOn) : recordNodeOf(child, this.slots, this.#arena);
 	}
 
-	#cellPlace([, slot]: QuerySlotEntry): readonly [word: number, run: boolean] | undefined {
-		const place = this.#places[slot];
+	#placeOf(accessor: string): BuiltPlaceRow | undefined {
+		return this.#places[this.slots.slotNamed(this.kind, accessor)!];
+	}
+
+	#cellPlace(accessor: string): readonly [word: number, run: boolean] | undefined {
+		const place = this.#placeOf(accessor);
 		return place === undefined || !isCellPlace(place) ? undefined : [place[0], place[1]];
 	}
 }
@@ -164,8 +180,8 @@ export class AccessorNode extends StoredNode {
 	readonly node: AnyUntypedNode;
 	readonly #position: RecordPosition | undefined;
 
-	constructor(node: AnyUntypedNode, position?: RecordPosition) {
-		super();
+	constructor(node: AnyUntypedNode, slots: LanguageSlots, position?: RecordPosition) {
+		super(slots);
 		this.node = node;
 		this.#position = position;
 	}
@@ -178,16 +194,16 @@ export class AccessorNode extends StoredNode {
 		return copies !== undefined || this.#position === undefined ? this.node : bare(this.#position);
 	}
 
-	slot([accessor]: QuerySlotEntry): unknown {
+	slot(accessor: string): unknown {
 		return (this.node as unknown as Accessors)[accessor]?.call(this.node);
 	}
 
-	length(row: QuerySlotEntry): number {
-		return (this.slot(row) as readonly unknown[] | undefined)?.length ?? 0;
+	length(accessor: string): number {
+		return (this.slot(accessor) as readonly unknown[] | undefined)?.length ?? 0;
 	}
 
-	item(row: QuerySlotEntry, at: number): unknown {
-		return (this.slot(row) as readonly unknown[])[at];
+	item(accessor: string, at: number): unknown {
+		return (this.slot(accessor) as readonly unknown[])[at];
 	}
 }
 
@@ -195,16 +211,16 @@ function bare({ $type, $tree, $at, $link, $cellWord, $item }: RecordPosition): R
 	return { $type, $tree, $at, $_layout: undefined, $link, $cellWord, $item, [NODE_BRAND]: true };
 }
 
-function recordNodeOf(position: RecordPosition, arena: Arena, node?: AnyUntypedNode): StoredNode {
+function recordNodeOf(position: RecordPosition, slots: LanguageSlots, arena: Arena, node?: AnyUntypedNode): StoredNode {
 	const places = arena.writtenPlaces(position.$type);
-	return places === undefined ? new AccessorNode(node ?? (arena.node(position.$at, position.$link, position.$cellWord, position.$item) as AnyUntypedNode), position) : new RecordNode(position, arena, places, node);
+	return places === undefined ? new AccessorNode(node ?? (arena.node(position.$at, position.$link, position.$cellWord, position.$item) as AnyUntypedNode), slots, position) : new RecordNode(position, slots, arena, places, node);
 }
 
-export function storedNodeOf(node: object, handle?: TreeEngineHandle): StoredNode {
+export function storedNodeOf(node: object, slots: LanguageSlots, handle?: TreeEngineHandle): StoredNode {
 	resolveRoot(node);
-	if (isObjectNode(node)) return new ObjectNode(dataOf(node), node[HANDLE] as TreeEngineHandle | undefined, node.$link ?? null, node);
+	if (isObjectNode(node)) return new ObjectNode(dataOf(node), slots, node[HANDLE] as TreeEngineHandle | undefined, node.$link ?? null, node);
 	const view = isTypedNode(node) ? (node as AnyUntypedNode) : undefined;
-	if (!isRecordPosition(node)) return new ObjectNode(node, handle, null, view);
+	if (!isRecordPosition(node)) return new ObjectNode(node, slots, handle, null, view);
 	const { arena } = node.$tree;
-	return arena === undefined ? new AccessorNode(node as unknown as AnyUntypedNode) : recordNodeOf(node, arena, view);
+	return arena === undefined ? new AccessorNode(node as unknown as AnyUntypedNode, slots) : recordNodeOf(node, slots, arena, view);
 }

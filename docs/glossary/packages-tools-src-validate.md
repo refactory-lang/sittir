@@ -1320,7 +1320,7 @@ The key a config holds a kind's slot under: the slot's model name, read from the
 
 ### `packages/tools/src/validate/common.ts::slotAccessorOf`
 
-A kind's slots for the tools' walkers (`slotValuesOf`, and through it `materialize`, `walkWrappedTree`, the exercise walker's `collectChildren` and the gap census), keyed by the node's stamped kind id through `kindNameFromId` (`KindSlots`): each storage key to the accessor that reads it, from the loaded model (`LoadedNodeModel.slotAccessors`, built from `storageKeyOf` and `slotPropertyName`), and whether the kind is a list whose delimiter is chosen per instance (`LoadedNodeModel.listDefaults`). A walker reads every slot through its accessor, so object nodes and record views give the same values; a stored member the model has no slot for is data and is copied as it is. A kind the model does not have throws, naming the kind, and so does a slot the node stores but has no model-named reader for: the model and the generated node disagree. No walker derives an accessor name from a storage key. `loadSlotAccessorOf` builds it for a grammar from its model and `KIND_NAMES`.
+A kind's slots for the tools' walkers (`slotValuesOf`, and through it `materialize`, `walkWrappedTree`, the exercise walker's `collectChildren` and the gap census), keyed by the node's stamped kind id through `kindNameFromId` (`KindSlots`): each storage key to the accessor that reads it, from the language's slot functions (`LanguageSlots`), which it also carries as `slots`, and whether the kind is a list whose delimiter is chosen per instance (`LoadedNodeModel.listDefaults`). A walker reads every slot through its accessor, so object nodes and record views give the same values; a stored member the model has no slot for is data and is copied as it is. A kind the model does not have throws, naming the kind, and so does a slot the node stores but has no model-named reader for: the model and the generated node disagree. No walker derives an accessor name from a storage key. `loadSlotAccessorOf` builds it for a grammar from its model and `KIND_NAMES`.
 
 ### `packages/tools/src/validate/common.ts::slotNameOf`
 
@@ -2111,6 +2111,14 @@ The places where a grammar map does not fit the vocabulary: each `fitsNoDefault`
 ### `packages/tools/src/portable/misfits.ts::portableMisfits`
 
 A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.
+
+### `packages/tools/src/portable/input-census.ts::readsByPath`
+
+The structures the reads of a grammar's corpus hold, by path: every `$path` structure with no node in it, one for each shape a path reads in (which slots it has and what kind of value each holds), the shortest of each shape, shortest first. It is where the inputs of a census over build functions come from, so that they are inputs a caller could have.
+
+### `packages/tools/src/portable/input-census.ts::functionsByPath`
+
+The build functions of a portable engine by dotted path, families and their members alike.
 
 ### `packages/tools/src/portable/input-census.ts::inputCensus`
 

@@ -7,15 +7,8 @@ import { isMember, membersOf, type is } from './is.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, RegexNode, RegexTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import {
-	querySlots,
-	querySlotPaths,
-	querySlotKinds,
-	visitStored,
-	visitPlaces,
-	structure,
-	triviaFacts
-} from './utils.js';
+import * as slots from './slots.js';
+import { querySlotPaths, querySlotKinds, visitStored, visitPlaces, structure, triviaFacts } from './utils.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine } from './render-engine.js';
 import type { PatternTree } from './records/views.js';
@@ -56,7 +49,7 @@ export const hooks: LanguageHooks<RegexAPI> = Object.freeze<LanguageHooks<RegexA
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: triviaFacts,
 	rootKinds: Object.freeze([51]),
-	querySlots,
+	slots,
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,

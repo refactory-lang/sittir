@@ -4,9 +4,9 @@ import { recordOf, slotValuesOf } from '@semmetree/common/utils';
 import { Delimiter } from '@semmetree/model/delimiter';
 import rust from '../../../rust/src/index.ts';
 import { separatedListFactoryOptions, type SlotAccessorOf } from '../../src/validate/common.ts';
+import { slotless } from '../../src/__tests__/helpers/slotless.ts';
 
-const list: SlotAccessorOf = () => ({ kind: 'list', slots: [], accessors: {}, separator: true, nullary: false });
-const unseparated: SlotAccessorOf = () => ({ kind: 'list', slots: [], accessors: {}, separator: false, nullary: false });
+const list: SlotAccessorOf = Object.assign(() => ({ kind: 'list', accessors: {}, separator: true, nullary: false }), { slots: slotless.slots });
 const withOption = { item: { propertyName: 'item', required: true, multiple: true, nonEmpty: true, separator: { default: 7 } } };
 
 describe('separatedListFactoryOptions', () => {
@@ -23,7 +23,7 @@ describe('separatedListFactoryOptions', () => {
 	});
 
 	it('carries no separator for a kind whose separator is not chosen per instance', () => {
-		expect(separatedListFactoryOptions({ $type: 1, _separator: 5 }, unseparated, withOption)).toBeUndefined();
+		expect(separatedListFactoryOptions({ $type: 1, _separator: 5 }, slotless, withOption)).toBeUndefined();
 	});
 
 	it('leaves out a separator that is the declared default when asked to', () => {
@@ -50,7 +50,7 @@ describe('separatedListFactoryOptions', () => {
 		const records = await createEngine(rust, { nodeStorage: 'arena' });
 		const leaf = records.build.identifier('a');
 		expect(recordOf(leaf)).toBeUndefined();
-		expect(slotValuesOf(leaf, [])).toEqual([]);
+		expect(slotValuesOf(leaf, undefined)).toEqual([]);
 		records.dispose();
 	});
 });

@@ -1,6 +1,8 @@
 import type { PortableBuildArm, PortableBuildTable, PortableSeat, PortableSlotRoute } from '@semmetree/model/portable-table';
 import type { SlotClaim } from '@semmetree/model/portable-unread';
-import type { PortableFact, QueryPlan, QuerySlotEntry, QuerySubject } from '@semmetree/types/query-plan';
+import type { SlotTable } from '@semmetree/model/slot-rows';
+import type { PortableFact, QueryPlan, QuerySubject } from '@semmetree/types/query-plan';
+import type { PortableCommentText } from '@semmetree/model/portable-table';
 
 export interface ProjectionArm {
 	readonly path: string;
@@ -11,6 +13,7 @@ export interface ProjectionArm {
 	readonly modifiers: Readonly<Record<string, QueryPlan<QuerySubject>>>;
 	readonly facts: readonly PortableFact[];
 	readonly textBuilt: boolean;
+	readonly commentText?: PortableCommentText;
 	readonly heldSlots: readonly string[];
 	readonly tested: { readonly base: readonly string[]; readonly byModifier: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
 }
@@ -26,7 +29,7 @@ export interface ProjectionContainer {
 
 export interface PortableReadInput {
 	readonly hoisted: Readonly<Record<number, readonly string[]>>;
-	readonly querySlots: Readonly<Record<number, readonly QuerySlotEntry[]>>;
+	readonly querySlots: SlotTable;
 	readonly slots: NonNullable<PortableBuildTable['slots']>;
 }
 

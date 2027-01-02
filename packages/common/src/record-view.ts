@@ -1,11 +1,11 @@
-import type { ByteSpan, NativeSlotReader, NodeCoordinate, QuerySlotEntry } from '@semmetree/types';
+import type { ByteSpan, LanguageSlots, NativeSlotReader, NodeCoordinate } from '@semmetree/types';
 import { type ChunkWords, type ReadIdentity, type RecordWords, type TreeHandle } from './read.ts';
 import { blankArmStored } from './blank-arm.ts';
-import { spelledMember } from './spelled.ts';
+import { memberOf } from './spelled.ts';
 import { arenaRefOf } from './built-ref.ts';
 import type { TextRefFields } from './text-ref.ts';
 import { treeOf } from './tree-token.ts';
-import { treeEngineHandle, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
+import { treeEngineHandle, treeSlots, type TreeEngineHandle } from './engine-scope.ts';
 import { recordWordsOf, standingWordsOf, type Arena } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
@@ -284,23 +284,30 @@ export interface RefusedSlot {
 	readonly error: Error;
 }
 
-export function slotValuesOf(node: object, rows: readonly QuerySlotEntry[], refused?: (slot: RefusedSlot) => void): [storageKey: string, value: unknown][] {
+export function slotValuesOf(node: object, slots: LanguageSlots | undefined, refused?: (slot: RefusedSlot) => void): [storageKey: string, value: unknown][] {
 	if (opaqueText(node) !== undefined) return [];
 	const members = node as Record<string, unknown>;
-	const values = rows.flatMap(([accessor, , , storageKey, , blank]): [string, unknown][] => {
-		const stored = (value: unknown): unknown => (blank === true ? blankArmStored(value) : value);
+	const values: [string, unknown][] = [];
+	slots?.visitSlots(members.$type as number, (accessor, storageKey, _slot, blank) => {
 		const read = slotReader(node, accessor);
 		if (typeof read !== 'function' || read.length !== 0) {
 			if (Object.hasOwn(node, storageKey)) throw new Error(`a node of kind ${String(members.$type)} stores ${storageKey}, but has no reader ${accessor}()`);
-			return [];
+			return true;
 		}
-		if (refused === undefined) return [[storageKey, stored((read as () => unknown).call(node))]];
+		const take = (): void => {
+			const value = (read as () => unknown).call(node);
+			values.push([storageKey, blank ? blankArmStored(value) : value]);
+		};
+		if (refused === undefined) {
+			take();
+			return true;
+		}
 		try {
-			return [[storageKey, stored((read as () => unknown).call(node))]];
+			take();
 		} catch (error) {
 			refused({ storageKey, accessor, error: error as Error });
-			return [];
 		}
+		return true;
 	});
 	const delimiter = chosenDelimiterOf(node);
 	if (typeof delimiter === 'number') values.push(['_delimiter', delimiter]);
@@ -314,7 +321,7 @@ export function builtInputs(node: object): BuilderInputs {
 	if (tables === undefined) throw new Error('a built row reads a node an engine built or parsed');
 	const kind = (node as { readonly $type: number }).$type;
 	refusePartOfOpaque(node, () => false);
-	const inputs = builderInputs(tables.querySlots[kind] ?? [], tables.structure[kind], (accessor) => {
+	const inputs = builderInputs(tables.slots, kind, tables.structure[kind], (accessor) => {
 		const read = slotReader(node, accessor);
 		return typeof read === 'function' ? listed((read as () => unknown).call(node)) : undefined;
 	});
@@ -343,8 +350,10 @@ export function nativeSlotReader(node: object, accessor: string): NativeSlotRead
 	const kind = (node as { readonly $type: number }).$type;
 	const reader = handle?.nativeSlot(kind, accessor);
 	if (reader === undefined || handle!.arena === undefined) return reader;
-	const row = handle!.querySlots[kind]?.find(([name]) => name === accessor);
-	return row && (() => storedSlotRead(node, accessor, row[3]));
+	const { slots } = handle!;
+	const slot = slots.slotNamed(kind, accessor);
+	const key = slot === undefined ? undefined : slots.slotKey(kind, slot);
+	return key === undefined ? undefined : () => storedSlotRead(node, accessor, key);
 }
 
 export function slotItems(node: object, accessor: string): readonly unknown[] {
@@ -365,23 +374,27 @@ export function slotReader(node: object, accessor: string): unknown {
 	return nativeSlotReader(node, accessor) ?? (node as Record<string, unknown>)[accessor];
 }
 
-export function engineSlotsOf(node: object): (kind: number) => readonly QuerySlotEntry[] {
+export function engineSlotsOf(node: object): LanguageSlots | undefined {
 	const tree = treeOfNode(node);
-	const table = tree === undefined ? undefined : treeSlotTable(tree);
-	return (kind) => table?.[kind] ?? [];
+	return tree === undefined ? undefined : treeSlots(tree);
 }
 
 export function storedSlotValues(
 	node: object,
-	slotsOf: (kind: number) => readonly QuerySlotEntry[] = engineSlotsOf(node),
+	slots: LanguageSlots | undefined = engineSlotsOf(node),
 	refused?: (slot: RefusedSlot) => void
 ): [storageKey: string, value: unknown][] {
 	if (opaqueText(dataOf(node)) !== undefined) return [];
-	if (isRecordPosition(node)) return slotValuesOf(node, slotsOf((node as { readonly $type: number }).$type), refused);
+	if (isRecordPosition(node)) return slotValuesOf(node, slots, refused);
 	const data = dataOf(node) as Readonly<Record<string, unknown>>;
 	const stored = Object.keys(data).filter(isStorageKey).map((key): [string, unknown] => [key, data[key]]);
 	const kind = (node as { readonly $type?: unknown }).$type;
-	if (typeof kind !== 'number' || !stored.some(([, value]) => typeof value === 'string')) return stored;
-	const spellings = new Map(slotsOf(kind).flatMap((row) => (row[6] === undefined ? [] : [[row[3], row[6]] as const])));
-	return spellings.size === 0 ? stored : stored.map(([key, value]) => [key, spelledMember(value, spellings.get(key))]);
+	if (slots === undefined || typeof kind !== 'number' || !stored.some(([, value]) => typeof value === 'string')) return stored;
+	const members = new Map<string, string>();
+	slots.visitSlots(kind, (_accessor, key, slot) => {
+		const text = data[key];
+		if (typeof text === 'string') members.set(key, memberOf(slots, kind, slot, text));
+		return true;
+	});
+	return stored.map(([key, value]) => [key, members.get(key) ?? value]);
 }

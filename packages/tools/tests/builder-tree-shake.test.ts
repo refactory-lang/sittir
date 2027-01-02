@@ -106,4 +106,10 @@ describe('a bundle of an engine without the runtime check', () => {
 		expect(all.filter(module('coerce'))).toHaveLength(1);
 		expect(atStart.filter(module('coerce'))).toEqual([]);
 	});
+
+	it.each(Object.keys(BUILDERS))('%s: loads, of the portable API, only the kind guards at its start', async (grammar) => {
+		const { atStart } = await engineFiles(grammar);
+		const portable = atStart.filter((input) => /(^|\/)common\/(src|dist)\/portable\//.test(input));
+		expect(portable.filter((input) => !/\/(guards|slot-values)\.(ts|js)$/.test(input))).toEqual([]);
+	});
 });

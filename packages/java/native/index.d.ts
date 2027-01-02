@@ -261,6 +261,12 @@ export declare function arenaRenderAt(engine: object, node: number, leading: boo
  */
 export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined | null, read: readonly [number, number] | undefined): boolean
 
+/**
+ * r" `sideOwners` for the node a read left that the key `node` names,
+ * r" and every node under it.
+ */
+export declare function arenaSideOwners(engine: object, node: number, read: readonly [number, number] | undefined): Uint32Array
+
 /** r" `slotLayouts` for the node a read left that the key `node` names. */
 export declare function arenaSlotLayouts(engine: object, node: number, read: readonly [number, number] | undefined): import('@semmetree/types').SlotLayoutWire[]
 
@@ -838,6 +844,13 @@ export declare const SIDE_WORDS_SLOT_ENTRY: number
 export declare const SIDE_WORDS_SOURCE: number
 
 export declare const SIDE_WORDS_SPAN: number
+
+/**
+ * The byte spans, as `[start, end, …]` in pre-order, of the nodes of
+ * tree `treeId` that hold a comment or `ERROR` on a side
+ * (`ParsedTree::side_owners`). Refuses a tree that is not live.
+ */
+export declare function sideOwners(treeId: TreeId): Uint32Array
 
 /**
  * The stored layout of each list slot of the node at `index` of

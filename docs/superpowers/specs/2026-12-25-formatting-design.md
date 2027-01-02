@@ -145,7 +145,7 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 ### A comment that ends its line
 
-*Approved (the user, 2026-12-31): its place is the end of the line, past a following `;` or `,`. In a list it stays beside its item where the line may end behind the `,`, and one on the last item goes to the end. A doc comment never moves. Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
+*Approved (the user, 2026-12-31): its place is the end of the line, past a following `;` or `,`. In a list it stays beside its item where the line may end behind the `,`, and one on the last item goes to the end. A doc comment never moves, but for the interim below. Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
 
 **Changed later the same day: a caller can't put one where the line may not end.** The user, asked whether the writer moves such a comment or refuses it: "leading/trailing shouldn't accept that as a kind in the slot". So in an edit the side refuses it ([builders](2026-12-25-builders-design.md#comments)), and question 3 below is for comments that nobody put there in that form:
 
@@ -155,6 +155,11 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 **What is built when.** Python's half needs no other fact, since its writer counts brackets, so it comes first. Typescript and go wait for the fact below. Until a language's part is built, a portable build puts such a comment above the statement (the user, 2026-12-31: "ok"), and a comment that came with its node prints as today.
 
+**The interim rule reaches further than the ruling in two ways** (the user, 2027-01-01, on both: "Yes to all"). Both end when the writer's part is built.
+
+- **A comment inside a statement goes above it even where its line could have ended there.** Only the writer knows at which gap a line may end. In parsed code this is rare, since a comment at a line's end belongs to the statement. It happens where the `;` stands on a line of its own: `return missingName // @ts-ignore⏎;` is built as `// @ts-ignore⏎return missingName;`, and the error is no longer suppressed.
+- **A doc block of several lines that would end a line moves like any comment.** Left where it was set, `return /** …⏎ */ x` returns `undefined`. Moved, it can document something else: `export const x = 1 + /** @deprecated⏎ */ 2;` is built with the block above `export`.
+
 `// c` and `# c` run to the end of their line, so whatever follows one stands on the next. The writer decides at the gap the comment was set in, when it knows the text that comes next. Three questions, in this order:
 
 | at the gap | what happens |
@@ -162,6 +167,8 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 | 1. Is the next text a `;`, a `,` or a closing `)`, `]` or `}`, with no line break asked for before it? | That text is written first, as often as one follows. Then question 2 is asked of the gap behind it. |
 | 2. Does the line end here anyway, or may it? | The comment stays, and its line ends. |
 | 3. Otherwise | The comment is **held**, and written where the line ends. |
+
+Question 1 is for a comment that follows something. One that stands alone between empty brackets is what the brackets hold, so it stays inside and its line ends there: `f(// c⏎)`, in every language. The line may end at that place, and a caller who reads the comment finds it where it was put.
 
 | a comment that is there | written | put there by hand in an edit |
 | --- | --- | --- |
@@ -208,7 +215,7 @@ A comment that already ends a line of a copied piece counts as the further one, 
 - **Question 1 needs the fact elsewhere,** since the line has to end somewhere behind the text a comment passes. Without it, typescript's `(a) => b` becomes `(a) // c⏎=> b`, which is refused, and python's `x = f(a), b` becomes `x = f(a), # c⏎b`, which says something else. Until typescript and go have the fact, a comment passes only `;` and `,` there, and until python counts its brackets, nothing.
 - **A gap without such a comment pays nothing.** The questions are asked where one is set.
 
-**A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that ends its line.
+**A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that runs to the end of its line. A doc block of several lines ends one all the same, because a line break stands inside it, and until the writer's part is built it moves (see "What is built when").
 
 **What it costs:** read back, a moved comment belongs to the statement or to the next item, no longer to the value it was set on.
 

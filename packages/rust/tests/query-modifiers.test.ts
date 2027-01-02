@@ -6,12 +6,13 @@ import { slotItems } from '../../common/src/record-view.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 /** Every kind-id leaf the reader gives a slot of a node the walk reaches: the stamped id an enum kind's member is read as. */
 const leavesRead = (nodes: Iterable<{ readonly $type: number }>): number[] =>
-	[...nodes].flatMap((node) => (hooks.querySlots[node.$type] ?? []).flatMap(([accessor]) => slotItems(node, accessor).filter((item): item is number => typeof item === 'number')));
+	[...nodes].flatMap((node) => slotRowsOf(hooks.slots, node.$type).flatMap(([accessor]) => slotItems(node, accessor).filter((item): item is number => typeof item === 'number')));
 
-const slotOf = slotSubjects(hooks.querySlots);
+const slotOf = slotSubjects(hooks.slots);
 
 describe('the query modifier table', () => {
 	it("tests a function's keyword modifier by the presence of the function's own slot for it, default by the slot rustc names defaultness", () => {

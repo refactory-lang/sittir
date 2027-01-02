@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type SlotAccessorOf } from '../validate/common.ts';
+import { buildFactoryNodeFromReference, type FactoryDispatchArtifacts } from '../validate/common.ts';
+import { slotless } from './helpers/slotless.ts';
 
 const KINDS = ['holder', 'child', 'mark', 'word', 'shared'];
 const id = (kind: string): number => KINDS.indexOf(kind) + 1;
 const kindNameFromId = (kindId: number): string | undefined => KINDS[kindId - 1];
-const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false });
 const name = { propertyName: 'name', unnamed: false, slotCount: 1, required: false, multiple: false, nonEmpty: false };
 const factorySlots = { holder: { name }, child: { name } };
 
@@ -22,7 +22,7 @@ const sides = (...kinds: string[]) => ({ $_layout: { trivia: { leading: kinds.ma
 
 function build(data: object, kind: string, factoryMap: Record<string, unknown>, shapes: Record<string, string> = {}): unknown {
 	const artifacts = { factoryMap, factoryShapes: { word: 'text', ...shapes }, fieldAliasMap: {}, factoryFields: {}, factorySlots } as unknown as FactoryDispatchArtifacts;
-	return buildFactoryNodeFromReference(data as never, kind, artifacts, { kindNameFromId, accessorOf, tree: {} as never });
+	return buildFactoryNodeFromReference(data as never, kind, artifacts, { kindNameFromId, accessorOf: slotless, tree: {} as never });
 }
 
 describe('the validators release what a refused build built', () => {

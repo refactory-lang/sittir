@@ -1646,10 +1646,6 @@ The marker part.
 
 The exponent's sign.
 
-### `packages/types/src/query-plan.ts::QuerySlotEntry`
-
-The row a node read and a query share for one slot, so the two number a kind's slots the same way.
-
 ### `packages/types/src/query-plan.ts::QuerySlotPath`
 
 What lets a condition on a slot mean what the slot's accessor returns. The generator writes it from the model's chain, as a constant `QuerySlotPaths` returns, so the recorder steps through the same nodes the accessor does and neither works them out.
@@ -3415,6 +3411,14 @@ The alias `type.literal`, of `literal`: a literal type is the literal itself, as
 ### `packages/types/src/vocabulary/utils.ts::Missing`
 
 What a gated member or alias is where the language lacks the feature that owns it: an interface no value has, whose `$missing` names the feature. Its `$path` is a brand, `$missing:${string}`, so reading `$path` on a kind-set stays a `string` with no `undefined`, narrowing on a path leaves the arm out, and `Extract` by a kind's path does not select it.
+
+### `packages/types/src/vocabulary/utils.ts::CommentStructure`
+
+A comment as a portable structure holds it: a path under `comment` and the text between the language's marks. A build in another language writes that language's marks around the same text.
+
+### `packages/types/src/vocabulary/utils.ts::StructureTrivia`
+
+The comments a portable structure carries, by the sides the direct API's `$trivia` has: before it, after it, and inside it where no structure of its own stands to take them. A structure without comments has no `$trivia`.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/expression.ts::Expression::Lambda`
 

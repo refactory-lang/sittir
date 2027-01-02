@@ -5,7 +5,7 @@ import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '@semmetree/model/nativ
 import type { NativeCrateEmitInput } from './inputs/native-modules.ts';
 import { TRIVIA_NODE } from './render-module.ts';
 
-export const NATIVE_RENDER_NODE_ABI = 28;
+export const NATIVE_RENDER_NODE_ABI = 29;
 
 export interface NativeCrateFile {
 	readonly path: string;
